@@ -3042,62 +3042,6 @@
     },
     {
       "count": 1,
-      "key": "maps/shattered_islands/world_-4_56_-1\tlow\tAttribute <b>dex</b> is same as arch default.&nbsp;<br>Object: <b>skeleton ice mage</b>&nbsp;<br>Arch name: <b>skel_mage</b>"
-    },
-    {
-      "count": 4,
-      "key": "maps/shattered_islands/world_-4_56_-1\tlow\tQuest container has a name.&nbsp;<br>Object: <b>Glacial Hollow Fire Crystal</b>&nbsp;<br>Arch name: <b>quest_container</b>"
-    },
-    {
-      "count": 1,
-      "key": "maps/shattered_islands/world_-4_56_-2\tlow\tAttribute <b>dex</b> is same as arch default.&nbsp;<br>Object: <b>skeleton ice mage</b>&nbsp;<br>Arch name: <b>skel_mage</b>"
-    },
-    {
-      "count": 4,
-      "key": "maps/shattered_islands/world_-4_56_-2\tlow\tQuest container has a name.&nbsp;<br>Object: <b>Glacial Hollow Fire Crystal</b>&nbsp;<br>Arch name: <b>quest_container</b>"
-    },
-    {
-      "count": 2,
-      "key": "maps/shattered_islands/world_-4_56_-2\twarning\tObject with deprecated attribute 'wis'&nbsp;<br>Object: <b>powerful ice golem</b>&nbsp;<br>Arch name: <b>icegolem</b>"
-    },
-    {
-      "count": 1,
-      "key": "maps/shattered_islands/world_-4_56_-2\twarning\tObject with deprecated attribute 'wis'&nbsp;<br>Object: <b>troll cave guard</b>&nbsp;<br>Arch name: <b>troll</b>"
-    },
-    {
-      "count": 9,
-      "key": "maps/shattered_islands/world_-4_57_-1\tlow\tQuest container has a name.&nbsp;<br>Object: <b>Glacial Hollow Fire Crystal</b>&nbsp;<br>Arch name: <b>quest_container</b>"
-    },
-    {
-      "count": 4,
-      "key": "maps/shattered_islands/world_-4_57_-1\twarning\tObject with deprecated attribute 'wis'&nbsp;<br>Object: <b>superchilled blob broodling</b>&nbsp;<br>Arch name: <b>blob_acid</b>"
-    },
-    {
-      "count": 1,
-      "key": "maps/shattered_islands/world_-4_57_-1\twarning\tObject with deprecated attribute 'wis'&nbsp;<br>Object: <b>superchilled blob queen</b>&nbsp;<br>Arch name: <b>blob_acid</b>"
-    },
-    {
-      "count": 2,
-      "key": "maps/shattered_islands/world_-4_57_-1\twarning\tObject with deprecated attribute 'wis'&nbsp;<br>Object: <b>troll cave guard</b>&nbsp;<br>Arch name: <b>troll</b>"
-    },
-    {
-      "count": 3,
-      "key": "maps/shattered_islands/world_-4_58_-1\tlow\tQuest container has a name.&nbsp;<br>Object: <b>Glacial Hollow Fire Crystal</b>&nbsp;<br>Arch name: <b>quest_container</b>"
-    },
-    {
-      "count": 1,
-      "key": "maps/shattered_islands/world_-4_58_-1\twarning\tObject with deprecated attribute 'wis'&nbsp;<br>Object: <b>crystalized cold jelly</b>&nbsp;<br>Arch name: <b>jelly_spotted</b>"
-    },
-    {
-      "count": 1,
-      "key": "maps/shattered_islands/world_-4_58_-1\twarning\tObject with deprecated attribute 'wis'&nbsp;<br>Object: <b>icy pudding</b>&nbsp;<br>Arch name: <b>pudding_blue</b>"
-    },
-    {
-      "count": 1,
-      "key": "maps/shattered_islands/world_-4_58_-1\twarning\tObject with deprecated attribute 'wis'&nbsp;<br>Object: <b>powerful ice golem</b>&nbsp;<br>Arch name: <b>icegolem</b>"
-    },
-    {
-      "count": 1,
       "key": "maps/shattered_islands/world_-4_6\twarning\tEmpty world map has a region."
     },
     {
@@ -3413,52 +3357,8 @@
       "key": "maps/shattered_islands/world_-5_51\twarning\tEmpty world map has a region."
     },
     {
-      "count": 2,
-      "key": "maps/shattered_islands/world_-5_56_-1\tlow\tQuest container has a name.&nbsp;<br>Object: <b>Glacial Hollow Fire Crystal</b>&nbsp;<br>Arch name: <b>quest_container</b>"
-    },
-    {
       "count": 4,
       "key": "maps/shattered_islands/world_-5_56_-1\tlow\tSystem object is not on top."
-    },
-    {
-      "count": 2,
-      "key": "maps/shattered_islands/world_-5_56_-2\tlow\tAttribute <b>dex</b> is same as arch default.&nbsp;<br>Object: <b>skeleton ice mage</b>&nbsp;<br>Arch name: <b>skel_mage</b>"
-    },
-    {
-      "count": 2,
-      "key": "maps/shattered_islands/world_-5_56_-2\tlow\tQuest container has a name.&nbsp;<br>Object: <b>Glacial Hollow Fire Crystal</b>&nbsp;<br>Arch name: <b>quest_container</b>"
-    },
-    {
-      "count": 2,
-      "key": "maps/shattered_islands/world_-5_57_-1\tlow\tAttribute <b>dex</b> is same as arch default.&nbsp;<br>Object: <b>skeleton ice mage</b>&nbsp;<br>Arch name: <b>skel_mage</b>"
-    },
-    {
-      "count": 6,
-      "key": "maps/shattered_islands/world_-5_57_-1\tlow\tQuest container has a name.&nbsp;<br>Object: <b>Glacial Hollow Fire Crystal</b>&nbsp;<br>Arch name: <b>quest_container</b>"
-    },
-    {
-      "count": 2,
-      "key": "maps/shattered_islands/world_-5_57_-1\twarning\tObject with deprecated attribute 'wis'&nbsp;<br>Object: <b>cold jelly</b>&nbsp;<br>Arch name: <b>jelly_blue</b>"
-    },
-    {
-      "count": 2,
-      "key": "maps/shattered_islands/world_-5_57_-1\twarning\tObject with deprecated attribute 'wis'&nbsp;<br>Object: <b>powerful ice golem</b>&nbsp;<br>Arch name: <b>icegolem</b>"
-    },
-    {
-      "count": 1,
-      "key": "maps/shattered_islands/world_-5_58_-1\tlow\tAttribute <b>dex</b> is same as arch default.&nbsp;<br>Object: <b>skeleton ice mage</b>&nbsp;<br>Arch name: <b>skel_mage</b>"
-    },
-    {
-      "count": 4,
-      "key": "maps/shattered_islands/world_-5_58_-1\tlow\tQuest container has a name.&nbsp;<br>Object: <b>Glacial Hollow Fire Crystal</b>&nbsp;<br>Arch name: <b>quest_container</b>"
-    },
-    {
-      "count": 1,
-      "key": "maps/shattered_islands/world_-5_58_-1\twarning\tObject with deprecated attribute 'wis'&nbsp;<br>Object: <b>powerful ice golem</b>&nbsp;<br>Arch name: <b>icegolem</b>"
-    },
-    {
-      "count": 2,
-      "key": "maps/shattered_islands/world_-5_58_-1\twarning\tObject with deprecated attribute 'wis'&nbsp;<br>Object: <b>troll cave guard</b>&nbsp;<br>Arch name: <b>troll</b>"
     },
     {
       "count": 1,
@@ -3778,62 +3678,6 @@
     },
     {
       "count": 1,
-      "key": "maps/shattered_islands/world_-6_56_-1\tlow\tAttribute <b>dex</b> is same as arch default.&nbsp;<br>Object: <b>Crystice</b>&nbsp;<br>Arch name: <b>skel_mage</b>"
-    },
-    {
-      "count": 2,
-      "key": "maps/shattered_islands/world_-6_56_-1\tlow\tAttribute <b>dex</b> is same as arch default.&nbsp;<br>Object: <b>skeleton ice mage</b>&nbsp;<br>Arch name: <b>skel_mage</b>"
-    },
-    {
-      "count": 9,
-      "key": "maps/shattered_islands/world_-6_56_-1\tlow\tQuest container has a name.&nbsp;<br>Object: <b>Glacial Hollow Fire Crystal</b>&nbsp;<br>Arch name: <b>quest_container</b>"
-    },
-    {
-      "count": 2,
-      "key": "maps/shattered_islands/world_-6_56_-1\twarning\tObject with deprecated attribute 'wis'&nbsp;<br>Object: <b>cold jelly</b>&nbsp;<br>Arch name: <b>jelly_blue</b>"
-    },
-    {
-      "count": 1,
-      "key": "maps/shattered_islands/world_-6_56_-1\twarning\tObject with deprecated attribute 'wis'&nbsp;<br>Object: <b>icy pudding</b>&nbsp;<br>Arch name: <b>pudding_blue</b>"
-    },
-    {
-      "count": 2,
-      "key": "maps/shattered_islands/world_-6_56_-1\twarning\tObject with deprecated attribute 'wis'&nbsp;<br>Object: <b>troll cave guard</b>&nbsp;<br>Arch name: <b>troll</b>"
-    },
-    {
-      "count": 1,
-      "key": "maps/shattered_islands/world_-6_57_-1\tlow\tAttribute <b>dex</b> is same as arch default.&nbsp;<br>Object: <b>skeleton ice mage</b>&nbsp;<br>Arch name: <b>skel_mage</b>"
-    },
-    {
-      "count": 8,
-      "key": "maps/shattered_islands/world_-6_57_-1\tlow\tQuest container has a name.&nbsp;<br>Object: <b>Glacial Hollow Fire Crystal</b>&nbsp;<br>Arch name: <b>quest_container</b>"
-    },
-    {
-      "count": 3,
-      "key": "maps/shattered_islands/world_-6_57_-1\twarning\tObject with deprecated attribute 'wis'&nbsp;<br>Object: <b>powerful ice golem</b>&nbsp;<br>Arch name: <b>icegolem</b>"
-    },
-    {
-      "count": 2,
-      "key": "maps/shattered_islands/world_-6_57_-1\twarning\tObject with deprecated attribute 'wis'&nbsp;<br>Object: <b>troll cave guard</b>&nbsp;<br>Arch name: <b>troll</b>"
-    },
-    {
-      "count": 1,
-      "key": "maps/shattered_islands/world_-6_58_-1\tlow\tAttribute <b>dex</b> is same as arch default.&nbsp;<br>Object: <b>skeleton ice mage</b>&nbsp;<br>Arch name: <b>skel_mage</b>"
-    },
-    {
-      "count": 6,
-      "key": "maps/shattered_islands/world_-6_58_-1\tlow\tQuest container has a name.&nbsp;<br>Object: <b>Glacial Hollow Fire Crystal</b>&nbsp;<br>Arch name: <b>quest_container</b>"
-    },
-    {
-      "count": 2,
-      "key": "maps/shattered_islands/world_-6_58_-1\twarning\tObject with deprecated attribute 'wis'&nbsp;<br>Object: <b>cold jelly</b>&nbsp;<br>Arch name: <b>jelly_blue</b>"
-    },
-    {
-      "count": 3,
-      "key": "maps/shattered_islands/world_-6_58_-1\twarning\tObject with deprecated attribute 'wis'&nbsp;<br>Object: <b>powerful ice golem</b>&nbsp;<br>Arch name: <b>icegolem</b>"
-    },
-    {
-      "count": 1,
       "key": "maps/shattered_islands/world_-6_6\twarning\tEmpty world map has a region."
     },
     {
@@ -4137,30 +3981,6 @@
       "key": "maps/shattered_islands/world_-7_5\twarning\tEmpty world map has a region."
     },
     {
-      "count": 3,
-      "key": "maps/shattered_islands/world_-7_52\twarning\tObject is animated and has speed but its object type does not require speed.&nbsp;<br>Object: <b>fog</b>&nbsp;<br>Arch name: <b>seethrough_fog</b>"
-    },
-    {
-      "count": 1,
-      "key": "maps/shattered_islands/world_-7_54_-1\twarning\tObject with deprecated attribute 'wis'&nbsp;<br>Object: <b>acid blob</b>&nbsp;<br>Arch name: <b>blob_acid</b>"
-    },
-    {
-      "count": 1,
-      "key": "maps/shattered_islands/world_-7_54_-1\twarning\tObject with deprecated attribute 'wis'&nbsp;<br>Object: <b>blue pudding</b>&nbsp;<br>Arch name: <b>pudding_blue</b>"
-    },
-    {
-      "count": 1,
-      "key": "maps/shattered_islands/world_-7_54_-1\twarning\tObject with deprecated attribute 'wis'&nbsp;<br>Object: <b>brown pudding</b>&nbsp;<br>Arch name: <b>pudding_brown</b>"
-    },
-    {
-      "count": 1,
-      "key": "maps/shattered_islands/world_-7_54_-1\twarning\tObject with deprecated attribute 'wis'&nbsp;<br>Object: <b>poison blob</b>&nbsp;<br>Arch name: <b>blob_poison</b>"
-    },
-    {
-      "count": 1,
-      "key": "maps/shattered_islands/world_-7_54_-1\twarning\tObject with deprecated attribute 'wis'&nbsp;<br>Object: <b>quivering blob</b>&nbsp;<br>Arch name: <b>blob_quivering</b>"
-    },
-    {
       "count": 1,
       "key": "maps/shattered_islands/world_-7_6\twarning\tEmpty world map has a region."
     },
@@ -4459,10 +4279,6 @@
     {
       "count": 1,
       "key": "maps/shattered_islands/world_-8_5\twarning\tEmpty world map has a region."
-    },
-    {
-      "count": 5,
-      "key": "maps/shattered_islands/world_-8_54\twarning\tObject with deprecated attribute 'wis'&nbsp;<br>Object: <b>mud hand</b>&nbsp;<br>Arch name: <b>mud_hand</b>"
     },
     {
       "count": 1,

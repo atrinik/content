@@ -2278,8 +2278,6 @@ arch celestial_door_wood2
 direction 7
 x 18
 y 17
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_flagm2

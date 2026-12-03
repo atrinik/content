@@ -676,8 +676,6 @@ endmsg
 slaying no_entry
 x 4
 y 18
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_fs_grey1b

@@ -904,8 +904,6 @@ align 1
 direction 3
 x 21
 y 8
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch check_inv
@@ -976,8 +974,6 @@ arch celestial_door1_locked
 direction 5
 x 21
 y 19
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_white1a
@@ -1191,8 +1187,6 @@ align 1
 direction 3
 x 23
 y 11
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch check_inv
@@ -1248,8 +1242,6 @@ arch celestial_door1_locked
 direction 7
 x 23
 y 18
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch floor_white1c
@@ -1268,8 +1260,6 @@ arch celestial_door1_locked
 direction 7
 x 23
 y 21
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000005
 end
 arch floor_white1b

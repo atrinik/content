@@ -1596,8 +1596,6 @@ end
 arch celestial_door_wood1
 direction 3
 x 12
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch ship_floor_we_dark_4
@@ -2101,8 +2099,6 @@ arch celestial_door_wood1
 direction 5
 x 14
 y 20
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch grassd_1
@@ -2626,8 +2622,6 @@ arch celestial_door_wood1
 direction 3
 x 18
 y 5
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch ship_floor_we_dark_4
@@ -3376,8 +3370,6 @@ arch celestial_door_wood1
 direction 5
 x 22
 y 20
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch grassd_1

@@ -181,8 +181,6 @@ end
 arch celestial_door1_locked
 slaying king_rhun_vault
 x 1
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch check_inv
@@ -367,8 +365,6 @@ arch celestial_door1_locked
 slaying king_rhun_vault
 direction 7
 x 2
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch check_inv
@@ -3378,8 +3374,6 @@ arch celestial_door1_locked
 sp 1
 x 22
 y 8
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch floor_orange1
@@ -3430,8 +3424,6 @@ arch celestial_door1_locked
 sp 1
 x 22
 y 13
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch floor_blue3

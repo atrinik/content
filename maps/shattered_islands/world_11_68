@@ -2536,8 +2536,6 @@ arch celestial_door1_locked
 direction 3
 x 19
 y 5
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_flagm1
@@ -2678,8 +2676,6 @@ arch celestial_door1_locked
 direction 3
 x 19
 y 18
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_flagm3
@@ -3007,8 +3003,6 @@ direction 3
 connected 103
 x 21
 y 9
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch pedestal
@@ -3031,8 +3025,6 @@ direction 3
 connected 103
 x 21
 y 10
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch pedestal
@@ -3055,8 +3047,6 @@ direction 3
 connected 103
 x 21
 y 11
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000005
 end
 arch pedestal
@@ -3079,8 +3069,6 @@ direction 3
 connected 103
 x 21
 y 12
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000006
 end
 arch pedestal
@@ -3103,8 +3091,6 @@ direction 3
 connected 103
 x 21
 y 13
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000007
 end
 arch pedestal
@@ -3123,8 +3109,6 @@ direction 3
 connected 103
 x 21
 y 14
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000008
 end
 arch pedestal

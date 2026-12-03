@@ -485,8 +485,6 @@ arch celestial_door_wood2
 direction 7
 x 14
 y 10
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_wood2b
@@ -513,8 +511,6 @@ arch celestial_door_wood2
 direction 7
 x 14
 y 13
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_wood1b
@@ -546,8 +542,6 @@ arch celestial_door_wood2
 direction 7
 x 14
 y 16
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch floor_wood2b
@@ -574,8 +568,6 @@ arch celestial_door_wood2
 direction 7
 x 14
 y 19
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch floor_wood2b
@@ -727,8 +719,6 @@ arch celestial_door_wood2
 direction 7
 x 16
 y 10
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000005
 end
 arch floor_wood1b
@@ -755,8 +745,6 @@ arch celestial_door_wood2
 direction 7
 x 16
 y 13
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000006
 end
 arch floor_wood1b
@@ -783,8 +771,6 @@ arch celestial_door_wood2
 direction 7
 x 16
 y 16
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000007
 end
 arch floor_wood2b
@@ -816,8 +802,6 @@ arch celestial_door_wood2
 direction 7
 x 16
 y 19
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000008
 end
 arch floor_wood2b

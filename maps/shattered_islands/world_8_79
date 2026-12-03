@@ -1324,8 +1324,6 @@ arch celestial_door1_locked
 cursed 1
 x 8
 y 11
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_sand_d3
@@ -1480,8 +1478,6 @@ cursed 1
 direction 7
 x 9
 y 11
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_sand_d1

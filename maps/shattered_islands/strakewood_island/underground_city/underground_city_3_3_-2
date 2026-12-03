@@ -62,8 +62,6 @@ endmsg
 direction 7
 slaying no_entry
 y 5
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_sand_d3
@@ -1044,8 +1042,6 @@ end
 arch celestial_door1_locked
 x 7
 y 13
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_sand_d4
@@ -2077,8 +2073,6 @@ end
 arch celestial_door1_locked
 x 15
 y 13
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch floor_sand_d1
@@ -2376,8 +2370,6 @@ end
 arch celestial_door1_locked
 x 17
 y 10
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch floor_sand_d4

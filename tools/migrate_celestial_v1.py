@@ -396,11 +396,9 @@ def migrate_maps(
                         "open": opened,
                         "locator_sha256": digest(locator.encode("utf-8")),
                     })
-                    additions = [
-                        f"celestial_transmission_closed {closed}\n",
-                        f"celestial_transmission_open {opened}\n",
-                        f"celestial_aperture_id {aperture_id}\n",
-                    ]
+                    # Transmission values are inherited from the archetype; only
+                    # the per-placement aperture id belongs on the map.
+                    additions = [f"celestial_aperture_id {aperture_id}\n"]
                     block = insert_before_end(block, additions)
                 else:
                     closed, opened = dynamic[name]

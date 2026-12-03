@@ -460,8 +460,6 @@ arch celestial_door1_locked
 direction 3
 x 4
 y 6
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_sblack1b
@@ -472,8 +470,6 @@ arch celestial_door1_locked
 direction 5
 x 4
 y 7
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_sblack1b
@@ -492,8 +488,6 @@ arch celestial_door1_locked
 direction 3
 x 4
 y 9
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch floor_sblack2b
@@ -504,8 +498,6 @@ arch celestial_door1_locked
 direction 5
 x 4
 y 10
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch floor_sblack1b
@@ -854,8 +846,6 @@ arch celestial_door1_locked
 direction 3
 x 10
 y 6
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000005
 end
 arch floor_sblack3b
@@ -866,8 +856,6 @@ arch celestial_door1_locked
 direction 5
 x 10
 y 7
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000006
 end
 arch floor_sblack2b
@@ -886,8 +874,6 @@ arch celestial_door1_locked
 direction 3
 x 10
 y 9
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000007
 end
 arch floor_sblack2b
@@ -898,8 +884,6 @@ arch celestial_door1_locked
 direction 5
 x 10
 y 10
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000008
 end
 arch floor_sblack2b

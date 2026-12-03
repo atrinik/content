@@ -888,8 +888,6 @@ end
 arch celestial_gate1_locked
 x 6
 y 23
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch water_lt3

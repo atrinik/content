@@ -1630,8 +1630,6 @@ direction 7
 connected 111
 x 22
 y 15
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_sand_d1
@@ -1644,8 +1642,6 @@ connected 111
 name flood protection gate
 x 22
 y 16
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_sand_d4
@@ -1658,8 +1654,6 @@ connected 111
 name flood protection gate
 x 22
 y 17
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch floor_sand_d1
@@ -1677,8 +1671,6 @@ direction 7
 connected 111
 x 22
 y 18
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch floor_sand_d4

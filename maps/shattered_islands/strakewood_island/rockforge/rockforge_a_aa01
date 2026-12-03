@@ -857,8 +857,6 @@ arch celestial_door1_locked
 direction 3
 x 7
 y 13
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_marble1a
@@ -869,8 +867,6 @@ arch celestial_door1_locked
 direction 5
 x 7
 y 14
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_marble1b

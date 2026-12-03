@@ -1302,8 +1302,6 @@ slaying underground_city_key1
 cursed 1
 x 11
 y 5
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch check_inv
@@ -1357,8 +1355,6 @@ arch celestial_door1_locked
 cursed 1
 x 11
 y 15
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_stone_b4
@@ -1414,8 +1410,6 @@ slaying underground_city_key1
 cursed 1
 x 12
 y 5
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch check_inv
@@ -1478,8 +1472,6 @@ cursed 1
 direction 7
 x 12
 y 15
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch floor_stone_b2

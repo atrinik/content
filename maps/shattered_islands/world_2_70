@@ -333,8 +333,6 @@ arch celestial_gate1_locked
 slaying morgeean_ship_key
 x 2
 y 8
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch check_inv

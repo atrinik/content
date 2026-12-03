@@ -2385,8 +2385,6 @@ arch celestial_curtain1
 direction 3
 x 14
 y 12
-celestial_transmission_closed glass
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_white1d
@@ -2770,8 +2768,6 @@ arch celestial_door_wood1
 direction 3
 x 16
 y 15
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_white1d
@@ -3347,8 +3343,6 @@ endmsg
 slaying asteria_evidence
 x 19
 y 16
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch floor_flagm4
@@ -3958,8 +3952,6 @@ end
 arch celestial_door_wood1
 x 22
 y 18
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch floor_fs_grey1b
@@ -4149,8 +4141,6 @@ arch celestial_door_wood1
 direction 7
 x 23
 y 18
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000005
 end
 arch floor_fs_grey1b

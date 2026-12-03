@@ -259,8 +259,6 @@ arch celestial_door_wood1
 slaying asteria_vault
 x 1
 y 3
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_parquet2a
@@ -287,8 +285,6 @@ arch celestial_door_wood1
 slaying asteria_bank
 x 1
 y 6
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_parquet2a
@@ -1229,8 +1225,6 @@ arch celestial_door1_locked
 direction 3
 x 6
 y 5
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch floor_parquet2a
@@ -1314,8 +1308,6 @@ arch celestial_door1_locked
 direction 3
 x 6
 y 14
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch floor_flagm1
@@ -3020,8 +3012,6 @@ arch celestial_door1_locked
 direction 3
 x 16
 y 5
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000005
 end
 arch grassd_8
@@ -3109,8 +3099,6 @@ arch celestial_door1_locked
 direction 3
 x 16
 y 14
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000006
 end
 arch grassd_6

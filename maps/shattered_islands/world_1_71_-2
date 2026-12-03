@@ -1498,8 +1498,6 @@ direction 7
 connected 204
 x 10
 y 10
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_cave6
@@ -1674,8 +1672,6 @@ direction 7
 connected 203
 x 11
 y 10
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_cave6
@@ -1834,8 +1830,6 @@ direction 7
 connected 202
 x 12
 y 10
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch floor_cave2
@@ -1983,8 +1977,6 @@ direction 7
 connected 201
 x 13
 y 10
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch floor_cave2
@@ -3269,8 +3261,6 @@ slaying brynknot_sewers1
 sp 2
 x 21
 y 22
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000005
 end
 arch check_inv

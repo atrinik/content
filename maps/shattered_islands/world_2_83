@@ -2823,8 +2823,6 @@ arch celestial_gate1_locked
 cursed 1
 x 19
 y 21
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch grassd_3
@@ -2969,8 +2967,6 @@ direction 7
 cursed 1
 x 20
 y 21
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch water_lt4
@@ -3447,8 +3443,6 @@ slaying incuna_stable
 cursed 1
 x 23
 y 18
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch check_inv
@@ -3468,8 +3462,6 @@ slaying incuna_stable
 cursed 1
 x 23
 y 19
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch check_inv

@@ -788,8 +788,6 @@ direction 3
 slaying asteria_auction_house_bar
 x 4
 y 1
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_ostone4
@@ -954,8 +952,6 @@ arch celestial_door1_locked
 cursed 1
 x 4
 y 21
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_white1e
@@ -1181,8 +1177,6 @@ direction 7
 cursed 1
 x 5
 y 21
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch floor_white1e
@@ -1659,8 +1653,6 @@ arch celestial_door_bar1
 slaying asteria_auction_house_bar
 x 8
 y 9
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch floor_ostone4
@@ -1974,8 +1966,6 @@ arch celestial_door1_locked
 cursed 1
 x 9
 y 21
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000005
 end
 arch floor_white1e
@@ -2150,8 +2140,6 @@ direction 7
 cursed 1
 x 10
 y 21
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000006
 end
 arch floor_white1e

@@ -996,8 +996,6 @@ maxhp 10
 connected 101
 x 10
 y 18
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch bridge_wood_NS.101
@@ -1009,8 +1007,6 @@ maxhp 10
 connected 101
 x 10
 y 19
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch bridge_wood_NS.101
@@ -1022,8 +1018,6 @@ maxhp 10
 connected 101
 x 10
 y 20
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch bridge_wood_NS.101
@@ -1035,8 +1029,6 @@ maxhp 10
 connected 101
 x 10
 y 21
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch floor_cave1

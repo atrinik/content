@@ -1308,8 +1308,6 @@ arch celestial_door1_locked
 direction 3
 x 9
 y 8
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_flagm1
@@ -1890,8 +1888,6 @@ end
 arch celestial_door1_locked
 x 12
 y 13
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_flagm1
@@ -2049,8 +2045,6 @@ arch celestial_door1_locked
 direction 7
 x 13
 y 13
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch floor_flagm2

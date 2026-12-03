@@ -770,8 +770,6 @@ connected 100
 layer 4
 x 12
 y 4
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch boulder
@@ -1036,8 +1034,6 @@ layer 4
 direction 3
 x 13
 y 4
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch button

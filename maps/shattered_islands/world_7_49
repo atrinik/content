@@ -389,8 +389,6 @@ end
 arch celestial_door_wood2
 x 2
 y 17
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_wood1
@@ -693,8 +691,6 @@ end
 arch celestial_door_wood1
 x 4
 y 19
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_sand_d1
@@ -2016,8 +2012,6 @@ The door is locked.
 endmsg
 x 13
 y 21
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch magic_mouth

@@ -2349,8 +2349,6 @@ end
 arch celestial_curtain1
 x 14
 y 16
-celestial_transmission_closed glass
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_parquet2b
@@ -3666,8 +3664,6 @@ arch celestial_curtain1
 direction 7
 x 22
 y 14
-celestial_transmission_closed glass
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_parquet2c
@@ -3706,8 +3702,6 @@ arch celestial_curtain1
 direction 7
 x 22
 y 17
-celestial_transmission_closed glass
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch floor_parquet2a

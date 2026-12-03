@@ -387,8 +387,6 @@ end
 arch celestial_door1_locked
 x 3
 y 1
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch magic_mouth

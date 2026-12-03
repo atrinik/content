@@ -146,8 +146,6 @@ arch celestial_door_wood1
 direction 3
 slaying incuna_tavern_barn
 sp 2
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 y 16
 end
@@ -192,8 +190,6 @@ y 21
 end
 arch celestial_door_wood1
 direction 5
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 y 21
 end
@@ -1316,8 +1312,6 @@ x 7
 end
 arch celestial_door1_locked
 cursed 1
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 x 7
 end
@@ -1537,8 +1531,6 @@ end
 arch celestial_door1_locked
 direction 7
 cursed 1
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 x 8
 end
@@ -3511,8 +3503,6 @@ y 10
 end
 arch celestial_door1_locked
 direction 3
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000005
 x 18
 y 10
@@ -3523,8 +3513,6 @@ y 11
 end
 arch celestial_door1_locked
 direction 5
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000006
 x 18
 y 11
@@ -4458,8 +4446,6 @@ x 23
 y 7
 end
 arch celestial_curtain1
-celestial_transmission_closed glass
-celestial_transmission_open open
 celestial_aperture_id 0000000000000007
 x 23
 y 7

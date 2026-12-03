@@ -1722,8 +1722,6 @@ slaying hierro_lair_door
 sp 1
 x 10
 y 4
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch check_inv

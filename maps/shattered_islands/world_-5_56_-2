@@ -471,7 +471,6 @@ arch spawn_point
 x 14
 y 14
 arch skel_mage
-Dex 13
 name skeleton ice mage
 type 83
 level 79
@@ -717,7 +716,6 @@ arch spawn_point
 x 17
 y 14
 arch skel_mage
-Dex 13
 name skeleton ice mage
 type 83
 level 79

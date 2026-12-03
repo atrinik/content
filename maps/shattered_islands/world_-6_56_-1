@@ -676,7 +676,7 @@ arch spawn_point
 x 5
 y 11
 arch jelly_blue
-Wis 2
+item_power 2
 protect_cold 100
 protect_fire -20
 name cold jelly
@@ -935,7 +935,7 @@ arch spawn_point
 x 6
 y 22
 arch troll
-Wis 3
+item_power 3
 name troll cave guard
 type 83
 level 78
@@ -1281,7 +1281,6 @@ arch spawn_point
 x 9
 y 4
 arch skel_mage
-Dex 13
 name skeleton ice mage
 type 83
 level 80
@@ -1298,8 +1297,7 @@ arch ability_icestorm
 end
 end
 arch skel_mage
-Dex 13
-Pow 17
+pow 17
 name Crystice
 type 83
 level 85
@@ -1355,7 +1353,7 @@ arch spawn_point
 x 9
 y 9
 arch pudding_blue
-Wis 2
+item_power 2
 protect_cold 100
 protect_fire -20
 name icy pudding
@@ -1991,7 +1989,7 @@ arch spawn_point
 x 13
 y 7
 arch jelly_blue
-Wis 2
+item_power 2
 protect_cold 100
 protect_fire -20
 name cold jelly
@@ -2605,7 +2603,6 @@ arch spawn_point
 x 16
 y 20
 arch skel_mage
-Dex 13
 name skeleton ice mage
 type 83
 level 78
@@ -2946,7 +2943,7 @@ arch spawn_point
 x 19
 y 5
 arch troll
-Wis 3
+item_power 3
 name troll cave guard
 type 83
 level 79

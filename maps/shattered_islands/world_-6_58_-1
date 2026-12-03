@@ -398,7 +398,6 @@ arch spawn_point
 x 3
 y 5
 arch skel_mage
-Dex 13
 name skeleton ice mage
 type 83
 level 76
@@ -460,7 +459,7 @@ arch spawn_point
 x 3
 y 12
 arch jelly_blue
-Wis 2
+item_power 2
 protect_cold 100
 protect_fire -20
 name cold jelly
@@ -1245,7 +1244,7 @@ arch spawn_point
 x 8
 y 14
 arch jelly_blue
-Wis 2
+item_power 2
 protect_cold 100
 protect_fire -20
 name cold jelly
@@ -2214,7 +2213,7 @@ end
 arch spawn_point
 x 14
 arch icegolem
-Wis 2
+item_power 2
 name powerful ice golem
 type 83
 level 76
@@ -2298,7 +2297,7 @@ arch spawn_point
 x 14
 y 8
 arch icegolem
-Wis 2
+item_power 2
 name powerful ice golem
 type 83
 level 75
@@ -3209,7 +3208,7 @@ arch spawn_point
 x 20
 y 2
 arch icegolem
-Wis 2
+item_power 2
 name powerful ice golem
 type 83
 level 76

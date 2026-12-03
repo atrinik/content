@@ -1609,6 +1609,10 @@ arch water_lt3
 x 16
 y 23
 end
+arch grassd_m11
+x 16
+y 23
+end
 arch water_lt2
 x 17
 end
@@ -1701,6 +1705,10 @@ x 17
 y 22
 end
 arch water_lt
+x 17
+y 23
+end
+arch grassd_m7
 x 17
 y 23
 end
@@ -1799,6 +1807,10 @@ arch water_lt4
 x 18
 y 23
 end
+arch grassd_m7
+x 18
+y 23
+end
 arch water_lt4
 x 19
 end
@@ -1891,6 +1903,10 @@ x 19
 y 22
 end
 arch water_lt3
+x 19
+y 23
+end
+arch grassd_m7
 x 19
 y 23
 end
@@ -1989,6 +2005,10 @@ arch water_lt
 x 20
 y 23
 end
+arch grassd_m7
+x 20
+y 23
+end
 arch water_lt4
 x 21
 end
@@ -2081,6 +2101,10 @@ x 21
 y 22
 end
 arch water_lt4
+x 21
+y 23
+end
+arch grassd_m7
 x 21
 y 23
 end
@@ -2179,6 +2203,10 @@ arch water_lt
 x 22
 y 23
 end
+arch grassd_m7
+x 22
+y 23
+end
 arch water_lt
 x 23
 end
@@ -2186,7 +2214,15 @@ arch water_lt3
 x 23
 y 1
 end
+arch grassd_m11
+x 23
+y 1
+end
 arch water_lt4
+x 23
+y 2
+end
+arch grassd_m8
 x 23
 y 2
 end
@@ -2194,7 +2230,15 @@ arch water_lt
 x 23
 y 3
 end
+arch grassd_m8
+x 23
+y 3
+end
 arch water_lt3
+x 23
+y 4
+end
+arch grassd_m8
 x 23
 y 4
 end
@@ -2202,7 +2246,15 @@ arch water_lt3
 x 23
 y 5
 end
+arch grassd_m8
+x 23
+y 5
+end
 arch water_lt3
+x 23
+y 6
+end
+arch grassd_m12
 x 23
 y 6
 end
@@ -2238,7 +2290,15 @@ arch water_lt4
 x 23
 y 14
 end
+arch grassd_m11
+x 23
+y 14
+end
 arch water_lt4
+x 23
+y 15
+end
+arch grassd_m8
 x 23
 y 15
 end
@@ -2246,7 +2306,15 @@ arch water_lt2
 x 23
 y 16
 end
+arch grassd_m8
+x 23
+y 16
+end
 arch water_lt3
+x 23
+y 17
+end
+arch grassd_m12
 x 23
 y 17
 end
@@ -2266,11 +2334,23 @@ arch water_lt
 x 23
 y 21
 end
+arch grassd_m11
+x 23
+y 21
+end
 arch water_lt2
 x 23
 y 22
 end
+arch grassd_m8
+x 23
+y 22
+end
 arch water_lt4
+x 23
+y 23
+end
+arch grassd_m5
 x 23
 y 23
 end

@@ -1233,11 +1233,11 @@ arch grassd_8
 x 12
 y 22
 end
-arch grassd_3
+arch water_lt3
 x 12
 y 23
 end
-arch tree_big3
+arch grassd_m10
 x 12
 y 23
 end
@@ -1370,11 +1370,11 @@ arch grassd_2
 x 13
 y 22
 end
-arch floor_earth1d
+arch water_lt4
 x 13
 y 23
 end
-arch grassd_m4
+arch grassd_m10
 x 13
 y 23
 end
@@ -1539,11 +1539,11 @@ arch grassd_6
 x 14
 y 22
 end
-arch floor_earth1e
+arch water_lt2
 x 14
 y 23
 end
-arch grassd_m6
+arch grassd_m10
 x 14
 y 23
 end
@@ -1676,7 +1676,11 @@ arch grassd_3
 x 15
 y 22
 end
-arch grassd_2
+arch water_lt4
+x 15
+y 23
+end
+arch grassd_m10
 x 15
 y 23
 end
@@ -1790,7 +1794,11 @@ arch grassd_2
 x 16
 y 22
 end
-arch grassd_7
+arch water_lt2
+x 16
+y 23
+end
+arch grassd_m10
 x 16
 y 23
 end
@@ -1901,11 +1909,11 @@ arch grassd_4
 x 17
 y 22
 end
-arch grassd_8
+arch water_lt2
 x 17
 y 23
 end
-arch plant9
+arch grassd_m10
 x 17
 y 23
 end
@@ -2016,11 +2024,11 @@ arch grassd_4
 x 18
 y 22
 end
-arch grassd_1
+arch water_lt3
 x 18
 y 23
 end
-arch tree_big2
+arch grassd_m10
 x 18
 y 23
 end
@@ -2123,15 +2131,19 @@ arch grassd_3
 x 19
 y 21
 end
-arch grassd_4
+arch water_lt3
 x 19
 y 22
 end
-arch grassd_2
+arch grassd_m4
+x 19
+y 22
+end
+arch water_lt4
 x 19
 y 23
 end
-arch plant17
+arch grassd_m13
 x 19
 y 23
 end
@@ -2254,11 +2266,15 @@ arch tree_big2
 x 20
 y 21
 end
-arch grassd_7
+arch water_lt3
 x 20
 y 22
 end
-arch grassd_3
+arch grassd_m10
+x 20
+y 22
+end
+arch water_lt3
 x 20
 y 23
 end
@@ -2365,11 +2381,15 @@ arch plant_mushroom2
 x 21
 y 21
 end
-arch grassd_5
+arch water_lt3
 x 21
 y 22
 end
-arch grassd_5
+arch grassd_m10
+x 21
+y 22
+end
+arch water_lt
 x 21
 y 23
 end
@@ -2491,15 +2511,23 @@ arch grassd_4
 x 22
 y 20
 end
-arch grassd_4
+arch water_lt
 x 22
 y 21
 end
-arch grassd_6
+arch grassd_m4
+x 22
+y 21
+end
+arch water_lt2
 x 22
 y 22
 end
-arch grassd_3
+arch grassd_m13
+x 22
+y 22
+end
+arch water_lt3
 x 22
 y 23
 end
@@ -2610,15 +2638,19 @@ arch grassd_2
 x 23
 y 20
 end
-arch grassd_2
+arch water_lt2
 x 23
 y 21
 end
-arch grassd_7
+arch grassd_m10
+x 23
+y 21
+end
+arch water_lt3
 x 23
 y 22
 end
-arch grassd_7
+arch water_lt2
 x 23
 y 23
 end

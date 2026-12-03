@@ -2082,6 +2082,10 @@ arch water_lt
 x 21
 y 23
 end
+arch grassd_m11
+x 21
+y 23
+end
 arch water_lt3
 x 22
 end
@@ -2177,6 +2181,10 @@ arch water_lt
 x 22
 y 23
 end
+arch grassd_m7
+x 22
+y 23
+end
 arch water_lt
 x 23
 end
@@ -2264,11 +2272,23 @@ arch water_lt2
 x 23
 y 21
 end
+arch grassd_m11
+x 23
+y 21
+end
 arch water_lt
 x 23
 y 22
 end
+arch grassd_m8
+x 23
+y 22
+end
 arch water_lt2
+x 23
+y 23
+end
+arch grassd_m5
 x 23
 y 23
 end

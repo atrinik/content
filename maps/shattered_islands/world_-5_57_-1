@@ -867,7 +867,6 @@ arch spawn_point
 x 6
 y 7
 arch skel_mage
-Dex 13
 name skeleton ice mage
 type 83
 level 77
@@ -875,7 +874,6 @@ direction 3
 arch rand_drop
 container 6
 arch quest_container
-name Glacial Hollow Fire Crystal
 sub_type 3
 arch nawerhals_fire_crystal
 end
@@ -917,7 +915,7 @@ arch spawn_point
 x 6
 y 12
 arch jelly_blue
-Wis 2
+item_power 2
 protect_cold 100
 protect_fire -20
 name cold jelly
@@ -926,7 +924,6 @@ level 77
 arch rand_drop
 container 8
 arch quest_container
-name Glacial Hollow Fire Crystal
 sub_type 3
 arch nawerhals_fire_crystal
 end
@@ -2106,7 +2103,7 @@ arch spawn_point
 x 13
 y 22
 arch icegolem
-Wis 2
+item_power 2
 name powerful ice golem
 type 83
 level 76
@@ -2114,7 +2111,6 @@ direction 3
 arch rand_drop
 container 7
 arch quest_container
-name Glacial Hollow Fire Crystal
 sub_type 3
 arch nawerhals_fire_crystal
 end
@@ -2220,7 +2216,7 @@ arch spawn_point
 x 14
 y 13
 arch icegolem
-Wis 2
+item_power 2
 name powerful ice golem
 type 83
 level 76
@@ -2228,7 +2224,6 @@ direction 1
 arch rand_drop
 container 7
 arch quest_container
-name Glacial Hollow Fire Crystal
 sub_type 3
 arch nawerhals_fire_crystal
 end
@@ -2967,14 +2962,12 @@ arch spawn_point
 x 19
 y 6
 arch skel_mage
-Dex 13
 name skeleton ice mage
 type 83
 level 77
 arch rand_drop
 container 6
 arch quest_container
-name Glacial Hollow Fire Crystal
 sub_type 3
 arch nawerhals_fire_crystal
 end
@@ -3620,7 +3613,7 @@ arch spawn_point
 x 23
 y 12
 arch jelly_blue
-Wis 2
+item_power 2
 protect_cold 100
 protect_fire -20
 name cold jelly
@@ -3629,7 +3622,6 @@ level 77
 arch rand_drop
 container 8
 arch quest_container
-name Glacial Hollow Fire Crystal
 sub_type 3
 arch nawerhals_fire_crystal
 end

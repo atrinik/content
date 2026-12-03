@@ -596,7 +596,6 @@ direction 3
 arch rand_drop
 container 6
 arch quest_container
-name Glacial Hollow Fire Crystal
 sub_type 3
 arch nawerhals_fire_crystal
 end
@@ -906,7 +905,6 @@ direction 3
 arch rand_drop
 container 8
 arch quest_container
-name Glacial Hollow Fire Crystal
 sub_type 3
 arch nawerhals_fire_crystal
 end
@@ -1418,7 +1416,6 @@ attack_cold 65
 arch rand_drop
 container 6
 arch quest_container
-name Glacial Hollow Fire Crystal
 sub_type 3
 arch nawerhals_fire_crystal
 end
@@ -1877,7 +1874,6 @@ direction 1
 arch rand_drop
 container 6
 arch quest_container
-name Glacial Hollow Fire Crystal
 sub_type 3
 arch nawerhals_fire_crystal
 end
@@ -2423,7 +2419,6 @@ direction 3
 arch rand_drop
 container 7
 arch quest_container
-name Glacial Hollow Fire Crystal
 sub_type 3
 arch nawerhals_fire_crystal
 end
@@ -2586,7 +2581,6 @@ level 77
 arch rand_drop
 container 4
 arch quest_container
-name Glacial Hollow Fire Crystal
 sub_type 3
 arch nawerhals_fire_crystal
 end
@@ -2961,7 +2955,6 @@ level 78
 arch rand_drop
 container 4
 arch quest_container
-name Glacial Hollow Fire Crystal
 sub_type 3
 arch nawerhals_fire_crystal
 end
@@ -3096,7 +3089,6 @@ level 76
 arch rand_drop
 container 7
 arch quest_container
-name Glacial Hollow Fire Crystal
 sub_type 3
 arch nawerhals_fire_crystal
 end

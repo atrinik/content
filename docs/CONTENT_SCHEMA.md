@@ -112,12 +112,11 @@ symbolic links. Run it directly for a deterministic summary:
 python3 -m tools.content_schema audit --root . --json
 ```
 
-Ten records observed outside the standard loader field tables have explicit
+Nine records observed outside the standard loader field tables have explicit
 migration ownership rather than an implicit unknown-field exemption:
 
 | Legacy record | Typed custom ID | Disposition |
 | --- | --- | --- |
-| `Wis` | `legacy.wisdom` | Remove after migration |
 | `faction` | `server.faction` | Migrate |
 | `faction_kill_penalty` | `server.faction_kill_penalty` | Migrate |
 | `faction_rep` | `server.faction_rep` | Migrate |

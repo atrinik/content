@@ -593,8 +593,6 @@ direction 3
 slaying rockforge_tavern
 x 5
 y 16
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch check_inv
@@ -1317,8 +1315,6 @@ end
 arch celestial_door1_locked
 x 11
 y 21
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_marble1a
@@ -1453,8 +1449,6 @@ arch celestial_door1_locked
 direction 7
 x 12
 y 21
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch floor_marble1a
@@ -2108,8 +2102,6 @@ arch celestial_door_wood2
 direction 7
 x 18
 y 16
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch floor_marble1b

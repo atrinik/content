@@ -228,8 +228,6 @@ end
 arch celestial_door_wood2
 x 1
 y 13
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_sand_d1
@@ -2222,8 +2220,6 @@ end
 arch celestial_door_wood1
 x 15
 y 18
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_wood2_l2

@@ -3095,8 +3095,6 @@ arch celestial_door_wood1
 slaying incuna_docks
 x 22
 y 4
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch check_inv

@@ -605,8 +605,6 @@ arch celestial_piston_down
 connected 101
 x 9
 y 12
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch boulder
@@ -640,8 +638,6 @@ arch celestial_piston_up
 connected 102
 x 10
 y 11
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_fs_grey1c
@@ -652,8 +648,6 @@ arch celestial_piston_up
 connected 101
 x 10
 y 12
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch celestial_piston_down
@@ -661,8 +655,6 @@ connected 102
 sub_layer 1
 x 10
 y 12
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch button

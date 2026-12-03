@@ -323,8 +323,6 @@ endmsg
 slaying asteria_dungeon_key1
 x 2
 y 8
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch check_inv
@@ -1405,8 +1403,6 @@ arch celestial_grate_open
 connected 101
 x 9
 y 9
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_fs_grey1b
@@ -1589,8 +1585,6 @@ arch celestial_grate_open
 connected 101
 x 10
 y 9
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch floor_fs_grey1b
@@ -1768,8 +1762,6 @@ arch celestial_grate_open
 connected 101
 x 11
 y 9
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch light5
@@ -1926,8 +1918,6 @@ arch celestial_grate_open
 connected 101
 x 12
 y 9
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000005
 end
 arch floor_fs_grey1b
@@ -2123,8 +2113,6 @@ arch celestial_grate_open
 connected 101
 x 13
 y 9
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000006
 end
 arch floor_fs_grey1b
@@ -3236,8 +3224,6 @@ endmsg
 slaying asteria_dungeon_key1
 x 20
 y 8
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000007
 end
 arch check_inv

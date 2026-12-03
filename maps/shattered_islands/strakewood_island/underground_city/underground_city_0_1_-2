@@ -3149,8 +3149,6 @@ direction 3
 slaying drow_daorosio_portal
 x 19
 y 23
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch check_inv

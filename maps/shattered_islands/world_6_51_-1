@@ -705,8 +705,6 @@ end
 arch celestial_door_wood2
 x 18
 y 13
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_fs_grey1b

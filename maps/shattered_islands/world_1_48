@@ -1660,8 +1660,6 @@ arch celestial_curtain1
 direction 3
 x 9
 y 15
-celestial_transmission_closed glass
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_wood2_l2
@@ -1839,8 +1837,6 @@ end
 arch celestial_door_wood2
 x 10
 y 17
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_sand_d3
@@ -1953,8 +1949,6 @@ arch celestial_door_wood2
 direction 3
 x 11
 y 10
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch floor_wood2_l2
@@ -2049,8 +2043,6 @@ arch celestial_door_wood2
 direction 3
 x 11
 y 20
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch floor_sand_d3

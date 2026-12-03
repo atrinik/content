@@ -837,8 +837,6 @@ end
 arch celestial_door1_locked
 x 5
 y 7
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_marble1
@@ -1003,8 +1001,6 @@ arch celestial_door1_locked
 direction 7
 x 6
 y 7
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_marble1a
@@ -2951,8 +2947,6 @@ direction 3
 slaying rockforge_dining_hall
 x 18
 y 15
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch check_inv

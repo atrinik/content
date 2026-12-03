@@ -247,8 +247,6 @@ arch celestial_door1_locked
 direction 3
 x 1
 y 15
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_fs_grey1b
@@ -1589,8 +1587,6 @@ arch celestial_gate_open
 connected 101
 x 10
 y 21
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_stone_b1
@@ -1728,8 +1724,6 @@ end
 arch celestial_door1_locked
 x 11
 y 19
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch floor_stone_b1
@@ -1746,8 +1740,6 @@ arch celestial_gate_open
 connected 101
 x 11
 y 21
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch floor_stone_b1
@@ -1892,8 +1884,6 @@ arch celestial_grate_open
 connected 101
 x 12
 y 21
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000005
 end
 arch water_lt2
@@ -2083,8 +2073,6 @@ arch celestial_grate_open
 connected 101
 x 13
 y 21
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000006
 end
 arch water_lt4
@@ -2117,8 +2105,6 @@ slaying asteria_dungeon_key1
 direction 3
 x 14
 y 1
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000007
 end
 arch check_inv
@@ -2907,8 +2893,6 @@ end
 arch celestial_door_wood1
 x 19
 y 2
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000008
 end
 arch floor_fs_grey1b
@@ -3555,8 +3539,6 @@ arch celestial_door1_locked
 direction 3
 x 23
 y 6
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000009
 end
 arch floor_fs_grey1b

@@ -157,8 +157,6 @@ x 1
 y 5
 end
 arch celestial_door_wood1
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 x 1
 y 5
@@ -437,8 +435,6 @@ y 5
 end
 arch celestial_door_wood1
 cursed 1
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 x 3
 y 5
@@ -579,8 +575,6 @@ end
 arch celestial_door_wood1
 direction 7
 cursed 1
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 x 4
 y 5
@@ -1062,8 +1056,6 @@ y 4
 end
 arch celestial_door_wood1
 slaying incuna_docks
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 x 7
 y 4

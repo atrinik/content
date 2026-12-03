@@ -359,8 +359,6 @@ connected 101
 pass_thru 0
 x 4
 y 10
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch magic_mouth
@@ -404,8 +402,6 @@ endmsg
 slaying underground_city_force1
 x 4
 y 12
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch check_inv

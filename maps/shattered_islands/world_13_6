@@ -773,8 +773,6 @@ arch celestial_door1_locked
 direction 3
 x 4
 y 6
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_ostone12
@@ -785,8 +783,6 @@ arch celestial_door1_locked
 direction 5
 x 4
 y 7
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_ostone12
@@ -937,8 +933,6 @@ endmsg
 slaying morliana_research_center
 x 5
 y 4
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch floor_ostone12
@@ -1121,8 +1115,6 @@ direction 7
 slaying morliana_research_center
 x 6
 y 4
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch floor_ostone12
@@ -1444,8 +1436,6 @@ end
 arch celestial_door_bar1
 direction 7
 x 8
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000005
 end
 arch floor_ostone12
@@ -1531,8 +1521,6 @@ end
 arch celestial_door_wood1
 x 8
 y 9
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000006
 end
 arch floor_sand_d2
@@ -1716,8 +1704,6 @@ arch celestial_door_wood1
 direction 7
 x 9
 y 9
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000007
 end
 arch floor_sand_d4
@@ -2430,8 +2416,6 @@ end
 arch celestial_door_wood1
 x 13
 y 9
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000008
 end
 arch floor_sand_d1
@@ -2608,8 +2592,6 @@ arch celestial_door_wood1
 direction 7
 x 14
 y 9
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000009
 end
 arch floor_sand_d4
@@ -2957,8 +2939,6 @@ arch celestial_door1_locked
 direction 3
 x 16
 y 6
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 000000000000000a
 end
 arch floor_ostone12
@@ -2969,8 +2949,6 @@ arch celestial_door1_locked
 direction 5
 x 16
 y 7
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 000000000000000b
 end
 arch floor_ostone12

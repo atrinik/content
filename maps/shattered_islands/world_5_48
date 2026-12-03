@@ -236,8 +236,6 @@ arch celestial_door_wood2
 direction 3
 x 1
 y 13
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_wood2
@@ -616,8 +614,6 @@ The door is locked tight.
 endmsg
 x 3
 y 20
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_fs_grey1b
@@ -780,8 +776,6 @@ endmsg
 direction 7
 x 4
 y 20
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch floor_fs_grey1b
@@ -916,8 +910,6 @@ arch celestial_door_wood2
 direction 3
 x 5
 y 13
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch floor_wood2
@@ -1635,8 +1627,6 @@ arch celestial_curtain1
 direction 5
 x 9
 y 18
-celestial_transmission_closed glass
-celestial_transmission_open open
 celestial_aperture_id 0000000000000005
 end
 arch floor_grey5
@@ -1680,8 +1670,6 @@ end
 arch celestial_door_wood1
 x 9
 y 23
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000006
 end
 arch grassd_3
@@ -1809,8 +1797,6 @@ end
 arch celestial_curtain1
 x 10
 y 18
-celestial_transmission_closed glass
-celestial_transmission_open open
 celestial_aperture_id 0000000000000007
 end
 arch floor_grey5
@@ -1837,8 +1823,6 @@ arch celestial_door_wood1
 direction 7
 x 10
 y 23
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000008
 end
 arch grassd_4
@@ -3859,8 +3843,6 @@ endmsg
 slaying asteria_evidence
 x 23
 y 18
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000009
 end
 arch floor_wood2_l1

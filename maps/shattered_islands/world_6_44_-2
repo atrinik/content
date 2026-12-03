@@ -661,8 +661,6 @@ direction 3
 connected 101
 x 10
 y 15
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch water_lt3
@@ -674,8 +672,6 @@ direction 3
 connected 101
 x 10
 y 16
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch water_lt4
@@ -687,8 +683,6 @@ direction 3
 connected 101
 x 10
 y 17
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch water_lt
@@ -700,8 +694,6 @@ direction 3
 connected 101
 x 10
 y 18
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch floor_sand_d4
@@ -1392,8 +1384,6 @@ endmsg
 slaying asteria_dungeon_key2
 x 17
 y 5
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000005
 end
 arch check_inv
@@ -1542,8 +1532,6 @@ end
 arch celestial_door1_locked
 x 18
 y 11
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000006
 end
 arch magic_mouth

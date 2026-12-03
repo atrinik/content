@@ -108,8 +108,6 @@ end
 arch celestial_door1_locked
 direction 5
 y 10
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch grassd_6

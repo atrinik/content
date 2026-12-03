@@ -1375,8 +1375,6 @@ end
 arch celestial_door1_locked
 x 9
 y 9
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch grassd_8
@@ -1677,8 +1675,6 @@ arch celestial_grate_open
 connected 101
 x 11
 y 8
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_sand_d2
@@ -1827,8 +1823,6 @@ arch celestial_grate_open
 connected 101
 x 12
 y 8
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch floor_sand_d3
@@ -1971,8 +1965,6 @@ arch celestial_grate_open
 connected 101
 x 13
 y 8
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch floor_sand_d3
@@ -2290,8 +2282,6 @@ end
 arch celestial_door1_locked
 x 15
 y 9
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000005
 end
 arch floor_sand_d4

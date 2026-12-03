@@ -3057,8 +3057,6 @@ direction 3
 sub_layer 1
 x 14
 y 18
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_red1
@@ -3077,8 +3075,6 @@ direction 5
 sub_layer 1
 x 14
 y 19
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_red1

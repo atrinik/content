@@ -1174,8 +1174,6 @@ end
 arch celestial_door1_locked
 x 6
 y 23
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch magic_mouth
@@ -1346,8 +1344,6 @@ arch celestial_door1_locked
 direction 7
 x 7
 y 23
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch magic_mouth
@@ -2151,8 +2147,6 @@ end
 arch celestial_door1_locked
 x 13
 y 23
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch magic_mouth
@@ -2187,8 +2181,6 @@ direction 3
 connected 101
 x 14
 y 2
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch floor_black1b
@@ -2200,8 +2192,6 @@ direction 3
 connected 101
 x 14
 y 3
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000005
 end
 arch floor_black1b
@@ -2316,8 +2306,6 @@ arch celestial_door1_locked
 direction 7
 x 14
 y 23
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000006
 end
 arch magic_mouth

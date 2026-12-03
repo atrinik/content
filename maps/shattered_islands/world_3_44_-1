@@ -249,8 +249,6 @@ arch celestial_gate1_locked
 slaying locked
 x 6
 y 20
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_fs_grey1d
@@ -762,8 +760,6 @@ arch celestial_gate1_locked
 slaying locked
 x 12
 y 20
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_fs_grey1a
@@ -852,8 +848,6 @@ direction 7
 slaying locked
 x 13
 y 20
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch floor_fs_grey1d

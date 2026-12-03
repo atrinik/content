@@ -281,8 +281,6 @@ end
 arch celestial_door_wood2
 x 3
 y 16
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch magic_mouth
@@ -1292,8 +1290,6 @@ end
 arch celestial_door_wood2
 x 23
 y 16
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_wood2_l1

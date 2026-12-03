@@ -328,8 +328,6 @@ direction 3
 cursed 1
 x 2
 y 9
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_flagm2
@@ -341,8 +339,6 @@ direction 5
 cursed 1
 x 2
 y 10
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_flagm3
@@ -362,8 +358,6 @@ direction 3
 cursed 1
 x 2
 y 12
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch floor_flagm4
@@ -379,8 +373,6 @@ direction 5
 cursed 1
 x 2
 y 13
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch floor_flagm4
@@ -1213,8 +1205,6 @@ arch celestial_door1_locked
 cursed 1
 x 9
 y 2
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000005
 end
 arch floor_flagm4
@@ -1301,8 +1291,6 @@ arch celestial_door1_locked
 cursed 1
 x 9
 y 21
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000006
 end
 arch floor_flagm4
@@ -1337,8 +1325,6 @@ direction 7
 cursed 1
 x 10
 y 2
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000007
 end
 arch floor_flagm4
@@ -1422,8 +1408,6 @@ direction 7
 cursed 1
 x 10
 y 21
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000008
 end
 arch floor_flagm4
@@ -1559,8 +1543,6 @@ arch celestial_door1_locked
 cursed 1
 x 12
 y 2
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000009
 end
 arch floor_flagm3
@@ -1643,8 +1625,6 @@ arch celestial_door1_locked
 cursed 1
 x 12
 y 21
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 000000000000000a
 end
 arch floor_flagm3
@@ -1682,8 +1662,6 @@ direction 7
 cursed 1
 x 13
 y 2
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 000000000000000b
 end
 arch floor_flagm3
@@ -1771,8 +1749,6 @@ direction 7
 cursed 1
 x 13
 y 21
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 000000000000000c
 end
 arch floor_flagm4
@@ -2689,8 +2665,6 @@ direction 3
 cursed 1
 x 21
 y 9
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 000000000000000d
 end
 arch floor_flagm4
@@ -2702,8 +2676,6 @@ direction 5
 cursed 1
 x 21
 y 10
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 000000000000000e
 end
 arch floor_flagm3
@@ -2723,8 +2695,6 @@ direction 3
 cursed 1
 x 21
 y 12
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 000000000000000f
 end
 arch floor_flagm4
@@ -2740,8 +2710,6 @@ direction 5
 cursed 1
 x 21
 y 13
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000010
 end
 arch floor_flagm1

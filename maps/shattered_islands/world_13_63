@@ -94,8 +94,6 @@ y 15
 end
 arch celestial_door_wood2
 y 15
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_flagm4
@@ -585,8 +583,6 @@ end
 arch celestial_door_wood2
 x 4
 y 15
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_flagm1
@@ -736,8 +732,6 @@ arch celestial_door_wood2
 direction 7
 x 5
 y 14
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch floor_marble2c
@@ -1693,8 +1687,6 @@ end
 arch celestial_door_wood2
 x 12
 y 10
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch floor_marble1c

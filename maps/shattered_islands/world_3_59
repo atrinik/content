@@ -1760,8 +1760,6 @@ slaying no_entry
 direction 3
 x 12
 y 13
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_flagm2
@@ -1797,8 +1795,6 @@ slaying no_entry
 direction 3
 x 12
 y 16
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_flagm1
@@ -1839,8 +1835,6 @@ slaying no_entry
 direction 3
 x 12
 y 19
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch floor_flagm2
@@ -1863,8 +1857,6 @@ slaying no_entry
 direction 3
 x 12
 y 21
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch floor_flagm3
@@ -2088,8 +2080,6 @@ arch celestial_door1_locked
 direction 3
 x 14
 y 12
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000005
 end
 arch floor_flagm1
@@ -2624,8 +2614,6 @@ arch celestial_door1_locked
 direction 3
 x 17
 y 16
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000006
 end
 arch floor_flagm4
@@ -2910,8 +2898,6 @@ end
 arch celestial_door1_locked
 x 19
 y 13
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000007
 end
 arch floor_flagm1
@@ -2937,8 +2923,6 @@ end
 arch celestial_door1_locked
 x 19
 y 18
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000008
 end
 arch floor_flagm4
@@ -3217,8 +3201,6 @@ arch celestial_door1_locked
 direction 3
 x 21
 y 16
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000009
 end
 arch floor_flagm1

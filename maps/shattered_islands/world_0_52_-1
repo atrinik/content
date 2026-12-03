@@ -144,8 +144,6 @@ direction 5
 slaying cent_school_librarian
 x 2
 y 4
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_wood2_l1
@@ -791,8 +789,6 @@ direction 3
 cursed 1
 x 7
 y 4
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_wood2_l1
@@ -804,8 +800,6 @@ direction 5
 cursed 1
 x 7
 y 5
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch floor_wood2_l1

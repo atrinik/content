@@ -2355,8 +2355,6 @@ end
 arch celestial_door_wood2
 x 13
 y 19
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_wood1b
@@ -2462,8 +2460,6 @@ direction 3
 slaying no_entry
 x 14
 y 9
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_wood1b
@@ -3437,8 +3433,6 @@ direction 3
 cursed 1
 x 19
 y 22
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch floor_wood1b
@@ -3450,8 +3444,6 @@ direction 5
 cursed 1
 x 19
 y 23
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch snow1

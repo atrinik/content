@@ -3191,56 +3191,56 @@
       "rationale": "Rendered Glacial Hollow in the issue65_0044 batch; neutral map-local fill preserves the interior ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "1040e5525eaf57821a30da6ef4c41c1d9119793dce6c86dcb05be2917d8ea7b7"
+      "semantic_sha256": "e600d806eab4e9eacfdfed215e4b12f4cd2c925dc3d577f7e265ef3d01b6ab6d"
     },
     "maps/shattered_islands/world_-4_56_-2": {
       "uncolored_disposition": "neutral",
       "rationale": "Rendered Glacial Hollow in the issue65_0045 batch; neutral map-local fill preserves the interior ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "cba616556131bf0375fef2d90c70b6f173daebf600a4859a06350f8b3736fa3b"
+      "semantic_sha256": "cc95738d13232063acd4c234153b15f8efc839feab39f02e7d04e5566e3a0206"
     },
     "maps/shattered_islands/world_-4_57_-1": {
       "uncolored_disposition": "neutral",
       "rationale": "Rendered Glacial Hollow in the issue65_0046 batch; neutral map-local fill preserves the interior ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "004ae1d49e5f68ca5e9efed9edf36006fcb581a55269463d897e749d3386e895"
+      "semantic_sha256": "fb733380c72151ec3ec8f6c49765c55f94c694aa9aba9a45850dc9a47850960d"
     },
     "maps/shattered_islands/world_-4_58_-1": {
       "uncolored_disposition": "neutral",
       "rationale": "Rendered Glacial Hollow in the issue65_0047 batch; neutral map-local fill preserves the interior ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "78ceef86aa48f7dd0b82510a5718b1576c5c3cd95e9d3b6b58b478c45461f4d7"
+      "semantic_sha256": "996551337276daf87cf2ac67f34de025734705271afe202b3c6f1d4904af2121"
     },
     "maps/shattered_islands/world_-5_56_-1": {
       "uncolored_disposition": "neutral",
       "rationale": "Rendered Glacial Hollow in the issue65_0048 batch; neutral map-local fill preserves the interior ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "559b45fe5355fa465ae36f25d425ea91d01d3e609d20c46648fdbdd81bd5b078"
+      "semantic_sha256": "f5a8dacd280e72d3925f79d4dab884436e587456bdaa0043223bce2c917b852f"
     },
     "maps/shattered_islands/world_-5_56_-2": {
       "uncolored_disposition": "neutral",
       "rationale": "Rendered Glacial Hollow in the issue65_0049 batch; neutral map-local fill preserves the interior ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "ca5e52f4275742e14abb94988edd1a5654ae4e72a6bd1076ba8d2b917af7e56e"
+      "semantic_sha256": "f2c9e65f644e4924e1d63dc73cf8a85c14dbd71d73a81cff9c9b7bab81bbcfb9"
     },
     "maps/shattered_islands/world_-5_57_-1": {
       "uncolored_disposition": "neutral",
       "rationale": "Rendered Glacial Hollow in the issue65_0050 batch; neutral map-local fill preserves the interior ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "c790d9327654e5ab2a81ed358afd8c9cef241dd4e4221c394b5f17cf2a0fd4a0"
+      "semantic_sha256": "f77b9ab0a31c22818c59d30fc122df8e66d4e7c0d417ecfee24b53e9950ca3fa"
     },
     "maps/shattered_islands/world_-5_58_-1": {
       "uncolored_disposition": "neutral",
       "rationale": "Rendered Glacial Hollow in the issue65_0051 batch; neutral map-local fill preserves the interior ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "fdb376cb4189536777301564f9c49eb48a78ab66d21e9736635d19d8db2c5a4d"
+      "semantic_sha256": "aa0a8ea51b14d45e300540adff42054298d6b9d5f4085dc01807a997c76d3e39"
     },
     "maps/shattered_islands/world_-5_76": {
       "uncolored_disposition": "neutral",
@@ -3260,21 +3260,21 @@
       "rationale": "Rendered Glacial Hollow in the issue65_0053 batch; neutral map-local fill preserves the interior ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "0529d261a9099191f54e9913a98801e82b7570b534f348b8ae9e630569f5ab45"
+      "semantic_sha256": "d124fea8c7b768e36e860b116ab386aa1dad9c1183864d00ba1e7803579196f4"
     },
     "maps/shattered_islands/world_-6_57_-1": {
       "uncolored_disposition": "neutral",
       "rationale": "Rendered Glacial Hollow in the issue65_0054 batch; neutral map-local fill preserves the interior ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "a390ea273becf260ae2432d0e5a006b6a0f144fc9b3e95c725836cb2687bff4a"
+      "semantic_sha256": "b318da741e349ba2e67887d93576642e155fa822cc90b1663fa489e46c288e60"
     },
     "maps/shattered_islands/world_-6_58_-1": {
       "uncolored_disposition": "neutral",
       "rationale": "Rendered Glacial Hollow in the issue65_0055 batch; neutral map-local fill preserves the interior ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "b3547a0b32e40e10f353552594b53f0b9fb400bd228349eecd56b8be20934788"
+      "semantic_sha256": "29dc4561f760b1629b1f6130ac76b812bf1ed0ff8466b54a0795d2887f740f78"
     },
     "maps/shattered_islands/world_-6_79": {
       "uncolored_disposition": "neutral",
@@ -3290,7 +3290,7 @@
       "rationale": "Rendered Muddy Pit in the issue65_0057 batch; neutral map-local fill preserves the interior ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "958cd08e2d03589d33ae8e377ee9fd0e5d5ef3187a19fc35f862ad38f77d3f0a"
+      "semantic_sha256": "6160c831c7c396a379502aef94cc7e7856831f14c3461980a278155f4a9f2713"
     },
     "maps/shattered_islands/world_-7_76": {
       "uncolored_disposition": "neutral",

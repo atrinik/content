@@ -18,231 +18,180 @@ tile_path_8 /shattered_islands/world_-9_50
 celestial_boundary_8 discontinuous
 region firos_woods
 end
-arch grassd_3
+arch water_lt3
 end
-arch grassd_4
+arch water_lt4
 y 1
 end
-arch tree_big3
-y 1
-end
-arch grassd_3
+arch water_lt4
 y 2
 end
-arch grassd_3
+arch water_lt4
 y 3
 end
-arch plant9
-y 3
-end
-arch grassd_2
+arch water_lt4
 y 4
 end
-arch grassd_5
+arch water_lt3
 y 5
 end
-arch grassd_5
+arch water_lt3
 y 6
 end
-arch grassd_2
+arch water_lt
 y 7
 end
-arch grassd_2
+arch water_lt
 y 8
 end
-arch grassd_3
+arch water_lt
 y 9
 end
-arch grassd_8
+arch water_lt2
 y 10
 end
-arch plant13
-y 10
-end
-arch grassd_1
+arch water_lt
 y 11
 end
-arch grassd_8
+arch water_lt4
 y 12
 end
-arch grassd_5
+arch water_lt
 y 13
 end
-arch grassd_1
+arch water_lt
 y 14
 end
-arch grassd_7
+arch water_lt
 y 15
 end
-arch grassd_8
+arch water_lt4
 y 16
 end
-arch grassd_6
+arch water_lt
 y 17
 end
-arch grassd_6
+arch water_lt2
 y 18
 end
-arch grassd_4
+arch water_lt
 y 19
 end
-arch grassd_3
+arch water_lt2
 y 20
 end
-arch tree_big4b
-y 20
-end
-arch grassd_2
+arch water_lt
 y 21
 end
-arch tree_big2
-y 21
-end
-arch grassd_2
+arch water_lt2
 y 22
 end
-arch grassd_4
+arch water_lt3
 y 23
 end
-arch grassd_5
+arch grassd_m11
+y 23
+end
+arch water_lt3
 x 1
 end
-arch reed_sm11
-x 1
-end
-arch grassd_1
-x 1
-y 1
-end
-arch reed_sm11
+arch water_lt
 x 1
 y 1
 end
-arch grassd_7
+arch water_lt
 x 1
 y 2
 end
-arch reed_sm11
-x 1
-y 2
-end
-arch grassd_2
+arch water_lt3
 x 1
 y 3
 end
-arch reed_sm11
-x 1
-y 3
-end
-arch grassd_7
+arch water_lt
 x 1
 y 4
 end
-arch reed_sm11
-x 1
-y 4
-end
-arch grassd_5
+arch water_lt
 x 1
 y 5
 end
-arch reed_sm11
-x 1
-y 5
-end
-arch grassd_2
+arch water_lt2
 x 1
 y 6
 end
-arch reed_sm11
-x 1
-y 6
-end
-arch grassd_8
+arch water_lt4
 x 1
 y 7
 end
-arch reed_sm11
-x 1
-y 7
-end
-arch grassd_2
+arch water_lt3
 x 1
 y 8
 end
-arch plant1
-x 1
-y 8
-end
-arch grassd_1
+arch water_lt
 x 1
 y 9
 end
-arch grassd_7
+arch water_lt
 x 1
 y 10
 end
-arch grassd_1
+arch water_lt
 x 1
 y 11
 end
-arch grassd_4
+arch water_lt3
 x 1
 y 12
 end
-arch grassd_4
+arch water_lt
 x 1
 y 13
 end
-arch grassd_8
+arch water_lt
 x 1
 y 14
 end
-arch grassd_3
+arch water_lt2
 x 1
 y 15
 end
-arch grassd_3
+arch water_lt4
 x 1
 y 16
 end
-arch grassd_4
+arch water_lt
 x 1
 y 17
 end
-arch plant_flower6
-x 1
-y 17
-end
-arch grassd_3
+arch water_lt
 x 1
 y 18
 end
-arch tree_big2
-x 1
-y 18
-end
-arch grassd_3
+arch water_lt4
 x 1
 y 19
 end
-arch grassd_3
+arch water_lt2
 x 1
 y 20
 end
-arch plant_flower5
-x 1
-y 20
-end
-arch grassd_1
+arch water_lt4
 x 1
 y 21
 end
-arch grassd_7
+arch water_lt3
 x 1
 y 22
 end
-arch grassd_2
+arch grassd_m11
+x 1
+y 22
+end
+arch water_lt3
+x 1
+y 23
+end
+arch grassd_m5
 x 1
 y 23
 end
@@ -308,107 +257,91 @@ arch grassd_m3
 x 2
 y 7
 end
-arch grassd_1
+arch water_lt2
 x 2
 y 8
 end
-arch reed_sm4
-x 2
-y 8
-end
-arch grassd_2
+arch water_lt
 x 2
 y 9
 end
-arch reed_sm11
-x 2
-y 9
-end
-arch grassd_3
+arch water_lt2
 x 2
 y 10
 end
-arch plant_flower6
-x 2
-y 10
-end
-arch grassd_8
+arch water_lt2
 x 2
 y 11
 end
-arch tree_big2
-x 2
-y 11
-end
-arch grassd_4
+arch water_lt2
 x 2
 y 12
 end
-arch grassd_8
+arch water_lt
 x 2
 y 13
 end
-arch plant5
-x 2
-y 13
-end
-arch grassd_2
+arch water_lt
 x 2
 y 14
 end
-arch grassd_4
+arch water_lt2
 x 2
 y 15
 end
-arch grassd_8
+arch water_lt
 x 2
 y 16
 end
-arch plant_flower6
+arch grassd_m11
 x 2
 y 16
 end
-arch grassd_2
+arch water_lt4
 x 2
 y 17
 end
-arch grassd_7
+arch grassd_m8
+x 2
+y 17
+end
+arch water_lt2
 x 2
 y 18
 end
-arch plant1
+arch grassd_m8
 x 2
 y 18
 end
-arch grassd_4
+arch water_lt3
 x 2
 y 19
 end
-arch plant_mushroom2
+arch grassd_m8
 x 2
 y 19
 end
-arch grassd_5
+arch water_lt4
 x 2
 y 20
 end
-arch plant_flower7
+arch grassd_m8
 x 2
 y 20
 end
-arch grassd_7
+arch water_lt3
 x 2
 y 21
 end
-arch plant1
+arch grassd_m8
 x 2
 y 21
 end
-arch grassd_8
+arch water_lt2
 x 2
 y 22
 end
-arch plant16
+arch grassd_m5
 x 2
 y 22
 end
@@ -467,51 +400,47 @@ arch grassd_m3
 x 3
 y 9
 end
-arch grassd_2
+arch water_lt4
 x 3
 y 10
 end
-arch reed_sm4
-x 3
-y 10
-end
-arch grassd_2
+arch water_lt
 x 3
 y 11
 end
-arch reed_sm11
-x 3
-y 11
-end
-arch grassd_3
+arch water_lt3
 x 3
 y 12
 end
-arch grassd_2
+arch water_lt3
 x 3
 y 13
 end
-arch grassd_8
+arch grassd_m11
+x 3
+y 13
+end
+arch water_lt2
 x 3
 y 14
 end
-arch tree_big2
+arch grassd_m8
 x 3
 y 14
 end
-arch grassd_2
+arch water_lt4
 x 3
 y 15
 end
-arch plant_flower2
+arch grassd_m8
 x 3
 y 15
 end
-arch grassd_3
+arch water_lt2
 x 3
 y 16
 end
-arch plant16
+arch grassd_m5
 x 3
 y 16
 end
@@ -618,19 +547,15 @@ arch grassd_m3
 x 4
 y 11
 end
-arch grassd_7
+arch water_lt2
 x 4
 y 12
 end
-arch reed_sm4
-x 4
-y 12
-end
-arch grassd_4
+arch water_lt3
 x 4
 y 13
 end
-arch reed_sm11
+arch grassd_m7
 x 4
 y 13
 end

@@ -315,8 +315,6 @@ maxhp 10
 connected 300
 x 1
 y 19
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_cave2
@@ -479,8 +477,6 @@ maxhp 10
 connected 300
 x 2
 y 19
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_cave5
@@ -680,8 +676,6 @@ maxhp 10
 connected 301
 x 3
 y 20
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch floor_cave5
@@ -694,8 +688,6 @@ maxhp 10
 connected 301
 x 3
 y 21
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch floor_cave5
@@ -3011,8 +3003,6 @@ slaying brynknot_sewers2
 sp 2
 x 21
 y 22
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000005
 end
 arch check_inv

@@ -933,8 +933,6 @@ arch celestial_gate_closed
 connected 101
 x 8
 y 13
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch magic_mirror
@@ -1098,8 +1096,6 @@ arch celestial_gate_closed
 connected 101
 x 9
 y 13
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch magic_mirror

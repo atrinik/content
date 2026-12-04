@@ -77,8 +77,6 @@ arch celestial_grate_open
 connected 111
 layer 4
 x 1
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch creator
@@ -306,8 +304,6 @@ arch celestial_grate_open
 connected 112
 layer 4
 x 2
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch button
@@ -481,8 +477,6 @@ arch celestial_grate_open
 connected 113
 layer 4
 x 3
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch button
@@ -669,8 +663,6 @@ arch celestial_grate_open
 connected 114
 layer 4
 x 4
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch button
@@ -770,8 +762,6 @@ direction 3
 connected 101
 x 4
 y 11
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000005
 end
 arch bridge_wood_EW.101
@@ -784,8 +774,6 @@ direction 3
 connected 101
 x 4
 y 12
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000006
 end
 arch bridge_wood_EW.101
@@ -798,8 +786,6 @@ direction 3
 connected 101
 x 4
 y 13
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000007
 end
 arch bridge_wood_EW.101
@@ -812,8 +798,6 @@ direction 3
 connected 101
 x 4
 y 14
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000008
 end
 arch water_lt3
@@ -947,8 +931,6 @@ arch celestial_grate_open
 connected 115
 layer 4
 x 5
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000009
 end
 arch button
@@ -1216,8 +1198,6 @@ arch celestial_grate_open
 connected 116
 layer 4
 x 6
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 000000000000000a
 end
 arch button
@@ -1486,8 +1466,6 @@ arch celestial_grate_open
 connected 117
 layer 4
 x 7
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 000000000000000b
 end
 arch button
@@ -1813,8 +1791,6 @@ arch celestial_grate_open
 connected 118
 layer 4
 x 8
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 000000000000000c
 end
 arch button
@@ -2397,8 +2373,6 @@ direction 3
 connected 101
 x 10
 y 11
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 000000000000000d
 end
 arch magic_mouth
@@ -2421,8 +2395,6 @@ direction 3
 connected 101
 x 10
 y 12
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 000000000000000e
 end
 arch magic_mouth
@@ -2445,8 +2417,6 @@ direction 3
 connected 101
 x 10
 y 13
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 000000000000000f
 end
 arch magic_mouth
@@ -2469,8 +2439,6 @@ direction 3
 connected 101
 x 10
 y 14
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000010
 end
 arch magic_mouth
@@ -2615,8 +2583,6 @@ direction 3
 connected 101
 layer 4
 x 11
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000011
 end
 arch boulder
@@ -2792,8 +2758,6 @@ arch celestial_grate_closed
 connected 101
 layer 4
 x 12
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000012
 end
 arch button
@@ -3940,8 +3904,6 @@ The door appears to be blocked by something...
 endmsg
 x 19
 y 4
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000013
 end
 arch floor_sand_d1
@@ -4068,8 +4030,6 @@ endmsg
 direction 7
 x 20
 y 4
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000014
 end
 arch floor_sand_d3
@@ -4548,8 +4508,6 @@ endmsg
 slaying no_entry
 x 23
 y 5
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000015
 end
 arch floor_sand_d2

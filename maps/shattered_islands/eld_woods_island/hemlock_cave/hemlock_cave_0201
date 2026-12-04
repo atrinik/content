@@ -443,8 +443,6 @@ end
 arch celestial_door1_locked
 x 4
 y 4
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_earth1b
@@ -582,8 +580,6 @@ arch celestial_door1_locked
 direction 7
 x 5
 y 4
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_earth1d
@@ -1041,8 +1037,6 @@ arch celestial_door1_locked
 direction 3
 x 8
 y 19
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch floor_earth1b
@@ -1053,8 +1047,6 @@ arch celestial_door1_locked
 direction 5
 x 8
 y 20
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch floor_earth1a
@@ -1197,8 +1189,6 @@ arch celestial_door1_locked
 direction 3
 x 10
 y 8
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000005
 end
 arch floor_earth1b
@@ -1209,8 +1199,6 @@ arch celestial_door1_locked
 direction 5
 x 10
 y 9
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000006
 end
 arch floor_earth1e
@@ -1438,8 +1426,6 @@ arch celestial_door1_locked
 direction 3
 x 13
 y 8
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000007
 end
 arch floor_earth1a
@@ -1450,8 +1436,6 @@ arch celestial_door1_locked
 direction 5
 x 13
 y 9
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000008
 end
 arch floor_earth1a
@@ -1984,8 +1968,6 @@ arch celestial_door1_locked
 direction 3
 x 17
 y 13
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000009
 end
 arch floor_earth1b
@@ -1996,8 +1978,6 @@ arch celestial_door1_locked
 direction 5
 x 17
 y 14
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 000000000000000a
 end
 arch floor_earth1c

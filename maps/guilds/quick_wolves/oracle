@@ -211,8 +211,6 @@ end
 arch celestial_gate1_locked
 x 2
 y 4
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_wood2_l2
@@ -618,8 +616,6 @@ arch celestial_door1_locked
 cursed 1
 x 7
 y 4
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_wood2_l1
@@ -693,8 +689,6 @@ cursed 1
 direction 7
 x 8
 y 4
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch floor_wood2_l2

@@ -1122,8 +1122,6 @@ direction 5
 slaying rockforge_museum
 x 8
 y 14
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch check_inv

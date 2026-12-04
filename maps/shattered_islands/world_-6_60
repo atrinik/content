@@ -450,15 +450,15 @@ arch floor_earth1d
 x 2
 y 20
 end
-arch floor_earth1b
+arch water_lt
 x 2
 y 21
 end
-arch floor_earth1a
+arch water_lt2
 x 2
 y 22
 end
-arch floor_earth1a
+arch water_lt4
 x 2
 y 23
 end
@@ -585,15 +585,15 @@ arch floor_earth1a
 x 3
 y 20
 end
-arch floor_earth1a
+arch water_lt2
 x 3
 y 21
 end
-arch floor_earth1a
+arch water_lt4
 x 3
 y 22
 end
-arch floor_earth1d
+arch water_lt4
 x 3
 y 23
 end
@@ -719,15 +719,11 @@ arch floor_earth1a
 x 4
 y 21
 end
-arch floor_earth1c
+arch water_lt
 x 4
 y 22
 end
-arch stone4
-x 4
-y 22
-end
-arch floor_earth1e
+arch water_lt2
 x 4
 y 23
 end
@@ -859,11 +855,11 @@ arch floor_earth1a
 x 5
 y 21
 end
-arch floor_earth1a
+arch water_lt2
 x 5
 y 22
 end
-arch floor_earth1e
+arch water_lt2
 x 5
 y 23
 end
@@ -1003,11 +999,11 @@ arch small_stones
 x 6
 y 21
 end
-arch floor_earth1c
+arch water_lt3
 x 6
 y 22
 end
-arch floor_earth1a
+arch water_lt
 x 6
 y 23
 end
@@ -1143,11 +1139,11 @@ arch floor_earth1e
 x 7
 y 21
 end
-arch floor_earth1a
+arch water_lt4
 x 7
 y 22
 end
-arch floor_earth1e
+arch water_lt
 x 7
 y 23
 end
@@ -1283,11 +1279,11 @@ arch tree32
 x 8
 y 21
 end
-arch floor_earth1e
+arch water_lt4
 x 8
 y 22
 end
-arch floor_earth1c
+arch water_lt4
 x 8
 y 23
 end
@@ -1399,23 +1395,15 @@ arch floor_earth1a
 x 9
 y 20
 end
-arch floor_earth1c
+arch water_lt3
 x 9
 y 21
 end
-arch tree44
-x 9
-y 21
-end
-arch floor_earth1a
+arch water_lt
 x 9
 y 22
 end
-arch stone5
-x 9
-y 22
-end
-arch floor_earth1a
+arch water_lt
 x 9
 y 23
 end
@@ -1523,19 +1511,15 @@ arch floor_earth1a
 x 10
 y 20
 end
-arch floor_earth1e
+arch water_lt
 x 10
 y 21
 end
-arch floor_earth1c
+arch water_lt4
 x 10
 y 22
 end
-arch tree45
-x 10
-y 22
-end
-arch floor_earth1a
+arch water_lt3
 x 10
 y 23
 end
@@ -1635,19 +1619,19 @@ arch grassd_m10
 x 11
 y 19
 end
-arch floor_earth1a
+arch water_lt4
 x 11
 y 20
 end
-arch floor_earth1e
+arch water_lt2
 x 11
 y 21
 end
-arch floor_earth1c
+arch water_lt
 x 11
 y 22
 end
-arch floor_earth1a
+arch water_lt2
 x 11
 y 23
 end
@@ -1755,19 +1739,19 @@ arch grassd_m10
 x 12
 y 19
 end
-arch floor_earth1a
+arch water_lt
 x 12
 y 20
 end
-arch floor_earth1e
+arch water_lt3
 x 12
 y 21
 end
-arch floor_earth1e
+arch water_lt4
 x 12
 y 22
 end
-arch floor_earth1a
+arch water_lt2
 x 12
 y 23
 end
@@ -1871,19 +1855,19 @@ arch grassd_m13
 x 13
 y 19
 end
-arch floor_earth1b
+arch water_lt3
 x 13
 y 20
 end
-arch floor_earth1a
+arch water_lt
 x 13
 y 21
 end
-arch floor_earth1c
+arch water_lt
 x 13
 y 22
 end
-arch floor_earth1a
+arch water_lt3
 x 13
 y 23
 end
@@ -2011,19 +1995,19 @@ arch floor_earth1a
 x 14
 y 19
 end
-arch floor_earth1e
+arch water_lt2
 x 14
 y 20
 end
-arch floor_earth1b
+arch water_lt
 x 14
 y 21
 end
-arch floor_earth1d
+arch water_lt4
 x 14
 y 22
 end
-arch floor_earth1a
+arch water_lt
 x 14
 y 23
 end
@@ -2139,15 +2123,15 @@ arch stone1
 x 15
 y 20
 end
-arch floor_earth1a
+arch water_lt4
 x 15
 y 21
 end
-arch floor_earth1a
+arch water_lt2
 x 15
 y 22
 end
-arch floor_earth1d
+arch water_lt4
 x 15
 y 23
 end
@@ -2247,15 +2231,15 @@ arch floor_earth1a
 x 16
 y 20
 end
-arch floor_earth1c
+arch water_lt2
 x 16
 y 21
 end
-arch floor_earth1e
+arch water_lt2
 x 16
 y 22
 end
-arch floor_earth1b
+arch water_lt2
 x 16
 y 23
 end
@@ -2335,15 +2319,11 @@ arch floor_earth1b
 x 17
 y 21
 end
-arch floor_earth1e
+arch water_lt3
 x 17
 y 22
 end
-arch stone4
-x 17
-y 22
-end
-arch floor_earth1d
+arch water_lt4
 x 17
 y 23
 end
@@ -2447,15 +2427,11 @@ arch floor_earth1c
 x 18
 y 21
 end
-arch floor_earth1e
+arch water_lt
 x 18
 y 22
 end
-arch floor_earth1e
-x 18
-y 23
-end
-arch stone1
+arch water_lt2
 x 18
 y 23
 end
@@ -2559,15 +2535,15 @@ arch floor_earth1c
 x 19
 y 20
 end
-arch floor_earth1e
+arch water_lt
 x 19
 y 21
 end
-arch floor_earth1a
+arch water_lt4
 x 19
 y 22
 end
-arch floor_earth1a
+arch water_lt2
 x 19
 y 23
 end
@@ -2663,27 +2639,23 @@ arch floor_earth1b
 x 20
 y 18
 end
-arch floor_earth1b
+arch water_lt4
 x 20
 y 19
 end
-arch floor_earth1d
+arch water_lt4
 x 20
 y 20
 end
-arch tree32
-x 20
-y 20
-end
-arch floor_earth1c
+arch water_lt4
 x 20
 y 21
 end
-arch floor_earth1c
+arch water_lt4
 x 20
 y 22
 end
-arch floor_earth1d
+arch water_lt4
 x 20
 y 23
 end
@@ -2719,19 +2691,19 @@ arch rock_big1
 x 21
 y 7
 end
-arch floor_earth1c
+arch water_lt2
 x 21
 y 8
 end
-arch floor_earth1b
+arch water_lt3
 x 21
 y 9
 end
-arch floor_earth1b
+arch water_lt2
 x 21
 y 10
 end
-arch floor_earth1e
+arch water_lt
 x 21
 y 11
 end
@@ -2763,27 +2735,27 @@ arch floor_earth1a
 x 21
 y 17
 end
-arch floor_earth1c
+arch water_lt3
 x 21
 y 18
 end
-arch floor_earth1e
+arch water_lt2
 x 21
 y 19
 end
-arch floor_earth1b
+arch water_lt4
 x 21
 y 20
 end
-arch floor_earth1e
+arch water_lt2
 x 21
 y 21
 end
-arch floor_earth1e
+arch water_lt3
 x 21
 y 22
 end
-arch floor_earth1a
+arch water_lt2
 x 21
 y 23
 end
@@ -2795,7 +2767,7 @@ arch rock_big1
 x 22
 y 4
 end
-arch floor_earth1a
+arch water_lt
 x 22
 y 5
 end
@@ -2807,75 +2779,71 @@ arch rock_big1
 x 22
 y 6
 end
-arch floor_earth1c
+arch water_lt3
 x 22
 y 7
 end
-arch floor_earth1e
+arch water_lt2
 x 22
 y 8
 end
-arch floor_earth1b
+arch water_lt3
 x 22
 y 9
 end
-arch floor_earth1a
+arch water_lt
 x 22
 y 10
 end
-arch floor_earth1b
+arch water_lt2
 x 22
 y 11
 end
-arch small_stones
-x 22
-y 11
-end
-arch floor_earth1a
+arch water_lt4
 x 22
 y 12
 end
-arch floor_earth1c
+arch water_lt4
 x 22
 y 13
 end
-arch floor_earth1a
+arch water_lt
 x 22
 y 14
 end
-arch floor_earth1a
+arch water_lt
 x 22
 y 15
 end
-arch floor_earth1e
+arch water_lt3
 x 22
 y 16
 end
-arch floor_earth1c
+arch water_lt2
 x 22
 y 17
 end
-arch floor_earth1a
+arch water_lt2
 x 22
 y 18
 end
-arch floor_earth1c
+arch water_lt2
 x 22
 y 19
 end
-arch floor_earth1a
+arch water_lt4
 x 22
 y 20
 end
-arch floor_earth1a
+arch water_lt4
 x 22
 y 21
 end
-arch floor_earth1e
+arch water_lt3
 x 22
 y 22
 end
-arch floor_earth1c
+arch water_lt4
 x 22
 y 23
 end
@@ -2887,11 +2855,11 @@ arch rock_big2
 x 23
 y 4
 end
-arch floor_earth1d
+arch water_lt
 x 23
 y 5
 end
-arch floor_earth1d
+arch water_lt3
 x 23
 y 6
 end
@@ -2903,87 +2871,67 @@ arch rock_big2
 x 23
 y 7
 end
-arch floor_earth1b
+arch water_lt3
 x 23
 y 8
 end
-arch floor_earth1c
+arch water_lt3
 x 23
 y 9
 end
-arch tree33
-x 23
-y 9
-end
-arch floor_earth1c
+arch water_lt4
 x 23
 y 10
 end
-arch floor_earth1c
+arch water_lt2
 x 23
 y 11
 end
-arch floor_earth1c
+arch water_lt4
 x 23
 y 12
 end
-arch floor_earth1d
+arch water_lt3
 x 23
 y 13
 end
-arch floor_earth1b
+arch water_lt
 x 23
 y 14
 end
-arch stone1
-x 23
-y 14
-end
-arch floor_earth1c
+arch water_lt2
 x 23
 y 15
 end
-arch tree33
-x 23
-y 15
-end
-arch floor_earth1d
+arch water_lt4
 x 23
 y 16
 end
-arch floor_earth1c
+arch water_lt2
 x 23
 y 17
 end
-arch floor_earth1e
+arch water_lt2
 x 23
 y 18
 end
-arch floor_earth1a
+arch water_lt4
 x 23
 y 19
 end
-arch stone2
-x 23
-y 19
-end
-arch floor_earth1a
+arch water_lt3
 x 23
 y 20
 end
-arch floor_earth1a
+arch water_lt4
 x 23
 y 21
 end
-arch floor_earth1c
+arch water_lt
 x 23
 y 22
 end
-arch floor_earth1e
-x 23
-y 23
-end
-arch tree35
+arch water_lt2
 x 23
 y 23
 end

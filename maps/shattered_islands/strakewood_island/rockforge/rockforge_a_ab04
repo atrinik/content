@@ -470,8 +470,6 @@ end
 arch celestial_curtain1
 x 2
 y 4
-celestial_transmission_closed glass
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_marble2c
@@ -836,8 +834,6 @@ arch celestial_curtain1
 direction 7
 x 4
 y 6
-celestial_transmission_closed glass
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_marble2b
@@ -941,8 +937,6 @@ arch celestial_curtain1
 direction 7
 x 4
 y 17
-celestial_transmission_closed glass
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch floor_marble2c
@@ -998,8 +992,6 @@ arch celestial_curtain1
 direction 7
 x 4
 y 23
-celestial_transmission_closed glass
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch floor_marble2a
@@ -1706,8 +1698,6 @@ arch celestial_door1_locked
 direction 3
 x 9
 y 3
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000005
 end
 arch floor_marble2a
@@ -1792,8 +1782,6 @@ arch celestial_door1_locked
 direction 3
 x 9
 y 12
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000006
 end
 arch floor_marble2b
@@ -1870,8 +1858,6 @@ arch celestial_door1_locked
 direction 3
 x 9
 y 20
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000007
 end
 arch floor_marble2b
@@ -2369,8 +2355,6 @@ arch celestial_door1_locked
 direction 3
 x 14
 y 4
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000008
 end
 arch floor_marble2a
@@ -2504,8 +2488,6 @@ arch celestial_door1_locked
 direction 3
 x 14
 y 19
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000009
 end
 arch floor_marble2c
@@ -2520,8 +2502,6 @@ arch celestial_door1_locked
 direction 5
 x 14
 y 20
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 000000000000000a
 end
 arch floor_marble2b
@@ -2991,8 +2971,6 @@ arch celestial_curtain1
 direction 3
 x 17
 y 8
-celestial_transmission_closed glass
-celestial_transmission_open open
 celestial_aperture_id 000000000000000b
 end
 arch floor_marble2b
@@ -3032,8 +3010,6 @@ arch celestial_curtain1
 direction 7
 x 17
 y 12
-celestial_transmission_closed glass
-celestial_transmission_open open
 celestial_aperture_id 000000000000000c
 end
 arch floor_marble2a
@@ -3110,8 +3086,6 @@ arch celestial_door_wood1
 direction 3
 x 17
 y 19
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 000000000000000d
 end
 arch floor_marble2c
@@ -3126,8 +3100,6 @@ arch celestial_door_wood1
 direction 5
 x 17
 y 20
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 000000000000000e
 end
 arch floor_marble2b
@@ -3342,8 +3314,6 @@ arch celestial_curtain1
 direction 3
 x 19
 y 2
-celestial_transmission_closed glass
-celestial_transmission_open open
 celestial_aperture_id 000000000000000f
 end
 arch floor_marble2b
@@ -3402,8 +3372,6 @@ arch celestial_door_wood2
 direction 7
 x 19
 y 12
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000010
 end
 arch floor_marble2a

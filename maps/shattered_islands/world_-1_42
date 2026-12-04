@@ -2058,8 +2058,6 @@ slaying no_entry
 cursed 1
 x 15
 y 12
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_rhomb
@@ -2073,8 +2071,6 @@ slaying no_entry
 cursed 1
 x 15
 y 13
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_rhomb
@@ -3126,8 +3122,6 @@ end
 arch celestial_door_wood1
 cursed 1
 x 22
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch floor_fs_grey1b
@@ -3305,8 +3299,6 @@ arch celestial_door_wood1
 direction 7
 cursed 1
 x 23
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch floor_fs_grey1b

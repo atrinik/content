@@ -1034,8 +1034,6 @@ arch celestial_door1_locked
 direction 3
 x 9
 y 1
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_marble2c
@@ -1120,8 +1118,6 @@ arch celestial_door1_locked
 direction 3
 x 9
 y 10
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_marble2c
@@ -1206,8 +1202,6 @@ arch celestial_door1_locked
 direction 3
 x 9
 y 19
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch floor_marble2c
@@ -1736,8 +1730,6 @@ arch celestial_door1_locked
 direction 3
 x 14
 y 5
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch floor_marble2b
@@ -1748,8 +1740,6 @@ arch celestial_door1_locked
 direction 5
 x 14
 y 6
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000005
 end
 arch floor_marble2b
@@ -1840,8 +1830,6 @@ arch celestial_door1_locked
 direction 3
 x 14
 y 17
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000006
 end
 arch floor_marble2b
@@ -1852,8 +1840,6 @@ arch celestial_door1_locked
 direction 5
 x 14
 y 18
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000007
 end
 arch floor_marble2a

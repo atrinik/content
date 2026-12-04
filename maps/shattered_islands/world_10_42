@@ -130,8 +130,6 @@ y 23
 end
 arch celestial_curtain1
 y 23
-celestial_transmission_closed glass
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch water_lt4
@@ -546,8 +544,6 @@ arch celestial_door1_locked
 direction 3
 x 3
 y 20
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch grassd_1

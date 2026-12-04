@@ -294,10 +294,10 @@ attack_cold 70
 attack_acid 30
 can_cast_spell 1
 maxsp 6
-Pow 2
+pow 2
 magic 5
-Dex 13
-Wis 2
+dex 13
+item_power 2
 protect_fire -20
 protect_cold 100
 type 83
@@ -315,7 +315,6 @@ end
 arch rand_drop
 container 6
 arch quest_container
-name Glacial Hollow Fire Crystal
 sub_type 3
 arch nawerhals_fire_crystal
 end
@@ -325,7 +324,7 @@ arch ability_icestorm
 end
 end
 arch blob_acid
-Wis 2
+item_power 2
 protect_cold 100
 protect_fire -20
 name superchilled blob broodling
@@ -336,7 +335,6 @@ attack_acid 30
 arch rand_drop
 container 8
 arch quest_container
-name Glacial Hollow Fire Crystal
 sub_type 3
 arch nawerhals_fire_crystal
 end
@@ -538,7 +536,7 @@ arch spawn_point
 x 2
 y 19
 arch blob_acid
-Wis 2
+item_power 2
 protect_cold 100
 protect_fire -20
 name superchilled blob broodling
@@ -549,7 +547,6 @@ attack_acid 30
 arch rand_drop
 container 8
 arch quest_container
-name Glacial Hollow Fire Crystal
 sub_type 3
 arch nawerhals_fire_crystal
 end
@@ -581,7 +578,7 @@ arch spawn_point
 x 2
 y 21
 arch blob_acid
-Wis 2
+item_power 2
 protect_cold 100
 protect_fire -20
 name superchilled blob broodling
@@ -592,7 +589,6 @@ attack_acid 30
 arch rand_drop
 container 8
 arch quest_container
-name Glacial Hollow Fire Crystal
 sub_type 3
 arch nawerhals_fire_crystal
 end
@@ -797,7 +793,7 @@ arch spawn_point
 x 3
 y 20
 arch blob_acid
-Wis 2
+item_power 2
 protect_cold 100
 protect_fire -20
 name superchilled blob broodling
@@ -808,7 +804,6 @@ attack_acid 30
 arch rand_drop
 container 8
 arch quest_container
-name Glacial Hollow Fire Crystal
 sub_type 3
 arch nawerhals_fire_crystal
 end
@@ -1441,7 +1436,6 @@ direction 8
 arch rand_drop
 container 8
 arch quest_container
-name Glacial Hollow Fire Crystal
 sub_type 3
 arch nawerhals_fire_crystal
 end
@@ -3064,7 +3058,7 @@ arch spawn_point
 x 16
 y 12
 arch troll
-Wis 3
+item_power 3
 name troll cave guard
 type 83
 level 79
@@ -3072,7 +3066,6 @@ direction 3
 arch rand_drop
 container 4
 arch quest_container
-name Glacial Hollow Fire Crystal
 sub_type 3
 arch nawerhals_fire_crystal
 end
@@ -3384,7 +3377,6 @@ attack_cold 65
 arch rand_drop
 container 6
 arch quest_container
-name Glacial Hollow Fire Crystal
 sub_type 3
 arch nawerhals_fire_crystal
 end
@@ -3428,14 +3420,13 @@ arch spawn_point
 x 19
 y 7
 arch troll
-Wis 3
+item_power 3
 name troll cave guard
 type 83
 level 79
 arch rand_drop
 container 4
 arch quest_container
-name Glacial Hollow Fire Crystal
 sub_type 3
 arch nawerhals_fire_crystal
 end

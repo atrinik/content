@@ -330,8 +330,6 @@ end
 arch celestial_curtain1
 x 2
 y 9
-celestial_transmission_closed glass
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_ostone1
@@ -553,8 +551,6 @@ end
 arch celestial_curtain1
 x 4
 y 9
-celestial_transmission_closed glass
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_ostone1
@@ -607,8 +603,6 @@ arch celestial_curtain1
 direction 7
 x 5
 y 2
-celestial_transmission_closed glass
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch floor_ostone1
@@ -664,8 +658,6 @@ arch celestial_curtain1
 direction 7
 x 5
 y 6
-celestial_transmission_closed glass
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch floor_ostone1
@@ -973,8 +965,6 @@ arch celestial_curtain1
 direction 7
 x 8
 y 3
-celestial_transmission_closed glass
-celestial_transmission_open open
 celestial_aperture_id 0000000000000005
 end
 arch floor_ostone1
@@ -1149,8 +1139,6 @@ arch celestial_curtain1
 direction 7
 x 9
 y 11
-celestial_transmission_closed glass
-celestial_transmission_open open
 celestial_aperture_id 0000000000000006
 end
 arch floor_ostone1
@@ -1444,8 +1432,6 @@ end
 arch celestial_curtain1
 x 12
 y 5
-celestial_transmission_closed glass
-celestial_transmission_open open
 celestial_aperture_id 0000000000000007
 end
 arch floor_ostone1

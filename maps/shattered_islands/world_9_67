@@ -2116,8 +2116,6 @@ cursed 1
 direction 3
 x 13
 y 19
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_flagm1
@@ -2129,8 +2127,6 @@ cursed 1
 direction 5
 x 13
 y 20
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_flagm4
@@ -3044,8 +3040,6 @@ arch celestial_door1_locked
 cursed 1
 x 19
 y 13
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch floor_flagm1
@@ -3194,8 +3188,6 @@ cursed 1
 direction 7
 x 20
 y 13
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch floor_flagm2

@@ -2805,8 +2805,6 @@ arch celestial_door1_locked
 direction 3
 x 16
 y 16
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_marble_grey
@@ -2821,8 +2819,6 @@ arch celestial_door1_locked
 direction 5
 x 16
 y 17
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_marble_grey

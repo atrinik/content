@@ -248,8 +248,6 @@ arch celestial_gate1_locked
 slaying asteria_auction_house_guard
 x 1
 y 10
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_ostone4
@@ -672,8 +670,6 @@ end
 arch celestial_gate1_locked
 x 4
 y 8
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_ostone4
@@ -969,8 +965,6 @@ arch celestial_door1_locked
 direction 3
 x 6
 y 5
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch floor_ostone4
@@ -981,8 +975,6 @@ arch celestial_door1_locked
 direction 5
 x 6
 y 6
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch floor_ostone4
@@ -1090,8 +1082,6 @@ arch celestial_gate1_locked
 direction 3
 x 6
 y 18
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000005
 end
 arch floor_ostone4
@@ -1260,8 +1250,6 @@ arch celestial_gate1_locked
 slaying asteria_auction_house_guard
 x 7
 y 15
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000006
 end
 arch light5
@@ -1339,8 +1327,6 @@ end
 arch celestial_door1_locked
 x 8
 y 3
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000007
 end
 arch floor_ostone4
@@ -1671,8 +1657,6 @@ end
 arch celestial_gate1_locked
 x 10
 y 13
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000008
 end
 arch floor_ostone4

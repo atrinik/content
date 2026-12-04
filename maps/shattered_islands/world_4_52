@@ -237,8 +237,6 @@ end
 arch celestial_door1_locked
 x 1
 y 16
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_grey9
@@ -585,8 +583,6 @@ end
 arch celestial_door1_locked
 x 3
 y 23
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch grassd_4
@@ -1789,8 +1785,6 @@ end
 arch celestial_gate1_locked
 x 11
 y 23
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch grassd_4
@@ -3029,8 +3023,6 @@ end
 arch celestial_gate1_locked
 x 20
 y 23
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch grassd_1
@@ -3289,8 +3281,6 @@ end
 arch celestial_door1_locked
 x 22
 y 13
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000005
 end
 arch floor_flagstone1d
@@ -3509,7 +3499,5 @@ end
 arch celestial_door1_locked
 x 23
 y 23
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000006
 end

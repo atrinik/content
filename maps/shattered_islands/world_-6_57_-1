@@ -596,7 +596,6 @@ direction 3
 arch rand_drop
 container 6
 arch quest_container
-name Glacial Hollow Fire Crystal
 sub_type 3
 arch nawerhals_fire_crystal
 end
@@ -898,7 +897,7 @@ arch spawn_point
 x 5
 y 12
 arch icegolem
-Wis 2
+item_power 2
 name powerful ice golem
 type 83
 level 78
@@ -906,7 +905,6 @@ direction 3
 arch rand_drop
 container 8
 arch quest_container
-name Glacial Hollow Fire Crystal
 sub_type 3
 arch nawerhals_fire_crystal
 end
@@ -1418,7 +1416,6 @@ attack_cold 65
 arch rand_drop
 container 6
 arch quest_container
-name Glacial Hollow Fire Crystal
 sub_type 3
 arch nawerhals_fire_crystal
 end
@@ -1870,7 +1867,6 @@ arch spawn_point
 x 11
 y 2
 arch skel_mage
-Dex 13
 name skeleton ice mage
 type 83
 level 78
@@ -1878,7 +1874,6 @@ direction 1
 arch rand_drop
 container 6
 arch quest_container
-name Glacial Hollow Fire Crystal
 sub_type 3
 arch nawerhals_fire_crystal
 end
@@ -2416,7 +2411,7 @@ arch spawn_point
 x 13
 y 21
 arch icegolem
-Wis 2
+item_power 2
 name powerful ice golem
 type 83
 level 76
@@ -2424,7 +2419,6 @@ direction 3
 arch rand_drop
 container 7
 arch quest_container
-name Glacial Hollow Fire Crystal
 sub_type 3
 arch nawerhals_fire_crystal
 end
@@ -2580,14 +2574,13 @@ arch spawn_point
 x 14
 y 18
 arch troll
-Wis 3
+item_power 3
 name troll cave guard
 type 83
 level 77
 arch rand_drop
 container 4
 arch quest_container
-name Glacial Hollow Fire Crystal
 sub_type 3
 arch nawerhals_fire_crystal
 end
@@ -2955,14 +2948,13 @@ arch spawn_point
 x 17
 y 4
 arch troll
-Wis 3
+item_power 3
 name troll cave guard
 type 83
 level 78
 arch rand_drop
 container 4
 arch quest_container
-name Glacial Hollow Fire Crystal
 sub_type 3
 arch nawerhals_fire_crystal
 end
@@ -3090,14 +3082,13 @@ arch spawn_point
 x 17
 y 20
 arch icegolem
-Wis 2
+item_power 2
 name powerful ice golem
 type 83
 level 76
 arch rand_drop
 container 7
 arch quest_container
-name Glacial Hollow Fire Crystal
 sub_type 3
 arch nawerhals_fire_crystal
 end

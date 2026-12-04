@@ -1826,8 +1826,6 @@ end
 arch celestial_curtain1
 x 9
 y 17
-celestial_transmission_closed glass
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch invis_exit
@@ -1888,8 +1886,6 @@ arch celestial_door1_locked
 cursed 1
 x 9
 y 22
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch invis_exit
@@ -2106,8 +2102,6 @@ direction 7
 cursed 1
 x 10
 y 22
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch invis_exit
@@ -2277,8 +2271,6 @@ end
 arch celestial_curtain1
 x 11
 y 17
-celestial_transmission_closed glass
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch invis_exit
@@ -2505,8 +2497,6 @@ arch celestial_curtain1
 direction 7
 x 12
 y 9
-celestial_transmission_closed glass
-celestial_transmission_open open
 celestial_aperture_id 0000000000000005
 end
 arch floor_wood3f
@@ -2517,8 +2507,6 @@ arch celestial_curtain1
 direction 3
 x 12
 y 10
-celestial_transmission_closed glass
-celestial_transmission_open open
 celestial_aperture_id 0000000000000006
 end
 arch floor_wood3a
@@ -2627,8 +2615,6 @@ arch celestial_door1_locked
 cursed 1
 x 12
 y 22
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000007
 end
 arch invis_exit
@@ -2880,8 +2866,6 @@ direction 7
 cursed 1
 x 13
 y 22
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000008
 end
 arch invis_exit

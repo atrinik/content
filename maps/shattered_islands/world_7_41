@@ -784,8 +784,6 @@ end
 arch celestial_door_wood2
 x 4
 y 22
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_cave2
@@ -2995,8 +2993,6 @@ slaying asteria_dungeon_key1
 direction 3
 x 18
 y 22
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch check_inv

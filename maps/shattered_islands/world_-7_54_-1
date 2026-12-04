@@ -115,7 +115,7 @@ arch spawn_point
 x 1
 y 21
 arch blob_poison
-Wis 2
+item_power 2
 type 83
 level 37
 end
@@ -146,7 +146,7 @@ arch spawn_point
 x 2
 y 1
 arch pudding_brown
-Wis 2
+item_power 2
 type 83
 level 39
 end
@@ -370,7 +370,7 @@ arch spawn_point
 x 3
 y 18
 arch blob_acid
-Wis 2
+item_power 2
 type 83
 level 37
 end
@@ -592,7 +592,7 @@ arch spawn_point
 x 5
 y 2
 arch pudding_blue
-Wis 2
+item_power 2
 type 83
 level 39
 end
@@ -713,7 +713,7 @@ arch spawn_point
 x 5
 y 22
 arch blob_quivering
-Wis 2
+item_power 2
 type 83
 level 37
 end

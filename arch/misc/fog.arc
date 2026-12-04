@@ -21,7 +21,6 @@ end
 Object seethrough_fog
 name fog
 face fog.111
-other_arch seethrough_fog
 terrain_flag 65535
 type 79
 layer 7
@@ -30,12 +29,8 @@ is_animated 1
 anim_speed 4
 flying 1
 no_pick 1
-is_used_up 1
 invulnerable 1
 material 1
-changing 1
-speed -0.003
-speed_left -1.0
 name_pl fog
 end
 Object fog_glow1

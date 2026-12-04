@@ -180,8 +180,6 @@ x 1
 y 8
 end
 arch seethrough_fog
-is_used_up 0
-changing 0
 x 1
 y 8
 end
@@ -194,8 +192,6 @@ x 1
 y 9
 end
 arch seethrough_fog
-is_used_up 0
-changing 0
 x 1
 y 9
 end
@@ -213,8 +209,6 @@ x 1
 y 10
 end
 arch seethrough_fog
-is_used_up 0
-changing 0
 x 1
 y 10
 end

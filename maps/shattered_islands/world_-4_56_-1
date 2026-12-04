@@ -328,14 +328,12 @@ arch spawn_point
 x 2
 y 3
 arch skel_mage
-Dex 13
 name skeleton ice mage
 type 83
 level 81
 arch rand_drop
 container 6
 arch quest_container
-name Glacial Hollow Fire Crystal
 sub_type 3
 arch nawerhals_fire_crystal
 end
@@ -759,7 +757,6 @@ direction 2
 arch rand_drop
 container 8
 arch quest_container
-name Glacial Hollow Fire Crystal
 sub_type 3
 arch nawerhals_fire_crystal
 end
@@ -1681,7 +1678,6 @@ direction 1
 arch rand_drop
 container 8
 arch quest_container
-name Glacial Hollow Fire Crystal
 sub_type 3
 arch nawerhals_fire_crystal
 end
@@ -3230,7 +3226,6 @@ attack_cold 65
 arch rand_drop
 container 7
 arch quest_container
-name Glacial Hollow Fire Crystal
 sub_type 3
 arch nawerhals_fire_crystal
 end

@@ -224,8 +224,6 @@ end
 arch celestial_door_wood2
 x 1
 y 8
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch ship_floor_we_2

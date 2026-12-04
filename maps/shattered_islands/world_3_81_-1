@@ -2623,8 +2623,6 @@ arch celestial_door1_locked
 direction 3
 x 21
 y 16
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_sand_d2
@@ -2997,8 +2995,6 @@ arch celestial_door1_locked
 slaying forgotten_tunnels_kobold_key
 x 23
 y 14
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch check_inv

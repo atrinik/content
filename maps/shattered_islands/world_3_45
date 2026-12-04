@@ -2724,8 +2724,6 @@ sub_layer 1
 direction 3
 x 17
 y 13
-celestial_transmission_closed glass
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_wood2_l1
@@ -3355,8 +3353,6 @@ sub_layer 1
 direction 3
 x 20
 y 7
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_wood2_l2
@@ -3519,8 +3515,6 @@ sub_layer 1
 direction 3
 x 20
 y 21
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch floor_wood2

@@ -1595,7 +1595,7 @@ arch spawn_point
 x 9
 y 15
 arch jelly_spotted
-Wis 2
+item_power 2
 protect_cold 100
 protect_fire -20
 name crystalized cold jelly
@@ -1604,7 +1604,6 @@ level 78
 arch rand_drop
 container 7
 arch quest_container
-name Glacial Hollow Fire Crystal
 sub_type 3
 arch nawerhals_fire_crystal
 end
@@ -1906,7 +1905,7 @@ arch spawn_point
 x 11
 y 11
 arch pudding_blue
-Wis 2
+item_power 2
 protect_cold 100
 protect_fire -20
 name icy pudding
@@ -1915,7 +1914,6 @@ level 78
 arch rand_drop
 container 7
 arch quest_container
-name Glacial Hollow Fire Crystal
 sub_type 3
 arch nawerhals_fire_crystal
 end
@@ -3218,7 +3216,7 @@ arch spawn_point
 x 19
 y 15
 arch icegolem
-Wis 2
+item_power 2
 name powerful ice golem
 type 83
 level 78
@@ -3226,7 +3224,6 @@ direction 7
 arch rand_drop
 container 8
 arch quest_container
-name Glacial Hollow Fire Crystal
 sub_type 3
 arch nawerhals_fire_crystal
 end

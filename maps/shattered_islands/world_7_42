@@ -2221,8 +2221,6 @@ end
 arch celestial_door1_locked
 x 12
 y 19
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_fs_grey1b
@@ -3186,8 +3184,6 @@ slaying asteria_dungeon_key1
 direction 3
 x 18
 y 7
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch check_inv
@@ -3334,8 +3330,6 @@ connected 101
 direction 3
 x 19
 y 1
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch floor_fs_grey1b
@@ -3348,8 +3342,6 @@ connected 101
 direction 3
 x 19
 y 2
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch light5
@@ -3366,8 +3358,6 @@ connected 101
 direction 3
 x 19
 y 3
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000005
 end
 arch floor_fs_grey1b
@@ -3384,8 +3374,6 @@ connected 101
 direction 3
 x 19
 y 4
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000006
 end
 arch fstone1c

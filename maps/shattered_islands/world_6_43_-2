@@ -253,8 +253,6 @@ arch celestial_door1_locked
 direction 7
 x 16
 y 6
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_dungeon1a
@@ -900,8 +898,6 @@ arch celestial_door1_locked
 direction 7
 x 22
 y 1
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_dungeon1a
@@ -960,8 +956,6 @@ arch celestial_door1_locked
 direction 7
 x 22
 y 10
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch floor_dungeon1a
@@ -1012,8 +1006,6 @@ arch celestial_door1_locked
 direction 7
 x 22
 y 21
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch floor_dungeon1a

@@ -160,8 +160,6 @@ arch celestial_door_wood1
 direction 3
 x 1
 y 6
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_marble2b
@@ -250,8 +248,6 @@ arch celestial_door_wood2
 direction 7
 x 1
 y 17
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_marble1c
@@ -971,8 +967,6 @@ end
 arch celestial_grate_closed
 x 7
 y 1
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch floor_marble2b
@@ -990,8 +984,6 @@ end
 arch celestial_grate_closed
 x 7
 y 4
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch floor_marble2c
@@ -1398,8 +1390,6 @@ end
 arch celestial_grate_closed
 x 10
 y 1
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000005
 end
 arch floor_marble2c
@@ -1417,8 +1407,6 @@ end
 arch celestial_grate_closed
 x 10
 y 4
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000006
 end
 arch floor_marble2c
@@ -1553,8 +1541,6 @@ pass_thru 0
 slaying portu_baserrian_jail_key
 x 11
 y 3
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000007
 end
 arch check_inv
@@ -1630,8 +1616,6 @@ slaying warehouse
 cursed 1
 x 11
 y 13
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000008
 end
 arch floor_fstone2b
@@ -1644,8 +1628,6 @@ slaying warehouse
 cursed 1
 x 11
 y 14
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000009
 end
 arch floor_fstone2h
@@ -2597,8 +2579,6 @@ end
 arch celestial_door_wood2
 x 18
 y 6
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 000000000000000a
 end
 arch floor_flagm4

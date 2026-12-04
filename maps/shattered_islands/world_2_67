@@ -339,8 +339,6 @@ end
 arch celestial_door1_locked
 x 1
 y 20
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_flagm2

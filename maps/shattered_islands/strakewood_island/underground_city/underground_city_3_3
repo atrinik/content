@@ -984,8 +984,6 @@ arch celestial_door1_locked
 direction 3
 x 8
 y 1
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_stone_b2
@@ -1020,8 +1018,6 @@ arch celestial_door1_locked
 direction 3
 x 8
 y 10
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_stone_b2
@@ -1565,8 +1561,6 @@ end
 arch celestial_door1_locked
 x 12
 y 16
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch floor_stone_b4
@@ -2476,8 +2470,6 @@ end
 arch celestial_door1_locked
 x 20
 y 6
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch floor_stone_b1
@@ -2543,8 +2535,6 @@ end
 arch celestial_door1_locked
 x 20
 y 18
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000005
 end
 arch floor_stone_b3

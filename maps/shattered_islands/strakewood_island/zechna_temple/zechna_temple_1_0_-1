@@ -1792,8 +1792,6 @@ arch celestial_door1_locked
 direction 3
 x 13
 y 3
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_sblack2b
@@ -1812,8 +1810,6 @@ arch celestial_door1_locked
 direction 5
 x 13
 y 5
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_sblack2b
@@ -1971,8 +1967,6 @@ slaying zechna_temple_key2
 direction 3
 x 15
 y 3
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch check_inv
@@ -1998,8 +1992,6 @@ slaying zechna_temple_key2
 direction 5
 x 15
 y 5
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch check_inv

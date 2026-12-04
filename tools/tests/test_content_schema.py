@@ -298,7 +298,6 @@ class ContentSchemaTest(unittest.TestCase):
         self.assertGreater(report["properties"], 0)
         self.assertEqual(
             {
-                "Wis",
                 "faction",
                 "faction_kill_penalty",
                 "faction_rep",

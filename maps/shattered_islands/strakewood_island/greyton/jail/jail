@@ -984,8 +984,6 @@ connected 101
 maxhp 20
 x 5
 y 3
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch check_inv
@@ -1046,8 +1044,6 @@ direction 3
 connected 102
 x 5
 y 9
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch check_inv
@@ -1108,8 +1104,6 @@ connected 103
 maxhp 20
 x 5
 y 15
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch check_inv
@@ -1160,8 +1154,6 @@ arch celestial_door1_locked
 direction 3
 x 5
 y 20
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch floor_marble_b1d
@@ -1172,8 +1164,6 @@ arch celestial_door1_locked
 direction 5
 x 5
 y 21
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000005
 end
 arch floor_marble_b1c
@@ -1521,8 +1511,6 @@ end
 arch celestial_gate1_locked
 x 7
 y 18
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000006
 end
 arch floor_marble_b1a
@@ -1800,8 +1788,6 @@ connected 104
 maxhp 20
 x 9
 y 3
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000007
 end
 arch check_inv
@@ -1862,8 +1848,6 @@ connected 105
 maxhp 20
 x 9
 y 9
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000008
 end
 arch check_inv
@@ -1924,8 +1908,6 @@ connected 106
 maxhp 20
 x 9
 y 15
-celestial_transmission_closed grate
-celestial_transmission_open open
 celestial_aperture_id 0000000000000009
 end
 arch check_inv
@@ -1977,8 +1959,6 @@ direction 3
 slaying jail_key
 x 9
 y 20
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 000000000000000a
 end
 arch check_inv
@@ -1997,8 +1977,6 @@ direction 5
 slaying jail_key
 x 9
 y 21
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 000000000000000b
 end
 arch check_inv

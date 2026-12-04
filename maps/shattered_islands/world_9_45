@@ -122,8 +122,6 @@ end
 arch celestial_door1_locked
 direction 3
 y 13
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_bw1
@@ -133,8 +131,6 @@ end
 arch celestial_door1_locked
 direction 5
 y 14
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_bw1
@@ -2588,8 +2584,6 @@ arch celestial_door1_locked
 direction 3
 x 14
 y 13
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch floor_fs_grey1b
@@ -2601,8 +2595,6 @@ arch celestial_door1_locked
 direction 5
 x 14
 y 14
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000004
 end
 arch floor_fs_grey1b
@@ -3152,8 +3144,6 @@ direction 3
 slaying no_open
 x 17
 y 16
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000005
 end
 arch floor_pattern1a

@@ -917,8 +917,6 @@ arch celestial_door_wood1
 direction 3
 x 5
 y 14
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000001
 end
 arch floor_wood3a
@@ -1822,8 +1820,6 @@ end
 arch celestial_door_wood2
 x 10
 y 20
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000002
 end
 arch floor_flagm2
@@ -2606,8 +2602,6 @@ arch celestial_door_wood1
 slaying no_entry
 x 15
 y 15
-celestial_transmission_closed opaque
-celestial_transmission_open open
 celestial_aperture_id 0000000000000003
 end
 arch floor_wood3a

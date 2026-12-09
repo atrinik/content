@@ -45,4 +45,5 @@ con 6
 arch ability_icestorm
 end
 name_pl elvish sylphs
+randomitems mob_npc
 end

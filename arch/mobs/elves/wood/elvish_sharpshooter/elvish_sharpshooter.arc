@@ -44,4 +44,5 @@ identified 1
 sys_object 1
 end
 name_pl elvish sharpshooters
+randomitems mob_npc
 end

@@ -41,4 +41,5 @@ weight 823000
 faction monsters
 int 13
 name_pl ancient woses
+randomitems mob_treant
 end

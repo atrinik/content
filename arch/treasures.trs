@@ -130,6 +130,17 @@ treasure fallback_loot
     chance 50
 end
 
+# Loot for townsfolk and other NPCs (the npcs faction archetypes). It
+# matches fallback_loot, but is set on the archetypes so these NPCs carry
+# their loot from the start instead of relying on the server's fallback.
+treasure mob_npc
+  arch wealth
+    chance 100
+  more
+  list default_loot
+    chance 50
+end
+
 treasure default_door_100
   list traps
 end

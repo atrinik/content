@@ -15,6 +15,7 @@ layer 6
 direction 5
 is_neutral 1
 faction npcs
+randomitems mob_npc
 int 26
 terrain_flag 65
 weapon_speed 0.038

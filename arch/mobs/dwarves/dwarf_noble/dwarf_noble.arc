@@ -27,6 +27,7 @@ hp -1
 maxhp 69
 level 1
 faction npcs
+randomitems mob_npc
 int 20
 speed -0.058
 weight 72500

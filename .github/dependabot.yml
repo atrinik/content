@@ -49,8 +49,10 @@ updates:
       default-days: 7
       semver-major-days: 30
     ignore:
-      # 10.x needs conventional-changelog-writer 9, which the release notes
-      # generator bundled with semantic-release 25 does not load yet.
+      # The release plugins load their own preset 10, nested under
+      # @semantic-release/commit-analyzer 14 and release-notes-generator 15,
+      # not this top-level copy. Review this rule and the 9.x pin when those
+      # plugins leave beta.
       - dependency-name: conventional-changelog-conventionalcommits
         versions: [">=10"]
     assignees:

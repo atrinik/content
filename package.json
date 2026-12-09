@@ -2,11 +2,14 @@
   "name": "atrinik-content-release",
   "private": true,
   "scripts": {
-    "release": "semantic-release"
+    "release": "node scripts/release/run.mjs"
   },
   "devDependencies": {
+    "@semantic-release/commit-analyzer": "14.0.0-beta.4",
+    "@semantic-release/core": "1.0.0",
     "@semantic-release/exec": "7.1.0",
-    "conventional-changelog-conventionalcommits": "9.3.1",
-    "semantic-release": "26.0.1"
+    "@semantic-release/github": "12.0.10",
+    "@semantic-release/release-notes-generator": "15.0.0-beta.3",
+    "conventional-changelog-conventionalcommits": "9.3.1"
   }
 }

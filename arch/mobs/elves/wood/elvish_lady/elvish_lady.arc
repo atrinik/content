@@ -10,7 +10,6 @@ layer 6
 direction 5
 is_neutral 1
 faction npcs
-randomitems mob_npc
 int 26
 terrain_flag 65
 weapon_speed 0.035
@@ -32,4 +31,5 @@ level 1
 speed -0.047
 weight 65500
 name_pl elvish ladies
+randomitems mob_npc
 end

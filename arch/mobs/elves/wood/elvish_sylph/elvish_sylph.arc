@@ -15,7 +15,6 @@ layer 6
 direction 5
 is_neutral 1
 faction npcs
-randomitems mob_npc
 int 25
 terrain_flag 65
 weapon_speed 0.038
@@ -46,4 +45,5 @@ con 6
 arch ability_icestorm
 end
 name_pl elvish sylphs
+randomitems mob_npc
 end

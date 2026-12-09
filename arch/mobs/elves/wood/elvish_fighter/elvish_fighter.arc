@@ -10,7 +10,6 @@ layer 6
 direction 5
 is_neutral 1
 faction npcs
-randomitems mob_npc
 int 25
 terrain_flag 65
 weapon_speed 0.035
@@ -33,4 +32,5 @@ level 1
 speed -0.047
 weight 83500
 name_pl elvish fighters
+randomitems mob_npc
 end

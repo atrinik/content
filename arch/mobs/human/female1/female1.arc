@@ -39,9 +39,9 @@ dam 100
 level 1
 weight 85000
 faction npcs
-randomitems mob_npc
 int 20
 unaggressive 1
 str 25
 name_pl women
+randomitems mob_npc
 end

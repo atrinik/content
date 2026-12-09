@@ -10,7 +10,6 @@ layer 6
 direction 5
 is_neutral 1
 faction npcs
-randomitems mob_npc
 int 20
 terrain_flag 65
 weapon_speed 0.035
@@ -36,4 +35,5 @@ level 1
 speed -0.047
 weight 78500
 name_pl dwarf fighters
+randomitems mob_npc
 end

@@ -30,7 +30,7 @@ dam 76
 level 1
 weight 85000
 faction npcs
-randomitems mob_npc
 int 20
 name_pl pirate captains
+randomitems mob_npc
 end

@@ -10,7 +10,6 @@ layer 6
 direction 5
 is_neutral 1
 faction npcs
-randomitems mob_npc
 int 20
 terrain_flag 65
 weapon_speed 0.045
@@ -32,4 +31,5 @@ level 1
 speed -0.05
 weight 53500
 name_pl dwarf berserkers
+randomitems mob_npc
 end

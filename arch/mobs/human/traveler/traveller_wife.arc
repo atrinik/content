@@ -39,8 +39,8 @@ dam 100
 level 1
 weight 85000
 faction npcs
-randomitems mob_npc
 int 20
 str 25
 name_pl traveller's wives
+randomitems mob_npc
 end

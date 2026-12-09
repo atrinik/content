@@ -29,7 +29,7 @@ dam 37
 level 1
 weight 35000
 faction npcs
-randomitems mob_npc
 int 15
 name_pl kids
+randomitems mob_npc
 end

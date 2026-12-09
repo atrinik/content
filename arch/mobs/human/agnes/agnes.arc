@@ -30,7 +30,7 @@ dam 76
 level 1
 weight 65000
 faction npcs
-randomitems mob_npc
 int 20
 name_pl agnes
+randomitems mob_npc
 end

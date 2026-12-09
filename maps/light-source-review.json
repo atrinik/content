@@ -1968,7 +1968,7 @@
       "rationale": "Rendered Clearhaven Mine in the issue65_0008 batch; neutral map-local fill preserves the interior ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "58e9e63a8c6cf21b57f4ff71506109b9f078cc58c2bc8134f3272a17ebf7b290"
+      "semantic_sha256": "f9c83332433204f4a05ed7f042e6109fdc6a58265d905ff39aa2c51ad1840816"
     },
     "maps/shattered_islands/eld_woods_island/clearhaven/mine/mine_entrance_a": {
       "uncolored_disposition": "neutral",

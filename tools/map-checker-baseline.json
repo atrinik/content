@@ -157,10 +157,6 @@
       "key": "maps/shattered_islands/everlink/everlink_0402\tlow\tAttribute <b>light_color</b> is same as arch default.&nbsp;<br>Object: <b>magic lantern</b>&nbsp;<br>Arch name: <b>lantern_magic.131</b>"
     },
     {
-      "count": 3,
-      "key": "maps/shattered_islands/incuna/apartments/beach_nook\twarning\tMonster has no loot.&nbsp;<br>Object: <b>fireflies</b>&nbsp;<br>Arch name: <b>ant_red</b>"
-    },
-    {
       "count": 1,
       "key": "maps/shattered_islands/incuna/apartments/beach_nook\twarning\tMore than 1 object (3) with layer 2, sub-layer 0 on sametile."
     },
@@ -189,32 +185,12 @@
       "key": "maps/shattered_islands/world_-5_56_-1\tlow\tSystem object is not on top."
     },
     {
-      "count": 5,
-      "key": "maps/shattered_islands/world_-5_76\twarning\tMonster has no loot.&nbsp;<br>Object: <b>fireflies</b>&nbsp;<br>Arch name: <b>ant_red</b>"
-    },
-    {
-      "count": 5,
-      "key": "maps/shattered_islands/world_-6_79\twarning\tMonster has no loot.&nbsp;<br>Object: <b>removable</b>&nbsp;<br>Arch name: <b>ant_red</b>"
-    },
-    {
-      "count": 2,
-      "key": "maps/shattered_islands/world_0_61\twarning\tMonster has no loot.&nbsp;<br>Object: <b>removable</b>&nbsp;<br>Arch name: <b>ant_red</b>"
-    },
-    {
-      "count": 1,
-      "key": "maps/shattered_islands/world_0_67_2\twarning\tMonster has no loot.&nbsp;<br>Object: <b>Clippy</b>&nbsp;<br>Arch name: <b>ant_red</b>"
-    },
-    {
       "count": 1,
       "key": "maps/shattered_islands/world_0_69\tlow\tAttribute <b>identified</b> is same as arch default.&nbsp;<br>Object: <b>ink bottle</b>&nbsp;<br>Arch name: <b>ink_bottle</b>"
     },
     {
       "count": 1,
       "key": "maps/shattered_islands/world_0_69\tlow\tAttribute <b>identified</b> is same as arch default.&nbsp;<br>Object: <b>writing pen</b>&nbsp;<br>Arch name: <b>writing_pen</b>"
-    },
-    {
-      "count": 5,
-      "key": "maps/shattered_islands/world_0_83\twarning\tMonster has no loot.&nbsp;<br>Object: <b>removable</b>&nbsp;<br>Arch name: <b>ant_red</b>"
     },
     {
       "count": 1,
@@ -261,10 +237,6 @@
       "key": "maps/shattered_islands/world_11_69_2\tlow\tAttribute <b>glow_radius</b> is same as arch default.&nbsp;<br>Object: <b>brazier</b>&nbsp;<br>Arch name: <b>brazier_lit</b>"
     },
     {
-      "count": 3,
-      "key": "maps/shattered_islands/world_1_61\twarning\tMonster has no loot.&nbsp;<br>Object: <b>removable</b>&nbsp;<br>Arch name: <b>ant_red</b>"
-    },
-    {
       "count": 4,
       "key": "maps/shattered_islands/world_1_68\tlow\tAttribute <b>glow_radius</b> is same as arch default.&nbsp;<br>Object: <b>glower</b>&nbsp;<br>Arch name: <b>glower.101</b>"
     },
@@ -273,36 +245,8 @@
       "key": "maps/shattered_islands/world_2_50\tlow\tAttribute <b>glow_radius</b> is same as arch default.&nbsp;<br>Object: <b>fireplace</b>&nbsp;<br>Arch name: <b>fireplace_left</b>"
     },
     {
-      "count": 3,
-      "key": "maps/shattered_islands/world_2_61\twarning\tMonster has no loot.&nbsp;<br>Object: <b>removable</b>&nbsp;<br>Arch name: <b>ant_red</b>"
-    },
-    {
-      "count": 5,
-      "key": "maps/shattered_islands/world_2_87\twarning\tMonster has no loot.&nbsp;<br>Object: <b>removable</b>&nbsp;<br>Arch name: <b>ant_red</b>"
-    },
-    {
-      "count": 1,
-      "key": "maps/shattered_islands/world_3_44_-1\twarning\tMonster has no loot.&nbsp;<br>Object: <b>Clippy</b>&nbsp;<br>Arch name: <b>ant_red</b>"
-    },
-    {
-      "count": 1,
-      "key": "maps/shattered_islands/world_3_44_-1\twarning\tMonster has no loot.&nbsp;<br>Object: <b>sword of Rhyz</b>&nbsp;<br>Arch name: <b>ant_red</b>"
-    },
-    {
       "count": 1,
       "key": "maps/shattered_islands/world_3_47\tlow\tAttribute <b>glow_radius</b> is same as arch default.&nbsp;<br>Object: <b>magic lantern</b>&nbsp;<br>Arch name: <b>lantern2_magic.131</b>"
-    },
-    {
-      "count": 3,
-      "key": "maps/shattered_islands/world_3_61\twarning\tMonster has no loot.&nbsp;<br>Object: <b>removable</b>&nbsp;<br>Arch name: <b>ant_red</b>"
-    },
-    {
-      "count": 6,
-      "key": "maps/shattered_islands/world_4_61\twarning\tMonster has no loot.&nbsp;<br>Object: <b>removable</b>&nbsp;<br>Arch name: <b>ant_red</b>"
-    },
-    {
-      "count": 2,
-      "key": "maps/shattered_islands/world_4_82\twarning\tMonster has no loot.&nbsp;<br>Object: <b>fireflies</b>&nbsp;<br>Arch name: <b>ant_red</b>"
     },
     {
       "count": 1,
@@ -313,14 +257,6 @@
       "key": "maps/shattered_islands/world_5_45\tlow\tAttribute <b>glow_radius</b> is same as arch default.&nbsp;<br>Object: <b>magic lantern</b>&nbsp;<br>Arch name: <b>lantern2_magic.131</b>"
     },
     {
-      "count": 1,
-      "key": "maps/shattered_islands/world_5_52\twarning\tMonster has no loot.&nbsp;<br>Object: <b>Silmedsen</b>&nbsp;<br>Arch name: <b>wose_ancient</b>"
-    },
-    {
-      "count": 3,
-      "key": "maps/shattered_islands/world_5_61\twarning\tMonster has no loot.&nbsp;<br>Object: <b>removable</b>&nbsp;<br>Arch name: <b>ant_red</b>"
-    },
-    {
       "count": 2,
       "key": "maps/shattered_islands/world_6_44\tlow\tAttribute <b>glow_radius</b> is same as arch default.&nbsp;<br>Object: <b>magic lantern</b>&nbsp;<br>Arch name: <b>lantern2_magic.131</b>"
     },
@@ -329,20 +265,8 @@
       "key": "maps/shattered_islands/world_6_45\tlow\tAttribute <b>glow_radius</b> is same as arch default.&nbsp;<br>Object: <b>magic lantern</b>&nbsp;<br>Arch name: <b>lantern2_magic.131</b>"
     },
     {
-      "count": 3,
-      "key": "maps/shattered_islands/world_6_61\twarning\tMonster has no loot.&nbsp;<br>Object: <b>removable</b>&nbsp;<br>Arch name: <b>ant_red</b>"
-    },
-    {
       "count": 5,
       "key": "maps/shattered_islands/world_7_45\tlow\tAttribute <b>glow_radius</b> is same as arch default.&nbsp;<br>Object: <b>magic lantern</b>&nbsp;<br>Arch name: <b>lantern2_magic.131</b>"
-    },
-    {
-      "count": 9,
-      "key": "maps/shattered_islands/world_7_61\twarning\tMonster has no loot.&nbsp;<br>Object: <b>removable</b>&nbsp;<br>Arch name: <b>ant_red</b>"
-    },
-    {
-      "count": 2,
-      "key": "maps/shattered_islands/world_8_59\twarning\tMonster has no loot.&nbsp;<br>Object: <b>fireflies</b>&nbsp;<br>Arch name: <b>ant_red</b>"
     },
     {
       "count": 4,

@@ -3300,7 +3300,6 @@ layer 4
 face tree_branch2.101
 is_animated 0
 direction 0
-randomitems none
 speed -0.2053
 invulnerable 1
 no_attack 1
@@ -3561,7 +3560,6 @@ layer 4
 face tree_branch3.101
 is_animated 0
 direction 0
-randomitems none
 speed -0.2053
 invulnerable 1
 no_attack 1
@@ -4260,7 +4258,6 @@ layer 4
 face tree_branch3.101
 is_animated 0
 direction 0
-randomitems none
 speed -0.2053
 invulnerable 1
 no_attack 1

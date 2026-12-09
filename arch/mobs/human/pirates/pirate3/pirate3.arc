@@ -32,4 +32,5 @@ weight 85000
 faction npcs
 int 20
 name_pl pirates
+randomitems mob_npc
 end

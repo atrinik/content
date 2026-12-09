@@ -31,4 +31,5 @@ weight 52000
 faction npcs
 int 20
 name_pl children
+randomitems mob_npc
 end

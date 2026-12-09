@@ -32,4 +32,5 @@ weight 85000
 faction npcs
 int 20
 name_pl clerics
+randomitems mob_npc
 end

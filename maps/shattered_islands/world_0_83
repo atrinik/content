@@ -1277,7 +1277,6 @@ layer 4
 face trash_wood2.101
 is_animated 0
 direction 0
-randomitems none
 speed -0.2053
 invulnerable 1
 no_attack 1
@@ -1293,7 +1292,6 @@ layer 4
 face rock_wall8.101
 is_animated 0
 direction 0
-randomitems none
 speed -0.2053
 invulnerable 1
 no_attack 1
@@ -1310,7 +1308,6 @@ layer 4
 face trash_wood1.101
 is_animated 0
 direction 0
-randomitems none
 speed -0.2053
 invulnerable 1
 no_attack 1
@@ -1326,7 +1323,6 @@ layer 4
 face rock6.101
 is_animated 0
 direction 0
-randomitems none
 speed -0.2053
 invulnerable 1
 no_attack 1
@@ -1342,7 +1338,6 @@ layer 4
 face rock5.101
 is_animated 0
 direction 0
-randomitems none
 speed -0.2053
 invulnerable 1
 no_attack 1

@@ -35,4 +35,5 @@ level 1
 speed -0.047
 weight 78500
 name_pl dwarf lords
+randomitems mob_npc
 end

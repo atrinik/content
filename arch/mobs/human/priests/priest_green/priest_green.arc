@@ -41,4 +41,5 @@ faction npcs
 int 20
 str 25
 name_pl priests
+randomitems mob_npc
 end

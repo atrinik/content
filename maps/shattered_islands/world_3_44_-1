@@ -281,7 +281,6 @@ name Clippy
 face eyes.101
 is_animated 0
 direction 0
-randomitems none
 level 95
 invulnerable 1
 no_attack 1
@@ -963,7 +962,6 @@ zoom 80
 align 10
 rotate 100
 direction 0
-randomitems none
 invulnerable 1
 no_attack 1
 faction asteria_citizens

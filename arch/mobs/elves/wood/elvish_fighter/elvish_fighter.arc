@@ -32,4 +32,5 @@ level 1
 speed -0.047
 weight 83500
 name_pl elvish fighters
+randomitems mob_npc
 end

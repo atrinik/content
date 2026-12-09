@@ -32,4 +32,5 @@ weight 65000
 faction npcs
 int 20
 name_pl agnes
+randomitems mob_npc
 end

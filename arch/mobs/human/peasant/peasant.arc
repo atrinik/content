@@ -42,4 +42,5 @@ faction npcs
 int 20
 str 25
 name_pl peasants
+randomitems mob_npc
 end

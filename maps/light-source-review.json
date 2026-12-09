@@ -2122,10 +2122,10 @@
       "visible_neutral": {},
       "art_overrides": {
         "849": "The firefly animation is an authored map-local art override retained for the visible fixture.",
-        "1405": "The firefly animation is an authored map-local art override retained for the visible fixture.",
-        "1756": "The firefly animation is an authored map-local art override retained for the visible fixture."
+        "1404": "The firefly animation is an authored map-local art override retained for the visible fixture.",
+        "1754": "The firefly animation is an authored map-local art override retained for the visible fixture."
       },
-      "semantic_sha256": "56529fc96d93633c8cc375a328e2785680bd63ee1d24aa7ea73cefc4094691cd"
+      "semantic_sha256": "3a4842c71a7159eb4acd202024fc04e93ddabe7c545dd4f36e3d289de7e7b4e3"
     },
     "maps/shattered_islands/incuna/ellamin": {
       "uncolored_disposition": "neutral",
@@ -3248,12 +3248,12 @@
       "visible_neutral": {},
       "art_overrides": {
         "131": "Map-local art override preserves the authored visual state for this reviewed light source.",
-        "376": "Map-local art override preserves the authored visual state for this reviewed light source.",
-        "587": "Map-local art override preserves the authored visual state for this reviewed light source.",
-        "630": "Map-local art override preserves the authored visual state for this reviewed light source.",
-        "1041": "Map-local art override preserves the authored visual state for this reviewed light source."
+        "375": "Map-local art override preserves the authored visual state for this reviewed light source.",
+        "585": "Map-local art override preserves the authored visual state for this reviewed light source.",
+        "627": "Map-local art override preserves the authored visual state for this reviewed light source.",
+        "1037": "Map-local art override preserves the authored visual state for this reviewed light source."
       },
-      "semantic_sha256": "07150331a45f2d85a9cb39985879f2f768a7aaa5a9777cbc5ad429d8c0e2b54f"
+      "semantic_sha256": "fe0e1f407236427b26bd070bc794170d1749b196aab169466dcfd5c8ba79145a"
     },
     "maps/shattered_islands/world_-6_56_-1": {
       "uncolored_disposition": "neutral",
@@ -3283,7 +3283,7 @@
       "art_overrides": {
         "336": "Map-local art override preserves the authored visual state for this reviewed light source."
       },
-      "semantic_sha256": "e5b0ca7119822228fdb7f0992d421a730ada1ef3ec61a62df67dc6be8ebe8032"
+      "semantic_sha256": "b26f8430ddf7173bf8284746657759378f4084d982826be6ffc7d66677362430"
     },
     "maps/shattered_islands/world_-7_54_-1": {
       "uncolored_disposition": "neutral",
@@ -3416,7 +3416,7 @@
       "rationale": "Rendered Brynknot in the strakewood_island batch; neutral map-local fill preserves the outdoor ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "5057dfe0337bf233392afa6489a0f11aea9152796fc3c360df1369feb3ad6d30"
+      "semantic_sha256": "7f4b247244a01c3fd93e5b14fe5e39630c33e4c9474d117990ff9da87f0c1efe"
     },
     "maps/shattered_islands/world_0_68": {
       "uncolored_disposition": "neutral",
@@ -3502,9 +3502,9 @@
       "rationale": "Rendered World in the issue65_0070 batch; neutral map-local fill preserves the outdoor ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {
-        "1725": "Map-local art override preserves the authored visual state for this reviewed light source."
+        "1720": "Map-local art override preserves the authored visual state for this reviewed light source."
       },
-      "semantic_sha256": "651cd2f3dbef8fd9e90eeb2036d659766f3a97a943ddcff8837d45d1acfb2ba7"
+      "semantic_sha256": "1a9d759f59c66c5dee67c21e7627bd58a7d0bf51eb641a1515926e8c8ddd0b67"
     },
     "maps/shattered_islands/world_10_42": {
       "uncolored_disposition": "neutral",
@@ -4497,7 +4497,7 @@
       "art_overrides": {
         "336": "Map-local art override preserves the authored visual state for this reviewed light source."
       },
-      "semantic_sha256": "262da47b803c0d529e5041e898c9aa01322559f20ff20a448fc78d096b5d2ac3"
+      "semantic_sha256": "d7f6aaf184dc48c2903c85cf442a44239e2a94e46096523e17aa458e2ba8b740"
     },
     "maps/shattered_islands/world_3_44": {
       "uncolored_disposition": "neutral",
@@ -4511,7 +4511,7 @@
       "rationale": "Rendered Asteria in the issue65_0112 batch; neutral map-local fill preserves the interior ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "d2e2f7a5c5c170f03e907e5a3ba3b132bb0d0afdac04f6c46e732abd628a8373"
+      "semantic_sha256": "56d23ef23c966320edaf09ab95298a75400d1d107829593ea5ac1150b1b22d39"
     },
     "maps/shattered_islands/world_3_45": {
       "uncolored_disposition": "neutral",
@@ -5015,9 +5015,9 @@
       "visible_neutral": {},
       "art_overrides": {
         "1582": "Map-local art override preserves the authored visual state for this reviewed light source.",
-        "2097": "Map-local art override preserves the authored visual state for this reviewed light source."
+        "2096": "Map-local art override preserves the authored visual state for this reviewed light source."
       },
-      "semantic_sha256": "8cf81498eaf90e3e13d95b511cda930fe5109113b1adb41675fc8f16c1ed0039"
+      "semantic_sha256": "2be7d4a3cad83410036518e31135655b6f7ed0d750ba3918bc0313c23edd82d3"
     },
     "maps/shattered_islands/world_4_82_-1": {
       "uncolored_disposition": "neutral",
@@ -6178,9 +6178,9 @@
       },
       "art_overrides": {
         "1267": "Map-local art override preserves the authored visual state for this reviewed light source.",
-        "1853": "Map-local art override preserves the authored visual state for this reviewed light source."
+        "1852": "Map-local art override preserves the authored visual state for this reviewed light source."
       },
-      "semantic_sha256": "6525c9b667ca4317cb63722b0d60c1f462dc9e28963e25832116a5630662fdbd"
+      "semantic_sha256": "fe5eafe9f06df986a549ba151f84907d5c12e234e6ebabb029c75cdf3127fce7"
     },
     "maps/shattered_islands/world_8_63_-1": {
       "uncolored_disposition": "neutral",

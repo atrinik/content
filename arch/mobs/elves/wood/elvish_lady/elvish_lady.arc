@@ -31,4 +31,5 @@ level 1
 speed -0.047
 weight 65500
 name_pl elvish ladies
+randomitems mob_npc
 end

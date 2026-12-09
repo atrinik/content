@@ -44,4 +44,5 @@ identified 1
 sys_object 1
 end
 name_pl elvish markswomen
+randomitems mob_npc
 end

@@ -42,4 +42,5 @@ faction npcs
 int 25
 str 25
 name_pl witches
+randomitems mob_npc
 end

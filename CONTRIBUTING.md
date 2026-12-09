@@ -33,5 +33,6 @@ The `semantic-release` wrapper package is not installed. Its default npm plugin,
 unused here, brought the whole npm CLI, whose bundled dependencies (`tar`,
 `glob`, `minimatch`, `undici` and others) `overrides` cannot patch. The plugins
 still declare `semantic-release` as a peer, so `.npmrc` sets `legacy-peer-deps`
-to keep npm from installing it, and `test-release-lockfile.cjs` fails if the
-lockfile installs npm or the wrapper again.
+to keep npm from installing it. `test-release-lockfile.cjs` fails if the
+lockfile installs npm or the wrapper again, or nests a pinned plugin under
+core, which would load that copy instead of the pin.

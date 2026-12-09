@@ -98,6 +98,7 @@ jobs:
         run: |
           node scripts/release/test-release-policy.cjs
           node scripts/release/test-release-safety.cjs
+          node scripts/release/test-release-lockfile.cjs
 
   syntax-prototypes:
     name: Syntax prototypes (${{ matrix.os }})

@@ -38,6 +38,7 @@ jobs:
         run: |
           node scripts/release/test-release-policy.cjs
           node scripts/release/test-release-safety.cjs
+          node scripts/release/test-release-lockfile.cjs
       - name: Analyze commits and publish
         env:
           GH_TOKEN: ${{ github.token }}

@@ -20,18 +20,18 @@ Run `python3 tools/validate.py` before submitting a change. Generated collection
 output is ignored and must not be committed.
 
 Release automation installs the development dependencies from `package-lock.json`
-with `npm ci` and invokes the local Semantic Release CLI with `npm run release`.
-Use the Node.js version in the release workflow when changing this tooling, and
-run `node scripts/release/test-release-policy.cjs` and
-`node scripts/release/test-release-safety.cjs` to check release behavior. Preserve
-the ordinary npm lockfile so dependency review and Dependabot can inspect updates.
+with `npm ci` and runs `npm run release`, which starts semantic-release's engine,
+`@semantic-release/core`, through `scripts/release/run.mjs` with only the plugins
+in `.releaserc.json`. Use the Node.js version in the release workflow when
+changing this tooling, and run `node scripts/release/test-release-policy.cjs`,
+`node scripts/release/test-release-safety.cjs` and
+`node scripts/release/test-release-lockfile.cjs` to check release behavior.
+Preserve the ordinary npm lockfile so dependency review and Dependabot can
+inspect updates.
 
-The release toolchain includes npm's bundled dependencies. The npm 11.21.1
-lock update fixes the bundled `postcss-selector-parser` finding, but its
-`undici` 6.29.0 and `minimatch` 10.2.5 remain affected by
-[Undici advisories](https://github.com/advisories/GHSA-2m5v-pch6-74hx) and
-[the minimatch advisory](https://github.com/advisories/GHSA-g3hv-75wg-m249).
-Track a compatible npm parent release containing Undici 6.29.1 or later and
-minimatch 11.0.1 or later; npm 12.2.1 still bundles the same affected versions.
-Do not treat this partial update as resolving those findings or force a
-minimatch major override across npm's declared consumer ranges.
+The `semantic-release` wrapper package is not installed. Its default npm plugin,
+unused here, brought the whole npm CLI, whose bundled dependencies (`tar`,
+`glob`, `minimatch`, `undici` and others) `overrides` cannot patch. The plugins
+still declare `semantic-release` as a peer, so `.npmrc` sets `legacy-peer-deps`
+to keep npm from installing it, and `test-release-lockfile.cjs` fails if the
+lockfile installs npm or the wrapper again.

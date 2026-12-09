@@ -10,4 +10,9 @@ const path = require("node:path");
 const lock = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../../package-lock.json"), "utf8"));
 const unwanted = Object.keys(lock.packages).filter((key) => /(^|\/)node_modules\/(npm|semantic-release)$/.test(key));
 assert.deepEqual(unwanted, [], "Regenerate package-lock.json with the legacy-peer-deps setting in .npmrc");
-console.log("release lockfile: no npm CLI or semantic-release wrapper");
+// Core loads plugins from its own node_modules first, so a copy nested there
+// would silently replace the plugin pinned in package.json.
+const shadowing = Object.keys(lock.packages).filter((key) =>
+  key.startsWith("node_modules/@semantic-release/core/node_modules/@semantic-release/"));
+assert.deepEqual(shadowing, [], "Keep the pinned @semantic-release plugins within @semantic-release/core's ranges");
+console.log("release lockfile: no npm CLI, semantic-release wrapper or shadowed plugin");

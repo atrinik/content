@@ -69,8 +69,9 @@
   use wrapper builds/topologies for gameplay verification.
 - The `Map checker` CI job builds the classic runtime and runs the Qt map
   checker from the `atrinik/tools` revision pinned in `check.yml`. It fails on
-  any finding that `tools/map-checker-baseline.json` doesn't cover. Fix new
-  findings rather than baselining them. After fixing existing findings, or
+  any finding that `tools/map-checker-baseline.json` doesn't cover. It skips
+  `maps/celestial-fixtures/` (`--exclude`), whose hash-pinned test maps are
+  minimal on purpose. Fix new findings rather than baselining them. After fixing existing findings, or
   after a deliberate checker upgrade, regenerate the baseline with the same
   command and `--write-baseline tools/map-checker-baseline.json`, and review
   the diff.

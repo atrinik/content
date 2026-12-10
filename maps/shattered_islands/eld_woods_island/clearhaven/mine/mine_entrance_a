@@ -350,6 +350,7 @@ x 14
 y 13
 end
 arch torch_wall_1
+sub_layer 1
 last_sp 4
 glow_radius 4
 x 14
@@ -406,24 +407,19 @@ arch floor_grit3b
 x 15
 y 13
 end
+arch celestial_door1_locked
+direction 3
+slaying clearhaven_mine_exit
+x 15
+y 13
+celestial_aperture_id 0000000000000001
+end
 arch check_inv
-layer 0
-sys_object 1
-direction 7
 slaying clearhaven_mine_exit
 sp 1
 last_grace 1
 x 15
 y 13
-end
-arch celestial_door1_locked
-direction 3
-slaying clearhaven_mine_exit
-no_magic 1
-damned 1
-x 15
-y 13
-celestial_aperture_id 0000000000000001
 end
 arch floor_grit3b
 x 15

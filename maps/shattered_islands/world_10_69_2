@@ -40,7 +40,6 @@ arch floor_fs_grey1c
 y 22
 end
 arch brazier_lit
-glow_radius 5
 y 22
 end
 arch floor_fs_grey1b
@@ -192,7 +191,6 @@ x 5
 y 22
 end
 arch brazier_lit
-glow_radius 5
 x 5
 y 22
 end
@@ -383,7 +381,6 @@ x 10
 y 22
 end
 arch brazier_lit
-glow_radius 5
 x 10
 y 22
 end
@@ -478,7 +475,6 @@ x 13
 y 22
 end
 arch brazier_lit
-glow_radius 5
 x 13
 y 22
 end
@@ -669,7 +665,6 @@ x 18
 y 22
 end
 arch brazier_lit
-glow_radius 5
 x 18
 y 22
 end
@@ -824,7 +819,6 @@ x 23
 y 22
 end
 arch brazier_lit
-glow_radius 5
 x 23
 y 22
 end

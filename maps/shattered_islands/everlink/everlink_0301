@@ -77,7 +77,6 @@ arch lantern_magic.131
 direction 7
 y 12
 glow_radius 9
-light_color ffd080
 end
 arch water_lt3
 y 13
@@ -516,7 +515,6 @@ direction 3
 x 4
 y 7
 glow_radius 9
-light_color ffd080
 end
 arch fstone1b
 x 4
@@ -1077,7 +1075,6 @@ direction 7
 x 8
 y 11
 glow_radius 9
-light_color ffd080
 end
 arch grassd_8
 x 8
@@ -1330,7 +1327,6 @@ direction 3
 x 10
 y 6
 glow_radius 9
-light_color ffd080
 end
 arch fstone1c
 x 10
@@ -2123,7 +2119,6 @@ direction 3
 x 15
 y 5
 glow_radius 9
-light_color ffd080
 end
 arch fstone1c
 x 15
@@ -2604,7 +2599,6 @@ arch lantern2_magic.131
 x 18
 y 2
 glow_radius 9
-light_color ffd080
 end
 arch fstone1c
 x 18
@@ -2964,7 +2958,6 @@ arch lantern_magic.131
 x 20
 y 7
 glow_radius 9
-light_color ffd080
 end
 arch grassd_7
 x 20
@@ -3385,7 +3378,6 @@ arch lantern_magic.131
 x 23
 y 4
 glow_radius 9
-light_color ffd080
 end
 arch grassd_1
 x 23

@@ -1090,20 +1090,9 @@ x 9
 y 11
 end
 arch ladder_up
-layer 4
 slaying mine_entrance_a
 hp 14
 sp 13
-x 9
-y 11
-end
-arch check_inv
-layer 0
-sys_object 1
-direction 7
-slaying clearhaven_mine_exit
-sp 1
-last_grace 1
 x 9
 y 11
 end
@@ -1111,11 +1100,16 @@ arch celestial_door1_locked
 name locked service hatch
 direction 3
 slaying clearhaven_mine_exit
-no_magic 1
-damned 1
 x 9
 y 11
 celestial_aperture_id 0000000000000001
+end
+arch check_inv
+slaying clearhaven_mine_exit
+sp 1
+last_grace 1
+x 9
+y 11
 end
 arch floor_grit3c
 x 9
@@ -3485,11 +3479,11 @@ arch floor_grit3c
 x 37
 y 19
 end
-arch light2
+arch crystal11
 x 37
 y 19
 end
-arch crystal11
+arch light2
 x 37
 y 19
 end

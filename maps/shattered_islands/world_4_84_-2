@@ -764,7 +764,6 @@ x 16
 y 6
 end
 arch exit_green
-glow_radius 3
 x 16
 y 6
 end

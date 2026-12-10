@@ -1901,16 +1901,6 @@ direction 1
 x 14
 y 18
 end
-arch water_lt_m
-direction 1
-x 14
-y 18
-end
-arch water_lt_m
-direction 1
-x 14
-y 18
-end
 arch water_md4
 x 14
 y 19

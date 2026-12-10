@@ -2687,7 +2687,6 @@ arch grassd_5
 x 19
 end
 arch lantern_magic.131
-glow_radius 5
 x 19
 end
 arch grassd_2
@@ -3319,7 +3318,6 @@ x 23
 y 4
 end
 arch lantern_magic.131
-glow_radius 5
 direction 3
 x 23
 y 4
@@ -3354,7 +3352,6 @@ y 9
 end
 arch lantern_magic.131
 direction 7
-glow_radius 5
 x 23
 y 9
 end

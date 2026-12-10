@@ -61,10 +61,6 @@ arch floor_grit3b
 x 1
 y 1
 end
-arch light3
-x 1
-y 1
-end
 arch ladder_down
 layer 4
 hp 3
@@ -77,6 +73,10 @@ layer 5
 slaying ../../../world_8_78
 hp 6
 sp 23
+x 1
+y 1
+end
+arch light3
 x 1
 y 1
 end
@@ -549,13 +549,13 @@ arch floor_grit3b
 x 8
 y 3
 end
-arch light2
-x 8
-y 3
-end
 arch ladder_down
 hp 10
 sp 5
+x 8
+y 3
+end
+arch light2
 x 8
 y 3
 end
@@ -1213,14 +1213,14 @@ arch floor_grit3c
 x 15
 y 5
 end
-arch light2
-x 15
-y 5
-end
 arch ladder_down
 slaying mine_entrance_a
 hp 17
 sp 14
+x 15
+y 5
+end
+arch light2
 x 15
 y 5
 end

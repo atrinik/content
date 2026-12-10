@@ -1640,7 +1640,6 @@ x 13
 y 13
 end
 arch fireplace_left
-glow_radius 2
 x 13
 y 13
 end

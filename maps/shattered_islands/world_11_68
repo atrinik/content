@@ -634,7 +634,6 @@ y 4
 end
 arch lantern_magic.131
 direction 5
-glow_radius 5
 x 4
 y 4
 end
@@ -664,7 +663,6 @@ y 9
 end
 arch lantern_magic.131
 direction 5
-glow_radius 5
 x 4
 y 9
 end
@@ -700,7 +698,6 @@ y 14
 end
 arch lantern_magic.131
 direction 5
-glow_radius 5
 x 4
 y 14
 end
@@ -730,7 +727,6 @@ y 19
 end
 arch lantern_magic.131
 direction 5
-glow_radius 5
 x 4
 y 19
 end
@@ -1332,7 +1328,6 @@ x 9
 y 4
 end
 arch lantern_magic.131
-glow_radius 5
 x 9
 y 4
 end
@@ -1357,7 +1352,6 @@ x 9
 y 9
 end
 arch lantern_magic.131
-glow_radius 5
 direction 3
 x 9
 y 9
@@ -1392,7 +1386,6 @@ y 14
 end
 arch lantern_magic.131
 direction 7
-glow_radius 5
 x 9
 y 14
 end
@@ -1421,7 +1414,6 @@ x 9
 y 19
 end
 arch lantern_magic.131
-glow_radius 5
 x 9
 y 19
 end
@@ -1945,7 +1937,6 @@ x 14
 y 9
 end
 arch lantern_magic.131
-glow_radius 5
 direction 3
 x 14
 y 9
@@ -1980,7 +1971,6 @@ y 14
 end
 arch lantern_magic.131
 direction 7
-glow_radius 5
 x 14
 y 14
 end

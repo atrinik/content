@@ -40,7 +40,7 @@ jobs:
     env:
       # atrinik/tools revision that provides the Qt map checker (GPL-2.0-or-later,
       # run as an external tool; nothing is copied into this repository).
-      MAP_CHECKER_REF: 572ed643882b9c6a34d6f71b963f0763d8c137d3
+      MAP_CHECKER_REF: c3cc3a4dbd21b1da12066a1fe2c65ed32fa73253
       RUNTIME: build/map-checker-runtime
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

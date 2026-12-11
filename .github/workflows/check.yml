@@ -40,7 +40,7 @@ jobs:
     env:
       # atrinik/tools revision that provides the Qt map checker (GPL-2.0-or-later,
       # run as an external tool; nothing is copied into this repository).
-      MAP_CHECKER_REF: abff17c851c8971253a311fee5b4b3358dd0cba1
+      MAP_CHECKER_REF: 572ed643882b9c6a34d6f71b963f0763d8c137d3
       RUNTIME: build/map-checker-runtime
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -70,7 +70,7 @@ jobs:
           python3 build/map-checker-tools/map-checker-qt/dependencies.py sync
           python3 build/map-checker-tools/map-checker-qt/dependencies.py verify
 
-      - name: Fail on map checker findings missing from the baseline
+      - name: Fail on any map checker finding
         run: >-
           python3 build/map-checker-tools/map-checker-qt/map-checker.py
           --content-root "${GITHUB_WORKSPACE}"
@@ -78,8 +78,7 @@ jobs:
           --regions "${RUNTIME}/maps/regions.reg"
           --directory "${RUNTIME}/maps"
           --exclude celestial-fixtures
-          --baseline-root "${RUNTIME}"
-          --baseline tools/map-checker-baseline.json
+          --fail-on-findings
 
   release-safety:
     name: Release safety

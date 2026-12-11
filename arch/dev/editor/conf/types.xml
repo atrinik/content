@@ -448,19 +448,19 @@
 
 		If the value is negative, this object will invoke darkness.
 	</attribute>
-	<attribute arch="magic" editor="magic bonus" type="int">
-		&lt;Magic bonus&gt; makes the light glow stronger while lit: it
-		is added to the &lt;glow radius&gt; the light is lit with, up to the
-		strongest light profile. A negative (cursed) &lt;magic bonus&gt;
-		dims the light, but never puts it out. Darkness sources are not
-		affected.
-	</attribute>
 	<attribute arch="glow_radius" editor="light on" type="int">
-		Applyable light can be turned on or off. The value above will
-		determinate how and then it's copied to this value. If this
-		value is 0 (default) the light is off - every other value means
-		on. This value is normally autoset when applied but can be set
-		by map makers to simulate light on.
+		Applyable light can be turned on or off. When the light is lit,
+		&lt;glow radius&gt; adjusted by &lt;magic bonus&gt; is copied to this
+		value. If this value is 0 (default) the light is off - every other
+		value means on. This value is normally autoset when applied but can
+		be set by map makers to simulate light on.
+	</attribute>
+	<attribute arch="magic" editor="magic bonus" type="int">
+		When the light is lit by applying it, &lt;magic bonus&gt; is added to
+		the &lt;glow radius&gt; it is lit with, up to 13, so the light glows
+		stronger. A negative (cursed) &lt;magic bonus&gt; dims the light, but
+		never puts it out. Darkness sources are not affected. A light preset
+		with &lt;light on&gt; keeps that value until it is lit again.
 	</attribute>
 	<attribute arch="maxhp" editor="max. ticks of light" type="int">
 		&lt;Max. Ticks of Light&gt; defines the maximal value of
@@ -1090,8 +1090,8 @@
 	<attribute arch="magic" editor="magic bonus" type="int">
 		&lt;Magic bonus&gt; adds to the wearer's armour class, even when
 		the gloves have no &lt;armour class&gt; of their own. If the gloves
-		also have &lt;weapon class&gt;, &lt;magic bonus&gt; increases that
-		too.
+		also have &lt;weapon class&gt; or damage, &lt;magic bonus&gt;
+		increases those too.
 	</attribute>
 </type>
 

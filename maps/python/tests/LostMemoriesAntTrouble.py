@@ -5,6 +5,7 @@ from unittest import mock
 
 import Atrinik
 import Merchant
+from Interface import Interface
 from InterfaceQuests import lost_memories
 from QuestManager import QuestManager
 from tests import TestSuite
@@ -35,10 +36,10 @@ LEGACY_INFO = {
                 "hay).",
 }
 
-HEAD_LINK = b"Here's the queen's head."
-PROPOSED_LINK = b"Yes, she proposed to calm the ants."
-CALMED_LINK = b"The ants have been calmed."
-HEAD_REMINDER = b"You should bring her head to him at his tavern"
+HEAD_LINK = "Here's the queen's head."
+PROPOSED_LINK = "Yes, she proposed to calm the ants."
+CALMED_LINK = "The ants have been calmed."
+HEAD_REMINDER = "You should bring her head to him at his tavern"
 
 
 def authored_info(path):
@@ -63,6 +64,15 @@ class LostMemoriesAntTroubleSuite(TestSuite):
             "ranger", activator.x, activator.y
         )
         self.arvend.name = "Arvend Blessed"
+
+        # The plugin test player's socket never drains, and clearing
+        # s_packets does not release its outbound queue allowance, so every
+        # packet any suite sends counts against one shared limit. Keep these
+        # scenarios from spending it on quest sounds; dialogs are captured
+        # below instead of being sent.
+        sound = mock.patch.object(QuestManager, "sound")
+        sound.start()
+        self.addCleanup(sound.stop)
 
     def tearDown(self):
         for npc in (self.angela, self.arvend):
@@ -90,19 +100,26 @@ class LostMemoriesAntTroubleSuite(TestSuite):
             del pl.factions[ANT_FACTION]
 
     def talk(self, path, npc, msg):
-        packets = activator.Controller().s_packets
-        packets.clear()
+        """Run one compiled NPC dialog and return the text and links shown."""
+
+        shown = []
+
+        def capture(dialog):
+            shown.append(dialog._msg)
+            shown.extend(dialog._links)
+
         # The bartender's stock is event-object state, which a direct call
         # outside an NPC event does not have; the quest dialog does not use it.
-        with mock.patch.object(Merchant.Seller, "goods",
-                               new_callable=mock.PropertyMock,
-                               return_value=[]):
+        with mock.patch.object(Interface, "send", new=capture), \
+                mock.patch.object(Merchant.Seller, "goods",
+                                  new_callable=mock.PropertyMock,
+                                  return_value=[]):
             runpy.run_path(path, init_globals={
                 "activator": activator,
                 "me": npc,
                 "msg": msg,
             })
-        return b"".join(packets)
+        return "\n".join(shown)
 
     def talk_angela(self, msg):
         return self.talk(ANGELA_INTERFACE, self.angela, msg)
@@ -217,7 +234,7 @@ class LostMemoriesAntTroubleSuite(TestSuite):
         self.assertTrue(self.quest().finished(SLAY_QUEEN))
 
         conversation = self.talk_angela("resolved")
-        self.assertIn(b"you also calmed the ants", conversation)
+        self.assertIn("you also calmed the ants", conversation)
         self.assertIn(HEAD_REMINDER, conversation)
 
         qm = self.quest()
@@ -247,7 +264,7 @@ class LostMemoriesAntTroubleSuite(TestSuite):
 
         silver = self.count("silvercoin")
         conversation = self.talk_arvend("head")
-        self.assertIn(b"you calmed the ants as well", conversation)
+        self.assertIn("you calmed the ants as well", conversation)
         self.assertEqual(silver + 20, self.count("silvercoin"))
         self.assertEqual([], self.heads())
         qm = self.quest()
@@ -270,7 +287,7 @@ class LostMemoriesAntTroubleSuite(TestSuite):
 
         silver = self.count("silvercoin")
         conversation = self.talk_arvend("head")
-        self.assertIn(b"you calmed the ants as well", conversation)
+        self.assertIn("you calmed the ants as well", conversation)
         self.assertEqual(silver + 20, self.count("silvercoin"))
         self.assertEqual([], self.heads())
         qm = self.quest()
@@ -281,7 +298,7 @@ class LostMemoriesAntTroubleSuite(TestSuite):
         self.assertFalse(qm.started("report_sam"))
 
         conversation = self.talk_angela("resolved")
-        self.assertIn(b"you also calmed the ants", conversation)
+        self.assertIn("you also calmed the ants", conversation)
         self.assertNotIn(HEAD_REMINDER, conversation)
         qm = self.quest()
         self.assertEqual(Atrinik.QUEST_STATUS_COMPLETED,
@@ -294,7 +311,7 @@ class LostMemoriesAntTroubleSuite(TestSuite):
 
         silver = self.count("silvercoin")
         conversation = self.talk_arvend("head")
-        self.assertNotIn(b"you calmed the ants as well", conversation)
+        self.assertNotIn("you calmed the ants as well", conversation)
         self.assertEqual(silver + 15, self.count("silvercoin"))
         qm = self.quest()
         self.assertEqual(Atrinik.QUEST_STATUS_COMPLETED,
@@ -305,7 +322,7 @@ class LostMemoriesAntTroubleSuite(TestSuite):
                       self.part(qm, "report_angela").msg)
 
         conversation = self.talk_angela("resolved")
-        self.assertIn(b"killed the ant queen in cold blood", conversation)
+        self.assertIn("killed the ant queen in cold blood", conversation)
         qm = self.quest()
         self.assertEqual(Atrinik.QUEST_STATUS_FAILED,
                          self.status(qm, BEFRIEND))
@@ -321,7 +338,7 @@ class LostMemoriesAntTroubleSuite(TestSuite):
         self.take_head()
 
         conversation = self.talk_angela("resolved")
-        self.assertIn(b"angering them once more", conversation)
+        self.assertIn("angering them once more", conversation)
         self.assertIn(HEAD_REMINDER, conversation)
         qm = self.quest()
         self.assertEqual(Atrinik.QUEST_STATUS_COMPLETED,
@@ -337,7 +354,7 @@ class LostMemoriesAntTroubleSuite(TestSuite):
         silver = self.count("silvercoin")
         self.assertIn(HEAD_LINK, self.talk_arvend("hello"))
         conversation = self.talk_arvend("head")
-        self.assertNotIn(b"you calmed the ants as well", conversation)
+        self.assertNotIn("you calmed the ants as well", conversation)
         self.assertEqual(silver + 15, self.count("silvercoin"))
         self.assertEqual([], self.heads())
         self.assert_reported_to_sam(self.quest())
@@ -347,7 +364,7 @@ class LostMemoriesAntTroubleSuite(TestSuite):
         self.calm_ants()
 
         conversation = self.talk_angela("resolved")
-        self.assertIn(b"didn't kill the queen", conversation)
+        self.assertIn("didn't kill the queen", conversation)
         self.assertNotIn(HEAD_REMINDER, conversation)
         qm = self.quest()
         self.assertEqual(Atrinik.QUEST_STATUS_FAILED,

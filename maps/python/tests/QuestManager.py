@@ -678,6 +678,148 @@ class QuestManagerSuite(TestSuite):
         self.assertFalse(sword.f_startequip)
         sword.Destroy("test.quest-objective-cleanup")
 
+    @staticmethod
+    def info_refresh_quest(info):
+        """Build a quest whose part info carries the given revision tag."""
+
+        def part(uid, **extra):
+            data = {
+                "info": "{} guidance, {}".format(uid, info),
+                "uid": uid,
+                "name": uid.capitalize(),
+            }
+            data.update(extra)
+            return data
+
+        return {
+            "parts": OrderedDict((
+                ("active", part("active")),
+                ("done", part("done")),
+                ("lost", part("lost")),
+                ("outer", part("outer", parts=OrderedDict((
+                    ("inner", part("inner")),
+                )))),
+            )),
+            "name": "Info Refresh Quest",
+            "uid": "info_refresh_quest",
+        }
+
+    def part_states(self, qm):
+        return sorted(
+            (obj.name, obj.magic, obj.msg) for obj in qm.quest_object.inv
+        )
+
+    def test_15_refresh_updates_only_active_part_info(self):
+        qm = QuestManager(activator, self.info_refresh_quest("old"))
+        for part in ("active", "done", "lost", "outer", ["outer", "inner"]):
+            qm.start(part)
+        self.assertFalse(qm.complete("done"))
+        self.assertFalse(qm.fail("lost"))
+        before = self.part_states(qm)
+        self.assertIn(
+            ("done", Atrinik.QUEST_STATUS_COMPLETED, "done guidance, old"),
+            before,
+        )
+
+        current = QuestManager(activator, self.info_refresh_quest("new"))
+
+        self.assertEqual(qm.quest_object, current.quest_object)
+        self.assertEqual(Atrinik.QUEST_STATUS_STARTED,
+                         current.get_quest_status())
+        self.assertEqual([
+            ("active", Atrinik.QUEST_STATUS_STARTED, "active guidance, new"),
+            ("done", Atrinik.QUEST_STATUS_COMPLETED, "done guidance, old"),
+            ("inner", Atrinik.QUEST_STATUS_STARTED, "inner guidance, new"),
+            ("lost", Atrinik.QUEST_STATUS_FAILED, "lost guidance, old"),
+            ("outer", Atrinik.QUEST_STATUS_STARTED, "outer guidance, new"),
+        ], self.part_states(current))
+
+        # Running again, or loading again, changes nothing further.
+        after = self.part_states(current)
+        self.assertEqual(0, current.refresh_part_info())
+        self.assertEqual(
+            after,
+            self.part_states(
+                QuestManager(activator, self.info_refresh_quest("new"))
+            ),
+        )
+
+        # The refreshed text survives a save and reload of the part object
+        # unchanged, so the next load finds nothing to update.
+        saved = current.quest_object.FindObject(name="active")
+        reloaded = Atrinik.CreateObject("quest_container")
+        try:
+            reloaded.Load("{}\n".format(
+                "\n".join(saved.Save().splitlines()[1:-1])
+            ))
+            self.assertEqual("active guidance, new", reloaded.msg)
+            self.assertEqual(Atrinik.QUEST_STATUS_STARTED, reloaded.magic)
+        finally:
+            reloaded.Destroy()
+
+    def test_16_refresh_leaves_finished_quests_alone(self):
+        for transition, status in (
+                ("complete", Atrinik.QUEST_STATUS_COMPLETED),
+                ("fail", Atrinik.QUEST_STATUS_FAILED)):
+            with self.subTest(transition=transition):
+                quest_container = activator.Controller().quest_container
+                while quest_container.inv:
+                    quest_container.inv[0].Destroy()
+
+                quest = self.info_refresh_quest("old")
+                quest["parts"] = OrderedDict((
+                    ("active", quest["parts"]["active"]),
+                ))
+                qm = QuestManager(activator, quest)
+                qm.start("active")
+                self.assertTrue(getattr(qm, transition)("active"))
+                self.assertEqual(status, qm.get_quest_status())
+
+                quest = self.info_refresh_quest("new")
+                quest["parts"] = OrderedDict((
+                    ("active", quest["parts"]["active"]),
+                ))
+                current = QuestManager(activator, quest)
+                self.assertEqual(status, current.get_quest_status())
+                self.assertEqual(
+                    [("active", status, "active guidance, old")],
+                    self.part_states(current),
+                )
+                self.assertEqual(0, current.refresh_part_info())
+
+    def test_17_refresh_skips_parts_it_cannot_match(self):
+        old = OrderedDict((
+            ("shared", {"info": "outer shared, old", "uid": "shared",
+                        "name": "Shared", "parts": OrderedDict((
+                            ("shared", {"info": "inner shared, old",
+                                        "uid": "shared", "name": "Shared"}),
+                        ))}),
+            ("silent", {"info": "silent, old", "uid": "silent",
+                        "name": "Silent"}),
+        ))
+        qm = QuestManager(activator, {
+            "parts": old, "name": "Unmatched Quest", "uid": "unmatched_quest",
+        })
+        qm.start("shared")
+        qm.start("silent")
+
+        new = OrderedDict((
+            ("shared", {"info": "outer shared, new", "uid": "shared",
+                        "name": "Shared", "parts": OrderedDict((
+                            ("shared", {"info": "inner shared, new",
+                                        "uid": "shared", "name": "Shared"}),
+                        ))}),
+            ("silent", {"uid": "silent", "name": "Silent"}),
+        ))
+        current = QuestManager(activator, {
+            "parts": new, "name": "Unmatched Quest", "uid": "unmatched_quest",
+        })
+        self.assertEqual({}, current.authored_part_info())
+        self.assertEqual([
+            ("shared", Atrinik.QUEST_STATUS_STARTED, "outer shared, old"),
+            ("silent", Atrinik.QUEST_STATUS_STARTED, "silent, old"),
+        ], self.part_states(current))
+
 
 activator = Atrinik.WhoIsActivator()
 me = Atrinik.WhoAmI()

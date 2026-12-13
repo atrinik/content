@@ -44,15 +44,35 @@ class PullRequestMetadataTests(unittest.TestCase):
             with self.subTest(title=title):
                 self.assertEqual([], POLICY.validation_errors(title, body))
 
-    def test_rejects_shorthand_when_hidden_type_is_breaking(self) -> None:
+    def test_rejects_shorthand_when_hidden_commit_reaches_notes(self) -> None:
+        ref = "Part of atrinik/atrinik#357"
         for title, body in (
-            ("chore!: drop the old format", "Part of atrinik/atrinik#357"),
-            ("chore: drop the old format", "Part of atrinik/atrinik#357\n\nBREAKING CHANGE: gone"),
+            ("chore!: drop the old format", ref),
+            ("chore(deps)!: drop the old format", ref),
+            ("chore(a): x(b)!: y", ref),
+            ("chore: drop the old format", ref + "\n\nBREAKING CHANGE: gone"),
+            ("chore: drop the old format", ref + "\n\nBREAKING-CHANGE: gone"),
+            ("chore: drop the old format", ref + "\n* breaking change: gone"),
+            ("chore: drop the old format", ref + "\r\nRelease-As: 2.0.0"),
         ):
-            with self.subTest(title=title):
+            with self.subTest(title=title, body=body):
                 errors = POLICY.validation_errors(title, body)
                 self.assertEqual(1, len(errors))
                 self.assertIn("ambiguous nonclosing reference", errors[0])
+
+    def test_rejects_shorthand_for_every_rendered_type(self) -> None:
+        for kind in ("feat", "feature", "fix", "perf", "revert"):
+            with self.subTest(kind=kind):
+                errors = POLICY.validation_errors(
+                    "{}: keep links honest".format(kind), "Refs atrinik/atrinik#357"
+                )
+                self.assertEqual(1, len(errors))
+
+    def test_dependabot_breaking_heading_without_colon_stays_hidden(self) -> None:
+        body = "<h3>BREAKING CHANGES</h3>\n<li>see actions/setup-node#1627</li>"
+        self.assertEqual(
+            [], POLICY.validation_errors("chore(deps): bump the monthly group", body)
+        )
 
     def test_title_shorthand_is_rejected_for_hidden_types(self) -> None:
         errors = POLICY.validation_errors("chore: follow atrinik/atrinik#357", "")

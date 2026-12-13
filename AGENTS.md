@@ -85,9 +85,10 @@
   shorthand is reserved for explicit closing lines because release notes list
   leftover shorthand against the commit, and breaking-change notes link it to
   this repository. The check applies to bodies that reach the release notes:
-  `feat`, `fix`, `perf` and `revert` titles, and breaking changes of any type.
-  Hidden types such as Dependabot's `chore(deps)` are not rendered, so their
-  quoted upstream changelogs pass unchanged.
+  `feat`, `feature`, `fix`, `perf` and `revert` titles, and any commit marked
+  breaking or carrying a `Release-As:` line. Hidden types such as Dependabot's
+  `chore(deps)` are not rendered, so their quoted upstream changelogs pass
+  unchanged.
 - Historical `1.x` releases remain immutable. Live ruleset removal and exact
   branch deletion belong only to the separately authorized governance gate.
 - Preserve unrelated work and finish with `git diff --check`.

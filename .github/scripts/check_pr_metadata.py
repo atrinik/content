@@ -15,12 +15,17 @@ CROSS_REPOSITORY_SHORTHAND = re.compile(
     r"(?<![\w/])([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)#([1-9][0-9]*)"
 )
 # Types the conventionalcommits release-notes preset renders; it hides every
-# other type (chore, ci, build, docs, ...) unless the commit is breaking. Body
-# references of a hidden, non-breaking commit never reach the release notes,
-# so Dependabot's upstream changelog excerpts need no rewriting.
+# other type (chore, ci, build, docs, ...). A hidden commit still appears when
+# it is breaking or carries a Release-As line. Body references of a hidden
+# commit otherwise never reach the release notes, so Dependabot's quoted
+# upstream changelogs need no rewriting. The markers below deliberately match
+# more than the parser does (anywhere, any case), so a near miss keeps the
+# stricter rule. Checked against conventional-changelog-conventionalcommits
+# 9.3.1 and conventional-commits-parser 7.1.4.
 RELEASE_NOTE_TYPES = frozenset({"feat", "feature", "fix", "perf", "revert"})
-TITLE_TYPE = re.compile(r"^([a-z][a-z0-9-]*)(?:\([^)]*\))?(!)?:")
-BREAKING_FOOTER = re.compile(r"^BREAKING[ -]CHANGE:", re.MULTILINE)
+TITLE_TYPE = re.compile(r"^([a-z][a-z0-9-]*)[(!:]")
+BREAKING_TITLE = re.compile(r"!:")
+UNHIDING_BODY = re.compile(r"breaking[ -]change:|release-as:", re.IGNORECASE)
 CLOSING_LINE = re.compile(
     r"^[ \t]*(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s*:?[ \t]+",
     re.IGNORECASE,
@@ -35,8 +40,8 @@ def reaches_release_notes(title: str, body: str) -> bool:
         return True
     return (
         match.group(1) in RELEASE_NOTE_TYPES
-        or match.group(2) == "!"
-        or BREAKING_FOOTER.search(body) is not None
+        or BREAKING_TITLE.search(title) is not None
+        or UNHIDING_BODY.search(body) is not None
     )
 
 

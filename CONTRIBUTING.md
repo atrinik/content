@@ -11,7 +11,10 @@ organization-owner decision. Release ownership and recovery boundaries are in
 Open changes through a pull request whose title uses Conventional Commits
 style. Use a full GitHub issue URL for nonclosing cross-repository references;
 reserve `owner/repository#number` shorthand for explicit closing lines so
-Semantic Release does not report an unrelated issue as closed. Preserve nearby
+Semantic Release does not attach an unrelated issue to the release notes. The
+rule covers pull requests whose body reaches those notes (`feat`, `feature`,
+`fix`, `perf`, `revert`, and anything breaking or carrying `Release-As:`);
+hidden types such as `chore` are exempt. Preserve nearby
 `LICENSE` files and update attribution whenever an asset is added, replaced,
 renamed, or moved. Do not assume a neighboring asset's license applies without
 evidence.

@@ -82,8 +82,13 @@
 - Commits and pull-request titles use Conventional Commits. Every squash merge
   is released by semantic-release. Use full GitHub issue URLs for nonclosing
   cross-repository linkage in pull-request bodies; `owner/repository#number`
-  shorthand is reserved for explicit closing lines because release notes treat
-  otherwise leftover shorthand as closed issues.
+  shorthand is reserved for explicit closing lines because release notes list
+  leftover shorthand against the commit, and breaking-change notes link it to
+  this repository. The check applies to bodies that reach the release notes:
+  `feat`, `feature`, `fix`, `perf` and `revert` titles, and any commit marked
+  breaking or carrying a `Release-As:` line. Hidden types such as Dependabot's
+  `chore(deps)` are not rendered, so their quoted upstream changelogs pass
+  unchanged.
 - Historical `1.x` releases remain immutable. Live ruleset removal and exact
   branch deletion belong only to the separately authorized governance gate.
 - Preserve unrelated work and finish with `git diff --check`.

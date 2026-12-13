@@ -180,7 +180,6 @@ arch floor_fs_grey1c
 x 1
 end
 arch brazier_lit
-glow_radius 5
 x 1
 end
 arch map_info
@@ -423,7 +422,6 @@ x 1
 y 23
 end
 arch brazier_lit
-glow_radius 5
 x 1
 y 23
 end

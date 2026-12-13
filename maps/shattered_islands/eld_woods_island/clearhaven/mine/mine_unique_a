@@ -730,7 +730,6 @@ x 4
 y 16
 end
 arch wall_cave1.141
-direction 7
 x 4
 y 16
 end
@@ -3164,6 +3163,7 @@ x 20
 y 18
 end
 arch small_stones
+sub_layer 1
 x 20
 y 18
 end

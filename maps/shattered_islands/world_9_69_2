@@ -226,7 +226,6 @@ x 1
 y 4
 end
 arch brazier_lit
-glow_radius 5
 x 1
 y 4
 end
@@ -251,7 +250,6 @@ x 1
 y 9
 end
 arch brazier_lit
-glow_radius 5
 x 1
 y 9
 end
@@ -276,7 +274,6 @@ x 1
 y 14
 end
 arch brazier_lit
-glow_radius 5
 x 1
 y 14
 end
@@ -991,7 +988,6 @@ x 9
 y 22
 end
 arch brazier_lit
-glow_radius 5
 x 9
 y 22
 end
@@ -1146,7 +1142,6 @@ x 14
 y 22
 end
 arch brazier_lit
-glow_radius 5
 x 14
 y 22
 end
@@ -1301,7 +1296,6 @@ x 19
 y 22
 end
 arch brazier_lit
-glow_radius 5
 x 19
 y 22
 end

@@ -1531,7 +1531,7 @@
     },
     "c72bb232af06c8b3fcae2b566674894d27bc71e4c470b36c7d89c898b4d4672e": {
       "rationale": "Applied runtime review covers torch at active radius 3 with ffc080 light and its Classic clone-derived torch art.",
-      "semantic_sha256": "10d88ee44a321720267f2a935378722ae80ffd42c92a3cf77cc5ad1a70b24bb3"
+      "semantic_sha256": "9b57a8e7656f7c4bcb33a5004380521b323f60e962bbd14ed46412e0c6f7d26b"
     },
     "d4a8b47cfd0bdfa350827fbf3ce1c6e7d7e0b73113da3b0c70443953e9ecedba": {
       "rationale": "Applied runtime review covers lamp at active radius 5 with ffd080 light and its Classic clone-derived lamp art.",
@@ -1968,14 +1968,14 @@
       "rationale": "Rendered Clearhaven Mine in the issue65_0008 batch; neutral map-local fill preserves the interior ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "f9c83332433204f4a05ed7f042e6109fdc6a58265d905ff39aa2c51ad1840816"
+      "semantic_sha256": "e36b01adaaf0294b675134678ba47e66ba1a9b7c520c580915d50e9a48262478"
     },
     "maps/shattered_islands/eld_woods_island/clearhaven/mine/mine_entrance_a": {
       "uncolored_disposition": "neutral",
       "rationale": "Rendered Clearhaven Mine in the issue65_0009 batch; neutral map-local fill preserves the interior ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "d8baebeaf41b20ff4b481110aa70dd6818fb9955e92732d70fd7731381607f71"
+      "semantic_sha256": "71387a40200bee843f0fd2ee93f35ad692a53081578cc89e994976b53325aeba"
     },
     "maps/shattered_islands/eld_woods_island/clearhaven/mine/mine_unique": {
       "uncolored_disposition": "neutral",
@@ -1984,14 +1984,14 @@
         "peasant": "Map-local visible emitter intentionally retains neutral light after rendered contextual review."
       },
       "art_overrides": {},
-      "semantic_sha256": "b39bb74336db4b623f8f533cf6eaceaf8fddd2e484272fc3178a7b8fb3993147"
+      "semantic_sha256": "ca92a50e7104b835301a08616c72dec32f871f826366d0a87aa1689389f358aa"
     },
     "maps/shattered_islands/eld_woods_island/clearhaven/mine/mine_unique_a": {
       "uncolored_disposition": "neutral",
       "rationale": "Rendered Clearhaven Mine in the issue65_0011 batch; neutral map-local fill preserves the interior ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "c5b699021bc64ae9fad8f59e5f68c8351e13cf18f2248eabe3899eb93d07d997"
+      "semantic_sha256": "2ba99578460bde0053c6ff692bc797cfba824df498e01894f94147c13373786e"
     },
     "maps/shattered_islands/eld_woods_island/clearhaven/mine/mine_unique_tipper": {
       "uncolored_disposition": "neutral",
@@ -2063,7 +2063,7 @@
       "rationale": "Four wall-mounted magic lanterns own their inherited radius-7 warm-gold sources while the visible candles and fireplace retain their inherited gold and orange-red colors. Indoor table fill, statue lighting, and broad outdoor navigation sources remain deliberately neutral so the tile keeps distinct landmarks without a uniform wash.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "6526c622ee18582b161ff8f46874d1b9d3f5e2c97b226d34830afd94890ec7e2"
+      "semantic_sha256": "f67d23eaaf46e1345783898331933ab1a3e30f2bbddd46f696dfbd95fcefffd7"
     },
     "maps/shattered_islands/everlink/everlink_0102": {
       "uncolored_disposition": "neutral",
@@ -2079,7 +2079,7 @@
       "rationale": "Eight compact radius-3 garden sources use organic yellow-green around the planted seating and central flower-tree bed. The existing campfire helper matches its orange-red fixture and the magic lantern owns its exact radius-9 warm-gold source; all other broad outdoor sources remain neutral to protect navigation and linked-map transitions.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "0e44026ceff623eb110dc6809ada21d485457eb3b76b251288b2bd4c5927ae8d"
+      "semantic_sha256": "92fa18f006e80a1b56bf7793cfbbef2ad82be69585e1e6d4146ea058bec1c473"
     },
     "maps/shattered_islands/everlink/everlink_0202": {
       "uncolored_disposition": "neutral",
@@ -2093,28 +2093,28 @@
       "rationale": "Eight magic lanterns own exact radius-9 warm-gold sources. The other radius-9 building, path, altar, and garden sources remain deliberately neutral, while the fireplace and candle retain inherited fire and candle colors; this confines gold to established fixtures instead of recoloring the tile's navigation grid.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "0a4fc010afd22e4f45647b25788fc0f273d8064c96d3f84da54af90899a9945d"
+      "semantic_sha256": "760e9dff7b25d4631625780a7e6e1a724052907141e67519b4d61d9b013ac9f3"
     },
     "maps/shattered_islands/everlink/everlink_0302": {
       "uncolored_disposition": "neutral",
       "rationale": "Two magic lanterns own exact radius-9 warm-gold sources at the southeast garden edge. Construction-floor and shop navigation fill remains deliberately neutral, while the wall fireplace and candle retain compact inherited colors, keeping the tile boundary readable without turning the six broad interior sources into a wash. The wall-fireplace placement (direction 7) was reviewed at midnight with smooth lighting; paired discrete representatives cover both supported directions, wall/corner boundaries, narrow rooms, and dense overlaps. Its radius-1 ff6030 default preserves silhouettes and navigation without flattening ambient darkness.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "44fdbcd3fbd7d4dc6d9c4f7fc0ce7cca06d6a9ac885391e3c9d63a19b87d579e"
+      "semantic_sha256": "4ed025b01aa01406bb9dd387b6df2370edf4b0bf20ef546cae2b5434a03295a9"
     },
     "maps/shattered_islands/everlink/everlink_0401": {
       "uncolored_disposition": "neutral",
       "rationale": "The visible magic pool owns its established radius-7 cyan footprint, three magic lanterns own exact radius-9 warm-gold sources, the bounded table-garden source uses organic yellow-green, and the campfire helper matches its orange-red fixture. Grave fire, cauldron, and campfire colors remain distinct; the two remaining broad radius-9 sources stay neutral to preserve the water edge and routes.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "9f9c4613a357376a457b981a42339a12ce21a61b7c6a44ea0bbeb035358b6765"
+      "semantic_sha256": "8006058d38772ac3a9988260204a72639f5e2200a7a346c1c01b3179f6323479"
     },
     "maps/shattered_islands/everlink/everlink_0402": {
       "uncolored_disposition": "neutral",
       "rationale": "Three magic lanterns own exact radius-9 warm-gold sources, while the candle and fireplace retain inherited gold and orange-red. The remaining building and path radius-9 sources stay deliberately neutral, including the west boundary row, so the compact colored landmarks do not flatten the outer transition or indoor route contrast.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "4328e8b89e32d0a2ff8c3e399a7265364a2a7c610195726593b89b63bd5b75c3"
+      "semantic_sha256": "73053d0528074be885f61ad383e37f2bf46d1df0c5d5bae02b3a96f1e2d7007d"
     },
     "maps/shattered_islands/incuna/apartments/beach_nook": {
       "uncolored_disposition": "neutral",
@@ -2125,7 +2125,7 @@
         "1404": "The firefly animation is an authored map-local art override retained for the visible fixture.",
         "1754": "The firefly animation is an authored map-local art override retained for the visible fixture."
       },
-      "semantic_sha256": "3a4842c71a7159eb4acd202024fc04e93ddabe7c545dd4f36e3d289de7e7b4e3"
+      "semantic_sha256": "99ed57b414c99922939919fa56c125f0d5a2d5becf1f0cb00c2cccf26095a9a5"
     },
     "maps/shattered_islands/incuna/ellamin": {
       "uncolored_disposition": "neutral",
@@ -3219,7 +3219,7 @@
       "rationale": "Rendered Glacial Hollow in the issue65_0048 batch; neutral map-local fill preserves the interior ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "f5a8dacd280e72d3925f79d4dab884436e587456bdaa0043223bce2c917b852f"
+      "semantic_sha256": "8ed5035b9eb2cd68d667451bb25ffc52fb0a5ae33a732b7faa3a577e1bb2fdb2"
     },
     "maps/shattered_islands/world_-5_56_-2": {
       "uncolored_disposition": "neutral",
@@ -3444,7 +3444,7 @@
       "rationale": "Rendered Brynknot in the strakewood_island batch; neutral map-local fill preserves the outdoor ambient hierarchy while explicit emitters carry the scene's art cues. Reviewed all 2 wall-fireplace placements (direction 1, 7) at midnight with smooth lighting; paired discrete representatives cover both supported directions, wall/corner boundaries, narrow rooms, and dense overlaps. The radius-1 ff6030 default preserves silhouettes and navigation without flattening ambient darkness.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "80229b85e2cf6097670605b82e9350b467512ff9b6e9490bba8b3a0884aa3191"
+      "semantic_sha256": "e89ddf9ec49f64dee5f789617cb6e30393be28d69162ae1614537a8f39308f64"
     },
     "maps/shattered_islands/world_0_69_-1": {
       "uncolored_disposition": "neutral",
@@ -3518,7 +3518,7 @@
       "rationale": "Asteria Docks retains neutral ambient hierarchy; its separately reviewed glower is explicitly radius zero and remains non-emitting.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "a5bf67fc9136e27ab34a5bd57f2010bbcd8c4a17ad3a1b365e14fde2469d421a"
+      "semantic_sha256": "7e4cfd67593f7c809b862f3daa3e5ee574f0e7f52706472f4b46b914ec568feb"
     },
     "maps/shattered_islands/world_10_42_2": {
       "uncolored_disposition": "neutral",
@@ -3562,7 +3562,7 @@
       "rationale": "Rendered The City of Greyton in the strakewood_island batch; neutral map-local fill preserves the outdoor ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "710cbbfa58577e9d69f4491557c1f111a7a35b294d280ca2cad14fce76d18afd"
+      "semantic_sha256": "91cdef54c1ed5003decdb72859f86abb0d5c25f2453e8607b97f08100b3066c2"
     },
     "maps/shattered_islands/world_10_67_1": {
       "uncolored_disposition": "neutral",
@@ -3576,7 +3576,7 @@
       "rationale": "Rendered The City of Greyton in the strakewood_island batch; neutral map-local fill preserves the outdoor ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "fc86d88e859f906b29c51d572976862c4aff6f91b713f3366826a41e289d3f7f"
+      "semantic_sha256": "78f6c8a38630096c69ae79491a5689bdf2ada70fe81b92aa82fdddc78e3aef51"
     },
     "maps/shattered_islands/world_10_68": {
       "uncolored_disposition": "neutral",
@@ -3590,9 +3590,9 @@
       "rationale": "Rendered The City of Greyton in the strakewood_island batch; neutral map-local fill preserves the outdoor ambient hierarchy while explicit emitters carry the scene's art cues. Reviewed all 1 wall-fireplace placement (direction 7) at midnight with smooth lighting; paired discrete representatives cover both supported directions, wall/corner boundaries, narrow rooms, and dense overlaps. The radius-1 ff6030 default preserves silhouettes and navigation without flattening ambient darkness.",
       "visible_neutral": {},
       "art_overrides": {
-        "2012": "Map-local art override preserves the authored visual state for this reviewed light source."
+        "2008": "Map-local art override preserves the authored visual state for this reviewed light source."
       },
-      "semantic_sha256": "cb74f78d618042735938df4052000680fb90ad38ea763e79a2b26cf026979505"
+      "semantic_sha256": "f36eba04397fca917241de03dc21c9a05c28384448c60826ca69e137ad5f9530"
     },
     "maps/shattered_islands/world_10_69_1": {
       "uncolored_disposition": "neutral",
@@ -3606,7 +3606,7 @@
       "rationale": "Rendered The City of Greyton in the strakewood_island batch; neutral map-local fill preserves the outdoor ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "f09d8a607f2d9eee54f6e3a766ee1d11fc94c83d9af6deb4753f47f0023974cb"
+      "semantic_sha256": "4b16deb4981a8d330b3fa5ab6dd022a36659a8b7ac04de5db7c52d4a56f0cf20"
     },
     "maps/shattered_islands/world_11_61": {
       "uncolored_disposition": "neutral",
@@ -3623,7 +3623,7 @@
       "rationale": "Rendered The City of Greyton in the strakewood_island batch; neutral map-local fill preserves the outdoor ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "5115226479675604fcd2d2d6d3d28e3a25614dfd693e401c833b95b9d39b2780"
+      "semantic_sha256": "887e9596cd0eaea98d4f4e54fcaa5c538015a0db5773be7bd3b89d1953e0ebbd"
     },
     "maps/shattered_islands/world_11_67_1": {
       "uncolored_disposition": "neutral",
@@ -3637,14 +3637,14 @@
       "rationale": "Rendered The City of Greyton in the strakewood_island batch; neutral map-local fill preserves the outdoor ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "739e3a245704bd5f63f6b3352bae4edcbe15f395ca3948ab229f844f34ec3f15"
+      "semantic_sha256": "61d3731dd4fc634866cfedf161495b76a5c5d89fd550d7c3f8b9dc20e50fed59"
     },
     "maps/shattered_islands/world_11_68": {
       "uncolored_disposition": "neutral",
       "rationale": "Rendered The City of Greyton in the strakewood_island batch; neutral map-local fill preserves the outdoor ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "2208029ea4965fff351d8d44cab802fd96a980ec23b333c246f05f8032f3f26c"
+      "semantic_sha256": "371d756f0a49c5e9e2ad85222177f8aa446b6714ad6a5c516bba1378876ac544"
     },
     "maps/shattered_islands/world_11_68_1": {
       "uncolored_disposition": "neutral",
@@ -3658,14 +3658,14 @@
       "rationale": "Rendered The City of Greyton in the strakewood_island batch; neutral map-local fill preserves the outdoor ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "cb7a194f0a99e1442a304cc257d861702837238697fe56d917ece8776f85aa12"
+      "semantic_sha256": "83f86132c1b27da8991f7e42bbf1367779fa4212e9d1de584928ffc131635410"
     },
     "maps/shattered_islands/world_11_69": {
       "uncolored_disposition": "neutral",
       "rationale": "Rendered The City of Greyton in the strakewood_island batch; neutral map-local fill preserves the outdoor ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "9c87eaf3613482fd68248598f23cf2416d669af6e5f8eb7197350478dcda24fb"
+      "semantic_sha256": "408f8c12c42dd7cca27226cef7869a3e13fdba0846c584f16a3697d6fe710016"
     },
     "maps/shattered_islands/world_11_69_1": {
       "uncolored_disposition": "neutral",
@@ -3679,7 +3679,7 @@
       "rationale": "Rendered The City of Greyton in the strakewood_island batch; neutral map-local fill preserves the outdoor ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "8e878ea9997e278da3333d679dba2bed64afe8e9466f3982db5c461c23fa5a9a"
+      "semantic_sha256": "6d6b796cee8026f3779de3e3d85fd47698e9404054e9ed66125ac22228824ea8"
     },
     "maps/shattered_islands/world_12_4": {
       "uncolored_disposition": "neutral",
@@ -4160,9 +4160,9 @@
       "rationale": "Brynknot retains neutral ambient hierarchy; its four separately reviewed glowers are explicitly radius zero and remain non-emitting.",
       "visible_neutral": {},
       "art_overrides": {
-        "3015": "Map-local art override preserves the authored visual state for this reviewed light source."
+        "3014": "Map-local art override preserves the authored visual state for this reviewed light source."
       },
-      "semantic_sha256": "0fcfb062d74ad677a9bd32ac41b77100aaa918d3f2e1b325c6a90a765388b3a0"
+      "semantic_sha256": "6f279a5826cec7ef77e48470797f2c08dc3cdaa3b9f914acb170a26b7acd0ae8"
     },
     "maps/shattered_islands/world_1_68_-1": {
       "uncolored_disposition": "neutral",
@@ -4288,7 +4288,7 @@
       "rationale": "Rendered Strakewood Island in the strakewood_island batch; neutral map-local fill preserves the outdoor ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "a4ccb380f7121a3f1a3aeb20a19a8add7eb6c5d752cb19af8e667fc680943aab"
+      "semantic_sha256": "9ae06e270761e9caccd2dd2e56453b42e35ffcee39ad5f68348a94222a72882b"
     },
     "maps/shattered_islands/world_2_50_-1": {
       "uncolored_disposition": "neutral",
@@ -4532,7 +4532,7 @@
       "rationale": "Rendered Asteria in the strakewood_island batch; neutral map-local fill preserves the outdoor ambient hierarchy while explicit emitters carry the scene's art cues. Issue #88 transfers each co-located neutral street-lantern helper in this map to the visible fixture's inherited ffd080 source, preserving the scalar radius without an accidental double source.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "c46b408120bdc7dcd65d82c1d416d6cb2875d6c1cacf6429a759df61e73dab63"
+      "semantic_sha256": "edec4b88ef84192c4ddabbe1cf2c969103f06500c2158255ff55129492b043e3"
     },
     "maps/shattered_islands/world_3_49_-3": {
       "uncolored_disposition": "neutral",
@@ -5061,7 +5061,7 @@
       "rationale": "Rendered Incuna - Water Well in the incuna_-2 batch; neutral map-local fill preserves the interior ambient hierarchy while explicit emitters carry the scene's art cues. The existing map-local radius-3 stock green exit remains explicit and retains its reviewed 40ff60 footprint without any helper source.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "ea4456680fc3665ff57ea66bb5bbedda3f5e9e5ec7292b6961cb2e6ed4449fcd"
+      "semantic_sha256": "393fd26a8c5dbe136c7cfe8262caf409dd115021109eff18ae4c82dc30691b6e"
     },
     "maps/shattered_islands/world_4_85": {
       "uncolored_disposition": "neutral",
@@ -5145,7 +5145,7 @@
       "rationale": "Rendered Asteria in the strakewood_island batch; neutral map-local fill preserves the outdoor ambient hierarchy while explicit emitters carry the scene's art cues. Issue #88 transfers each co-located neutral street-lantern helper in this map to the visible fixture's inherited ffd080 source, preserving the scalar radius without an accidental double source.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "6552051ad89b1b3d7a6e749ad7fe75b128f2e593957e8c751504f4bd9b17ecfa"
+      "semantic_sha256": "d406821e9b3bf4aa89108863368e5dc8ec97a8291bfd9686f4e98097b818572a"
     },
     "maps/shattered_islands/world_5_45_1": {
       "uncolored_disposition": "neutral",
@@ -5482,7 +5482,7 @@
       "rationale": "Rendered Asteria in the strakewood_island batch; neutral map-local fill preserves the outdoor ambient hierarchy while explicit emitters carry the scene's art cues. Issue #88 transfers each co-located neutral street-lantern helper in this map to the visible fixture's inherited ffd080 source, preserving the scalar radius without an accidental double source.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "10ba07a97617c1b3a730a9b5c52742cd36f11144170e9a89f75d9072e3c90ddd"
+      "semantic_sha256": "10d6887b1ef445aea0f56e866de25df7a698e192354a3fb958adf0d8b2dabc0d"
     },
     "maps/shattered_islands/world_6_44_-1": {
       "uncolored_disposition": "neutral",
@@ -5510,7 +5510,7 @@
       "rationale": "Rendered Asteria in the strakewood_island batch; neutral map-local fill preserves the outdoor ambient hierarchy while explicit emitters carry the scene's art cues. Issue #88 transfers each co-located neutral street-lantern helper in this map to the visible fixture's inherited ffd080 source, preserving the scalar radius without an accidental double source.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "52e0b9410f5f36da627742e6f3d774208a798f486f7ff3bcc18efd048b60b6d6"
+      "semantic_sha256": "f73072ab2f184d850f95f330241931ff9df96687d8eff15a0b4c6b8c0e7f6576"
     },
     "maps/shattered_islands/world_6_45_-1": {
       "uncolored_disposition": "neutral",
@@ -5821,7 +5821,7 @@
       "rationale": "Rendered Asteria in the strakewood_island batch; neutral map-local fill preserves the outdoor ambient hierarchy while explicit emitters carry the scene's art cues. Issue #88 transfers each co-located neutral street-lantern helper in this map to the visible fixture's inherited ffd080 source, preserving the scalar radius without an accidental double source.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "048648fc033a6a754e4f0e4eec4eb8ae207a445dcdc9cd40156ece6f71cb345a"
+      "semantic_sha256": "04b20ba5ec44a645c7f9b440f16e4fac71860c13bdd3f79d6d5c5f7969c18337"
     },
     "maps/shattered_islands/world_7_45_-1": {
       "uncolored_disposition": "neutral",
@@ -6201,7 +6201,7 @@
       "rationale": "Rendered Strakewood Island in the strakewood_island batch; neutral map-local fill preserves the outdoor ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "13c635a82580928fe1155a6390b18030ce97a32e478e3f51e804aa8bcdcb2d66"
+      "semantic_sha256": "58b89b86885a88db2198c0137cfdf2968e483617e38e0991a708220800ee0995"
     },
     "maps/shattered_islands/world_8_68_-1": {
       "uncolored_disposition": "neutral",
@@ -6371,7 +6371,7 @@
       "rationale": "Rendered The City of Greyton in the strakewood_island batch; neutral map-local fill preserves the outdoor ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "d6479bbe466e5ff9d68c4cd5d03656a4f98c47eb44ae2f70b6e3ee31c57a2cf9"
+      "semantic_sha256": "29765b162ed3827996fe313812e433de6aa8544e79d60b621e2fb9e9b18d9517"
     },
     "maps/shattered_islands/world_9_67_1": {
       "uncolored_disposition": "neutral",
@@ -6385,14 +6385,14 @@
       "rationale": "Rendered The City of Greyton in the strakewood_island batch; neutral map-local fill preserves the outdoor ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "218c210f01d78f88b9e96a5f7988aec5c852141584eebffc1730b5a4daee8c43"
+      "semantic_sha256": "5d457e7588c1136cd541be03a782bc75e0ea760e73ff2e5f79d2715300449b94"
     },
     "maps/shattered_islands/world_9_68": {
       "uncolored_disposition": "neutral",
       "rationale": "Rendered The City of Greyton in the strakewood_island batch; neutral map-local fill preserves the outdoor ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "b12baf78f91921a614f02f9ff23bf96798fa3a73e3012bb76e0ac0139c848cb0"
+      "semantic_sha256": "8757e8d0345dbb0ab36add5af2a77f9eb8bbc82d8c0023570fe8c87612a26983"
     },
     "maps/shattered_islands/world_9_68_-1": {
       "uncolored_disposition": "neutral",
@@ -6413,14 +6413,14 @@
       "rationale": "Rendered The City of Greyton in the strakewood_island batch; neutral map-local fill preserves the outdoor ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "b3dff9aebd4a8dc8fe339c23866dd12080734d10af888ba1e708da2f88e8984d"
+      "semantic_sha256": "3b8e19b2844515521e92f898c20d9610d2848f20f1a403f3bf328b0c6cef4488"
     },
     "maps/shattered_islands/world_9_69": {
       "uncolored_disposition": "neutral",
       "rationale": "Rendered The City of Greyton in the strakewood_island batch; neutral map-local fill preserves the outdoor ambient hierarchy while explicit emitters carry the scene's art cues. Reviewed all 1 wall-fireplace placement (direction 1) at midnight with smooth lighting; paired discrete representatives cover both supported directions, wall/corner boundaries, narrow rooms, and dense overlaps. The radius-1 ff6030 default preserves silhouettes and navigation without flattening ambient darkness.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "a611169a1164ea5ea4de3b2b9c494842bb362fdce7f95e52b139da9284bf733c"
+      "semantic_sha256": "dba738db110aaa69a80f810606ac689597937e9b93471c536908585a1c6eb964"
     },
     "maps/shattered_islands/world_9_69_1": {
       "uncolored_disposition": "neutral",
@@ -6434,7 +6434,7 @@
       "rationale": "Rendered The City of Greyton in the strakewood_island batch; neutral map-local fill preserves the outdoor ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "35fb8ff5d9760531e6b39d4f8f4c47b89b632baa70d0413956bdd14449c2d2ca"
+      "semantic_sha256": "279372c442eeacfd73c766f2cc8952c7195918a2a86d83a26549516adcc5cf75"
     },
     "maps/shattered_islands/world_9_78": {
       "uncolored_disposition": "neutral",
@@ -6675,7 +6675,7 @@
       "expected_emitting_overlaps": 0,
       "intentional_non_emitters": {},
       "rationale": "All 402 visible magic lanterns own warm-gold illumination: 239 neutral helper sources move onto their fixtures, five duplicate compositions collapse atomically, established heterogeneous radius-3/4/5/6/7/9 footprints remain exact, and the 101 previously dark fixtures inherit form-specific reviewed defaults.",
-      "semantic_sha256": "204b3a7a6593b4dcc70e89c63a542d7c547b86722dc26ef186e820c7a8589005"
+      "semantic_sha256": "a68d429b1dd7199849f3cdb1fc3958c06898e38d8ce608b63e4274cc83215b11"
     },
     "magic-wall-rune-fixtures": {
       "archetypes": [
@@ -6749,7 +6749,7 @@
       "expected_emitting_overlaps": 0,
       "intentional_non_emitters": {},
       "rationale": "Visible street lanterns own one golden-amber source each: black uses the established radius 7 and blue/red use radius 5; former helper objects and redundant local radii are absent.",
-      "semantic_sha256": "6c82ab31d7c628be869aee4d62d66fa81b22d559f78b9d255981c6581fa58dd3"
+      "semantic_sha256": "80a169661f4571a6411a4c8928a38719df4fdea734e2960a9e3039d3dbd15926"
     },
     "warm-candle-fixtures": {
       "archetypes": [
@@ -6806,7 +6806,7 @@
         "maps/shattered_islands/strakewood_island/apartments/apartment_luxurious:5:9:candlelight1.101:1": "The co-located visible wall fireplace owns the reviewed compact source; this candle is locally dark to prevent mixed-color additive over-lighting."
       },
       "rationale": "All visibly lit candle fixtures use the warm-gold palette and reviewed small defaults while local radii preserve existing room footprints; the four-part composite retains one candle source, and the mixed candle/fireplace tile retains only its visible fireplace source.",
-      "semantic_sha256": "4b2fb73bf939a3cf9434a8f86f011053ed84db1efff7fb92fe937461bda55c9c"
+      "semantic_sha256": "1a93c08bc0ce5303dbbbb92ab6c89b15890ecf9876bad215b561b9c87ff9cec0"
     }
   },
   "source_review": {

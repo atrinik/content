@@ -1424,7 +1424,6 @@ x 8
 y 20
 end
 arch lantern2_magic.131
-glow_radius 7
 x 8
 y 20
 end
@@ -2512,7 +2511,6 @@ x 14
 y 20
 end
 arch lantern2_magic.131
-glow_radius 7
 x 14
 y 20
 end

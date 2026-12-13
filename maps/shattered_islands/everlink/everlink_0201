@@ -2875,7 +2875,6 @@ direction 3
 x 20
 y 7
 glow_radius 9
-light_color ffd080
 end
 arch fstone1b
 x 20

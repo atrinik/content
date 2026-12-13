@@ -56,20 +56,17 @@ class LostMemoriesAntTroubleSuite(TestSuite):
         pl = activator.Controller()
         self.had_faction = ANT_FACTION in pl.factions
         self.faction = pl.factions[ANT_FACTION] if self.had_faction else None
-        self.angela = activator.map.CreateObject(
-            "ranger", activator.x, activator.y
-        )
-        self.angela.name = "Angela Sawthrow"
-        self.arvend = activator.map.CreateObject(
-            "ranger", activator.x, activator.y
-        )
-        self.arvend.name = "Arvend Blessed"
-
         # The plugin test player's socket never drains, and clearing
         # s_packets does not release its outbound queue allowance, so every
         # packet any suite sends counts against one shared limit. Keep these
-        # scenarios from spending it on quest sounds; dialogs are captured
-        # below instead of being sent.
+        # scenarios from spending it: the stand-in NPCs stay off the map,
+        # dialogs are captured below instead of being sent, and quest sounds
+        # are silenced.
+        self.angela = Atrinik.CreateObject("ranger")
+        self.angela.name = "Angela Sawthrow"
+        self.arvend = Atrinik.CreateObject("ranger")
+        self.arvend.name = "Arvend Blessed"
+
         sound = mock.patch.object(QuestManager, "sound")
         sound.start()
         self.addCleanup(sound.stop)

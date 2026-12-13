@@ -41,6 +41,7 @@ class QuestManager:
             name=self.quest.get("uid")
         )
         self.reset_quest()
+        self.refresh_part_info()
 
     def journal_begin(self, reason, subject, before, after, lineage=""):
         """Begin one durable quest-state transition."""
@@ -149,6 +150,80 @@ class QuestManager:
         self.quest_object.Destroy("quest.repeat-state-remove")
         self.journal_commit(transaction)
         self.quest_object = None
+
+    def authored_part_info(self):
+        """
+        Map each quest part UID to its current authored info.
+
+        Part objects are stored flat inside the quest object under their own
+        UID, without the path of their parent parts, so a UID that occurs at
+        more than one level cannot be matched to one definition. Such UIDs
+        are left out, as are parts without info.
+
+        :return: Authored info, keyed by quest part UID.
+        :rtype: dict
+        """
+
+        infos = {}
+        ambiguous = set()
+        pending = [self.quest]
+
+        while pending:
+            for uid, part in pending.pop().get("parts", {}).items():
+                pending.append(part)
+
+                if uid in ambiguous:
+                    continue
+
+                if uid in infos:
+                    ambiguous.add(uid)
+                    del infos[uid]
+                    continue
+
+                infos[uid] = part.get("info")
+
+        return {
+            uid: info for uid, info in infos.items() if isinstance(info, str)
+        }
+
+    def refresh_part_info(self):
+        """
+        Bring the saved info of active quest parts up to date.
+
+        A quest part object keeps a copy of the part's authored info from
+        when the part started, and the quest list shows that copy. When the
+        authored info changes later, this replaces the copy on parts that
+        are still started while the quest itself is still started. Completed
+        and failed parts, and finished quests, keep the text they ended with.
+
+        Only the message changes: status, counters, items and rewards are
+        left alone, so this is safe to run whenever quest state is loaded.
+
+        :return: Number of quest part objects updated.
+        :rtype: int
+        """
+
+        if not self.quest_object:
+            return 0
+
+        if self.quest_object.magic != Atrinik.QUEST_STATUS_STARTED:
+            return 0
+
+        infos = self.authored_part_info()
+        updated = 0
+
+        for obj in self.quest_object.inv:
+            if obj.magic != Atrinik.QUEST_STATUS_STARTED:
+                continue
+
+            info = infos.get(obj.name)
+            if info is None or obj.msg == info:
+                continue
+
+            obj.msg = info
+            updated += 1
+
+        return updated
 
     def get_qp_max(self):
         """

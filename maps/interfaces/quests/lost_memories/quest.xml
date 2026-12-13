@@ -542,9 +542,9 @@ def dialog_hello(self):
                     </interface>
                 </part>
                 <part name="The Ants" uid="the_ants">
-                    <info>Angela the priestess has asked you to deal with the ants however you see fit, within reason.</info>
+                    <info>Angela the priestess has asked you to deal with the ants in Arvend's barn however you see fit, within reason: calm them with her tonic, slay their queen, or do both.</info>
                     <part name="Report To Angela" uid="report_angela">
-                        <info>Report how you resolved the ants issue to Angela.</info>
+                        <info>Report how you resolved the ants issue to Angela Sawthrow in the Incuna temple.</info>
                         <interface npc="Angela Sawthrow" state="need_complete">
                             <dialog name="hello">
                                 <message>Welcome back, {activator.name}.</message>
@@ -608,7 +608,7 @@ finally:
                                 </and>
                                 <and>
                                     <ncheck completed="helping_out::ant_trouble::the_ants::slay_queen"/>
-                                    <message color="navy">You recall that Arvend mentioned a reward for killing the queen...</message>
+                                    <message color="navy">You recall that Arvend mentioned a reward for killing the queen. You should bring her head to him at his tavern...</message>
                                 </and>
                                 <and>
                                     <action start="report_sam"/>
@@ -631,7 +631,7 @@ finally:
                                 <action complete="helping_out::ant_trouble::the_ants::report_angela"/>
                                 <and>
                                     <ncheck completed="helping_out::ant_trouble::the_ants::slay_queen"/>
-                                    <message color="navy">You recall that Arvend mentioned a reward for killing the queen...</message>
+                                    <message color="navy">You recall that Arvend mentioned a reward for killing the queen. You should bring her head to him at his tavern...</message>
                                 </and>
                                 <and>
                                     <action start="report_sam"/>
@@ -644,7 +644,7 @@ finally:
                         </interface>
                     </part>
                     <part name="Report To Arvend" uid="report_arvend">
-                        <info>After telling Angela that the ants have been calmed, she has suggested that you report the good news to Arvend, the tavern owner.</info>
+                        <info>After telling Angela that the ants have been calmed, she has suggested that you report the good news to Arvend Blessed in his Incuna tavern.</info>
                         <interface inherit="interface" npc="Arvend Blessed" state="need_complete">
                             <dialog name="hello">
                                 <response destination="calmed" message="The ants have been calmed."/>
@@ -665,7 +665,7 @@ finally:
                         </interface>
                     </part>
                     <part name="To Slay A Queen" uid="slay_queen">
-                        <info>Slay the ant queen under the Incuna Barn to stop the ant invasion. [b]OR[/b]</info>
+                        <info>Slay the ant queen beneath Arvend's barn and bring her head to Arvend Blessed in his Incuna tavern for a reward. If you already carry her head, there is no need to slay her again: just give it to Arvend.</info>
                         <item arch="head_ant_queen" name="incuna barn ant queen head"/>
                         <interface inherit="interface" npc="Arvend Blessed" state="need_complete">
                             <dialog name="hello">
@@ -723,7 +723,7 @@ finally:
                         </interface>
                     </part>
                     <part name="Making Friends" uid="befriend">
-                        <info>Befriend the ants by dropping the calming tonic Angela gave you near some ants and a source of food (such as straw or hay).</info>
+                        <info>Befriend the ants by dropping the calming tonic Angela gave you near some ants and a source of food (such as straw or hay) in Arvend's barn.</info>
                     </part>
                 </part>
             </part>

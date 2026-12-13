@@ -102,6 +102,10 @@ class LostMemoriesAntTroubleSuite(TestSuite):
         shown = []
 
         def capture(dialog):
+            # Interface.send shows nothing for an empty, non-restored dialog.
+            if not dialog._msg and not dialog._restore:
+                return
+
             shown.append(dialog._msg)
             shown.extend(dialog._links)
 
@@ -125,7 +129,7 @@ class LostMemoriesAntTroubleSuite(TestSuite):
         return self.talk(ARVEND_INTERFACE, self.arvend, msg)
 
     def greet_arvend(self):
-        """Greet Arvend; every quest state ends in his bartender greeting."""
+        """Greet Arvend where his dialog includes the bartender greeting."""
 
         conversation = self.talk_arvend("hello")
         self.assertIn("Welcome to my tavern", conversation)

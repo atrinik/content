@@ -16,7 +16,8 @@
 - Quest parts save a copy of their `<info>` when they start, and the journal
   shows that copy. `QuestManager` replaces it with the current authored info
   for started parts of started quests whenever it loads the quest; completed
-  and failed records keep their text. Keep part UIDs stable so this matches.
+  and failed records keep their text. Keep part UIDs stable, and unique
+  across nesting levels, so this matches.
 - `maps/python/tests` runs inside the Classic server with one test player
   whose outbound packet allowance is never released (clearing `s_packets`
   does not free it). Keep new suites packet-lean, capture dialogs in Python

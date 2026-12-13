@@ -723,7 +723,7 @@ finally:
                         </interface>
                     </part>
                     <part name="Making Friends" uid="befriend">
-                        <info>Befriend the ants by dropping the calming tonic Angela gave you near some ants and a source of food (such as straw) under Arvend's barn.</info>
+                        <info>Befriend the ants by applying the calming tonic Angela gave you near some ants and a source of food (such as straw) under Arvend's barn.</info>
                     </part>
                 </part>
             </part>

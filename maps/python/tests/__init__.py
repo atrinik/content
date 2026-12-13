@@ -53,9 +53,12 @@ def run():
     all_suites += tests.Atrinik_tests.Player.suites
     all_suites += tests.Atrinik_tests.Region.suites
     all_suites += tests.Interface.suites
-    all_suites += tests.LostMemoriesAntTrouble.suites
     all_suites += tests.LostMemoriesArrival.suites
     all_suites += tests.QuestManager.suites
+    # The test player's socket allowance runs out near the end of the run
+    # (clearing s_packets does not release it), so suites that assert on
+    # packets must come first. This suite captures its dialogs in Python.
+    all_suites += tests.LostMemoriesAntTrouble.suites
     old_all_tests = unittest.TestSuite(all_suites)
 
     unit_test = Atrinik.GetSettings()["plugin_unit_test"]

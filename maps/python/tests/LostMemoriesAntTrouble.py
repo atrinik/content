@@ -124,6 +124,13 @@ class LostMemoriesAntTroubleSuite(TestSuite):
     def talk_arvend(self, msg):
         return self.talk(ARVEND_INTERFACE, self.arvend, msg)
 
+    def greet_arvend(self):
+        """Greet Arvend; every quest state ends in his bartender greeting."""
+
+        conversation = self.talk_arvend("hello")
+        self.assertIn("Welcome to my tavern", conversation)
+        return conversation
+
     @staticmethod
     def quest():
         return QuestManager(activator, lost_memories)
@@ -218,7 +225,7 @@ class LostMemoriesAntTroubleSuite(TestSuite):
         self.assertIn("or do both", the_ants)
 
         # Without the head Arvend only hears about the plan.
-        conversation = self.talk_arvend("hello")
+        conversation = self.greet_arvend()
         self.assertIn(PROPOSED_LINK, conversation)
         self.assertNotIn(HEAD_LINK, conversation)
 
@@ -245,8 +252,9 @@ class LostMemoriesAntTroubleSuite(TestSuite):
         self.assertFalse(qm.started("report_sam"))
         self.assertEqual(1, len(self.heads()))
 
-        # The persistent step names the turn-in, not another kill, and a
-        # reload of the quest (relog, reconnect) leaves it as it is.
+        # The persistent step names the turn-in, not another kill, and the
+        # next load of the quest state (any later Lost Memories interaction,
+        # such as after a relog) leaves it as it is.
         slay = self.part(qm, "slay_queen")
         self.assertEqual(authored_info(SLAY_QUEEN), slay.msg)
         state = self.statuses(qm)
@@ -256,7 +264,7 @@ class LostMemoriesAntTroubleSuite(TestSuite):
         self.assertEqual(authored_info(SLAY_QUEEN),
                          self.part(reloaded, "slay_queen").msg)
 
-        conversation = self.talk_arvend("hello")
+        conversation = self.greet_arvend()
         self.assertIn(HEAD_LINK, conversation)
 
         silver = self.count("silvercoin")
@@ -272,7 +280,7 @@ class LostMemoriesAntTroubleSuite(TestSuite):
         # The turn-in happens once.
         state = self.statuses(qm)
         silver = self.count("silvercoin")
-        self.assertNotIn(HEAD_LINK, self.talk_arvend("hello"))
+        self.assertNotIn(HEAD_LINK, self.greet_arvend())
         self.talk_arvend("head")
         self.assertEqual(silver, self.count("silvercoin"))
         self.assertEqual(state, self.statuses(self.quest()))
@@ -349,7 +357,7 @@ class LostMemoriesAntTroubleSuite(TestSuite):
         self.assertFalse(qm.started("report_sam"))
 
         silver = self.count("silvercoin")
-        self.assertIn(HEAD_LINK, self.talk_arvend("hello"))
+        self.assertIn(HEAD_LINK, self.greet_arvend())
         conversation = self.talk_arvend("head")
         self.assertNotIn("you calmed the ants as well", conversation)
         self.assertEqual(silver + 15, self.count("silvercoin"))
@@ -373,7 +381,7 @@ class LostMemoriesAntTroubleSuite(TestSuite):
         self.assertIn("Arvend Blessed in his Incuna tavern",
                       self.part(qm, "report_arvend").msg)
 
-        conversation = self.talk_arvend("hello")
+        conversation = self.greet_arvend()
         self.assertIn(CALMED_LINK, conversation)
         self.assertNotIn(HEAD_LINK, conversation)
 
@@ -418,7 +426,7 @@ class LostMemoriesAntTroubleSuite(TestSuite):
         self.assertEqual(0, self.quest().refresh_part_info())
 
         # The refreshed record still turns in exactly as before.
-        self.assertIn(HEAD_LINK, self.talk_arvend("hello"))
+        self.assertIn(HEAD_LINK, self.greet_arvend())
         self.talk_arvend("head")
         self.assertEqual(silver + 20, self.count("silvercoin"))
         self.assert_reported_to_sam(self.quest())
@@ -447,7 +455,7 @@ class LostMemoriesAntTroubleSuite(TestSuite):
                 self.assertEqual(LEGACY_INFO["slay_queen"],
                                  self.part(current, "slay_queen").msg)
                 self.assertEqual(state, self.statuses(current))
-                self.assertNotIn(HEAD_LINK, self.talk_arvend("hello"))
+                self.assertNotIn(HEAD_LINK, self.greet_arvend())
                 self.talk_arvend("head")
                 self.assertEqual(silver, self.count("silvercoin"))
                 self.assertEqual(state, self.statuses(self.quest()))

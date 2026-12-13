@@ -17,6 +17,10 @@ QUEST_TYPE_ATTRIBUTES = frozenset([
 class QuestManager:
     """
     Simple quest manager implementation.
+
+    Creating a manager loads the player's saved state for the quest and
+    brings the saved info of its started parts up to date with the authored
+    info (see :meth:`refresh_part_info`); part titles are not refreshed.
     """
 
     def __init__(self, activator, quest):

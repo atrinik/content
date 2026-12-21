@@ -217,6 +217,9 @@ dam 80
 wc 13
 maxhp 100
 ac 13
+random_move 1
+item_race 4
+item_level 4
 item_power 2
 direction 3
 end
@@ -275,6 +278,9 @@ dam 80
 wc 13
 maxhp 100
 ac 13
+random_move 1
+item_race 4
+item_level 4
 item_power 2
 direction 3
 end
@@ -870,6 +876,9 @@ dam 80
 wc 13
 maxhp 100
 ac 13
+random_move 1
+item_race 4
+item_level 4
 item_power 2
 end
 end
@@ -1279,6 +1288,9 @@ dam 80
 wc 13
 maxhp 100
 ac 13
+random_move 1
+item_race 4
+item_level 4
 item_power 2
 end
 end
@@ -1738,6 +1750,9 @@ dam 80
 wc 13
 maxhp 100
 ac 13
+random_move 1
+item_race 4
+item_level 4
 item_power 2
 end
 end

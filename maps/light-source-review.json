@@ -2266,7 +2266,7 @@
       "rationale": "Rendered Old Outpost in the issue65_0037 batch; neutral map-local fill preserves the interior ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "b5d4d96a2569970069676d19a378c25df438ad2939c252fe018ac87ab26d32f3"
+      "semantic_sha256": "85d3887b8340a05355dab4f80f41bd0e694fc3e02db52350d53e75d3b226b518"
     },
     "maps/shattered_islands/strakewood_island/old_outpost/old_outpost_0201": {
       "uncolored_disposition": "neutral",
@@ -2280,7 +2280,7 @@
       "rationale": "Rendered Old Outpost in the issue65_0039 batch; neutral map-local fill preserves the interior ambient hierarchy while explicit emitters carry the scene's art cues. Reviewed all 2 wall-fireplace placements (direction 7) at midnight with smooth lighting; paired discrete representatives cover both supported directions, wall/corner boundaries, narrow rooms, and dense overlaps. The radius-1 ff6030 default preserves silhouettes and navigation without flattening ambient darkness.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "a481a1b93b424f2f430c0958241443ae47d942647d40411834020458328ecc47"
+      "semantic_sha256": "df24127a8a2817031f66c19ecb8868ffe21be545900e2d4785dbe060cb4a2c8c"
     },
     "maps/shattered_islands/strakewood_island/old_outpost/old_outpost_a_0201": {
       "uncolored_disposition": "neutral",
@@ -2301,7 +2301,7 @@
       "rationale": "Rendered Old Outpost with smooth and discrete lighting; all three poison pools retain their former co-located radius-7 footprints while their toxic-green tint distinguishes the hazards from neutral ambient light.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "237ec0e27013f72357799c9d7cb6eec4d2040ca91a22db263084dbd097896d37"
+      "semantic_sha256": "13527a70b1141c2edbae8ff2747493971a97bb87b730cc7a0e90ebb5cb71d6d5"
     },
     "maps/shattered_islands/strakewood_island/old_outpost/old_outpost_a_0204": {
       "uncolored_disposition": "neutral",

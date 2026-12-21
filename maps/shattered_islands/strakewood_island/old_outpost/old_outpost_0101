@@ -233,6 +233,9 @@ y 8
 arch icegolem
 type 83
 level 12
+random_move 1
+item_race 4
+item_level 4
 item_power 2
 direction 3
 end
@@ -260,6 +263,9 @@ y 11
 arch icegolem
 type 83
 level 12
+random_move 1
+item_race 4
+item_level 4
 item_power 2
 direction 3
 end
@@ -294,6 +300,9 @@ y 15
 arch icegolem
 type 83
 level 12
+random_move 1
+item_race 4
+item_level 4
 item_power 2
 direction 3
 end
@@ -321,6 +330,9 @@ y 18
 arch icegolem
 type 83
 level 12
+random_move 1
+item_race 4
+item_level 4
 item_power 2
 direction 3
 end
@@ -347,6 +359,9 @@ y 22
 arch icegolem
 type 83
 level 12
+random_move 1
+item_race 4
+item_level 4
 item_power 2
 direction 1
 end
@@ -724,6 +739,9 @@ y 22
 arch icegolem
 type 83
 level 12
+random_move 1
+item_race 4
+item_level 4
 item_power 2
 direction 1
 end
@@ -1091,6 +1109,9 @@ y 2
 arch icegolem
 type 83
 level 12
+random_move 1
+item_race 4
+item_level 4
 item_power 2
 direction 7
 end
@@ -1113,6 +1134,9 @@ y 5
 arch icegolem
 type 83
 level 12
+random_move 1
+item_race 4
+item_level 4
 item_power 2
 direction 7
 end
@@ -1147,6 +1171,9 @@ y 10
 arch icegolem
 type 83
 level 12
+random_move 1
+item_race 4
+item_level 4
 item_power 2
 direction 7
 end
@@ -1169,6 +1196,9 @@ y 13
 arch icegolem
 type 83
 level 12
+random_move 1
+item_race 4
+item_level 4
 item_power 2
 direction 7
 end
@@ -1441,6 +1471,9 @@ arch lavagolem
 type 83
 glow_radius 3
 level 13
+random_move 1
+item_race 4
+item_level 4
 item_power 2
 direction 3
 end
@@ -1460,6 +1493,9 @@ arch lavagolem
 type 83
 glow_radius 3
 level 13
+random_move 1
+item_race 4
+item_level 4
 item_power 2
 direction 3
 end
@@ -1496,6 +1532,9 @@ arch lavagolem
 type 83
 glow_radius 3
 level 13
+random_move 1
+item_race 4
+item_level 4
 item_power 2
 direction 3
 end
@@ -1519,6 +1558,9 @@ arch lavagolem
 type 83
 glow_radius 3
 level 13
+random_move 1
+item_race 4
+item_level 4
 item_power 2
 direction 3
 end
@@ -1576,6 +1618,9 @@ arch lavagolem
 type 83
 glow_radius 3
 level 13
+random_move 1
+item_race 4
+item_level 4
 item_power 2
 end
 end
@@ -2274,6 +2319,9 @@ arch lavagolem
 type 83
 glow_radius 3
 level 13
+random_move 1
+item_race 4
+item_level 4
 item_power 2
 direction 7
 end
@@ -2297,6 +2345,9 @@ arch lavagolem
 type 83
 glow_radius 3
 level 13
+random_move 1
+item_race 4
+item_level 4
 item_power 2
 direction 7
 end
@@ -2620,6 +2671,9 @@ arch lavagolem
 type 83
 glow_radius 3
 level 13
+random_move 1
+item_race 4
+item_level 4
 item_power 2
 end
 end
@@ -2987,6 +3041,9 @@ arch lavagolem
 type 83
 glow_radius 3
 level 13
+random_move 1
+item_race 4
+item_level 4
 item_power 2
 direction 7
 end
@@ -3026,6 +3083,9 @@ arch lavagolem
 type 83
 glow_radius 3
 level 13
+random_move 1
+item_race 4
+item_level 4
 item_power 2
 direction 7
 end
@@ -3045,6 +3105,9 @@ arch lavagolem
 type 83
 glow_radius 3
 level 13
+random_move 1
+item_race 4
+item_level 4
 item_power 2
 direction 7
 end

@@ -287,6 +287,9 @@ arch lavagolem
 type 83
 glow_radius 3
 level 16
+random_move 1
+item_race 4
+item_level 4
 item_power 2
 direction 3
 end
@@ -315,6 +318,9 @@ arch lavagolem
 type 83
 glow_radius 3
 level 16
+random_move 1
+item_race 4
+item_level 4
 item_power 2
 direction 3
 end
@@ -560,6 +566,9 @@ arch lavagolem
 type 83
 glow_radius 3
 level 16
+random_move 1
+item_race 4
+item_level 4
 item_power 2
 end
 end
@@ -951,6 +960,9 @@ arch lavagolem
 type 83
 glow_radius 3
 level 16
+random_move 1
+item_race 4
+item_level 4
 item_power 2
 end
 end

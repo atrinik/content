@@ -2916,11 +2916,11 @@ end
 
 Allowed beer,wine,redwine,whitewine,champagne,eggnog
 chance 25
-artifact drink_vigour
+artifact drink_fortitude
 difficulty 5
 def_arch beer
 Object
-title of vigour
+title of fortitude
 is_magical 1
 value 40
 con 1
@@ -2929,7 +2929,7 @@ attack_confusion 10
 end
 
 Allowed drink_generic,water2
-chance 25
+chance 15
 artifact drink_purity
 difficulty 5
 def_arch drink_generic

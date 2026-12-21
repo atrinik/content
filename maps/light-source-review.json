@@ -824,22 +824,22 @@
     "mana_crystal_100": {
       "uncolored_disposition": "neutral",
       "rationale": "The 100-sp mana crystal inherits the base crystal's single restrained light independently of charge capacity.",
-      "semantic_sha256": "313c6244c28fda1c320e078bde969ae30483b29f0a6971f1b6d970555dec4d40"
+      "semantic_sha256": "2f0a930920e458d9fa97f6d7fe146c0b0c2a511fd8569bc61610aa42c31191ba"
     },
     "mana_crystal_25": {
       "uncolored_disposition": "neutral",
       "rationale": "The 25-sp mana crystal inherits the base crystal's single restrained light independently of charge capacity.",
-      "semantic_sha256": "ad059e2ed66de693c9f2e5c5867f2634fcb6d3b29f24dd206592208fd5f490ec"
+      "semantic_sha256": "16031c5698438b82657cdb9856ab2b2da9706eefa2e42f7c8faa812ee069a6eb"
     },
     "mana_crystal_50": {
       "uncolored_disposition": "neutral",
       "rationale": "The 50-sp mana crystal inherits the base crystal's single restrained light independently of charge capacity.",
-      "semantic_sha256": "b7ad18070369b68f7d1ea97f8f05b5099f42b1d12f782924ce2e1b208319479f"
+      "semantic_sha256": "f9349f4b77626ee993a0e129dffa2f9cb48a77afb506aeeeaa93dd2a68e7ae85"
     },
     "shield_holy_light": {
       "uncolored_disposition": "neutral",
       "rationale": "shield_holy_light uses the holy gold-white palette entry to match its authored description and art.",
-      "semantic_sha256": "47a24ad6ff4989269d02cc7f513a27efcbb3602c9163eacc820fac15a3f73149"
+      "semantic_sha256": "3d7b7c6a88aee348ff4d8195a9ae7bb016d7308db47d0d05dfbf844e8749d131"
     }
   },
   "color_sources": {

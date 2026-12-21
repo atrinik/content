@@ -11,4 +11,5 @@ value 8
 weight 300
 can_stack 1
 name_pl bottles of booze
+attack_confusion 20
 end

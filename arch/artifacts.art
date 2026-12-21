@@ -2582,6 +2582,414 @@ value 15
 food 600
 end
 
+Allowed all
+chance 30
+artifact food_fire
+difficulty 5
+affinity fire
+def_arch food_generic
+Object
+title of fire
+is_magical 1
+value 40
+attack_fire 15
+end
+
+Allowed all
+chance 30
+artifact food_frost
+difficulty 5
+affinity cold
+def_arch food_generic
+Object
+title of frost
+is_magical 1
+value 40
+attack_cold 15
+end
+
+Allowed all
+chance 25
+artifact food_sparks
+difficulty 10
+affinity electricity
+def_arch food_generic
+Object
+title of sparks
+is_magical 1
+value 45
+attack_electricity 15
+end
+
+Allowed all
+chance 20
+artifact food_venom
+difficulty 12
+affinity poison
+def_arch food_generic
+Object
+title of venom
+is_magical 1
+value 45
+attack_poison 15
+end
+
+Allowed all
+chance 30
+artifact food_warmth
+difficulty 3
+def_arch food_generic
+Object
+title of warmth
+is_magical 1
+value 30
+protect_cold 25
+end
+
+Allowed all
+chance 30
+artifact food_cooling
+difficulty 3
+def_arch food_generic
+Object
+title of cooling
+is_magical 1
+value 30
+protect_fire 25
+end
+
+Allowed all
+chance 25
+artifact food_grounding
+difficulty 8
+def_arch food_generic
+Object
+title of grounding
+is_magical 1
+value 35
+protect_electricity 25
+end
+
+Allowed all
+chance 30
+artifact food_antidote
+difficulty 3
+def_arch food_generic
+Object
+title of antidote
+is_magical 1
+value 35
+protect_poison 30
+end
+
+Allowed all
+chance 20
+artifact food_clarity
+difficulty 10
+def_arch food_generic
+Object
+title of clarity
+is_magical 1
+value 45
+protect_confusion 30
+protect_blind 30
+end
+
+Allowed all
+chance 30
+artifact food_might
+difficulty 5
+def_arch food_generic
+Object
+title of might
+is_magical 1
+value 40
+str 1
+end
+
+Allowed all
+chance 30
+artifact food_agility
+difficulty 5
+def_arch food_generic
+Object
+title of agility
+is_magical 1
+value 40
+dex 1
+end
+
+Allowed all
+chance 30
+artifact food_vigour
+difficulty 5
+def_arch food_generic
+Object
+title of vigour
+is_magical 1
+value 40
+con 1
+maxhp 10
+end
+
+Allowed all
+chance 30
+artifact food_insight
+difficulty 5
+def_arch food_generic
+Object
+title of insight
+is_magical 1
+value 40
+int 1
+end
+
+Allowed all
+chance 30
+artifact food_focus
+difficulty 5
+def_arch food_generic
+Object
+title of focus
+is_magical 1
+value 40
+pow 1
+maxsp 5
+end
+
+Allowed all
+chance 25
+artifact food_hunter
+difficulty 10
+def_arch food_generic
+Object
+title of the hunter
+is_magical 1
+value 50
+wc 2
+end
+
+Allowed all
+chance 20
+artifact food_warrior
+difficulty 15
+def_arch food_generic
+Object
+title of the warrior
+is_magical 1
+value 55
+dam 2
+end
+
+Allowed all
+chance 25
+artifact food_turtle
+difficulty 10
+def_arch food_generic
+Object
+title of the turtle
+is_magical 1
+value 50
+ac 2
+end
+
+Allowed all
+chance 30
+artifact food_healing
+difficulty 1
+def_arch food_generic
+Object
+title of healing
+is_magical 1
+value 30
+hp 40
+end
+
+Allowed all
+chance 20
+artifact food_mage
+difficulty 10
+def_arch food_generic
+Object
+title of the mage
+is_magical 1
+value 50
+sp 30
+maxsp 10
+end
+
+Allowed all
+chance 15
+artifact food_keen_sight
+difficulty 15
+def_arch food_generic
+Object
+title of keen sight
+is_magical 1
+value 60
+can_see_in_dark 1
+end
+
+Allowed all
+chance 8
+artifact food_true_sight
+difficulty 30
+def_arch food_generic
+Object
+title of true sight
+is_magical 1
+value 90
+see_invisible 1
+end
+
+Allowed all
+chance 5
+artifact food_giants
+difficulty 40
+def_arch food_generic
+Object
+title of giants
+is_magical 1
+value 150
+str 2
+con 2
+maxhp 25
+end
+
+Allowed all
+chance 3
+artifact food_heroes
+difficulty 60
+def_arch food_generic
+Object
+title of heroes
+is_magical 1
+value 250
+str 1
+dex 1
+con 1
+wc 2
+dam 2
+end
+
+Allowed booze_generic,booze2,booze_winter
+chance 20
+artifact drink_speed
+difficulty 10
+def_arch booze_generic
+Object
+title of speed
+is_magical 1
+value 80
+exp 1
+attack_confusion 20
+end
+
+Allowed booze_generic,booze2,booze_winter
+chance 15
+artifact drink_dragonfire
+difficulty 15
+affinity fire
+def_arch booze_generic
+Object
+title of dragonfire
+is_magical 1
+value 80
+attack_fire 20
+protect_cold 15
+attack_confusion 20
+end
+
+Allowed beer,wine,redwine,whitewine,champagne,eggnog
+chance 25
+artifact drink_courage
+difficulty 5
+def_arch beer
+Object
+title of courage
+is_magical 1
+value 40
+str 1
+protect_paralyze 20
+attack_confusion 10
+end
+
+Allowed beer,wine,redwine,whitewine,champagne,eggnog
+chance 25
+artifact drink_vigour
+difficulty 5
+def_arch beer
+Object
+title of vigour
+is_magical 1
+value 40
+con 1
+maxhp 10
+attack_confusion 10
+end
+
+Allowed drink_generic,water2
+chance 25
+artifact drink_purity
+difficulty 5
+def_arch drink_generic
+Object
+title of purity
+is_magical 1
+value 60
+protect_poison 25
+protect_confusion 25
+protect_blind 25
+protect_slow 25
+protect_paralyze 25
+end
+
+Allowed drink_generic,water2
+chance 8
+artifact drink_holiness
+difficulty 40
+def_arch drink_generic
+Object
+title of holiness
+is_magical 1
+value 200
+hp 50
+protect_poison 50
+protect_confusion 50
+protect_blind 50
+protect_slow 50
+protect_paralyze 50
+protect_drain 25
+end
+
+Allowed cup_coffee
+chance 25
+artifact drink_alertness
+difficulty 5
+def_arch cup_coffee
+Object
+title of alertness
+is_magical 1
+value 40
+dex 1
+protect_slow 25
+protect_paralyze 15
+end
+
+Allowed cup_tea
+chance 25
+artifact drink_calm
+difficulty 5
+def_arch cup_tea
+Object
+title of calm
+is_magical 1
+value 40
+pow 1
+protect_confusion 25
+sp 20
+end
+
 ###########
 # Scrolls #
 ###########

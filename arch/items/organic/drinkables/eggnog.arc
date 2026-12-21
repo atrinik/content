@@ -11,4 +11,5 @@ value 150
 weight 500
 can_stack 1
 name_pl strong eggnogs
+attack_confusion 10
 end

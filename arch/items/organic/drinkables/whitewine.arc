@@ -11,4 +11,5 @@ value 10
 weight 400
 can_stack 1
 name_pl bottles of white wine
+attack_confusion 10
 end

@@ -11,4 +11,5 @@ value 10
 weight 400
 can_stack 1
 name_pl staple beers
+attack_confusion 10
 end

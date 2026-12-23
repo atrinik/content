@@ -17,10 +17,11 @@ python3 -m tools.world_conversion --output build/world
 ```
 
 This writes `build/world/world`, the world, and `build/world/report.json`, the
-counts and everything to check by hand. It then reads the world back and compares
-it with the authored files: every object and its elevation, every definition, map
-setting, zone and map position, and where every portal leads. Any difference is an
-error.
+counts, everything to check by hand, and every setting that was left out. It then reads the world back and compares
+it with the authored files: every object with its fields and elevation, every
+definition, map setting, zone and map position, and where every portal leads. For
+the fields it turns the new names and units back into Classic's. Any difference is
+an error.
 
 With `--tilewright PATH`, the Tilewright tool also checks the world and compiles it
 into a pack. The `World conversion` CI job does this for every pull request, with
@@ -37,21 +38,54 @@ the Tilewright release pinned in `.github/workflows/check.yml`.
 | The height of a tile's highest floor | The height grid. Objects are stored relative to it and keep the elevation they have in Classic |
 | Every other object, with what it holds | Objects in their old order |
 | Archetypes and artifacts | Definitions. `base` names the archetype an artifact changes, `artifact` when random items become it, `carries` what it holds, `part_of` the head of a large creature |
+| `arch/materials` | Definitions of the type `material` |
+| Fields | Fields with clear names and plain units |
 | Exits | Portals to an exact tile |
 | Where each old map lies, and all its settings | `classic-maps.json`, because scripts, quests and map resets go by map |
 
 Positions follow map numbers, so `world_5_66` always starts at tile 120, 1584.
 
-Fields without a place of their own are kept under `classic`, with Classic's names
-and values. The next stage replaces them with clear names, type by type.
+## Names and units
+
+[World fields](WORLD_FIELDS.md) lists every field. In short:
+
+- A field is named after what it does. Classic uses `hp` for a creature's health, a
+  waypoint's x and a trap's number of uses; now these are `health`, `waypoint.x` and
+  `trap.uses`. The names follow Classic's code, not its documentation.
+- What every object can have stands on its own. What only one kind has is in a group,
+  such as `monster` or `door`.
+- An object holds only what differs from its definition, and an artifact only what
+  differs from its base. This goes for each field inside a group as well.
+- Damage of 27 tenths is 2.7, a time is in seconds, a speed in actions per second, a
+  weight in kilograms, and a list of bits is a list of words. Each change is exact.
+- What Classic says by leaving something out is written down where it is not simply
+  no, 0 or nothing. An ability without a spell number casts Classic's spell 0, so it
+  gets `spell_firestorm`.
+- If an object is of another kind than its definition, what it inherits under
+  another name is repeated under the right one. Fields that only the old kind has stay
+  in the definition and mean nothing for the object, so go by `kind`, not by which
+  groups are there.
+
+A setting that nothing in Classic reads is left out. `left_out` in the report lists
+each of them with its value, the reason and every place it was in.
+
+`tools/world_conversion/fields.json` holds the names. To change one, edit that file and
+write the list again with
+`python3 -m tools.world_conversion.names > docs/WORLD_FIELDS.md`.
+
+Treasure lists and factions are still named by their Classic names, as text. Scripts,
+quests and map paths follow with their own stages.
+
+## The loop
 
 The Desert Plane passages form an endless loop, so they cannot lie side by side.
 Beyond each end of the loop the converter adds a row of portals to the other end.
 
 ## What stops it
 
-The converter refuses what it does not know instead of guessing: an unknown map
-setting, artifact setting or archetype, a neighbour that is missing, overlaps or
+The converter refuses what it does not know instead of guessing: a field or value
+without a meaning for its kind of object, an unknown map setting, artifact setting or
+archetype, a neighbour that is missing, overlaps or
 does not link back, an object outside its map, another loop, two floors in one
 place, or a field given twice in a map. Where an archetype repeats a field, the
 last value counts, as in Classic. Comments in archetype and artifact files are
@@ -68,8 +102,8 @@ Not converted: `maps/celestial-fixtures` and `maps/python` (test data) and
 ## Stages
 
 1. **Maps and exits.** This tool.
-2. **Objects.** Clear names for every field, type by type, plus random treasure and
-   factions. No Classic field name is left at the switch.
+2. **Objects.** Clear names for every field, which this tool does now. Then random
+   treasure and factions. No Classic field name is left at the switch.
 3. **A look.** Brynknot in the Tilewright editor, with its pictures, walked through
    by the owner.
 4. **Dialogue and quests.** The interface files become definitions.

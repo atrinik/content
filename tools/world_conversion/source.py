@@ -54,6 +54,12 @@ class Prototype(NamedTuple):
     settings: Mapping[str, str] = {}  # When random items become this artifact.
 
 
+class Material(NamedTuple):
+    name: Optional[str]
+    quality: int
+    made_of: str
+
+
 def _content(
     document: Document, node: Node, *, last_wins: bool = False
 ) -> tuple[tuple, Optional[str]]:
@@ -204,6 +210,36 @@ def load_prototypes(root: Path) -> dict[str, Prototype]:
     return prototypes
 
 
+def load_materials(root: Path, words: Mapping[str, str]) -> dict[str, Material]:
+    """Return Classic's numbered materials; `words` names what they are made of."""
+
+    # Classic starts with a material 0 that has no name.
+    materials = {"0": Material(None, 100, "none")}
+    path = root / "arch/materials"
+    block: dict[str, str] = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line != "end":
+            key, _, value = line.partition(" ")
+            if key:
+                block[key] = value
+            continue
+        try:
+            number = block.pop("material_real")
+            item = Material(
+                block.pop("name", None),
+                int(block.pop("quality", "100")),
+                words[block.pop("type")],
+            )
+        except (KeyError, ValueError) as error:
+            raise ConversionError(f"arch/materials: cannot read {error}") from None
+        if block or number in materials:
+            raise ConversionError(f"arch/materials: unexpected lines in {number}")
+        materials[number] = item
+    if block:
+        raise ConversionError("arch/materials: the last material has no end")
+    return materials
+
+
 class Values:
     """An object's effective values: its own, its artifact's, its archetype's."""
 
@@ -225,6 +261,26 @@ class Values:
                 break
             prototype = self.prototype(prototype.base)
         return value
+
+    def message(self, thing: Thing) -> Optional[str]:
+        message = thing.message
+        prototype = self.prototype(thing.name)
+        while message is None:
+            message = prototype.message
+            if prototype.base is None:
+                break
+            prototype = self.prototype(prototype.base)
+        return message
+
+    def fields(self, thing: Thing) -> dict[str, str]:
+        """Return every effective field, without looking at the message."""
+
+        prototype = self.prototype(thing.name)
+        result = {**prototype.fields, **dict(thing.fields)}
+        while prototype.base is not None:
+            prototype = self.prototype(prototype.base)
+            result = {**prototype.fields, **result}
+        return result
 
     def integer(self, thing: Thing, field: str, default: int = 0) -> int:
         value = self.get(thing, field)

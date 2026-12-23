@@ -13,12 +13,13 @@ from typing import Any, Mapping, Optional, Sequence
 
 from . import ConversionError
 from .compare import compare
-from .source import load_maps, load_prototypes
+from .names import names
+from .source import load_maps, load_materials, load_prototypes
 from .world import Builder, World, write
 
 
 REPORT = "report.json"
-REPORT_FORMAT = "atrinik.world-conversion/1"
+REPORT_FORMATS = ("atrinik.world-conversion/2", "atrinik.world-conversion/1")
 
 
 def _prepare(output: Path) -> None:
@@ -27,7 +28,7 @@ def _prepare(output: Path) -> None:
     if output.exists() and any(output.iterdir()):
         try:
             report = json.loads((output / REPORT).read_text(encoding="utf-8"))
-            known = report["format"] == REPORT_FORMAT
+            known = report["format"] in REPORT_FORMATS
         except (OSError, ValueError, KeyError, TypeError):
             known = False
         if not known:
@@ -45,6 +46,9 @@ def _summary(world: World) -> str:
         return [*lines, *(f"| {name} | {count:,} |" for name, count in rows.items()), ""]
 
     findings = Counter(finding.kind for finding in world.findings)
+    left_out: Counter[str] = Counter()
+    for item, places in world.left_out.items():
+        left_out[f"{item.kind}: `{item.field}`, {item.why}"] += len(places)
     return "\n".join(
         [
             "## World conversion",
@@ -52,25 +56,38 @@ def _summary(world: World) -> str:
             *table("Converted", world.counts),
             *table("Exits", world.exits),
             *table("To check by hand", dict(findings.most_common())),
+            *table("Left out, as nothing uses it", dict(left_out.most_common())),
         ]
     )
 
 
 def convert(root: Path, output: Path, tilewright: Optional[Path]) -> World:
     maps, prototypes = load_maps(root), load_prototypes(root)
-    world = Builder(maps, prototypes).build()
+    materials = load_materials(root, names().material_words())
+    world = Builder(maps, prototypes, materials).build()
     _prepare(output)
     report: dict[str, Any] = {
-        "format": REPORT_FORMAT,
+        "format": REPORT_FORMATS[0],
         "counts": world.counts,
         "exits": world.exits,
         "findings": [finding._asdict() for finding in world.findings],
+        "left_out": [
+            {**item._asdict(), "places": places}
+            for item, places in world.left_out.items()
+        ],
     }
     (output / REPORT).write_text(
         json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8"
     )
     write(world, output / "world")
-    compare(output / "world", maps, prototypes, world.findings)
+    compare(
+        output / "world",
+        maps,
+        prototypes,
+        materials,
+        world.findings,
+        world.left_out,
+    )
     if tilewright:
         (output / "pack").mkdir()
         for command in (

@@ -137,8 +137,11 @@ class _Fields:
             # A definition can say more than its object, if that is of another kind.
             if name == "layer" and name not in own:
                 continue
-            leftover = name not in own and not self.table.usable(name, kind)
-            if found[name] is not False and not leftover:
+            if name in own:
+                good = own[name] is False and inherited.get(name) is True
+            else:
+                good = found[name] is False or not self.table.usable(name, kind)
+            if not good:
                 raise ConversionError(f"{thing.name}: {name} comes from nowhere")
 
     def same(self, entry: Entry, value: str, found: Any) -> bool:
@@ -152,7 +155,7 @@ class _Fields:
         if convert == "definition":
             return found == value.lower()
         if convert == "flag":
-            return found == (Decimal(value) == Decimal(entry.get("on", "1")))
+            return found is (Decimal(value) == Decimal(entry.get("on", "1")))
         if convert == "rate":
             return Decimal(str(found)) / 8 == abs(Decimal(value))
         if convert == "enum":

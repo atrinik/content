@@ -491,6 +491,7 @@ class WorldConversionTests(unittest.TestCase):
             lambda chunk: chunk["objects"][0].update(at=[0, 1]),
             lambda chunk: chunk["objects"][0]["fields"].update(weight_kg=6),
             lambda chunk: chunk["objects"][0]["fields"].update(level=0),
+            lambda chunk: chunk["objects"][0]["fields"].update(is_secret=False),
             lambda chunk: chunk["objects"][0]["fields"].clear(),
             lambda chunk: chunk["terrain"].pop("floor"),
         ):
@@ -592,7 +593,7 @@ class WorldConversionTests(unittest.TestCase):
             {
                 "short_range_spell": "spell_icestorm",
                 "long_range_spell": "spell_icestorm",
-                "never_supports_enemies": True,
+                "not_on_itself_in_combat": True,
             },
         )
 
@@ -610,6 +611,8 @@ class WorldConversionTests(unittest.TestCase):
         self.assertEqual(own, {"is_secret": True, "is_roof": False})
         with self.assertRaisesRegex(ConversionError, "only_holds_kind cannot be unset"):
             self.fields("sub_type 1", type=122, food=5)
+        with self.assertRaisesRegex(ConversionError, "gone cannot be unset"):
+            self.fields("sub_type 0", type=122, sub_type=1, food=1)
         with self.assertRaisesRegex(ConversionError, "cannot be unset"):
             self.fields("dam -1", type=62)
         # The long range spell follows the short range one.

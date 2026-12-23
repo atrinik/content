@@ -88,7 +88,7 @@ class Translator:
         result = self._everything(thing)
         for name in inherited.keys() - result.keys():
             if self.names.usable(name, kind):
-                if inherited[name] not in (True, False):
+                if not isinstance(inherited[name], bool):
                     raise ConversionError(f"{thing.name}: {name} cannot be unset")
                 result[name] = False
         nested: dict[str, Any] = {}

@@ -270,9 +270,9 @@ def document(table: Names) -> str:
             f"Next to a number that was changed \"times 8\", `{RANDOM_START}` says that the",
             "first action comes at a random moment. Classic writes that as a minus sign.",
             "",
-            "`ability.never_supports_enemies` comes from an ability without a long range",
-            "spell. Its short range spell is used at any distance, but never on an enemy if",
-            "it is a friendly one, such as healing.",
+            "`ability.not_on_itself_in_combat` comes from an ability without a long range",
+            "spell. If its short range spell is a friendly one, such as healing, the monster",
+            "does not cast it on itself while it has an enemy. It still helps its friends.",
             "",
         ]
     )

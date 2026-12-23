@@ -196,7 +196,7 @@ otherwise. [World conversion](WORLD_CONVERSION.md) explains the rest.
 | Field | Value | Classic | Changed | Kinds | Notes |
 |---|---|---|---|---|---|
 | `ability.extra_cast_delay_actions` | whole number | `last_grace` |  | ability | Added after this spell; counted in the monster's own actions, not in time |
-| `ability.long_range_spell` | spell definition | `hp` | -1 sets `ability.never_supports_enemies` | ability | Used when the enemy is more than 6 tiles away |
+| `ability.long_range_spell` | spell definition | `hp` | -1 sets `ability.not_on_itself_in_combat` | ability | Used when the enemy is more than 6 tiles away |
 | `ability.short_range_spell` | spell definition | `sp` |  | ability | Must be set, or the whole ability is never used, not even its long range spell |
 | `ability.weight` | whole number | `maxsp` |  | ability | How often it is picked compared with the monster's other abilities; only 20 in total count. 0: same as 1 |
 | `ability.works_where_magic_is_blocked` | yes or no | `is_magical` |  | ability | It does not add magic damage |
@@ -301,7 +301,7 @@ otherwise. [World conversion](WORLD_CONVERSION.md) explains the rest.
 | `casts.max_charges` | whole number | `maxhp` |  | rod | Generating the item adds a random number from 0 to this on top. 0: unlimited |
 | `casts.potion_kind` | one of: potion, balm, dust | `sub_type` |  | potion |  |
 | `casts.range` | whole number | `last_sp` |  | potion | Only shown as "range+7"; potions and dust can no longer be thrown |
-| `casts.spell` | spell definition | `sp` |  | rod, potion, spell_book, wand, scroll | Missing: balm and dust get a random spell when generated; a plain potion gets an effect instead |
+| `casts.spell` | spell definition | `sp` |  | rod, potion, spell_book, wand, scroll | Missing: a random spell is picked when the item is generated. A plain potion gets an effect instead, and a scroll becomes a random kind of scroll |
 | `casts.spell` | definition | `spell_id` |  | rod, potion, scroll | Missing: a random spell is picked when the item is generated |
 | `casts.use_delay_seconds` | number | `last_grace` | times 0.125 | rod, wand |  |
 
@@ -549,7 +549,7 @@ otherwise. [World conversion](WORLD_CONVERSION.md) explains the rest.
 | `monster.is_friendly` | yes or no | `friendly` |  | spawned_monster | Only skips the growl when it starts to fight and shows (friendly) when examined. Who it attacks depends on its faction |
 | `monster.leaves_corpse` | yes or no | `corpse` |  | monster, spawned_monster | The corpse type comes from its race |
 | `monster.mana_regeneration_per_second` | number | `pow` | times 0.5 | monster, spawned_monster | 0: never regains mana |
-| `monster.movement_pattern` | one of: none, small_circle, large_circle, pace_horizontally, pace_horizontally_long, straight_until_blocked, random, pace_vertically, pace_vertically_long, waypoints | `movement_type` |  | spawned_monster | How it moves while it has no enemy; stands_still overrides it. straight_until_blocked only ever goes north |
+| `monster.movement_pattern` | one of: none, small_circle, large_circle, pace_horizontally, pace_horizontally_long, straight_until_blocked, random, pace_vertically, pace_vertically_long, waypoints | `movement_type` |  | spawned_monster | How it moves while it has no enemy; stands_still overrides it. straight_until_blocked goes north, and one step in a random direction when blocked |
 | `monster.never_attacks` | yes or no | `no_attack` |  | spawned_monster |  |
 | `monster.sight_range` | whole number | `item_power` |  | monster, spawned_monster | Tiles at which it notices enemies; 3 more once fighting, half when asleep or blind, at most 35 |
 | `monster.stands_still` | yes or no | `stand_still` |  | spawned_monster | It still attacks enemies within reach |
@@ -782,9 +782,9 @@ otherwise. [World conversion](WORLD_CONVERSION.md) explains the rest.
 Next to a number that was changed "times 8", `starts_at_random_moment` says that the
 first action comes at a random moment. Classic writes that as a minus sign.
 
-`ability.never_supports_enemies` comes from an ability without a long range
-spell. Its short range spell is used at any distance, but never on an enemy if
-it is a friendly one, such as healing.
+`ability.not_on_itself_in_combat` comes from an ability without a long range
+spell. If its short range spell is a friendly one, such as healing, the monster
+does not cast it on itself while it has an enemy. It still helps its friends.
 
 ## Zone settings
 
@@ -799,7 +799,7 @@ it is a friendly one, such as healing.
 | `forbids_harmful_magic` | yes or no | `no_harm` |  |  |
 | `forbids_summoning` | yes or no | `no_summon` |  |  |
 | `forbids_magic` | yes or no | `no_magic` |  |  |
-| `is_never_saved` | yes or no | `no_save` |  | Only for maps each player has a copy of: the copy starts afresh each time |
+| `is_never_saved` | yes or no | `no_save` |  | For maps each player has a copy of: the copy starts afresh each time. No map with this can be reset by force |
 | `allows_player_combat` | yes or no | `pvp` |  |  |
 | `shows_height_differences` | yes or no | `height_diff` |  |  |
 | `login_at_entrance` | yes or no | `fixed_login` |  | Players who log in here start at its entrance |

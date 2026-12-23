@@ -18,16 +18,23 @@ from .world import Builder, World, write
 
 
 REPORT = "report.json"
+REPORT_FORMAT = "atrinik.world-conversion/1"
 
 
 def _prepare(output: Path) -> None:
     """Replace an earlier conversion, and refuse to touch anything else."""
 
     if output.exists() and any(output.iterdir()):
-        if not (output / REPORT).is_file():
+        try:
+            report = json.loads((output / REPORT).read_text(encoding="utf-8"))
+            known = report["format"] == REPORT_FORMAT
+        except (OSError, ValueError, KeyError, TypeError):
+            known = False
+        if not known:
             raise ConversionError(f"{output} is not empty and not a conversion")
         for name in ("world", "pack"):
-            shutil.rmtree(output / name, ignore_errors=True)
+            if (output / name).exists():
+                shutil.rmtree(output / name)
         (output / REPORT).unlink()
     output.mkdir(parents=True, exist_ok=True)
 
@@ -54,6 +61,7 @@ def convert(root: Path, output: Path, tilewright: Optional[Path]) -> World:
     world = Builder(maps, prototypes).build()
     _prepare(output)
     report: dict[str, Any] = {
+        "format": REPORT_FORMAT,
         "counts": world.counts,
         "exits": world.exits,
         "findings": [finding._asdict() for finding in world.findings],
@@ -62,7 +70,7 @@ def convert(root: Path, output: Path, tilewright: Optional[Path]) -> World:
         json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8"
     )
     write(world, output / "world")
-    compare(output / "world", maps, prototypes)
+    compare(output / "world", maps, prototypes, world.findings)
     if tilewright:
         (output / "pack").mkdir()
         for command in (

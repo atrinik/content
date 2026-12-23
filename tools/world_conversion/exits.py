@@ -62,7 +62,11 @@ class Exits:
         return Exit(kind, target)
 
     def understand(self, path: str, thing: Thing) -> Exit:
-        """Follow the order in which Classic looks for a destination."""
+        """Follow the order in which Classic looks for a destination.
+
+        One rule is left out: with coordinates outside the target map, other
+        than -1, -1, Classic may use the map's entry. No map relies on it.
+        """
 
         number = self._values.integer
         written = (self._values.get(thing, "slaying") or "").strip()
@@ -81,7 +85,8 @@ class Exits:
 
         here = self.place(path, thing)
         level = number(thing, "last_heal")
-        if level in (UP, DOWN):
+        linked = level in self._layout.links[path]
+        if linked and level in (UP, DOWN):
             dx = dy = 0
             if number(thing, "xrays"):
                 direction = number(thing, "direction")
@@ -94,13 +99,15 @@ class Exits:
             place = Place(here.plane, layer, here.x + dx, here.y + dy)
             missing = "stairs with nothing above or below"
             return self._to("stairs to the next level", place, missing)
-        if level:
+        if linked:
             return Exit("leads to a neighbouring map", problem=True)
         if x != -1 and y != -1:
             place = self._on_map(path, x, y)
             return self._to("elsewhere on the same map", place, "leads outside its map")
         if number(thing, "sub_type"):
             return self._paired(here, number(thing, "sub_type"))
+        if level in (UP, DOWN):
+            return Exit("stairs with nothing above or below", problem=True)
         if any(number(child, "type") == EVENT_TYPE for child in thing.children):
             return Exit("run by a script", problem=True)
         return Exit("no destination", problem=True)

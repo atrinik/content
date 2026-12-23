@@ -2,8 +2,10 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest import mock
 
 from tools.world_conversion import ConversionError
+from tools.world_conversion.__main__ import convert
 from tools.world_conversion.compare import compare
 from tools.world_conversion.source import load_maps, load_prototypes
 from tools.world_conversion.world import Builder, write
@@ -77,7 +79,9 @@ layer 6
 x 1
 end
 """
-ARTIFACTS = """Allowed none
+ARTIFACTS = """# Comment
+Allowed none
+chance 5
 artifact ruby
 def_arch gem
 Object
@@ -170,6 +174,12 @@ class WorldConversionTests(unittest.TestCase):
                 tile_path_2="/" + east,
                 tile_path_4="/" + west,
             )
+        with self.assertRaisesRegex(ConversionError, "does not fit"):
+            self.convert()
+        for module in ("layout", "compare"):
+            patch = mock.patch(f"tools.world_conversion.{module}.LOOP", set(ring))
+            patch.start()
+            self.addCleanup(patch.stop)
         world = self.convert()
         portals = [
             (item["at"], item["portal"]["at"])
@@ -206,6 +216,14 @@ class WorldConversionTests(unittest.TestCase):
             self.objects(world, layer=-1)[0]["portal"], {"layer": 0, "at": [1, 1]}
         )
         self.assertEqual(world.findings, ())
+        self.check_written(world)
+
+    def test_stairs_without_a_level_use_their_coordinates(self):
+        self.add_map("a", thing("stairs_down", 0, 0, hp=1, sp=1))
+        world = self.convert()
+        self.assertEqual(self.objects(world)[0]["portal"], {"layer": 0, "at": [1, 1]})
+        self.assertEqual(world.findings, ())
+        self.check_written(world)
 
     def test_mats_pair_only_when_the_choice_is_clear(self):
         self.add_map("a", thing("mat", 0, 0), thing("mat", 3, 0), width=20)
@@ -271,6 +289,36 @@ class WorldConversionTests(unittest.TestCase):
         )
         self.check_written(world)
 
+    def test_objects_keep_their_elevation(self):
+        self.add_map(
+            "a",
+            # A named floor cannot be terrain, but it raises the ground.
+            thing("grass", 0, 0, name="Shop", z=30),
+            thing("gem", 0, 0, z=5),
+            # Water below a bridge on the next sub-layer.
+            thing("grass", 1, 0, z=-10),
+            thing("grass", 1, 0, z=20, sub_layer=1),
+            thing("gem", 1, 0),
+            thing("gem", 1, 0, sub_layer=1),
+            thing("Bridge.101", 1, 0),
+        )
+        world = self.convert()
+        chunk = world.documents["planes/overworld/layers/0/0_0.jsonc"]
+        self.assertEqual(chunk["terrain"]["height"]["rows"][0][:2], [30, 20])
+        self.assertEqual(
+            [(item["proto"], item.get("z", 0)) for item in chunk["objects"]],
+            [
+                ("grass", 0),
+                ("gem", 5),
+                ("grass", -30),
+                ("grass", 0),
+                ("gem", -20),
+                ("gem", 0),
+                ("bridge.101", -30),
+            ],
+        )
+        self.check_written(world)
+
     def test_definitions_keep_parts_contents_and_bases(self):
         self.add_map("a", thing("ruby"), thing("Bridge.101", 1, 1))
         world = self.convert()
@@ -283,6 +331,7 @@ class WorldConversionTests(unittest.TestCase):
             {
                 "layer": "item",
                 "base": "gem",
+                "artifact": {"Allowed": "none", "chance": "5"},
                 "carries": [{"proto": "event_obj"}],
                 "classic": {"name": "ruby", "msg": "end\n"},
             },
@@ -303,6 +352,50 @@ class WorldConversionTests(unittest.TestCase):
         self.add("maps/a", header() + "arch gem\nx 0\nx 1\nend\n")
         with self.assertRaises(ConversionError):
             self.convert()
+
+    def test_unknown_artifact_settings_are_refused(self):
+        self.add("arch/all.art", "luck 3\n" + ARTIFACTS)
+        self.add_map("a")
+        with self.assertRaisesRegex(ConversionError, "luck 3"):
+            self.convert()
+
+    def test_only_an_earlier_conversion_is_replaced(self):
+        self.add_map("a", thing("gem"))
+        output = self.root.parent / "output"
+        convert(self.root, output, None)
+        (output / "world" / "stale").touch()
+        convert(self.root, output, None)
+        self.assertFalse((output / "world" / "stale").exists())
+        (output / "report.json").write_text("{}", encoding="utf-8")
+        with self.assertRaisesRegex(ConversionError, "not a conversion"):
+            convert(self.root, output, None)
+        self.assertTrue((output / "world" / "world.jsonc").exists())
+
+    def test_the_comparison_notices_wrong_portals_and_zones(self):
+        self.add_map(
+            "world_0_0",
+            thing("exit", 0, 0, slaying="/cellar", hp=1, sp=0),
+            thing("exit", 1, 0, hp=0, sp=1),
+            thing("stairs_down", 0, 1),
+        )
+        self.add_map("world_0_0_-1")
+        self.add_map("cellar")
+        world = self.convert()
+        output = self.check_written(world)
+        path = output / "planes/overworld/layers/0/0_0.jsonc"
+        original = json.loads(path.read_text(encoding="utf-8"))
+        changes = [
+            lambda chunk, index=index: chunk["objects"][index]["portal"].update(at=[1, 1])
+            for index in range(3)
+        ]
+        changes.append(lambda chunk: chunk["objects"][0].pop("portal"))
+        changes.append(lambda chunk: chunk["terrain"].update(zone={"rows": []}))
+        for change in changes:
+            chunk = json.loads(json.dumps(original))
+            change(chunk)
+            path.write_text(json.dumps(chunk), encoding="utf-8")
+            with self.assertRaises(ConversionError):
+                compare(output, self.maps, self.prototypes, world.findings)
 
     def test_the_comparison_notices_a_change(self):
         self.add_map("a", thing("grass"), thing("gem", 1, 1, value=5), thing("gem", 1, 1))
@@ -326,7 +419,7 @@ class WorldConversionTests(unittest.TestCase):
     def check_written(self, world):
         output = self.root.parent / "world"
         write(world, output)
-        count = compare(output, self.maps, self.prototypes)
+        count = compare(output, self.maps, self.prototypes, world.findings)
         self.assertEqual(count, sum(len(item.things) for item in self.maps.values()))
         return output
 

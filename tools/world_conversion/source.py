@@ -16,6 +16,8 @@ from . import ConversionError
 MAP_MAGIC = b"arch map\n"
 # Test fixtures and the patterns random dungeons are built from: no player
 # ever stands on these.
+ARTIFACT_SETTINGS = ("Allowed", "affinity", "chance", "copy_artifact", "difficulty")
+SYS, FLOOR, MASK, ITEM, ITEM2, WALL, LIVING, EFFECT = range(8)
 SKIPPED_MAPS = ("celestial-fixtures/", "python/", "styles/")
 
 
@@ -49,6 +51,7 @@ class Prototype(NamedTuple):
     children: tuple[Thing, ...] = ()
     base: Optional[str] = None  # The archetype an artifact changes.
     part_of: Optional[str] = None  # The head, for the other parts of a large object.
+    settings: Mapping[str, str] = {}  # When random items become this artifact.
 
 
 def _content(
@@ -127,6 +130,7 @@ def _artifacts(path: Path, relative: str) -> Sequence[Prototype]:
     name = base = body = None
     depth = 0
     in_message = False
+    settings: dict[str, str] = {}
     for line in path.read_text(encoding="utf-8").splitlines():
         if body is not None:
             body.append(line)
@@ -146,8 +150,11 @@ def _artifacts(path: Path, relative: str) -> Sequence[Prototype]:
             node = document.node(document.top_level_handles[0])
             fields, message = _content(document, node, last_wins=True)
             children = _children(document, node)
-            found.append(Prototype(name, dict(fields), message, children, base))
+            found.append(
+                Prototype(name, dict(fields), message, children, base, None, settings)
+            )
             name = base = body = None
+            settings = {}
         elif line.startswith("artifact "):
             name = line.split()[1]
         elif line.startswith("def_arch "):
@@ -155,6 +162,11 @@ def _artifacts(path: Path, relative: str) -> Sequence[Prototype]:
         elif line == "Object" or line.startswith("Object "):
             body = [f"Object {name}"]
             depth = 1
+        elif line.strip() and not line.startswith("#"):
+            key, _, value = line.partition(" ")
+            if key not in ARTIFACT_SETTINGS or key in settings:
+                raise ConversionError(f"{relative}: unexpected artifact line: {line}")
+            settings[key] = value
     if body is not None:
         raise ConversionError(f"{relative}: artifact {name} has no end")
     return found
@@ -220,3 +232,29 @@ class Values:
             return default if value is None else int(value)
         except ValueError:
             raise ConversionError(f"{thing.name}: {field} {value} is no integer") from None
+
+    def elevations(self, things: Sequence[Thing]) -> tuple[int, list[int]]:
+        """Return the ground height of a tile and the elevation of each object.
+
+        Classic lifts an object by the floor of its own sub-layer, and stands
+        creatures on the highest floor. A floor below 0 does not lower items,
+        creatures or effects.
+        """
+
+        floors: dict[int, int] = {}
+        for thing in things:
+            if self.integer(thing, "layer") == FLOOR:
+                sub_layer = self.integer(thing, "sub_layer")
+                if sub_layer in floors:
+                    raise ConversionError(f"{thing.name}: two floors in one place")
+                floors[sub_layer] = self.integer(thing, "z")
+        result = []
+        for thing in things:
+            layer = self.integer(thing, "layer")
+            base = 0
+            if layer != FLOOR:
+                base = floors.get(self.integer(thing, "sub_layer"), 0)
+                if layer in (ITEM, ITEM2, LIVING, EFFECT):
+                    base = max(0, base)
+            result.append(base + self.integer(thing, "z"))
+        return max(floors.values(), default=0), result

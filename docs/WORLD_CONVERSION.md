@@ -18,8 +18,9 @@ python3 -m tools.world_conversion --output build/world
 
 This writes `build/world/world`, the world, and `build/world/report.json`, the
 counts and everything to check by hand. It then reads the world back and compares
-every object, definition and map setting with the authored files. Any difference
-is an error.
+it with the authored files: every object and its elevation, every definition, map
+setting, zone and map position, and where every portal leads. Any difference is an
+error.
 
 With `--tilewright PATH`, the Tilewright tool also checks the world and compiles it
 into a pack. The `World conversion` CI job does this for every pull request, with
@@ -32,9 +33,10 @@ the Tilewright release pinned in `.github/workflows/check.yml`.
 | Maps joined by `tile_path_*` or by their numbers | One plane. The largest is `overworld`; the others are named after their folder or first map |
 | Up and down neighbours | Layers of the plane |
 | Region, name, music, difficulty, weather and rules | Zones |
-| The first object on a tile, if it is plain ground | The terrain grid, with its height |
+| The first object on a tile, if it is plain ground | The terrain grid |
+| The height of a tile's highest floor | The height grid. Objects are stored relative to it and keep the elevation they have in Classic |
 | Every other object, with what it holds | Objects in their old order |
-| Archetypes and artifacts | Definitions. `base` names the archetype an artifact changes, `carries` what it holds, `part_of` the head of a large creature |
+| Archetypes and artifacts | Definitions. `base` names the archetype an artifact changes, `artifact` when random items become it, `carries` what it holds, `part_of` the head of a large creature |
 | Exits | Portals to an exact tile |
 | Where each old map lies, and all its settings | `classic-maps.json`, because scripts, quests and map resets go by map |
 
@@ -49,8 +51,10 @@ Beyond each end of the loop the converter adds a row of portals to the other end
 ## What stops it
 
 The converter refuses what it does not know instead of guessing: an unknown map
-setting or archetype, a neighbour that is missing, overlaps or does not link back,
-an object outside its map, or a field given twice.
+setting, artifact setting or archetype, a neighbour that is missing, overlaps or does not link back,
+an object outside its map, another loop, two floors in one place, or a field given twice in a map. Where an
+archetype repeats a field, the last value counts, as in Classic. Comments in
+archetype and artifact files are not kept.
 
 Exits it cannot place do not stop it. They become objects without a portal and are
 listed in the report, for example stairs with nothing above or below them, exits

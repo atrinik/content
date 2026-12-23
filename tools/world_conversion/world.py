@@ -11,12 +11,11 @@ from typing import Any, Mapping, NamedTuple, Optional
 from . import ConversionError
 from .exits import Exits, Place
 from .layout import Layout, arrange
-from .source import ClassicMap, Prototype, Thing, Values
+from .source import FLOOR, ClassicMap, Prototype, Thing, Values
 
 
 CHUNK = 32
 LAYERS = ("sys", "floor", "mask", "item", "item2", "wall", "living", "effect")
-FLOOR = LAYERS.index("floor")
 IDENTIFIER = re.compile(r"[a-z0-9][a-z0-9_.-]{0,127}")
 MAPS_FILE = "classic-maps.json"
 SEAM = "atrinik.org/seam"
@@ -197,13 +196,19 @@ class Builder:
             for y in range(top, top + height):
                 chunk, tile = self._at(Place(plane, layer, x, y))
                 chunk.zone[tile] = zone
-        taken: set[tuple[int, int]] = set()
+        tiles: dict[tuple[int, int], list[Thing]] = defaultdict(list)
         for thing in item.things:
             x, y = int(thing.get("x", "0")), int(thing.get("y", "0"))
             if not (0 <= x < width and 0 <= y < height):
                 raise ConversionError(f"{path}: {thing.name} lies outside the map")
-            self._thing(path, thing, first=(x, y) not in taken)
-            taken.add((x, y))
+            tiles[x, y].append(thing)
+        for (x, y), things in tiles.items():
+            ground, elevations = self.values.elevations(things)
+            chunk, tile = self._at(Place(plane, layer, left + x, top + y))
+            if ground:
+                chunk.height[tile] = ground
+            for index, (thing, elevation) in enumerate(zip(things, elevations)):
+                self._thing(path, thing, elevation - ground, first=index == 0)
         record = {
             "path": "/" + path,
             "plane": plane,
@@ -239,13 +244,14 @@ class Builder:
         zones[name] = {"id": name, **zone}
         return name
 
-    def _thing(self, path: str, thing: Thing, *, first: bool) -> None:
+    def _thing(self, path: str, thing: Thing, z: int, *, first: bool) -> None:
         chunk, tile = self._at(self.exits.place(path, thing))
         self.counts["objects"] += 1
         plain = (
             first
             and self.values.integer(thing, "layer") == FLOOR
             and self.values.integer(thing, "sub_layer") == 0
+            and z == 0
             and not self.exits.is_exit(thing)
             and not thing.children
             and thing.message is None
@@ -253,12 +259,9 @@ class Builder:
         )
         if plain:
             chunk.floor[tile] = self._prototype(thing.name)
-            height = self.values.integer(thing, "z")
-            if height:
-                chunk.height[tile] = height
             self.counts["objects stored as ground"] += 1
             return
-        placed = {"at": list(tile), **self._object(thing)}
+        placed = {"at": list(tile), **self._object(thing, z)}
         if self.exits.is_exit(thing):
             found = self.exits.understand(path, thing)
             self.exit_kinds[found.kind] += 1
@@ -277,13 +280,17 @@ class Builder:
                 self._find("exit: inside another object", path, child, top)
             self._inside(path, child, top)
 
-    def _object(self, thing: Thing) -> dict[str, Any]:
+    def _object(self, thing: Thing, z: Optional[int] = None) -> dict[str, Any]:
+        if z is None:
+            z = self.values.integer(thing, "z")
         result: dict[str, Any] = {"proto": self._prototype(thing.name)}
         layer = LAYERS[self.values.integer(thing, "layer")]
         if layer != self.layers[result["proto"]]:
             result["layer"] = layer
-        for field in ("sub_layer", "z"):
-            value = self.values.integer(thing, field)
+        for field, value in (
+            ("sub_layer", self.values.integer(thing, "sub_layer")),
+            ("z", z),
+        ):
             if value:
                 result[field] = value
         classic = _classic(thing.fields, thing.message)
@@ -307,6 +314,8 @@ class Builder:
         for field, other in (("base", source.base), ("part_of", source.part_of)):
             if other:
                 fields[field] = self._prototype(other)
+        if source.settings:
+            fields["artifact"] = dict(source.settings)
         if source.children:
             fields["carries"] = [self._object(child) for child in source.children]
         # Unlike an object's, a prototype's x, y and z have no other place.
@@ -380,6 +389,7 @@ def _profile() -> dict[str, Any]:
                 "layer": layer,
                 "base": proto,
                 "part_of": proto,
+                "artifact": classic,
                 "carries": classic,
                 "classic": classic,
             }

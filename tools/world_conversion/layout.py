@@ -21,6 +21,11 @@ OFFSETS = (
 )  # fmt: skip
 UP, DOWN = 9, 10
 OPPOSITE = {1: 3, 2: 4, 3: 1, 4: 2, 5: 7, 6: 8, 7: 5, 8: 6, 9: 10, 10: 9}
+# These three maps form an endless loop on purpose.
+LOOP = frozenset(
+    "shattered_islands/berri_lur/temple_loki/desert_plane/" + name
+    for name in ("passage_0101", "passage_0201", "passage_0301")
+)
 INTEGER = re.compile(r"-?[0-9]+")
 
 Position = tuple[int, int, int]
@@ -37,6 +42,7 @@ class Seam(NamedTuple):
 class Layout(NamedTuple):
     planes: Mapping[str, str]
     positions: Mapping[str, Position]
+    links: Mapping[str, Mapping[int, str]]
     seams: tuple[Seam, ...]
     tiles: "Tiles"
 
@@ -120,7 +126,7 @@ def _groups(maps, links) -> Iterator[tuple[dict[str, Position], list[Seam]]]:
                     positions[target] = at
                     queue.append(target)
                 elif positions[target] != at:
-                    if slot > 4:
+                    if slot > 4 or not {path, target} <= LOOP:
                         raise ConversionError(f"{path}: {target} does not fit")
                     seams.append(Seam(path, target, at))
         placed.update(positions)
@@ -202,7 +208,8 @@ class Tiles:
 
 
 def arrange(maps: Mapping[str, ClassicMap]) -> Layout:
-    groups = list(_groups(maps, map_links(maps)))
+    links = map_links(maps)
+    groups = list(_groups(maps, links))
     planes: dict[str, str] = {}
     positions: dict[str, Position] = {}
     seams: list[Seam] = []
@@ -218,4 +225,4 @@ def arrange(maps: Mapping[str, ClassicMap]) -> Layout:
             for ty in range(y, y + height):
                 if len(tiles.all_at(planes[path], layer, tx, ty)) != 1:
                     raise ConversionError(f"{path}: overlaps another map")
-    return Layout(planes, positions, tuple(seams), tiles)
+    return Layout(planes, positions, links, tuple(seams), tiles)

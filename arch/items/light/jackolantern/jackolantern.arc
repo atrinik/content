@@ -12,6 +12,7 @@ value 450
 weight 500
 maxhp 2000
 food 2000
+speed 0.15
 last_eat 1
 last_sp 5
 light_color ff8030

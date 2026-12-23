@@ -507,12 +507,12 @@
     "jackolantern": {
       "uncolored_disposition": "neutral",
       "rationale": "The activated carved pumpkin uses explicit orange light matching its flame animation.",
-      "semantic_sha256": "4268690b725c72e5df94f31a6a405323d9b57b2d9b843deb138d250420f6877a"
+      "semantic_sha256": "b1a4c551ca2c44d7b895f6ac9890d9a90cbe89fe8a86625a06bda1d3c48f2fb4"
     },
     "lamp": {
       "uncolored_disposition": "neutral",
       "rationale": "The activated portable lamp uses explicit amber light matching its warm flame animation.",
-      "semantic_sha256": "727156a96303dd2cca5ee60ea8731b115ac04273db2c489e90daf61528467ddf"
+      "semantic_sha256": "4ee532019d8f132770d55986c8b0314924ffa5d1057ca8e51a87b5bc5da54725"
     },
     "lamp_wall": {
       "uncolored_disposition": "neutral",
@@ -819,7 +819,7 @@
     "halloween_abyss_jackolantern": {
       "uncolored_disposition": "neutral",
       "rationale": "The activated abyss jack-o-lantern uses explicit orange light matching its carved flame art.",
-      "semantic_sha256": "12e4f3ebcf546586c987d62b1046c9e7da42d91b861d74da0ca89e737e708532"
+      "semantic_sha256": "ee1348deb71e0c0b72adce635bfe2d57f9db673e21b6f7951e60a855e7dc97f0"
     },
     "mana_crystal_100": {
       "uncolored_disposition": "neutral",
@@ -1245,7 +1245,7 @@
     },
     "jackolantern": {
       "rationale": "The activated carved pumpkin uses explicit orange light matching its flame animation.",
-      "semantic_sha256": "4e8bcd6aadf29620c44dc2c7421f7f3d38703c639ea2c149962ebeaa54f0775d"
+      "semantic_sha256": "9b1194c67bf722e3246db794fb60816154d8d596b7f41fa054bc8c7523a652b0"
     },
     "jelly_green": {
       "rationale": "The authored 80ff40 tint matches the visible art for jelly_green.",
@@ -1253,7 +1253,7 @@
     },
     "lamp": {
       "rationale": "The activated portable lamp uses explicit amber light matching its warm flame animation.",
-      "semantic_sha256": "548a8e77c5b86ca6f5a20319520cc7dd5b7e7ac04c0b7f09313f67a56a542423"
+      "semantic_sha256": "9eca49d15b884889344d07ea96f9fd5585cddb3830f30b32607c1f0154ec4948"
     },
     "lamp_wall": {
       "rationale": "The authored ffd080 tint matches the visible art for lamp_wall.",
@@ -2173,7 +2173,7 @@
       "art_overrides": {
         "6309": "Map-local art override preserves the authored visual state for this reviewed light source."
       },
-      "semantic_sha256": "9d15f2f06839fd81d87ea6fc327f10b28b59b804599276c35095caf3b23e5d3f"
+      "semantic_sha256": "59bf6eac1a30352b82fde1dcf2ffd22828c5c0346797d6817ffd7b4fa11b1c88"
     },
     "maps/shattered_islands/strakewood_island/brynknot/sewers/lab": {
       "uncolored_disposition": "neutral",
@@ -3444,7 +3444,7 @@
       "rationale": "Rendered Brynknot in the strakewood_island batch; neutral map-local fill preserves the outdoor ambient hierarchy while explicit emitters carry the scene's art cues. Reviewed all 2 wall-fireplace placements (direction 1, 7) at midnight with smooth lighting; paired discrete representatives cover both supported directions, wall/corner boundaries, narrow rooms, and dense overlaps. The radius-1 ff6030 default preserves silhouettes and navigation without flattening ambient darkness.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "e89ddf9ec49f64dee5f789617cb6e30393be28d69162ae1614537a8f39308f64"
+      "semantic_sha256": "d7716e56d315e7643e9c2ff9e11fbbd718bb689c5075760c29c9b78c33d3723c"
     },
     "maps/shattered_islands/world_0_69_-1": {
       "uncolored_disposition": "neutral",
@@ -3770,7 +3770,7 @@
       "rationale": "Rendered Morliana in the lyondale_archipelago batch; the permanent blue overlays at (12, 12) opt out of their transient archetype light, all eight surrounding neutral helpers are removed, and the co-located neutral light9 remains the sole intentional Great Blue Crystal focal provider. Reviewed all 3 wall-fireplace placements (direction 1, 7) at midnight with smooth lighting; paired discrete representatives cover both supported directions, wall/corner boundaries, narrow rooms, and dense overlaps. The radius-1 ff6030 default preserves silhouettes and navigation without flattening ambient darkness.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "df69fe5a0c5c07bd732c252bc8461ae0c44a39b4c9556bc5445f9945af5bc177"
+      "semantic_sha256": "479b2abf3105e8f4d6720587ecaf8fc0c2f2ec785532f3c75ba620f548d867bb"
     },
     "maps/shattered_islands/world_13_6": {
       "uncolored_disposition": "neutral",
@@ -5054,7 +5054,7 @@
       "rationale": "Rendered Incuna in the incuna_-1 batch; neutral map-local fill preserves the interior ambient hierarchy while explicit emitters carry the scene's art cues. Reviewed all 2 wall-fireplace placements (direction 1) at midnight with smooth lighting; paired discrete representatives cover both supported directions, wall/corner boundaries, narrow rooms, and dense overlaps. The radius-1 ff6030 default preserves silhouettes and navigation without flattening ambient darkness.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "e0b774cd1746bc448670b3b4cb6902081b6d8a1d765f87e561bf51a7de1521de"
+      "semantic_sha256": "a5ce08eef0dfd427b86e10b854f46fdcdb93af7f1b69f93ab0cd33665bcb369d"
     },
     "maps/shattered_islands/world_4_84_-2": {
       "uncolored_disposition": "neutral",
@@ -5275,7 +5275,7 @@
       "rationale": "Rendered Aris in the strakewood_island batch; neutral map-local fill preserves the outdoor ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "8c0d5c1e94c3744ef38a07e932165a3db98957c10910ee801e58e12a2cb3abb6"
+      "semantic_sha256": "a80863a75d25fa49b0ac4d995ca7581a9bef8cdd63291c7d2b04abf01a3d5130"
     },
     "maps/shattered_islands/world_5_60": {
       "uncolored_disposition": "neutral",
@@ -5644,7 +5644,7 @@
       "rationale": "Rendered Morg'eean's Cellar in the issue65_0160 batch; neutral map-local fill preserves the interior ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "a3fba053163efdc028ff34c53953a7031b090b16c00eab47160d1f660975aad2"
+      "semantic_sha256": "b0f8c4cd395f62c28c429f26f61298bcff7ac1a143a266375858bdcfa6e0aa0d"
     },
     "maps/shattered_islands/world_6_51_-2": {
       "uncolored_disposition": "neutral",
@@ -6250,7 +6250,7 @@
       "rationale": "Rendered Clearhaven in the eld_woods_island batch; neutral map-local fill preserves the outdoor ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "f17652e3053fb39ccc6523c57d52143a935ceb030b60f52be4503339df2ffd25"
+      "semantic_sha256": "d64f77351b1ea721f5e2a15e2c9e46dc3dc664838bdc90e528530577ae06b790"
     },
     "maps/shattered_islands/world_9_40": {
       "uncolored_disposition": "neutral",

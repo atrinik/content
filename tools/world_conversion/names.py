@@ -301,10 +301,23 @@ def document(table: Names) -> str:
         ("Setting", "Value", "Classic", "Changed", "Notes"),
         ([*r[:4], r[5]] for r in (row(entry, "") for entry in table.map_settings)),
     )
+    lines.extend(
+        [
+            "## Treasure lists and factions",
+            "",
+            "A treasure list has `entries`, and `picks_one` if it gives only one of them. A",
+            "tried entry is in a list that goes through them all, a picked one in a list that",
+            "picks one. Tried entries can hold more entries: `then` for what comes on top if",
+            "the entry was given, `otherwise` for what is tried if it was not.",
+            "",
+            "A faction holds its `parents` as a list, the main one first.",
+            "",
+        ]
+    )
     kinds = ("Where", *heads[:4], "Notes")
     for title, wanted in (
         ("Treasure lists", ("tried item", "tried list", "picked item", "picked list")),
-        ("Factions", ("faction", "parent")),
+        ("Factions", ("faction", "enemy", "parent")),
     ):
         table_of(
             title,

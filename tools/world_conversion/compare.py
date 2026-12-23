@@ -363,7 +363,8 @@ def _definitions(
 def _definitions_of(kind: str, source: Mapping[str, Any], root: Path) -> dict[str, Any]:
     items = [_read(path) for path in root.glob(f"defs/{kind}/*.jsonc")]
     found = {item["id"]: item["fields"] for item in items}
-    if found.keys() != {name.lower() for name in source}:
+    good = all(item["type"] == kind for item in items)
+    if not good or found.keys() != {name.lower() for name in source}:
         raise ConversionError(f"another number of {kind} than in the source")
     return found
 
@@ -397,7 +398,7 @@ def _treasures(source: Mapping[str, TreasureList], fields: _Fields, root: Path) 
     for name, item in source.items():
         found = documents[name.lower()]
         if (
-            found.keys() - {"picks_one", "entries"}
+            not {"entries"} <= found.keys() <= {"picks_one", "entries"}
             or found.get("picks_one", False) is not item.picks_one
         ):
             raise ConversionError(f"treasure list {name} differs from its source")

@@ -78,7 +78,7 @@ class Translator:
             entry = table.get(field)
             if entry is None:
                 raise ConversionError(f"{where}: {field} has no name for a {kind}")
-            if value == entry.get("refused"):
+            if "only" in entry and not re.fullmatch(entry["only"], value):
                 raise ConversionError(f"{where}: {field} {value} has no name yet")
             if entry.get("unless") in classic:
                 raise ConversionError(f"{where}: both {field} and {entry['unless']}")
@@ -86,6 +86,8 @@ class Translator:
                 left_out.append(LeftOut(kind, field, value, entry["unused"]))
                 continue
             try:
+                if "range" in entry:
+                    self._check_range(value, *entry["range"])
                 result[entry["name"]] = self._value(entry, value)
             except ConversionError as error:
                 raise ConversionError(f"{where}: {error}") from None
@@ -95,6 +97,11 @@ class Translator:
             if "default" in entry and not {field, entry.get("unless")} & classic.keys():
                 result[entry["name"]] = self._value(entry, entry["default"])
         return result, left_out
+
+    @staticmethod
+    def _check_range(value: str, low: int, high: int = 2**31 - 1) -> None:
+        if not re.fullmatch("-?[0-9]+", value) or not low <= int(value) <= high:
+            raise ValueError(value)
 
     def setting(self, entry: Entry, value: str) -> Any:
         """Translate one map setting."""

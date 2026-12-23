@@ -854,6 +854,10 @@ class WorldConversionTests(unittest.TestCase):
             ("treasure a\narch gem\nchance_fix 4\nchance 5\nend\n", "both chance and"),
             ("treasure a\narch gem\nluck 4\nend\n", "luck has no name"),
             ("treasure a\narch gem\nnrof few\nend\n", "nrof few has no meaning"),
+            ("treasure a\narch gem\nchance 150\nend\n", "chance 150 has no meaning"),
+            ("treasure a\narch gem\nchance 1_0\nend\n", "chance 1_0 has no meaning"),
+            ("treasure a\narch gem\nchance_fix 0\nend\n", "chance_fix 0 has no"),
+            ("treasure a\narch gem\nnrof -2\nend\n", "nrof -2 has no meaning"),
             ("treasure a\narch gone\nend\n", "unknown archetype or artifact: gone"),
             ("treasure a\nlist gone\nend\n", "unknown treasure list: gone"),
         ):
@@ -914,7 +918,7 @@ class WorldConversionTests(unittest.TestCase):
             ("faction a\nalliance no\nend\n", "alliance no has no meaning"),
             ("faction a\nluck 5\nend\n", "luck has no name"),
             ("faction a\nenemy b\nend\n", "unknown faction: b"),
-            ("faction a\nparent a\nattention 0%\nend\n", "attention 0% has no name yet"),
+            ("faction a\nparent a\nattention 00%\nend\n", "attention 00% has no name yet"),
         ):
             with self.subTest(message=message):
                 self.add("maps/all.factions", text)

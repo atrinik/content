@@ -213,7 +213,7 @@ otherwise. [World conversion](WORLD_CONVERSION.md) explains the rest.
 
 | Field | Value | Classic | Changed | Kinds | Notes |
 |---|---|---|---|---|---|
-| `ammunition.returns_to_shooter` | yes or no | `stand_still` |  | ammunition | Unless it breaks, or the player has left the area or cannot carry it |
+| `ammunition.returns_to_shooter` | yes or no | `stand_still` |  | ammunition | Only to a player. Not if it breaks, or the player has left the area, is levitating or cannot carry it |
 
 ## Group `armor`
 
@@ -815,25 +815,34 @@ does not cast it on itself while it has an enemy. It still helps its friends.
 | `reset_after_seconds` | whole number | `reset_timeout` |  |  |
 | `unload_after_seconds` | number | `swap_time` | times 0.125 | After the last player left |
 
+## Treasure lists and factions
+
+A treasure list has `entries`, and `picks_one` if it gives only one of them. A
+tried entry is in a list that goes through them all, a picked one in a list that
+picks one. Tried entries can hold more entries: `then` for what comes on top if
+the entry was given, `otherwise` for what is tried if it was not.
+
+A faction holds its `parents` as a list, the main one first.
+
 ## Treasure lists
 
 | Where | Field | Value | Classic | Changed | Notes |
 |---|---|---|---|---|---|
-| tried item, picked item | `item` | definition | `arch` |  | Wealth becomes coins worth 80 to 120% of its value, times the level in a picked entry, or half the level plus 1 in a tried one |
+| tried item, picked item | `item` | definition | `arch` |  | Wealth becomes coins worth 81 to 120% of its value, times the level in a picked entry, or half the level (rounded down) plus 1 in a tried one |
 | tried list, picked list | `list` | treasure list | `list` |  | Goes on with that list |
 | tried list, picked list | `is_nothing` | yes or no | `list NONE` |  |  |
 | tried item, tried list | `chance_percent` | whole number | `chance` | missing becomes 100 | 100: always. Classic's roll falls one point short, so 65 happens in 64% of cases |
 | tried item, tried list | `chance_one_in` | whole number | `chance_fix` |  | 10: a chance of 1 in 10. Stands instead of chance_percent |
 | picked item, picked list | `weight` | whole number | `chance` | missing becomes 100 | Its share of the sum of all weights. Classic's roll gives the first entry one more and the last one less |
-| picked item, picked list | `minimum_level` | whole number | `difficulty` |  | Level of the monster, chest or map. If an entry is picked below it, Classic picks again, up to 11 times |
+| picked item, picked list | `minimum_level` | whole number | `difficulty` |  | Level of the monster, chest or map. If an entry is picked below it, Classic picks again, and gives nothing after 11 picks |
 | tried item, picked item | `count_up_to` | whole number | `nrof` |  | A random number from 1 to this. Not for an item that is a stack already |
-| picked item | `magic_bonus_up_to` | whole number | `magic` |  | Limit of the random magic bonus; higher levels make a high one likelier |
+| picked item | `magic_bonus_up_to` | whole number | `magic` |  | Limit of the random magic bonus; higher levels make a high one likelier. Half of it in shops. 1 in 20 comes out negative, which has no limit and curses the item |
 | tried item | `magic_bonus` | whole number | `magic_fix` |  | Always this bonus |
-| tried item, tried list, picked item | `artifact_chance_percent` | whole number | `artifact_chance` |  | Of becoming an artifact, on top of the 1 in 20 every item has that is not magical. 0: never |
-| tried item, tried list | `treasure_style` | text | `affinity` |  | Prefers artifacts of this style |
+| tried item, tried list, picked item | `artifact_chance_percent` | whole number | `artifact_chance` |  | Of becoming an artifact, on top of the 1 in 20 of every item that is not magical by its definition. 0: never. Food, potions, scrolls and spell books have rules of their own |
+| tried item, tried list | `treasure_style` | text | `affinity` |  | Rules out artifacts of another style. Those without a style stay possible |
 | tried item | `name` | text | `name` |  | Replaces the item's name, unless it becomes an artifact |
 | picked item | `extra_quality_up_to` | whole number | `quality_range` |  | Percent added at random to the quality its material gives, up to 100 in all |
-| tried item, tried list, picked item | `quality_percent` | whole number | `material_quality` |  | The item gets the variant of its material with this quality, or the best one within quality_spread |
+| tried item, tried list, picked item | `quality_percent` | whole number | `material_quality` |  | The item gets a variant of its material with this quality, or the first one listed within quality_spread. If there is none, it gets the first variant, with exactly this quality |
 | tried item, tried list, picked item | `quality_spread` | whole number | `material_range` |  | Up to this much is added to quality_percent at random |
 
 ## Factions
@@ -841,11 +850,12 @@ does not cast it on itself while it has an enemy. It still helps its friends.
 | Where | Field | Value | Classic | Changed | Notes |
 |---|---|---|---|---|---|
 | faction | `gains_percent` | whole number | `modifier` | missing becomes 100 | How much counts here of a change that another faction passes up |
-| faction | `kill_reputation` | number | `penalty` | missing becomes -25 | Added to the reputation of a player who kills a member without having been attacked first |
-| faction | `hostile_up_to_reputation` | number | `threshold` | missing becomes -500 | Members attack a player with this reputation or less. A player with the same number or more on the positive side counts as a friend, and the enemies of the faction attack friends of it |
+| faction | `kill_reputation` | number | `penalty` | missing becomes -25 | Added to the reputation of a player who kills a member, also in self-defence. Not if a conversation made it attack, or it helped one that a conversation made attack |
+| faction | `hostile_up_to_reputation` | number | `threshold` | missing becomes -500 | Members attack a player with this reputation or less. The same size on the positive side makes a player a friend, unless a parent is hostile |
 | faction | `is_alliance` | yes or no | `alliance` |  | The factions below it, by their first parent, defend each other and share a bounty |
+| enemy | `enemies` | faction | `enemy` |  | Creatures of a faction listed here are attacked. A player who is a friend of one loses, for this check only, the size of hostile_up_to_reputation plus 1 |
 | parent | `faction` | faction | `parent` |  | Members are also hostile to whoever the parent is hostile to |
-| parent | `share_percent` | whole number | `spill` | missing becomes 100 | How much of a change is passed up to this parent. A kill is passed up whole |
+| parent | `share_percent` | whole number | `spill` | missing becomes 100 | How much of a change is passed up to this parent, whose gains_percent then applies. A kill is passed up as if this were 100 |
 | parent | `shares_kills_the_same` | yes or no | `spill_force` |  | share_percent counts for kills as well |
 
 ## Left out

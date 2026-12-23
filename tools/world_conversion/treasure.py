@@ -62,7 +62,7 @@ def faction(
         fields["parents"] = [convert("parent", parent) for parent in source.parents]
     if source.enemies:
         enemies = [convert("enemy", {"enemy": name}) for name in source.enemies]
-        fields["enemies"] = [enemy["faction"] for enemy in enemies]
+        fields["enemies"] = [enemy["enemies"] for enemy in enemies]
     return fields, left_out
 
 
@@ -92,5 +92,5 @@ def faction_schema(table: Names) -> dict[str, Any]:
     return {
         **table.list_schema("faction"),
         "parents": {"type": "list", "items": parent},
-        "enemies": {"type": "list", "items": table.list_schema("enemy")["faction"]},
+        "enemies": {"type": "list", "items": table.list_schema("enemy")["enemies"]},
     }

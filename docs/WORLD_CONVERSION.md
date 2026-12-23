@@ -94,13 +94,16 @@ something in there sets its own.
 Name and quality work the other way round in Classic, and the new server has to
 decide whether to keep it. The first entry on the way that is tried and leads to
 another list decides them for everything below it, **even if it sets none**. So the
-80 to 95% quality in `small_things` never counts today, because only entries without a
-quality lead there.
+80 to 95% quality in `small_things` and `mob_guard_common` never counts today, because
+only entries without a quality lead there: what guards carry has the plain quality of
+its material.
 
 ## Factions
 
 Reputation with a faction is passed up to its `parents`, the first of which is the
-main one. Settings of the link to a parent are in the parent's entry. Unlike Classic's
+main one. Settings of the link to a parent are in the parent's entry. Members attack
+creatures of the factions in `enemies`, and think less of a player who is a friend of
+one. Unlike Classic's
 files, every faction writes down its numbers, also where they are the usual ones.
 
 ## The loop

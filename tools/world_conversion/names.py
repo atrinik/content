@@ -41,6 +41,8 @@ class Names:
         self.entries: list[Entry] = table["fields"]
         self.map_settings: list[Entry] = table["map_settings"]
         self._by_field: dict[tuple[str, Optional[str]], list[Entry]] = defaultdict(list)
+        self._zeros: dict[str, list[tuple[Entry, set[str]]]] = {}
+        self._usable: dict[str, set[str]] = defaultdict(set)
         for entry in self.entries:
             for kind in entry.get("kinds", (None,)):
                 self._by_field[entry["classic"], kind].append(entry)
@@ -68,22 +70,35 @@ class Names:
                 return entry
         raise ConversionError(f"the field {field} has no name for the kind {kind}")
 
-    def without_neutral_zero(self, kind: str) -> list[Entry]:
+    def without_neutral_zero(self, kind: str) -> list[tuple[Entry, set[str]]]:
         """Fields that say something even when missing, as Classic reads 0.
 
-        A missing spell is Classic's first spell, for example.
+        A missing spell is Classic's first spell, for example. With each field
+        come all the Classic fields that can say the same.
         """
 
-        return [
-            entry
-            for entry in self.entries
-            if kind in entry.get("kinds", ())
-            and (
-                entry.get("on") == "0"
+        if kind not in self._zeros:
+            entries = [e for e in self.entries if kind in e.get("kinds", ())]
+            self._zeros[kind] = [
+                (entry, {e["classic"] for e in entries if e.get("name") == entry["name"]})
+                for entry in entries
+                if entry.get("on") == "0"
                 or entry.get("convert") in ("spell", "skill")
                 and "first" not in entry
-            )
-        ]
+            ]
+        return self._zeros[kind]
+
+    def usable(self, name: str, kind: str) -> bool:
+        """Whether a name means something for this kind of object."""
+
+        if not self._usable:
+            for entry in self.entries:
+                if "name" in entry:
+                    kinds = set(entry.get("kinds", self.kinds.values()))
+                    self._usable[entry["name"]] |= kinds
+                    if entry["convert"] == "rate":
+                        self._usable[random_start(entry["name"])] |= kinds
+        return kind in self._usable[name]
 
     @staticmethod
     def settled(
@@ -165,6 +180,8 @@ def names() -> Names:
 def _values(entry: Entry) -> str:
     convert = entry["convert"]
     words = ", ".join(entry.get("values", {}).values())
+    if convert == "enum" and "0" not in entry["values"]:
+        words += "; missing means none of them"
     return {
         "integer": "whole number",
         "rate": "number",

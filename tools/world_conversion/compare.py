@@ -2,7 +2,8 @@
 
 This works from the files and the documented format, so that a mistake in the
 code that placed or wrote something shows up here. It shares the reading of the
-source with that code, including Values.elevations, which has its own unit test.
+source with that code, including Values.elevations, which has its own unit test,
+and the table of names with its rules for which field counts.
 """
 
 from __future__ import annotations
@@ -41,6 +42,7 @@ class _World(NamedTuple):
 
 Flat = Mapping[str, Any]
 PLACED = ("x", "y", "layer", "sub_layer", "z")
+OBJECT_KEYS = set("at proto layer sub_layer z fields inventory portal".split())
 
 
 def _flat(fields: Mapping[str, Any], prefix: str = "") -> dict[str, Any]:
@@ -111,7 +113,7 @@ class _Fields:
             if "unused" in entry:
                 continue
             name = entry["name"]
-            explained |= {name, random_start(name)}
+            explained.add(name)
             settled = self.table.settled(entry, value, classic.get)
             if settled is None:
                 continue
@@ -119,19 +121,23 @@ class _Fields:
             good = self.same(entry, value, found.get(name))
             if entry["convert"] == "rate":
                 negative = value.startswith("-")
+                explained.add(random_start(name))
                 good = good and found.get(random_start(name), False) == negative
             if not good:
                 raise ConversionError(
                     f"{thing.name}: {field} {value} became {name} {found.get(name)}"
                 )
-        for name in own.keys() - explained:
-            # Something Classic does not say can only spell out what its 0 means.
-            meanings = [
-                entry
-                for entry in self.table.entries
-                if entry.get("name") == name and kind in entry.get("kinds", ())
-            ]
-            if not any(self.same(entry, "0", own[name]) for entry in meanings):
+        for entry, rivals in self.table.without_neutral_zero(kind):
+            if not classic.keys() & rivals:
+                explained.add(entry["name"])
+                if not self.same(entry, "0", found.get(entry["name"])):
+                    raise ConversionError(f"{thing.name}: {entry['name']} is missing")
+        for name in found.keys() - explained:
+            # A definition can say more than its object, if that is of another kind.
+            if name == "layer" and name not in own:
+                continue
+            leftover = name not in own and not self.table.usable(name, kind)
+            if found[name] is not False and not leftover:
                 raise ConversionError(f"{thing.name}: {name} comes from nowhere")
 
     def same(self, entry: Entry, value: str, found: Any) -> bool:
@@ -172,6 +178,8 @@ class _Fields:
         proto = item["proto"]
         inventory = item.get("inventory", ())
         definition = self.definitions.get(proto, {})
+        if not item.keys() <= OBJECT_KEYS:
+            return False
         if (
             proto != thing.name.lower()
             or item.get("layer", definition.get("layer"))
@@ -495,11 +503,12 @@ def compare(
             ):
                 raise ConversionError(f"{path}: tile {x},{y} differs")
             for thing, entry in zip(things, found):
+                is_exit = values.integer(thing, "type") == EXIT_TYPE
                 if entry.portal:
-                    good = _portal(path, thing, entry.portal, records, values)
+                    good = is_exit and _portal(path, thing, entry.portal, records, values)
                 else:
                     good = (
-                        values.integer(thing, "type") != EXIT_TYPE
+                        not is_exit
                         or ("/" + path, x, y, thing.name) in listed
                     )
                 if not good:

@@ -13,8 +13,6 @@ from .source import Material, Thing, Values
 
 # Values with a place of their own, in the format or in the definition.
 PLACED_FIELDS = ("x", "y", "layer", "sub_layer", "z")
-# What the meaning of other fields can depend on.
-DECIDING_FIELDS = ("type", "layer", "sub_type")
 RATE = Decimal(8)  # A rate per tick of 0.125 seconds, as a rate per second.
 
 
@@ -53,20 +51,21 @@ class Translator:
         self.names = names
         self.values = values
         self.materials = material_ids(materials)
+        self._known: dict[tuple, dict[str, Any]] = {}
 
     def fields(self, thing: Thing) -> tuple[dict[str, Any], list[LeftOut]]:
-        """Translate an object's own fields."""
+        """Translate what an object changes about its definition."""
 
-        base = Thing(thing.name, (), None, ())
-        return self._fields(thing, dict(thing.fields), thing.message, base)
+        return self._fields(thing, thing.fields, Thing(thing.name, (), None, ()))
 
     def definition(self, name: str) -> tuple[dict[str, Any], list[LeftOut]]:
         """Translate what an archetype says, or what an artifact changes."""
 
         source = self.values.prototype(name)
-        base = source.base and Thing(source.base, (), None, ())
-        thing = Thing(name, (), None, ())
-        return self._fields(thing, dict(source.fields), source.message, base or None)
+        base = Thing(source.base, (), None, ()) if source.base else None
+        return self._fields(
+            Thing(name, (), None, ()), tuple(source.fields.items()), base
+        )
 
     def setting(self, entry: Entry, value: str) -> Any:
         """Translate one map setting."""
@@ -74,71 +73,78 @@ class Translator:
         return self._value(entry, value)
 
     def _fields(
-        self,
-        thing: Thing,
-        own: dict[str, str],
-        message: Optional[str],
-        base: Optional[Thing],
+        self, thing: Thing, own: tuple[tuple[str, str], ...], base: Optional[Thing]
     ) -> tuple[dict[str, Any], list[LeftOut]]:
-        def value_of(field: str) -> Optional[str]:
-            return self.values.get(thing, field)
-
-        def base_value(field: str) -> Optional[str]:
-            return self.values.get(base, field) if base else None
-
-        kind = self.names.kind(value_of("type"))
-        result: dict[str, Any] = {}
+        if thing == base:
+            return {}, []
+        kind = self.names.kind(self.values.get(thing, "type"))
         left_out = []
-        changed = base is None or any(
-            field in own and own[field] != base_value(field) for field in DECIDING_FIELDS
-        )
-        if base is None or "type" in own:
-            result["kind"] = kind
+        for field, value in own:
+            if field not in PLACED_FIELDS and field != "type":
+                entry = self._entry(thing, field)
+                if "unused" in entry:
+                    left_out.append(LeftOut(kind, field, value, entry["unused"]))
+        inherited = self._everything(base) if base else {}
+        result = self._everything(thing)
+        for name in inherited.keys() - result.keys():
+            if self.names.usable(name, kind):
+                if inherited[name] not in (True, False):
+                    raise ConversionError(f"{thing.name}: {name} cannot be unset")
+                result[name] = False
+        nested: dict[str, Any] = {}
+        for name, value in result.items():
+            if name not in inherited or inherited[name] != value:
+                *groups, last = name.split(".")
+                fields = nested
+                for group in groups:
+                    fields = fields.setdefault(group, {})
+                fields[last] = value
+        return nested, left_out
+
+    def _everything(self, thing: Thing) -> dict[str, Any]:
+        """Translate all an object has, its own and inherited, by dotted name."""
+
+        key = thing.name, thing.fields, thing.message
+        if key not in self._known:
+            self._known[key] = self._translate(thing)
+        return self._known[key]
+
+    def _translate(self, thing: Thing) -> dict[str, Any]:
+        classic = self.values.fields(thing)
+        kind = self.names.kind(classic.pop("type", None))
+        message = self.values.message(thing)
         if message is not None:
-            own["msg"] = message
-        if changed and base is not None:
-            own = {**self._reinterpreted(thing, own, base), **own}
-        if changed:
-            # A bow does not shoot Firestorm just because its spell is missing.
-            for entry in self.names.without_neutral_zero(kind):
-                rivals = [
-                    other["classic"]
-                    for other in self.names.entries
-                    if other.get("name") == entry["name"]
-                    and kind in other.get("kinds", ())
-                ]
-                if all(value_of(field) is None for field in rivals):
-                    own.setdefault(entry["classic"], "0")
-        for field, value in own.items():
-            if field in PLACED_FIELDS or field == "type":
+            classic["msg"] = message
+        # An ability casts Firestorm if its spell is missing.
+        for entry, rivals in self.names.without_neutral_zero(kind):
+            if not classic.keys() & rivals:
+                classic[entry["classic"]] = "0"
+        result: dict[str, Any] = {"kind": kind}
+
+        def put(name: str, value: Any) -> None:
+            if result.setdefault(name, value) != value:
+                raise ConversionError(f"{thing.name}: two fields disagree about {name}")
+
+        for field, value in classic.items():
+            if field in PLACED_FIELDS:
                 continue
             entry = self._entry(thing, field)
             if "unused" in entry:
-                left_out.append(LeftOut(kind, field, value, entry["unused"]))
                 continue
-            if entry.get("unless", field) not in own and value_of(entry.get("unless", "")):
-                raise ConversionError(f"{thing.name}: {field} comes too late")
-            settled = self.names.settled(entry, value, value_of)
+            settled = self.names.settled(entry, value, classic.get)
             if settled is None:
                 continue
-            value = settled
             try:
-                found = self._value(entry, value)
+                found = self._value(entry, settled)
             except (InvalidOperation, KeyError, IndexError, ValueError):
                 raise ConversionError(
                     f"{thing.name}: {field} {value} has no meaning for a {kind}"
                 ) from None
-            if found is None:
-                # Leaving it out only says "none" if nothing else is inherited.
-                if self._value(entry, base_value(field) or entry["none"]) is not None:
-                    raise ConversionError(f"{thing.name}: {field} cannot be unset")
-                continue
-            _put(thing, result, entry["name"], found)
-            if entry["convert"] == "rate":
-                negative = value.startswith("-")
-                if negative or (base_value(field) or "").startswith("-"):
-                    _put(thing, result, random_start(entry["name"]), negative)
-        return result, left_out
+            if found is not None:
+                put(entry["name"], found)
+            if entry["convert"] == "rate" and settled.startswith("-"):
+                put(random_start(entry["name"]), True)
+        return result
 
     def _entry(self, thing: Thing, field: str) -> Entry:
         def value_of(other: str) -> Optional[str]:
@@ -148,20 +154,6 @@ class Translator:
             return self.names.entry(field, self.names.kind(value_of("type")), value_of)
         except ConversionError as error:
             raise ConversionError(f"{thing.name}: {error}") from None
-
-    def _reinterpreted(self, thing, own, base) -> dict[str, str]:
-        """Inherited fields that mean something else for this kind of object."""
-
-        found = {}
-        for field in self.values.fields(base):
-            if field in own or field in PLACED_FIELDS or field == "type":
-                continue
-            old, new = self._entry(base, field), self._entry(thing, field)
-            if "name" in new and any(
-                old.get(key) != new.get(key) for key in ("name", "convert", "times", "on")
-            ):
-                found[field] = self.values.get(base, field)
-        return found
 
     def _value(self, entry: Entry, value: str) -> Any:
         convert = entry["convert"]
@@ -207,11 +199,3 @@ class Translator:
         if value < 0 or value & ~known:
             raise ValueError(value)
         return [word for bit, word in words.items() if value & int(bit)]
-
-
-def _put(thing: Thing, fields: dict[str, Any], name: str, value: Any) -> None:
-    *groups, last = name.split(".")
-    for group in groups:
-        fields = fields.setdefault(group, {})
-    if fields.setdefault(last, value) != value:
-        raise ConversionError(f"{thing.name}: two fields disagree about {name}")

@@ -62,8 +62,9 @@ Positions follow map numbers, so `world_5_66` always starts at tile 120, 1584.
   no, 0 or nothing. An ability without a spell number casts Classic's spell 0, so it
   gets `spell_firestorm`.
 - If an object is of another kind than its definition, what it inherits under
-  another name is repeated under the right one. Fields of the old kind stay in the
-  definition and mean nothing for the object.
+  another name is repeated under the right one. Fields that only the old kind has stay
+  in the definition and mean nothing for the object, so go by `kind`, not by which
+  groups are there.
 
 A setting that nothing in Classic reads is left out. `left_out` in the report lists
 each of them with its value, the reason and every place it was in.

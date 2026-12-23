@@ -288,7 +288,7 @@ otherwise. [World conversion](WORLD_CONVERSION.md) explains the rest.
 | Field | Value | Classic | Changed | Kinds | Notes |
 |---|---|---|---|---|---|
 | `building.builds` | definition | `slaying` |  | building_material |  |
-| `building.kind` | one of: floor, wall, item, window | `sub_type` |  | building_material |  |
+| `building.kind` | one of: floor, wall, item, window; missing means none of them | `sub_type` |  | building_material |  |
 
 ## Group `casts`
 
@@ -407,7 +407,7 @@ otherwise. [World conversion](WORLD_CONVERSION.md) explains the rest.
 | `event.option` | text | `slaying` |  | event, map_event | Passed to the script |
 | `event.script` | text | `race` |  | event, map_event |  |
 | `event.trigger` | one of: none, apply, attack, death, drop, pickup, say, stop, time, throw, trigger, close, quest, ask_show, ai | `sub_type` |  | event |  |
-| `event.trigger` | one of: enter, leave, reset, spell_cast, skill_used, drop, pickup, put_in_container, apply, login, drop_command, take_command, examine | `sub_type` |  | map_event | Things that happen anywhere on the map |
+| `event.trigger` | one of: enter, leave, reset, spell_cast, skill_used, drop, pickup, put_in_container, apply, login, drop_command, take_command, examine; missing means none of them | `sub_type` |  | map_event | Things that happen anywhere on the map |
 
 ## Group `exit`
 
@@ -495,7 +495,7 @@ otherwise. [World conversion](WORLD_CONVERSION.md) explains the rest.
 |---|---|---|---|---|---|
 | `map_label.extends_east` | whole number | `path_attuned` |  | map_label | Tiles |
 | `map_label.extends_south` | whole number | `path_repelled` |  | map_label | Tiles |
-| `map_label.kind` | one of: label, tooltip, hidden_area | `sub_type` |  | map_label |  |
+| `map_label.kind` | one of: label, tooltip, hidden_area; missing means none of them | `sub_type` |  | map_label |  |
 | `map_label.offset_x` | whole number | `last_heal` |  | map_label | Tiles; labels only |
 | `map_label.offset_y` | whole number | `last_sp` |  | map_label | Tiles; labels only |
 | `map_label.outline_color` | text | `slaying` |  | map_label | Missing: #ff0000. Needs map_label.outline_width |
@@ -663,7 +663,7 @@ otherwise. [World conversion](WORLD_CONVERSION.md) explains the rest.
 | `skill.ink` | whole number | `food` |  | skill_item | One is used per written byte |
 | `skill.ink_capacity` | whole number | `maxhp` |  | skill_item |  |
 | `skill.is_ignored_for_character_level` | yes or no | `stand_still` |  | skill |  |
-| `skill.tool_action` | one of: remove, build | `sub_type` |  | skill_item |  |
+| `skill.tool_action` | one of: remove, build; missing means none of them | `sub_type` |  | skill_item |  |
 | `skill.used_with` | skill definition | `sp` |  | skill_item |  |
 
 ## Group `sky_light`

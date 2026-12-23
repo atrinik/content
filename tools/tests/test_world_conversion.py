@@ -166,8 +166,9 @@ class WorldConversionTests(unittest.TestCase):
     def fields(self, *lines, **prototype):
         """Convert one placed object, and return its fields and its definition's."""
 
+        prototype = {"layer": 3, **prototype}
         definition = "\n".join(f"{key} {value}" for key, value in prototype.items())
-        self.add("arch/thing.arc", f"Object thing\nlayer 3\n{definition}\nend\n")
+        self.add("arch/thing.arc", f"Object thing\n{definition}\nend\n")
         placed = dict(line.split(" ", 1) for line in lines)
         self.add_map("a", thing("thing", **placed))
         self.world = self.convert()
@@ -564,7 +565,7 @@ class WorldConversionTests(unittest.TestCase):
             self.fields(type=77, hidden=1)[1], {"kind": "wall", "is_secret": True}
         )
         own, _ = self.fields("layer 5", type=77, hidden=1)
-        self.assertEqual(own, {"is_roof": True})
+        self.assertEqual(own, {"is_roof": True, "is_secret": False})
 
     def test_a_new_kind_renames_what_the_object_inherits(self):
         # Nothing reads the level or picture number of a miscellaneous object.
@@ -589,13 +590,35 @@ class WorldConversionTests(unittest.TestCase):
         ability = self.fields(type=110, hp=-1, sp=1)[1]["ability"]
         self.assertEqual(set(ability.values()), {"spell_icestorm"})
 
+    def test_the_comparison_notices_a_missing_first_spell(self):
+        self.fields(type=62)
+        path = self.output / "defs/proto/thing.jsonc"
+        definition = json.loads(path.read_text(encoding="utf-8"))
+        del definition["fields"]["wall_caster"]
+        path.write_text(json.dumps(definition), encoding="utf-8")
+        with self.assertRaisesRegex(ConversionError, "wall_caster.spell is missing"):
+            self.compare(self.output, self.world)
+
+    def test_what_no_longer_holds_is_not_inherited(self):
+        own, _ = self.fields("layer 3", type=77, layer=5, hidden=1)
+        self.assertEqual(own, {"is_secret": True, "is_roof": False})
+        with self.assertRaisesRegex(ConversionError, "only_holds_kind cannot be unset"):
+            self.fields("sub_type 1", type=122, food=5)
+        with self.assertRaisesRegex(ConversionError, "cannot be unset"):
+            self.fields("dam -1", type=62)
+        # The long range spell follows the short range one.
+        own, _ = self.fields("sp 0", type=110, hp=-1, sp=1)
+        self.assertEqual(set(own["ability"].values()), {"spell_firestorm"})
+        self.assertEqual(self.fields("level 3", type=80, level=3)[0], {})
+
     def test_a_named_spell_counts_more_than_its_number(self):
         _, definition = self.fields(type=111, sp=-1, spell_id="spell_icestorm")
         self.assertEqual(definition["casts"], {"spell": "spell_icestorm"})
 
     def test_either_setting_draws_an_object_double(self):
-        own, _ = self.fields("draw_double 0", type=77, draw_double_always=1)
-        self.assertEqual(own, {"is_drawn_double": True})
+        own, definition = self.fields("draw_double 0", type=77, draw_double_always=1)
+        self.assertEqual(definition, {"kind": "wall", "is_drawn_double": True})
+        self.assertEqual(own, {})
 
     def test_settings_nothing_uses_are_left_out_and_listed(self):
         own, definition = self.fields("is_dust 1", type=20, cursed=1)

@@ -14,10 +14,10 @@ from . import ConversionError
 
 
 MAP_MAGIC = b"arch map\n"
-# Test fixtures and the patterns random dungeons are built from: no player
-# ever stands on these.
 ARTIFACT_SETTINGS = ("Allowed", "affinity", "chance", "copy_artifact", "difficulty")
 SYS, FLOOR, MASK, ITEM, ITEM2, WALL, LIVING, EFFECT = range(8)
+# Test fixtures and the patterns random dungeons are built from: no player
+# ever stands on these.
 SKIPPED_MAPS = ("celestial-fixtures/", "python/", "styles/")
 
 

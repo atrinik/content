@@ -189,7 +189,13 @@ class WorldConversionTests(unittest.TestCase):
         ]
         # The maps lie at -2, 0 and 2; -3 and 4 are the tiles beyond the ends.
         self.assertCountEqual(portals, [([29, 0], [3, 0]), ([4, 0], [-2, 0])])
-        self.check_written(world)
+        output = self.check_written(world)
+        path = output / "planes/overworld/layers/0/0_0.jsonc"
+        chunk = json.loads(path.read_text(encoding="utf-8"))
+        chunk["objects"][0]["portal"]["at"] = [4, 0]
+        path.write_text(json.dumps(chunk), encoding="utf-8")
+        with self.assertRaisesRegex(ConversionError, "ends of the loop"):
+            compare(output, self.maps, self.prototypes, world.findings)
 
     def test_exits_become_portals(self):
         self.add_map(
@@ -396,6 +402,28 @@ class WorldConversionTests(unittest.TestCase):
             path.write_text(json.dumps(chunk), encoding="utf-8")
             with self.assertRaises(ConversionError):
                 compare(output, self.maps, self.prototypes, world.findings)
+
+    def test_the_comparison_notices_mirrored_stairs_and_moved_maps(self):
+        self.add_map("world_0_0")
+        self.add_map("world_1_0")
+        self.add_map("world_0_0_-1", thing("stairs_up", 0, 1, xrays=1, direction=7))
+        world = self.convert()
+        output = self.check_written(world)
+        path = output / "planes/overworld/layers/-1/0_0.jsonc"
+        original = path.read_text(encoding="utf-8")
+        chunk = json.loads(original)
+        self.assertEqual(chunk["objects"][0]["portal"]["at"], [1, 1])
+        chunk["objects"][0]["portal"]["at"] = [-1, 1]
+        path.write_text(json.dumps(chunk), encoding="utf-8")
+        with self.assertRaisesRegex(ConversionError, "leads elsewhere"):
+            compare(output, self.maps, self.prototypes, world.findings)
+        path.write_text(original, encoding="utf-8")
+        path = output / "classic-maps.json"
+        text = path.read_text(encoding="utf-8")
+        self.assertIn('"at": [2, 0]', text)
+        path.write_text(text.replace('"at": [2, 0]', '"at": [9, 0]'), encoding="utf-8")
+        with self.assertRaisesRegex(ConversionError, "not placed next to it"):
+            compare(output, self.maps, self.prototypes, world.findings)
 
     def test_the_comparison_notices_a_change(self):
         self.add_map("a", thing("grass"), thing("gem", 1, 1, value=5), thing("gem", 1, 1))

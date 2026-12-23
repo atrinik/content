@@ -51,10 +51,11 @@ Beyond each end of the loop the converter adds a row of portals to the other end
 ## What stops it
 
 The converter refuses what it does not know instead of guessing: an unknown map
-setting, artifact setting or archetype, a neighbour that is missing, overlaps or does not link back,
-an object outside its map, another loop, two floors in one place, or a field given twice in a map. Where an
-archetype repeats a field, the last value counts, as in Classic. Comments in
-archetype and artifact files are not kept.
+setting, artifact setting or archetype, a neighbour that is missing, overlaps or
+does not link back, an object outside its map, another loop, two floors in one
+place, or a field given twice in a map. Where an archetype repeats a field, the
+last value counts, as in Classic. Comments in archetype and artifact files are
+not kept.
 
 Exits it cannot place do not stop it. They become objects without a portal and are
 listed in the report, for example stairs with nothing above or below them, exits

@@ -64,8 +64,9 @@ class Exits:
     def understand(self, path: str, thing: Thing) -> Exit:
         """Follow the order in which Classic looks for a destination.
 
-        One rule is left out: with coordinates outside the target map, other
-        than -1, -1, Classic may use the map's entry. No map relies on it.
+        Two rules are left out, since no map relies on them. For coordinates
+        outside the target map Classic uses the map's entry, and for -1, -1 it
+        first tries a neighbour to the north-west.
         """
 
         number = self._values.integer

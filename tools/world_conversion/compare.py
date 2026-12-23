@@ -1,7 +1,8 @@
 """Read a written world back and compare it with the authored maps.
 
-This uses the files and the documented format, not the code that wrote them,
-so that a mistake there shows up here.
+This works from the files and the documented format, so that a mistake in the
+code that placed or wrote something shows up here. It shares the reading of the
+source with that code, including Values.elevations, which has its own unit test.
 """
 
 from __future__ import annotations
@@ -13,12 +14,14 @@ import posixpath
 from typing import Any, Iterable, Mapping, NamedTuple, Optional
 
 from . import ConversionError
-from .layout import LOOP, OFFSETS
+from .layout import LOOP, OFFSETS, filename_coordinates
 from .source import ClassicMap, Prototype, Thing, Values
 
 
 EXIT_TYPE = 66
 UP, DOWN = 9, 10
+# Directions 1 to 8, clockwise from north.
+STEPS = ([0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1])
 
 
 class _Entry(NamedTuple):
@@ -31,6 +34,7 @@ class _World(NamedTuple):
     tiles: dict[tuple, list[_Entry]]
     heights: dict[tuple, int]
     zones: dict[tuple, Mapping[str, Any]]
+    seams: list[tuple[tuple, Mapping[str, Any]]]
 
 
 def _expected(thing: Thing, values: Values, layers: list[str], inside: bool) -> tuple:
@@ -74,7 +78,7 @@ def _cells(grid: Mapping[str, Any]) -> Iterable[tuple[int, int, str]]:
 
 
 def _load(root: Path, layers: Mapping[str, str]) -> _World:
-    world = _World(defaultdict(list), {}, {})
+    world = _World(defaultdict(list), {}, {}, [])
     zones = {
         path.parent.name: {zone["id"]: zone for zone in _read(path)["zones"]}
         for path in root.glob("planes/*/zones.jsonc")
@@ -102,7 +106,10 @@ def _load(root: Path, layers: Mapping[str, str]) -> _World:
                 )
         for item in chunk["objects"]:
             x, y = item["at"]
-            if (x, y) not in added:
+            if (x, y) in added:
+                place = plane, layer, left + x, top + y
+                world.seams.append((place, item["portal"]))
+            else:
                 world.tiles[plane, layer, left + x, top + y].append(
                     _Entry(
                         _found(item, layers, False),
@@ -141,15 +148,24 @@ def _definitions(root, prototypes, values, names, layers, definitions) -> None:
 
 
 def _positions(records: Mapping[str, Any]) -> None:
-    """Every written neighbour lies where its slot says, but for the loop."""
+    """Every neighbour, written or by number, lies next to its map.
+
+    The loop is the exception.
+    """
 
     for path, record in records.items():
+        named = filename_coordinates(path)
         for slot, offset in enumerate(OFFSETS, 1):
-            written = record["header"].get(f"tile_path_{slot}")
-            if not written:
+            target = record["header"].get(f"tile_path_{slot}")
+            if not target and named:
+                x, y, z = (at + step for at, step in zip(named[1], offset))
+                target = f"/{named[0]}_{x}_{y}" + (f"_{z}" if z else "")
+                if target[1:] not in records:
+                    continue
+            if not target:
                 continue
             target = posixpath.normpath(
-                posixpath.join("/" + posixpath.dirname(path), written)
+                posixpath.join("/" + posixpath.dirname(path), target)
             )
             other = records[target.lstrip("/")]
             expected = [
@@ -179,6 +195,24 @@ def _zone(path: str, record: Mapping[str, Any], world: _World, properties) -> No
                 raise ConversionError(f"{path}: the zone differs from the settings")
 
 
+def _seams(records: Mapping[str, Any], world: _World) -> None:
+    """Beyond each end of the loop, a portal leads to its other end."""
+
+    expected = {}
+    loop = [record for path, record in records.items() if path in LOOP]
+    if loop:
+        plane, layer = loop[0]["plane"], loop[0]["layer"]
+        first = min(record["at"][0] for record in loop)
+        last = max(record["at"][0] + record["size"][0] for record in loop) - 1
+        top, height = loop[0]["at"][1], loop[0]["size"][1]
+        for y in range(top, top + height):
+            for beyond, target in ((first - 1, last), (last + 1, first)):
+                portal = {"layer": layer, "at": [target, y]}
+                expected[plane, layer, beyond, y] = portal
+    if len(world.seams) != len(expected) or dict(world.seams) != expected:
+        raise ConversionError("the portals beyond the ends of the loop are wrong")
+
+
 def _portal(path, thing, portal, records, values) -> bool:
     """Check a portal against what the exit says."""
 
@@ -200,8 +234,13 @@ def _portal(path, thing, portal, records, values) -> bool:
         return False
     elif layer != record["layer"]:
         step = {UP: 1, DOWN: -1}.get(number(thing, "last_heal"))
-        turned = 1 if number(thing, "xrays") else 0
-        return layer - record["layer"] == step and near == turned
+        move = [0, 0]
+        if number(thing, "xrays"):
+            move = STEPS[number(thing, "direction") - 1]
+            if step == 1:
+                move = [-value for value in move]
+        moved = [new - old for new, old in zip(at, here)]
+        return layer - record["layer"] == step and moved == move
     elif -1 in (x, y):
         return bool(number(thing, "sub_type")) and 0 < near <= 5
     place = target["plane"], target["layer"], [target["at"][0] + x, target["at"][1] + y]
@@ -233,6 +272,7 @@ def compare(
         raise ConversionError("the list of maps differs from the source")
     _positions(records)
     world = _load(root, layers)
+    _seams(records, world)
     count = 0
     for path, item in maps.items():
         record = records[path]

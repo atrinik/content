@@ -7,7 +7,8 @@ from unittest import mock
 from tools.world_conversion import ConversionError
 from tools.world_conversion.__main__ import convert
 from tools.world_conversion.compare import compare
-from tools.world_conversion.source import load_maps, load_prototypes
+from tools.world_conversion.names import document, names
+from tools.world_conversion.source import load_maps, load_materials, load_prototypes
 from tools.world_conversion.world import Builder, write
 
 
@@ -63,6 +64,12 @@ sub_type 255
 hp -1
 sp -1
 end
+Object spell_firestorm
+type 29
+end
+Object spell_icestorm
+type 29
+end
 Object event_obj
 type 118
 end
@@ -95,6 +102,25 @@ end
 """
 
 
+MATERIALS = """material_real 1
+name paper
+quality 80
+type 1
+end
+
+material_real 2
+name paper
+quality 81
+type 1
+end
+
+material_real 65
+name iron
+type 2
+end
+"""
+
+
 def header(width=2, height=2, **fields):
     lines = ["arch map", "name Test", f"width {width}", f"height {height}", "region isle"]
     return "\n".join([*lines, *(f"{k} {v}" for k, v in fields.items()), "end", ""])
@@ -112,6 +138,7 @@ class WorldConversionTests(unittest.TestCase):
         self.root = Path(temporary.name).resolve() / "content"
         self.add("arch/all.arc", ARCHETYPES)
         self.add("arch/all.art", ARTIFACTS)
+        self.add("arch/materials", MATERIALS)
 
     def add(self, path, text):
         target = self.root / path
@@ -123,7 +150,31 @@ class WorldConversionTests(unittest.TestCase):
 
     def convert(self):
         self.maps, self.prototypes = load_maps(self.root), load_prototypes(self.root)
-        return Builder(self.maps, self.prototypes).build()
+        self.materials = load_materials(self.root, names().material_words())
+        return Builder(self.maps, self.prototypes, self.materials).build()
+
+    def compare(self, output, world):
+        return compare(
+            output,
+            self.maps,
+            self.prototypes,
+            self.materials,
+            world.findings,
+            world.left_out,
+        )
+
+    def fields(self, *lines, **prototype):
+        """Convert one placed object, and return its fields and its definition's."""
+
+        definition = "\n".join(f"{key} {value}" for key, value in prototype.items())
+        self.add("arch/thing.arc", f"Object thing\nlayer 3\n{definition}\nend\n")
+        placed = dict(line.split(" ", 1) for line in lines)
+        self.add_map("a", thing("thing", **placed))
+        self.world = self.convert()
+        self.output = self.check_written(self.world)
+        own = self.objects(self.world)[0].get("fields", {})
+        definition = self.world.documents["defs/proto/thing.jsonc"]["fields"]
+        return own, {k: v for k, v in definition.items() if k != "layer"}
 
     def objects(self, world, plane="overworld", layer=0, chunk="0_0"):
         path = f"planes/{plane}/layers/{layer}/{chunk}.jsonc"
@@ -195,7 +246,7 @@ class WorldConversionTests(unittest.TestCase):
         chunk["objects"][0]["portal"]["at"] = [4, 0]
         path.write_text(json.dumps(chunk), encoding="utf-8")
         with self.assertRaisesRegex(ConversionError, "ends of the loop"):
-            compare(output, self.maps, self.prototypes, world.findings)
+            self.compare(output, world)
 
     def test_exits_become_portals(self):
         self.add_map(
@@ -337,14 +388,16 @@ class WorldConversionTests(unittest.TestCase):
             {
                 "layer": "item",
                 "base": "gem",
-                "artifact": {"Allowed": "none", "chance": "5"},
+                "artifact": {"weight": 5, "is_random": False},
                 "carries": [{"proto": "event_obj"}],
-                "classic": {"name": "ruby", "msg": "end\n"},
+                "name": "ruby",
+                "text": "end\n",
             },
         )
-        self.assertEqual(fields["ogre"]["classic"]["name"], "ogre")
+        self.assertEqual(fields["ogre"]["name"], "ogre")
         self.assertEqual(fields["ogre"]["carries"], [{"proto": "gem"}])
         self.assertEqual(fields["ogre_b"]["part_of"], "ogre")
+        self.assertEqual(fields["ogre_b"]["part_at"], [1, 0])
         self.assertNotIn("part_of", fields["bridge.101"])
         self.check_written(world)
 
@@ -401,7 +454,7 @@ class WorldConversionTests(unittest.TestCase):
             change(chunk)
             path.write_text(json.dumps(chunk), encoding="utf-8")
             with self.assertRaises(ConversionError):
-                compare(output, self.maps, self.prototypes, world.findings)
+                self.compare(output, world)
 
     def test_the_comparison_notices_mirrored_stairs_and_moved_maps(self):
         self.add_map("world_0_0")
@@ -416,17 +469,17 @@ class WorldConversionTests(unittest.TestCase):
         chunk["objects"][0]["portal"]["at"] = [-1, 1]
         path.write_text(json.dumps(chunk), encoding="utf-8")
         with self.assertRaisesRegex(ConversionError, "leads elsewhere"):
-            compare(output, self.maps, self.prototypes, world.findings)
+            self.compare(output, world)
         path.write_text(original, encoding="utf-8")
         path = output / "classic-maps.json"
         text = path.read_text(encoding="utf-8")
         self.assertIn('"at": [2, 0]', text)
         path.write_text(text.replace('"at": [2, 0]', '"at": [9, 0]'), encoding="utf-8")
         with self.assertRaisesRegex(ConversionError, "not placed next to it"):
-            compare(output, self.maps, self.prototypes, world.findings)
+            self.compare(output, world)
 
     def test_the_comparison_notices_a_change(self):
-        self.add_map("a", thing("grass"), thing("gem", 1, 1, value=5), thing("gem", 1, 1))
+        self.add_map("a", thing("grass"), thing("gem", 1, 1, weight=5), thing("gem", 1, 1))
         world = self.convert()
         output = self.check_written(world)
         path = output / "planes/overworld/layers/0/0_0.jsonc"
@@ -435,19 +488,173 @@ class WorldConversionTests(unittest.TestCase):
             lambda chunk: chunk["objects"].reverse(),
             lambda chunk: chunk["objects"].pop(),
             lambda chunk: chunk["objects"][0].update(at=[0, 1]),
-            lambda chunk: chunk["objects"][0]["fields"]["classic"].update(value="6"),
+            lambda chunk: chunk["objects"][0]["fields"].update(weight_kg=6),
+            lambda chunk: chunk["objects"][0]["fields"].update(level=0),
+            lambda chunk: chunk["objects"][0]["fields"].clear(),
             lambda chunk: chunk["terrain"].pop("floor"),
         ):
             chunk = json.loads(json.dumps(original))
             change(chunk)
             path.write_text(json.dumps(chunk), encoding="utf-8")
             with self.assertRaises(ConversionError):
-                compare(output, self.maps, self.prototypes)
+                self.compare(output, world)
+
+    def test_the_document_of_names_is_current(self):
+        root = Path(__file__).resolve().parents[2]
+        written = (root / "docs/WORLD_FIELDS.md").read_text(encoding="utf-8")
+        self.assertEqual(written, document(names()))
+
+    def test_values_become_plain_units(self):
+        own, definition = self.fields(
+            "dam 27",
+            "speed 0.053",
+            "direction 7",
+            "terrain_flag 65535",
+            "material_real 2",
+            type=80,
+            maxhp=100,
+            speed=-0.25,
+            anim_speed=3,
+            weight=1250,
+            material=3,
+            material_real=65,
+            terrain_flag=65,
+        )
+        self.assertEqual(
+            definition,
+            {
+                "kind": "monster",
+                "max_health": 10,
+                "monster": {
+                    "base_actions_per_second": 2,
+                    "starts_at_random_moment": True,
+                },
+                "animation_step_seconds": 0.375,
+                "weight_kg": 1.25,
+                "made_of": ["paper", "iron"],
+                "material": "iron",
+                "can_move_on": ["ground", "shallow_water"],
+            },
+        )
+        ground = ["ground", "water", "underwater", "fire", "inside_fire", "clouds"]
+        self.assertEqual(
+            own,
+            {
+                "damage": 2.7,
+                "monster": {
+                    "base_actions_per_second": 0.424,
+                    "starts_at_random_moment": False,
+                },
+                "direction": "west",
+                "can_move_on": [*ground, "shallow_water"],
+                "material": "paper_81",
+            },
+        )
+        self.assertEqual(
+            self.world.documents["defs/material/iron.jsonc"]["fields"],
+            {"name": "iron", "quality_percent": 100, "made_of": "iron"},
+        )
+
+    def test_a_field_is_named_after_what_it_does_for_its_kind(self):
+        self.assertEqual(
+            self.fields(type=119, hp=5, sp=6)[1],
+            {"kind": "waypoint", "waypoint": {"x": 5, "y": 6}},
+        )
+        self.assertEqual(
+            self.fields(type=77, hidden=1)[1], {"kind": "wall", "is_secret": True}
+        )
+        own, _ = self.fields("layer 5", type=77, hidden=1)
+        self.assertEqual(own, {"is_roof": True})
+
+    def test_a_new_kind_renames_what_the_object_inherits(self):
+        # Nothing reads the level or picture number of a miscellaneous object.
+        own, definition = self.fields("type 91", "maxhp 10", type=79, level=3, state=1)
+        self.assertEqual(definition, {"kind": "misc"})
+        self.assertEqual(
+            own,
+            {
+                "kind": "gate",
+                "gate": {"returns_after_seconds": 2.5, "start_picture": 1},
+                "level": 3,
+            },
+        )
+
+    def test_a_missing_spell_is_the_first_one(self):
+        _, definition = self.fields(type=62)
+        self.assertEqual(definition["wall_caster"], {"spell": "spell_firestorm"})
+        self.assertNotIn("wall_caster", self.fields(type=62, dam=-1)[1])
+        with self.assertRaisesRegex(ConversionError, "cannot be unset"):
+            self.fields("dam -1", type=62, dam=1)
+        # Without a long range spell, the short range one serves both.
+        ability = self.fields(type=110, hp=-1, sp=1)[1]["ability"]
+        self.assertEqual(set(ability.values()), {"spell_icestorm"})
+
+    def test_a_named_spell_counts_more_than_its_number(self):
+        _, definition = self.fields(type=111, sp=-1, spell_id="spell_icestorm")
+        self.assertEqual(definition["casts"], {"spell": "spell_icestorm"})
+
+    def test_either_setting_draws_an_object_double(self):
+        own, _ = self.fields("draw_double 0", type=77, draw_double_always=1)
+        self.assertEqual(own, {"is_drawn_double": True})
+
+    def test_settings_nothing_uses_are_left_out_and_listed(self):
+        own, definition = self.fields("is_dust 1", type=20, cursed=1)
+        self.assertEqual((own, definition), ({}, {"kind": "door"}))
+        self.assertEqual(
+            [(*item[:3], places) for item, places in self.world.left_out.items()],
+            [
+                ("door", "cursed", "1", ["thing"]),
+                ("door", "is_dust", "1", ["/a 0,0 thing"]),
+            ],
+        )
+        with self.assertRaisesRegex(ConversionError, "settings left out"):
+            compare(self.output, self.maps, self.prototypes, self.materials)
+
+    def test_what_has_no_name_or_meaning_is_refused(self):
+        for prototype in (
+            {"type": 3, "speed_left": 1},
+            {"type": 199},
+            {"type": 77, "direction": 9},
+            {"type": 77, "is_floor": 2},
+            {"type": 77, "material": 8192},
+            {"type": 77, "material_real": 3},
+            {"type": 62, "dam": 52},
+            {"type": 79, "other_arch": "dragon"},
+        ):
+            with self.subTest(prototype), self.assertRaises(ConversionError):
+                self.fields(**prototype)
+
+    def test_artifacts_say_what_they_apply_to(self):
+        for allowed, expected in (
+            ("all", {}),
+            ("chest, gem", {"only_on": ["chest", "gem"]}),
+            ("!chest, all", {"never_on": ["chest"]}),
+        ):
+            self.add("arch/all.art", ARTIFACTS.replace("none", allowed))
+            self.add_map("a")
+            world = self.convert()
+            fields = world.documents["defs/proto/ruby.jsonc"]["fields"]
+            self.assertEqual(fields["artifact"], {"weight": 5, **expected})
+            self.check_written(world)
+
+    def test_map_settings_become_zone_settings(self):
+        self.add_map("a", difficulty=3, no_harm=1, swap_time=500)
+        world = self.convert()
+        self.assertEqual(
+            world.documents["planes/overworld/zones.jsonc"]["zones"][0]["properties"],
+            {
+                "region": "isle",
+                "difficulty": 3,
+                "forbids_harmful_magic": True,
+                "unload_after_seconds": 62.5,
+            },
+        )
+        self.check_written(world)
 
     def check_written(self, world):
         output = self.root.parent / "world"
         write(world, output)
-        count = compare(output, self.maps, self.prototypes, world.findings)
+        count = self.compare(output, world)
         self.assertEqual(count, sum(len(item.things) for item in self.maps.values()))
         return output
 

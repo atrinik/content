@@ -11,7 +11,9 @@ from typing import Any, Mapping, NamedTuple, Optional
 from . import ConversionError
 from .exits import Exits, Place
 from .layout import Layout, arrange
-from .source import FLOOR, ClassicMap, Prototype, Thing, Values
+from .names import Names, names
+from .source import FLOOR, ClassicMap, Material, Prototype, Thing, Values
+from .translate import PLACED_FIELDS, LeftOut, Translator
 
 
 CHUNK = 32
@@ -20,15 +22,8 @@ IDENTIFIER = re.compile(r"[a-z0-9][a-z0-9_.-]{0,127}")
 MAPS_FILE = "classic-maps.json"
 SEAM = "atrinik.org/seam"
 SEAM_PROTOTYPE = "invis_exit"
-# Values of an object that have a place of their own in the format.
-PLACED_FIELDS = ("x", "y", "layer", "sub_layer", "z")
-
-# Map settings that become zone properties. The rest stays in MAPS_FILE only.
-ZONE_FIELDS = (
-    "region", "bg_music", "difficulty", "darkness", "light", "weather",
-    "sky_above", "no_harm", "no_summon", "no_magic", "no_save", "pvp",
-    "height_diff", "fixed_login", "fixed_resettime", "reset_timeout", "swap_time",
-)  # fmt: skip
+NO_PLACE = "a definition has no place of its own"
+# Map settings with no place in a zone: MAPS_FILE keeps them.
 OTHER_FIELDS = re.compile(
     r"name|width|height|enter_[xy]|celestial_schema"
     r"|(tile_path|celestial_boundary)_[0-9]{1,2}"
@@ -51,6 +46,7 @@ class World(NamedTuple):
     counts: Mapping[str, int]
     exits: Mapping[str, int]
     findings: tuple[Finding, ...]
+    left_out: Mapping[LeftOut, list[str]]  # Unused settings, and where they were.
 
 
 def identifier(name: str) -> str:
@@ -58,15 +54,6 @@ def identifier(name: str) -> str:
     if not IDENTIFIER.fullmatch(result):
         raise ConversionError(f"{name} cannot become an identifier")
     return result
-
-
-def _classic(fields, message: Optional[str]) -> dict[str, Any]:
-    """Keep fields under their Classic names; the next stage translates them."""
-
-    kept = {name: value for name, value in fields if name not in PLACED_FIELDS}
-    if message is not None:
-        kept["msg"] = message
-    return kept
 
 
 def _grid(cells: Mapping[tuple[int, int], str]) -> dict[str, Any]:
@@ -117,21 +104,30 @@ class _Chunk:
 
 class Builder:
     def __init__(
-        self, maps: Mapping[str, ClassicMap], prototypes: Mapping[str, Prototype]
+        self,
+        maps: Mapping[str, ClassicMap],
+        prototypes: Mapping[str, Prototype],
+        materials: Mapping[str, Material],
     ):
         self.maps = maps
+        self.materials = materials
         self.values = Values(prototypes)
+        self.names = names()
+        self.translator = Translator(self.names, self.values, materials)
+        self.settings = {entry["classic"]: entry for entry in self.names.map_settings}
+        self.left_out: dict[LeftOut, list[str]] = defaultdict(list)
         self.layout: Layout = arrange(maps)
         self.exits = Exits(maps, self.layout, self.values)
         self.chunks: dict[tuple, _Chunk] = defaultdict(_Chunk)
         self.zones: dict[str, dict[str, dict[str, Any]]] = defaultdict(dict)
-        self.names: dict[str, str] = {}  # The Classic name of each definition.
+        self.classic_names: dict[str, str] = {}  # The Classic name of each definition.
         self.layers: dict[str, str] = {}
         for name in prototypes:
             result = identifier(name)
-            if result in self.names:
-                raise ConversionError(f"{name} and {self.names[result]} share a name")
-            self.names[result] = name
+            if result in self.classic_names:
+                other = self.classic_names[result]
+                raise ConversionError(f"{name} and {other} share a name")
+            self.classic_names[result] = name
             thing = Thing(name, (), None, ())
             self.layers[result] = LAYERS[self.values.integer(thing, "layer")]
         self.exit_kinds: Counter[str] = Counter()
@@ -150,7 +146,7 @@ class Builder:
                 "planes": planes,
             },
             MAPS_FILE: {"maps": records},
-            **_profile(),
+            **_profile(self.names),
         }
         for plane in planes:
             documents[f"planes/{plane}/plane.jsonc"] = {
@@ -166,20 +162,24 @@ class Builder:
         for (plane, layer, cx, cy), chunk in sorted(self.chunks.items()):
             path = f"planes/{plane}/layers/{layer}/{cx}_{cy}.jsonc"
             documents[path] = chunk.document(plane, layer, cx, cy)
-        for name in sorted(self.names):
+        for name in sorted(self.classic_names):
             documents[f"defs/proto/{name}.jsonc"] = self._definition(name)
+        for key, name in sorted(self.translator.materials.items(), key=lambda i: i[1]):
+            documents[f"defs/material/{name}.jsonc"] = _material(name, self.materials[key])
         self.counts.update(
             maps=len(self.maps),
             planes=len(planes),
             zones=sum(map(len, self.zones.values())),
             chunks=len(self.chunks),
-            definitions=len(self.names),
+            definitions=len(self.classic_names),
+            materials=len(self.materials),
         )
         return World(
             documents,
             dict(sorted(self.counts.items())),
             dict(self.exit_kinds.most_common()),
             tuple(sorted(self.findings)),
+            {key: sorted(self.left_out[key]) for key in sorted(self.left_out)},
         )
 
     def _at(self, place: Place) -> tuple[_Chunk, tuple[int, int]]:
@@ -224,13 +224,15 @@ class Builder:
 
     def _zone(self, plane: str, item: ClassicMap) -> str:
         for field in item.header:
-            if field not in ZONE_FIELDS and not OTHER_FIELDS.fullmatch(field):
+            if field not in self.settings and not OTHER_FIELDS.fullmatch(field):
                 raise ConversionError(f"{item.path}: unknown map setting {field}")
         zone: dict[str, Any] = {}
         if item.header.get("name"):
             zone["name"] = item.header["name"]
         zone["properties"] = {
-            field: item.header[field] for field in ZONE_FIELDS if field in item.header
+            entry["name"]: self.translator.setting(entry, item.header[field])
+            for field, entry in self.settings.items()
+            if field in item.header
         }
         zones = self.zones[plane]
         for name, known in zones.items():
@@ -261,7 +263,8 @@ class Builder:
             chunk.floor[tile] = self._prototype(thing.name)
             self.counts["objects stored as ground"] += 1
             return
-        placed = {"at": list(tile), **self._object(thing, z)}
+        where = "/{} {},{}".format(path, thing.get("x", "0"), thing.get("y", "0"))
+        placed = {"at": list(tile), **self._object(thing, where, z)}
         if self.exits.is_exit(thing):
             found = self.exits.understand(path, thing)
             self.exit_kinds[found.kind] += 1
@@ -280,7 +283,9 @@ class Builder:
                 self._find("exit: inside another object", path, child, top)
             self._inside(path, child, top)
 
-    def _object(self, thing: Thing, z: Optional[int] = None) -> dict[str, Any]:
+    def _object(
+        self, thing: Thing, where: str, z: Optional[int] = None
+    ) -> dict[str, Any]:
         if z is None:
             z = self.values.integer(thing, "z")
         result: dict[str, Any] = {"proto": self._prototype(thing.name)}
@@ -293,12 +298,17 @@ class Builder:
         ):
             if value:
                 result[field] = value
-        classic = _classic(thing.fields, thing.message)
-        if classic:
-            result["fields"] = {"classic": classic}
+        fields, left_out = self.translator.fields(thing)
+        self._leave_out(left_out, f"{where} {thing.name}")
+        if fields:
+            result["fields"] = fields
         if thing.children:
-            result["inventory"] = [self._object(child) for child in thing.children]
+            result["inventory"] = [self._object(child, where) for child in thing.children]
         return result
+
+    def _leave_out(self, found: list[LeftOut], where: str) -> None:
+        for item in found:
+            self.left_out[item].append(where)
 
     def _find(self, kind: str, path: str, thing: Thing, top: Thing) -> None:
         x, y = int(top.get("x", "0")), int(top.get("y", "0"))
@@ -309,21 +319,65 @@ class Builder:
         return identifier(name)
 
     def _definition(self, name: str) -> dict[str, Any]:
-        source = self.values.prototype(self.names[name])
+        classic_name = self.classic_names[name]
+        source = self.values.prototype(classic_name)
         fields: dict[str, Any] = {"layer": self.layers[name]}
         for field, other in (("base", source.base), ("part_of", source.part_of)):
             if other:
                 fields[field] = self._prototype(other)
+        # A definition has no tile. x and y are the place of a part next to its head.
+        for field, target in (("sub_layer", "sub_layer"), ("z", "elevation")):
+            if field in source.fields:
+                fields[target] = int(source.fields[field])
+        if source.part_of:
+            fields["part_at"] = [int(source.fields.get(axis, "0")) for axis in "xy"]
+        else:
+            self._leave_out(
+                [
+                    LeftOut(self._kind(classic_name), axis, source.fields[axis], NO_PLACE)
+                    for axis in "xy"
+                    if axis in source.fields
+                ],
+                classic_name,
+            )
         if source.settings:
-            fields["artifact"] = dict(source.settings)
+            fields["artifact"] = self._artifact(source.settings)
+        translated, left_out = self.translator.definition(classic_name)
+        self._leave_out(left_out, classic_name)
+        fields.update(translated)
         if source.children:
-            fields["carries"] = [self._object(child) for child in source.children]
-        # Unlike an object's, a prototype's x, y and z have no other place.
-        classic = dict(source.fields)
-        if source.message is not None:
-            classic["msg"] = source.message
-        fields["classic"] = classic
+            where = f"in {classic_name}"
+            fields["carries"] = [self._object(child, where) for child in source.children]
         return {"format": "tilewright.def/1", "type": "proto", "id": name, "fields": fields}
+
+    def _kind(self, name: str) -> str:
+        return self.names.kind(self.values.get(Thing(name, (), None, ()), "type"))
+
+    def _artifact(self, settings: Mapping[str, str]) -> dict[str, Any]:
+        """Say when a random item becomes this artifact."""
+
+        result: dict[str, Any] = {"weight": int(settings.get("chance", "0"))}
+        allowed = [word.strip() for word in settings["Allowed"].split(",")]
+        if allowed == ["none"]:
+            result["is_random"] = False
+        elif allowed != ["all"]:
+            # A list that starts with "!" names the exceptions, and ends with "all".
+            excluded = allowed[0].startswith("!")
+            if excluded and allowed[-1] == "all":
+                allowed.pop()
+            if any(word.startswith("!") != excluded for word in allowed):
+                raise ConversionError(f"unclear artifact line: {settings['Allowed']}")
+            result["never_on" if excluded else "only_on"] = [
+                self._prototype(word.lstrip("!")) for word in allowed
+            ]
+        if "affinity" in settings:
+            result["treasure_style"] = settings["affinity"]
+        if "difficulty" in settings:
+            result["minimum_level"] = int(settings["difficulty"])
+        if "copy_artifact" in settings:
+            copies = {"true": True, "yes": True, "false": False, "no": False}
+            result["replaces_item"] = copies[settings["copy_artifact"]]
+        return result
 
     def _seam(self, seam) -> None:
         """Continue a looping map with a row of portals beyond its edge."""
@@ -363,39 +417,69 @@ def _portal(plane: str, target: Place) -> dict[str, Any]:
     return {**portal, "layer": target.layer, "at": [target.x, target.y]}
 
 
-def _profile() -> dict[str, Any]:
+def _material(name: str, material: Material) -> dict[str, Any]:
+    fields: dict[str, Any] = {} if material.name is None else {"name": material.name}
+    fields.update(quality_percent=material.quality, made_of=material.made_of)
+    return {
+        "format": "tilewright.def/1",
+        "type": "material",
+        "id": name,
+        "fields": fields,
+    }
+
+
+def _profile(table: Names) -> dict[str, Any]:
     def schema(fields: Mapping[str, Any]) -> dict[str, Any]:
         return {"format": "tilewright.schema/1", "fields": fields}
 
-    text = {"type": "string"}
-    layer = {"type": "string", "values": list(LAYERS), "required": True}
-    classic = {"type": "json"}
+    integer, text, flag = {"type": "integer"}, {"type": "string"}, {"type": "boolean"}
     proto = {"type": "reference", "target": "proto"}
+    protos = {"type": "list", "items": proto}
+    layer = {"type": "string", "values": list(LAYERS), "required": True}
+    fields = table.schema()
+    artifact = {
+        "weight": integer,
+        "is_random": flag,
+        "only_on": protos,
+        "never_on": protos,
+        "treasure_style": text,
+        "minimum_level": integer,
+        "replaces_item": flag,
+    }
+    own = {
+        "layer": layer,
+        "base": proto,
+        "part_of": proto,
+        "part_at": {"type": "list", "items": integer, "min_items": 2, "max_items": 2},
+        "sub_layer": integer,
+        "elevation": integer,
+        "artifact": {"type": "object", "fields": artifact},
+        "carries": {"type": "json"},
+    }
+    if own.keys() & fields.keys():
+        raise ConversionError("a field and a part of the definition share a name")
     return {
         "profile/profile.jsonc": {
             "format": "tilewright.profile/1",
             "id": "atrinik",
-            "version": "0.1.0",
+            "version": "0.2.0",
             "projection": {"kind": "isometric", "tile_width": 48, "tile_height": 24},
             "render_layers": list(LAYERS),
             "ground_layers": ["floor", "mask"],
-            "definition_types": {"proto": {"schema": "schema/proto.jsonc"}},
+            "definition_types": {
+                "proto": {"schema": "schema/proto.jsonc"},
+                "material": {"schema": "schema/material.jsonc"},
+            },
             "object_fields": "schema/object.jsonc",
             "zone_properties": "schema/zone.jsonc",
             "layer_height": 50,
         },
-        "profile/schema/proto.jsonc": schema(
-            {
-                "layer": layer,
-                "base": proto,
-                "part_of": proto,
-                "artifact": classic,
-                "carries": classic,
-                "classic": classic,
-            }
+        "profile/schema/proto.jsonc": schema({**own, **fields}),
+        "profile/schema/object.jsonc": schema(fields),
+        "profile/schema/material.jsonc": schema(
+            {"name": text, "quality_percent": integer, "made_of": text}
         ),
-        "profile/schema/object.jsonc": schema({"classic": classic}),
-        "profile/schema/zone.jsonc": schema({field: text for field in ZONE_FIELDS}),
+        "profile/schema/zone.jsonc": schema(table.zone_schema()),
     }
 
 

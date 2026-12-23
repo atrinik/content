@@ -7,15 +7,17 @@ source with that code, including Values.elevations, which has its own unit test.
 
 from __future__ import annotations
 
-from collections import defaultdict
+from collections import Counter, defaultdict
+from decimal import Decimal
 import json
 from pathlib import Path
 import posixpath
-from typing import Any, Iterable, Mapping, NamedTuple, Optional
+from typing import Any, Iterable, Mapping, NamedTuple, Optional, Sequence
 
 from . import ConversionError
 from .layout import LOOP, OFFSETS, filename_coordinates
-from .source import ClassicMap, Prototype, Thing, Values
+from .names import Entry, Names, names, random_start
+from .source import ClassicMap, Material, Prototype, Thing, Values
 
 
 EXIT_TYPE = 66
@@ -25,7 +27,7 @@ STEPS = ([0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1])
 
 
 class _Entry(NamedTuple):
-    content: tuple
+    item: Mapping[str, Any]
     elevation: int
     portal: Optional[Mapping[str, Any]]
 
@@ -37,31 +39,154 @@ class _World(NamedTuple):
     seams: list[tuple[tuple, Mapping[str, Any]]]
 
 
-def _expected(thing: Thing, values: Values, layers: list[str], inside: bool) -> tuple:
-    fields = {k: v for k, v in thing.fields if k not in ("x", "y")}
-    for field in ("layer", "sub_layer", "z"):
-        fields.pop(field, None)
-    if thing.message is not None:
-        fields["msg"] = thing.message
-    return (
-        thing.name.lower(),
-        layers[values.integer(thing, "layer")],
-        values.integer(thing, "sub_layer"),
-        values.integer(thing, "z") if inside else None,
-        tuple(sorted(fields.items())),
-        tuple(_expected(child, values, layers, True) for child in thing.children),
-    )
+Flat = Mapping[str, Any]
+PLACED = ("x", "y", "layer", "sub_layer", "z")
 
 
-def _found(item: Mapping[str, Any], layers: Mapping[str, str], inside: bool) -> tuple:
-    return (
-        item["proto"],
-        item.get("layer", layers[item["proto"]]),
-        item.get("sub_layer", 0),
-        item.get("z", 0) if inside else None,
-        tuple(sorted(item.get("fields", {}).get("classic", {}).items())),
-        tuple(_found(child, layers, True) for child in item.get("inventory", ())),
-    )
+def _flat(fields: Mapping[str, Any], prefix: str = "") -> dict[str, Any]:
+    """Write nested fields as one level of names with dots."""
+
+    result: dict[str, Any] = {}
+    for key, value in fields.items():
+        if isinstance(value, dict):
+            result.update(_flat(value, f"{prefix}{key}."))
+        else:
+            result[prefix + key] = value
+    return result
+
+
+class _Fields:
+    """Turns clear names back into Classic's fields, and compares the two."""
+
+    def __init__(self, values: Values, table: Names, layers: list[str]):
+        self.values = values
+        self.table = table
+        self.layers = layers
+        self.material_numbers: dict[str, str] = {}
+        self.definitions: dict[str, Flat] = {}  # With what they inherit.
+        self.left_out: Counter[tuple[str, str, str]] = Counter()
+        self._good: set[tuple] = set()
+
+    def materials(self, definitions, materials: Mapping[str, Material]) -> None:
+        numbers = {tuple(item): number for number, item in materials.items()}
+        for item in definitions:
+            fields = item["fields"]
+            known = fields.get("name"), fields["quality_percent"], fields["made_of"]
+            if known not in numbers:
+                raise ConversionError(f"material {item['id']} is not in the source")
+            self.material_numbers[item["id"]] = numbers.pop(known)
+        if numbers:
+            raise ConversionError(f"the world lacks materials: {sorted(numbers)}")
+
+    def check(self, thing: Thing, own: Flat, inherited: Flat, source: Thing) -> None:
+        """Compare an object, or a definition whose own fields `source` holds."""
+
+        key = thing.name, source.fields, source.message, repr(own)
+        if key not in self._good:
+            self._check(thing, own, inherited)
+            self._good.add(key)
+        kind = self.table.kind(self.values.get(thing, "type"))
+        for field, value in source.fields:
+            if field not in PLACED and field != "type":
+                if "unused" in self._entry(thing, field, kind):
+                    self.left_out[kind, field, value] += 1
+
+    def _entry(self, thing: Thing, field: str, kind: str) -> Entry:
+        return self.table.entry(field, kind, lambda other: self.values.get(thing, other))
+
+    def _check(self, thing: Thing, own: Flat, inherited: Flat) -> None:
+        classic = self.values.fields(thing)
+        found = {**inherited, **own}
+        kind = self.table.kind(classic.pop("type", None))
+        message = self.values.message(thing)
+        if message is not None:
+            classic["msg"] = message
+        if found.get("kind") != kind:
+            raise ConversionError(f"{thing.name}: the kind is not {kind}")
+        explained = {"kind"}
+        for field, value in classic.items():
+            if field in PLACED:
+                continue
+            entry = self._entry(thing, field, kind)
+            if "unused" in entry:
+                continue
+            name = entry["name"]
+            explained |= {name, random_start(name)}
+            settled = self.table.settled(entry, value, classic.get)
+            if settled is None:
+                continue
+            value = settled
+            good = self.same(entry, value, found.get(name))
+            if entry["convert"] == "rate":
+                negative = value.startswith("-")
+                good = good and found.get(random_start(name), False) == negative
+            if not good:
+                raise ConversionError(
+                    f"{thing.name}: {field} {value} became {name} {found.get(name)}"
+                )
+        for name in own.keys() - explained:
+            # Something Classic does not say can only spell out what its 0 means.
+            meanings = [
+                entry
+                for entry in self.table.entries
+                if entry.get("name") == name and kind in entry.get("kinds", ())
+            ]
+            if not any(self.same(entry, "0", own[name]) for entry in meanings):
+                raise ConversionError(f"{thing.name}: {name} comes from nowhere")
+
+    def same(self, entry: Entry, value: str, found: Any) -> bool:
+        """Whether a translated value still says what Classic's value says."""
+
+        convert = entry["convert"]
+        if found is None:
+            return value == entry.get("none")
+        if convert == "text":
+            return found == value
+        if convert == "definition":
+            return found == value.lower()
+        if convert == "flag":
+            return found == (Decimal(value) == Decimal(entry.get("on", "1")))
+        if convert == "rate":
+            return Decimal(str(found)) / 8 == abs(Decimal(value))
+        if convert == "enum":
+            return entry["values"].get(str(int(value))) == found
+        if convert == "kind":
+            return self.table.kinds.get(value) == found
+        if convert == "material":
+            return self.material_numbers[found] == value
+        if convert == "spell":
+            return self.table.spells.index(found) == int(value)
+        if convert == "skill":
+            return self.table.skills.index(found) + entry.get("first", 0) == int(value)
+        if convert == "bits":
+            bits = {word: int(bit) for bit, word in entry["values"].items()}
+            total = sum(bits[word] for word in found)
+            everything = len(found) == len(bits) and value in ("32767", "65535")
+            return everything or total == int(value)
+        return Decimal(str(found)) / Decimal(entry.get("times", "1")) == Decimal(value)
+
+    def same_object(self, thing: Thing, item: Mapping[str, Any], inside: bool) -> bool:
+        """Compare everything but the place of an object on a tile."""
+
+        number = self.values.integer
+        proto = item["proto"]
+        inventory = item.get("inventory", ())
+        definition = self.definitions.get(proto, {})
+        if (
+            proto != thing.name.lower()
+            or item.get("layer", definition.get("layer"))
+            != self.layers[number(thing, "layer")]
+            or item.get("sub_layer", 0) != number(thing, "sub_layer")
+            or inside
+            and item.get("z", 0) != number(thing, "z")
+            or len(inventory) != len(thing.children)
+        ):
+            return False
+        self.check(thing, _flat(item.get("fields", {})), definition, thing)
+        return all(
+            self.same_object(child, found, True)
+            for child, found in zip(thing.children, inventory)
+        )
 
 
 def _read(path: Path) -> Any:
@@ -77,7 +202,7 @@ def _cells(grid: Mapping[str, Any]) -> Iterable[tuple[int, int, str]]:
                 yield x, y, grid["palette"][cell]
 
 
-def _load(root: Path, layers: Mapping[str, str]) -> _World:
+def _load(root: Path) -> _World:
     world = _World(defaultdict(list), {}, {}, [])
     zones = {
         path.parent.name: {zone["id"]: zone for zone in _read(path)["zones"]}
@@ -100,9 +225,8 @@ def _load(root: Path, layers: Mapping[str, str]) -> _World:
                 world.heights[at] = heights[y][x]
         for x, y, name in _cells(terrain.get("floor", {"rows": ()})):
             if (x, y) not in added:
-                content = (name, "floor", 0, None, (), ())
                 world.tiles[plane, layer, left + x, top + y].append(
-                    _Entry(content, heights[y][x], None)
+                    _Entry({"proto": name, "layer": "floor"}, heights[y][x], None)
                 )
         for item in chunk["objects"]:
             x, y = item["at"]
@@ -112,7 +236,7 @@ def _load(root: Path, layers: Mapping[str, str]) -> _World:
             else:
                 world.tiles[plane, layer, left + x, top + y].append(
                     _Entry(
-                        _found(item, layers, False),
+                        item,
                         heights[y][x] + item.get("z", 0),
                         item.get("portal"),
                     )
@@ -120,31 +244,74 @@ def _load(root: Path, layers: Mapping[str, str]) -> _World:
     return world
 
 
-def _definitions(root, prototypes, values, names, layers, definitions) -> None:
-    sources = {name.lower(): item for name, item in prototypes.items()}
-    if set(layers) != set(sources):
+def _artifact(settings: Mapping[str, str]) -> dict[str, Any]:
+    """Return what an artifact's settings should have become."""
+
+    words = [word.strip().lower() for word in settings["Allowed"].split(",")]
+    result: dict[str, Any] = {"weight": int(settings.get("chance", "0"))}
+    if words == ["none"]:
+        result["is_random"] = False
+    elif words != ["all"] and "all" in words:
+        result["never_on"] = [word[1:] for word in words if word != "all"]
+    elif words != ["all"]:
+        result["only_on"] = words
+    for old, new, change in (
+        ("affinity", "treasure_style", str),
+        ("difficulty", "minimum_level", int),
+        ("copy_artifact", "replaces_item", lambda word: word in ("true", "yes")),
+    ):
+        if old in settings:
+            result[new] = change(settings[old])
+    return result
+
+
+def _definitions(
+    prototypes: Mapping[str, Prototype], fields: _Fields, items: Mapping[str, Any]
+) -> None:
+    if set(items) != {name.lower() for name in prototypes}:
         raise ConversionError("the definitions differ from the source")
-    for item in definitions:
-        source, fields = sources[item["id"]], item["fields"]
-        classic = dict(source.fields)
-        if source.message is not None:
-            classic["msg"] = source.message
-        expected = (
-            classic,
-            source.base and source.base.lower(),
-            source.part_of and source.part_of.lower(),
-            source.settings,
-            [_expected(child, values, names, True) for child in source.children],
+    special = ("base", "part_of", "part_at", "artifact", "carries")
+
+    def add(name: str) -> None:
+        source, item = prototypes[name], items[name.lower()]
+        if name.lower() in fields.definitions:
+            return
+        inherited: Flat = {}
+        if source.base:
+            add(source.base)
+            inherited = fields.definitions[source.base.lower()]
+        place = source.fields
+        expected = {
+            "base": source.base and source.base.lower(),
+            "part_of": source.part_of and source.part_of.lower(),
+            "part_at": [int(place.get(axis, "0")) for axis in "xy"]
+            if source.part_of
+            else None,
+            "artifact": _artifact(source.settings) if source.settings else None,
+        }
+        thing = Thing(name, (), None, ())
+        layer = fields.layers[fields.values.integer(thing, "layer")]
+        carries = item.get("carries", [])
+        own = _flat({key: item[key] for key in item if key not in special})
+        good = (
+            all(item.get(key) == value for key, value in expected.items())
+            and own.pop("layer") == layer
+            and own.pop("sub_layer", 0) == int(place.get("sub_layer", "0"))
+            and own.pop("elevation", 0) == int(place.get("z", "0"))
+            and len(carries) == len(source.children)
         )
-        found = (
-            fields["classic"],
-            fields.get("base"),
-            fields.get("part_of"),
-            fields.get("artifact", {}),
-            [_found(child, layers, True) for child in fields.get("carries", ())],
-        )
-        if found != expected:
-            raise ConversionError(f"definition {item['id']} differs from its source")
+        if not good:
+            raise ConversionError(f"definition {name} differs from its source")
+        source_thing = Thing(name, tuple(place.items()), source.message, ())
+        fields.check(thing, own, inherited, source_thing)
+        fields.definitions[name.lower()] = {**inherited, **own, "layer": layer}
+
+    for name in prototypes:
+        add(name)
+    for name, source in prototypes.items():
+        for child, found in zip(source.children, items[name.lower()].get("carries", ())):
+            if not fields.same_object(child, found, True):
+                raise ConversionError(f"definition {name}: {child.name} differs")
 
 
 def _positions(records: Mapping[str, Any]) -> None:
@@ -183,15 +350,24 @@ def _positions(records: Mapping[str, Any]) -> None:
                 raise ConversionError(f"{path}: {target} is not placed next to it")
 
 
-def _zone(path: str, record: Mapping[str, Any], world: _World, properties) -> None:
+def _zone(
+    path: str, record: Mapping[str, Any], world: _World, fields: _Fields
+) -> None:
     header = record["header"]
-    expected = {key: value for key, value in header.items() if key in properties}
+    settings = [item for item in fields.table.map_settings if item["classic"] in header]
     left, top = record["at"]
     for x in range(left, left + record["size"][0]):
         for y in range(top, top + record["size"][1]):
             zone = world.zones.get((record["plane"], record["layer"], x, y), {})
-            found = zone.get("name", ""), zone.get("properties")
-            if found != (header.get("name", ""), expected):
+            found = zone.get("properties", {})
+            if (
+                zone.get("name", "") != header.get("name", "")
+                or found.keys() != {item["name"] for item in settings}
+                or not all(
+                    fields.same(item, header[item["classic"]], found[item["name"]])
+                    for item in settings
+                )
+            ):
                 raise ConversionError(f"{path}: the zone differs from the settings")
 
 
@@ -247,38 +423,58 @@ def _portal(path, thing, portal, records, values) -> bool:
     return place == (plane, layer, at)
 
 
+def _left_out(prototypes, fields: _Fields, listed) -> None:
+    expected = fields.left_out
+    for name, source in prototypes.items():
+        for axis in "xy":
+            if axis in source.fields and not source.part_of:
+                number = fields.values.get(Thing(name, (), None, ()), "type")
+                kind = fields.table.kind(number)
+                expected[kind, axis, source.fields[axis]] += 1
+    found: Counter[tuple] = Counter()
+    for (kind, field, value, _), places in listed.items():
+        found[kind, field, value] += len(places)
+    if found != expected:
+        raise ConversionError("the list of settings left out is wrong")
+
+
 def compare(
     root: Path,
     maps: Mapping[str, ClassicMap],
     prototypes: Mapping[str, Prototype],
+    materials: Mapping[str, Material],
     findings: Iterable[tuple] = (),
+    left_out: Mapping[tuple, Sequence[str]] = {},
 ) -> int:
     """Return the number of objects compared, or raise on any difference.
 
     An exit without a portal must be among the findings, which are tuples of
-    a kind, a map path, x, y and an object name.
+    a kind, a map path, x, y and an object name. A setting nothing uses must be in
+    `left_out`, by kind, field, value and reason, once for every place.
     """
 
     values = Values(prototypes)
-    names = _read(root / "profile/profile.jsonc")["render_layers"]
-    properties = _read(root / "profile/schema/zone.jsonc")["fields"]
+    layers = _read(root / "profile/profile.jsonc")["render_layers"]
+    fields = _Fields(values, names(), layers)
+    fields.materials(
+        [_read(path) for path in root.glob("defs/material/*.jsonc")], materials
+    )
     definitions = [_read(path) for path in root.glob("defs/proto/*.jsonc")]
-    layers = {item["id"]: item["fields"]["layer"] for item in definitions}
-    _definitions(root, prototypes, values, names, layers, definitions)
+    _definitions(prototypes, fields, {item["id"]: item["fields"] for item in definitions})
     listed = {tuple(finding[1:]) for finding in findings}
 
     records = {item["path"][1:]: item for item in _read(root / "classic-maps.json")["maps"]}
     if set(records) != set(maps):
         raise ConversionError("the list of maps differs from the source")
     _positions(records)
-    world = _load(root, layers)
+    world = _load(root)
     _seams(records, world)
     count = 0
     for path, item in maps.items():
         record = records[path]
         if record["header"] != item.header or record.get("message") != item.message:
             raise ConversionError(f"{path}: the map settings differ from the source")
-        _zone(path, record, world, properties)
+        _zone(path, record, world, fields)
         left, top = record["at"]
         expected = defaultdict(list)
         for thing in item.things:
@@ -289,10 +485,14 @@ def compare(
             found = world.tiles.pop(place, [])
             ground, elevations = values.elevations(things)
             # In order: what lies on top of what must not change.
-            if [(entry.content, entry.elevation) for entry in found] != [
-                (_expected(thing, values, names, False), elevation)
-                for thing, elevation in zip(things, elevations)
-            ] or world.heights[place] != ground:
+            if (
+                [entry.elevation for entry in found] != elevations
+                or world.heights[place] != ground
+                or not all(
+                    fields.same_object(thing, entry.item, False)
+                    for thing, entry in zip(things, found)
+                )
+            ):
                 raise ConversionError(f"{path}: tile {x},{y} differs")
             for thing, entry in zip(things, found):
                 if entry.portal:
@@ -306,4 +506,5 @@ def compare(
                     raise ConversionError(f"{path}: exit at {x},{y} leads elsewhere")
     if world.tiles:
         raise ConversionError(f"the world has objects the maps lack: {min(world.tiles)}")
+    _left_out(prototypes, fields, left_out)
     return count

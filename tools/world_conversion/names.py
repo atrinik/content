@@ -23,6 +23,7 @@ SIMPLE = {
     "rate": "number",
     "text": "string",
     "flag": "boolean",
+    "percent": "integer",
 }
 
 
@@ -51,6 +52,7 @@ class Names:
         self.skills: list[str] = table["skills"]
         self.entries: list[Entry] = table["fields"]
         self.map_settings: list[Entry] = table["map_settings"]
+        self.lists: list[Entry] = table["lists"]
         self._by_field: dict[tuple[str, Optional[str]], list[Entry]] = defaultdict(list)
         self._zeros: dict[str, list[tuple[Entry, set[str]]]] = {}
         self._usable: dict[str, set[str]] = defaultdict(set)
@@ -80,6 +82,19 @@ class Names:
                         continue
                 return entry
         raise ConversionError(f"the field {field} has no name for the kind {kind}")
+
+    def list_entries(self, kind: str) -> dict[str, Entry]:
+        """Return the settings of a kind of treasure entry, or part of a faction."""
+
+        return {e["classic"]: e for e in self.lists if kind in e["kinds"]}
+
+    def list_schema(self, *kinds: str) -> dict[str, Any]:
+        fields: dict[str, Any] = {}
+        for kind in kinds:
+            for entry in self.list_entries(kind).values():
+                if "name" in entry:
+                    self._add(fields, entry["name"], self._type(entry))
+        return fields
 
     def without_neutral_zero(self, kind: str) -> list[tuple[Entry, set[str]]]:
         """Fields that say something even when missing, as Classic reads 0.
@@ -158,8 +173,8 @@ class Names:
             return {"type": SIMPLE[convert]}
         if convert in ("spell", "skill", "definition"):
             return {"type": "reference", "target": "proto"}
-        if convert == "material":
-            return {"type": "reference", "target": "material"}
+        if convert in ("material", "treasure_list", "faction"):
+            return {"type": "reference", "target": convert}
         if convert == "kind":
             return {"type": "string", "values": list(self.kinds.values())}
         words = {"type": "string", "values": list(entry["values"].values())}
@@ -205,6 +220,9 @@ def _values(entry: Entry) -> str:
         "spell": "spell definition",
         "skill": "skill definition",
         "material": "material definition",
+        "treasure_list": "treasure list",
+        "faction": "faction",
+        "percent": "whole number",
     }.get(convert, convert)
 
 
@@ -217,7 +235,9 @@ def _changed(entry: Entry) -> str:
         return "reversed"
     if "also" in entry:
         return f"{entry['same'][0]} sets `{entry['also']}`"
-    return f"{entry['on']} is yes" if "on" in entry else ""
+    if "default" in entry:
+        return f"missing becomes {entry['default'].rstrip('%')}"
+    return f"{entry['on']} is yes" if entry.get("on", "yes") not in ("yes", "true") else ""
 
 
 def document(table: Names) -> str:
@@ -281,12 +301,27 @@ def document(table: Names) -> str:
         ("Setting", "Value", "Classic", "Changed", "Notes"),
         ([*r[:4], r[5]] for r in (row(entry, "") for entry in table.map_settings)),
     )
+    kinds = ("Where", *heads[:4], "Notes")
+    for title, wanted in (
+        ("Treasure lists", ("tried item", "tried list", "picked item", "picked list")),
+        ("Factions", ("faction", "parent")),
+    ):
+        table_of(
+            title,
+            kinds,
+            (
+                [", ".join(entry["kinds"]), *r[:4], r[5]]
+                for entry in table.lists
+                if "name" in entry and set(entry["kinds"]) & set(wanted)
+                for r in [row(entry, "")]
+            ),
+        )
     table_of(
         "Left out",
         ("Classic", "Kinds", "Why"),
         (
             [f"`{entry['classic']}`", of(entry), entry["unused"]]
-            for entry in table.entries
+            for entry in (*table.entries, *table.lists)
             if "unused" in entry
         ),
     )

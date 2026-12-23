@@ -39,6 +39,8 @@ the Tilewright release pinned in `.github/workflows/check.yml`.
 | Every other object, with what it holds | Objects in their old order |
 | Archetypes and artifacts | Definitions. `base` names the archetype an artifact changes, `artifact` when random items become it, `carries` what it holds, `part_of` the head of a large creature |
 | `arch/materials` | Definitions of the type `material` |
+| Treasure lists | Definitions of the type `treasure_list` |
+| Factions | Definitions of the type `faction` |
 | Fields | Fields with clear names and plain units |
 | Exits | Portals to an exact tile |
 | Where each old map lies, and all its settings | `classic-maps.json`, because scripts, quests and map resets go by map |
@@ -73,8 +75,33 @@ each of them with its value, the reason and every place it was in.
 write the list again with
 `python3 -m tools.world_conversion.names > docs/WORLD_FIELDS.md`.
 
-Treasure lists and factions are still named by their Classic names, as text. Scripts,
-quests and map paths follow with their own stages.
+Scripts, quests and map paths follow with their own stages.
+
+## Treasure lists
+
+A treasure list says what a monster, chest or shop gets. It works in one of two
+ways, and its entries lead to an item or to another list:
+
+- Normally it tries every entry, each with its own chance. `then` holds what comes
+  on top if the entry was given, `otherwise` what is tried in its place if not.
+- With `picks_one` it picks one entry, by `weight`.
+
+In Classic, the artifact style and chance of an entry also go for the entries that
+follow it in a list that tries all. Here every entry says so itself. A style or
+chance also goes for everything in the list that the entry leads to, unless
+something in there sets its own.
+
+Name and quality work the other way round in Classic, and the new server has to
+decide whether to keep it. The first entry on the way that is tried and leads to
+another list decides them for everything below it, **even if it sets none**. So the
+80 to 95% quality in `small_things` never counts today, because only entries without a
+quality lead there.
+
+## Factions
+
+Reputation with a faction is passed up to its `parents`, the first of which is the
+main one. Settings of the link to a parent are in the parent's entry. Unlike Classic's
+files, every faction writes down its numbers, also where they are the usual ones.
 
 ## The loop
 
@@ -85,7 +112,7 @@ Beyond each end of the loop the converter adds a row of portals to the other end
 
 The converter refuses what it does not know instead of guessing: a field or value
 without a meaning for its kind of object, an unknown map setting, artifact setting or
-archetype, a neighbour that is missing, overlaps or
+archetype, an unknown or unclear part of a treasure list or faction, a neighbour that is missing, overlaps or
 does not link back, an object outside its map, another loop, two floors in one
 place, or a field given twice in a map. Where an archetype repeats a field, the
 last value counts, as in Classic. Comments in archetype and artifact files are
@@ -102,8 +129,8 @@ Not converted: `maps/celestial-fixtures` and `maps/python` (test data) and
 ## Stages
 
 1. **Maps and exits.** This tool.
-2. **Objects.** Clear names for every field, which this tool does now. Then random
-   treasure and factions. No Classic field name is left at the switch.
+2. **Objects.** Clear names for every field, random treasure and factions. This tool
+   does it now. No Classic field name is left at the switch.
 3. **A look.** Brynknot in the Tilewright editor, with its pictures, walked through
    by the owner.
 4. **Dialogue and quests.** The interface files become definitions.

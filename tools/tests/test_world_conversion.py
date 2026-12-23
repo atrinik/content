@@ -8,7 +8,7 @@ from tools.world_conversion import ConversionError
 from tools.world_conversion.__main__ import convert
 from tools.world_conversion.compare import compare
 from tools.world_conversion.names import document, names
-from tools.world_conversion.source import load_maps, load_materials, load_prototypes
+from tools.world_conversion.source import load
 from tools.world_conversion.world import Builder, write
 
 
@@ -120,6 +120,64 @@ type 2
 end
 """
 
+TREASURES = """# Comment
+treasure Tried
+  arch gem
+    nrof 5
+    name small gem
+  more
+  list picked
+    affinity fire
+    artifact_chance 25
+    chance_fix 42
+    material_quality 80
+    material_range 15
+    yes
+      arch gem
+        chance 8
+        artifact_chance 0
+      more
+      arch ruby
+    end
+    no
+      list NONE
+    end
+  more
+  arch gem
+    affinity cold
+end
+
+treasureone picked
+  arch gem
+    chance 3
+    magic 4
+    magic_chance 20
+  more
+  arch ruby
+    artifact_chance 40
+  more
+  list Tried
+    difficulty 7
+    material_quality 80
+end
+"""
+FACTIONS = """faction town
+    alliance yes
+    modifier 5%
+    enemy thieves
+
+    faction Guards
+        spill 10%
+        spill_force true
+        penalty -1000.0
+        parent thieves
+            attention 25%
+    end
+end
+
+faction thieves
+end
+"""
 
 def header(width=2, height=2, **fields):
     lines = ["arch map", "name Test", f"width {width}", f"height {height}", "region isle"]
@@ -149,19 +207,11 @@ class WorldConversionTests(unittest.TestCase):
         self.add("maps/" + path, header(**fields) + "".join(things))
 
     def convert(self):
-        self.maps, self.prototypes = load_maps(self.root), load_prototypes(self.root)
-        self.materials = load_materials(self.root, names().material_words())
-        return Builder(self.maps, self.prototypes, self.materials).build()
+        self.source = load(self.root, names().material_words())
+        return Builder(self.source).build()
 
     def compare(self, output, world):
-        return compare(
-            output,
-            self.maps,
-            self.prototypes,
-            self.materials,
-            world.findings,
-            world.left_out,
-        )
+        return compare(output, self.source, world.findings, world.left_out)
 
     def fields(self, *lines, **prototype):
         """Convert one placed object, and return its fields and its definition's."""
@@ -640,7 +690,7 @@ class WorldConversionTests(unittest.TestCase):
             ],
         )
         with self.assertRaisesRegex(ConversionError, "settings left out"):
-            compare(self.output, self.maps, self.prototypes, self.materials)
+            compare(self.output, self.source)
 
     def test_what_has_no_name_or_meaning_is_refused(self):
         for prototype in (
@@ -683,11 +733,199 @@ class WorldConversionTests(unittest.TestCase):
         )
         self.check_written(world)
 
+    def definition(self, kind, name):
+        path = f"defs/{kind}/{name}.jsonc"
+        return self.world.documents[path]["fields"]
+
+    def rewrite(self, kind, name, change):
+        """Change a written definition, which the comparison has to notice."""
+
+        path = self.output / f"defs/{kind}/{name}.jsonc"
+        text = path.read_text(encoding="utf-8")
+        document = json.loads(text)
+        change(document["fields"])
+        path.write_text(json.dumps(document), encoding="utf-8")
+        with self.assertRaises(ConversionError):
+            self.compare(self.output, self.world)
+        path.write_text(text, encoding="utf-8")
+
+    def test_treasure_lists_become_definitions(self):
+        self.add("arch/loot.trs", TREASURES)
+        self.add_map("a", thing("thing", randomitems="Tried"))
+        self.add("arch/thing.arc", "Object thing\ntype 4\nlayer 3\nend\n")
+        self.world = self.convert()
+        self.output = self.check_written(self.world)
+        placed = self.objects(self.world)[0]["fields"]
+        self.assertEqual(placed, {"treasure": {"list": "tried"}})
+        self.assertEqual(
+            self.definition("treasure_list", "tried"),
+            {
+                "entries": [
+                    {
+                        "item": "gem",
+                        "chance_percent": 100,
+                        "count_up_to": 5,
+                        "name": "small gem",
+                    },
+                    {
+                        "list": "picked",
+                        "treasure_style": "fire",
+                        "artifact_chance_percent": 25,
+                        "chance_one_in": 42,
+                        "quality_percent": 80,
+                        "quality_spread": 15,
+                        "then": [
+                            {
+                                "item": "gem",
+                                "chance_percent": 8,
+                                "treasure_style": "fire",
+                                "artifact_chance_percent": 0,
+                            },
+                            {
+                                "item": "ruby",
+                                "chance_percent": 100,
+                                "treasure_style": "fire",
+                                "artifact_chance_percent": 0,
+                            },
+                        ],
+                        "otherwise": [
+                            {
+                                "is_nothing": True,
+                                "chance_percent": 100,
+                                "treasure_style": "fire",
+                                "artifact_chance_percent": 25,
+                            }
+                        ],
+                    },
+                    {
+                        "item": "gem",
+                        "chance_percent": 100,
+                        "treasure_style": "cold",
+                        "artifact_chance_percent": 25,
+                    },
+                ]
+            },
+        )
+        self.assertEqual(
+            self.definition("treasure_list", "picked"),
+            {
+                "picks_one": True,
+                "entries": [
+                    {"item": "gem", "weight": 3, "magic_bonus_up_to": 4},
+                    {"item": "ruby", "weight": 100, "artifact_chance_percent": 40},
+                    {"list": "tried", "weight": 100, "minimum_level": 7},
+                ],
+            },
+        )
+        self.assertEqual(
+            [(item.kind, item.field, item.value) for item in self.world.left_out],
+            [
+                ("picked item", "magic_chance", "20"),
+                ("picked list", "material_quality", "80"),
+            ],
+        )
+        for change in (
+            lambda fields: fields["entries"].pop(),
+            lambda fields: fields["entries"].reverse(),
+            lambda fields: fields.update(picks_one=True),
+            lambda fields: fields["entries"][0].update(chance_percent=99),
+            lambda fields: fields["entries"][0].pop("chance_percent"),
+            lambda fields: fields["entries"][0].update(chance_one_in=2),
+            lambda fields: fields["entries"][1].pop("otherwise"),
+            lambda fields: fields["entries"][1]["then"][1].pop("treasure_style"),
+            lambda fields: fields["entries"][2].update(treasure_style="fire"),
+        ):
+            self.rewrite("treasure_list", "tried", change)
+        (self.output / "defs/treasure_list/picked.jsonc").unlink()
+        with self.assertRaises(ConversionError):
+            self.compare(self.output, self.world)
+
+    def test_unclear_treasure_is_refused(self):
+        self.add_map("a")
+        for text, message in (
+            ("treasure a\narch gem\n", "no end"),
+            ("treasure a\nchance 5\narch gem\nend\n", "comes before"),
+            ("treasure a\narch gem\nlist a\nend\n", "both an item and a list"),
+            ("treasure a\narch gem\nmore\nend\n", "without an item"),
+            ("treasure a\narch gem\nnrof 1\nnrof 2\nend\n", "repeated"),
+            ("treasure a\narch gem\nend\n" * 2, "repeated"),
+            ("treasureone a\narch gem\nyes\narch gem\nend\nend\n", "picks one"),
+            ("treasure a\narch gem\nno\narch gem\nend\nno\narch gem\nend\nend\n", "second no"),
+            ("treasure a\narch gem\nchance_fix 4\nchance 5\nend\n", "both chance and"),
+            ("treasure a\narch gem\nluck 4\nend\n", "luck has no name"),
+            ("treasure a\narch gem\nnrof few\nend\n", "nrof few has no meaning"),
+            ("treasure a\narch gone\nend\n", "unknown archetype or artifact: gone"),
+            ("treasure a\nlist gone\nend\n", "unknown treasure list: gone"),
+        ):
+            with self.subTest(message=message, text=text):
+                self.add("arch/loot.trs", text)
+                with self.assertRaisesRegex(ConversionError, message):
+                    self.convert()
+
+    def test_factions_become_definitions(self):
+        self.add("maps/isle/isle.factions", FACTIONS)
+        self.fields("faction Guards", type=80)
+        self.assertEqual(
+            self.objects(self.world)[0]["fields"], {"faction": {"name": "guards"}}
+        )
+        defaults = {
+            "gains_percent": 100,
+            "kill_reputation": -25,
+            "hostile_up_to_reputation": -500,
+        }
+        self.assertEqual(
+            self.definition("faction", "town"),
+            {**defaults, "gains_percent": 5, "is_alliance": True, "enemies": ["thieves"]},
+        )
+        self.assertEqual(
+            self.definition("faction", "guards"),
+            {
+                **defaults,
+                "kill_reputation": -1000,
+                "parents": [
+                    {"faction": "town", "share_percent": 10, "shares_kills_the_same": True},
+                    {"faction": "thieves", "share_percent": 100},
+                ],
+            },
+        )
+        self.assertEqual(
+            [(item.kind, item.field, item.value) for item in self.world.left_out],
+            [("parent", "attention", "25%")],
+        )
+        for change in (
+            lambda fields: fields["parents"].reverse(),
+            lambda fields: fields["parents"].pop(),
+            lambda fields: fields["parents"][0].update(share_percent=100),
+            lambda fields: fields["parents"][0].pop("shares_kills_the_same"),
+            lambda fields: fields.pop("gains_percent"),
+            lambda fields: fields.update(kill_reputation=-25),
+            lambda fields: fields.update(enemies=["town"]),
+        ):
+            self.rewrite("faction", "guards", change)
+
+    def test_unclear_factions_are_refused(self):
+        self.add_map("a")
+        for text, message in (
+            ("faction a\n", "no end"),
+            ("modifier 5%\n", "outside a faction"),
+            ("faction a\nspill 5%\nend\n", "spill without a parent"),
+            ("faction a\nend\nfaction a\nend\n", "second faction a"),
+            ("faction a\nmodifier 5\nend\n", "modifier 5 has no meaning"),
+            ("faction a\nalliance no\nend\n", "alliance no has no meaning"),
+            ("faction a\nluck 5\nend\n", "luck has no name"),
+            ("faction a\nenemy b\nend\n", "unknown faction: b"),
+            ("faction a\nparent a\nattention 0%\nend\n", "attention 0% has no name yet"),
+        ):
+            with self.subTest(message=message):
+                self.add("maps/all.factions", text)
+                with self.assertRaisesRegex(ConversionError, message):
+                    self.convert()
+
     def check_written(self, world):
         output = self.root.parent / "world"
         write(world, output)
         count = self.compare(output, world)
-        self.assertEqual(count, sum(len(item.things) for item in self.maps.values()))
+        self.assertEqual(count, sum(len(item.things) for item in self.source.maps.values()))
         return output
 
 

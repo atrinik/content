@@ -14,7 +14,7 @@ from typing import Any, Mapping, Optional, Sequence
 from . import ConversionError
 from .compare import compare
 from .names import names
-from .source import load_maps, load_materials, load_prototypes
+from .source import load
 from .world import Builder, World, write
 
 
@@ -62,9 +62,8 @@ def _summary(world: World) -> str:
 
 
 def convert(root: Path, output: Path, tilewright: Optional[Path]) -> World:
-    maps, prototypes = load_maps(root), load_prototypes(root)
-    materials = load_materials(root, names().material_words())
-    world = Builder(maps, prototypes, materials).build()
+    source = load(root, names().material_words())
+    world = Builder(source).build()
     _prepare(output)
     report: dict[str, Any] = {
         "format": REPORT_FORMATS[0],
@@ -80,14 +79,7 @@ def convert(root: Path, output: Path, tilewright: Optional[Path]) -> World:
         json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8"
     )
     write(world, output / "world")
-    compare(
-        output / "world",
-        maps,
-        prototypes,
-        materials,
-        world.findings,
-        world.left_out,
-    )
+    compare(output / "world", source, world.findings, world.left_out)
     if tilewright:
         (output / "pack").mkdir()
         for command in (

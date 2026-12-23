@@ -18,7 +18,16 @@ from typing import Any, Iterable, Mapping, NamedTuple, Optional, Sequence
 from . import ConversionError
 from .layout import LOOP, OFFSETS, filename_coordinates
 from .names import Entry, Names, companion, companion_applies, names
-from .source import ClassicMap, Material, Prototype, Thing, Values
+from .source import (
+    ClassicMap,
+    Faction,
+    Material,
+    Prototype,
+    Source,
+    Thing,
+    TreasureList,
+    Values,
+)
 
 
 EXIT_TYPE = 66
@@ -152,9 +161,13 @@ class _Fields:
             return value == entry.get("none")
         if convert == "text":
             return found == value
-        if convert == "definition":
+        if convert in ("definition", "treasure_list", "faction"):
             return found == value.lower()
+        if convert == "percent":
+            return value == f"{found}%"
         if convert == "flag":
+            if entry.get("on") in ("yes", "true"):
+                return found is True and value == entry["on"]
             return found is (Decimal(value) == Decimal(entry.get("on", "1")))
         if convert == "rate":
             return Decimal(str(found)) / 8 == abs(Decimal(value))
@@ -174,6 +187,27 @@ class _Fields:
             everything = len(found) == len(bits) and value in ("32767", "65535")
             return everything or total == int(value)
         return Decimal(str(found)) / Decimal(entry.get("times", "1")) == Decimal(value)
+
+    def check_listed(
+        self, kind: str, classic: Mapping[str, str], found: Mapping[str, Any], where: str
+    ) -> None:
+        """Compare a treasure entry, or a part of a faction."""
+
+        expected = {}
+        for field, entry in self.table.list_entries(kind).items():
+            value = classic.get(field)
+            if value is None and entry.get("unless") not in classic:
+                value = entry.get("default")
+            elif value is not None and "unused" in entry:
+                self.left_out[kind, field, value] += 1
+                continue
+            if value is not None:
+                expected[entry["name"]] = entry, value
+        if found.keys() != expected.keys():
+            raise ConversionError(f"{where}: a {kind} has other settings: {found}")
+        for name, (entry, value) in expected.items():
+            if not self.same(entry, value, found[name]):
+                raise ConversionError(f"{where}: {value} became {name} {found[name]}")
 
     def same_object(self, thing: Thing, item: Mapping[str, Any], inside: bool) -> bool:
         """Compare everything but the place of an object on a tile."""
@@ -326,6 +360,64 @@ def _definitions(
                 raise ConversionError(f"definition {name}: {child.name} differs")
 
 
+def _definitions_of(kind: str, source: Mapping[str, Any], root: Path) -> dict[str, Any]:
+    items = [_read(path) for path in root.glob(f"defs/{kind}/*.jsonc")]
+    found = {item["id"]: item["fields"] for item in items}
+    if found.keys() != {name.lower() for name in source}:
+        raise ConversionError(f"another number of {kind} than in the source")
+    return found
+
+
+def _treasures(source: Mapping[str, TreasureList], fields: _Fields, root: Path) -> None:
+    documents = _definitions_of("treasure_list", source, root)
+
+    def check(name: str, one: bool, entries, found, style, artifacts) -> None:
+        if len(entries) != len(found):
+            raise ConversionError(f"{name}: another number of entries")
+        for entry, item in zip(entries, found):
+            classic = dict(entry.settings)
+            if not one:
+                # Classic passes both on, along the list and into its branches.
+                style = classic.get("affinity", style)
+                artifacts = classic.get("artifact_chance", artifacts)
+                if style is not None:
+                    classic["affinity"] = style
+                if artifacts is not None:
+                    classic["artifact_chance"] = artifacts
+            what = "item" if "arch" in classic else "list"
+            if classic.get("list") == "NONE":
+                del classic["list"]
+                classic["list NONE"] = "1"
+            rest = {k: v for k, v in item.items() if k not in ("then", "otherwise")}
+            kind = f"picked {what}" if one else f"tried {what}"
+            fields.check_listed(kind, classic, rest, name)
+            for branch, key in ((entry.yes, "then"), (entry.no, "otherwise")):
+                check(name, one, branch, item.get(key, ()), style, artifacts)
+
+    for name, item in source.items():
+        found = documents[name.lower()]
+        if (
+            found.keys() - {"picks_one", "entries"}
+            or found.get("picks_one", False) is not item.picks_one
+        ):
+            raise ConversionError(f"treasure list {name} differs from its source")
+        check(name, item.picks_one, item.entries, found["entries"], None, None)
+
+
+def _factions(source: Mapping[str, Faction], fields: _Fields, root: Path) -> None:
+    documents = _definitions_of("faction", source, root)
+    for name, item in source.items():
+        found = dict(documents[name.lower()])
+        parents, enemies = found.pop("parents", []), found.pop("enemies", [])
+        if len(parents) != len(item.parents) or enemies != [
+            enemy.lower() for enemy in item.enemies
+        ]:
+            raise ConversionError(f"faction {name} has other parents or enemies")
+        fields.check_listed("faction", item.settings, found, name)
+        for classic, parent in zip(item.parents, parents):
+            fields.check_listed("parent", classic, parent, name)
+
+
 def _positions(records: Mapping[str, Any]) -> None:
     """Every neighbour, written or by number, lies next to its map.
 
@@ -452,9 +544,7 @@ def _left_out(prototypes, fields: _Fields, listed) -> None:
 
 def compare(
     root: Path,
-    maps: Mapping[str, ClassicMap],
-    prototypes: Mapping[str, Prototype],
-    materials: Mapping[str, Material],
+    source: Source,
     findings: Iterable[tuple] = (),
     left_out: Mapping[tuple, Sequence[str]] = {},
 ) -> int:
@@ -465,14 +555,17 @@ def compare(
     `left_out`, by kind, field, value and reason, once for every place.
     """
 
+    maps, prototypes = source.maps, source.prototypes
     values = Values(prototypes)
     layers = _read(root / "profile/profile.jsonc")["render_layers"]
     fields = _Fields(values, names(), layers)
     fields.materials(
-        [_read(path) for path in root.glob("defs/material/*.jsonc")], materials
+        [_read(path) for path in root.glob("defs/material/*.jsonc")], source.materials
     )
     definitions = [_read(path) for path in root.glob("defs/proto/*.jsonc")]
     _definitions(prototypes, fields, {item["id"]: item["fields"] for item in definitions})
+    _treasures(source.treasures, fields, root)
+    _factions(source.factions, fields, root)
     listed = {tuple(finding[1:]) for finding in findings}
 
     records = {item["path"][1:]: item for item in _read(root / "classic-maps.json")["maps"]}

@@ -8,7 +8,7 @@ from typing import Any, Mapping, NamedTuple, Optional
 
 from . import ConversionError
 from .names import Entry, Names, companion, companion_applies
-from .source import Material, Thing, Values
+from .source import Material, Source, Thing, Values
 
 
 # Values with a place of their own, in the format or in the definition.
@@ -45,12 +45,11 @@ def material_ids(materials: Mapping[str, Material]) -> dict[str, str]:
 
 
 class Translator:
-    def __init__(
-        self, names: Names, values: Values, materials: Mapping[str, Material]
-    ):
+    def __init__(self, names: Names, values: Values, source: Source):
         self.names = names
         self.values = values
-        self.materials = material_ids(materials)
+        self.materials = material_ids(source.materials)
+        self.lists = {"treasure_list": source.treasures, "faction": source.factions}
         self._known: dict[tuple, dict[str, Any]] = {}
 
     def fields(self, thing: Thing) -> tuple[dict[str, Any], list[LeftOut]]:
@@ -66,6 +65,36 @@ class Translator:
         return self._fields(
             Thing(name, (), None, ()), tuple(source.fields.items()), base
         )
+
+    def listed(
+        self, kind: str, classic: Mapping[str, str], where: str
+    ) -> tuple[dict[str, Any], list[LeftOut]]:
+        """Translate a treasure entry, or a part of a faction."""
+
+        table = self.names.list_entries(kind)
+        result: dict[str, Any] = {}
+        left_out = []
+        for field, value in classic.items():
+            entry = table.get(field)
+            if entry is None:
+                raise ConversionError(f"{where}: {field} has no name for a {kind}")
+            if value == entry.get("refused"):
+                raise ConversionError(f"{where}: {field} {value} has no name yet")
+            if entry.get("unless") in classic:
+                raise ConversionError(f"{where}: both {field} and {entry['unless']}")
+            if "unused" in entry:
+                left_out.append(LeftOut(kind, field, value, entry["unused"]))
+                continue
+            try:
+                result[entry["name"]] = self._value(entry, value)
+            except ConversionError as error:
+                raise ConversionError(f"{where}: {error}") from None
+            except (InvalidOperation, ValueError):
+                raise ConversionError(f"{where}: {field} {value} has no meaning") from None
+        for field, entry in table.items():
+            if "default" in entry and not {field, entry.get("unless")} & classic.keys():
+                result[entry["name"]] = self._value(entry, entry["default"])
+        return result, left_out
 
     def setting(self, entry: Entry, value: str) -> Any:
         """Translate one map setting."""
@@ -162,11 +191,19 @@ class Translator:
             return value
         if convert == "integer":
             return int(value)
+        if convert == "percent":
+            if not value.endswith("%"):
+                raise ValueError(value)
+            return int(value[:-1])
         if convert == "number":
             return number(Decimal(value) * Decimal(entry.get("times", "1")))
         if convert == "rate":
             return number(abs(Decimal(value)) * RATE)
         if convert == "flag":
+            if entry.get("on") in ("yes", "true"):
+                if value != entry["on"]:
+                    raise ValueError(value)
+                return True
             on = entry.get("on", "1")
             if int(value) not in (0, int(on) or 1):
                 raise ValueError(value)
@@ -181,6 +218,10 @@ class Translator:
             return None
         if convert == "material":
             return self.materials[value]
+        if convert in self.lists:
+            if value not in self.lists[convert]:
+                raise ConversionError(f"unknown {convert.replace('_', ' ')}: {value}")
+            return value.lower()
         if convert in ("spell", "skill"):
             numbered = self.names.spells if convert == "spell" else self.names.skills
             place = int(value) - entry.get("first", 0)

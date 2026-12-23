@@ -1,0 +1,114 @@
+"""Command line: convert, compare and check the world."""
+
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+from typing import Any, Mapping, Optional, Sequence
+
+from . import ConversionError
+from .compare import compare
+from .source import load_maps, load_prototypes
+from .world import Builder, World, write
+
+
+REPORT = "report.json"
+REPORT_FORMAT = "atrinik.world-conversion/1"
+
+
+def _prepare(output: Path) -> None:
+    """Replace an earlier conversion, and refuse to touch anything else."""
+
+    if output.exists() and any(output.iterdir()):
+        try:
+            report = json.loads((output / REPORT).read_text(encoding="utf-8"))
+            known = report["format"] == REPORT_FORMAT
+        except (OSError, ValueError, KeyError, TypeError):
+            known = False
+        if not known:
+            raise ConversionError(f"{output} is not empty and not a conversion")
+        for name in ("world", "pack"):
+            if (output / name).exists():
+                shutil.rmtree(output / name)
+        (output / REPORT).unlink()
+    output.mkdir(parents=True, exist_ok=True)
+
+
+def _summary(world: World) -> str:
+    def table(title: str, rows: Mapping[str, int]) -> list[str]:
+        lines = [f"| {title} | Count |", "|---|---:|"]
+        return [*lines, *(f"| {name} | {count:,} |" for name, count in rows.items()), ""]
+
+    findings = Counter(finding.kind for finding in world.findings)
+    return "\n".join(
+        [
+            "## World conversion",
+            "",
+            *table("Converted", world.counts),
+            *table("Exits", world.exits),
+            *table("To check by hand", dict(findings.most_common())),
+        ]
+    )
+
+
+def convert(root: Path, output: Path, tilewright: Optional[Path]) -> World:
+    maps, prototypes = load_maps(root), load_prototypes(root)
+    world = Builder(maps, prototypes).build()
+    _prepare(output)
+    report: dict[str, Any] = {
+        "format": REPORT_FORMAT,
+        "counts": world.counts,
+        "exits": world.exits,
+        "findings": [finding._asdict() for finding in world.findings],
+    }
+    (output / REPORT).write_text(
+        json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    write(world, output / "world")
+    compare(output / "world", maps, prototypes, world.findings)
+    if tilewright:
+        (output / "pack").mkdir()
+        for command in (
+            ["validate", output / "world"],
+            ["compile", output / "world", output / "pack"],
+        ):
+            subprocess.run([tilewright, *command], check=True)
+    return world
+
+
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    parser = argparse.ArgumentParser(prog="python3 -m tools.world_conversion")
+    parser.add_argument("--root", type=Path, default=Path("."))
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument(
+        "--tilewright", type=Path, help="Tilewright tool that checks and packs the world"
+    )
+    parser.add_argument("--summary", type=Path, help="append the summary to this file")
+    arguments = parser.parse_args(argv)
+    try:
+        world = convert(
+            arguments.root.resolve(strict=True),
+            arguments.output.resolve(),
+            arguments.tilewright and arguments.tilewright.resolve(strict=True),
+        )
+    except ConversionError as error:
+        print(f"world conversion: {error}", file=sys.stderr)
+        return 1
+    except subprocess.CalledProcessError as error:
+        print(f"world conversion: Tilewright refused it: {error}", file=sys.stderr)
+        return 1
+    summary = _summary(world)
+    print(summary)
+    if arguments.summary:
+        with arguments.summary.open("a", encoding="utf-8") as stream:
+            stream.write(summary + "\n")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

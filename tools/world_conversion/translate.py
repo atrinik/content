@@ -7,7 +7,7 @@ import re
 from typing import Any, Mapping, NamedTuple, Optional
 
 from . import ConversionError
-from .names import Entry, Names, random_start
+from .names import Entry, Names, companion, companion_applies
 from .source import Material, Thing, Values
 
 
@@ -142,8 +142,9 @@ class Translator:
                 ) from None
             if found is not None:
                 put(entry["name"], found)
-            if entry["convert"] == "rate" and settled.startswith("-"):
-                put(random_start(entry["name"]), True)
+            other = companion(entry)
+            if other and companion_applies(entry, value):
+                put(other, True)
         return result
 
     def _entry(self, thing: Thing, field: str) -> Entry:

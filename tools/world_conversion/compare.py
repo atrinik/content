@@ -17,7 +17,7 @@ from typing import Any, Iterable, Mapping, NamedTuple, Optional, Sequence
 
 from . import ConversionError
 from .layout import LOOP, OFFSETS, filename_coordinates
-from .names import Entry, Names, names, random_start
+from .names import Entry, Names, companion, companion_applies, names
 from .source import ClassicMap, Material, Prototype, Thing, Values
 
 
@@ -117,12 +117,13 @@ class _Fields:
             settled = self.table.settled(entry, value, classic.get)
             if settled is None:
                 continue
-            value = settled
+            authored, value = value, settled
             good = self.same(entry, value, found.get(name))
-            if entry["convert"] == "rate":
-                negative = value.startswith("-")
-                explained.add(random_start(name))
-                good = good and found.get(random_start(name), False) == negative
+            other = companion(entry)
+            if other:
+                explained.add(other)
+                applies = companion_applies(entry, authored)
+                good = good and found.get(other, False) == applies
             if not good:
                 raise ConversionError(
                     f"{thing.name}: {field} {value} became {name} {found.get(name)}"

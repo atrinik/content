@@ -26,11 +26,22 @@ SIMPLE = {
 }
 
 
-def random_start(name: str) -> str:
-    """The setting next to a rate that Classic writes as a minus sign."""
+def companion(entry: Entry) -> Optional[str]:
+    """The setting that holds what else Classic's value says.
 
-    group, dot, _ = name.rpartition(".")
+    For a rate that is its minus sign, and `also` names it for other fields.
+    """
+
+    if entry.get("convert") != "rate":
+        return entry.get("also")
+    group, dot, _ = entry["name"].rpartition(".")
     return group + dot + RANDOM_START
+
+
+def companion_applies(entry: Entry, value: str) -> bool:
+    if entry["convert"] == "rate":
+        return value.startswith("-")
+    return value == entry["same"][0]
 
 
 class Names:
@@ -96,8 +107,9 @@ class Names:
                 if "name" in entry:
                     kinds = set(entry.get("kinds", self.kinds.values()))
                     self._usable[entry["name"]] |= kinds
-                    if entry["convert"] == "rate":
-                        self._usable[random_start(entry["name"])] |= kinds
+                    other = companion(entry)
+                    if other:
+                        self._usable[other] |= kinds
         return kind in self._usable[name]
 
     @staticmethod
@@ -132,8 +144,9 @@ class Names:
             if "name" not in entry:
                 continue
             self._add(fields, entry["name"], self._type(entry))
-            if entry["convert"] == "rate":
-                self._add(fields, random_start(entry["name"]), {"type": "boolean"})
+            other = companion(entry)
+            if other:
+                self._add(fields, other, {"type": "boolean"})
         return fields
 
     def zone_schema(self) -> dict[str, Any]:
@@ -202,6 +215,8 @@ def _changed(entry: Entry) -> str:
         return f"times {entry['times']}"
     if entry.get("on") == "0":
         return "reversed"
+    if "also" in entry:
+        return f"{entry['same'][0]} sets `{entry['also']}`"
     return f"{entry['on']} is yes" if "on" in entry else ""
 
 
@@ -254,6 +269,10 @@ def document(table: Names) -> str:
         [
             f"Next to a number that was changed \"times 8\", `{RANDOM_START}` says that the",
             "first action comes at a random moment. Classic writes that as a minus sign.",
+            "",
+            "`ability.never_supports_enemies` comes from an ability without a long range",
+            "spell. Its short range spell is used at any distance, but never on an enemy if",
+            "it is a friendly one, such as healing.",
             "",
         ]
     )

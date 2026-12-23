@@ -24,7 +24,7 @@ otherwise. [World conversion](WORLD_CONVERSION.md) explains the rest.
 | `actions_per_second` | number | `speed` | times 8 | exit | How often it takes along whatever stands on it. 0: only when walked on, applied or triggered |
 | `actions_per_second` | number | `speed` | times 8 | misc | Counts down actions_until_gone and runs timed scripts 0: never |
 | `actions_until_gone` | whole number | `food` |  | remains |  |
-| `actions_until_gone` | whole number | `food` |  | container with `sub_type` 1 | How long a corpse lasts |
+| `actions_until_gone` | whole number | `food` |  | container with `sub_type` 1 | How long a corpse lasts, up to the limits for fresh, searched and empty corpses |
 | `actions_until_gone` | whole number | `food` |  | misc | Counts down once per action; needs expires |
 | `allows_building` | yes or no | `is_buildable` |  | all |  |
 | `animation` | text | `animation` |  | all | "NONE" means no animation |
@@ -51,7 +51,7 @@ otherwise. [World conversion](WORLD_CONVERSION.md) explains the rest.
 | `cannot_be_picked_up` | yes or no | `no_pick` |  | all |  |
 | `category` | text | `race` |  | key, money, pearl, gem, jewel, nugget, misc | A container whose container.only_holds is this word accepts it |
 | `changes_when_expired` | yes or no | `changing` |  | misc | Turns into becomes, but only if its animation is at the first picture at that moment; otherwise expires applies |
-| `condition_percent` | whole number | `item_condition` |  | rod, potion, food, book, building_material, ammunition, armor, key, shield, helmet, money, remains, amulet, skill_item, drink, pearl, gem, ring, flesh, inorganic, lamp, lamp_fuel, spell_book, organic, cloak, boots, gloves, bracers, wand, scroll, jewel, nugget, container, compass, mana_crystal | Scales the protections and attacks a worn item gives, and weapon damage; on other items it is only shown |
+| `condition_percent` | whole number | `item_condition` |  | rod, potion, food, book, building_material, ammunition, armor, key, shield, helmet, money, remains, amulet, skill_item, drink, pearl, gem, ring, flesh, inorganic, lamp, lamp_fuel, spell_book, organic, cloak, boots, gloves, bracers, wand, scroll, jewel, nugget, container, compass, mana_crystal | Scales the attacks and positive protections a worn item gives, and weapon damage; on other items it is only shown |
 | `condition_percent` | whole number | `item_condition` |  | misc | Only shown |
 | `connection` | whole number | `connected` |  | spawn_point | Each signal is one more try |
 | `connection` | whole number | `connected` |  | duplicator, pedestal, creator, detector, wall_caster, inventory_check, exit, gate, button, lever, sign | Things with the same number work together |
@@ -89,8 +89,8 @@ otherwise. [World conversion](WORLD_CONVERSION.md) explains the rest.
 | `inventory_picture` | text | `inv_face` |  | scroll | Shown instead of the image once identified |
 | `is_animated` | yes or no | `is_animated` |  | all |  |
 | `is_applied` | yes or no | `applied` |  | misc |  |
-| `is_cursed` | yes or no | `cursed` |  | ammunition, weapon, armor, shield, helmet, amulet, ring, cloak, boots | Turns the good effects of food and potions bad |
-| `is_damned` | yes or no | `damned` |  | rod, armor, shield, helmet, amulet, ring | A stronger curse |
+| `is_cursed` | yes or no | `cursed` |  | ammunition, weapon, armor, shield, helmet, amulet, ring, cloak, boots | Once applied it cannot be taken off until the curse is removed, and it is worth nothing in a shop. Food with it harms |
+| `is_damned` | yes or no | `damned` |  | rod, armor, shield, helmet, amulet, ring | Like is_cursed, but only removing damnation lifts it |
 | `is_drawn_double` | yes or no | `draw_double` |  | all | Drawn twice, one above the other, to look taller |
 | `is_drawn_double` | yes or no | `draw_double_always` |  | all | Classic has two settings with the same effect |
 | `is_evil` | yes or no | `is_evil` |  | all |  |
@@ -196,7 +196,7 @@ otherwise. [World conversion](WORLD_CONVERSION.md) explains the rest.
 | Field | Value | Classic | Changed | Kinds | Notes |
 |---|---|---|---|---|---|
 | `ability.extra_cast_delay_actions` | whole number | `last_grace` |  | ability | Added after this spell; counted in the monster's own actions, not in time |
-| `ability.long_range_spell` | spell definition | `hp` |  | ability | Used when the enemy is more than 6 tiles away |
+| `ability.long_range_spell` | spell definition | `hp` | -1 sets `ability.never_supports_enemies` | ability | Used when the enemy is more than 6 tiles away |
 | `ability.short_range_spell` | spell definition | `sp` |  | ability | Must be set, or the whole ability is never used, not even its long range spell |
 | `ability.weight` | whole number | `maxsp` |  | ability | How often it is picked compared with the monster's other abilities; only 20 in total count. 0: same as 1 |
 | `ability.works_where_magic_is_blocked` | yes or no | `is_magical` |  | ability | It does not add magic damage |
@@ -273,7 +273,7 @@ otherwise. [World conversion](WORLD_CONVERSION.md) explains the rest.
 | `bonus.sees_invisible` | yes or no | `see_invisible` |  | food |  |
 | `bonus.sees_through_walls` | yes or no | `xrays` |  | helmet | Sees through walls up to 3 tiles away |
 | `bonus.speed` | whole number | `exp` |  | armor, drink, ring, boots | Points, not actions per second; positive ones also raise the speed limit |
-| `bonus.speed` | whole number | `exp` |  | lasting_effect | An amount, not a rate. Negative: speed is divided by 1 + this, so -1 halves it. Positive adds a fixed step |
+| `bonus.speed` | whole number | `exp` |  | lasting_effect | An amount, not a rate. Negative: speed is divided by 1 plus its size, so -1 halves it. Positive adds a fixed step |
 | `bonus.strength` | whole number | `str` |  | potion, food, weapon, armor, shield, helmet, pants, drink, ring, cloak, gloves, bracers, girdle, disease |  |
 | `bonus.sustenance` | whole number | `food` |  | amulet, ring, cloak | Shown to players, but hunger is off, so it has no effect |
 
@@ -298,10 +298,10 @@ otherwise. [World conversion](WORLD_CONVERSION.md) explains the rest.
 | `casts.charges_per_second` | number | `speed` | times 8 | rod | How fast used charges come back |
 | `casts.effect_seconds` | number | `food` | times 62.5 | potion | Always at least 62.5, and three times as long when cursed. Only for potions without a spell |
 | `casts.is_thrown` | yes or no | `is_thrown` |  | potion | It cannot be thrown |
-| `casts.max_charges` | whole number | `maxhp` |  | rod | Generating the item picks a random number from 0 to this. 0: unlimited |
+| `casts.max_charges` | whole number | `maxhp` |  | rod | Generating the item adds a random number from 0 to this on top. 0: unlimited |
 | `casts.potion_kind` | one of: potion, balm, dust | `sub_type` |  | potion |  |
 | `casts.range` | whole number | `last_sp` |  | potion | Only shown as "range+7"; potions and dust can no longer be thrown |
-| `casts.spell` | spell definition | `sp` |  | rod, potion, spell_book, wand, scroll | Missing: a random spell is picked when the item is generated |
+| `casts.spell` | spell definition | `sp` |  | rod, potion, spell_book, wand, scroll | Missing: balm and dust get a random spell when generated; a plain potion gets an effect instead |
 | `casts.spell` | definition | `spell_id` |  | rod, potion, scroll | Missing: a random spell is picked when the item is generated |
 | `casts.use_delay_seconds` | number | `last_grace` | times 0.125 | rod, wand |  |
 
@@ -314,6 +314,7 @@ otherwise. [World conversion](WORLD_CONVERSION.md) explains the rest.
 | `container.max_weight_kg` | number | `container` | times 0.001 | container | 0: unlimited |
 | `container.only_holds` | text | `race` |  | container | On a corpse: the race it is for instead |
 | `container.only_holds_kind` | a kind | `food` |  | container | Holds only this kind of object. Only with container.only_holds |
+| `container.treasure_level` | whole number | `level` |  | container | Level of random treasure inside it that has no level of its own. 0: that of whatever holds this, or the difficulty of the map |
 | `container.weight_factor` | number | `weapon_speed` |  | container | 0.85 means the contents weigh 85% of normal |
 
 ## Group `creator`
@@ -435,7 +436,7 @@ otherwise. [World conversion](WORLD_CONVERSION.md) explains the rest.
 |---|---|---|---|---|---|
 | `food.health_restored` | whole number | `hp` |  | food, drink | Takes health instead when cursed |
 | `food.mana_restored` | whole number | `sp` |  | food, drink | Takes mana instead when cursed |
-| `food.nutrition` | whole number | `food` |  | food, drink, flesh | Eating heals 1 health per 50; hunger is off, so it does nothing else |
+| `food.nutrition` | whole number | `food` |  | food, drink, flesh | Heals 1 health per 50, but only counts what fits below a fullness of 999. Hunger is off, so fullness never drops by itself |
 
 ## Group `gate`
 
@@ -481,7 +482,6 @@ otherwise. [World conversion](WORLD_CONVERSION.md) explains the rest.
 
 | Field | Value | Classic | Changed | Kinds | Notes |
 |---|---|---|---|---|---|
-| `map_area.darkness` | whole number | `item_power` |  | map_area | 0 dark to 7 bright. -1: no change; -2: outdoor light |
 | `map_area.extends_east` | whole number | `hp` |  | map_area | Tiles beyond its own |
 | `map_area.extends_south` | whole number | `sp` |  | map_area | Tiles beyond its own |
 | `map_area.map_name` | text | `race` |  | map_area |  |
@@ -524,7 +524,7 @@ otherwise. [World conversion](WORLD_CONVERSION.md) explains the rest.
 
 | Field | Value | Classic | Changed | Kinds | Notes |
 |---|---|---|---|---|---|
-| `monster.ability_chance_one_in` | whole number | `dex` |  | monster, spawned_monster | With an enemy, a 1 in N chance per action to try a spell or its bow. 0: never. Also changes the hit bonus of its arrows |
+| `monster.ability_chance_one_in` | whole number | `dex` |  | monster, spawned_monster | A 1 in N chance per action to try a spell or its bow when it has an enemy, or a friend to cast on. The bow needs another 1 in 4. 0: never. Also changes the hit bonus of its arrows |
 | `monster.always_leaves_corpse` | yes or no | `corpse_forced` |  | spawned_monster | Also when Classic would leave none, such as when no player killed it |
 | `monster.attacks_only_when_provoked` | yes or no | `unaggressive` |  | monster, spawned_monster |  |
 | `monster.attacks_only_when_provoked` | yes or no | `unaggressive` |  | god | Only visible in a random bestiary, which lists gods among the creatures |
@@ -549,7 +549,7 @@ otherwise. [World conversion](WORLD_CONVERSION.md) explains the rest.
 | `monster.is_friendly` | yes or no | `friendly` |  | spawned_monster | Only skips the growl when it starts to fight and shows (friendly) when examined. Who it attacks depends on its faction |
 | `monster.leaves_corpse` | yes or no | `corpse` |  | monster, spawned_monster | The corpse type comes from its race |
 | `monster.mana_regeneration_per_second` | number | `pow` | times 0.5 | monster, spawned_monster | 0: never regains mana |
-| `monster.movement_pattern` | one of: none, small_circle, large_circle, pace_horizontally, pace_horizontally_long, straight_until_blocked, random, pace_vertically, pace_vertically_long, waypoints | `movement_type` |  | spawned_monster | How it moves while it has no enemy; stands_still overrides it |
+| `monster.movement_pattern` | one of: none, small_circle, large_circle, pace_horizontally, pace_horizontally_long, straight_until_blocked, random, pace_vertically, pace_vertically_long, waypoints | `movement_type` |  | spawned_monster | How it moves while it has no enemy; stands_still overrides it. straight_until_blocked only ever goes north |
 | `monster.never_attacks` | yes or no | `no_attack` |  | spawned_monster |  |
 | `monster.sight_range` | whole number | `item_power` |  | monster, spawned_monster | Tiles at which it notices enemies; 3 more once fighting, half when asleep or blind, at most 35 |
 | `monster.stands_still` | yes or no | `stand_still` |  | spawned_monster | It still attacks enemies within reach |
@@ -692,7 +692,7 @@ otherwise. [World conversion](WORLD_CONVERSION.md) explains the rest.
 | `spawn.alert_group` | text | `title` |  | spawn_point | When one monster of the group finds an enemy, the whole group on the map attacks it |
 | `spawn.chance_one_in` | whole number | `last_grace` |  | spawn_point | Chance per try. 0: always |
 | `spawn.first_try_is_certain` | yes or no | `last_sp` | -1 is yes | spawn_point | Ignores spawn.chance_one_in until the first monster appears |
-| `spawn.hours` | text | `spawn_time` |  | spawned_monster | "H:MM - H:MM" in game time, may run past midnight. Outside these hours the monster is removed |
+| `spawn.hours` | text | `spawn_time` |  | spawned_monster | "H:MM - H:MM" in game time with the last minute included, may run past midnight. Outside these hours the spawn point removes the monster at its next successful try |
 | `spawn.level_color` | one of: none, green, blue, yellow, orange, red, purple | `item_condition` |  | spawned_monster | Gives a random level that has this color for the map's difficulty, but never below level. none: exactly level |
 | `spawn.link_object` | definition | `other_arch` |  | spawn_point | Hidden object put in the monster to tie it to its spawn point; always spawn_info |
 | `spawn.tries_per_second` | number | `speed` | times 8 | spawn_point | 0: only when its connection is triggered |
@@ -730,10 +730,10 @@ otherwise. [World conversion](WORLD_CONVERSION.md) explains the rest.
 
 | Field | Value | Classic | Changed | Kinds | Notes |
 |---|---|---|---|---|---|
-| `treasure.chest_level` | whole number | `level` |  | treasure | Level of the treasure in a chest that is opened by hand. 0: difficulty of the map |
+| `treasure.chest_level` | whole number | `level` |  | treasure | Level of the treasure. 0: that of whatever holds it, or the difficulty of the map |
 | `treasure.list` | text | `randomitems` |  | treasure | A treasure list |
 | `treasure.opens_on_load` | yes or no | `auto_apply` |  | treasure | Turns into its treasure as soon as the map loads |
-| `treasure.quality_level` | whole number | `exp` |  | treasure | Only with treasure.opens_on_load. 0: difficulty of the area |
+| `treasure.quality_level` | whole number | `exp` |  | treasure | Only with treasure.opens_on_load. 0: its level, that of whatever holds it, or the difficulty of the map |
 
 ## Group `wall_caster`
 
@@ -782,6 +782,10 @@ otherwise. [World conversion](WORLD_CONVERSION.md) explains the rest.
 Next to a number that was changed "times 8", `starts_at_random_moment` says that the
 first action comes at a random moment. Classic writes that as a minus sign.
 
+`ability.never_supports_enemies` comes from an ability without a long range
+spell. Its short range spell is used at any distance, but never on an enemy if
+it is a friendly one, such as healing.
+
 ## Zone settings
 
 | Setting | Value | Classic | Changed | Notes |
@@ -795,7 +799,7 @@ first action comes at a random moment. Classic writes that as a minus sign.
 | `forbids_harmful_magic` | yes or no | `no_harm` |  |  |
 | `forbids_summoning` | yes or no | `no_summon` |  |  |
 | `forbids_magic` | yes or no | `no_magic` |  |  |
-| `is_never_saved` | yes or no | `no_save` |  | It starts afresh whenever it is unloaded |
+| `is_never_saved` | yes or no | `no_save` |  | Only for maps each player has a copy of: the copy starts afresh each time |
 | `allows_player_combat` | yes or no | `pvp` |  |  |
 | `shows_height_differences` | yes or no | `height_diff` |  |  |
 | `login_at_entrance` | yes or no | `fixed_login` |  | Players who log in here start at its entrance |
@@ -842,6 +846,7 @@ first action comes at a random moment. Classic writes that as a minus sign.
 | `is_magical` | map_area | no code reads the balcony mark since the server stopped drawing several levels |
 | `is_thrown` | misc | it cannot be thrown |
 | `item_power` | god | a god is never placed in the world; the code only looks up its name and definition |
+| `item_power` | map_area | only maps without a sky model use it, and every map has one |
 | `last_eat` | disease | copied to the symptom, but nothing reads it there |
 | `last_grace` | potion | potions and dust can no longer be thrown |
 | `last_grace` | bow | a bow's delay is its sp plus the ammunition's last_grace |
@@ -851,7 +856,6 @@ first action comes at a random moment. Classic writes that as a minus sign.
 | `last_heal` | spawn_point | nothing reads it; the monster always appears on or right next to the spawn point |
 | `last_sp` | lightning | replaced from the spell table and the caster's level when the spell is cast |
 | `last_sp` | misc | only a lamp can be lit |
-| `level` | container | no code reads the level of a container |
 | `level` | god | a god is never placed in the world; the code only looks up its name and definition |
 | `level` | spell_bullet, lightning | replaced from the spell table and the caster's level when the spell is cast |
 | `level` | poisoning | always set again when a creature is poisoned |
@@ -870,7 +874,7 @@ first action comes at a random moment. Classic writes that as a minus sign.
 | `sp` | misc | only spell items hold a spell |
 | `speed` | symptom | always replaced by the speed of the disease |
 | `speed` | event | an event object does nothing by itself; it only waits for its trigger |
-| `speed` | marker | a marker does nothing on its own, only when walked on or triggered |
+| `speed` | marker | a marker does nothing on its own, only when something moves onto it |
 | `speed` | floor | a floor does nothing on its own |
 | `speed` | spinner | a spinner only turns things that move onto it |
 | `speed_left` | poisoning | always set again when a creature is poisoned |

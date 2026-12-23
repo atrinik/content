@@ -587,8 +587,14 @@ class WorldConversionTests(unittest.TestCase):
         with self.assertRaisesRegex(ConversionError, "cannot be unset"):
             self.fields("dam -1", type=62, dam=1)
         # Without a long range spell, the short range one serves both.
-        ability = self.fields(type=110, hp=-1, sp=1)[1]["ability"]
-        self.assertEqual(set(ability.values()), {"spell_icestorm"})
+        self.assertEqual(
+            self.fields(type=110, hp=-1, sp=1)[1]["ability"],
+            {
+                "short_range_spell": "spell_icestorm",
+                "long_range_spell": "spell_icestorm",
+                "never_supports_enemies": True,
+            },
+        )
 
     def test_the_comparison_notices_a_missing_first_spell(self):
         self.fields(type=62)

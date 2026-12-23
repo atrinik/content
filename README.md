@@ -40,6 +40,10 @@ The result contains collected files under `lib/`, compiled map interfaces and
 authored maps under `maps/`, attribution files under `attribution/`, and
 `manifest.json` with the SHA-256 of every packaged file.
 
+The maps will move to the Tilewright world format once. Until that switch,
+`tools/world_conversion` converts them for trial and review; see
+[`docs/WORLD_CONVERSION.md`](docs/WORLD_CONVERSION.md).
+
 The typed content catalog defines stable identities and validates authored
 cross-references before collection. See
 [`docs/CONTENT_IDENTITIES.md`](docs/CONTENT_IDENTITIES.md) for its commands,

@@ -73,6 +73,12 @@
   (`--exclude`), whose hash-pinned test maps are minimal on purpose. Fix new
   findings in the content (or the checker, for a false positive) rather than
   suppressing them.
+- `tools/world_conversion` converts every map and definition into a Tilewright
+  world until the one-time switch described in `docs/WORLD_CONVERSION.md`. The
+  `World conversion` CI job runs it with the Tilewright release pinned in
+  `check.yml`. A map that no longer converts fails the job: fix the map, or
+  teach the converter about it, and never drop content to make it pass. The
+  authored files stay the source; do not commit converted output.
 - Implementing agents must read the latest dependency review job summary for the
   current PR head even when a bot comment exists; comments may be stale. Fix
   actionable introduced findings or record explicit maintainer acceptance of

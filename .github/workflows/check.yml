@@ -80,6 +80,37 @@ jobs:
           --exclude celestial-fixtures
           --fail-on-findings
 
+  world-conversion:
+    name: World conversion
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      TILEWRIGHT_VERSION: 0.40.0
+      TILEWRIGHT_SHA256: 88df6f9d7c1298b73eddfc47fb9a5459918b20a2370aa7f27a5e83ef9e4beafa
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: Install the pinned Tilewright tool
+        run: |
+          mkdir -p build/tilewright
+          curl --fail --silent --show-error --location --retry 3 \
+            --output build/tilewright.tar.gz \
+            "https://github.com/seraphinastudios/tilewright-world/releases/download/v${TILEWRIGHT_VERSION}/tilewright-${TILEWRIGHT_VERSION}-linux-amd64.tar.gz"
+          echo "${TILEWRIGHT_SHA256}  build/tilewright.tar.gz" | sha256sum --check
+          tar --extract --gzip --file build/tilewright.tar.gz --directory build/tilewright
+          echo "TILEWRIGHT=$(find "${PWD}/build/tilewright" -type f -name tilewright)" >> "${GITHUB_ENV}"
+
+      - name: Convert, compare, check and pack the world
+        run: >-
+          python3 -m tools.world_conversion --output build/world
+          --tilewright "${TILEWRIGHT}" --summary "${GITHUB_STEP_SUMMARY}"
+
   release-safety:
     name: Release safety
     runs-on: ubuntu-24.04

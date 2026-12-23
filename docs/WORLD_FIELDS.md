@@ -837,12 +837,12 @@ A faction holds its `parents` as a list, the main one first.
 | picked item, picked list | `minimum_level` | whole number | `difficulty` |  | Level of the monster, chest or map. If an entry is picked below it, Classic picks again, and gives nothing after 11 picks |
 | tried item, picked item | `count_up_to` | whole number | `nrof` |  | A random number from 1 to this. Not for an item that is a stack already |
 | picked item | `magic_bonus_up_to` | whole number | `magic` |  | Limit of the random magic bonus; higher levels make a high one likelier. Half of it in shops. 1 in 20 comes out negative, which has no limit and curses the item |
-| tried item | `magic_bonus` | whole number | `magic_fix` |  | Always this bonus |
+| tried item | `magic_bonus` | whole number | `magic_fix` |  | Always this bonus. A negative one also curses the item |
 | tried item, tried list, picked item | `artifact_chance_percent` | whole number | `artifact_chance` |  | Of becoming an artifact, on top of the 1 in 20 of every item that is not magical by its definition. 0: never. Food, potions, scrolls and spell books have rules of their own |
 | tried item, tried list | `treasure_style` | text | `affinity` |  | Rules out artifacts of another style. Those without a style stay possible |
 | tried item | `name` | text | `name` |  | Replaces the item's name, unless it becomes an artifact |
 | picked item | `extra_quality_up_to` | whole number | `quality_range` |  | Percent added at random to the quality its material gives, up to 100 in all |
-| tried item, tried list, picked item | `quality_percent` | whole number | `material_quality` |  | The item gets a variant of its material with this quality, or the first one listed within quality_spread. If there is none, it gets the first variant, with exactly this quality |
+| tried item, tried list, picked item | `quality_percent` | whole number | `material_quality` |  | The item gets a variant of its material with this quality. With quality_spread a number is rolled from here up, and it gets the variant with that quality, or else the first one listed in between. If there is none, it gets the first variant, with exactly this quality |
 | tried item, tried list, picked item | `quality_spread` | whole number | `material_range` |  | Up to this much is added to quality_percent at random |
 
 ## Factions
@@ -853,7 +853,7 @@ A faction holds its `parents` as a list, the main one first.
 | faction | `kill_reputation` | number | `penalty` | missing becomes -25 | Added to the reputation of a player who kills a member, also in self-defence. Not if a conversation made it attack, or it helped one that a conversation made attack |
 | faction | `hostile_up_to_reputation` | number | `threshold` | missing becomes -500 | Members attack a player with this reputation or less. The same size on the positive side makes a player a friend, unless a parent is hostile |
 | faction | `is_alliance` | yes or no | `alliance` |  | The factions below it, by their first parent, defend each other and share a bounty |
-| enemy | `enemies` | faction | `enemy` |  | Creatures of a faction listed here are attacked. A player who is a friend of one loses, for this check only, the size of hostile_up_to_reputation plus 1 |
+| enemy | `enemies` | faction | `enemy` |  | Creatures of a faction listed here and members of this one attack each other. A player who is a friend of one loses, for this check only, the size of hostile_up_to_reputation plus 1 |
 | parent | `faction` | faction | `parent` |  | Members are also hostile to whoever the parent is hostile to |
 | parent | `share_percent` | whole number | `spill` | missing becomes 100 | How much of a change is passed up to this parent, whose gains_percent then applies. A kill is passed up as if this were 100 |
 | parent | `shares_kills_the_same` | yes or no | `spill_force` |  | share_percent counts for kills as well |

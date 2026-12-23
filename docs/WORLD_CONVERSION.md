@@ -101,9 +101,9 @@ its material.
 ## Factions
 
 Reputation with a faction is passed up to its `parents`, the first of which is the
-main one. Settings of the link to a parent are in the parent's entry. Members attack
-creatures of the factions in `enemies`, and think less of a player who is a friend of
-one. Unlike Classic's
+main one. Settings of the link to a parent are in the parent's entry. Members and
+creatures of the factions in `enemies` attack each other, and members think less of a
+player who is a friend of one. Unlike Classic's
 files, every faction writes down its numbers, also where they are the usual ones.
 
 ## The loop

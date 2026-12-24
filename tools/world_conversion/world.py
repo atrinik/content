@@ -201,8 +201,8 @@ class Builder:
         documents[f"defs/level_table/{LEVELS}.jsonc"] = _document(
             "level_table", LEVELS, rules().level_table()
         )
-        items = self._items(documents)
         talks = self._talks()
+        items = self._items()
         for kind, found in (
             ("dialogue", talks.definitions),
             ("quest", talks.quest_definitions),
@@ -256,7 +256,19 @@ class Builder:
         known = self.without_group.setdefault(kind, {"definitions": [], "places": []})
         known[places].append(where)
 
-    def _items(self, documents: Mapping[str, Any]) -> Items:
+    def _note_group(self, thing: Thing, fields: Mapping[str, Any], where: str) -> None:
+        if "group" in fields:
+            self.other_groups[identifier(thing.name), fields["group"]].append(where)
+        self._without_group(thing, "places", f"{where} {thing.name}")
+
+    def _told(self, thing: Thing) -> dict[str, Any]:
+        """Return the fields of something that a talk gives or asks for."""
+
+        fields = self.translator.fields(thing)[0]
+        self._note_group(thing, fields, "in a talk:")
+        return fields
+
+    def _items(self) -> Items:
         groups: dict[str, list[str]] = {name: [] for name in rules().groups}
         bags, not_bags = {}, {}
         for name in sorted(self.classic_names):
@@ -310,7 +322,7 @@ class Builder:
             source.speakers,
             source.quests,
             self.values,
-            lambda thing: self.translator.fields(thing)[0],
+            self._told,
             Places(
                 find,
                 self.exits.is_solid,
@@ -446,9 +458,7 @@ class Builder:
                 result[field] = value
         fields, left_out = self.translator.fields(thing)
         self._leave_out(left_out, f"{where} {thing.name}")
-        if "group" in fields:
-            self.other_groups[result["proto"], fields["group"]].append(where)
-        self._without_group(thing, "places", f"{where} {thing.name}")
+        self._note_group(thing, fields, where)
         self._link_talk(fields, owner)
         if fields:
             result["fields"] = fields

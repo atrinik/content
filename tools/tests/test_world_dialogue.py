@@ -287,6 +287,8 @@ class WorldDialogueTests(unittest.TestCase):
                 thing("stick", name="Mel's stick", no_drop=1, value=5),
             ],
         )
+        without = {item["kind"]: item["places"] for item in self.world.items.without_group}
+        self.assertIn("in a talk: stick", without["money"])
         plane = steps[6].pop("plane")
         self.assertIn(f"planes/{plane}/plane.jsonc", self.world.documents)
         self.assertEqual(

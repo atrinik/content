@@ -66,40 +66,57 @@ the row is 7, 9, 10, 11, 12, 14. A creature of level 8 is green, one of level 13
 
 **The level of a creature that appears.** `spawn.level_color` names a color. Take the row of
 the zone's `difficulty`. The level is random, from the number of that color to one below
-the number of the next color. For `purple` it is the number or one more. Then it is at most
-115, and at least the `level` of the creature. With `none` it is exactly `level`.
+the number of the next color. For `purple` it is the number or one more. Before the choice,
+both ends are lowered to at most 115, and then raised to at least the `level` of the creature
+and at least 1. With `none` it is exactly `level`.
 
 ## Spells
 
 The group `spell` of each spell definition. *L* is the level of the caster in the skill for
-spells, or the level of the wand, rod, scroll or potion. Divisions round down.
+spells, or the level of the wand, rod, scroll or potion. Growth by levels rounds down.
 
 | Field | Meaning |
 |---|---|
 | `mana`, `mana_growth_levels` | It costs `mana` × (1 + L / `mana_growth_levels`), rounded down at the end. Without the second, always `mana` |
-| `cast_seconds` | Time until the next action |
+| `cast_seconds` | Time until the next action, if it is cast with mana. Wands and rods have a `casts.use_delay_seconds` of their own |
 | `aim` | `nothing`: the caster, or what is around. `line`: a direction. `player`: the caster or a player. `enemy`: a target |
 | `tiles`, `tiles_growth_levels` | How far it reaches: `tiles` + L / `tiles_growth_levels`, at least 1 |
 | `blast_tiles` | It bursts where it hits, so many tiles around |
-| `damage` | Up to `damage` × (0.75 + 0.25 × L), times a random factor from 0.8 to 1 |
-| `heals_least`, `heals_most`, `heals_per_level` | Heals a random amount between the first two, plus the third × L |
+| `damage` | Up to `damage` × (0.75 + 0.25 × L), times a random factor from 0.8 to 1. This is for **each hit**: a `spell_cone`, and what a burst leaves, stays on a tile for 3 or 4 actions and hits with each one |
+| `heals_least`, `heals_most`, `heals_per_level` | Heals a random amount from `heals_least` to `heals_most` + `heals_per_level` × L. So the least stays the same, and only the most grows. Greater healing adds two random amounts, so the middle comes up more often |
 | `only_party` | Heals the members of the party on the same map |
 | `cures` | Which bad things end |
 | `strength`, `strength_most` | Adds so much strength. Cast again while it lasts, it adds more, up to the second |
 | `protects_from`, `protection_percent`, `protection_most_percent` | Protection that grows like `damage`, up to the third |
 | `lasts_seconds`, `lasts_growth_seconds`, `lasts_growth_levels` | It lasts `lasts_seconds` + `lasts_growth_seconds` × (L / `lasts_growth_levels`) |
-| `casts`, `casts_times` | It is several of another spell at once, each with that spell's values |
-| `disease_strength`, `disease_growth_levels` | Makes the disease in `effect` stronger: its harm by a number that grows like `damage`, its chance to infect and how long it lasts by L / `disease_growth_levels` |
+| `casts`, `casts_times` | It is several of another spell, one after the other, each with that spell's values |
+| `disease_strength`, `disease_growth_levels` | Makes the disease in `effect` stronger. See below |
 | `rule` | What it does cannot be said in values: `identify`, `probe` (tells about a creature), `create_food`, `recall` (to the safe place), `recharge` (a wand), `consecrate` (an altar) or `transform_wealth` (small coins into large ones) |
 | `nutrition` | How much food it makes in all; grows like `damage` |
 | `delay_seconds`, `delay_divisor`, `delay_growth_levels` | It works after `delay_seconds` / (`delay_divisor` + L / `delay_growth_levels`) seconds |
 | `effect` | The definition of what flies, burns or is seen. Its kind says how it moves: `spell_bullet` hits the first thing, `lightning` is a bolt, `spell_cone` spreads out, and `disease` infects. Anything else is only a picture |
 | `path` | The path that `attuned_spell_paths` and the like speak of |
 | `sound` | The sound when it is cast |
-| `found_in` | Which random items can hold it. A spell book can if the spell has a `price` |
+| `found_in` | Which random items can hold it: `wand`, `rod`, `balm` or `dust`. A spell book can if the spell has a `price`. Scrolls and potions are definitions of their own, with `casts.spell` |
 | `wand_charges_least`, `wand_charges_most` | Uses of a new wand |
 | `works_in_safe_places` | It can be cast where harm is forbidden |
 | `is_unfinished` | It does nothing in Classic, and costs nothing: confuse, summon golem, town portal, poison fog and create bomb |
+
+**Diseases.** The disease gets the level of the caster. Take *D*, a random number like
+`damage` that starts from `disease_strength`, and *S* = L / `disease_growth_levels`. What the
+disease has as 0 stays 0.
+
+| Field of the disease | Change |
+|---|---|
+| `disease.damage`, `disease.mana_loss` | D further from 0 |
+| `disease.worsening_percent` | + D |
+| `disease.speed_percent` | − 2 × D, but at least 1 |
+| `disease.infection_chance_in_127` | + S / 2 |
+| `disease.infection_range`, if above 0 | + S / 4 |
+| `disease.survives_outside_actions` | + S |
+
+**Around the caster.** Rain of healing heals friends beside the caster, but not the caster.
+Party heal does both.
 
 Some values at different levels, from a local Classic server:
 
@@ -110,6 +127,8 @@ Some values at different levels, from a local Classic server:
 | Magic bullet | most damage | 7 | 19 | 92 | 206 |
 | Forked lightning | tiles | 4 | 5 | 10 | 18 |
 | Protection from fire | seconds | 62.5 | 75 | 137.5 | 237.5 |
+
+Forked lightning can get a tile further with its side branches.
 
 Where the exact cost is a whole number, Classic is sometimes 1 too low, as it calculates with
 fractions.

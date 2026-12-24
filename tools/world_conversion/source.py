@@ -19,6 +19,11 @@ SYS, FLOOR, MASK, ITEM, ITEM2, WALL, LIVING, EFFECT = range(8)
 # Test fixtures and the patterns random dungeons are built from: no player
 # ever stands on these.
 SKIPPED_MAPS = ("celestial-fixtures/", "python/", "styles/")
+FLOOR_TYPES = (68, 71)  # A shop's and any other.
+DOOR_TYPE, CHECK_TYPE = 20, 64
+SOLID_TYPES = (*FLOOR_TYPES, 77, 91)  # Walls and gates too, if they block.
+WALKABLE_TERRAIN = 1 | 64  # Ground and shallow water.
+INTO_SOLID = "exit: leads into something solid"
 
 
 class Thing(NamedTuple):
@@ -436,6 +441,32 @@ class Values:
             return default if value is None else int(value)
         except ValueError:
             raise ConversionError(f"{thing.name}: {field} {value} is no integer") from None
+
+    def is_solid(self, things: Sequence[Thing]) -> bool:
+        """Say whether nobody can stand on a tile with these things.
+
+        This goes for someone who carries nothing, while doors are closed. Furniture
+        and rocks do not count, since the new server lets people stand beside them on
+        the same tile.
+        """
+
+        number = self.integer
+        has_floor = False
+        for thing in things:
+            kind = number(thing, "type")
+            has_floor = has_floor or kind in FLOOR_TYPES
+            if (
+                kind == DOOR_TYPE
+                or (kind in SOLID_TYPES and number(thing, "no_pass"))
+                or number(thing, "terrain_type") & ~WALKABLE_TERRAIN
+                or (
+                    kind == CHECK_TYPE
+                    and number(thing, "last_grace")
+                    and number(thing, "last_sp")
+                )
+            ):
+                return True
+        return not has_floor
 
     def elevations(self, things: Sequence[Thing]) -> tuple[int, list[int]]:
         """Return the ground height of a tile and the elevation of each object.

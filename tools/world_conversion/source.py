@@ -1,4 +1,4 @@
-"""Read the authored maps, archetypes and artifacts through the content core."""
+"""Read the authored maps, archetypes, artifacts, treasure lists and factions."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ from concurrent.futures import ProcessPoolExecutor
 from functools import partial
 import os
 from pathlib import Path
-from typing import Mapping, NamedTuple, Optional, Sequence
+from typing import Iterator, Mapping, NamedTuple, Optional, Sequence
 
 from tools.content_core import Document, Node, parse_bytes, parse_file
 
@@ -238,6 +238,154 @@ def load_materials(root: Path, words: Mapping[str, str]) -> dict[str, Material]:
     if block:
         raise ConversionError("arch/materials: the last material has no end")
     return materials
+
+
+class Entry(NamedTuple):
+    """One thing a treasure list can give, by itself or through another list."""
+
+    settings: Mapping[str, str]
+    yes: tuple["Entry", ...]  # What comes on top if it was given,
+    no: tuple["Entry", ...]  # or in its place if it was not.
+
+
+class TreasureList(NamedTuple):
+    name: str
+    picks_one: bool
+    entries: tuple[Entry, ...]
+
+
+class Faction(NamedTuple):
+    name: str
+    settings: Mapping[str, str]
+    enemies: tuple[str, ...]
+    parents: tuple[Mapping[str, str], ...]
+
+
+class Source(NamedTuple):
+    """Everything that is converted."""
+
+    maps: Mapping[str, ClassicMap]
+    prototypes: Mapping[str, Prototype]
+    materials: Mapping[str, Material]
+    treasures: Mapping[str, TreasureList]
+    factions: Mapping[str, Faction]
+
+
+class _Lines:
+    """The lines of a treasure or faction file, as a key and a value."""
+
+    def __init__(self, path: Path, relative: str):
+        self.relative = relative
+        self.number = 0
+        self._lines = iter(path.read_text(encoding="utf-8").splitlines())
+
+    def __iter__(self) -> Iterator[tuple[str, str]]:
+        for line in self._lines:
+            self.number += 1
+            line = line.strip()
+            if line and not line.startswith("#"):
+                key, _, value = line.partition(" ")
+                yield key, value.strip()
+
+    def error(self, what: str) -> ConversionError:
+        return ConversionError(f"{self.relative}:{self.number}: {what}")
+
+
+def _entries(lines: _Lines) -> tuple[Entry, ...]:
+    """Read entries up to the end that closes them all."""
+
+    entries = []
+    settings: dict[str, str] = {}
+    branches: dict[str, tuple[Entry, ...]] = {}
+    for key, value in lines:
+        if value or key not in ("yes", "no", "more", "end"):
+            # Before the item or list, a setting would count for the whole list.
+            if not settings and key not in ("arch", "list"):
+                raise lines.error(f"{key} comes before the item or list")
+            if not value or key in settings:
+                raise lines.error(f"{key} is empty or repeated")
+            settings[key] = value
+        elif not settings:
+            raise lines.error("an entry without an item or list")
+        elif key in ("yes", "no"):
+            if key in branches:
+                raise lines.error(f"a second {key}")
+            branches[key] = _entries(lines)
+        else:
+            if "arch" in settings and "list" in settings:
+                raise lines.error("an entry with both an item and a list")
+            entries.append(
+                Entry(settings, branches.get("yes", ()), branches.get("no", ()))
+            )
+            settings, branches = {}, {}
+            if key == "end":
+                return tuple(entries)
+    raise lines.error("no end")
+
+
+def _files(root: Path, tops: Sequence[str], suffix: str) -> Iterator[_Lines]:
+    for top in tops:
+        for path in sorted((root / top).rglob("*" + suffix)):
+            yield _Lines(path, path.relative_to(root).as_posix())
+
+
+def load_treasures(root: Path) -> dict[str, TreasureList]:
+    found: dict[str, TreasureList] = {}
+    for lines in _files(root, ("arch", "maps"), ".trs"):
+        for key, name in lines:
+            if key not in ("treasure", "treasureone") or not name or name in found:
+                raise lines.error(f"unexpected or repeated: {key} {name}")
+            picks_one = key == "treasureone"
+            entries = _entries(lines)
+            if picks_one and any(entry.yes or entry.no for entry in entries):
+                raise lines.error(f"{name} picks one entry, which cannot lead on")
+            found[name] = TreasureList(name, picks_one, entries)
+    return found
+
+
+def load_factions(root: Path) -> dict[str, Faction]:
+    found: dict[str, Faction] = {}
+    for lines in _files(root, ("maps",), ".factions"):
+        # The faction being read, inside those around it.
+        around: list[tuple[str, dict[str, str], list[str], list[dict[str, str]]]] = []
+        for key, value in lines:
+            if key == "faction":
+                parents = [{"parent": around[-1][0]}] if around else []
+                around.append((value, {}, [], parents))
+                continue
+            if not around:
+                raise lines.error(f"{key} outside a faction")
+            name, settings, enemies, parents = around[-1]
+            if key == "end" and not value:
+                if not name or name in found:
+                    raise lines.error(f"no name, or a second faction {name}")
+                found[name] = Faction(name, settings, tuple(enemies), tuple(parents))
+                around.pop()
+            elif key == "enemy":
+                enemies.append(value)
+            elif key == "parent":
+                parents.append({key: value})
+            else:
+                of_parent = key in ("spill", "spill_force", "attention")
+                if of_parent and not parents:
+                    raise lines.error(f"{key} without a parent")
+                target = parents[-1] if of_parent else settings
+                if not value or key in target:
+                    raise lines.error(f"{key} is empty or repeated")
+                target[key] = value
+        if around:
+            raise lines.error("no end")
+    return found
+
+
+def load(root: Path, material_words: Mapping[str, str]) -> Source:
+    return Source(
+        load_maps(root),
+        load_prototypes(root),
+        load_materials(root, material_words),
+        load_treasures(root),
+        load_factions(root),
+    )
 
 
 class Values:

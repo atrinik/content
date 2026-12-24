@@ -12,8 +12,9 @@ from . import ConversionError
 from .exits import Exits, Place
 from .layout import Layout, arrange
 from .names import Names, names
-from .source import FLOOR, ClassicMap, Material, Prototype, Thing, Values
+from .source import FLOOR, ClassicMap, Material, Source, Thing, Values
 from .translate import PLACED_FIELDS, LeftOut, Translator
+from .treasure import depth, faction, faction_schema, treasure_list, treasure_schema
 
 
 CHUNK = 32
@@ -105,15 +106,15 @@ class _Chunk:
 class Builder:
     def __init__(
         self,
-        maps: Mapping[str, ClassicMap],
-        prototypes: Mapping[str, Prototype],
-        materials: Mapping[str, Material],
+        source: Source,
     ):
+        maps, prototypes = source.maps, source.prototypes
+        self.source = source
         self.maps = maps
-        self.materials = materials
+        self.materials = source.materials
         self.values = Values(prototypes)
         self.names = names()
-        self.translator = Translator(self.names, self.values, materials)
+        self.translator = Translator(self.names, self.values, source)
         self.settings = {entry["classic"]: entry for entry in self.names.map_settings}
         self.left_out: dict[LeftOut, list[str]] = defaultdict(list)
         self.layout: Layout = arrange(maps)
@@ -146,7 +147,7 @@ class Builder:
                 "planes": planes,
             },
             MAPS_FILE: {"maps": records},
-            **_profile(self.names),
+            **_profile(self.names, depth(self.source.treasures)),
         }
         for plane in planes:
             documents[f"planes/{plane}/plane.jsonc"] = {
@@ -166,6 +167,18 @@ class Builder:
             documents[f"defs/proto/{name}.jsonc"] = self._definition(name)
         for key, name in sorted(self.translator.materials.items(), key=lambda i: i[1]):
             documents[f"defs/material/{name}.jsonc"] = _material(name, self.materials[key])
+        for kind, items, change in (
+            ("treasure_list", self.source.treasures, treasure_list),
+            ("faction", self.source.factions, faction),
+        ):
+            for name, item in sorted(items.items()):
+                fields, left_out = change(self.translator, item)
+                self._leave_out(left_out, name)
+                result = identifier(name)
+                path = f"defs/{kind}/{result}.jsonc"
+                if path in documents:
+                    raise ConversionError(f"two of {kind} share the name {result}")
+                documents[path] = _document(kind, result, fields)
         self.counts.update(
             maps=len(self.maps),
             planes=len(planes),
@@ -173,6 +186,8 @@ class Builder:
             chunks=len(self.chunks),
             definitions=len(self.classic_names),
             materials=len(self.materials),
+            factions=len(self.source.factions),
+            **{"treasure lists": len(self.source.treasures)},
         )
         return World(
             documents,
@@ -348,7 +363,7 @@ class Builder:
         if source.children:
             where = f"in {classic_name}"
             fields["carries"] = [self._object(child, where) for child in source.children]
-        return {"format": "tilewright.def/1", "type": "proto", "id": name, "fields": fields}
+        return _document("proto", name, fields)
 
     def _kind(self, name: str) -> str:
         return self.names.kind(self.values.get(Thing(name, (), None, ()), "type"))
@@ -420,15 +435,14 @@ def _portal(plane: str, target: Place) -> dict[str, Any]:
 def _material(name: str, material: Material) -> dict[str, Any]:
     fields: dict[str, Any] = {} if material.name is None else {"name": material.name}
     fields.update(quality_percent=material.quality, made_of=material.made_of)
-    return {
-        "format": "tilewright.def/1",
-        "type": "material",
-        "id": name,
-        "fields": fields,
-    }
+    return _document("material", name, fields)
 
 
-def _profile(table: Names) -> dict[str, Any]:
+def _document(kind: str, name: str, fields: Mapping[str, Any]) -> dict[str, Any]:
+    return {"format": "tilewright.def/1", "type": kind, "id": name, "fields": fields}
+
+
+def _profile(table: Names, treasure_depth: int) -> dict[str, Any]:
     def schema(fields: Mapping[str, Any]) -> dict[str, Any]:
         return {"format": "tilewright.schema/1", "fields": fields}
 
@@ -462,13 +476,15 @@ def _profile(table: Names) -> dict[str, Any]:
         "profile/profile.jsonc": {
             "format": "tilewright.profile/1",
             "id": "atrinik",
-            "version": "0.2.0",
+            "version": "0.3.0",
             "projection": {"kind": "isometric", "tile_width": 48, "tile_height": 24},
             "render_layers": list(LAYERS),
             "ground_layers": ["floor", "mask"],
             "definition_types": {
                 "proto": {"schema": "schema/proto.jsonc"},
                 "material": {"schema": "schema/material.jsonc"},
+                "treasure_list": {"schema": "schema/treasure_list.jsonc"},
+                "faction": {"schema": "schema/faction.jsonc"},
             },
             "object_fields": "schema/object.jsonc",
             "zone_properties": "schema/zone.jsonc",
@@ -479,6 +495,8 @@ def _profile(table: Names) -> dict[str, Any]:
         "profile/schema/material.jsonc": schema(
             {"name": text, "quality_percent": integer, "made_of": text}
         ),
+        "profile/schema/treasure_list.jsonc": schema(treasure_schema(table, treasure_depth)),
+        "profile/schema/faction.jsonc": schema(faction_schema(table)),
         "profile/schema/zone.jsonc": schema(table.zone_schema()),
     }
 
@@ -491,7 +509,7 @@ def write(world: World, root: Path) -> None:
 
 
 def _text(document: Mapping[str, Any]) -> str:
-    """Write one object, map or terrain row per line, so changes read well."""
+    """Write an object, map, treasure or terrain row per line, so changes read well."""
 
     def compact(value: Any) -> str:
         return json.dumps(value, ensure_ascii=False, separators=(", ", ": "))
@@ -509,4 +527,5 @@ def _text(document: Mapping[str, Any]) -> str:
             return "[\n" + ",\n".join(body) + f"\n{indent}]"
         return compact(value)
 
-    return lines(document, "", 4 if "terrain" in document else 2) + "\n"
+    depth = 4 if "terrain" in document else 3 if "entries" in document.get("fields", ()) else 2
+    return lines(document, "", depth) + "\n"

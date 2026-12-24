@@ -71,6 +71,7 @@ otherwise. [World conversion](WORLD_CONVERSION.md) explains the rest.
 | `enchantment` | whole number | `magic` |  | cloak, boots | Added to armor class, and to hit, damage, block and absorb where the item has them |
 | `experience` | whole number | `exp` |  | book | For the first reading; adjusted by level and intelligence |
 | `experience` | whole number | `exp` |  | monster, spawned_monster | Base amount; multiplied by a table for its level and by the level difference |
+| `experience` | whole number | `exp` |  | disease | For a player who casts its cure; adjusted by the levels of both |
 | `expires` | yes or no | `is_used_up` |  | remains, container, misc | Vanishes after actions_until_gone actions |
 | `first_action_delay_actions` | number | `speed_left` | times -1 | spawned_monster, lasting_effect, wall_caster, misc | Actions that pass before its first one. 0 or less: acts at once |
 | `forbids_magic` | yes or no | `no_magic` |  | shop_floor, bed, map_area |  |
@@ -142,7 +143,7 @@ otherwise. [World conversion](WORLD_CONVERSION.md) explains the rest.
 | `level` | whole number | `level` |  | disease | Whether it beats an immunity and how hard it is to cure |
 | `level` | whole number | `level` |  | exit | Level of the exit when it does damage |
 | `level` | whole number | `level` |  | gate | Level of the gate when it does damage |
-| `loot` | text | `randomitems` |  | monster, spawned_monster | A treasure list. The items are made when the monster is, so it also carries and can use them |
+| `loot` | treasure list | `randomitems` |  | monster, spawned_monster | The items are made when the monster is, so it also carries and can use them |
 | `made_of` | any of: paper, iron, glass, leather, wood, organic, stone, cloth, adamant, liquid, soft_metal, bone, ice | `material` |  | all |  |
 | `mana` | whole number | `sp` |  | monster, spawned_monster, player | -1: starts at full mana |
 | `mana_capacity` | whole number | `maxsp` |  | mana_crystal |  |
@@ -179,7 +180,7 @@ otherwise. [World conversion](WORLD_CONVERSION.md) explains the rest.
 | `shows_only_from_its_side` | yes or no | `draw_direction` |  | all | Whether it shows depends on its direction and where the player stands |
 | `slowdown_seconds` | number | `exp` | times 0.125 | misc | Delay for whoever walks in; only with slows_movement |
 | `slows_movement` | yes or no | `slow_move` |  | misc |  |
-| `starting_items` | text | `randomitems` |  | player | A treasure list |
+| `starting_items` | treasure list | `randomitems` |  | player |  |
 | `strength` | whole number | `str` |  | player |  |
 | `terrain` | any of: ground, water, underwater, fire, inside_fire, clouds, shallow_water | `terrain_type` |  | all | What a creature must be able to cross to stand here |
 | `text` | text | `msg` |  | all | What it says, or its description |
@@ -207,6 +208,12 @@ otherwise. [World conversion](WORLD_CONVERSION.md) explains the rest.
 |---|---|---|---|---|---|
 | `altar.consecration_level` | whole number | `level` |  | altar | A caster needs at least this level to consecrate it to another god |
 | `altar.god` | definition | `other_arch` |  | altar |  |
+
+## Group `ammunition`
+
+| Field | Value | Classic | Changed | Kinds | Notes |
+|---|---|---|---|---|---|
+| `ammunition.returns_to_shooter` | yes or no | `stand_still` |  | ammunition | Only to a player. Not if it breaks, or the player has left the area, is levitating or cannot carry it |
 
 ## Group `armor`
 
@@ -302,7 +309,7 @@ otherwise. [World conversion](WORLD_CONVERSION.md) explains the rest.
 | `casts.potion_kind` | one of: potion, balm, dust | `sub_type` |  | potion |  |
 | `casts.range` | whole number | `last_sp` |  | potion | Only shown as "range+7"; potions and dust can no longer be thrown |
 | `casts.spell` | spell definition | `sp` |  | rod, potion, spell_book, wand, scroll | Missing: a random spell is picked when the item is generated. A plain potion gets an effect instead, and a scroll becomes a random kind of scroll |
-| `casts.spell` | definition | `spell_id` |  | rod, potion, scroll | Missing: a random spell is picked when the item is generated |
+| `casts.spell` | definition | `spell_id` |  | rod, potion, scroll | Missing: a random spell is picked when the item is generated. A plain potion gets an effect instead, and a scroll becomes a random kind of scroll |
 | `casts.use_delay_seconds` | number | `last_grace` | times 0.125 | rod, wand |  |
 
 ## Group `container`
@@ -350,7 +357,7 @@ otherwise. [World conversion](WORLD_CONVERSION.md) explains the rest.
 | `disease.infection_range` | whole number | `magic` |  | disease | Tiles; the sign is dropped. Positive also grows with the caster's strength, negative does not |
 | `disease.infects_races` | text | `race` |  | disease | Race or creature names separated by commas. "*": everything that is not undead |
 | `disease.mana_loss` | whole number | `maxsp` |  | disease | Per action. Negative: percent of the victim's full mana |
-| `disease.speed_percent` | whole number | `last_sp` |  | disease | Speed the victim keeps, so 50 is half speed. 0: no slowdown. Getting worse raises it, so the victim gets faster |
+| `disease.speed_percent` | whole number | `last_sp` |  | disease | Speed the victim keeps, so 50 is half speed. 0: no slowdown. Getting worse lowers it, down to 10. With several diseases the lowest counts |
 | `disease.survives_outside_actions` | whole number | `maxhp` |  | disease | Actions it lasts without a host |
 | `disease.worsening_percent` | whole number | `ac` |  | disease | Added to the severity on every action; each time all effects are multiplied by the severity again |
 
@@ -428,7 +435,7 @@ otherwise. [World conversion](WORLD_CONVERSION.md) explains the rest.
 
 | Field | Value | Classic | Changed | Kinds | Notes |
 |---|---|---|---|---|---|
-| `faction.name` | text | `faction` |  | all |  |
+| `faction.name` | faction | `faction` |  | all |  |
 
 ## Group `food`
 
@@ -470,7 +477,7 @@ otherwise. [World conversion](WORLD_CONVERSION.md) explains the rest.
 | `light.color` | text | `light_color` |  | all |  |
 | `light.fuel` | whole number | `food` |  | lamp | Used up only if light.burns_out |
 | `light.fuel_capacity` | whole number | `maxhp` |  | lamp |  |
-| `light.fuel_per_second` | number | `speed` | times 8 | lamp | A lit light without it never burns down |
+| `light.fuel_per_second` | number | `speed` | times 8 | lamp | A lit light without it never burns down. Classic only counts while its picture is the first of its animation, so a lamp with two pictures burns half as fast |
 | `light.provides_unlit_look` | one of: no, yes, burnt_out | `sub_type` |  | lamp | Only "yes" has an effect, read on the object that light.becomes_when_burnt_out names |
 | `light.strength` | whole number | `glow_radius` |  | armor, shield, inorganic, mana_crystal | Light it gives off; a player carrying it is lit too. Negative darkens |
 | `light.strength` | whole number | `glow_radius` |  | lamp | Its brightness now. 0: not lit |
@@ -640,7 +647,7 @@ otherwise. [World conversion](WORLD_CONVERSION.md) explains the rest.
 | `shop.generates_stock` | yes or no | `auto_apply` |  | shop_floor | Makes the goods when the map loads |
 | `shop.has_no_artifacts` | yes or no | `damned` |  | shop_floor |  |
 | `shop.item_level` | whole number | `exp` |  | shop_floor | 0: difficulty of the map |
-| `shop.stock` | text | `randomitems` |  | shop_floor | A treasure list |
+| `shop.stock` | treasure list | `randomitems` |  | shop_floor |  |
 | `shop.stock_is_limited` | yes or no | `cursed` |  | shop_floor | Off: every purchase is a copy and the goods stay |
 
 ## Group `sign`
@@ -695,6 +702,7 @@ otherwise. [World conversion](WORLD_CONVERSION.md) explains the rest.
 | `spawn.hours` | text | `spawn_time` |  | spawned_monster | "H:MM - H:MM" in game time with the last minute included, may run past midnight. Outside these hours the spawn point removes the monster at its next successful try |
 | `spawn.level_color` | one of: none, green, blue, yellow, orange, red, purple | `item_condition` |  | spawned_monster | Gives a random level that has this color for the map's difficulty, but never below level. none: exactly level |
 | `spawn.link_object` | definition | `other_arch` |  | spawn_point | Hidden object put in the monster to tie it to its spawn point; always spawn_info |
+| `spawn.tiles_tried` | whole number | `last_heal` |  | spawn_point | Where the monster may appear if the spot is taken, nearest first. 1: only the spot itself; 9: also the tiles around it |
 | `spawn.tries_per_second` | number | `speed` | times 8 | spawn_point | 0: only when its connection is triggered |
 | `spawn.weight` | whole number | `object_int1` |  | spawned_monster | Chance compared with the other monsters of the spawn point; anything below 1 counts as 1 |
 
@@ -722,7 +730,7 @@ otherwise. [World conversion](WORLD_CONVERSION.md) explains the rest.
 |---|---|---|---|---|---|
 | `trap.concealment` | whole number | `int` |  | trap | How hard it is to find, at least its level; 1 or less means already visible. A trap made from a treasure list gets a new value |
 | `trap.damage` | whole number | `dam` |  | trap | Health at level scale: x 1.5 and x the damage factor of its level. Only without a spell |
-| `trap.diseases` | text | `randomitems` |  | trap | A treasure list of diseases the victim catches. Only without a spell |
+| `trap.diseases` | treasure list | `randomitems` |  | trap | Diseases the victim catches. Only without a spell |
 | `trap.spell` | spell definition | `sp` |  | trap | Missing: no spell; the trap does trap.damage and gives trap.diseases |
 | `trap.uses` | whole number | `hp` |  | trap | -1: unlimited; 0: never goes off |
 
@@ -731,7 +739,7 @@ otherwise. [World conversion](WORLD_CONVERSION.md) explains the rest.
 | Field | Value | Classic | Changed | Kinds | Notes |
 |---|---|---|---|---|---|
 | `treasure.chest_level` | whole number | `level` |  | treasure | Level of the treasure. 0: that of whatever holds it, or the difficulty of the map |
-| `treasure.list` | text | `randomitems` |  | treasure | A treasure list |
+| `treasure.list` | treasure list | `randomitems` |  | treasure |  |
 | `treasure.opens_on_load` | yes or no | `auto_apply` |  | treasure | Turns into its treasure as soon as the map loads |
 | `treasure.quality_level` | whole number | `exp` |  | treasure | Only with treasure.opens_on_load. 0: its level, that of whatever holds it, or the difficulty of the map |
 
@@ -807,6 +815,49 @@ does not cast it on itself while it has an enemy. It still helps its friends.
 | `reset_after_seconds` | whole number | `reset_timeout` |  |  |
 | `unload_after_seconds` | number | `swap_time` | times 0.125 | After the last player left |
 
+## Treasure lists and factions
+
+A treasure list has `entries`, and `picks_one` if it gives only one of them. A
+tried entry is in a list that goes through them all, a picked one in a list that
+picks one. Tried entries can hold more entries: `then` for what comes on top if
+the entry was given, `otherwise` for what is tried if it was not.
+
+A faction holds its `parents` as a list, the main one first.
+
+## Treasure lists
+
+| Where | Field | Value | Classic | Changed | Notes |
+|---|---|---|---|---|---|
+| tried item, picked item | `item` | definition | `arch` |  | Wealth becomes coins worth 81 to 120% of its value, times the level in a picked entry, or half the level (rounded down) plus 1 in a tried one |
+| tried list, picked list | `list` | treasure list | `list` |  | Goes on with that list |
+| tried list, picked list | `is_nothing` | yes or no | `list NONE` |  |  |
+| tried item, tried list | `chance_percent` | whole number | `chance` | missing becomes 100 | 100: always. Classic's roll falls one point short, so 65 happens in 64% of cases |
+| tried item, tried list | `chance_one_in` | whole number | `chance_fix` |  | 10: a chance of 1 in 10. Stands instead of chance_percent |
+| picked item, picked list | `weight` | whole number | `chance` | missing becomes 100 | Its share of the sum of all weights. Classic's roll gives the first entry one more and the last one less |
+| picked item, picked list | `minimum_level` | whole number | `difficulty` |  | Level of the monster, chest or map. If an entry is picked below it, Classic picks again, and gives nothing after 11 picks |
+| tried item, picked item | `count_up_to` | whole number | `nrof` |  | A random number from 1 to this. Not for an item that is a stack already |
+| picked item | `magic_bonus_up_to` | whole number | `magic` |  | Limit of the random magic bonus; higher levels make a high one likelier. Half of it in shops. 1 in 20 comes out negative, which has no limit and curses the item |
+| tried item | `magic_bonus` | whole number | `magic_fix` |  | Always this bonus. A negative one also curses the item |
+| tried item, tried list, picked item | `artifact_chance_percent` | whole number | `artifact_chance` |  | Of becoming an artifact, on top of the 1 in 20 of every item that is not magical by its definition. 0: never. Food, potions, scrolls and spell books have rules of their own |
+| tried item, tried list | `treasure_style` | text | `affinity` |  | Rules out artifacts of another style. Those without a style stay possible |
+| tried item | `name` | text | `name` |  | Replaces the item's name, unless it becomes an artifact |
+| picked item | `extra_quality_up_to` | whole number | `quality_range` |  | Percent added at random to the quality its material gives, up to 100 in all |
+| tried item, tried list, picked item | `quality_percent` | whole number | `material_quality` |  | The item gets a variant of its material with this quality. With quality_spread a number is rolled from here up, and it gets the variant with that quality, or else the first one listed in between. If there is none, it gets the first variant, with exactly this quality |
+| tried item, tried list, picked item | `quality_spread` | whole number | `material_range` |  | Up to this much is added to quality_percent at random |
+
+## Factions
+
+| Where | Field | Value | Classic | Changed | Notes |
+|---|---|---|---|---|---|
+| faction | `gains_percent` | whole number | `modifier` | missing becomes 100 | How much counts here of a change that another faction passes up |
+| faction | `kill_reputation` | number | `penalty` | missing becomes -25 | Added to the reputation of a player who kills a member, also in self-defence. Not if a conversation made it attack, or it helped one that a conversation made attack |
+| faction | `hostile_up_to_reputation` | number | `threshold` | missing becomes -500 | Members attack a player with this reputation or less. The same size on the positive side makes a player a friend, unless a parent is hostile |
+| faction | `is_alliance` | yes or no | `alliance` |  | The factions below it, by their first parent, defend each other and share a bounty |
+| enemy | `enemies` | faction | `enemy` |  | Creatures of a faction listed here and members of this one attack each other. A player who is a friend of one loses, for this check only, the size of hostile_up_to_reputation plus 1 |
+| parent | `faction` | faction | `parent` |  | Members are also hostile to whoever the parent is hostile to |
+| parent | `share_percent` | whole number | `spill` | missing becomes 100 | How much of a change is passed up to this parent, whose gains_percent then applies. A kill is passed up as if this were 100 |
+| parent | `shares_kills_the_same` | yes or no | `spill_force` |  | share_percent counts for kills as well |
+
 ## Left out
 
 | Classic | Kinds | Why |
@@ -830,7 +881,6 @@ does not cast it on itself while it has an enemy. It still helps its friends.
 | `dex` | god | a god is never placed in the world; the code only looks up its name and definition |
 | `exp` | god | a god is never placed in the world; the code only looks up its name and definition |
 | `exp` | waypoint | no code reads it for a waypoint |
-| `exp` | disease | curing a disease gives no experience |
 | `food` | inorganic | nothing reads it on goods that cannot be eaten |
 | `food` | poisoning | always set again when a creature is poisoned |
 | `friendly` | player | only monsters are checked for it |
@@ -852,8 +902,7 @@ does not cast it on itself while it has an enemy. It still helps its friends.
 | `last_grace` | bow | a bow's delay is its sp plus the ammunition's last_grace |
 | `last_grace` | shield | only a weapon has an attack delay |
 | `last_grace` | misc | nothing casts or attacks with it |
-| `last_heal` | armor, shield, helmet, pants, boots, gloves, bracers | no code reads it on worn items; the documented mana regeneration penalty is never applied |
-| `last_heal` | spawn_point | nothing reads it; the monster always appears on or right next to the spawn point |
+| `last_heal` | armor, shield, helmet, pants, boots, gloves, bracers | armour no longer slows mana regeneration, which was removed on purpose |
 | `last_sp` | lightning | replaced from the spell table and the caster's level when the spell is cast |
 | `last_sp` | misc | only a lamp can be lit |
 | `level` | god | a god is never placed in the world; the code only looks up its name and definition |
@@ -879,7 +928,6 @@ does not cast it on itself while it has an enemy. It still helps its friends.
 | `speed` | spinner | a spinner only turns things that move onto it |
 | `speed_left` | poisoning | always set again when a creature is poisoned |
 | `stand_still` | potion | no code reads it on potions |
-| `stand_still` | ammunition | nothing reads it; "returning" missiles do not return |
 | `state` | misc | only sets a picture on the server; the client gets the animation without it and runs its own |
 | `str` | monster, spawned_monster | only a creature that pushes things uses strength, and only players can push; weapon and damage code ignore a monster's strength |
 | `str` | god | a god is never placed in the world; the code only looks up its name and definition |
@@ -903,3 +951,7 @@ does not cast it on itself while it has an enemy. It still helps its friends.
 | `weapon_speed` | god | a god is never placed in the world; the code only looks up its name and definition |
 | `weapon_speed` | sign | a sign holds nothing |
 | `xrays` | altar | no code reads it; altars no longer convert anyone |
+| `magic_chance` | picked item | the server reads past it; the level alone decides how likely a magic bonus is |
+| `material_quality` | picked list | an entry that is picked and leads to another list does not hand it on |
+| `material_range` | picked list | an entry that is picked and leads to another list does not hand it on |
+| `attention` | parent | only 0% would do something, which is to ignore whom the parent is hostile to |

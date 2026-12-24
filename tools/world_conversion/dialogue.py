@@ -1211,6 +1211,7 @@ class _Steps:
             finding = TalkFinding(LOST, "/" + talk.speaker.file, node.line, place, "")
             talk.all.given.append((thing.name, fields, finding))
         elif talk.all.uses.speakers.get(talk.speaker.id):
+            # Whether a player can still get here after losing the item is not checked.
             talk.all.given_again.add((thing.name, talk.all.title(thing.name, fields)))
         return [{**step, **text}]
 

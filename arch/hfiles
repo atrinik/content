@@ -1679,7 +1679,7 @@ You can find priests in churches and temples. Talk to one to see what they offer
 
 [b]Removal of depletion[/b]: when you die, you usually lose some of your stats. This prayer brings them back. It costs more at higher levels.
 
-[b]Removal of curses and damnation[/b]: this works on all cursed or damned items you carry. If an item is cursed or damned permanently, it will not last.
+[b]Removal of curses[/b] and [b]removal of damnation[/b]: two separate services. The second one lifts both. They work on the items you carry, but not on those inside bags. If an item is stronger than the priest, it stays cursed, and you still pay. If an item is cursed or damned permanently, it will not last.
 
 [b]Curing of disease and poison[/b]: for when you are ill or poisoned.
 

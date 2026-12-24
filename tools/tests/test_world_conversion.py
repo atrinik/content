@@ -184,6 +184,12 @@ def header(width=2, height=2, **fields):
     return "\n".join([*lines, *(f"{k} {v}" for k, v in fields.items()), "end", ""])
 
 
+def lawn(width=2, height=2):
+    """Ground to stand on, which has to come before other things."""
+
+    return "".join(thing("grass", x, y) for y in range(height) for x in range(width))
+
+
 def thing(archetype, x=0, y=0, /, *inside, **fields):
     lines = [f"arch {archetype}", f"x {x}", f"y {y}", *(f"{k} {v}" for k, v in fields.items())]
     return "\n".join([*lines, ""]) + "".join(inside) + "end\n"
@@ -271,7 +277,7 @@ class WorldConversionTests(unittest.TestCase):
         for name, (east, west) in ring.items():
             self.add_map(
                 name,
-                thing("grass"),
+                lawn(height=1),
                 height=1,
                 tile_path_2="/" + east,
                 tile_path_4="/" + west,
@@ -298,17 +304,32 @@ class WorldConversionTests(unittest.TestCase):
         path.write_text(json.dumps(chunk), encoding="utf-8")
         with self.assertRaisesRegex(ConversionError, "ends of the loop"):
             self.compare(output, world)
+        # Nothing leads into the wall at one end.
+        self.add_map(
+            "b",
+            lawn(height=1),
+            thing("gem", 1, type=77, no_pass=1),
+            height=1,
+            tile_path_2="/c",
+            tile_path_4="/a",
+        )
+        world = self.convert()
+        self.check_written(world)
+        self.assertEqual(world.counts["portals added at looping edges"], 1)
 
     def test_exits_become_portals(self):
         self.add_map(
             "world_0_0",
+            lawn(),
             thing("exit", 0, 0, slaying="/cellar", hp=1, sp=0),
             thing("exit", 1, 0, slaying="cellar"),
             thing("stairs_down", 0, 1),
             thing("exit", 1, 1, hp=0, sp=1),
         )
-        self.add_map("world_0_0_-1", thing("stairs_up", 0, 1, xrays=1, direction=7))
-        self.add_map("cellar", enter_x=1, enter_y=1)
+        self.add_map(
+            "world_0_0_-1", lawn(), thing("stairs_up", 0, 1, xrays=1, direction=7)
+        )
+        self.add_map("cellar", lawn(), enter_x=1, enter_y=1)
         world = self.convert()
         self.assertEqual(
             [item["portal"] for item in self.objects(world)],
@@ -327,19 +348,22 @@ class WorldConversionTests(unittest.TestCase):
         self.check_written(world)
 
     def test_stairs_without_a_level_use_their_coordinates(self):
-        self.add_map("a", thing("stairs_down", 0, 0, hp=1, sp=1))
+        self.add_map("a", lawn(), thing("stairs_down", 0, 0, hp=1, sp=1))
         world = self.convert()
         self.assertEqual(self.objects(world)[0]["portal"], {"layer": 0, "at": [1, 1]})
         self.assertEqual(world.findings, ())
         self.check_written(world)
 
     def test_mats_pair_only_when_the_choice_is_clear(self):
-        self.add_map("a", thing("mat", 0, 0), thing("mat", 3, 0), width=20)
+        def mats(*places):
+            return [thing("mat", x, 0, sub_layer=1) for x in places]
+
+        self.add_map("a", lawn(7), *mats(0, 3), width=20)
         world = self.convert()
         self.assertEqual(
             [item["portal"]["at"] for item in self.objects(world)], [[3, 0], [0, 0]]
         )
-        self.add_map("a", *(thing("mat", x, 0) for x in (0, 3, 6)), width=20)
+        self.add_map("a", lawn(7), *mats(0, 3, 6), width=20)
         world = self.convert()
         self.assertEqual(
             [item.get("portal", {}).get("at") for item in self.objects(world)],
@@ -374,6 +398,43 @@ class WorldConversionTests(unittest.TestCase):
             ],
         )
         self.assertFalse(any("portal" in item for item in self.objects(world)))
+        self.check_written(world)
+
+    def test_exits_into_something_solid_are_listed(self):
+        solid = {
+            "a wall": {"type": 77, "no_pass": 1},
+            "a closed door": {"type": 20},
+            "a closed gate": {"type": 91, "no_pass": 1},
+            "a barrier": {"type": 64, "last_grace": 1, "last_sp": 1},
+            "deep water": {"type": 71, "terrain_type": 2, "layer": 1, "sub_layer": 1},
+        }
+        free = {
+            "an open gate": {"type": 91},
+            "a wall to walk through": {"type": 77},
+            "a table": {"type": 79, "no_pass": 1},
+            "a barrier for those with an item": {"type": 64, "last_grace": 1},
+            "shallow water": {"type": 71, "terrain_type": 64, "layer": 1, "sub_layer": 1},
+        }
+        kind = "exit: leads into something solid"
+        for listed, cases in ((True, solid), (False, free)):
+            for what, fields in cases.items():
+                with self.subTest(what):
+                    self.add_map(
+                        "a",
+                        thing("exit", 0, 0, hp=1, sp=1),
+                        thing("grass", 1, 1),
+                        thing("gem", 1, 1, **fields),
+                    )
+                    world = self.convert()
+                    found = [("/a", 0, 0, "exit")] if listed else []
+                    self.assertEqual(
+                        [tuple(item[1:]) for item in world.findings if item.kind == kind],
+                        found,
+                    )
+                    self.assertEqual(self.objects(world)[0]["portal"]["at"], [1, 1])
+        self.add_map("a", thing("exit", 0, 0, hp=1, sp=1))
+        world = self.convert()
+        self.assertEqual([item.kind for item in world.findings], [kind])
         self.check_written(world)
 
     def test_plain_ground_is_terrain_and_everything_else_an_object(self):

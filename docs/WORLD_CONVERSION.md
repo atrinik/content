@@ -110,6 +110,7 @@ files, every faction writes down its numbers, also where they are the usual ones
 
 The Desert Plane passages form an endless loop, so they cannot lie side by side.
 Beyond each end of the loop the converter adds a row of portals to the other end.
+Where the other end is a wall, or nothing, it adds none.
 
 ## What stops it
 
@@ -125,6 +126,12 @@ Exits it cannot place do not stop it. They become objects without a portal and a
 listed in the report, for example stairs with nothing above or below them, exits
 run by a script, and the two entrances to random dungeons. Those two stay closed
 until the new server can make dungeons.
+
+An exit whose target is solid is listed as `exit: leads into something solid`. In
+Classic it puts people beside the target, on whichever side is free. The new server
+does not look for another place, so the exit would do nothing there: lead it to the
+right tile. Solid means no floor, or a wall, closed door, closed gate, terrain that
+needs a special ability, or a barrier for whoever lacks an item.
 
 Not converted: `maps/celestial-fixtures` and `maps/python` (test data) and
 `maps/styles` (patterns for random dungeons).

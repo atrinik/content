@@ -424,6 +424,7 @@ x 10
 y 2
 end
 arch ladder_up
+last_heal 0
 sub_layer 3
 z 44
 align 8

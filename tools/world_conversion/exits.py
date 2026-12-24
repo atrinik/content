@@ -35,6 +35,7 @@ class Exits:
     def __init__(self, maps: Mapping[str, ClassicMap], layout: Layout, values: Values):
         self._maps, self._layout, self._values = maps, layout, values
         self._pairs = defaultdict(list)
+        self._tiles: dict[str, dict[tuple[int, int], list[Thing]]] = {}
         for path, item in maps.items():
             for thing in item.things:
                 if self.is_exit(thing) and values.integer(thing, "sub_type"):
@@ -50,6 +51,19 @@ class Exits:
         plane = self._layout.planes[path]
         return Place(
             plane, layer, x + int(thing.get("x", "0")), y + int(thing.get("y", "0"))
+        )
+
+    def is_solid(self, place: Place) -> bool:
+        path = self._layout.tiles.map_at(*place)
+        if path is None:
+            return True
+        if path not in self._tiles:
+            tiles = self._tiles[path] = defaultdict(list)
+            for thing in self._maps[path].things:
+                tiles[int(thing.get("x", "0")), int(thing.get("y", "0"))].append(thing)
+        left, top, _ = self._layout.positions[path]
+        return self._values.is_solid(
+            self._tiles[path].get((place.x - left, place.y - top), ())
         )
 
     def _on_map(self, path: str, x: int, y: int) -> Place:

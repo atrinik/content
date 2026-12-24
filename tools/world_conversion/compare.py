@@ -19,6 +19,7 @@ from . import ConversionError
 from .layout import LOOP, OFFSETS, filename_coordinates
 from .names import Entry, Names, companion, companion_applies, names
 from .source import (
+    INTO_SOLID,
     ClassicMap,
     Faction,
     Material,
@@ -476,11 +477,21 @@ def _zone(
                 raise ConversionError(f"{path}: the zone differs from the settings")
 
 
-def _seams(records: Mapping[str, Any], world: _World) -> None:
-    """Beyond each end of the loop, a portal leads to its other end."""
+def _seams(maps, values, records: Mapping[str, Any], world: _World) -> None:
+    """Beyond each end of the loop, a portal leads to its other end.
+
+    There is none where the other end is solid.
+    """
 
     expected = {}
     loop = [record for path, record in records.items() if path in LOOP]
+    things = defaultdict(list)
+    for record in loop:
+        left, top = record["at"]
+        for thing in maps[record["path"][1:]].things:
+            things[left + int(thing.get("x", "0")), top + int(thing.get("y", "0"))].append(
+                thing
+            )
     if loop:
         plane, layer = loop[0]["plane"], loop[0]["layer"]
         first = min(record["at"][0] for record in loop)
@@ -488,6 +499,8 @@ def _seams(records: Mapping[str, Any], world: _World) -> None:
         top, height = loop[0]["at"][1], loop[0]["size"][1]
         for y in range(top, top + height):
             for beyond, target in ((first - 1, last), (last + 1, first)):
+                if values.is_solid(things[target, y]):
+                    continue
                 portal = {"layer": layer, "at": [target, y]}
                 expected[plane, layer, beyond, y] = portal
     if len(world.seams) != len(expected) or dict(world.seams) != expected:
@@ -567,14 +580,15 @@ def compare(
     _definitions(prototypes, fields, {item["id"]: item["fields"] for item in definitions})
     _treasures(source.treasures, fields, root)
     _factions(source.factions, fields, root)
-    listed = {tuple(finding[1:]) for finding in findings}
+    # An exit into something solid has a portal all the same.
+    listed = {tuple(finding[1:]) for finding in findings if finding[0] != INTO_SOLID}
 
     records = {item["path"][1:]: item for item in _read(root / "classic-maps.json")["maps"]}
     if set(records) != set(maps):
         raise ConversionError("the list of maps differs from the source")
     _positions(records)
     world = _load(root)
-    _seams(records, world)
+    _seams(maps, values, records, world)
     count = 0
     for path, item in maps.items():
         record = records[path]

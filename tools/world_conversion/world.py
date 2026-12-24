@@ -12,7 +12,7 @@ from . import ConversionError
 from .exits import Exits, Place
 from .layout import Layout, arrange
 from .names import Names, names
-from .source import FLOOR, ClassicMap, Material, Source, Thing, Values
+from .source import FLOOR, INTO_SOLID, ClassicMap, Material, Source, Thing, Values
 from .translate import PLACED_FIELDS, LeftOut, Translator
 from .treasure import depth, faction, faction_schema, treasure_list, treasure_schema
 
@@ -286,6 +286,8 @@ class Builder:
             if found.problem:
                 self._find("exit: " + found.kind, path, thing, thing)
             if found.target:
+                if self.exits.is_solid(found.target):
+                    self._find(INTO_SOLID, path, thing, thing)
                 plane = self.layout.planes[path]
                 placed["portal"] = _portal(plane, found.target)
         chunk.objects.append(placed)
@@ -409,6 +411,8 @@ class Builder:
                 if self.layout.tiles.map_at(plane, layer, x, y):
                     raise ConversionError(f"{seam.source}: no room beyond the edge")
                 target = Place(plane, layer, x - dx, y - dy)
+                if self.exits.is_solid(target):
+                    continue  # Nobody can walk on here.
                 chunk, tile = self._at(Place(plane, layer, x, y))
                 other, other_tile = self._at(target)
                 chunk.zone[tile] = other.zone[other_tile]

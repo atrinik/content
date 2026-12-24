@@ -3650,7 +3650,6 @@ x 20
 y 21
 end
 arch desk2
-no_pass 1
 direction 7
 x 20
 y 21

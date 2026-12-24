@@ -2308,7 +2308,7 @@
       "rationale": "The warm radius-5 glower now owns its established Old Outpost footprint without changing the surrounding interior composition.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "0e5e2843a2e2b0535f0bb3b322d94e088902cc2e5602cf42fbc116d21c6b3853"
+      "semantic_sha256": "dbb1fba84e2fd5cdcdecdf4c5f498067f723c788deae01443533136b0024a521"
     },
     "maps/shattered_islands/strakewood_island/rockforge/rockforge_0101": {
       "uncolored_disposition": "neutral",
@@ -2495,7 +2495,7 @@
         "321": "Map-local art override preserves the authored visual state for this reviewed light source.",
         "1064": "Map-local art override preserves the authored visual state for this reviewed light source."
       },
-      "semantic_sha256": "2e955548c709c3c95b38a39d733756d0c4d5095317f5a3513b5485583ae9bfbf"
+      "semantic_sha256": "52c8b72f82f711ef34e98c46ff3db0cdb715c76ead7a3db2f2ee09cc3cbf487b"
     },
     "maps/shattered_islands/strakewood_island/rockforge/rockforge_a_ab05": {
       "uncolored_disposition": "neutral",
@@ -3423,7 +3423,7 @@
       "rationale": "Rendered Brynknot in the strakewood_island batch; neutral map-local fill preserves the outdoor ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "1d45d93b8ca011c4950fa6fb093451edc535f2e35643e406abee30c22325991d"
+      "semantic_sha256": "b91f393a6d4fbcd97307a3907640e716c0bf49f4b882081fb27c1349c9052ef0"
     },
     "maps/shattered_islands/world_0_68_-1": {
       "uncolored_disposition": "neutral",
@@ -4160,9 +4160,9 @@
       "rationale": "Brynknot retains neutral ambient hierarchy; its four separately reviewed glowers are explicitly radius zero and remain non-emitting.",
       "visible_neutral": {},
       "art_overrides": {
-        "3014": "Map-local art override preserves the authored visual state for this reviewed light source."
+        "3015": "Map-local art override preserves the authored visual state for this reviewed light source."
       },
-      "semantic_sha256": "6f279a5826cec7ef77e48470797f2c08dc3cdaa3b9f914acb170a26b7acd0ae8"
+      "semantic_sha256": "1c41cf1476e747ba9748361bbebffd4f007d98b474c49b09c54c869abb7e6189"
     },
     "maps/shattered_islands/world_1_68_-1": {
       "uncolored_disposition": "neutral",
@@ -6119,7 +6119,7 @@
       "rationale": "Rendered Thieves Guild in the issue65_0186 batch; neutral map-local fill preserves the interior ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "bf95a06fe42519af643bfcaef92e27dae2598650144238e77e6e8e35a0f55f60"
+      "semantic_sha256": "c5ccef82fb31c97b4d22e3fe75524a2e3a530313ba48d2cd5e2527b803d99ded"
     },
     "maps/shattered_islands/world_8_45_-2": {
       "uncolored_disposition": "neutral",
@@ -6140,7 +6140,7 @@
       "rationale": "Rendered Thieves Guild in the issue65_0188 batch; neutral map-local fill preserves the interior ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "7fe0271105e31c0dd54f93c4228fab632e9e9e0d58695380042d47dbc0eee210"
+      "semantic_sha256": "8e65cebd74de272fff4251640e240f7c81db2bea978709d72ee8e7f87b8f746a"
     },
     "maps/shattered_islands/world_8_47": {
       "uncolored_disposition": "neutral",
@@ -6320,7 +6320,7 @@
       "rationale": "Rendered Asteria Auction House in the strakewood_island batch; neutral map-local fill preserves the outdoor ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "d4ef8a714f3ddd878045344e9efb8c6da46422702163bcab3586a139935d68bf"
+      "semantic_sha256": "270f7437d36de012a4dea0a5c98c6c3ac190ea1dc61146704d1e120e8aae982a"
     },
     "maps/shattered_islands/world_9_44_3": {
       "uncolored_disposition": "neutral",
@@ -6675,7 +6675,7 @@
       "expected_emitting_overlaps": 0,
       "intentional_non_emitters": {},
       "rationale": "All 402 visible magic lanterns own warm-gold illumination: 239 neutral helper sources move onto their fixtures, five duplicate compositions collapse atomically, established heterogeneous radius-3/4/5/6/7/9 footprints remain exact, and the 101 previously dark fixtures inherit form-specific reviewed defaults.",
-      "semantic_sha256": "a68d429b1dd7199849f3cdb1fc3958c06898e38d8ce608b63e4274cc83215b11"
+      "semantic_sha256": "e0873af20db24d8e66d2827b56ddafb79721f595f70b423f10fb0119fd08d897"
     },
     "magic-wall-rune-fixtures": {
       "archetypes": [
@@ -6806,7 +6806,7 @@
         "maps/shattered_islands/strakewood_island/apartments/apartment_luxurious:5:9:candlelight1.101:1": "The co-located visible wall fireplace owns the reviewed compact source; this candle is locally dark to prevent mixed-color additive over-lighting."
       },
       "rationale": "All visibly lit candle fixtures use the warm-gold palette and reviewed small defaults while local radii preserve existing room footprints; the four-part composite retains one candle source, and the mixed candle/fireplace tile retains only its visible fireplace source.",
-      "semantic_sha256": "1a93c08bc0ce5303dbbbb92ab6c89b15890ecf9876bad215b561b9c87ff9cec0"
+      "semantic_sha256": "2c4a76a255dbfbdc50f8026bf5abe727e211cdbce00985444dba7001b4279022"
     }
   },
   "source_review": {

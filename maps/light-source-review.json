@@ -3423,7 +3423,7 @@
       "rationale": "Rendered Brynknot in the strakewood_island batch; neutral map-local fill preserves the outdoor ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "b91f393a6d4fbcd97307a3907640e716c0bf49f4b882081fb27c1349c9052ef0"
+      "semantic_sha256": "f2a756f1490dad2bbe142f716a6aecf5111bd17ef1d2f00e337c615a9970d632"
     },
     "maps/shattered_islands/world_0_68_-1": {
       "uncolored_disposition": "neutral",
@@ -4160,9 +4160,9 @@
       "rationale": "Brynknot retains neutral ambient hierarchy; its four separately reviewed glowers are explicitly radius zero and remain non-emitting.",
       "visible_neutral": {},
       "art_overrides": {
-        "3015": "Map-local art override preserves the authored visual state for this reviewed light source."
+        "3019": "Map-local art override preserves the authored visual state for this reviewed light source."
       },
-      "semantic_sha256": "1c41cf1476e747ba9748361bbebffd4f007d98b474c49b09c54c869abb7e6189"
+      "semantic_sha256": "50e69e0717cf0a3024b2789078a60c673dd2c21e9c37e1595486c7478e9bcdc9"
     },
     "maps/shattered_islands/world_1_68_-1": {
       "uncolored_disposition": "neutral",
@@ -5863,7 +5863,7 @@
       "rationale": "Rendered Asteria Sewers in the issue65_0173 batch; neutral map-local fill preserves the interior ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "00f98dcaad68c94348c8abd692c208632fe6339feb501e19d6b74582a67f0404"
+      "semantic_sha256": "53b85e4df01a5668beaa8be9266660422cb22e2157d9714d409b30d40cace31b"
     },
     "maps/shattered_islands/world_7_48": {
       "uncolored_disposition": "neutral",
@@ -6119,7 +6119,7 @@
       "rationale": "Rendered Thieves Guild in the issue65_0186 batch; neutral map-local fill preserves the interior ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "c5ccef82fb31c97b4d22e3fe75524a2e3a530313ba48d2cd5e2527b803d99ded"
+      "semantic_sha256": "d0d0ec59753430cc1bffcf422fc4e55655af55757b24749184b0dec590019471"
     },
     "maps/shattered_islands/world_8_45_-2": {
       "uncolored_disposition": "neutral",
@@ -6140,7 +6140,7 @@
       "rationale": "Rendered Thieves Guild in the issue65_0188 batch; neutral map-local fill preserves the interior ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "8e65cebd74de272fff4251640e240f7c81db2bea978709d72ee8e7f87b8f746a"
+      "semantic_sha256": "38347971e730fb4316d6e44a61a54d096984766b0f2cda418f9283c9c2871403"
     },
     "maps/shattered_islands/world_8_47": {
       "uncolored_disposition": "neutral",
@@ -6675,7 +6675,7 @@
       "expected_emitting_overlaps": 0,
       "intentional_non_emitters": {},
       "rationale": "All 402 visible magic lanterns own warm-gold illumination: 239 neutral helper sources move onto their fixtures, five duplicate compositions collapse atomically, established heterogeneous radius-3/4/5/6/7/9 footprints remain exact, and the 101 previously dark fixtures inherit form-specific reviewed defaults.",
-      "semantic_sha256": "e0873af20db24d8e66d2827b56ddafb79721f595f70b423f10fb0119fd08d897"
+      "semantic_sha256": "9fa8684107f8995bab980e9b80f5d4e9bb614234ed28f556e0dc3d30d29d9dbf"
     },
     "magic-wall-rune-fixtures": {
       "archetypes": [
@@ -6806,7 +6806,7 @@
         "maps/shattered_islands/strakewood_island/apartments/apartment_luxurious:5:9:candlelight1.101:1": "The co-located visible wall fireplace owns the reviewed compact source; this candle is locally dark to prevent mixed-color additive over-lighting."
       },
       "rationale": "All visibly lit candle fixtures use the warm-gold palette and reviewed small defaults while local radii preserve existing room footprints; the four-part composite retains one candle source, and the mixed candle/fireplace tile retains only its visible fireplace source.",
-      "semantic_sha256": "2c4a76a255dbfbdc50f8026bf5abe727e211cdbce00985444dba7001b4279022"
+      "semantic_sha256": "bdbb3c261442519c91ba78d0eaf9068556d189251580729bc8bc3a1208b09d99"
     }
   },
   "source_review": {

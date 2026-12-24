@@ -3362,6 +3362,7 @@ x 21
 y 13
 end
 arch ladder_up
+last_heal 0
 sub_layer 3
 z -4
 align -8

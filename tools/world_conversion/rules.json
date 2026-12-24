@@ -219,7 +219,7 @@
     "cones without a direction or target": "they go around the caster, half as far",
     "destruction: 5 more damage and the intelligence of the caster": "characters of the new server have no such number yet",
     "rain of healing: only friends, not the caster, and it needs somebody to heal": "a rule, not a value",
-    "frost nova, meteor swarm, bullet swarm and bullet storm: the parts start one after the other": "each from a random tile beside the caster, the last one straight ahead",
+    "frost nova, meteor swarm, bullet swarm and bullet storm: the parts start one after the other": "each from a random tile near the caster, the last one straight ahead",
     "healing: the healer waits 3 actions longer": "a rule of fighting, which the new server sets itself",
     "finger of death: does nothing to the undead": "a rule, not a value",
     "recharge: 1 in 6 destroys the wand, otherwise it is as good as new": "no wands before step 4",

@@ -82,7 +82,7 @@ spells, or the level of the wand, rod, scroll or potion. Growth by levels rounds
 | `aim` | `nothing`: the caster, or what is around. `line`: a direction. `player`: the caster or a player. `enemy`: a target |
 | `tiles`, `tiles_growth_levels` | How far it reaches: `tiles` + L / `tiles_growth_levels`, at least 1 |
 | `blast_tiles` | It bursts where it hits, so many tiles around |
-| `damage` | Up to `damage` × (0.75 + 0.25 × L), times a random factor from 0.8 to 1. This is for **each hit**: a `spell_cone`, and what a burst leaves, stays on a tile for 3 or 4 actions and hits with each one |
+| `damage` | Up to `damage` × (0.75 + 0.25 × L), times a random factor from 0.8 to 1. This is for **each hit**, and cones and bursts hit several times. See below |
 | `heals_least`, `heals_most`, `heals_per_level` | Heals a random amount from `heals_least` to `heals_most` + `heals_per_level` × L. So the least stays the same, and only the most grows. Greater healing adds two random amounts, so the middle comes up more often |
 | `only_party` | Heals the members of the party on the same map |
 | `cures` | Which bad things end |
@@ -102,6 +102,12 @@ spells, or the level of the wand, rod, scroll or potion. Growth by levels rounds
 | `works_in_safe_places` | It can be cast where harm is forbidden |
 | `is_unfinished` | It does nothing in Classic, and costs nothing: confuse, summon golem, town portal, poison fog and create bomb |
 
+**Cones and bursts.** They spread out by one tile with each action, and a tile stays hit for
+some actions. At a distance of *d* tiles that makes (`tiles` − *d*) / 2 + 1 hits, rounded down,
+if somebody stands still. For a burst take `blast_tiles`. So firestorm hits 3, 3, 2, 2 and 1
+times from near to far, and holy word 4, 3, 3, 2, 2 and 1 times. Where a burst starts, only
+the meteor or asteroid itself hits.
+
 **Diseases.** The disease gets the level of the caster. Take *D*, a random number like
 `damage` that starts from `disease_strength`, and *S* = L / `disease_growth_levels`. What the
 disease has as 0 stays 0.
@@ -114,9 +120,10 @@ disease has as 0 stays 0.
 | `disease.infection_chance_in_127` | + S / 2 |
 | `disease.infection_range`, if above 0 | + S / 4 |
 | `disease.survives_outside_actions` | + S |
+| `experience` | 0, so that nobody can infect a creature to earn from its cure |
 
 **Around the caster.** Rain of healing heals friends beside the caster, but not the caster.
-Party heal does both.
+Party heal heals the caster too.
 
 Some values at different levels, from a local Classic server:
 

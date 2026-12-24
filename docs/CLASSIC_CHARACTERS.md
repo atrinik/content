@@ -22,7 +22,8 @@ beyond that. "Proposal" is not decided.
 | What | Proposal |
 | --- | --- |
 | Text and title of written books, with who signed them and when | Fields of an item. Books are only read in step 3, but the text must fit |
-| Values that Classic rolled for one item: bonuses, price, level, weight, title, picture | A list of changed fields per item, by the names in World fields. Classic changes any field, not only by artifact |
+| Values that Classic rolled for one item: bonuses, price, level, weight, title, picture | A list of changed fields and yes-or-no marks per item, by the names in World fields. Classic changes any of them, not only by artifact |
+| Which lock a key opens, what a container accepts, the mana in a crystal | Fields of an item |
 | Which spell a wand, rod, scroll or potion holds, its level and charges | Fields of an item |
 | Curses that cannot be lifted, damnation, "cannot be dropped", "vanishes when dropped", quest item, bound to one player (with that player's name) | Fields of an item |
 | Locked against dropping; not yet paid for | Locked: a field of an item. Unpaid: see the decisions below |
@@ -97,8 +98,11 @@ growing row of folders from the first letters, such as `m/mi/mir`.
 
 - Folder and file names are lower-case. A character's folder can hold spaces and apostrophes.
 - The shelves are SQLite files with today's Python, with pickled values. `guilds` stays
-  open, so `guilds-wal` and `guilds-shm` can hold the newest changes. **Stop the server
+  open, so `guilds-wal` and `guilds-shm` can hold the newest changes; `postoffice` can have
+  such files too. **Stop the server
   before copying.** Older files may have another database format.
+- The post, the guild and its log always lie in `../server/data` from where the server runs,
+  even if it was started with another data directory. Normally that is the same place.
 - **The auction file is not in the data directory.** A copy of only that directory misses
   it. The items on sale are in `unique-items`, not in that file.
 - `tmp/` and its list `temp.maps` hold public maps with dropped items until the map resets.
@@ -134,8 +138,8 @@ The header of `player.dat`, up to the line `endplst`:
 
 | Entry | What | Invented example | Goes to |
 | --- | --- | --- | --- |
-| `map` | Where they are. A path, or `unique-v1:<account>:<character>:<path>` for a private map | `/shattered_islands/world_0_70` | S2, with `classic-maps.json` |
-| `bed_map`, `bed_x`, `bed_y` | Safe place, the bed last used. It can be a private map, or the jail | `/shattered_islands/world_0_70`, `5`, `6` | S2 |
+| `map` | Where they are. A path, or for a private map one of two forms: `unique-v1:<account>:<character>:<path>`, or the full name of its file on the server's disk, from `/` on | `/shattered_islands/world_0_70` | S2, with `classic-maps.json` |
+| `bed_map`, `bed_x`, `bed_y` | Safe place, the bed last used. It can be a private map, in either form, or the jail | `/shattered_islands/world_0_70`, `5`, `6` | S2 |
 | `faction`, one a line | Reputation, a decimal number that can be negative | `incuna_barn_ants 2.0e+03` | No row |
 | `fame` | A whole number. Nothing in the content changes it | `0` | No row |
 | `no_chat` | Muted, 0 or 1 | `0` | Step 4, chat |
@@ -154,7 +158,7 @@ The character is itself the first object. What counts of it:
 | `hp`, `sp` | Health and mana now | up to `maxhp`, `maxsp` | S2 |
 | `food` | How full | 0 to 999, 750 for a new one | No row |
 | `is_male`, `is_female` | Gender, if it differs from the look | | S2, follows from the look |
-| `exp`, `level` | Sum of the skills, counted anew at login | level 1 to 115 | S2, from the skills |
+| `exp`, `level` | Counted anew at login from the skills, by the rule below | level 1 to 115 | S2, from the skills |
 
 Everything else on it is counted anew at each login from look, level, worn items and
 effects: attributes, `maxhp`, `maxsp`, `wc`, `ac`, `dam`, `attack_…`, `protect_…`, `block`,
@@ -180,6 +184,7 @@ Not everything in there is an item:
 | Money | `coppercoin`, `silvercoin`, `goldcoin` and the others | S2, one amount. Also inside containers |
 | Bank and homes | `player_info` | Step 4 |
 | Effect | see [Effects](#effects) | S2 has room; S4, S3 and S7 use it |
+| Script of an item | `type` 118 inside the item. A few have one, such as a smoking pipe. It is the definition's, not a content | Not carried over; the item is |
 | Item | all others | S3 |
 
 ### Skills and spells
@@ -192,6 +197,9 @@ Not everything in there is an item:
   `karate`, `two_hand_mastery`, `polearm_mastery`), but the content has none of them.
 - **A spell** is known or not. The program has 52. Not every one has a counterpart that works
   yet, so an unknown one is kept by name.
+- **The character's experience is not the plain sum.** `find_traps` and `remove_traps` count
+  a fifth. `inscription`, `literacy`, `meditation` and `construction` count nothing. The
+  total stops at 67,200,000,000.
 - Either can have a `quickslot`.
 - Goes to: S2 for the lists, C3 for levels and values, S7 for the first three spells.
 
@@ -206,12 +214,14 @@ Not everything in there is an item:
 | Curse | `cursed`, `damned`, `cursed_perm`, `damned_perm` | `1` | S3 for the first two; the lasting ones: no row |
 | Worn, open or lit | `applied` | `1` | S3 |
 | Fuel, ink, charges, nourishment | `food`, `maxhp`; for a rod `hp`, `maxhp` | `food 974` | S3 for lamps; others: no row |
+| Mana in a crystal | `sp` now, `maxsp` at most | `sp 300` | No row |
 | Spell inside | `spell_id`, `level` | `spell_firebolt`, `61` | S3 for potions, else S7; no row for the field |
 | Player's name for it | `custom_name`, up to 127 bytes. Not for money and books | `Old Friend` | S3 |
 | Book | `name`, `msg` (up to 2,037 bytes of UTF-8), `title`, `exp`, `level` | `My Invented Tale` | No row |
 | Signature | `book_finalized`, `book_signer`, `book_signed_date` (the game's calendar), `book_signed_utc` | `Mira O'Test` | No row |
-| Names and looks | `name`, `name_pl`, `title`, `race`, `slaying`, `msg`, `face`, `inv_face`, `animation`, `inv_animation`, `glow` | `title of slaying` | Partly by the artifact; no row |
-| Bonuses | `Str`, `Dex`, `Con`, `Pow`, `Int`, `hp`, `sp`, `maxhp`, `maxsp`, `wc`, `ac`, `dam`, `wc_range`, `magic`, `block`, `absorb`, `speed`, `weapon_speed`, `attack_…`, `protect_…`, `path_attuned`, `path_repelled`, `path_denied` | `Str 1`, `protect_cold 21` | No row. Rings and amulets are rolled one by one, so no definition has their values |
+| What it fits | `slaying`: for a key the lock it opens, for a container the key it needs, for a weapon or arrow whom it hurts more. `race`: kind of ammunition, what a container accepts, what refills a lamp | `slaying invented_door_7` | No row. Many keys on the maps have their own |
+| Names and looks | `name`, `name_pl`, `title`, `msg`, `face`, `inv_face`, `animation`, `inv_animation`, `glow` | `title of slay` | Partly by the artifact; no row |
+| Bonuses | `Str`, `Dex`, `Con`, `Pow`, `Int`, `hp`, `sp`, `maxhp`, `maxsp`, `wc`, `ac`, `dam`, `wc_range`, `magic`, `block`, `absorb`, `speed`, `weapon_speed`, `attack_…`, `protect_…`, `path_attuned`, `path_repelled`, `path_denied`; `exp` is faster walking, `food` on a ring or amulet is needing less food, `last_sp` on armour is the highest speed it allows; marks such as `reflect_missile`, `reflect_spell`, `lifesave`, `see_invisible`, `can_see_in_dark`, `stealth`, `xrays` | `Str 1`, `reflect_spell 1` | No row. Rings and amulets are rolled one by one, so no definition has their values |
 | Needs | `item_level`, `item_skill`, `item_power` | `item_power 2` | No row |
 | Price, weight | `value` in copper, `weight` in grams | `value 1003` | No row for changed ones |
 | Material | `material`, `material_real` | `267` | No row |
@@ -221,6 +231,8 @@ Not everything in there is an item:
 | Contents | Objects inside; `carrying` is their weight | | Groups and bags, C3 and S3 |
 | Lure or trap | `is_trapped` | `1` | S3, chests |
 
+- **The same field means different things on different kinds**: `food` is fuel, ink, charges or
+  a bonus, `exp` is a book's reward or a ring's speed. World fields says which for each kind.
 - Equal items may lie in several stacks. Order in the file is the order in the bag; the
   design sorts anew.
 - Bag slots are new. Old containers fill them as far as there is room; the rest are carried
@@ -235,7 +247,8 @@ Not everything in there is an item:
 ### Quests
 
 `quest_container` in the character holds one object for each quest, and these hold one for
-each part; a part can hold parts.
+each part. Parts within parts, as a quest is written, lie side by side here, each under its
+own name only.
 
 | Field | On the holder of all | On a quest | On a part |
 | --- | --- | --- | --- |
@@ -250,10 +263,12 @@ Example, invented: the quest `two_lovers_doomed` begun, its part `deliver_tortwa
 begun, 1 needed.
 
 - Some quests keep notes under names of their own, on the quest or the part. Today these are
-  `forgotten_tunnels_magic_mouth` in `lost_memories`, and `1` for the bomb chests in
-  `clearhaven_mine`. The import must take names it does not know here.
+  `forgotten_tunnels_magic_mouth` in `lost_memories`, and `clearhaven_mine_bomb_` with the
+  chest's own ending in a part of `clearhaven_mine`. The import must take names it does not know here.
 - An item marked `one_drop` is given only once. Classic remembers that as a finished quest
-  with the item's name and no parts. Without it the item could be had twice.
+  without parts, under a name written on the map, which is **not** the item's. Those in use
+  are `redhelm_lost_pouch`, `scursaur_smoking_pipe`, `hierro_ring`, `drula_gloves`,
+  `king_rhun_cloak` and `brynknot_abyss_crystal`. Without it the item could be had twice.
 - The 16 quests: `clearhaven_mine`, `construction_of_telescope`,
   `crazymix_alchemical_reagents`, `escaping_deserted_island`, `fort_sether_illness`,
   `frevia_tomboyish_fairy`, `galann_revenge`, `gandyld_mana_crystal`, `lairwenn_notes`,
@@ -265,17 +280,18 @@ begun, 1 needed.
 
 | Effect | Object | What must be kept | Goes to |
 | --- | --- | --- | --- |
-| Death's weakness, lost attributes | `depletion`, `soul_depletion` | Points lost of each attribute. No end until cured | S4 has another kind of weakness. No row for this one |
+| Death's weakness, lost attributes | `depletion` | Points lost of each attribute. No end until cured | S4 has another kind of weakness. No row for this one |
+| Worn items too strong for the character | `soul_depletion` | Attributes and protections lost, time | No row |
 | Poison | `poisoning` | Damage, attributes lost, time | S4 |
 | Confused, blind, slowed | `confusion`, `blindness`, `slowness` | Time | S4, S7 |
 | Illness and its symptoms | the illness, such as `flu`, and `symptom` | Which, level, attributes lost, time | No row |
 | Immunity | `immunity` | Which illness, level. No end | No row |
-| Potion | `force` of type 115 | Bonuses, time. A cursed one lasts up to three times as long | S3 |
+| Potion | `force` of type 115 | Bonuses, attacks, time. A cursed one lasts up to three times as long | S3 |
 | Food | `force` named `food effect` | Bonuses, time, and which food, so that two do not add up | S3 |
 | Spell on oneself | `force_effect`, with the spell in `value` | Bonus up to `Str` 2 or `protect_…` 50, time | S7 and later |
-| Pipeweed | `pipeweed_force` | Bonuses, time | No row |
+| Pipeweed | `force` of type 115 named `pipeweed_force` | Bonuses, time | No row |
 | Word of recall under way | `force` of type 96 | Time | Not needed after the switch |
-| Jail | `jail_force`, and the jail as safe place | Time | Operator |
+| Jail | `force` named `jail_force`, and the jail as safe place | Time, or no end | Operator |
 | Mark of a map | `force` with a text in `slaying` | The text, time. Only two are in use, `underground_city_force1` and `underground_city_force_drow`, both short | Step 4 |
 
 Time is held as `food`, `speed` and `speed_left` together: `food` counts down once per
@@ -284,15 +300,15 @@ counts `speed_left` up to 0 instead. What a player sees of an effect is stored b
 `player_status_key`, `player_status_name` and `player_status_tooltip`; it can be made again.
 
 Most effects last seconds or minutes, so on the day of the switch only the ones without an
-end matter: lost attributes, illness and immunity.
+end matter: lost attributes, illness, immunity, and jail for life.
 
 ## Kept elsewhere
 
 | What | Where and form | Bounds | Invented example | Goes to |
 | --- | --- | --- | --- | --- |
 | **Bank** | `player_info` named `BANK_GENERAL`; `value` in copper | A whole number of 64 bits | `value 123400` | Step 4 |
-| **Post** | `postoffice`: receiver's name, then a list of parcels with sender, item's name, and the item as an object | Not for locked, worn, bound, quest or quick-slot items, money, or full containers. The money from an auction comes as a locked pouch | from `Sender Invented`: `iron dagger` | Step 4 |
-| **Auction** | The item lies on one of four maps, `shattered_islands/world_9_44_1` to `_4`, in `unique-items`, with `auction_house_seller`, `auction_house_value`, `auction_house_id`. `auction_house_<region>` has the rooms and the last number | 50 per seller, together worth up to 100,000,000 copper | `auction_house_value 500` | Step 4 |
+| **Post** | `postoffice`: receiver's name, then a list of parcels with sender, item's name, and the item as an object | Not for locked, worn or quick-slot items, those that cannot be dropped, quest items, money, or full containers. Items bound to one player are allowed. The money from an auction comes as a locked pouch | from `Sender Invented`: `iron dagger` | Step 4 |
+| **Auction** | The item lies on one of four maps, `shattered_islands/world_9_44_1` to `_4`, in `unique-items`, with `auction_house_seller`, `auction_house_value`, `auction_house_id`. `auction_house_<region>` has the rooms and the last number | 50 for each seller, each worth up to 100,000,000 copper as a whole stack | `auction_house_value 500` | Step 4 |
 | **Apartment** | `player_info` named `incuna_apartment`, `strakewood_island_apartment` or `eld_woods_island_apartment`; `slaying` is the tier, `race`, `last_sp`, `last_grace` the way back out. One of each | `cheap`, `normal`, `expensive`, `luxurious`, not all everywhere | `slaying normal` | Step 4 |
 | **House** | `player_info` named `luxury_house`; `msg` lists houses with "paid until", `slaying` is the last one. Only `greyton` | 5,000 copper a day, paid up to 120 days ahead | `[["greyton", 1790000000]]` | Step 4 |
 | **What is in a home** | One whole map file per floor of the home, with walls, floors, furniture, signs, chests and what is in them | Anything a player can drop or build | `$shattered_islands$strakewood_island$apartments$apartment_normal` | Step 4 |
@@ -338,8 +354,10 @@ enough, and unknown names can be kept.
 
 - Character: look, name, place, safe place, health, mana, food, skills with experience,
   spells, money, quick slots, and lists of effects, quests, items.
-- Item, effect, quest and part each need **room for more fields by name**, not only the ones
-  that the first rows use.
+- Item, effect, quest and part each need **room for more fields by name**, numbers, texts and
+  yes-or-no marks, not only the ones that the first rows use.
+- The character's level comes from the skills by the rule under Skills and spells, not from
+  their plain sum.
 - Keep what the world does not know, for items, spells, skills, quests and effects alike.
 - Money needs 64 bits.
 - An old character's name, and an item's owner, are references. Give characters a number of
@@ -349,7 +367,7 @@ enough, and unknown names can be kept.
 
 **From the code that writes.** Every place in the Classic server, its two plugins and the
 content's Python scripts that opens a file for writing was listed and looked at. The rest,
-such as logs, the certificate, clock, lists of pictures and settings, belongs to the server.
+such as logs, access codes for the server, the certificate, clock, lists of pictures and settings, belongs to the server.
 For objects, the list comes from the one function that writes them: 95 names, where
 `attack_` and `protect_` stand for 21 each, and 108 yes-or-no marks.
 
@@ -361,7 +379,8 @@ spell effects, illness, a death, an item in an auction, items in a home, and ite
 guild's storage. A second character was never played. Then the server was stopped, every
 file it had written was sorted into the tables above, and every name of an entry or field
 in the character's files, homes and `unique-items` was compared with the writing function
-and this page by a script. Only the entries of a map's header and some marks of building
+and this page by a script. That finds a missing name, not a wrong meaning; the meanings were
+read in the code, a second time by an independent reviewer, who corrected several. Only the entries of a map's header and some marks of building
 blocks are left out here, because they come from this repository. The character was loaded and saved again.
 
 **Not covered by the trial, only read in the code:** building in a home, poisoning,
@@ -393,5 +412,5 @@ For whoever writes the reader. Besides `arch`, `end`, `msg` … `endmsg` and fre
 - **Marks that matter on a carried item:** `identified`, `been_applied`, `applied`,
   `inv_locked`, `unpaid`, `cursed`, `damned`, `cursed_perm`, `damned_perm`, `startequip`,
   `soulbound`, `no_drop`, `quest_item`, `one_drop`, `is_trapped`, `is_named`, `is_magical`,
-  `unique`, `two_handed`, `no_skill_ident`, `is_used_up`. The other marks come from the
-  definition, or describe creatures, maps and the running game.
+  `unique`, `two_handed`, `no_skill_ident`, `is_used_up`, and those under Bonuses. **Any other
+  mark that is saved on an item differs from its definition too**, so it is kept, not dropped.

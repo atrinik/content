@@ -8,6 +8,7 @@ from typing import Any, Mapping, NamedTuple, Optional
 
 from . import ConversionError
 from .names import Entry, Names, companion, companion_applies
+from .rules import rules
 from .source import Material, Source, Thing, Values
 
 
@@ -48,6 +49,7 @@ class Translator:
     def __init__(self, names: Names, values: Values, source: Source):
         self.names = names
         self.values = values
+        self.rules = rules()
         self.materials = material_ids(source.materials)
         self.lists = {"treasure_list": source.treasures, "faction": source.factions}
         self._known: dict[tuple, dict[str, Any]] = {}
@@ -56,6 +58,11 @@ class Translator:
         """Translate what an object changes about its definition."""
 
         return self._fields(thing, thing.fields, Thing(thing.name, (), None, ()))
+
+    def group(self, thing: Thing) -> Optional[str]:
+        """Return the group of an item, or None if it has none or is no item."""
+
+        return self._everything(thing).get("group")
 
     def definition(self, name: str) -> tuple[dict[str, Any], list[LeftOut]]:
         """Translate what an archetype says, or what an artifact changes."""
@@ -181,6 +188,8 @@ class Translator:
             other = companion(entry)
             if other and companion_applies(entry, value):
                 put(other, True)
+        for name, value in self.rules.fields(self.values, thing, kind).items():
+            put(name, value)
         return result
 
     def _entry(self, thing: Thing, field: str) -> Entry:

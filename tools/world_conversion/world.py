@@ -14,6 +14,7 @@ from .exits import Exits, Place
 from .interfaces import speaker_id
 from .layout import Layout, arrange
 from .names import Names, names
+from .rules import LEVELS, level_schema, rules
 from .source import FLOOR, INTO_SOLID, ClassicMap, Material, Source, Thing, Values
 from .translate import PLACED_FIELDS, LeftOut, Translator
 from .treasure import depth, faction, faction_schema, treasure_list, treasure_schema
@@ -25,6 +26,7 @@ IDENTIFIER = re.compile(r"[a-z0-9][a-z0-9_.-]{0,127}")
 MAPS_FILE = "classic-maps.json"
 SEAM = "atrinik.org/seam"
 SEAM_PROTOTYPE = "invis_exit"
+UNKNOWN = "nobody has decided this yet"
 NO_PLACE = "a definition has no place of its own"
 # Map settings with no place in a zone: MAPS_FILE keeps them.
 OTHER_FIELDS = re.compile(
@@ -44,12 +46,24 @@ class Finding(NamedTuple):
     object: str
 
 
+class Items(NamedTuple):
+    """In which group each item is, by definition, and what is not in one."""
+
+    groups: Mapping[str, list[str]]
+    # An object can be of another kind than its definition: definition, group, places.
+    other_groups: list[Mapping[str, Any]]
+    without_group: list[Mapping[str, Any]]  # Kind, reason, definitions and places.
+    bags: Mapping[str, Mapping[str, Any]]
+    not_bags: Mapping[str, str]  # Containers one can carry, and why they are no bags.
+
+
 class World(NamedTuple):
     documents: Mapping[str, Any]  # By path below the world root.
     counts: Mapping[str, int]
     exits: Mapping[str, int]
     findings: tuple[Finding, ...]
     left_out: Mapping[LeftOut, list[str]]  # Unused settings, and where they were.
+    items: Items
     talk_findings: tuple[TalkFinding, ...] = ()
 
 
@@ -137,6 +151,8 @@ class Builder:
         self.exit_kinds: Counter[str] = Counter()
         self.counts: Counter[str] = Counter()
         self.findings: list[Finding] = []
+        self.other_groups: dict[tuple[str, str], list[str]] = defaultdict(list)
+        self.without_group: dict[str, dict[str, list[str]]] = {}
 
     def build(self) -> World:
         records = [self._map(path) for path in sorted(self.maps)]
@@ -182,7 +198,11 @@ class Builder:
                 if path in documents:
                     raise ConversionError(f"two of {kind} share the name {result}")
                 documents[path] = _document(kind, result, fields)
+        documents[f"defs/level_table/{LEVELS}.jsonc"] = _document(
+            "level_table", LEVELS, rules().level_table()
+        )
         talks = self._talks()
+        items = self._items()
         for kind, found in (
             ("dialogue", talks.definitions),
             ("quest", talks.quest_definitions),
@@ -202,7 +222,15 @@ class Builder:
             dialogues=len(talks.definitions),
             topics=sum(len(item["topics"]) for item in talks.definitions.values()),
             quests=len(talks.quest_definitions),
+            items=sum(map(len, items.groups.values())),
+            bags=len(items.bags),
+            levels=len(rules().levels),
             **{
+                "spells with values": sum(
+                    "spell" in item["fields"]
+                    for path, item in documents.items()
+                    if path.startswith("defs/proto/")
+                ),
                 "treasure lists": len(self.source.treasures),
                 "parts of quests": sum(
                     len(item["parts"]) for item in talks.quest_definitions.values()
@@ -215,7 +243,59 @@ class Builder:
             dict(self.exit_kinds.most_common()),
             tuple(sorted(self.findings)),
             {key: sorted(self.left_out[key]) for key in sorted(self.left_out)},
+            items,
             talks.findings,
+        )
+
+    def _without_group(self, thing: Thing, places: str, where: str) -> None:
+        """Note something that can be picked up and is in no group."""
+
+        if self.translator.group(thing) or not rules().is_item(self.values, thing):
+            return
+        kind = self.names.kind(self.values.get(thing, "type"))
+        known = self.without_group.setdefault(kind, {"definitions": [], "places": []})
+        known[places].append(where)
+
+    def _note_group(self, thing: Thing, fields: Mapping[str, Any], where: str) -> None:
+        if "group" in fields:
+            self.other_groups[identifier(thing.name), fields["group"]].append(where)
+        self._without_group(thing, "places", f"{where} {thing.name}")
+
+    def _told(self, thing: Thing) -> dict[str, Any]:
+        """Return the fields of something that a talk gives or asks for."""
+
+        fields = self.translator.fields(thing)[0]
+        self._note_group(thing, fields, "in a talk:")
+        return fields
+
+    def _items(self) -> Items:
+        groups: dict[str, list[str]] = {name: [] for name in rules().groups}
+        bags, not_bags = {}, {}
+        for name in sorted(self.classic_names):
+            thing = Thing(self.classic_names[name], (), None, ())
+            self._without_group(thing, "definitions", name)
+            group = self.translator.group(thing)
+            if not group:
+                continue
+            groups[group].append(name)
+            if self._kind(thing.name) == "container":
+                bag = rules().bag(self.values, thing)
+                if bag:
+                    bags[name] = bag
+                else:
+                    not_bags[name] = rules().not_bags.get(name, UNKNOWN)
+        return Items(
+            groups,
+            [
+                {"definition": name, "group": group, "places": sorted(places)}
+                for (name, group), places in sorted(self.other_groups.items())
+            ],
+            [
+                {"kind": kind, "why": rules().without_group.get(kind, UNKNOWN), **found}
+                for kind, found in sorted(self.without_group.items())
+            ],
+            bags,
+            not_bags,
         )
 
     def _talks(self) -> Dialogues:
@@ -242,7 +322,7 @@ class Builder:
             source.speakers,
             source.quests,
             self.values,
-            lambda thing: self.translator.fields(thing)[0],
+            self._told,
             Places(
                 find,
                 self.exits.is_solid,
@@ -378,6 +458,7 @@ class Builder:
                 result[field] = value
         fields, left_out = self.translator.fields(thing)
         self._leave_out(left_out, f"{where} {thing.name}")
+        self._note_group(thing, fields, where)
         self._link_talk(fields, owner)
         if fields:
             result["fields"] = fields
@@ -535,6 +616,7 @@ def _profile(table: Names, treasure_depth: int) -> dict[str, Any]:
     layer = {"type": "string", "values": list(LAYERS), "required": True}
     fields = table.schema()
     fields["event"]["fields"]["dialogue"] = {"type": "reference", "target": "dialogue"}
+    from_rules = rules().schema()
     talks = schemas()
     artifact = {
         "weight": integer,
@@ -555,13 +637,14 @@ def _profile(table: Names, treasure_depth: int) -> dict[str, Any]:
         "artifact": {"type": "object", "fields": artifact},
         "carries": {"type": "json"},
     }
-    if own.keys() & fields.keys():
+    if own.keys() & fields.keys() or from_rules.keys() & (own.keys() | fields.keys()):
         raise ConversionError("a field and a part of the definition share a name")
+    fields.update(from_rules)
     return {
         "profile/profile.jsonc": {
             "format": "tilewright.profile/1",
             "id": "atrinik",
-            "version": "0.4.0",
+            "version": "0.5.0",
             "projection": {"kind": "isometric", "tile_width": 48, "tile_height": 24},
             "render_layers": list(LAYERS),
             "ground_layers": ["floor", "mask"],
@@ -572,6 +655,7 @@ def _profile(table: Names, treasure_depth: int) -> dict[str, Any]:
                 "faction": {"schema": "schema/faction.jsonc"},
                 "dialogue": {"schema": "schema/dialogue.jsonc"},
                 "quest": {"schema": "schema/quest.jsonc"},
+                "level_table": {"schema": "schema/level_table.jsonc"},
             },
             "object_fields": "schema/object.jsonc",
             "zone_properties": "schema/zone.jsonc",
@@ -586,6 +670,7 @@ def _profile(table: Names, treasure_depth: int) -> dict[str, Any]:
         "profile/schema/faction.jsonc": schema(faction_schema(table)),
         "profile/schema/dialogue.jsonc": schema(talks["dialogue"]),
         "profile/schema/quest.jsonc": schema(talks["quest"]),
+        "profile/schema/level_table.jsonc": schema(level_schema()),
         "profile/schema/zone.jsonc": schema(table.zone_schema()),
     }
 
@@ -598,7 +683,7 @@ def write(world: World, root: Path) -> None:
 
 
 def _text(document: Mapping[str, Any]) -> str:
-    """Write an object, map, treasure or terrain row per line, so changes read well.
+    """Write an object, map, treasure, level or terrain row per line, for easy reading.
 
     A dialogue gets a line for each step, and a quest one for each setting of a part.
     """
@@ -627,6 +712,6 @@ def _text(document: Mapping[str, Any]) -> str:
         depth = 5
     elif "terrain" in document:
         depth = 4
-    elif "entries" in document.get("fields", ()):
+    elif document.get("fields", {}).keys() & {"entries", "levels"}:
         depth = 3
     return lines(document, "", depth) + "\n"

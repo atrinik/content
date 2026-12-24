@@ -81,7 +81,10 @@
   that is new for a type of object needs a name in
   `tools/world_conversion/fields.json`, after what Classic's code does with it. A new
   kind of condition or effect in an interface file needs one in
-  `tools/world_conversion/dialogue.py` and `docs/WORLD_DIALOGUE.md`. The
+  `tools/world_conversion/dialogue.py` and `docs/WORLD_DIALOGUE.md`. A new
+  kind of item needs a group, a new container that players carry a place among the
+  bags or not, and a new spell its values, in `tools/world_conversion/rules.json`
+  (`docs/WORLD_RULES.md`). The
   authored files stay the source; do not commit converted output.
 - Implementing agents must read the latest dependency review job summary for the
   current PR head even when a bot comment exists; comments may be stale. Fix

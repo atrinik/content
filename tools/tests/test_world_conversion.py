@@ -8,6 +8,7 @@ from tools.world_conversion import ConversionError
 from tools.world_conversion.__main__ import convert
 from tools.world_conversion.compare import compare
 from tools.world_conversion.names import document, names
+from tools.world_conversion.rules import COLORS, rules
 from tools.world_conversion.source import load
 from tools.world_conversion.world import Builder, write
 
@@ -63,6 +64,14 @@ type 66
 sub_type 255
 hp -1
 sp -1
+end
+Object firebreath
+type 88
+no_pick 1
+end
+Object icestorm
+type 88
+no_pick 1
 end
 Object spell_firestorm
 type 29
@@ -374,6 +383,132 @@ class WorldConversionTests(unittest.TestCase):
             ["exit: several exits nearby to pair with"],
         )
 
+    def test_items_are_in_groups(self):
+        self.add(
+            "arch/things.arc",
+            "Object sword\ntype 15\nend\n"
+            "Object coin\ntype 36\nend\n"
+            "Object statue\ntype 79\nno_pick 1\nend\n"
+            "Object statue_b\ntype 79\nend\n",
+        )
+        self.add_map(
+            "a",
+            lawn(),
+            thing("sword", 0),
+            thing("sword", 1, type=79),
+            thing("statue", 0, 1),
+            thing("statue", 1, 1, no_pick=0),
+            thing("coin", 0, 1),
+            thing("sword", 0, 1, type=36),
+            thing("chest", 1, 1, "arch sword\nno_pick 1\nend\n", no_pick=1),
+        )
+        world = self.convert()
+        self.check_written(world)
+        found = {}
+        for item in self.objects(world):
+            found.setdefault(item["proto"], []).append(item.get("fields", {}).get("group"))
+        # The first inherits it. The last is money, for which it means nothing.
+        self.assertEqual(found["sword"], [None, "materials", None])
+        self.assertEqual(found["statue"], [None, "materials"])
+        self.assertEqual(world.items.groups["weapons"], ["sword"])
+        self.assertNotIn("statue", world.items.groups["materials"])
+        self.assertEqual(
+            world.items.other_groups,
+            [
+                {"definition": "statue", "group": "materials", "places": ["/a 1,1"]},
+                {"definition": "sword", "group": "materials", "places": ["/a 1,0"]},
+            ],
+        )
+        without = {item["kind"]: item for item in world.items.without_group}
+        self.assertEqual(without["money"]["definitions"], ["coin"])
+        self.assertEqual(without["money"]["places"], ["/a 0,1 coin", "/a 0,1 sword"])
+        # Nobody has said where something without a kind goes, so it is listed.
+        self.assertIn("nobody", without["none"]["why"])
+
+    def test_containers_become_bags(self):
+        def container(name, **fields):
+            lines = "".join(f"{key} {value}\n" for key, value in fields.items())
+            return f"Object {name}\ntype 122\n{lines}end\n"
+
+        def artifact(name, base, factor):
+            return (
+                f"Allowed none\nartifact {name}\ndef_arch {base}\n"
+                f"Object\nweapon_speed {factor}\nend\n"
+            )
+
+        self.add(
+            "arch/bags.arc",
+            container("sack", weapon_speed="1.0")
+            + container("pouch", weapon_speed="1.0")
+            + container("key_ring")
+            + container("corpse", no_pick=1),
+        )
+        self.add(
+            "arch/bags.art", artifact("light_sack", "sack", 0.35) + artifact("fine", "pouch", 0.85)
+        )
+        self.add_map("a", lawn())
+        world = self.convert()
+        output = self.check_written(world)
+        self.assertEqual(
+            world.items.bags,
+            {
+                "fine": {"weight_percent": 68, "only_for": "valuables"},
+                "light_sack": {"weight_percent": 35},
+                "pouch": {"weight_percent": 80, "only_for": "valuables"},
+                "sack": {"weight_percent": 95},
+            },
+        )
+        self.assertIn("no bag", world.items.not_bags["key_ring"])
+        self.assertIn("nobody", world.items.not_bags["chest"])
+        self.assertNotIn("corpse", world.items.not_bags)
+        for name, group, old, new in (
+            ("sack", "bag", {"weight_percent": 95}, {"weight_percent": 9}),
+            ("sack", "group", "materials", "food"),
+            ("corpse", "group", None, "food"),
+        ):
+            path = output / f"defs/proto/{name}.jsonc"
+            document = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(document["fields"].get(group), old)
+            document["fields"][group] = new
+            good = path.read_text(encoding="utf-8")
+            path.write_text(json.dumps(document), encoding="utf-8")
+            with self.assertRaises(ConversionError):
+                self.compare(output, world)
+            path.write_text(good, encoding="utf-8")
+
+    def test_spells_and_levels_come_from_the_rules(self):
+        self.add_map("a", lawn())
+        world = self.convert()
+        output = self.check_written(world)
+        spell = world.documents["defs/proto/spell_firestorm.jsonc"]["fields"]["spell"]
+        self.assertEqual((spell["mana"], spell["effect"]), (5, "firebreath"))
+        path = output / "defs/level_table/levels.jsonc"
+        path.write_text(path.read_text(encoding="utf-8").replace("2000,", "2001,", 1))
+        with self.assertRaisesRegex(ConversionError, "table of levels"):
+            self.compare(output, world)
+        self.add("arch/things.arc", "Object spell_new\ntype 29\nend\n")
+        with self.assertRaisesRegex(ConversionError, "without values"):
+            self.convert()
+
+    def test_the_rules_are_complete(self):
+        table = rules()
+        self.assertEqual(list(table.spells), names().spells)
+        kinds = [*table.group_of, *table.without_group]
+        self.assertEqual(len(kinds), len(set(kinds)))
+        self.assertLessEqual(set(kinds), set(names().kinds.values()))
+        self.assertEqual([row["level"] for row in table.levels], list(range(1, 116)))
+        experience = [row["experience"] for row in table.levels]
+        self.assertEqual(experience, sorted(set(experience)))
+        for row in table.levels:
+            colors = [row[color] for color in COLORS]
+            self.assertEqual(colors, sorted(set(colors)))
+        for name, spell in table.spells.items():
+            for growing in ("lasts", "delay"):
+                if f"{growing}_seconds" in spell:
+                    self.assertIn(f"{growing}_growth_levels", spell)
+            self.assertIn(spell.get("casts", name), table.spells)
+            self.assertNotIn("casts", table.spells[spell.get("casts", "spell_firestorm")])
+
     def test_unclear_exits_are_listed(self):
         script = "arch event_obj\nend\n"
         self.add_map(
@@ -682,7 +817,7 @@ class WorldConversionTests(unittest.TestCase):
     def test_a_new_kind_renames_what_the_object_inherits(self):
         # Nothing reads the level or picture number of a miscellaneous object.
         own, definition = self.fields("type 91", "maxhp 10", type=79, level=3, state=1)
-        self.assertEqual(definition, {"kind": "misc"})
+        self.assertEqual(definition, {"kind": "misc", "group": "materials"})
         self.assertEqual(
             own,
             {

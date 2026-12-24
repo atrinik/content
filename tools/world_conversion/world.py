@@ -9,7 +9,9 @@ import re
 from typing import Any, Mapping, NamedTuple, Optional
 
 from . import ConversionError
+from .dialogue import Dialogues, Places, TalkFinding, find_uses, schemas
 from .exits import Exits, Place
+from .interfaces import speaker_id
 from .layout import Layout, arrange
 from .names import Names, names
 from .source import FLOOR, INTO_SOLID, ClassicMap, Material, Source, Thing, Values
@@ -48,6 +50,7 @@ class World(NamedTuple):
     exits: Mapping[str, int]
     findings: tuple[Finding, ...]
     left_out: Mapping[LeftOut, list[str]]  # Unused settings, and where they were.
+    talk_findings: tuple[TalkFinding, ...] = ()
 
 
 def identifier(name: str) -> str:
@@ -179,6 +182,15 @@ class Builder:
                 if path in documents:
                     raise ConversionError(f"two of {kind} share the name {result}")
                 documents[path] = _document(kind, result, fields)
+        talks = self._talks()
+        for kind, found in (
+            ("dialogue", talks.definitions),
+            ("quest", talks.quest_definitions),
+        ):
+            for name, fields in sorted(found.items()):
+                documents[f"defs/{kind}/{name}.jsonc"] = _document(
+                    kind, identifier(name), fields
+                )
         self.counts.update(
             maps=len(self.maps),
             planes=len(planes),
@@ -187,7 +199,15 @@ class Builder:
             definitions=len(self.classic_names),
             materials=len(self.materials),
             factions=len(self.source.factions),
-            **{"treasure lists": len(self.source.treasures)},
+            dialogues=len(talks.definitions),
+            topics=sum(len(item["topics"]) for item in talks.definitions.values()),
+            quests=len(talks.quest_definitions),
+            **{
+                "treasure lists": len(self.source.treasures),
+                "parts of quests": sum(
+                    len(item["parts"]) for item in talks.quest_definitions.values()
+                ),
+            },
         )
         return World(
             documents,
@@ -195,6 +215,43 @@ class Builder:
             dict(self.exit_kinds.most_common()),
             tuple(sorted(self.findings)),
             {key: sorted(self.left_out[key]) for key in sorted(self.left_out)},
+            talks.findings,
+        )
+
+    def _talks(self) -> Dialogues:
+        source = self.source
+
+        def find(path: str, x: int, y: int) -> Optional[Place]:
+            if path not in self.maps:
+                return None
+            width, height = self.maps[path].size
+            return self.exits.on_map(path, x, y) if x < width and y < height else None
+
+        def given(entries) -> set[str]:
+            return {
+                name
+                for entry in entries
+                for name in (
+                    entry.settings.get("arch", ""),
+                    *given(entry.yes),
+                    *given(entry.no),
+                )
+            }
+
+        return Dialogues(
+            source.speakers,
+            source.quests,
+            self.values,
+            lambda thing: self.translator.fields(thing)[0],
+            Places(
+                find,
+                self.exits.is_solid,
+                source.regions,
+                source.help_topics,
+                frozenset(source.factions),
+            ),
+            find_uses(source, self.values),
+            frozenset().union(*(given(item.entries) for item in source.treasures.values())),
         )
 
     def _at(self, place: Place) -> tuple[_Chunk, tuple[int, int]]:
@@ -301,7 +358,11 @@ class Builder:
             self._inside(path, child, top)
 
     def _object(
-        self, thing: Thing, where: str, z: Optional[int] = None
+        self,
+        thing: Thing,
+        where: str,
+        z: Optional[int] = None,
+        owner: Optional[Thing] = None,
     ) -> dict[str, Any]:
         if z is None:
             z = self.values.integer(thing, "z")
@@ -317,11 +378,25 @@ class Builder:
                 result[field] = value
         fields, left_out = self.translator.fields(thing)
         self._leave_out(left_out, f"{where} {thing.name}")
+        self._link_talk(fields, owner)
         if fields:
             result["fields"] = fields
         if thing.children:
-            result["inventory"] = [self._object(child, where) for child in thing.children]
+            result["inventory"] = [
+                self._object(child, where, owner=thing) for child in thing.children
+            ]
         return result
+
+    def _link_talk(self, fields: dict[str, Any], owner: Optional[Thing]) -> None:
+        """Name the dialogue in place of the script that Classic makes of it."""
+
+        script = fields.get("event", {}).get("script")
+        if script:
+            name = self.values.get(owner, "name") if owner else None
+            speaker = speaker_id(script, name)
+            if speaker in self.source.speakers:
+                del fields["event"]["script"]
+                fields["event"]["dialogue"] = speaker
 
     def _leave_out(self, found: list[LeftOut], where: str) -> None:
         for item in found:
@@ -361,10 +436,14 @@ class Builder:
             fields["artifact"] = self._artifact(source.settings)
         translated, left_out = self.translator.definition(classic_name)
         self._leave_out(left_out, classic_name)
+        self._link_talk(translated, None)
         fields.update(translated)
         if source.children:
             where = f"in {classic_name}"
-            fields["carries"] = [self._object(child, where) for child in source.children]
+            thing = Thing(classic_name, (), None, ())
+            fields["carries"] = [
+                self._object(child, where, owner=thing) for child in source.children
+            ]
         return _document("proto", name, fields)
 
     def _kind(self, name: str) -> str:
@@ -455,6 +534,8 @@ def _profile(table: Names, treasure_depth: int) -> dict[str, Any]:
     protos = {"type": "list", "items": proto}
     layer = {"type": "string", "values": list(LAYERS), "required": True}
     fields = table.schema()
+    fields["event"]["fields"]["dialogue"] = {"type": "reference", "target": "dialogue"}
+    talks = schemas()
     artifact = {
         "weight": integer,
         "is_random": flag,
@@ -480,7 +561,7 @@ def _profile(table: Names, treasure_depth: int) -> dict[str, Any]:
         "profile/profile.jsonc": {
             "format": "tilewright.profile/1",
             "id": "atrinik",
-            "version": "0.3.0",
+            "version": "0.4.0",
             "projection": {"kind": "isometric", "tile_width": 48, "tile_height": 24},
             "render_layers": list(LAYERS),
             "ground_layers": ["floor", "mask"],
@@ -489,6 +570,8 @@ def _profile(table: Names, treasure_depth: int) -> dict[str, Any]:
                 "material": {"schema": "schema/material.jsonc"},
                 "treasure_list": {"schema": "schema/treasure_list.jsonc"},
                 "faction": {"schema": "schema/faction.jsonc"},
+                "dialogue": {"schema": "schema/dialogue.jsonc"},
+                "quest": {"schema": "schema/quest.jsonc"},
             },
             "object_fields": "schema/object.jsonc",
             "zone_properties": "schema/zone.jsonc",
@@ -501,6 +584,8 @@ def _profile(table: Names, treasure_depth: int) -> dict[str, Any]:
         ),
         "profile/schema/treasure_list.jsonc": schema(treasure_schema(table, treasure_depth)),
         "profile/schema/faction.jsonc": schema(faction_schema(table)),
+        "profile/schema/dialogue.jsonc": schema(talks["dialogue"]),
+        "profile/schema/quest.jsonc": schema(talks["quest"]),
         "profile/schema/zone.jsonc": schema(table.zone_schema()),
     }
 
@@ -513,7 +598,12 @@ def write(world: World, root: Path) -> None:
 
 
 def _text(document: Mapping[str, Any]) -> str:
-    """Write an object, map, treasure or terrain row per line, so changes read well."""
+    """Write an object, map, treasure or terrain row per line, so changes read well.
+
+    A dialogue gets a line for each step, and a quest one for each setting of a part.
+    """
+
+    is_talk = document.get("type") in ("dialogue", "quest")
 
     def compact(value: Any) -> str:
         return json.dumps(value, ensure_ascii=False, separators=(", ", ": "))
@@ -527,9 +617,16 @@ def _text(document: Mapping[str, Any]) -> str:
             ]
             return "{\n" + ",\n".join(body) + f"\n{indent}}}"
         if depth and value and isinstance(value, list):
-            body = [inner + compact(item) for item in value]
+            rest = depth - 1 if is_talk else 0
+            body = [inner + lines(item, inner, rest) for item in value]
             return "[\n" + ",\n".join(body) + f"\n{indent}]"
         return compact(value)
 
-    depth = 4 if "terrain" in document else 3 if "entries" in document.get("fields", ()) else 2
+    depth = 2
+    if is_talk:
+        depth = 5
+    elif "terrain" in document:
+        depth = 4
+    elif "entries" in document.get("fields", ()):
+        depth = 3
     return lines(document, "", depth) + "\n"

@@ -14,12 +14,17 @@ from typing import Any, Mapping, Optional, Sequence
 from . import ConversionError
 from .compare import compare
 from .names import names
+from .play import Outcome
 from .source import load
 from .world import Builder, World, write
 
 
 REPORT = "report.json"
-REPORT_FORMATS = ("atrinik.world-conversion/2", "atrinik.world-conversion/1")
+REPORT_FORMATS = (  # The current one first.
+    "atrinik.world-conversion/3",
+    "atrinik.world-conversion/2",
+    "atrinik.world-conversion/1",
+)
 
 
 def _prepare(output: Path) -> None:
@@ -40,12 +45,19 @@ def _prepare(output: Path) -> None:
     output.mkdir(parents=True, exist_ok=True)
 
 
-def _summary(world: World) -> str:
+def _summary(world: World, compared: Optional[Outcome]) -> str:
     def table(title: str, rows: Mapping[str, int]) -> list[str]:
         lines = [f"| {title} | Count |", "|---|---:|"]
         return [*lines, *(f"| {name} | {count:,} |" for name, count in rows.items()), ""]
 
     findings = Counter(finding.kind for finding in world.findings)
+    talks = Counter(finding.kind for finding in world.talk_findings)
+    told = {
+        "talks": compared.talks,
+        "replies": compared.replies,
+        "openings, topics, cases and answers that never came up": len(compared.unused),
+        "answers at which Classic's own script stops": len(compared.broken),
+    } if compared else {}
     left_out: Counter[str] = Counter()
     for item, places in world.left_out.items():
         left_out[f"{item.kind}: `{item.field}`, {item.why}"] += len(places)
@@ -56,12 +68,22 @@ def _summary(world: World) -> str:
             *table("Converted", world.counts),
             *table("Exits", world.exits),
             *table("To check by hand", dict(findings.most_common())),
+            *table("Talks and quests: what is left", dict(sorted(talks.items()))),
+            *table("Talks compared with Classic", told),
             *table("Left out, as nothing uses it", dict(left_out.most_common())),
         ]
     )
 
 
-def convert(root: Path, output: Path, tilewright: Optional[Path]) -> World:
+def _write(output: Path, report: dict[str, Any]) -> None:
+    (output / REPORT).write_text(
+        json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+
+
+def convert(
+    root: Path, output: Path, tilewright: Optional[Path]
+) -> tuple[World, Optional[Outcome]]:
     source = load(root, names().material_words())
     world = Builder(source).build()
     _prepare(output)
@@ -70,16 +92,24 @@ def convert(root: Path, output: Path, tilewright: Optional[Path]) -> World:
         "counts": world.counts,
         "exits": world.exits,
         "findings": [finding._asdict() for finding in world.findings],
+        "talks": [finding._asdict() for finding in world.talk_findings],
         "left_out": [
             {**item._asdict(), "places": places}
             for item, places in world.left_out.items()
         ],
     }
-    (output / REPORT).write_text(
-        json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8"
-    )
+    _write(output, report)  # It helps to have it if the comparison fails.
     write(world, output / "world")
-    compare(output / "world", source, world.findings, world.left_out)
+    compared = compare(
+        output / "world",
+        source,
+        world.findings,
+        world.left_out,
+        world.talk_findings,
+    )
+    if compared.talks:
+        report["talks_compared"] = compared.talks._asdict()
+        _write(output, report)
     if tilewright:
         (output / "pack").mkdir()
         for command in (
@@ -87,7 +117,7 @@ def convert(root: Path, output: Path, tilewright: Optional[Path]) -> World:
             ["compile", output / "world", output / "pack"],
         ):
             subprocess.run([tilewright, *command], check=True)
-    return world
+    return world, compared.talks
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
@@ -100,7 +130,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument("--summary", type=Path, help="append the summary to this file")
     arguments = parser.parse_args(argv)
     try:
-        world = convert(
+        world, compared = convert(
             arguments.root.resolve(strict=True),
             arguments.output.resolve(),
             arguments.tilewright and arguments.tilewright.resolve(strict=True),
@@ -111,7 +141,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     except subprocess.CalledProcessError as error:
         print(f"world conversion: Tilewright refused it: {error}", file=sys.stderr)
         return 1
-    summary = _summary(world)
+    summary = _summary(world, compared)
     print(summary)
     if arguments.summary:
         with arguments.summary.open("a", encoding="utf-8") as stream:

@@ -96,6 +96,8 @@ BROKEN = "broken: "
 BY_SCRIPT = "waits for a trigger: only a script can give it"
 LOST = "a quest item from a talk can be lost"
 UNUSED = "nobody can hear it"
+APARTMENT = "waits for step 4: an apartment"
+LEFT_OUT = "left out: nothing uses it"
 
 
 class TalkFinding(NamedTuple):
@@ -246,6 +248,12 @@ class Dialogues:
     def find(self, kind: str, file: str, node: Node, place: str, reason: str) -> None:
         self.found[TalkFinding(kind, "/" + file, node.line, place, reason)] = None
 
+    def exists(self, node: Node, file: str) -> None:
+        """Without this item, a condition or a quest would mean something else."""
+
+        if node.get("arch") and node.get("arch") not in self.values.prototypes:
+            raise ConversionError(f"{file}:{node.line}: no such item: {node.get('arch')}")
+
     def item(self, node: Node, file: str, place: str) -> Optional[Thing]:
         """Return the item a node names, or None if there is no such definition."""
 
@@ -266,7 +274,7 @@ class Dialogues:
         return fields
 
     def _part(self, quest: Quest, part: Part) -> dict[str, Any]:
-        node, place = part.node, f"{quest.id} / {part.id}"
+        node = part.node
         fields: dict[str, Any] = {"id": part.id, "name": node.get("name") or part.id}
         if part.inside:
             fields["inside"] = part.inside[-1]
@@ -276,8 +284,7 @@ class Dialogues:
             raise ConversionError(f"{quest.file}:{node.line}: unclear part {part.id}")
         fields["text"] = texts[0]
         for item in items:
-            if self.item(item, quest.file, place) is None:
-                continue
+            self.exists(item, quest.file)
             needs: dict[str, Any] = {"item": item.attributes["arch"].lower()}
             if item.get("name"):
                 needs["named"] = item.get("name")
@@ -546,6 +553,9 @@ class _Talk:
         usual = states.get("")
         result: list[tuple[list[dict[str, Any]], Optional[State], Optional[Part]]] = []
         for state in states.values():
+            if state.node.get("property_id"):
+                reason = state.node.attributes["property_id"]
+                self._find(APARTMENT, state.node, state, "", reason)
             blocks = list(state.node.of("and"))
             if len(blocks) > 1:
                 raise self._refuse(blocks[1], "a second condition for a state")
@@ -730,17 +740,17 @@ class _Talk:
 
     def _checks(self, node: Node, state: State, part: Optional[Part]) -> list[dict[str, Any]]:
         found: list[dict[str, Any]] = []
-        place = f"{self.speaker.id} / {state.name}"
         for child in node.children:
             if child.tag != "object" or child.attributes.keys() - {"arch", "name"}:
                 raise self._refuse(child, "an unknown condition")
-            item = self.all.item(child, self.speaker.file, place)
-            if item and item.name and self._type(item.name) == SPELL_TYPE:
-                found.append({"check": "knows_spell", "spell": item.name.lower()})
+            self.all.exists(child, self.speaker.file)
+            item = child.get("arch")
+            if item and self._type(item) == SPELL_TYPE:
+                found.append({"check": "knows_spell", "spell": item.lower()})
             else:
                 check: dict[str, Any] = {"check": "carries"}
-                if item and item.name:
-                    check["item"] = item.name.lower()
+                if item:
+                    check["item"] = item.lower()
                 if child.get("name"):
                     check["named"] = child.get("name")
                 found.append(check)
@@ -1076,7 +1086,10 @@ class _Steps:
                 reason = f"{other} knows no {target}"
                 self._report(BROKEN + "an answer leads nowhere", node, method, reason)
                 if not speaker:
-                    del step["with"]
+                    self.incomplete = True
+                    return []
+        if node.get("property_action_id"):
+            self._report(APARTMENT, node, method, node.attributes["property_action_id"])
         return [step]
 
     def _report(self, kind: str, node: Node, method: _Method, reason: str) -> None:
@@ -1089,6 +1102,10 @@ class _Steps:
             raise self.talk._refuse(node, "an unknown hint")
         if match[1] not in self.talk.all.places.help_topics:
             self._report(BROKEN + "no such help", node, method, match[1])
+        if int(node.attributes["delay"]) % 1000:
+            raise self.talk._refuse(node, "a hint for a part of a second")
+        shortcut = node.attributes["shortcut"]
+        self._report(LEFT_OUT, node, method, f"the key {shortcut} of Classic's client")
         return {
             "do": "hint",
             "text": self._raw(node, node.attributes["message"]),

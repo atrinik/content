@@ -217,7 +217,7 @@ class WorldConversionTests(unittest.TestCase):
         return Builder(self.source).build()
 
     def compare(self, output, world):
-        return compare(output, self.source, world.findings, world.left_out)
+        return compare(output, self.source, world.findings, world.left_out).objects
 
     def fields(self, *lines, **prototype):
         """Convert one placed object, and return its fields and its definition's."""

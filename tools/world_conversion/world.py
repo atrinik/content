@@ -222,7 +222,10 @@ class Builder:
         source = self.source
 
         def find(path: str, x: int, y: int) -> Optional[Place]:
-            return self.exits.on_map(path, x, y) if path in self.maps else None
+            if path not in self.maps:
+                return None
+            width, height = self.maps[path].size
+            return self.exits.on_map(path, x, y) if x < width and y < height else None
 
         def given(entries) -> set[str]:
             return {

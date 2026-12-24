@@ -94,7 +94,29 @@ def parse(data: bytes, path: str) -> Node:
         parser.Parse(data, True)
     except expat.ExpatError as error:
         raise ConversionError(f"{path}: {error}") from None
+    _settings(root[0], path)
     return root[0]
+
+
+REQUIRED = {
+    "quest": ("name",),
+    "part": ("uid",),
+    "item": ("arch",),
+    "response": ("message",),
+    "notification": ("message", "delay"),
+}
+NUMBERS = ("nrof", "remove", "repeat_delay", "num2finish", "delay")
+
+
+def _settings(node: Node, path: str) -> None:
+    for name in REQUIRED.get(node.tag, ()):
+        if not node.get(name):
+            raise ConversionError(f"{path}:{node.line}: <{node.tag}> has no {name}")
+    for name in NUMBERS:
+        if node.get(name) and not re.fullmatch("[0-9]+", node.attributes[name]):
+            raise ConversionError(f"{path}:{node.line}: {name} is not a number")
+    for child in node.children:
+        _settings(child, path)
 
 
 def speaker_id(script: str, name: Optional[str]) -> Optional[str]:

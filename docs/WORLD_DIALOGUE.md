@@ -1,11 +1,11 @@
 # Dialogue and quests in the converted world
 
-What people say, and the quests they give, are data in the converted world. This page
-says how that data works, for the server that plays it and for the triggers and scripts
-that will share its conditions and effects.
-[World conversion](WORLD_CONVERSION.md) explains the converter, and
-[decision 0007](https://github.com/atrinik/server/blob/main/decisions/0007-play-one-area.md)
-of the server why it is done.
+What people say, and the quests they give, are data in the converted world. This page says
+how that data works, for the server that plays it and for the triggers and scripts that will
+share its conditions and effects. [World conversion](WORLD_CONVERSION.md) explains the
+converter, and [decision
+0007](https://github.com/atrinik/server/blob/main/decisions/0007-play-one-area.md) of the
+server why it is done.
 
 To read a talk with its quest:
 
@@ -18,8 +18,8 @@ python3 -m tools.world_conversion.show build/world melanye
 
 A character that talks has an event with `event.dialogue`, the name of a definition of the
 type `dialogue`. The name is the path of the Classic file, with the character's name for a
-quest file: `quests.melanye_lost_stick.melanye`. `event.option` can tell apart
-characters who share a dialogue.
+quest file: `quests.melanye_lost_stick.melanye`. `event.option` can tell apart characters
+who share a dialogue.
 
 | Field | Meaning |
 |---|---|
@@ -29,7 +29,12 @@ characters who share a dialogue.
 | `topics` | All texts, by `talk` and `id`. A conversation starts with the topic `hello` |
 
 The opening is chosen again for every answer, as in Classic. So once a quest has begun, the
-next answer can already come from another talk.
+next answer can already come from another talk. If that talk has no such topic, nothing is
+said and the talk ends.
+
+A window opens only if there is something to read in it: a `say`, a `say_one_of` or a thing
+that is shown. Otherwise the effects, such as an attack or a word said aloud, are all that
+happens.
 
 A topic:
 
@@ -39,7 +44,12 @@ A topic:
 | `title`, `shows_player` | Another title for the window, or the player's own picture in it |
 | `is_part` | Only other topics use it, by `go_on_with`. No answer may lead to it |
 | `typed` | In Classic, typing something that begins with one of these words leads here |
-| `is_incomplete` | Python decides something in here that is not converted. **The server must refuse this topic** instead of playing half of it |
+| `is_incomplete` | Something in here is not converted, mostly because Python decides it. See below |
+
+**Work out all steps before doing any.** First choose the cases and follow every
+`go_on_with`, then act. If one of the topics reached is `is_incomplete`, the server must
+refuse the whole answer: say nothing, change nothing. Another case of the same topic may be
+complete and works as usual, so the topic itself has no mark then.
 
 A step has exactly one of these:
 
@@ -65,20 +75,32 @@ Texts keep Classic's markup, such as `[b]`. The server fills in:
 
 ## Quests
 
-A definition of the type `quest` has a `name` and its `parts` in order. The names of
-quests and parts are those that Classic saves, so the state of a player carries over.
+A definition of the type `quest` has a `name` and its `parts` in order. The names of quests
+and parts are those that Classic saves, so the state of a player carries over.
 
 | Field | Meaning |
 |---|---|
 | `can_be_repeated`, `repeat_after_seconds` | Whether and when it can begin again after its end |
 | `parts.id`, `parts.name`, `parts.text` | The saved name, and what the journal shows |
 | `parts.inside` | The part around this one |
-| `parts.needs_item` | `count` of an `item`, which has to be `named` so. They are taken when the part ends, unless `is_kept` |
+| `parts.needs_item` | `count` of an `item`, which has to be `named` so. They are taken when the part ends, unless `is_kept`: then the player keeps them, and they are ordinary items from then on. They lose `is_quest_item` and `vanishes_when_dropped`, and one that binds itself to its owner does so now |
 | `parts.needs_kills` | How many creatures that count for it have to be beaten |
 
-A part without needs has all it needs from the start. A quest begins with its first part.
-It ends when a part ends and no other is running, and as that part did: completed or
-failed. Parts that never began do not matter.
+A part without needs has all it needs from the start. A quest begins with its first part. It
+ends when a part ends and no other is running, and as that part did: completed or failed.
+Parts that never began do not matter.
+
+**Beginning again.** Once a quest with `can_be_repeated` has ended and
+`repeat_after_seconds` have passed since then, the server forgets the quest with all its
+parts as soon as the player talks to someone whose dialogue has this `quest`. It does so
+before it looks at the openings, so the talk starts over. Without that step,
+`quest_completed` would hold forever. Classic also wants a free quest point: a player has a
+few, each such quest costs one, and they come back over time. The definitions do not contain
+that limit; whether it stays is for the server to decide.
+
+**Where items count.** Anything the player has counts, wherever it is. In Classic, the needs
+of a part look into containers, while `carries` and `take` see only what lies outside of
+them.
 
 ## Conditions
 
@@ -131,26 +153,27 @@ them and why, quests they have not begun, and what an answer will do. The rule g
 field, so that the server does not have to judge a text:
 
 - **May be sent**, once the server has worked through the topic: the text of `say`,
-  `say_one_of` (only the one picked), `tell`, `show`, `give`, `teach`, `say_aloud` and `hint`
-  steps that were reached, their color and picture, the text of `answer` steps that were
-  reached, and `title`.
+  `say_one_of` (only the one picked), `tell`, `show`, `give`, `teach`, `say_aloud` and
+  `hint` steps that were reached, their `color`, the looks and `count` of the item, the
+  `help` and `seconds` of a hint, the text of `answer` steps that were reached, `title` and
+  `shows_player`.
 - **May be sent for parts that have begun**: the quest's `name`, and the `name`, `text` and
   needs of the part.
 - **Never sent**: everything else. That is `if`, `typed`, `is_incomplete`, the names of
-  talks and topics (also `leads_to`), openings and cases that did not count, and
-  quests and parts that have not begun. Answers go out under a number, and the server
-  accepts only a number that it has just offered.
+  talks and topics (also `leads_to`), openings and cases that did not count, and quests and
+  parts that have not begun. Answers go out under a number, and the server accepts only a
+  number that it has just offered.
 
-A quest item in the world is found only by those who need it. Where one lies, the
-`quest` object around it names the quest and part.
+A quest item in the world is found only by those who need it. Where one lies, the `quest`
+object around it names the quest and part.
 
 This keeps honest players from being spoiled, and stops others from skipping ahead. It is
 not a secret: this repository is public.
 
 ## What is left
 
-`talks` in `report.json` lists what is not converted or needs a look, with file, line,
-place and reason:
+`talks` in `report.json` lists what is not converted or needs a look, with file, line, place
+and reason:
 
 | Kind | Meaning |
 |---|---|
@@ -158,24 +181,32 @@ place and reason:
 | `waits for step 4: Python code` | Python decides something. The topic is `is_incomplete` |
 | `waits for C4: text of a service` | The words of a merchant, smith, temple and so on, which are in Python, and where a talk changes them |
 | `waits for a trigger: only a script can give it` | A part needs an item that no map, treasure list or talk gives |
-| `broken: ...` | Something that is named does not exist: an item, part, place, topic and so on. If an effect cannot be written, the topic is `is_incomplete` |
+| `waits for step 4: an apartment` | The program of Classic gives the player an apartment here |
+| `broken: ...` | Something that is named does not exist: an item to give, a place, a topic and so on. If an effect cannot be written, the topic is `is_incomplete` |
+| `left out: nothing uses it` | A key of Classic's client that a hint names |
 | `a quest item from a talk can be lost` | A talk gives it only once, it is needed, and it can be dropped |
 | `silent` | The character says nothing at all in this state |
 | `nobody can hear it` | No opening uses this state, or no character has this talk |
 
-What the converter does not know at all stops it, as with everything else.
+What the converter does not know at all stops it, as with everything else. So does a
+condition or a quest that names a part or an item that does not exist, because it would then
+mean something else.
 
 ## How it is checked
 
 After every conversion, `tools/world_conversion/play.py` talks to everyone twice: once in
 the scripts that Classic makes of the same files, with Classic's own `Interface.py` and
 `QuestManager.py`, and once by the definitions as described here. It does so in thousands of
-situations, with quests half done, items present or missing and answers in different orders.
-Both sides must say, offer, give, take and save the same. It also makes sure that no text is
-missing, and that a reply keeps to the server's 16 answers and 4 KiB of text.
+situations, with quests half done or to be repeated, items present or missing and answers in
+different orders. Both sides must say, offer, give, take and save the same. It goes on until
+every opening, topic and case has come up and every answer was clicked, or for 1,200
+situations. What never came up is listed under `talks_compared` in the report, with the
+answers at which Classic's own script stops with an error. It also makes sure that no text
+is missing, that no topic is `is_incomplete` without a reason in the list, and that a reply
+keeps to the server's 16 answers and 4 KiB of text.
 
-Three things cannot be compared this way: what a service says, topics that are
-`is_incomplete`, and the order in which Classic asks for the states `need_start` and
-`need_complete_before_start` when both fit. Classic leaves that order to chance each time
-its server starts. Here the second one, which is for players who already have the item,
-always comes first.
+Four things cannot be compared this way: what a service says, topics that are
+`is_incomplete`, items inside containers, and the order in which Classic asks for the states
+`need_start` and `need_complete_before_start` when both fit. Classic leaves that order to
+chance each time its server starts. Here the second one, which is for players who already
+have the item, always comes first.

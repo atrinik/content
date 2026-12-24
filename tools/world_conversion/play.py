@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import contextlib
 import copy
+import itertools
 from pathlib import Path
 import random
 import re
@@ -22,7 +23,7 @@ from typing import Any, Callable, Iterable, Iterator, Mapping, NamedTuple, Optio
 
 from . import ConversionError
 from .dialogue import SERVICES, within
-from .interfaces import FOLDER, Node, Quest, Speaker
+from .interfaces import FOLDER, Node, Quest, Speaker, slug
 from .source import Thing
 
 
@@ -35,11 +36,13 @@ REPOSITORY = Path(__file__).resolve().parents[2]
 SCRIPTS = REPOSITORY / "maps/python"
 OWN_MODULES = ("Language", "Interface", "QuestManager")
 CLICKS = 6
+MOST_SITUATIONS = 1200
 MOST_ANSWERS, MOST_TEXT = 16, 4096
 PART_STATES_BEFORE = ("need_complete_before_start", "need_start", "need_finish")
 AS_DEFINED = "as defined"
 
 Event = tuple[Any, ...]
+Way = tuple[str, ...]  # A topic, and perhaps a case in it; an opening.
 
 
 class Item(NamedTuple):
@@ -59,6 +62,7 @@ class Situation(NamedTuple):
     gender: str
     enemy: Optional[str]
     option: str
+    may_repeat: bool  # The time until an ended quest can begin again is over.
 
 
 class Asked(NamedTuple):
@@ -96,6 +100,7 @@ class _Object:
         self.thing: Optional[Thing] = None
         self.f_no_drop = None
         self.f_soulbound = False
+        self.f_quest_item = True
         self.arch = SimpleNamespace(clone=SimpleNamespace(f_no_drop=AS_DEFINED, face=[""]))
         self.__dict__.update(fields)
 
@@ -128,6 +133,9 @@ class _Object:
             # An item handed over the usual way can be dropped as its kind can.
             as_usual = self.f_no_drop == AS_DEFINED
             where.happened("give", self.thing, as_usual)
+
+    def Destroy(self, _=None):
+        self.env.inv.remove(self)
 
     def Decrease(self, number=1, reason=None):
         self.nrof -= number
@@ -177,10 +185,11 @@ class _Player(_Object):
     def __init__(self, situation: Situation, quest: Optional[Quest], events: list[Event]):
         super().__init__("", PLAYER, type=1, level=1)
         self._events, self._situation = events, situation
-        # Without quest points left, a quest that can be repeated stays as it is.
-        self.quest_container = _Object(magic=10**6, exp=time.time())
+        # Magic counts the used quest points here. One is needed to repeat a quest.
+        self.quest_container = _Object(exp=time.time())
         if situation.parts and quest:
             top = _Object(name=quest.id, magic=STATUS[situation.quest])
+            top.exp = 0 if situation.may_repeat else time.time() + 10**6
             for name, (status, kills) in situation.parts.items():
                 part = _Object(name=name, magic=STATUS[status], last_sp=kills)
                 part.sub_type = 2 if any(quest.parts[name].node.of("item")) else 3
@@ -304,9 +313,13 @@ class Classic:
             exec(compile(path.read_text(encoding="utf-8"), str(path), "exec"), vars(quests))
             for path in (maps / "interfaces").rglob("*.py"):
                 name = path.relative_to(maps / "interfaces").with_suffix("").as_posix()
-                self._codes[name.replace("/", ".")] = compile(
-                    path.read_text(encoding="utf-8"), str(path), "exec"
-                )
+                try:
+                    code = compile(path.read_text(encoding="utf-8"), str(path), "exec")
+                except SyntaxError as error:
+                    raise ConversionError(
+                        f"{FOLDER}/{name}: Classic makes a script of it that cannot run: {error}"
+                    ) from None
+                self._codes[name.replace("/", ".")] = code
             self._modules = {name: sys.modules[name] for name in (*OWN_MODULES, *modules)}
             self._modules["InterfaceQuests"] = quests
             self._services()
@@ -363,19 +376,27 @@ class Classic:
         def says(what: str) -> Callable[[Any], None]:
             return lambda _: self._events.append(("service", what))
 
-        for path in SERVICES:
+        for path, service in SERVICES.items():
             module, name = path.split(".")
             offers = ("goods", "stock", "services", "spells")
             made = type(
                 name,
                 (builder,),
                 {
+                    "__init__": self._starts(builder, service),
                     "dialog_hello": says("greeting"),
                     **{f"subdialog_{offer}": says("offers") for offer in offers},
                 },
             )
             holder = self._modules.setdefault(module, ModuleType(module))
             setattr(holder, name, made)
+
+    def _starts(self, builder: type, service: str) -> Callable[..., None]:
+        def start(this: Any, *arguments: Any) -> None:
+            builder.__init__(this, *arguments)  # type: ignore[misc]
+            self._events.append(("runs", service))
+
+        return start
 
     def meet(self, case: Case, situation: Situation) -> "Meeting":
         return Meeting(self, case, situation)
@@ -429,7 +450,7 @@ class Meeting:
             part.name: words[part.magic] for quest in top for part in quest.inv
         }
         items = [
-            (item.archname.lower(), item.name, item.nrof)
+            (item.archname.lower(), item.name, item.nrof, item.f_quest_item)
             for item in self._player.inv
             if item.type != REGION_MAP
         ]
@@ -474,24 +495,26 @@ class Converted:
         self._npc, self._dialogue, self._title_of = case.npc, dialogue, title_of
         self._situation = situation
         self.quest_id = dialogue.get("quest")
-        self._parts = {
-            part["id"]: part for part in quests.get(self.quest_id, {}).get("parts", ())
-        }
+        quest = quests.get(self.quest_id, {})
+        self._parts = {part["id"]: part for part in quest.get("parts", ())}
+        self._may_repeat = situation.may_repeat and quest.get("can_be_repeated", False)
         self.quest = situation.quest if situation.parts else NONE
         self.parts = {name: status for name, (status, _) in situation.parts.items()}
         self._kills = {name: kills for name, (_, kills) in situation.parts.items()}
-        self.items = [list(item) for item in situation.items]
+        self.items = [[*item, True] for item in situation.items]
         self.regions = set(situation.regions)
         self._enemy = situation.enemy
         self.safe_place: Optional[tuple] = None
-        self.used: set[tuple[str, str]] = set()
+        self.used: set[Way] = set()  # What came up and could be compared.
 
     def hear(self, message: str, *, clicked: bool = False) -> Optional[list[Event]]:
         """Return what happens, or None if the definition is marked as incomplete."""
 
-        opening = next(
-            opening
-            for opening in [*self._dialogue["openings"], {}]
+        if self._may_repeat and self.quest in (COMPLETED, FAILED):
+            self.quest, self.parts, self._kills = NONE, {}, {}
+        index, opening = next(
+            (index, opening)
+            for index, opening in enumerate([*self._dialogue["openings"], {}])
             if all(map(self.holds, opening.get("if", ())))
         )
         topics = {
@@ -499,46 +522,50 @@ class Converted:
             for topic in self._dialogue["topics"]
             if topic["talk"] == opening.get("talk")
         }
+        events: list[Event] = []
+        if "service" in opening:
+            events.append(("runs", opening["service"]))
+        ways: list[Way] = [("opening", str(index))]
         found = topics.get(message)
         if not clicked:
             for topic in topics.values():
                 if any(message.lower().startswith(word) for word in topic.get("typed", ())):
                     found = topic
+                    ways.append((topic["talk"], topic["id"], "typed"))
                     break
         if not found or found.get("is_part"):
-            return []
-        events: list[Event] = []
+            self.used.update(ways)
+            return events
         if "title" in found:
             events.append(("title", found["title"]))
         if "shows_player" in found:
             events.append(("shows_player",))
         # All conditions look at the world as it was before the first effect.
-        steps = self._chosen(found, topics)
+        steps = self._chosen(found, topics, ways)
         if steps is None:
             return None
+        self.used.update(ways)
         for step in steps:
             events.extend(self._run(step))
         return events
 
-    def _chosen(self, topic, topics) -> Optional[list[Mapping[str, Any]]]:
-        self.used.add((topic["talk"], topic["id"]))
+    def _chosen(self, topic, topics, ways) -> Optional[list[Mapping[str, Any]]]:
+        name = topic["talk"], topic["id"]
+        ways.append(name)
         if topic.get("is_incomplete"):
             return None
         result: list[Mapping[str, Any]] = []
-        for step in topic["steps"]:
+        for place, step in enumerate(topic["steps"]):
             chosen = [step]
-            if "choose" in step:
-                chosen = next(
-                    (
-                        case["steps"]
-                        for case in step["choose"]
-                        if all(map(self.holds, case.get("if", ())))
-                    ),
-                    [],
-                )
+            for index, case in enumerate(step.get("choose", ())):
+                chosen = []
+                if all(map(self.holds, case.get("if", ()))):
+                    ways.append((*name, _case(place, index)))
+                    chosen = case["steps"]
+                    break
             for one in chosen:
                 if "go_on_with" in one:
-                    rest = self._chosen(topics[one["go_on_with"]], topics)
+                    rest = self._chosen(topics[one["go_on_with"]], topics, ways)
                     if rest is None:
                         return None
                     result.extend(rest)
@@ -564,7 +591,14 @@ class Converted:
             return max(0, wanted["count"] - have)
         return 0
 
+    def _of_this_quest(self, step: Mapping[str, Any]) -> None:
+        if step.get("quest", self.quest_id) != self.quest_id or (
+            "part" in step and "quest" not in step
+        ):
+            raise ConversionError(f"{step} belongs to another quest than {self.quest_id}")
+
     def holds(self, condition: Mapping[str, Any]) -> bool:
+        self._of_this_quest(condition)
         what, get = condition["check"], condition.get
         about, _, state = what.partition("_")
         if what in ("part_begun", "quest_begun"):
@@ -606,6 +640,7 @@ class Converted:
             "sir_or_lady": "sir" if male else "lady",
         }
         if "{missing}" in text:
+            self._of_this_quest(step)
             number = self._missing(step["part"])
             words["missing"] = sys.modules["Language"].int2english(number)  # type: ignore
         return re.sub(r"\{(\w+)\}", lambda match: words[match[1]], text)
@@ -631,6 +666,7 @@ class Converted:
 
     def _do(self, step: Mapping[str, Any]) -> Iterator[Event]:
         what, get = step["do"], step.get
+        self._of_this_quest(step)
         if what in ("start_part", "complete_part", "fail_part"):
             self._change(what.removesuffix("_part"), step["part"])
         elif what in ("give", "teach"):
@@ -639,7 +675,7 @@ class Converted:
             if "text" in step or not self.closed:
                 yield "show", item, get("text") or title
             yield "give", step
-            self.items.append([item, title, get("count", 1)])
+            self.items.append([item, title, get("count", 1), True])
         elif what == "take":
             having = self._having(step["item"], get("named"))
             if not having:
@@ -680,7 +716,10 @@ class Converted:
         state = COMPLETED if what == "complete" else FAILED
         self.parts[part] = state
         needs = self._parts[part].get("needs_item")
-        if needs and not needs.get("is_kept"):
+        if needs and needs.get("is_kept"):
+            for one in self._having(needs["item"], needs.get("named")):
+                one[3] = False
+        elif needs:
             left = needs["count"]
             for one in self._having(needs["item"], needs.get("named")):
                 taken = min(one[2], left)
@@ -692,13 +731,56 @@ class Converted:
                     break
         if STARTED not in self.parts.values():
             self.quest = state
+            self._may_repeat = False
 
     def state(self) -> tuple:
         return self.quest, self.parts, [tuple(one) for one in self.items], self.regions
 
 
-def situations(case: Case, number: int) -> Iterator[Situation]:
-    """Return situations that differ in all that the talk asks for."""
+def _case(place: int, index: int) -> str:
+    return f"step {place + 1}, case {index + 1}"
+
+
+def _ways(dialogue: Mapping[str, Any]) -> set[Way]:
+    """Return everything in a talk that should come up in a comparison."""
+
+    topics = dialogue["topics"]
+    incomplete = {(t["talk"], t["id"]) for t in topics if t.get("is_incomplete")}
+    found: set[Way] = {
+        ("opening", str(index)) for index in range(len(dialogue["openings"]))
+    }
+    for topic in topics:
+        name = topic["talk"], topic["id"]
+        if name in incomplete:
+            continue
+        found.add(name)
+        if "typed" in topic:
+            found.add((*name, "typed"))
+        for place, step in enumerate(topic["steps"]):
+            for index, case in enumerate(step.get("choose", ())):
+                rest = {(topic["talk"], one.get("go_on_with")) for one in case["steps"]}
+                if not rest & incomplete:
+                    found.add((*name, _case(place, index)))
+    return found
+
+
+def _words(speaker: Speaker) -> list[str]:
+    """Return what a player can say to a speaker, by the interface file."""
+
+    found = {"xyzzy"}
+    for state in speaker.states.values():
+        for node in state.node.of("dialog"):
+            words = (node.get("regex") or "").strip("()").split("|")
+            # Classic does not understand its own "(9)".
+            found |= {word for word in words if word and "(" not in word}
+            # With such words, the name of a topic is no word itself.
+            if not node.get("regex") and node.get("name") and "::" not in node.attributes["name"]:
+                found.add(node.attributes["name"].replace("_", " "))
+    return sorted(found - {HELLO})
+
+
+def situations(case: Case) -> Iterator[Situation]:
+    """Return situations that differ in all that the talk asks for, without end."""
 
     chance = random.Random(case.speaker.id)
     parts = list(case.speaker.quest.parts.values()) if case.speaker.quest else []
@@ -711,7 +793,7 @@ def situations(case: Case, number: int) -> Iterator[Situation]:
     def some(among: Iterable[Any]) -> list[Any]:
         return [one for one in among if chance.random() < 0.5]
 
-    for turn in range(number):
+    for turn in itertools.count():
         # A player goes through the parts more or less in order.
         reached = turn % (len(parts) + 1)
         states: dict[str, tuple[str, int]] = {}
@@ -741,6 +823,7 @@ def situations(case: Case, number: int) -> Iterator[Situation]:
             chance.choice(tuple(GENDERS)),
             chance.choice((None, None, "player", "other")),
             chance.choice(("", *asked.options)),
+            chance.random() < 0.2,
         )
 
 
@@ -780,7 +863,7 @@ def asked(speaker: Speaker, title_of: Callable[[Mapping[str, Any]], str]) -> Ask
 class Outcome(NamedTuple):
     talks: int  # Situations times first messages.
     replies: int  # Everything that was compared.
-    unused: tuple[tuple[str, str, str], ...]  # Topics that never came up.
+    unused: tuple[str, ...]  # Openings, topics and cases that never came up.
     broken: tuple[str, ...]  # Where Classic's own script stops with an error.
 
 
@@ -807,21 +890,19 @@ def play(
     for case in cases:
         name = case.speaker.id
         dialogue = dialogues[name]
-        used: set[tuple[str, str]] = set()
+        wanted, clicks = _ways(dialogue), set()
         needs = sum(len(opening.get("if", ())) for opening in dialogue["openings"])
         inner = sum("choose" in step for t in dialogue["topics"] for step in t["steps"])
         number = min(400, 2 + 12 * (needs + 3 * inner))
-        firsts = {
-            word
-            for topic in dialogue["topics"]
-            for word in topic.get("typed", (topic["id"],))
-            if "(" not in word  # Classic does not understand its own "(9)".
-        }
+        firsts = _words(case.speaker)
         chance = random.Random(name)
-        for situation in situations(case, number):
-            messages = [HELLO, *chance.sample(sorted(firsts), min(3, len(firsts)))]
-            if number < 30:
-                messages = [HELLO, "xyzzy", *sorted(firsts)]
+        for turn, situation in enumerate(situations(case)):
+            # Go on for a while if something has not come up yet.
+            if turn >= number and (not wanted or turn >= MOST_SITUATIONS):
+                break
+            messages = [HELLO, *chance.sample(firsts, min(3, len(firsts)))]
+            if turn < 30:
+                messages = [HELLO, *firsts]
             for first in messages:
                 old = classic.meet(case, situation)
                 new = Converted(case, dialogue, quests, situation, checks.title_of)
@@ -868,14 +949,13 @@ def play(
                         )
                     _fits(name, said, mine)
                     replies += 1
-                    message = chance.choice(answers) if answers else None
+                    # Everything is clicked at least once.
+                    fresh = [a for a in answers if (said[-1], a) not in clicks]
+                    message = chance.choice(fresh or answers) if answers else None
+                    clicks.add((said[-1], message))
                     clicked = True
-                used |= new.used
-        unused += [
-            (name, topic["talk"], topic["id"])
-            for topic in dialogue["topics"]
-            if (topic["talk"], topic["id"]) not in used
-        ]
+                wanted -= new.used
+        unused += [" / ".join((name, *way)) for way in sorted(wanted)]
     return Outcome(talks, replies, tuple(unused), tuple(broken))
 
 
@@ -886,7 +966,8 @@ def _fits(name: str, said: list[str], events: list[Event]) -> None:
     """The new server sends at most so many answers and so much text at once."""
 
     answers = sum(event[0] == "answer" for event in events)
-    texts = [event[1] for event in events if event[0] in ("say", "tell")]
+    texts = [event[1] for event in events if event[0] in ("say", "tell", "answer")]
+    texts += [event[2] for event in events if event[0] == "show"]
     texts += [max(event[1:], key=len) for event in events if event[0] == "say_one_of"]
     if answers > MOST_ANSWERS or len("\n\n".join(texts).encode()) > MOST_TEXT:
         raise ConversionError(f"{name}: too much for one reply after {said}")
@@ -911,8 +992,11 @@ def _same(
             _, text, action, target, npc = old
             if text != new[1] or (action == "close") != (new[2] is None):
                 return None
-            if (npc is None) != (new[3] is None):
-                return None
+            if npc is not None or new[3] is not None:
+                # Somebody else goes on, who has the same path with another name.
+                other = (new[3] or "").rpartition(".")[2]
+                if other != slug(npc or "") or new[2] != target.lower().replace("_", " "):
+                    return None
             if target and new[2] and not npc:
                 answers.append((target, new[2]))
         elif old[0] == "show":

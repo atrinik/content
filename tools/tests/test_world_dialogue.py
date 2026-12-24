@@ -126,13 +126,13 @@ class WorldDialogueTests(unittest.TestCase):
 
     def compare(self):
         world = self.world
-        compare(
+        self.compared = compare(
             self.output / "world",
             self.source,
             world.findings,
             world.left_out,
             world.talk_findings,
-        )
+        ).talks
 
     def talk(self, *body, inside=(), **fields):
         """Convert one talk outside of any quest, and return its fields."""
@@ -211,6 +211,7 @@ class WorldDialogueTests(unittest.TestCase):
             ],
         )
         self.assertEqual(self.left(), [])
+        self.assertEqual((self.compared.unused, self.compared.broken), ((), ()))
 
     def test_the_character_names_its_dialogue(self):
         documents = self.lost_stick()
@@ -390,6 +391,7 @@ class WorldDialogueTests(unittest.TestCase):
                 "broken: no such spell",
                 "broken: not one beacon",
                 "broken: the speaker does not carry it",
+                "left out: nothing uses it",
             ],
         )
 
@@ -441,6 +443,8 @@ class WorldDialogueTests(unittest.TestCase):
             ('"do": "start_part"', '"do": "fail_part"'),
             ('"color": "yellow"', '"color": "red"'),
             (', "not": true', ""),
+            ('"quest": "lost_stick", "part"', '"quest": "other", "part"'),
+            ('"steps": [', '"is_incomplete": true, "steps": ['),
             ('"talk": "completed"\n', '"talk": "need_start_get_stick"\n'),
         ):
             with self.subTest(old):
@@ -477,6 +481,40 @@ class WorldDialogueTests(unittest.TestCase):
         with self.assertRaisesRegex(ConversionError, "a text is lost: B."):
             self.compare()
 
+    def test_the_comparison_notices_services_words_and_other_speakers(self):
+        sam = interface(dialog("who", "<say>I</say>"))
+        self.add("maps/interfaces/isle/sam.xml", interfaces(sam))
+        self.talk(
+            interface(
+                dialog("hello", '<response npc="Sam" destination="who" message="Who?"/>'),
+                '<dialog name="fairy" regex="fairy|elf"><message>Me!</message></dialog>',
+                attributes='inherit="Smith.Smith"',
+            )
+        )
+        path = self.output / "world/defs/dialogue/isle.mel.jsonc"
+        good = path.read_text(encoding="utf-8")
+        for old, new in (
+            ('"service": "smith"', '"service": "temple"'),
+            (',\n        "service": "smith"', ""),
+            ('"with": "isle.sam"', '"with": "isle.mel"'),
+            ('"leads_to": "who"', '"leads_to": "hello"'),
+            ('"elf"', '"dwarf"'),
+        ):
+            with self.subTest(old):
+                self.assertIn(old, good)
+                path.write_text(good.replace(old, new, 1), encoding="utf-8")
+                with self.assertRaises(ConversionError):
+                    self.compare()
+
+    def test_a_quest_that_begins_again(self):
+        text = LOST_STICK.replace("Lost Stick\">", 'Lost Stick" repeat="1" repeat_delay="60">')
+        text = text.replace('name="Mel\'s stick"/>', 'name="Mel\'s stick" keep="1"/>')
+        self.add("maps" + QUEST, interfaces(text))
+        documents = self.convert(self.speaker(QUEST, thing("coin", nrof=10), name="Old Mel"))
+        quest = documents["defs/quest/lost_stick.jsonc"]["fields"]
+        self.assertEqual((quest["can_be_repeated"], quest["repeat_after_seconds"]), (True, 60))
+        self.assertTrue(quest["parts"][0]["needs_item"]["is_kept"])
+
     def test_unclear_talks_are_refused(self):
         hello = dialog("hello", "<message>Hi.</message>")
         for body, message in (
@@ -508,6 +546,18 @@ class WorldDialogueTests(unittest.TestCase):
                 ),
                 "depends on what the topic did before",
             ),
+            (
+                interface(
+                    dialog(
+                        "hello",
+                        '<and><check><object arch="gone"/></check><message>A</message></and>',
+                    )
+                ),
+                "no such item: gone",
+            ),
+            (interface(dialog("hello", '<object arch="coin" nrof="many"/>')), "not a number"),
+            (interface(dialog("hello", '<response action="close"/>')), "has no message"),
+            (interface(dialog("hello", f"<message>{'long ' * 900}</message>")), "too much"),
             ("<p/>", "unknown in <interfaces>: p"),
         ):
             with self.subTest(message), self.assertRaisesRegex(ConversionError, message):

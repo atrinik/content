@@ -16,7 +16,7 @@ import posixpath
 from typing import Any, Iterable, Mapping, NamedTuple, Optional, Sequence
 
 from . import ConversionError
-from .dialogue import PYTHON, SERVICE, UNUSED
+from .dialogue import BROKEN, PYTHON, SERVICE, UNUSED
 from .interfaces import speaker_id
 from .layout import LOOP, OFFSETS, filename_coordinates
 from .names import Entry, Names, companion, companion_applies, names
@@ -527,6 +527,37 @@ def _texts(source: Source, dialogues: Mapping[str, Any], findings) -> None:
                 check(node, speaker.file, known, unheard)
 
 
+def _incomplete(source: Source, dialogues: Mapping[str, Any], findings) -> None:
+    """A topic is only marked as incomplete for a reason that is listed."""
+
+    reasons = defaultdict(set)
+    for kind, _, _, place, _ in findings:
+        if kind == PYTHON or kind.startswith(BROKEN):
+            speaker, *rest = place.split(" / ")
+            reasons[speaker].add(_topic(rest[-1] if rest else ""))
+    for name, dialogue in dialogues.items():
+        uses = defaultdict(set)
+        for state in source.speakers[name].states.values():
+            for node in state.node.of("dialog"):
+                used = [node.get("inherit"), *(n.get("name") for n in node.of("inherit"))]
+                uses[_topic(node.get("name"))] |= {_topic(one) for one in used if one}
+        for topic in dialogue["topics"]:
+            if not topic.get("is_incomplete"):
+                continue
+            reached, new = {""}, {topic["id"]}
+            while new:
+                reached |= new
+                new = set().union(*(uses[one] for one in new)) - reached
+            if not reached & reasons[name]:
+                raise ConversionError(
+                    f"{name}: {topic['talk']} / {topic['id']} is incomplete without a reason"
+                )
+
+
+def _topic(name: Optional[str]) -> str:
+    return (name or "").strip(":").replace("_", " ")
+
+
 def _quests(source: Source, quests: Mapping[str, Any]) -> None:
     for name, quest in source.quests.items():
         found, node = quests[name], quest.node
@@ -567,6 +598,7 @@ def _talks(
     dialogues = _definitions_of("dialogue", source.speakers, root)
     _quests(source, quests)
     _texts(source, dialogues, findings)
+    _incomplete(source, dialogues, findings)
     if not dialogues:
         return None
 
@@ -752,14 +784,19 @@ def _left_out(prototypes, fields: _Fields, listed) -> None:
         raise ConversionError("the list of settings left out is wrong")
 
 
+class Compared(NamedTuple):
+    objects: int
+    talks: Optional[Outcome]  # None in a world where nobody talks.
+
+
 def compare(
     root: Path,
     source: Source,
     findings: Iterable[tuple] = (),
     left_out: Mapping[tuple, Sequence[str]] = {},
     talk_findings: Sequence[tuple] = (),
-) -> int:
-    """Return the number of objects compared, or raise on any difference.
+) -> Compared:
+    """Return what was compared, or raise on any difference.
 
     An exit without a portal must be among the findings, which are tuples of
     a kind, a map path, x, y and an object name. A setting nothing uses must be in
@@ -785,7 +822,7 @@ def compare(
     if set(records) != set(maps):
         raise ConversionError("the list of maps differs from the source")
     _positions(records)
-    _talks(source, fields, root, records, talk_findings)
+    talks = _talks(source, fields, root, records, talk_findings)
     world = _load(root)
     _seams(maps, values, records, world)
     count = 0
@@ -827,4 +864,4 @@ def compare(
     if world.tiles:
         raise ConversionError(f"the world has objects the maps lack: {min(world.tiles)}")
     _left_out(prototypes, fields, left_out)
-    return count
+    return Compared(count, talks)

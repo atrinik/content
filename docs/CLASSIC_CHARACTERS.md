@@ -138,7 +138,7 @@ The header of `player.dat`, up to the line `endplst`:
 
 | Entry | What | Invented example | Goes to |
 | --- | --- | --- | --- |
-| `map` | Where they are. A path, or for a private map one of two forms: `unique-v1:<account>:<character>:<path>`, or the full name of its file on the server's disk, from `/` on | `/shattered_islands/world_0_70` | S2, with `classic-maps.json` |
+| `map` | Where they are. A path, or for a private map one of two forms: `unique-v1:<account>:<character>:<path>`, or the name of its file, starting with the data directory as the server was given it (`./data/…` or `/…`). That form has `/players/` in it and a last part that starts with `$` | `/shattered_islands/world_0_70` | S2, with `classic-maps.json` |
 | `bed_map`, `bed_x`, `bed_y` | Safe place, the bed last used. It can be a private map, in either form, or the jail | `/shattered_islands/world_0_70`, `5`, `6` | S2 |
 | `faction`, one a line | Reputation, a decimal number that can be negative | `incuna_barn_ants 2.0e+03` | No row |
 | `fame` | A whole number. Nothing in the content changes it | `0` | No row |
@@ -184,7 +184,7 @@ Not everything in there is an item:
 | Money | `coppercoin`, `silvercoin`, `goldcoin` and the others | S2, one amount. Also inside containers |
 | Bank and homes | `player_info` | Step 4 |
 | Effect | see [Effects](#effects) | S2 has room; S4, S3 and S7 use it |
-| Script of an item | `type` 118 inside the item. A few have one, such as a smoking pipe. It is the definition's, not a content | Not carried over; the item is |
+| Script of an item | `event_obj` inside the item. A few have one, such as a smoking pipe | Not carried over; the item is. Mostly the map put the script there, not the definition, so the new world must give such an item its use by its name |
 | Item | all others | S3 |
 
 ### Skills and spells
@@ -219,9 +219,9 @@ Not everything in there is an item:
 | Player's name for it | `custom_name`, up to 127 bytes. Not for money and books | `Old Friend` | S3 |
 | Book | `name`, `msg` (up to 2,037 bytes of UTF-8), `title`, `exp`, `level` | `My Invented Tale` | No row |
 | Signature | `book_finalized`, `book_signer`, `book_signed_date` (the game's calendar), `book_signed_utc` | `Mira O'Test` | No row |
-| What it fits | `slaying`: for a key the lock it opens, for a container the key it needs, for a weapon or arrow whom it hurts more. `race`: kind of ammunition, what a container accepts, what refills a lamp | `slaying invented_door_7` | No row. Many keys on the maps have their own |
+| What it fits | `slaying`: for a key the lock it opens, for a container the key it needs, for a weapon or arrow whom it hurts more, for building material what it builds. `race`: kind of ammunition, what a container accepts, what refills a lamp | `slaying invented_door_7` | No row. Many keys on the maps have their own |
 | Names and looks | `name`, `name_pl`, `title`, `msg`, `face`, `inv_face`, `animation`, `inv_animation`, `glow` | `title of slay` | Partly by the artifact; no row |
-| Bonuses | `Str`, `Dex`, `Con`, `Pow`, `Int`, `hp`, `sp`, `maxhp`, `maxsp`, `wc`, `ac`, `dam`, `wc_range`, `magic`, `block`, `absorb`, `speed`, `weapon_speed`, `attack_…`, `protect_…`, `path_attuned`, `path_repelled`, `path_denied`; `exp` is faster walking, `food` on a ring or amulet is needing less food, `last_sp` on armour is the highest speed it allows; marks such as `reflect_missile`, `reflect_spell`, `lifesave`, `see_invisible`, `can_see_in_dark`, `stealth`, `xrays` | `Str 1`, `reflect_spell 1` | No row. Rings and amulets are rolled one by one, so no definition has their values |
+| Bonuses | `Str`, `Dex`, `Con`, `Pow`, `Int`, `hp`, `sp`, `maxhp`, `maxsp`, `wc`, `ac`, `dam`, `wc_range`, `magic`, `block`, `absorb`, `speed`, `weapon_speed`, `attack_…`, `protect_…`, `path_attuned`, `path_repelled`, `path_denied`; `exp` is faster walking, `food` on a ring or amulet is needing less food, `last_sp` on armour is the highest speed it allows, on bows and ammunition the range; `last_grace` is a weapon's delay; `last_eat` is how often ammunition breaks; marks such as `reflect_missile`, `reflect_spell`, `lifesave`, `see_invisible`, `can_see_in_dark`, `stealth`, `xrays` | `Str 1`, `reflect_spell 1` | No row. Rings and amulets are rolled one by one, so no definition has their values |
 | Needs | `item_level`, `item_skill`, `item_power` | `item_power 2` | No row |
 | Price, weight | `value` in copper, `weight` in grams | `value 1003` | No row for changed ones |
 | Material | `material`, `material_real` | `267` | No row |
@@ -281,7 +281,7 @@ begun, 1 needed.
 | Effect | Object | What must be kept | Goes to |
 | --- | --- | --- | --- |
 | Death's weakness, lost attributes | `depletion` | Points lost of each attribute. No end until cured | S4 has another kind of weakness. No row for this one |
-| Worn items too strong for the character | `soul_depletion` | Attributes and protections lost, time | No row |
+| Worn items too strong for the character | `soul_depletion` | Attributes, protections, `wc` and `ac` lost, time | No row |
 | Poison | `poisoning` | Damage, attributes lost, time | S4 |
 | Confused, blind, slowed | `confusion`, `blindness`, `slowness` | Time | S4, S7 |
 | Illness and its symptoms | the illness, such as `flu`, and `symptom` | Which, level, attributes lost, time | No row |
@@ -402,7 +402,7 @@ For whoever writes the reader. Besides `arch`, `end`, `msg` … `endmsg` and fre
   `material_real`, `value`, `carrying`, `weight`, `magic`, `last_sp`, `last_grace`,
   `quickslot`, `block`, `absorb`, `object_int1`, `custody_…`.
 - **Working values of the running game, or of kinds that are not carried:** `last_heal`,
-  `last_eat` (on lamps and food effects they have a meaning, see World fields),
+  `last_eat` (on lamps, ammunition and food effects they have a meaning, see World fields),
   `object_int2`, `object_int3`, `state`, `move_state`, `movement_type`, `attack_move_type`,
   `direction`, `skill_id`, `item_race`, `other_arch`, `randomitems`, `run_away`, `container`
   (the weight a container can hold), `behavior`, `connected`, `projectile3d`.
@@ -413,4 +413,5 @@ For whoever writes the reader. Besides `arch`, `end`, `msg` … `endmsg` and fre
   `inv_locked`, `unpaid`, `cursed`, `damned`, `cursed_perm`, `damned_perm`, `startequip`,
   `soulbound`, `no_drop`, `quest_item`, `one_drop`, `is_trapped`, `is_named`, `is_magical`,
   `unique`, `two_handed`, `no_skill_ident`, `is_used_up`, and those under Bonuses. **Any other
-  mark that is saved on an item differs from its definition too**, so it is kept, not dropped.
+  field or mark that is saved on an item differs from its definition too**, so it is kept, not
+  dropped. A mark can also be saved as `0`, when the definition has it and the item does not.

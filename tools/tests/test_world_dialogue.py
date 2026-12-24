@@ -440,7 +440,7 @@ class WorldDialogueTests(unittest.TestCase):
         self.add("maps/interfaces/quests/q/quest.xml", interfaces(quest))
         self.add("maps/interfaces/shop.xml", interfaces(shop))
         event = thing("say_event", 0, 0, thing("stick"), race="/interfaces/shop.xml")
-        mel = self.speaker(script, name="Mel")
+        mel = self.speaker(script, thing("stick"), name="Mel")
         self.convert(mel, thing("old_woman", 1, 1, event, name="Ann"))
         self.assertEqual(self.left(lost), [])  # Ann sells them.
 

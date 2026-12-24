@@ -427,6 +427,35 @@ class LostMemoriesArrivalSuite(TestSuite):
             for packet in packets
         ))
 
+    def test_steward_answers_before_and_after_the_lesson(self):
+        packets = activator.Controller().s_packets
+        self.npc.name = "Elara Harth"
+
+        packets.clear()
+        self.run_steward_interface(self.npc, "hello")
+        self.assertTrue(any(
+            b"Sam Goodberry sends newcomers to me" in packet
+            for packet in packets
+        ))
+
+        memories = QuestManager(activator, lost_memories)
+        memories.start("apartment_tutorial")
+        packets.clear()
+        self.run_steward_interface(self.npc, "hello")
+        self.assertTrue(any(
+            b"Please register my apartment." in packet
+            for packet in packets
+        ))
+
+        memories.start("speak_priest")
+        memories.complete("apartment_tutorial")
+        packets.clear()
+        self.run_steward_interface(self.npc, "hello")
+        self.assertTrue(any(
+            b"Your beach nook is yours to keep." in packet
+            for packet in packets
+        ))
+
     def test_brelend_redirects_until_apartment_tutorial_is_complete(self):
         memories = QuestManager(activator, lost_memories)
         memories.start("apartment_tutorial")

@@ -60,6 +60,29 @@ def dialog_hello(self):
                 <check completed="helping_out::ant_trouble"/>
             </and>
         </interface>
+        <interface inherit="interface" npc="Arvend Blessed" state="queen_slain">
+            <dialog name="hello">
+                <message>Thank you very much for solving the ant issue!</message>
+                <inherit/>
+            </dialog>
+            <and>
+                <check completed="helping_out::ant_trouble::the_ants::slay_queen"/>
+                <check completed="helping_out::ant_trouble"/>
+            </and>
+        </interface>
+        <interface npc="Elara Harth" npc_id="incuna_apartment_steward">
+            <dialog name="hello">
+                <message>Welcome. I look after the apartments here in Incuna. Sam Goodberry sends newcomers to me when it is time for them to get one.</message>
+            </dialog>
+        </interface>
+        <interface npc="Elara Harth" npc_id="incuna_apartment_steward" state="settled">
+            <dialog name="hello">
+                <message>Welcome back, {activator.name}. Your beach nook is yours to keep. Step into the glowing portal beside me whenever you want to go in.</message>
+            </dialog>
+            <and>
+                <check completed="apartment_tutorial"/>
+            </and>
+        </interface>
         <interface npc="John Aldman">
             <dialog name="hello">
                 <message>Excuse me, I'm currently quite busy conducting these experiments...</message>
@@ -477,12 +500,6 @@ def dialog_hello(self):
                         <message>The priestesses name is Angela Sawthrow. She mostly specializes in alchemy and healing, you should be able to find her somewhere inside the temple.</message>
                         <action start="helping_out::ant_trouble"/>
                         <action start="helping_out::ant_trouble::the_priestess"/>
-                    </dialog>
-                </interface>
-                <interface inherit="interface" npc="Arvend Blessed" state="completed">
-                    <dialog name="hello">
-                        <message>Thank you very much for solving the ant issue!</message>
-                        <inherit/>
                     </dialog>
                 </interface>
                 <part name="The Priestess" uid="the_priestess">

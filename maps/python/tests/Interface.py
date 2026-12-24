@@ -2,6 +2,7 @@ import unittest
 from collections import OrderedDict
 
 import Atrinik
+import Interface as Interface_module
 from tests import TestSuite, ib_wrapper
 from QuestManager import QuestManager
 from Interface import Interface, InterfaceBuilder
@@ -470,6 +471,48 @@ class InterfaceBuilderSuite(TestSuite):
         qm.complete("special")
         ib.finish(locals(), "hello")
         self.IB_test("InterfaceDialog_completed.dialog_hello")
+
+    def test_item_before_start_comes_first(self):
+        """The order was left to chance, so the item often went unnoticed."""
+
+        quest = {
+            "parts": OrderedDict((
+                ("part", {
+                    "info": "Find it.",
+                    "item": {"arch": "sword", "name": "test sword", "nrof": 1},
+                    "uid": "part",
+                    "name": "Part",
+                }),
+            )),
+            "name": "Test Quest Order",
+            "uid": "test_quest_order",
+        }
+
+        class InterfaceDialog_need_start_part(InterfaceBuilder):
+            @ib_wrapper
+            def dialog_hello(self):
+                pass
+
+        class InterfaceDialog_need_complete_before_start_part(InterfaceBuilder):
+            @ib_wrapper
+            def dialog_hello(self):
+                pass
+
+        ib = InterfaceBuilder(activator, self.npc)
+        ib.set_quest(QuestManager(activator, quest))
+        ib.finish(locals(), "hello")
+        self.IB_test("InterfaceDialog_need_start_part.dialog_hello")
+
+        sword = activator.CreateObject("sword")
+        sword.name = "test sword"
+        try:
+            ib.finish(locals(), "hello")
+            self.IB_test("InterfaceDialog_need_complete_before_start_part"
+                         ".dialog_hello")
+            self.assertEqual("need_complete_before_start",
+                             Interface_module.IB_CHECKS_STATE1[0])
+        finally:
+            sword.Destroy()
 
     def test_08_send_and_close(self):
         packets = activator.Controller().s_packets

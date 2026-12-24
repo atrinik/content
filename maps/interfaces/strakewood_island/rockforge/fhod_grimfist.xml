@@ -17,7 +17,7 @@
         </dialog>
         <dialog name="::boughtitem">
             <message>There you go.</message>
-            <inherit name="::boughtitem"/>
+            <inherit name="::bought"/>
             <message>Now off with ya.</message>
         </dialog>
         <dialog name="::fail_weight">

@@ -16,8 +16,11 @@ import posixpath
 from typing import Any, Iterable, Mapping, NamedTuple, Optional, Sequence
 
 from . import ConversionError
+from .dialogue import PYTHON, SERVICE, UNUSED
+from .interfaces import speaker_id
 from .layout import LOOP, OFFSETS, filename_coordinates
 from .names import Entry, Names, companion, companion_applies, names
+from .play import Case, Checks, Classic, Outcome, asked, play
 from .source import (
     INTO_SOLID,
     ClassicMap,
@@ -52,6 +55,7 @@ class _World(NamedTuple):
 
 Flat = Mapping[str, Any]
 PLACED = ("x", "y", "layer", "sub_layer", "z")
+TALKS = {"event.dialogue", "event.script"}
 OBJECT_KEYS = set("at proto layer sub_layer z fields inventory portal".split())
 
 
@@ -70,8 +74,11 @@ def _flat(fields: Mapping[str, Any], prefix: str = "") -> dict[str, Any]:
 class _Fields:
     """Turns clear names back into Classic's fields, and compares the two."""
 
-    def __init__(self, values: Values, table: Names, layers: list[str]):
+    def __init__(
+        self, values: Values, table: Names, layers: list[str], speakers: Iterable[str]
+    ):
         self.values = values
+        self.speakers = speakers
         self.table = table
         self.layers = layers
         self.material_numbers: dict[str, str] = {}
@@ -210,7 +217,29 @@ class _Fields:
             if not self.same(entry, value, found[name]):
                 raise ConversionError(f"{where}: {value} became {name} {found[name]}")
 
-    def same_object(self, thing: Thing, item: Mapping[str, Any], inside: bool) -> bool:
+    def with_script(self, thing: Thing, own: Flat, owner: Optional[Thing]) -> Flat:
+        """Put Classic's script back where an event names a dialogue."""
+
+        script = self.values.get(thing, "race") or ""
+        name = self.values.get(owner, "name") if owner else None
+        speaker = speaker_id(script, name) if own.keys() & TALKS else None
+        speaker = speaker if speaker in self.speakers else None
+        if own.get("event.dialogue") != speaker:
+            raise ConversionError(f"{thing.name}: {script} became another dialogue")
+        if not speaker:
+            return own
+        if "event.script" in own:
+            raise ConversionError(f"{thing.name}: both a dialogue and a script")
+        rest = {key: value for key, value in own.items() if key != "event.dialogue"}
+        return {**rest, "event.script": script}
+
+    def same_object(
+        self,
+        thing: Thing,
+        item: Mapping[str, Any],
+        inside: bool,
+        owner: Optional[Thing] = None,
+    ) -> bool:
         """Compare everything but the place of an object on a tile."""
 
         number = self.values.integer
@@ -229,9 +258,10 @@ class _Fields:
             or len(inventory) != len(thing.children)
         ):
             return False
-        self.check(thing, _flat(item.get("fields", {})), definition, thing)
+        own = self.with_script(thing, _flat(item.get("fields", {})), owner)
+        self.check(thing, own, definition, thing)
         return all(
-            self.same_object(child, found, True)
+            self.same_object(child, found, True, thing)
             for child, found in zip(thing.children, inventory)
         )
 
@@ -349,6 +379,7 @@ def _definitions(
         )
         if not good:
             raise ConversionError(f"definition {name} differs from its source")
+        own = dict(fields.with_script(thing, own, None))
         source_thing = Thing(name, tuple(place.items()), source.message, ())
         fields.check(thing, own, inherited, source_thing)
         fields.definitions[name.lower()] = {**inherited, **own, "layer": layer}
@@ -357,7 +388,7 @@ def _definitions(
         add(name)
     for name, source in prototypes.items():
         for child, found in zip(source.children, items[name.lower()].get("carries", ())):
-            if not fields.same_object(child, found, True):
+            if not fields.same_object(child, found, True, Thing(name, (), None, ())):
                 raise ConversionError(f"definition {name}: {child.name} differs")
 
 
@@ -418,6 +449,171 @@ def _factions(source: Mapping[str, Faction], fields: _Fields, root: Path) -> Non
         fields.check_listed("faction", item.settings, found, name)
         for classic, parent in zip(item.parents, parents):
             fields.check_listed("parent", classic, parent, name)
+
+
+def _holders(source: Source, values: Values) -> dict[str, Thing]:
+    """Return someone for each speaker, with what he carries."""
+
+    found: dict[str, Thing] = {}
+
+    def walk(thing: Thing) -> None:
+        for child in thing.children:
+            script = values.get(child, "race") or ""
+            if script.startswith("/interfaces/"):
+                speaker = speaker_id(script, values.get(thing, "name"))
+                if speaker:
+                    found.setdefault(speaker, thing)
+            walk(child)
+
+    for item in source.maps.values():
+        for thing in item.things:
+            if thing.children:
+                walk(thing)
+    return found
+
+
+def _named_items(speaker) -> Iterable[Thing]:
+    """What a speaker who is nowhere in the world would have to carry."""
+
+    def walk(node) -> Iterable[Thing]:
+        if node.tag == "object" and node.get("arch"):
+            yield Thing(node.attributes["arch"], (), None, ())
+        for child in node.children:
+            yield from walk(child)
+
+    for state in speaker.states.values():
+        yield from walk(state.node)
+
+
+def _texts(source: Source, dialogues: Mapping[str, Any], findings) -> None:
+    """Every text is in the talk of its speaker, or in the list of what is left."""
+
+    listed = {(item[1], item[2]) for item in findings if item[0] in (SERVICE, PYTHON)}
+    words = {
+        "{activator.name}": "{player}",
+        "{npc.name}": "{speaker}",
+        "{self.gender}": "{mister_or_miss}",
+        "{self.gender2}": "{sir_or_lady}",
+        "{self.numtofinish}": "{missing}",
+    }
+
+    def strings(value: Any) -> Iterable[str]:
+        if isinstance(value, str):
+            yield value
+        elif isinstance(value, (dict, list)):
+            for one in value.values() if isinstance(value, dict) else value:
+                yield from strings(one)
+
+    def check(node, file: str, known: set[str], is_listed: bool) -> None:
+        is_listed = is_listed or ("/" + file, node.line) in listed
+        text = node.text if node.tag == "say" else node.text.strip()
+        for one in (text if node.tag in ("message", "say") else "", node.get("message")):
+            for old, new in words.items():
+                one = one and one.replace(old, new)
+            if one and one not in known and not is_listed:
+                raise ConversionError(f"{file}:{node.line}: a text is lost: {one}")
+        for child in node.children:
+            check(child, file, known, is_listed)
+
+    for name, speaker in source.speakers.items():
+        known = set(strings(dialogues[name]))
+        for state in speaker.states.values():
+            for node in state.node.children:
+                unheard = any(
+                    finding[0] == UNUSED
+                    and finding[1:3] == ("/" + speaker.file, state.node.line)
+                    for finding in findings
+                )
+                check(node, speaker.file, known, unheard)
+
+
+def _quests(source: Source, quests: Mapping[str, Any]) -> None:
+    for name, quest in source.quests.items():
+        found, node = quests[name], quest.node
+        good = found["name"] == node.get("name") and len(found["parts"]) == len(quest.parts)
+        good = good and found.get("can_be_repeated", False) == (node.get("repeat") == "1")
+        delay = found.get("repeat_after_seconds", 0)
+        good = good and delay == int(node.get("repeat_delay") or 0)
+        for part, item in zip(quest.parts.values(), found["parts"]):
+            items = [
+                (n.attributes["arch"].lower(), n.get("name"), int(n.get("nrof") or 1))
+                + (bool(n.get("keep")),)
+                for n in part.node.of("item")
+            ]
+            needs = item.get("needs_item")
+            mine = [
+                (needs["item"], needs.get("named"), needs["count"], needs.get("is_kept", False))
+            ] if needs else []
+            kills = [int(n.get("nrof") or 1) for n in part.node.of("kill")]
+            good = good and (
+                item["id"] == part.id
+                and item["name"] == (part.node.get("name") or part.id)
+                and item.get("inside") == (part.inside[-1] if part.inside else None)
+                and [item["text"]] == [n.text for n in part.node.of("info")]
+                and mine == items
+                and [item[k] for k in ("needs_kills",) if k in item] == kills
+            )
+        if not good:
+            raise ConversionError(f"quest {name} differs from its source")
+
+
+def _talks(
+    source: Source, fields: _Fields, root: Path, records, findings=()
+) -> Optional[Outcome]:
+    """Hold every conversation in Classic's scripts and in the definitions."""
+
+    values = fields.values
+    quests = _definitions_of("quest", source.quests, root)
+    dialogues = _definitions_of("dialogue", source.speakers, root)
+    _quests(source, quests)
+    _texts(source, dialogues, findings)
+    if not dialogues:
+        return None
+
+    def title_of(given: Mapping[str, Any]) -> str:
+        own = given.get("fields", {}).get("name")
+        return own or fields.definitions.get(given["item"], {}).get("name", "")
+
+    def place_of(path: str, x: int, y: int) -> tuple:
+        record = records[path.lstrip("/")]
+        left, top = record["at"]
+        return record["plane"], record["layer"], left + x, top + y
+
+    def same_gift(thing: Thing, as_usual: bool, step: Mapping[str, Any]) -> bool:
+        # The number is compared with everything else that the player has.
+        apart = {"x", "y", "z", "layer", "sub_layer", "nrof"}
+        if as_usual:
+            apart.add("no_drop")
+        own = tuple(field for field in thing.fields if field[0] not in apart)
+        proto = step.get("item", step.get("spell"))
+        item = {
+            "proto": proto,
+            "layer": fields.definitions[proto]["layer"],
+            "sub_layer": values.integer(Thing(thing.name, (), None, ()), "sub_layer"),
+            "fields": step.get("fields", {}),
+            "inventory": step.get("holds", ()),
+        }
+        return fields.same_object(thing._replace(fields=own), item, False)
+
+    holders = _holders(source, values)
+    cases = []
+    for name, speaker in source.speakers.items():
+        holder = holders.get(name)
+        cases.append(
+            Case(
+                speaker,
+                (holder and values.get(holder, "name")) or "Nobody",
+                holder.children if holder else tuple(_named_items(speaker)),
+                asked(speaker, title_of),
+            )
+        )
+    checks = Checks(title_of, place_of, same_gift)
+
+    def name_of(thing: Thing) -> str:
+        return values.get(thing, "name") or ""
+
+    with Classic(source.root, name_of) as classic:
+        return play(classic, cases, dialogues, quests, checks)
 
 
 def _positions(records: Mapping[str, Any]) -> None:
@@ -561,18 +757,20 @@ def compare(
     source: Source,
     findings: Iterable[tuple] = (),
     left_out: Mapping[tuple, Sequence[str]] = {},
+    talk_findings: Sequence[tuple] = (),
 ) -> int:
     """Return the number of objects compared, or raise on any difference.
 
     An exit without a portal must be among the findings, which are tuples of
     a kind, a map path, x, y and an object name. A setting nothing uses must be in
-    `left_out`, by kind, field, value and reason, once for every place.
+    `left_out`, by kind, field, value and reason, once for every place. A text that is
+    not in the world must be on a line, or inside something, of `talk_findings`.
     """
 
     maps, prototypes = source.maps, source.prototypes
     values = Values(prototypes)
     layers = _read(root / "profile/profile.jsonc")["render_layers"]
-    fields = _Fields(values, names(), layers)
+    fields = _Fields(values, names(), layers, source.speakers)
     fields.materials(
         [_read(path) for path in root.glob("defs/material/*.jsonc")], source.materials
     )
@@ -587,6 +785,7 @@ def compare(
     if set(records) != set(maps):
         raise ConversionError("the list of maps differs from the source")
     _positions(records)
+    _talks(source, fields, root, records, talk_findings)
     world = _load(root)
     _seams(maps, values, records, world)
     count = 0

@@ -20,7 +20,8 @@ This writes `build/world/world`, the world, and `build/world/report.json`, the
 counts, everything to check by hand, and every setting that was left out. It then reads the world back and compares
 it with the authored files: every object with its fields and elevation, every
 definition, map setting, zone and map position, and where every portal leads. For
-the fields it turns the new names and units back into Classic's. Any difference is
+the fields it turns the new names and units back into Classic's. For the talks it has
+the same conversations in Classic's own scripts and in the definitions. Any difference is
 an error.
 
 With `--tilewright PATH`, the Tilewright tool also checks the world and compiles it
@@ -41,6 +42,7 @@ the Tilewright release pinned in `.github/workflows/check.yml`.
 | `arch/materials` | Definitions of the type `material` |
 | Treasure lists | Definitions of the type `treasure_list` |
 | Factions | Definitions of the type `faction` |
+| Interface files | Definitions of the types `dialogue` and `quest`. See [Dialogue and quests](WORLD_DIALOGUE.md) |
 | Fields | Fields with clear names and plain units |
 | Exits | Portals to an exact tile |
 | Where each old map lies, and all its settings | `classic-maps.json`, because scripts, quests and map resets go by map |
@@ -75,7 +77,19 @@ each of them with its value, the reason and every place it was in.
 write the list again with
 `python3 -m tools.world_conversion.names > docs/WORLD_FIELDS.md`.
 
-Scripts, quests and map paths follow with their own stages.
+## Talks and quests
+
+`maps/interfaces` becomes one `dialogue` for each of its speakers and one `quest` for each quest.
+In Classic the states of a talk inherit from each other; here everything is written
+out. [Dialogue and quests](WORLD_DIALOGUE.md) describes the data, with every condition
+and effect, what a player must not learn, and how it is checked. `talks` in the report
+lists what waits for a later step and what is broken. To read one talk with its quest:
+
+```sh
+python3 -m tools.world_conversion.show build/world melanye
+```
+
+Scripts and map paths follow with their own stages.
 
 ## Treasure lists
 
@@ -116,7 +130,7 @@ Where the other end is a wall, or nothing, it adds none.
 
 The converter refuses what it does not know instead of guessing: a field or value
 without a meaning for its kind of object, an unknown map setting, artifact setting or
-archetype, an unknown or unclear part of a treasure list or faction, a neighbour that is missing, overlaps or
+archetype, an unknown or unclear part of a treasure list, faction, talk or quest, a neighbour that is missing, overlaps or
 does not link back, an object outside its map, another loop, two floors in one
 place, or a field given twice in a map. Where an archetype repeats a field, the
 last value counts, as in Classic. Comments in archetype and artifact files are
@@ -143,7 +157,8 @@ Not converted: `maps/celestial-fixtures` and `maps/python` (test data) and
    does it now. No Classic field name is left at the switch.
 3. **A look.** Brynknot in the Tilewright editor, with its pictures, walked through
    by the owner.
-4. **Dialogue and quests.** The interface files become definitions.
+4. **Dialogue and quests.** The interface files become definitions. This tool does it
+   now. What services such as merchants say is still missing.
 5. **Scripts.** Every Python script gets an owner: data, server code or dropped on
    purpose. This also settles which places are private to one player.
 6. **The switch.** The owner accepts the world, this repository changes over, and

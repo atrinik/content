@@ -19,7 +19,11 @@ from .world import Builder, World, write
 
 
 REPORT = "report.json"
-REPORT_FORMATS = ("atrinik.world-conversion/2", "atrinik.world-conversion/1")
+REPORT_FORMATS = (  # The current one first.
+    "atrinik.world-conversion/3",
+    "atrinik.world-conversion/2",
+    "atrinik.world-conversion/1",
+)
 
 
 def _prepare(output: Path) -> None:
@@ -46,6 +50,7 @@ def _summary(world: World) -> str:
         return [*lines, *(f"| {name} | {count:,} |" for name, count in rows.items()), ""]
 
     findings = Counter(finding.kind for finding in world.findings)
+    talks = Counter(finding.kind for finding in world.talk_findings)
     left_out: Counter[str] = Counter()
     for item, places in world.left_out.items():
         left_out[f"{item.kind}: `{item.field}`, {item.why}"] += len(places)
@@ -56,6 +61,7 @@ def _summary(world: World) -> str:
             *table("Converted", world.counts),
             *table("Exits", world.exits),
             *table("To check by hand", dict(findings.most_common())),
+            *table("Talks and quests: what is left", dict(sorted(talks.items()))),
             *table("Left out, as nothing uses it", dict(left_out.most_common())),
         ]
     )
@@ -70,6 +76,7 @@ def convert(root: Path, output: Path, tilewright: Optional[Path]) -> World:
         "counts": world.counts,
         "exits": world.exits,
         "findings": [finding._asdict() for finding in world.findings],
+        "talks": [finding._asdict() for finding in world.talk_findings],
         "left_out": [
             {**item._asdict(), "places": places}
             for item, places in world.left_out.items()
@@ -79,7 +86,13 @@ def convert(root: Path, output: Path, tilewright: Optional[Path]) -> World:
         json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8"
     )
     write(world, output / "world")
-    compare(output / "world", source, world.findings, world.left_out)
+    compare(
+        output / "world",
+        source,
+        world.findings,
+        world.left_out,
+        world.talk_findings,
+    )
     if tilewright:
         (output / "pack").mkdir()
         for command in (

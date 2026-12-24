@@ -1,0 +1,926 @@
+"""Talk to everyone twice, in Classic's own scripts and in the converted world.
+
+Classic compiles the interface files into Python modules. This runs those modules with
+its own Interface and QuestManager, on a stand-in for the server, and works through the
+definitions beside them as `docs/WORLD_DIALOGUE.md` describes it. In many situations,
+both must say, offer and do the same.
+"""
+
+from __future__ import annotations
+
+import contextlib
+import copy
+from pathlib import Path
+import random
+import re
+import shutil
+import sys
+import tempfile
+import time
+from types import CodeType, ModuleType, SimpleNamespace
+from typing import Any, Callable, Iterable, Iterator, Mapping, NamedTuple, Optional
+
+from . import ConversionError
+from .dialogue import SERVICES, within
+from .interfaces import FOLDER, Node, Quest, Speaker
+from .source import Thing
+
+
+PLAYER = "Somebody"
+GENDERS = {"male": 1, "female": 2}
+NONE, STARTED, COMPLETED, FAILED = "none", "started", "completed", "failed"
+STATUS = {STARTED: 0, COMPLETED: 1, FAILED: 2}
+REGION_MAP = 7
+REPOSITORY = Path(__file__).resolve().parents[2]
+SCRIPTS = REPOSITORY / "maps/python"
+OWN_MODULES = ("Language", "Interface", "QuestManager")
+CLICKS = 6
+MOST_ANSWERS, MOST_TEXT = 16, 4096
+PART_STATES_BEFORE = ("need_complete_before_start", "need_start", "need_finish")
+AS_DEFINED = "as defined"
+
+Event = tuple[Any, ...]
+
+
+class Item(NamedTuple):
+    name: str  # Of the archetype, in small letters.
+    title: str
+    count: int = 1
+
+
+class Situation(NamedTuple):
+    """What a talk can depend on, when a player walks up."""
+
+    quest: str
+    parts: Mapping[str, tuple[str, int]]  # State and kills by part.
+    items: tuple[Item, ...]
+    regions: frozenset[str]
+    friends: frozenset[str]
+    gender: str
+    enemy: Optional[str]
+    option: str
+
+
+class Asked(NamedTuple):
+    """What the conditions of a talk ask for."""
+
+    items: tuple[Item, ...]
+    regions: tuple[str, ...]
+    factions: tuple[str, ...]
+    options: tuple[str, ...]
+
+
+class Case(NamedTuple):
+    """Everything about one speaker that both sides need."""
+
+    speaker: Speaker
+    npc: str
+    carried: tuple[Thing, ...]
+    asked: Asked
+
+
+class Broken(Exception):
+    """Classic's script stops with an error here, so there is nothing to compare."""
+
+
+class _Object:
+    """A stand-in for one of Classic's objects."""
+
+    def __init__(self, arch: str = "", name: str = "", **fields: Any):
+        self.archname, self.name, self.msg = arch, name, ""
+        self.type = self.magic = self.sub_type = self.last_sp = self.exp = 0
+        self.nrof = 1
+        self.env: Any = None
+        self.map: Any = None
+        self.inv: list[_Object] = []
+        self.thing: Optional[Thing] = None
+        self.f_no_drop = None
+        self.f_soulbound = False
+        self.arch = SimpleNamespace(clone=SimpleNamespace(f_no_drop=AS_DEFINED, face=[""]))
+        self.__dict__.update(fields)
+
+    def FindObjects(self, mode=0, archname=None, name=None, type=None):  # noqa: A002
+        return [
+            item
+            for item in self.inv
+            if (archname is None or item.archname.lower() == archname.lower())
+            and (name is None or item.name == name)
+            and (type is None or item.type == type)
+        ]
+
+    def FindObject(self, *wanted, **named):
+        return next(iter(self.FindObjects(*wanted, **named)), None)
+
+    def CreateObject(self, arch):
+        made = _Object(arch, type=REGION_MAP if arch == "region_map" else 0)
+        made.InsertInto(self)
+        return made
+
+    def Clone(self):
+        clone = copy.copy(self)
+        clone.env = clone.map = None
+        return clone
+
+    def InsertInto(self, where):
+        self.env = where
+        where.inv.append(self)
+        if self.thing is not None and isinstance(where, _Player):
+            # An item handed over the usual way can be dropped as its kind can.
+            as_usual = self.f_no_drop == AS_DEFINED
+            where.happened("give", self.thing, as_usual)
+
+    def Decrease(self, number=1, reason=None):
+        self.nrof -= number
+        if self.nrof <= 0:
+            self.env.inv.remove(self)
+
+
+class _Npc(_Object):
+    def __init__(self, case: Case, events: list[Event], name_of: Callable[[Thing], str]):
+        super().__init__("", case.npc, animation=(0, 0), anim_speed=0, direction=0)
+        self._events = events
+        self._enemy: Any = None
+        self.map = self
+        for thing in case.carried:
+            item = _Object(thing.name, name_of(thing), thing=thing)
+            item.nrof = int(thing.get("nrof") or 1)
+            item.InsertInto(self)
+
+    @property
+    def enemy(self):
+        return self._enemy
+
+    @enemy.setter
+    def enemy(self, value):
+        self._enemy = value
+        self._events.append(("attack_player",))
+
+    def Say(self, text):
+        self._events.append(("say_aloud", text))
+
+    def Cast(self, spell, _):
+        self._events.append(("cast", spell.lower()))
+
+    def WriteKey(self, *_):
+        pass
+
+    def LocateBeacon(self, name):
+        def apply(*_):
+            self._events.append(("use_beacon", name))
+
+        return SimpleNamespace(env=SimpleNamespace(Apply=apply))
+
+
+class _Player(_Object):
+    """The player, and in one also what Classic calls its controller."""
+
+    def __init__(self, situation: Situation, quest: Optional[Quest], events: list[Event]):
+        super().__init__("", PLAYER, type=1, level=1)
+        self._events, self._situation = events, situation
+        # Without quest points left, a quest that can be repeated stays as it is.
+        self.quest_container = _Object(magic=10**6, exp=time.time())
+        if situation.parts and quest:
+            top = _Object(name=quest.id, magic=STATUS[situation.quest])
+            for name, (status, kills) in situation.parts.items():
+                part = _Object(name=name, magic=STATUS[status], last_sp=kills)
+                part.sub_type = 2 if any(quest.parts[name].node.of("item")) else 3
+                part.InsertInto(top)
+            top.InsertInto(self.quest_container)
+        for item in situation.items:
+            _Object(item.name, item.title, nrof=item.count).InsertInto(self)
+        for region in sorted(situation.regions):
+            _Object("region_map", region, type=REGION_MAP).InsertInto(self)
+        self.savebed_map: Optional[str] = None
+        self.bed_x = self.bed_y = 0
+
+    def happened(self, *event: Any) -> None:
+        self._events.append(event)
+
+    def Controller(self):
+        return self
+
+    def GetGender(self):
+        return GENDERS[self._situation.gender]
+
+    def FactionIsFriend(self, faction):
+        return faction.lower() in self._situation.friends
+
+    def DrawInfo(self, text, color=None):
+        self._events.append(("tell", text, color))
+
+    def TeleportTo(self, path, x, y):
+        self._events.append(("send_to", path, x, y))
+
+    def __getattr__(self, name):
+        # What Classic only counts or plays: metrics, sounds and its journal.
+        if name.startswith("__"):
+            raise AttributeError(name)
+        return lambda *_, **__: None
+
+
+def _stand_ins(
+    events: Callable[[], list[Event]], name_of: Callable[[Thing], str]
+) -> dict[str, ModuleType]:
+    """Return modules in place of the server and of the services."""
+
+    def create(arch: str) -> _Object:
+        thing = Thing(arch, (), None, ())
+        return _Object(arch, name_of(thing), thing=thing)
+
+    server = ModuleType("Atrinik")
+    vars(server).update(
+        Type=SimpleNamespace(PLAYER=1, MONSTER=80, REGION_MAP=REGION_MAP, SKILL=43, SPELL=29),
+        Gender=SimpleNamespace(NEUTER=0, MALE=1, FEMALE=2, HERMAPHRODITE=3),
+        QUEST_TYPE_KILL=1,
+        QUEST_TYPE_ITEM=2,
+        QUEST_TYPE_SPECIAL=3,
+        QUEST_STATUS_INVALID=-1,
+        QUEST_STATUS_STARTED=STATUS[STARTED],
+        QUEST_STATUS_COMPLETED=STATUS[COMPLETED],
+        QUEST_STATUS_FAILED=STATUS[FAILED],
+        INVENTORY_CONTAINERS=2,
+        APPLY_NORMAL=0,
+        CLIENT_CMD_INTERFACE=0,
+        CreateObject=create,
+        GetArchetype=lambda arch: SimpleNamespace(clone=SimpleNamespace(sp=arch)),
+        **{f"COLOR_{name.upper()}": name for name in COLORS},
+    )
+    packet = ModuleType("Packet")
+
+    def notification(_, text, action, shortcut, delay):
+        events().append(("hint", text, action.removeprefix("/help "), delay // 1000))
+
+    vars(packet)["Notification"] = notification
+    chance = ModuleType("random")
+    vars(chance)["choice"] = _OneOf
+    return {"Atrinik": server, "Packet": packet, "random": chance}
+
+
+COLORS = "white orange navy red green blue gray brown purple pink yellow".split()
+
+
+class _OneOf(str):
+    """All texts of a random choice, where Classic would pick one."""
+
+    texts: tuple[str, ...]
+
+    def __new__(cls, texts):
+        made = super().__new__(cls, texts[0])
+        made.texts = tuple(texts)
+        return made
+
+
+class Classic:
+    """Runs Classic's compiled scripts. Use it as a context manager."""
+
+    def __init__(self, root: Path, name_of: Callable[[Thing], str]):
+        self._root, self._name_of = root, name_of
+        self._events: list[Event] = []
+        self._codes: dict[str, CodeType] = {}
+        self._stack = contextlib.ExitStack()
+        self._modules: dict[str, ModuleType] = {}
+
+    def __enter__(self) -> "Classic":
+        with self._stack as stack:
+            folder = Path(stack.enter_context(tempfile.TemporaryDirectory()))
+            maps = folder / "maps"
+            shutil.copytree(self._root / FOLDER, maps / "interfaces")
+            (maps / "python").mkdir()
+            stack.enter_context(_modules_of(REPOSITORY / "tools", ("utils", "compilers")))
+            from compilers.interface_compiler import InterfaceCompiler  # type: ignore
+
+            InterfaceCompiler({"maps": str(maps)}).compile()
+            modules = _stand_ins(lambda: self._events, self._name_of)
+            stack.enter_context(_modules_of(None, (*OWN_MODULES, *modules)))
+            sys.modules.update(modules)
+            for name in OWN_MODULES:
+                path = SCRIPTS / f"{name}.py"
+                module = ModuleType(name)
+                sys.modules[name] = module
+                exec(compile(path.read_text(encoding="utf-8"), str(path), "exec"), vars(module))
+            self._record(sys.modules["Interface"])
+            path = maps / "python/InterfaceQuests.py"
+            quests = ModuleType("InterfaceQuests")
+            exec(compile(path.read_text(encoding="utf-8"), str(path), "exec"), vars(quests))
+            for path in (maps / "interfaces").rglob("*.py"):
+                name = path.relative_to(maps / "interfaces").with_suffix("").as_posix()
+                self._codes[name.replace("/", ".")] = compile(
+                    path.read_text(encoding="utf-8"), str(path), "exec"
+                )
+            self._modules = {name: sys.modules[name] for name in (*OWN_MODULES, *modules)}
+            self._modules["InterfaceQuests"] = quests
+            self._services()
+            self._stack = stack.pop_all()
+        # The scripts import these when they run.
+        self._stack.enter_context(_modules_of(None, tuple(self._modules)))
+        sys.modules.update(self._modules)
+        return self
+
+    def __exit__(self, *error: Any) -> None:
+        self._stack.__exit__(*error)
+
+    def _record(self, module: ModuleType) -> None:
+        events = lambda: self._events  # noqa: E731
+        original = module.InterfaceBuilder
+
+        class Recorder(original):  # type: ignore[misc, valid-type]
+            def add_msg(self, msg, color=None, newline=True, **words):
+                def filled(text):
+                    return text.format(activator=self._activator, npc=self._npc, self=self)
+
+                if isinstance(msg, _OneOf):
+                    events().append(("say_one_of", *map(filled, msg.texts)))
+                else:
+                    events().append(("say", filled(msg), color))
+
+            def add_link(self, link, action="", dest="", npc=None):
+                events().append(("answer", link, action or None, dest or None, npc))
+
+            def add_msg_icon_object(self, obj, desc=None):
+                events().append(("show", obj.archname.lower(), desc or obj.name))
+
+            def dialog_close(self):
+                events().append(("close",))
+
+            def set_title(self, title):
+                if title != self._npc.name:
+                    events().append(("title", title))
+
+            def set_icon(self, icon):
+                events().append(("shows_player",))
+
+        module.InterfaceBuilder = Recorder  # type: ignore[attr-defined]
+        # Classic asks in the order of a set of words, which changes whenever its
+        # server starts. The converted world always asks for the rarest state first.
+        module.IB_CHECKS_STATE1 = PART_STATES_BEFORE  # type: ignore[attr-defined]
+        module.Interface.send = lambda *_: None  # type: ignore[attr-defined]
+
+    def _services(self) -> None:
+        """What a service says is not converted, only where it says something."""
+
+        builder = self._modules["Interface"].InterfaceBuilder
+
+        def says(what: str) -> Callable[[Any], None]:
+            return lambda _: self._events.append(("service", what))
+
+        for path in SERVICES:
+            module, name = path.split(".")
+            offers = ("goods", "stock", "services", "spells")
+            made = type(
+                name,
+                (builder,),
+                {
+                    "dialog_hello": says("greeting"),
+                    **{f"subdialog_{offer}": says("offers") for offer in offers},
+                },
+            )
+            holder = self._modules.setdefault(module, ModuleType(module))
+            setattr(holder, name, made)
+
+    def meet(self, case: Case, situation: Situation) -> "Meeting":
+        return Meeting(self, case, situation)
+
+
+class Meeting:
+    """One player in front of one speaker in Classic."""
+
+    def __init__(self, classic: Classic, case: Case, situation: Situation):
+        self._classic, self._case, self._situation = classic, case, situation
+        self._events: list[Event] = []
+        self._npc = _Npc(case, self._events, classic._name_of)
+        quest = case.speaker.quest
+        self._player = _Player(situation, quest, self._events)
+        self._npc._enemy = {"player": self._player, "other": self._npc}.get(
+            situation.enemy or ""
+        )
+
+    def hear(self, message: str) -> list[Event]:
+        self._events.clear()
+        self._classic._events = self._events
+        names = {
+            "__name__": self._case.speaker.id,
+            "activator": self._player,
+            "me": self._npc,
+            "msg": message,
+            "GetOptions": lambda: self._situation.option,
+        }
+        sys.modules["Atrinik"].GetOptions = names["GetOptions"]  # type: ignore[attr-defined]
+        try:
+            exec(self._classic._codes[self._case.speaker.id], names)
+        except KeyError as error:
+            if not str(error.args[0]).startswith("InterfaceDialog"):
+                raise
+            return []  # No class for this situation, so nobody says anything.
+        except (AssertionError, AttributeError, RecursionError) as error:
+            # Anything else than a missing item or quest is a gap in the stand-in.
+            if isinstance(error, AttributeError) and "'NoneType'" not in str(error):
+                raise
+            raise Broken(f"{type(error).__name__}: {error}") from error
+        return list(self._events)
+
+    def safe_place(self) -> Optional[tuple[str, int, int]]:
+        at = self._player
+        return (at.savebed_map, at.bed_x, at.bed_y) if at.savebed_map else None
+
+    def state(self) -> tuple:
+        top = self._player.quest_container.inv
+        words = {number: word for word, number in STATUS.items()}
+        parts = {
+            part.name: words[part.magic] for quest in top for part in quest.inv
+        }
+        items = [
+            (item.archname.lower(), item.name, item.nrof)
+            for item in self._player.inv
+            if item.type != REGION_MAP
+        ]
+        regions = {item.name for item in self._player.inv if item.type == REGION_MAP}
+        quest = words[top[0].magic] if top else NONE
+        return quest, parts, items, regions
+
+
+@contextlib.contextmanager
+def _modules_of(folder: Optional[Path], names: Iterable[str]) -> Iterator[None]:
+    """Import modules of these names afresh, and put back what was there before."""
+
+    names = tuple(names)
+
+    def ours() -> list[str]:
+        return [n for n in sys.modules if n.partition(".")[0] in names]
+
+    before = {name: sys.modules.pop(name) for name in ours()}
+    if folder:
+        sys.path.insert(0, str(folder))
+    try:
+        yield
+    finally:
+        if folder:
+            sys.path.remove(str(folder))
+        for name in ours():
+            del sys.modules[name]
+        sys.modules.update(before)
+
+
+class Converted:
+    """The same meeting, by the converted definitions alone."""
+
+    def __init__(
+        self,
+        case: Case,
+        dialogue: Mapping[str, Any],
+        quests: Mapping[str, Any],
+        situation: Situation,
+        title_of: Callable[[Mapping[str, Any]], str],
+    ):
+        self._npc, self._dialogue, self._title_of = case.npc, dialogue, title_of
+        self._situation = situation
+        self.quest_id = dialogue.get("quest")
+        self._parts = {
+            part["id"]: part for part in quests.get(self.quest_id, {}).get("parts", ())
+        }
+        self.quest = situation.quest if situation.parts else NONE
+        self.parts = {name: status for name, (status, _) in situation.parts.items()}
+        self._kills = {name: kills for name, (_, kills) in situation.parts.items()}
+        self.items = [list(item) for item in situation.items]
+        self.regions = set(situation.regions)
+        self._enemy = situation.enemy
+        self.safe_place: Optional[tuple] = None
+        self.used: set[tuple[str, str]] = set()
+
+    def hear(self, message: str, *, clicked: bool = False) -> Optional[list[Event]]:
+        """Return what happens, or None if the definition is marked as incomplete."""
+
+        opening = next(
+            opening
+            for opening in [*self._dialogue["openings"], {}]
+            if all(map(self.holds, opening.get("if", ())))
+        )
+        topics = {
+            topic["id"]: topic
+            for topic in self._dialogue["topics"]
+            if topic["talk"] == opening.get("talk")
+        }
+        found = topics.get(message)
+        if not clicked:
+            for topic in topics.values():
+                if any(message.lower().startswith(word) for word in topic.get("typed", ())):
+                    found = topic
+                    break
+        if not found or found.get("is_part"):
+            return []
+        events: list[Event] = []
+        if "title" in found:
+            events.append(("title", found["title"]))
+        if "shows_player" in found:
+            events.append(("shows_player",))
+        # All conditions look at the world as it was before the first effect.
+        steps = self._chosen(found, topics)
+        if steps is None:
+            return None
+        for step in steps:
+            events.extend(self._run(step))
+        return events
+
+    def _chosen(self, topic, topics) -> Optional[list[Mapping[str, Any]]]:
+        self.used.add((topic["talk"], topic["id"]))
+        if topic.get("is_incomplete"):
+            return None
+        result: list[Mapping[str, Any]] = []
+        for step in topic["steps"]:
+            chosen = [step]
+            if "choose" in step:
+                chosen = next(
+                    (
+                        case["steps"]
+                        for case in step["choose"]
+                        if all(map(self.holds, case.get("if", ())))
+                    ),
+                    [],
+                )
+            for one in chosen:
+                if "go_on_with" in one:
+                    rest = self._chosen(topics[one["go_on_with"]], topics)
+                    if rest is None:
+                        return None
+                    result.extend(rest)
+                else:
+                    result.append(one)
+        return result
+
+    def _having(self, item: Optional[str], named: Optional[str]) -> list[list]:
+        return [
+            one
+            for one in self.items
+            if item in (None, one[0]) and named in (None, one[1])
+        ]
+
+    def _missing(self, part: str) -> int:
+        needs = self._parts[part]
+        if "needs_kills" in needs:
+            return max(0, needs["needs_kills"] - self._kills.get(part, 0))
+        if "needs_item" in needs:
+            wanted = needs["needs_item"]
+            found = self._having(wanted["item"], wanted.get("named"))
+            have = sum(one[2] for one in found) if wanted["count"] > 1 else bool(found)
+            return max(0, wanted["count"] - have)
+        return 0
+
+    def holds(self, condition: Mapping[str, Any]) -> bool:
+        what, get = condition["check"], condition.get
+        about, _, state = what.partition("_")
+        if what in ("part_begun", "quest_begun"):
+            found = get("part") in self.parts if about == "part" else self.quest != NONE
+        elif what in ("quest_completed", "quest_failed"):
+            found = self.quest == state
+        elif what in ("part_completed", "part_failed"):
+            found = self.parts.get(condition["part"]) == state
+        elif what == "part_has_all":
+            found = self._missing(condition["part"]) == 0
+        elif what == "part_misses":
+            found = self._missing(condition["part"]) == condition["count"]
+        elif what == "carries":
+            found = bool(self._having(get("item"), get("named")))
+        elif what == "knows_spell":
+            found = bool(self._having(condition["spell"], None))
+        elif what == "has_region_map":
+            found = condition["region"] in self.regions
+        elif what == "gender":
+            found = self._situation.gender == condition["gender"]
+        elif what == "friend_of":
+            found = condition["faction"] in self._situation.friends
+        elif what == "speaker_fights_player":
+            found = self._enemy == "player"
+        elif what == "speaker_fights":
+            found = self._enemy is not None
+        elif what == "event_option":
+            found = self._situation.option == condition["option"]
+        else:
+            raise ConversionError(f"unknown condition {what}")
+        return found is not get("not", False)
+
+    def _filled(self, text: str, step: Mapping[str, Any]) -> str:
+        male = self._situation.gender == "male"
+        words = {
+            "player": PLAYER,
+            "speaker": self._npc,
+            "mister_or_miss": "mister" if male else "miss",
+            "sir_or_lady": "sir" if male else "lady",
+        }
+        if "{missing}" in text:
+            number = self._missing(step["part"])
+            words["missing"] = sys.modules["Language"].int2english(number)  # type: ignore
+        return re.sub(r"\{(\w+)\}", lambda match: words[match[1]], text)
+
+    def _run(self, step: Mapping[str, Any]) -> Iterator[Event]:
+        get = step.get
+        color = (get("color") or "").removeprefix("#") or None
+        if "say" in step:
+            yield "say", self._filled(step["say"], step), color
+        elif "say_one_of" in step:
+            yield ("say_one_of", *(self._filled(text, step) for text in step["say_one_of"]))
+        elif "tell" in step:
+            yield "tell", step["tell"], color
+        elif "answer" in step:
+            other = step["with"] if "with" in step else None
+            yield "answer", step["answer"], get("leads_to"), other
+        elif "show" in step:
+            yield "show", step["show"], get("text") or self._title_of({"item": step["show"]})
+        elif "service" in step:
+            yield "service", step["service"]
+        else:
+            yield from self._do(step)
+
+    def _do(self, step: Mapping[str, Any]) -> Iterator[Event]:
+        what, get = step["do"], step.get
+        if what in ("start_part", "complete_part", "fail_part"):
+            self._change(what.removesuffix("_part"), step["part"])
+        elif what in ("give", "teach"):
+            item = step["item" if what == "give" else "spell"]
+            title = self._title_of({**step, "item": item})
+            if "text" in step or not self.closed:
+                yield "show", item, get("text") or title
+            yield "give", step
+            self.items.append([item, title, get("count", 1)])
+        elif what == "take":
+            having = self._having(step["item"], get("named"))
+            if not having:
+                raise Broken(f"no {step['item']} to take")
+            found = having[0]
+            found[2] -= step["count"]
+            if found[2] <= 0:
+                self.items.remove(found)
+        elif what == "give_region_map":
+            self.regions.add(step["region"])
+        elif what == "send_to":
+            place = step["plane"], step["layer"], step["x"], step["y"]
+            if get("sets_safe_place"):
+                self.safe_place = place
+            yield "send_to", place
+        elif what == "hint":
+            yield "hint", step["text"], step["help"], step["seconds"]
+        elif what == "attack_player":
+            self._enemy = "player"
+            yield (what,)
+        elif what == "close":
+            self.closed = True
+            yield (what,)
+        else:
+            yield what, step[{"cast": "spell", "use_beacon": "beacon"}.get(what, "text")]
+
+    closed = False  # A talk that is closed shows no items any more.
+
+    def _change(self, what: str, part: str) -> None:
+        if what == "start":
+            if part not in self.parts:
+                self.parts[part] = STARTED
+                if self.quest == NONE:
+                    self.quest = STARTED
+            return
+        if self.parts.get(part) != STARTED:
+            return
+        state = COMPLETED if what == "complete" else FAILED
+        self.parts[part] = state
+        needs = self._parts[part].get("needs_item")
+        if needs and not needs.get("is_kept"):
+            left = needs["count"]
+            for one in self._having(needs["item"], needs.get("named")):
+                taken = min(one[2], left)
+                one[2] -= taken
+                left -= taken
+                if not one[2]:
+                    self.items.remove(one)
+                if not left:
+                    break
+        if STARTED not in self.parts.values():
+            self.quest = state
+
+    def state(self) -> tuple:
+        return self.quest, self.parts, [tuple(one) for one in self.items], self.regions
+
+
+def situations(case: Case, number: int) -> Iterator[Situation]:
+    """Return situations that differ in all that the talk asks for."""
+
+    chance = random.Random(case.speaker.id)
+    parts = list(case.speaker.quest.parts.values()) if case.speaker.quest else []
+    asked = case.asked
+    can_fail = {
+        node.attributes["fail"].rpartition("::")[2]
+        for node in (within(case.speaker.quest.node, "action", "fail") if parts else ())
+    }
+
+    def some(among: Iterable[Any]) -> list[Any]:
+        return [one for one in among if chance.random() < 0.5]
+
+    for turn in range(number):
+        # A player goes through the parts more or less in order.
+        reached = turn % (len(parts) + 1)
+        states: dict[str, tuple[str, int]] = {}
+        for index, part in enumerate(parts):
+            kills = max((int(n.get("nrof") or 1) for n in part.node.of("kill")), default=0)
+            usual = COMPLETED if index < reached else NONE
+            if index == reached - 1:
+                usual = chance.choice((STARTED, STARTED, COMPLETED))
+            if chance.random() < 0.15:
+                usual = chance.choice((NONE, STARTED, COMPLETED))
+            if part.id in can_fail and chance.random() < 0.3:
+                usual = FAILED
+            if usual != NONE:
+                states[part.id] = usual, chance.choice((0, kills // 2, kills, kills + 1))
+        ends = sorted({status for status, _ in states.values()}) or [NONE]
+        items = [
+            item._replace(count=chance.choice((item.count, item.count, 1, item.count + 2)))
+            for item in some(asked.items)
+        ]
+        chance.shuffle(items)
+        yield Situation(
+            STARTED if STARTED in ends else chance.choice(ends),
+            states,
+            tuple(items),
+            frozenset(some(asked.regions)),
+            frozenset(some(asked.factions)),
+            chance.choice(tuple(GENDERS)),
+            chance.choice((None, None, "player", "other")),
+            chance.choice(("", *asked.options)),
+        )
+
+
+def asked(speaker: Speaker, title_of: Callable[[Mapping[str, Any]], str]) -> Asked:
+    """Collect from the interface files what the conditions of a talk ask for."""
+
+    items: dict[Item, None] = {}
+    words: dict[str, dict[str, None]] = {"region_map": {}, "faction_friend": {}, "options": {}}
+
+    def add(node: Node, count: int) -> None:
+        arch = (node.get("arch") or "").lower()
+        title = node.get("name") or title_of({"item": arch})
+        items[Item(arch, title, count)] = None
+
+    def walk(node: Node, in_check: bool) -> None:
+        for name, found in words.items():
+            if node.tag in ("check", "ncheck") and node.get(name):
+                found[node.attributes[name]] = None
+        if node.tag == "object" and (in_check or node.get("remove")):
+            add(node, int(node.get("remove") or 1))
+        for child in node.children:
+            walk(child, node.tag in ("check", "ncheck"))
+
+    for state in speaker.states.values():
+        walk(state.node, False)
+    for part in speaker.quest.parts.values() if speaker.quest else ():
+        for node in part.node.of("item"):
+            add(node, int(node.get("nrof") or 1))
+    return Asked(
+        tuple(items),
+        tuple(words["region_map"]),
+        tuple(name.lower() for name in words["faction_friend"]),
+        tuple(words["options"]),
+    )
+
+
+class Outcome(NamedTuple):
+    talks: int  # Situations times first messages.
+    replies: int  # Everything that was compared.
+    unused: tuple[tuple[str, str, str], ...]  # Topics that never came up.
+    broken: tuple[str, ...]  # Where Classic's own script stops with an error.
+
+
+class Checks(NamedTuple):
+    """What the comparison of the maps knows better than this module."""
+
+    title_of: Callable[[Mapping[str, Any]], str]  # The name of a given item.
+    place_of: Callable[[str, int, int], tuple]
+    same_gift: Callable[[Thing, bool, Mapping[str, Any]], bool]
+
+
+def play(
+    classic: Classic,
+    cases: Iterable[Case],
+    dialogues: Mapping[str, Mapping[str, Any]],
+    quests: Mapping[str, Any],
+    checks: Checks,
+) -> Outcome:
+    """Compare every speaker, or raise at the first difference."""
+
+    talks = replies = 0
+    unused = []
+    broken: dict[str, None] = {}
+    for case in cases:
+        name = case.speaker.id
+        dialogue = dialogues[name]
+        used: set[tuple[str, str]] = set()
+        needs = sum(len(opening.get("if", ())) for opening in dialogue["openings"])
+        inner = sum("choose" in step for t in dialogue["topics"] for step in t["steps"])
+        number = min(400, 2 + 12 * (needs + 3 * inner))
+        firsts = {
+            word
+            for topic in dialogue["topics"]
+            for word in topic.get("typed", (topic["id"],))
+            if "(" not in word  # Classic does not understand its own "(9)".
+        }
+        chance = random.Random(name)
+        for situation in situations(case, number):
+            messages = [HELLO, *chance.sample(sorted(firsts), min(3, len(firsts)))]
+            if number < 30:
+                messages = [HELLO, "xyzzy", *sorted(firsts)]
+            for first in messages:
+                old = classic.meet(case, situation)
+                new = Converted(case, dialogue, quests, situation, checks.title_of)
+                talks += 1
+                message: Optional[tuple[str, str]] = (first, first)
+                clicked = False
+                said = []
+                for _ in range(CLICKS):
+                    if message is None:
+                        break
+                    said.append(message[0])
+                    new.closed = False
+                    problems = []
+                    mine: Optional[list[Event]] = []
+                    try:
+                        mine = new.hear(message[1], clicked=clicked)
+                    except Broken as error:
+                        problems.append(error)
+                    if mine is None:
+                        break
+                    try:
+                        theirs = old.hear(message[0])
+                    except Broken as error:
+                        problems.append(error)
+                        broken[f"{name}: {message[0]}: {error}"] = None
+                    if len(problems) == 1:
+                        raise ConversionError(
+                            f"{name}: only one side has a problem after {said} in "
+                            f"{situation}: {problems[0]}"
+                        )
+                    if problems:
+                        break
+                    answers = _same(theirs, mine, checks)
+                    safe = old.safe_place()
+                    if (
+                        answers is None
+                        or old.state() != new.state()
+                        or (safe and checks.place_of(*safe)) != new.safe_place
+                    ):
+                        raise ConversionError(
+                            f"{name}: after {said} in {situation}\n"
+                            f"Classic: {theirs}\n         {old.state()}\n"
+                            f"here:    {mine}\n         {new.state()}"
+                        )
+                    _fits(name, said, mine)
+                    replies += 1
+                    message = chance.choice(answers) if answers else None
+                    clicked = True
+                used |= new.used
+        unused += [
+            (name, topic["talk"], topic["id"])
+            for topic in dialogue["topics"]
+            if (topic["talk"], topic["id"]) not in used
+        ]
+    return Outcome(talks, replies, tuple(unused), tuple(broken))
+
+
+HELLO = "hello"
+
+
+def _fits(name: str, said: list[str], events: list[Event]) -> None:
+    """The new server sends at most so many answers and so much text at once."""
+
+    answers = sum(event[0] == "answer" for event in events)
+    texts = [event[1] for event in events if event[0] in ("say", "tell")]
+    texts += [max(event[1:], key=len) for event in events if event[0] == "say_one_of"]
+    if answers > MOST_ANSWERS or len("\n\n".join(texts).encode()) > MOST_TEXT:
+        raise ConversionError(f"{name}: too much for one reply after {said}")
+
+
+def _same(
+    theirs: list[Event], mine: list[Event], checks: Checks
+) -> Optional[list[tuple[str, str]]]:
+    """Return the answers to click on, or None if the two sides differ."""
+
+    answers = []
+    if len(theirs) != len(mine):
+        return None
+    for old, new in zip(theirs, mine):
+        if old[0] != new[0]:
+            return None
+        if old[0] == "give":
+            if not checks.same_gift(old[1], old[2], new[1]):
+                return None
+            continue
+        if old[0] == "answer":
+            _, text, action, target, npc = old
+            if text != new[1] or (action == "close") != (new[2] is None):
+                return None
+            if (npc is None) != (new[3] is None):
+                return None
+            if target and new[2] and not npc:
+                answers.append((target, new[2]))
+        elif old[0] == "show":
+            if old[1:] != new[1:]:
+                return None
+        elif old[0] == "send_to":
+            if checks.place_of(*old[1:]) != new[1]:
+                return None
+        elif old != new:
+            return None
+    return answers

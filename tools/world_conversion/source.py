@@ -1,4 +1,4 @@
-"""Read the authored maps, archetypes, artifacts, treasure lists and factions."""
+"""Read the authored maps, archetypes, artifacts, treasure, factions and talks."""
 
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ from typing import Iterator, Mapping, NamedTuple, Optional, Sequence
 from tools.content_core import Document, Node, parse_bytes, parse_file
 
 from . import ConversionError
+from .interfaces import Quest, Speaker, load_interfaces
 
 
 MAP_MAGIC = b"arch map\n"
@@ -269,11 +270,16 @@ class Faction(NamedTuple):
 class Source(NamedTuple):
     """Everything that is converted."""
 
+    root: Path
     maps: Mapping[str, ClassicMap]
     prototypes: Mapping[str, Prototype]
     materials: Mapping[str, Material]
     treasures: Mapping[str, TreasureList]
     factions: Mapping[str, Faction]
+    speakers: Mapping[str, Speaker]
+    quests: Mapping[str, Quest]
+    regions: frozenset[str]
+    help_topics: frozenset[str]
 
 
 class _Lines:
@@ -383,13 +389,26 @@ def load_factions(root: Path) -> dict[str, Faction]:
     return found
 
 
+def _named(path: Path, key: str) -> frozenset[str]:
+    """Return the names in lines such as "region strakewood"."""
+
+    if not path.exists():
+        return frozenset()
+    lines = path.read_text(encoding="utf-8").splitlines()
+    return frozenset(line.split()[1] for line in lines if line.startswith(key + " "))
+
+
 def load(root: Path, material_words: Mapping[str, str]) -> Source:
     return Source(
+        root,
         load_maps(root),
         load_prototypes(root),
         load_materials(root, material_words),
         load_treasures(root),
         load_factions(root),
+        *load_interfaces(root),
+        _named(root / "maps/regions.reg", "region"),
+        _named(root / "arch/hfiles", "help"),
     )
 
 

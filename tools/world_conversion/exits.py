@@ -66,7 +66,7 @@ class Exits:
             self._tiles[path].get((place.x - left, place.y - top), ())
         )
 
-    def _on_map(self, path: str, x: int, y: int) -> Place:
+    def on_map(self, path: str, x: int, y: int) -> Place:
         left, top, layer = self._layout.positions[path]
         return Place(self._layout.planes[path], layer, left + x, top + y)
 
@@ -95,7 +95,7 @@ class Exits:
             if (x, y) == (-1, -1):
                 header = self._maps[target].header
                 x, y = int(header.get("enter_x", 0)), int(header.get("enter_y", 0))
-            place = self._on_map(target, x, y)
+            place = self.on_map(target, x, y)
             return self._to("to a named map", place, "leads outside its map")
 
         here = self.place(path, thing)
@@ -117,7 +117,7 @@ class Exits:
         if linked:
             return Exit("leads to a neighbouring map", problem=True)
         if x != -1 and y != -1:
-            place = self._on_map(path, x, y)
+            place = self.on_map(path, x, y)
             return self._to("elsewhere on the same map", place, "leads outside its map")
         if number(thing, "sub_type"):
             return self._paired(here, number(thing, "sub_type"))

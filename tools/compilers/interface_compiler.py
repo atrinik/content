@@ -313,7 +313,7 @@ class TagCompilerInterface(BaseTagCompiler):
         if self.npc.body.tell() == self.old_pos:
             self.npc.body.write("pass")
 
-        matchers = ",".join("(r{expr}, {dest})".format(
+        matchers = ",".join("({expr}, {dest})".format(
             expr=repr(expr), dest=dest) for expr, dest in self.regex_matchers
         )
 

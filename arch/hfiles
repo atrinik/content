@@ -1471,6 +1471,7 @@ msg
 [a=help:basics_region_map]Region Map[/a]
 [a=help:basics_doors]Doors[/a]
 [a=help:basics_apartments]Apartments[/a]
+[a=help:basics_priests]Priests[/a]
 
 endmsg
 end
@@ -1667,5 +1668,21 @@ Use the bed or hammock inside your apartment to save your character and set the 
 [title]Later Upgrades[/title]
 
 Some regional apartment stewards sell roomier layouts. Buying an upgrade within that region replaces its apartment layout while safely transferring the items from the old apartment. Apartments in other regions are purchased and stored separately.
+endmsg
+end
+help basics_priests
+title Basics: Priests
+msg
+[title]What Priests Can Do For You[/title]
+
+You can find priests in churches and temples. Talk to one to see what they offer. They tell you the price before you pay.
+
+[b]Removal of depletion[/b]: when you die, you usually lose some of your stats. This prayer brings them back. It costs more at higher levels.
+
+[b]Removal of curses[/b] and [b]removal of damnation[/b]: two separate services. The second one lifts both. They work on the items you carry, but not on those inside bags. If an item is stronger than the priest, it stays cursed, and you still pay. If an item is cursed or damned permanently, it will not last.
+
+[b]Curing of disease and poison[/b]: for when you are ill or poisoned.
+
+[b]Spare bit of food[/b]: free of charge, if you are hungry.
 endmsg
 end

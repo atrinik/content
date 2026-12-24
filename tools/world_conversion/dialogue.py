@@ -44,6 +44,7 @@ SERVICES = {
 }
 # The parts of a service that a talk can put between its own words.
 OFFERS = ("goods", "stock", "services", "spells")
+SELLERS = ("seller", "bartender")  # They sell what their event carries.
 
 PLACEHOLDERS = {
     "{activator.name}": "{player}",
@@ -152,6 +153,7 @@ class Uses(NamedTuple):
     beacons: Mapping[str, list[Holder]]
     containers: list[Container]
     items: frozenset[str]  # Everything that lies or is carried somewhere.
+    goods: Mapping[str, set[str]]  # What the event with each talk carries.
 
 
 QUEST_USES = {"1": "kill", "2": "item", "3": "one drop"}
@@ -162,6 +164,7 @@ def find_uses(source: Source, values: Values) -> Uses:
     beacons: dict[str, list[Holder]] = defaultdict(list)
     containers: list[Container] = []
     items: set[str] = set()
+    goods: dict[str, set[str]] = defaultdict(set)
 
     def walk(place: str, thing: Thing, around: tuple[Thing, ...]) -> None:
         items.add(thing.name)
@@ -172,6 +175,7 @@ def find_uses(source: Source, values: Values) -> Uses:
             speaker = speaker_id(values.get(thing, "race") or "", name)
             if speaker:
                 speakers[speaker].append(Holder(place, owner))
+                goods[speaker].update(child.name for child in thing.children)
         elif kind == BEACON_TYPE:
             beacons[values.get(thing, "name") or ""].append(Holder(place, thing))
         elif kind == QUEST_TYPE and around:
@@ -202,7 +206,7 @@ def find_uses(source: Source, values: Values) -> Uses:
             walk(f"in {name}", thing, ())
         for child in prototype.children:
             walk(f"in {name}", child, (thing,))
-    return Uses(speakers, beacons, containers, frozenset(items))
+    return Uses(speakers, beacons, containers, frozenset(items), goods)
 
 
 class Dialogues:
@@ -224,6 +228,7 @@ class Dialogues:
         self.treasure = treasure  # What treasure lists give.
         self.found: dict[TalkFinding, None] = {}
         self.given: list[tuple[str, dict[str, Any], TalkFinding]] = []
+        self.given_again: set[tuple[str, str]] = set()  # Item and name.
         self.quest_definitions = {
             quest.id: self._quest(quest) for quest in quests.values()
         }
@@ -351,9 +356,20 @@ class Dialogues:
                         reason = f"no map, treasure or talk gives {arch}"
                         self.find(BY_SCRIPT, quest.file, node, place, reason)
 
+    def title(self, proto: str, own: Mapping[str, Any]) -> str:
+        """Return the name of an item that a talk gives."""
+
+        return own.get("name") or self.values.get(Thing(proto, (), None, ()), "name") or proto
+
     def _items_to_lose(self) -> None:
         """List items that a talk gives once, that count later and that can be dropped."""
 
+        sold = {
+            item
+            for name, definition in self.definitions.items()
+            if any(opening.get("service") in SELLERS for opening in definition["openings"])
+            for item in self.uses.goods.get(name, ())
+        }
         wanted: list[tuple[str, Optional[str], str]] = []  # Item, name and why.
         for quest, definition in self.quest_definitions.items():
             for part in definition["parts"]:
@@ -370,7 +386,9 @@ class Dialogues:
                             wanted.append((use["item"], use.get("named"), why))
         for proto, own, finding in self.given:
             of_kind = Thing(proto, (), None, ())
-            title = own.get("name") or self.values.get(of_kind, "name") or proto
+            title = self.title(proto, own)
+            if (proto, title) in self.given_again or (proto in sold and not own):
+                continue  # A player who lost it can have another.
 
             def is_set(name: str, classic: str) -> bool:
                 return own.get(name, self.values.get(of_kind, classic) == "1")
@@ -499,8 +517,6 @@ class _Talk:
 
         inner = regex[1:-1] if re.fullmatch(r"\(.*[^\\]\)", regex) else regex
         words = [re.sub(r"\\([()])", r"\1", word) for word in inner.split("|")]
-        # Classic writes the backslashes of a "\(9\)" twice, so there nobody gets it by
-        # typing (9). The world keeps what the author meant.
         if not all(re.fullmatch(r"[a-z0-9' ]+|\([a-z0-9]+\)", word) for word in words):
             raise self._refuse(node, f"unclear words: {regex}")
         return words
@@ -1194,6 +1210,9 @@ class _Steps:
             )
             finding = TalkFinding(LOST, "/" + talk.speaker.file, node.line, place, "")
             talk.all.given.append((thing.name, fields, finding))
+        elif talk.all.uses.speakers.get(talk.speaker.id):
+            # Whether a player can still get here after losing the item is not checked.
+            talk.all.given_again.add((thing.name, talk.all.title(thing.name, fields)))
         return [{**step, **text}]
 
     def _action(self, node: Node, method: _Method) -> Steps:

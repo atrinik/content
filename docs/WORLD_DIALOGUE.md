@@ -184,7 +184,7 @@ and reason:
 | `waits for step 4: an apartment` | The program of Classic gives the player an apartment here |
 | `broken: ...` | Something that is named does not exist: an item to give, a place, a topic and so on. If an effect cannot be written, the topic is `is_incomplete` |
 | `left out: nothing uses it` | A key of Classic's client that a hint names |
-| `a quest item from a talk can be lost` | A talk gives it only once, it is needed, and it can be dropped |
+| `a quest item from a talk can be lost` | A talk gives it only once, it is needed, it can be dropped, and no other talk gives or sells another |
 | `silent` | The character says nothing at all in this state |
 | `nobody can hear it` | No opening uses this state, or no character has this talk |
 
@@ -205,8 +205,5 @@ answers at which Classic's own script stops with an error. It also makes sure th
 is missing, that no topic is `is_incomplete` without a reason in the list, and that a reply
 keeps to the server's 16 answers and 4 KiB of text.
 
-Four things cannot be compared this way: what a service says, topics that are
-`is_incomplete`, items inside containers, and the order in which Classic asks for the states
-`need_start` and `need_complete_before_start` when both fit. Classic leaves that order to
-chance each time its server starts. Here the second one, which is for players who already
-have the item, always comes first.
+Three things cannot be compared this way: what a service says, topics that are
+`is_incomplete`, and items inside containers.

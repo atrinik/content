@@ -435,6 +435,26 @@ class LostMemoriesAntTroubleSuite(TestSuite):
         self.assertEqual(silver + 20, self.count("silvercoin"))
         self.assert_reported_to_sam(self.quest())
 
+    def test_arvend_remembers_how_the_ants_were_dealt_with(self):
+        thanks = "Thank you very much for solving the ant issue!"
+
+        self.accept_ant_task()
+        self.take_head()
+        self.assertNotIn(thanks, self.greet_arvend())
+        self.talk_arvend("head")
+        self.talk_angela("resolved")
+        self.assertEqual(Atrinik.QUEST_STATUS_COMPLETED,
+                         self.status(self.quest(), ANTS[:2]))
+        self.assertIn(thanks, self.greet_arvend())
+
+        self.reset_player()
+        self.accept_ant_task()
+        self.calm_ants()
+        self.talk_angela("resolved")
+        self.talk_arvend("calmed")
+        self.assertEqual("Did you not hear me?! Be off!",
+                         self.talk_arvend("hello"))
+
     def test_legacy_terminal_guidance_stays_terminal(self):
         for label in ("completed", "failed"):
             with self.subTest(state=label):

@@ -413,9 +413,10 @@ class Interface:
         pl.SendPacket(Atrinik.CLIENT_CMD_INTERFACE, fmt, *data)
 
 
-IB_CHECKS_STATE1 = frozenset(["need_complete_before_start", "need_start",
-                              "need_finish"])
-IB_CHECKS_STATE2 = frozenset(["need_complete"])
+# Checked in this order. Players who already have what a quest asks for can also
+# start it normally, so need_complete_before_start has to come first.
+IB_CHECKS_STATE1 = ("need_complete_before_start", "need_start", "need_finish")
+IB_CHECKS_STATE2 = ("need_complete",)
 
 
 class InterfaceBuilder(Interface):

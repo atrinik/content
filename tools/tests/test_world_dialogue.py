@@ -431,6 +431,19 @@ class WorldDialogueTests(unittest.TestCase):
             ["walking stick: it is marked as a quest item, and it is left behind if dropped"],
         )
 
+        spare = body.replace("</interface>", dialog("lost", '<object arch="stick"/>') + "</interface>")
+        self.add("maps/interfaces/quests/q/quest.xml", interfaces(quest.replace(body, spare)))
+        self.convert(self.speaker(script, thing("stick"), name="Mel"))
+        self.assertEqual(self.left(lost), [])  # Mel has another one.
+
+        shop = '<interface inherit="Merchant.Seller"/>'
+        self.add("maps/interfaces/quests/q/quest.xml", interfaces(quest))
+        self.add("maps/interfaces/shop.xml", interfaces(shop))
+        event = thing("say_event", 0, 0, thing("stick"), race="/interfaces/shop.xml")
+        mel = self.speaker(script, thing("stick"), name="Mel")
+        self.convert(mel, thing("old_woman", 1, 1, event, name="Ann"))
+        self.assertEqual(self.left(lost), [])  # Ann sells them.
+
     def test_the_comparison_notices_a_change(self):
         documents = self.lost_stick()
         path = self.output / "world/defs/dialogue/quests.lost_stick.old_mel.jsonc"

@@ -1,11 +1,14 @@
 """Regression tests for stable interface compiler identities."""
 
+import ast
 import contextlib
 import io
+import re
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from xml.etree import ElementTree
 
 
 TOOLS_ROOT = Path(__file__).parents[1]
@@ -54,6 +57,37 @@ class InterfaceCompilerTest(unittest.TestCase):
 
                 self.assertEqual([], list(interfaces.glob("*.py")))
                 self.assertIn("not a portable stable identifier", output.getvalue())
+
+    def test_a_typed_word_can_have_brackets(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            maps = Path(temporary) / "maps"
+            interfaces = maps / "interfaces"
+            interfaces.mkdir(parents=True)
+            (maps / "python").mkdir()
+            (interfaces / "fairy.xml").write_text(
+                '<interfaces><interface><dialog name="idiot" regex="baka|\\(9\\)">'
+                "<message>Hey!</message></dialog></interface></interfaces>",
+                encoding="utf-8",
+            )
+
+            InterfaceCompiler({"maps": str(maps)}).compile()
+
+            script = (interfaces / "fairy.py").read_text(encoding="utf-8")
+            expression = re.search(r"matchers = \[\(('[^']*')", script)
+            self.assertIsNotNone(expression, script)
+            self.assertTrue(re.match(ast.literal_eval(expression[1]), "(9)"))
+
+    def test_no_authored_dialog_inherits_itself(self):
+        """Such a dialog never ends; a merchant's took the money and gave nothing."""
+
+        found = [
+            f"{path.name}: {dialog.get('name')}"
+            for path in (TOOLS_ROOT.parent / "maps/interfaces").rglob("*.xml")
+            for dialog in ElementTree.parse(path).iter("dialog")
+            for inherit in dialog.iter("inherit")
+            if inherit.get("name") and inherit.get("name") == dialog.get("name")
+        ]
+        self.assertEqual([], found)
 
 
 if __name__ == "__main__":

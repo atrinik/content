@@ -38,7 +38,6 @@ OWN_MODULES = ("Language", "Interface", "QuestManager")
 CLICKS = 6
 MOST_SITUATIONS = 1200
 MOST_ANSWERS, MOST_TEXT = 16, 4096
-PART_STATES_BEFORE = ("need_complete_before_start", "need_start", "need_finish")
 AS_DEFINED = "as defined"
 
 Event = tuple[Any, ...]
@@ -363,9 +362,6 @@ class Classic:
                 events().append(("shows_player",))
 
         module.InterfaceBuilder = Recorder  # type: ignore[attr-defined]
-        # Classic asks in the order of a set of words, which changes whenever its
-        # server starts. The converted world always asks for the rarest state first.
-        module.IB_CHECKS_STATE1 = PART_STATES_BEFORE  # type: ignore[attr-defined]
         module.Interface.send = lambda *_: None  # type: ignore[attr-defined]
 
     def _services(self) -> None:
@@ -780,9 +776,9 @@ def _words(speaker: Speaker) -> list[str]:
     found = {"xyzzy"}
     for state in speaker.states.values():
         for node in state.node.of("dialog"):
-            words = (node.get("regex") or "").strip("()").split("|")
-            # Classic does not understand its own "(9)".
-            found |= {word for word in words if word and "(" not in word}
+            regex = node.get("regex") or ""
+            words = re.sub(r"^\((.*[^\\])\)$", r"\1", regex).split("|")
+            found |= {re.sub(r"\\([()])", r"\1", word) for word in words if word}
             # With such words, the name of a topic is no word itself.
             if not node.get("regex") and node.get("name") and "::" not in node.attributes["name"]:
                 found.add(node.attributes["name"].replace("_", " "))

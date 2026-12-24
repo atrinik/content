@@ -820,7 +820,7 @@ def situations(case: Case) -> Iterator[Situation]:
                 states[part.id] = usual, chance.choice((0, kills // 2, kills, kills + 1))
         # Parts lie in each other, and those around a running one run as well.
         running = [part for part in parts if states.get(part.id, ("",))[0] == STARTED]
-        for name in {name for part in running for name in part.inside}:
+        for name in sorted({name for part in running for name in part.inside}):
             if chance.random() < 0.9:
                 states[name] = STARTED, states.get(name, ("", 0))[1]
         ends = sorted({status for status, _ in states.values()}) or [NONE]

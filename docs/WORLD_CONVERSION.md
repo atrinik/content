@@ -43,6 +43,7 @@ the Tilewright release pinned in `.github/workflows/check.yml`.
 | Treasure lists | Definitions of the type `treasure_list` |
 | Factions | Definitions of the type `faction` |
 | Interface files | Definitions of the types `dialogue` and `quest`. See [Dialogue and quests](WORLD_DIALOGUE.md) |
+| Tables in Classic's program: levels, colors, values of spells | A definition of the type `level_table`, and the group `spell` of each spell. See [Groups, bags, levels and spells](WORLD_RULES.md) |
 | Fields | Fields with clear names and plain units |
 | Exits | Portals to an exact tile |
 | Where each old map lies, and all its settings | `classic-maps.json`, because scripts, quests and map resets go by map |
@@ -91,6 +92,13 @@ python3 -m tools.world_conversion.show build/world melanye
 
 Scripts and map paths follow with their own stages.
 
+## Groups, bags, levels and spells
+
+Every item is in a group of the new inventory, and some containers are bags that make a group
+lighter. Levels and spells have the values that Classic keeps in its program.
+[Groups, bags, levels and spells](WORLD_RULES.md) describes them. `items` in the report shows
+every item in its group, and what is in none.
+
 ## Treasure lists
 
 A treasure list says what a monster, chest or shop gets. It works in one of two
@@ -130,7 +138,7 @@ Where the other end is a wall, or nothing, it adds none.
 
 The converter refuses what it does not know instead of guessing: a field or value
 without a meaning for its kind of object, an unknown map setting, artifact setting or
-archetype, an unknown or unclear part of a treasure list, faction, talk or quest, a neighbour that is missing, overlaps or
+archetype, an unknown or unclear part of a treasure list, faction, talk or quest, a spell without values, a neighbour that is missing, overlaps or
 does not link back, an object outside its map, another loop, two floors in one
 place, or a field given twice in a map. Where an archetype repeats a field, the
 last value counts, as in Classic. Comments in archetype and artifact files are

@@ -21,6 +21,7 @@ from .interfaces import speaker_id
 from .layout import LOOP, OFFSETS, filename_coordinates
 from .names import Entry, Names, companion, companion_applies, names
 from .play import Case, Checks, Classic, Outcome, asked, play
+from .rules import LEVELS, TABLE
 from .source import (
     INTO_SOLID,
     ClassicMap,
@@ -85,6 +86,7 @@ class _Fields:
         self.definitions: dict[str, Flat] = {}  # With what they inherit.
         self.left_out: Counter[tuple[str, str, str]] = Counter()
         self._good: set[tuple] = set()
+        self.rules = _read(TABLE)
 
     def materials(self, definitions, materials: Mapping[str, Material]) -> None:
         numbers = {tuple(item): number for number, item in materials.items()}
@@ -122,7 +124,11 @@ class _Fields:
             classic["msg"] = message
         if found.get("kind") != kind:
             raise ConversionError(f"{thing.name}: the kind is not {kind}")
-        explained = {"kind"}
+        from_rules = self._from_rules(thing, kind, found)
+        for name, value in from_rules.items():
+            if found.get(name) != value:
+                raise ConversionError(f"{thing.name}: {name} is not {value}")
+        explained = {"kind", *from_rules}
         for field, value in classic.items():
             if field in PLACED:
                 continue
@@ -160,6 +166,33 @@ class _Fields:
                 good = found[name] is False or not self.table.usable(name, kind)
             if not good:
                 raise ConversionError(f"{thing.name}: {name} comes from nowhere")
+
+    def _from_rules(self, thing: Thing, kind: str, found: Flat) -> Flat:
+        """Return what `rules.json` says about an object, by dotted name."""
+
+        table, proto = self.rules, self.values.prototype(thing.name)
+        result: dict[str, Any] = {}
+        if kind == "spell":
+            for name, value in table["spells"][thing.name].items():
+                is_name = name in ("casts", "effect")
+                result[f"spell.{name}"] = value.lower() if is_name else value
+        hidden = [self.values.integer(thing, name) for name in ("no_pick", "sys_object")]
+        if any(hidden) or proto.part_of:
+            return result
+        groups = [group for group, kinds in table["groups"].items() if kind in kinds]
+        if groups:
+            (result["group"],) = groups
+        if kind == "container" and (proto.base or thing.name) in table["bags"]:
+            bag = table["bags"][proto.base or thing.name]
+            factor = Decimal(self.values.get(thing, "weapon_speed") or 1)
+            if factor != 1 and "only_for" not in bag:
+                percent = factor * 100
+            else:
+                percent = factor * bag["weight_percent"]
+            result["bag.weight_percent"] = percent
+            if "only_for" in bag:
+                result["bag.only_for"] = bag["only_for"]
+        return result
 
     def same(self, entry: Entry, value: str, found: Any) -> bool:
         """Whether a translated value still says what Classic's value says."""
@@ -815,6 +848,10 @@ def compare(
     _definitions(prototypes, fields, {item["id"]: item["fields"] for item in definitions})
     _treasures(source.treasures, fields, root)
     _factions(source.factions, fields, root)
+    table = _definitions_of("level_table", {LEVELS: None}, root)[LEVELS]
+    levels = fields.rules["levels"]
+    if table != {"highest_level": len(levels), "levels": levels}:
+        raise ConversionError("the table of levels differs from the rules")
     # An exit into something solid has a portal all the same.
     listed = {tuple(finding[1:]) for finding in findings if finding[0] != INTO_SOLID}
 

@@ -15,12 +15,14 @@ from . import ConversionError
 from .compare import compare
 from .names import names
 from .play import Outcome
+from .rules import rules
 from .source import load
 from .world import Builder, World, write
 
 
 REPORT = "report.json"
 REPORT_FORMATS = (  # The current one first.
+    "atrinik.world-conversion/4",
     "atrinik.world-conversion/3",
     "atrinik.world-conversion/2",
     "atrinik.world-conversion/1",
@@ -61,12 +63,25 @@ def _summary(world: World, compared: Optional[Outcome]) -> str:
     left_out: Counter[str] = Counter()
     for item, places in world.left_out.items():
         left_out[f"{item.kind}: `{item.field}`, {item.why}"] += len(places)
+    items = world.items
+    groups = {name: len(found) for name, found in items.groups.items()}
+    without_group = {
+        f"{item['kind']}: {item['why']}": len(item["definitions"]) + len(item["places"])
+        for item in items.without_group
+    }
+    bags = {
+        f"{name} ({bag.get('only_for', 'any group')})": bag["weight_percent"]
+        for name, bag in items.bags.items()
+    }
     return "\n".join(
         [
             "## World conversion",
             "",
             *table("Converted", world.counts),
             *table("Exits", world.exits),
+            *table("Items by group", groups),
+            *table("Can be picked up, but in no group", without_group),
+            *table("Bags: percent that the contents still weigh", bags),
             *table("To check by hand", dict(findings.most_common())),
             *table("Talks and quests: what is left", dict(sorted(talks.items()))),
             *table("Talks compared with Classic", told),
@@ -97,6 +112,8 @@ def convert(
             {**item._asdict(), "places": places}
             for item, places in world.left_out.items()
         ],
+        "items": world.items._asdict(),
+        "rules_left_out": rules().left_out,
     }
     _write(output, report)  # It helps to have it if the comparison fails.
     write(world, output / "world")

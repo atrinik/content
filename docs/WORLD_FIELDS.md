@@ -9,6 +9,9 @@ Classic field it comes from. A name before a dot is a group. A field that is
 missing means no, 0, nothing or the first word listed, unless its note says
 otherwise. [World conversion](WORLD_CONVERSION.md) explains the rest.
 
+`group` and the groups `bag` and `spell` come from no Classic field.
+[Groups, bags, levels and spells](WORLD_RULES.md) describes them.
+
 ## Fields without a group
 
 | Field | Value | Classic | Changed | Kinds | Notes |

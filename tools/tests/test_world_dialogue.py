@@ -38,7 +38,7 @@ layer 3
 type 36
 quest_item 1
 end
-Object spell_light
+Object spell_create_food
 name light
 type 29
 end
@@ -276,14 +276,14 @@ class WorldDialogueTests(unittest.TestCase):
     def test_every_effect_has_a_name(self):
         steps = self.steps(
             '<object arch="coin" nrof="3"/>',
-            '<object arch="spell_light" message="Shines."/>',
+            '<object arch="spell_create_food" message="Shines."/>',
             '<object arch="stick" name="Mel\'s stick"/>',
             '<action region_map="isle"/><action enemy="player"/>',
-            '<action cast="light"/><action teleport="/a 1 0 savebed"/>',
+            '<action cast="create food"/><action teleport="/a 1 0 savebed"/>',
             '<notification action="/help basics" delay="90000" message="Look!" shortcut="X"/>',
             "<say>Hey!</say><close/><message>Gone.</message>",
             inside=[
-                thing("spell_light"),
+                thing("spell_create_food"),
                 thing("stick", name="Mel's stick", no_drop=1, value=5),
             ],
         )
@@ -293,7 +293,7 @@ class WorldDialogueTests(unittest.TestCase):
             steps,
             [
                 {"do": "give", "item": "coin", "count": 3},
-                {"do": "teach", "spell": "spell_light", "text": "Shines."},
+                {"do": "teach", "spell": "spell_create_food", "text": "Shines."},
                 {
                     "do": "give",
                     "item": "stick",
@@ -302,7 +302,7 @@ class WorldDialogueTests(unittest.TestCase):
                 },
                 {"do": "give_region_map", "region": "isle"},
                 {"do": "attack_player"},
-                {"do": "cast", "spell": "spell_light"},
+                {"do": "cast", "spell": "spell_create_food"},
                 {"do": "send_to", "layer": 0, "x": 1, "y": 0, "sets_safe_place": True},
                 {"do": "hint", "text": "Look!", "help": "basics", "seconds": 90},
                 {"do": "say_aloud", "text": "Hey!"},

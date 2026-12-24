@@ -1923,10 +1923,10 @@
       "visible_neutral": {},
       "art_overrides": {
         "1165": "Map-local art override preserves the authored visual state for this reviewed light source.",
-        "2935": "Map-local art override preserves the authored visual state for this reviewed light source.",
-        "3517": "Map-local art override preserves the authored visual state for this reviewed light source."
+        "2936": "Map-local art override preserves the authored visual state for this reviewed light source.",
+        "3519": "Map-local art override preserves the authored visual state for this reviewed light source."
       },
-      "semantic_sha256": "1e69349aeb8aa731c05f53a7ba661d474f2695a187f338cc09b032f972da0296"
+      "semantic_sha256": "a3c7edd9d4a4dd7d02d8aa3c333719f8e7ae91ea80f155e557bbb8f0d5687e3e"
     },
     "maps/shattered_islands/deserted_tutorial_island/mushroom_cavern": {
       "uncolored_disposition": "neutral",

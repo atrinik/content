@@ -2928,6 +2928,7 @@ x 19
 y 16
 end
 arch bank2a
+no_pass 0
 direction 5
 x 19
 y 16
@@ -3510,6 +3511,7 @@ x 23
 y 5
 end
 arch bank2b
+no_pass 0
 direction 5
 x 23
 y 5

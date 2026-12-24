@@ -506,6 +506,7 @@ class Converted:
         self._enemy = situation.enemy
         self.safe_place: Optional[tuple] = None
         self.used: set[Way] = set()  # What came up and could be compared.
+        self.offered: dict[tuple[str, str], Way] = {}  # Where an answer comes from.
 
     def hear(self, message: str, *, clicked: bool = False) -> Optional[list[Event]]:
         """Return what happens, or None if the definition is marked as incomplete."""
@@ -571,6 +572,8 @@ class Converted:
                     result.extend(rest)
                 else:
                     result.append(one)
+                    if "leads_to" in one and "with" not in one:
+                        self.offered[one["answer"], one["leads_to"]] = _click(name, one)
         return result
 
     def _having(self, item: Optional[str], named: Optional[str]) -> list[list]:
@@ -741,6 +744,10 @@ def _case(place: int, index: int) -> str:
     return f"step {place + 1}, case {index + 1}"
 
 
+def _click(name: Way, step: Mapping[str, Any]) -> Way:
+    return (*name, f"{step['answer']!r} to {step['leads_to']}")
+
+
 def _ways(dialogue: Mapping[str, Any]) -> set[Way]:
     """Return everything in a talk that should come up in a comparison."""
 
@@ -761,6 +768,9 @@ def _ways(dialogue: Mapping[str, Any]) -> set[Way]:
                 rest = {(topic["talk"], one.get("go_on_with")) for one in case["steps"]}
                 if not rest & incomplete:
                     found.add((*name, _case(place, index)))
+            for one in (step, *(s for case in step.get("choose", ()) for s in case["steps"])):
+                if "leads_to" in one and "with" not in one:
+                    found.add(_click(name, one))
     return found
 
 
@@ -808,6 +818,11 @@ def situations(case: Case) -> Iterator[Situation]:
                 usual = FAILED
             if usual != NONE:
                 states[part.id] = usual, chance.choice((0, kills // 2, kills, kills + 1))
+        # Parts lie in each other, and those around a running one run as well.
+        running = [part for part in parts if states.get(part.id, ("",))[0] == STARTED]
+        for name in {name for part in running for name in part.inside}:
+            if chance.random() < 0.9:
+                states[name] = STARTED, states.get(name, ("", 0))[1]
         ends = sorted({status for status, _ in states.values()}) or [NONE]
         items = [
             item._replace(count=chance.choice((item.count, item.count, 1, item.count + 2)))
@@ -863,7 +878,7 @@ def asked(speaker: Speaker, title_of: Callable[[Mapping[str, Any]], str]) -> Ask
 class Outcome(NamedTuple):
     talks: int  # Situations times first messages.
     replies: int  # Everything that was compared.
-    unused: tuple[str, ...]  # Openings, topics and cases that never came up.
+    unused: tuple[str, ...]  # Openings, topics, cases and answers that never came up.
     broken: tuple[str, ...]  # Where Classic's own script stops with an error.
 
 
@@ -890,7 +905,7 @@ def play(
     for case in cases:
         name = case.speaker.id
         dialogue = dialogues[name]
-        wanted, clicks = _ways(dialogue), set()
+        wanted = _ways(dialogue)
         needs = sum(len(opening.get("if", ())) for opening in dialogue["openings"])
         inner = sum("choose" in step for t in dialogue["topics"] for step in t["steps"])
         number = min(400, 2 + 12 * (needs + 3 * inner))
@@ -907,13 +922,16 @@ def play(
                 old = classic.meet(case, situation)
                 new = Converted(case, dialogue, quests, situation, checks.title_of)
                 talks += 1
-                message: Optional[tuple[str, str]] = (first, first)
+                message: Optional[tuple[str, str, str]] = (first, first, "")
                 clicked = False
                 said = []
                 for _ in range(CLICKS):
                     if message is None:
                         break
                     said.append(message[0])
+                    if clicked:
+                        wanted.discard(new.offered[message[2], message[1]])
+                        new.offered.clear()
                     new.closed = False
                     problems = []
                     mine: Optional[list[Event]] = []
@@ -950,9 +968,8 @@ def play(
                     _fits(name, said, mine)
                     replies += 1
                     # Everything is clicked at least once.
-                    fresh = [a for a in answers if (said[-1], a) not in clicks]
+                    fresh = [a for a in answers if new.offered[a[2], a[1]] in wanted]
                     message = chance.choice(fresh or answers) if answers else None
-                    clicks.add((said[-1], message))
                     clicked = True
                 wanted -= new.used
         unused += [" / ".join((name, *way)) for way in sorted(wanted)]
@@ -975,8 +992,8 @@ def _fits(name: str, said: list[str], events: list[Event]) -> None:
 
 def _same(
     theirs: list[Event], mine: list[Event], checks: Checks
-) -> Optional[list[tuple[str, str]]]:
-    """Return the answers to click on, or None if the two sides differ."""
+) -> Optional[list[tuple[str, str, str]]]:
+    """Return the answers to click on, with their texts last, or None if the two sides differ."""
 
     answers = []
     if len(theirs) != len(mine):
@@ -998,7 +1015,7 @@ def _same(
                 if other != slug(npc or "") or new[2] != target.lower().replace("_", " "):
                     return None
             if target and new[2] and not npc:
-                answers.append((target, new[2]))
+                answers.append((target, new[2], text))
         elif old[0] == "show":
             if old[1:] != new[1:]:
                 return None

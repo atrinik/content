@@ -55,7 +55,7 @@ def _summary(world: World, compared: Optional[Outcome]) -> str:
     told = {
         "talks": compared.talks,
         "replies": compared.replies,
-        "openings, topics and cases that never came up": len(compared.unused),
+        "openings, topics, cases and answers that never came up": len(compared.unused),
         "answers at which Classic's own script stops": len(compared.broken),
     } if compared else {}
     left_out: Counter[str] = Counter()

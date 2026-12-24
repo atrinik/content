@@ -43,6 +43,8 @@ authored maps under `maps/`, attribution files under `attribution/`, and
 The maps will move to the Tilewright world format once. Until that switch,
 `tools/world_conversion` converts them for trial and review; see
 [`docs/WORLD_CONVERSION.md`](docs/WORLD_CONVERSION.md).
+What players keep, and where Classic stores it, is listed in
+[`docs/CLASSIC_CHARACTERS.md`](docs/CLASSIC_CHARACTERS.md).
 
 The typed content catalog defines stable identities and validates authored
 cross-references before collection. See

@@ -117,7 +117,7 @@ def _art(root: Path) -> dict[str, tuple[str, set[str]]]:
     return art
 
 
-def _animations(root: Path) -> dict[str, tuple[int, list[str]]]:
+def load_animations(root: Path) -> dict[str, tuple[int, list[str]]]:
     """Return the number of facings and the pictures of every animation."""
 
     animations: dict[str, tuple[int, list[str]]] = {}
@@ -233,7 +233,7 @@ def _check_pictures(
         known[name] = look
 
     values = Values(load_prototypes(root))
-    animations = _animations(root)
+    animations = load_animations(root)
     maps = load_maps(root)
     first: dict[str, str] = {}
     counts: dict[str, int] = defaultdict(int)

@@ -1,0 +1,203 @@
+{
+  "name": "thatch",
+  "kind": "roof",
+  "map_color": "#917a53",
+  "repeat": {
+    "width": 192,
+    "height": 224
+  },
+  "margin": 0,
+  "bytes": 235105,
+  "files": {
+    "thatch.png": {
+      "use": "color",
+      "scale": 1.0,
+      "width": 192,
+      "height": 224,
+      "bytes": 93114,
+      "sha256": "2cb8f52261b9595f805944b39f39671d3a0e88deb0995206b7ffd54d4acc9251"
+    },
+    "thatch-relief.png": {
+      "use": "relief",
+      "scale": 1.0,
+      "width": 192,
+      "height": 224,
+      "bytes": 96213,
+      "sha256": "3c143cd3cec37840a63640318e1b1d3aa88e939480021f3d20fb4ccf58ce7d61"
+    },
+    "thatch-half.png": {
+      "use": "color",
+      "scale": 0.5,
+      "width": 96,
+      "height": 112,
+      "bytes": 22096,
+      "sha256": "3cd2bf98d547e8447bb57c81fe253f7f8ce5cde04036052a50e9fa9a05e71212"
+    },
+    "thatch-half-relief.png": {
+      "use": "relief",
+      "scale": 0.5,
+      "width": 96,
+      "height": 112,
+      "bytes": 23682,
+      "sha256": "44b89a12c1c24a95a0ddccac9017610f1f5b66b32a4d0a638aa6462675498725"
+    }
+  },
+  "sources": {
+    "photo": {
+      "title": "Thatched Roof 001 A (ThatchedRoof001A)",
+      "authors": [
+        "ambientCG"
+      ],
+      "address": "https://ambientcg.com/view?id=ThatchedRoof001A",
+      "license": "CC0-1.0",
+      "files": {
+        "ThatchedRoof001A/ThatchedRoof001A_1K-JPG_Color.jpg": {
+          "use": [
+            "color"
+          ],
+          "bytes": 1119698,
+          "sha256": "19d7b3629f126825b0f1bd6abe25d530dd0f67b7d5a49f520a6c609e88e0bf79"
+        },
+        "ThatchedRoof001A/ThatchedRoof001A_1K-JPG_NormalGL.jpg": {
+          "use": [
+            "normal"
+          ],
+          "bytes": 2152615,
+          "sha256": "a27fbcea5446f6f84d579a916d964b66a7968a343f4dd12dcb2e741f92ec49fe"
+        },
+        "ThatchedRoof001A/ThatchedRoof001A_1K-JPG_Displacement.jpg": {
+          "use": [
+            "height"
+          ],
+          "bytes": 719717,
+          "sha256": "b978b27e2f17859dccd6b5174fab41359c2abe7a6135bf8baf32db6408dcfe22"
+        },
+        "ThatchedRoof001A/ThatchedRoof001A_1K-JPG_Roughness.jpg": {
+          "use": [
+            "rough"
+          ],
+          "bytes": 541270,
+          "sha256": "65af6119eaa38908691bbf0febcd88c7ae061eeee7ff202c6210f936e4a3c4e7"
+        }
+      }
+    }
+  },
+  "measured": {
+    "color_side": 0.84,
+    "color_top": 0.89,
+    "normal_side": 0.99,
+    "normal_top": 0.92,
+    "painted light": 0.001,
+    "relief": 0.3,
+    "brightness": 125.1,
+    "darkest": 0.726,
+    "lightest": 175.0,
+    "seam_side": 0.66,
+    "seam_top": 0.52,
+    "stripe": 0.11,
+    "clear": false
+  },
+  "warnings": [],
+  "recipe": {
+    "file": "thatch.toml",
+    "sha256": "2d8efb33b182656cc5e1fc80ad19ce491dc9dd5b2041eadb4154ec9226e22195",
+    "resolved": {
+      "light": {
+        "even": 0.9,
+        "wide": 0.05
+      },
+      "name": "thatch",
+      "kind": "roof",
+      "seed": 8,
+      "sources": {
+        "photo": {
+          "title": "Thatched Roof 001 A (ThatchedRoof001A)",
+          "authors": [
+            "ambientCG"
+          ],
+          "address": "https://ambientcg.com/view?id=ThatchedRoof001A",
+          "license": "CC0-1.0",
+          "color": {
+            "file": "ThatchedRoof001A/ThatchedRoof001A_1K-JPG_Color.jpg",
+            "sha256": "19d7b3629f126825b0f1bd6abe25d530dd0f67b7d5a49f520a6c609e88e0bf79"
+          },
+          "normal": {
+            "file": "ThatchedRoof001A/ThatchedRoof001A_1K-JPG_NormalGL.jpg",
+            "sha256": "a27fbcea5446f6f84d579a916d964b66a7968a343f4dd12dcb2e741f92ec49fe",
+            "green": "up"
+          },
+          "height": {
+            "file": "ThatchedRoof001A/ThatchedRoof001A_1K-JPG_Displacement.jpg",
+            "sha256": "b978b27e2f17859dccd6b5174fab41359c2abe7a6135bf8baf32db6408dcfe22"
+          },
+          "rough": {
+            "file": "ThatchedRoof001A/ThatchedRoof001A_1K-JPG_Roughness.jpg",
+            "sha256": "65af6119eaa38908691bbf0febcd88c7ae061eeee7ff202c6210f936e4a3c4e7"
+          }
+        }
+      },
+      "size": {
+        "width": 192,
+        "height": 224,
+        "margin": 0
+      },
+      "build": {
+        "way": "thatch",
+        "layers": 6,
+        "scale": 2.0
+      },
+      "look": {
+        "color": [
+          145.0,
+          122.0,
+          83.0
+        ],
+        "bright": 126.0,
+        "contrast": 1.1,
+        "chroma": 0.8,
+        "darkest": 0.42,
+        "sharpen": 0.4,
+        "lift": true,
+        "tone": 1,
+        "dye": [
+          1,
+          1,
+          1
+        ]
+      },
+      "relief": {
+        "tilt": 0.3,
+        "shine": 0.04,
+        "smooth": 0.6,
+        "smooth_px": 0.9
+      }
+    }
+  },
+  "tools": {
+    "sprite-material": {
+      "version": "1",
+      "files": {
+        "sprite_render/__init__.py": "bbdd895647466d70bf3d7d630c81600a84d2e35c79da95c5c1d7a7521fcef6de",
+        "sprite_render/assemble.py": "b6debccbb3f65e8f49885cd8bb173ce1802a926ad4498db2823a0ce4332ea549",
+        "sprite_render/finish.py": "16063dbb41a8dccc3d119646a961113072923de9c469253669eb8471e22f856a",
+        "sprite_render/material.py": "af5e5614121fe45854bdbcaa3aa638b6ac87f590b7a810c674aa86efd862f345",
+        "sprite_render/material_make.py": "4aaa711343943cae9717bd0ebf1d84e39d952cba7009d04fb54fdaa6e17d3c10",
+        "sprite_render/material_tools.py": "3dd9a2c068403c32d3672ec561c962fc7503c73fa250f917a8f5dc117272ed73",
+        "sprite_render/material_ways.py": "a8934855167e62b50d661df159749facbf3df5b57e08b3e84ba0a54947feb4b9",
+        "sprite_render/png.py": "0c5d15c0a801fd6a7578bf2894b09c34b939b138885b3496b0cbcbdd3d00238b",
+        "sprite_render/recipe.py": "e9a64d9d50d48e80499f02ea0a6656e399bba53a0bf3ed2326aee9bcf080023c",
+        "sprite_render/run.py": "c66b48034827bd55870aa83e83f15d9b0bfbd31eac1ecd793a0a849d96f09a0a",
+        "sprite_render/scene.py": "9873795949bc97b547546179bf955c9a80c46cc1362283e66127463f8d6d4a8a",
+        "sprite_render/scene_assemble.py": "fb07547c929d43515a78ae054a082454d09f55f02a7280b83627bf7951974eab",
+        "presets/atrinik.toml": "464019067911c682f8164befbade81f66f0a32eb8a0b012eef5c304de8867961",
+        "presets/lpc.toml": "2e4ba1b9a315c029c566dfaeea93ac0cbcedbbb6b6ca72263a4b9ebfa7b65670"
+      }
+    },
+    "blender": {
+      "version": "5.2.6",
+      "build_hash": "7ff2de0bb2c1",
+      "archive_sha256": "cb46b4a3f2cb033e4a1813d024ca5b184bd8738194e5aca8e6d313cd8a4cde4e",
+      "used for": "its Python, numpy and OpenImageIO"
+    }
+  }
+}

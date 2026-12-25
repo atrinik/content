@@ -193,9 +193,9 @@ class ValidateWallKindsTest(unittest.TestCase):
         (folder / "rock.png").write_bytes(ROCK[:-1] + b"\x09")
         (folder / "old").mkdir()
         (folder / "old" / "other.webp").write_bytes(b"")
-        self.assertEqual(self.codes(), ["changed-file", "file-of-no-material"])
+        self.assertEqual(self.codes(), ["changed-file", "file-of-no-material", "record-of-another-file"])
         (folder / "rock.png").unlink()
-        self.assertEqual(self.codes(), ["file-of-no-material", "missing-file"])
+        self.assertEqual(self.codes(), ["file-of-no-material", "missing-file", "record-of-another-file"])
 
     def describe(self, **changes) -> None:
         facts = {
@@ -207,12 +207,47 @@ class ValidateWallKindsTest(unittest.TestCase):
             "files": {"rock.png": facts}, **changes,
         }
         (self.root / "materials" / "rock.json").write_text(json.dumps(about), encoding="utf-8")
+        self.record()
+
+    def record(self) -> None:
+        folder = self.root / "materials"
+        (folder / "COPYING").write_text("Free.", encoding="utf-8")
+        (folder / "credits.md").write_text("Ann", encoding="utf-8")
+        outputs = {
+            path.name: hashlib.sha256(path.read_bytes()).hexdigest()
+            for path in folder.iterdir() if path.name.startswith(("rock", "credits"))
+        }
+        (folder / "materials.provenance.json").write_text(json.dumps({"outputs": outputs}), encoding="utf-8")
+
+    def test_finds_records_that_do_not_fit_the_files(self):
+        del self.table["materials"]["rock"]["planned"]
+        folder = self.root / "materials"
+        (folder / "rock.png").write_bytes(ROCK)
+        self.describe()
+        self.assertEqual(self.codes(), [])
+        (folder / "credits.md").write_text("Bob", encoding="utf-8")
+        self.assertEqual(self.codes(), ["record-of-another-file"])
+        for text in ("{", "[]", '{"outputs": []}'):
+            (folder / "materials.provenance.json").write_text(text, encoding="utf-8")
+            self.assertEqual(self.codes(), ["bad-record"])
+        self.record()
+        record = folder / "materials.provenance.json"
+        outputs = json.loads(record.read_text(encoding="utf-8"))["outputs"]
+        del outputs["rock.png"]
+        record.write_text(json.dumps({"outputs": outputs}), encoding="utf-8")
+        self.assertEqual(self.codes(), ["record-of-another-file"])
+        record.unlink()
+        self.assertEqual(self.codes(), ["missing-file"])
+        self.record()
+        (folder / "COPYING").unlink()
+        self.assertEqual(self.codes(), ["missing-file"])
 
     def test_a_badly_described_material_is_a_finding_and_no_crash(self):
         del self.table["materials"]["rock"]["planned"]
         (self.root / "materials" / "rock.png").write_bytes(ROCK)
         for text in ("{", "[]", '{"name": "rock"}'):
             (self.root / "materials" / "rock.json").write_text(text, encoding="utf-8")
+            self.record()
             self.assertEqual(self.codes(), ["material-schema"])
         for changes in ({"files": ["rock.png"]}, {"files": {"rock.png": {"use": "color"}}}, {"map_color": "grey"}):
             self.describe(**changes)
@@ -220,7 +255,7 @@ class ValidateWallKindsTest(unittest.TestCase):
         self.describe(name="stone")
         self.assertEqual(self.codes(), ["material-of-another-name"])
         self.describe(files={})
-        self.assertEqual(self.codes(), ["file-of-no-material", "material-without-picture"])
+        self.assertEqual(self.codes(), ["file-of-no-material", "material-without-picture", "record-of-another-file"])
 
     def test_finds_a_picture_of_another_size(self):
         del self.table["materials"]["rock"]["planned"]

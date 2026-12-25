@@ -105,6 +105,10 @@ when they repeat, and its colour on the map. `repeat` and `margin` count pixels 
 full-size picture; a picture is `repeat` and `margin` together in both directions, times
 its `scale`. Without `margin` it is 0. There is always one `color` picture of full size.
 
+Each release has the whole folder as `atrinik-content-<version>-materials.tar.gz`. While
+nothing in it changes, the file has the same bytes in every release, unless the release
+uses another version of tar or gzip. `materials/COPYING` says how to credit the pictures.
+
 A dye multiplies the colour of a material, and the material's colour on the map too.
 
 ## Changing it
@@ -119,3 +123,5 @@ A dye multiplies the colour of a material, and the material's colour on the map 
 - a field that a shape needs and lacks, or `sides` that belong to another shape
 - a material without files that is not `planned`, a planned one with files, and files that
   are missing, changed, of another size, badly described or of no material
+- a hash in `materials/materials.provenance.json` that does not fit its file; it has those of
+  the pictures, their descriptions and `credits.md`

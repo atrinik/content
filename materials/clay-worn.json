@@ -1,0 +1,210 @@
+{
+  "name": "clay-worn",
+  "kind": "roof",
+  "map_color": "#95644a",
+  "repeat": {
+    "width": 192,
+    "height": 224
+  },
+  "margin": 0,
+  "bytes": 204966,
+  "files": {
+    "clay-worn.png": {
+      "use": "color",
+      "scale": 1.0,
+      "width": 192,
+      "height": 224,
+      "bytes": 74838,
+      "sha256": "6b85e1d562cb8e290e831e48424bd0bbe2a050ddb9511062879d0c436f0f48f4"
+    },
+    "clay-worn-relief.png": {
+      "use": "relief",
+      "scale": 1.0,
+      "width": 192,
+      "height": 224,
+      "bytes": 85858,
+      "sha256": "426fe82d8b8cab029e1faf433ff3e65b423e20d2c5fc7644b07a6da5316de894"
+    },
+    "clay-worn-half.png": {
+      "use": "color",
+      "scale": 0.5,
+      "width": 96,
+      "height": 112,
+      "bytes": 20886,
+      "sha256": "bb8d272bfba4d89976241a978eb5b58deedc1b20469b73e9ed20f08761ec17b4"
+    },
+    "clay-worn-half-relief.png": {
+      "use": "relief",
+      "scale": 0.5,
+      "width": 96,
+      "height": 112,
+      "bytes": 23384,
+      "sha256": "7d2e6d0f6abc8cf4f4aa81f227d1b08bef31b6b2a90d2a0bd959a7e02c24c907"
+    }
+  },
+  "sources": {
+    "photo": {
+      "title": "Roofing Tiles 013 A (RoofingTiles013A)",
+      "authors": [
+        "ambientCG"
+      ],
+      "address": "https://ambientcg.com/view?id=RoofingTiles013A",
+      "license": "CC0-1.0",
+      "files": {
+        "RoofingTiles013A/RoofingTiles013A_1K-JPG_Color.jpg": {
+          "use": [
+            "color"
+          ],
+          "bytes": 403258,
+          "sha256": "13779a23d342e1f80001d380889744eb6795460e8b8b993f7b9bb89da78089d4"
+        },
+        "RoofingTiles013A/RoofingTiles013A_1K-JPG_NormalGL.jpg": {
+          "use": [
+            "normal"
+          ],
+          "bytes": 718594,
+          "sha256": "08d9718bd62c5de5c4cc886a68cf3dbad5996136f52f16249b07a896e0c29005"
+        },
+        "RoofingTiles013A/RoofingTiles013A_1K-JPG_Displacement.jpg": {
+          "use": [
+            "height"
+          ],
+          "bytes": 220471,
+          "sha256": "0be3de6e781717477dd3ffbf8165dfd5b5c73fa6bc2476fd4b3d542005455c47"
+        },
+        "RoofingTiles013A/RoofingTiles013A_1K-JPG_Roughness.jpg": {
+          "use": [
+            "rough"
+          ],
+          "bytes": 564671,
+          "sha256": "4cb93f5e8d84b97f3247aad4051c3805ea51f88a05a6c703abe32ab0bcec65c6"
+        }
+      }
+    }
+  },
+  "measured": {
+    "color_side": 1.09,
+    "color_top": 0.83,
+    "normal_side": 0.43,
+    "normal_top": 0.04,
+    "painted light": 0.031,
+    "relief": 0.4,
+    "brightness": 111.0,
+    "darkest": 0.694,
+    "lightest": 184.0,
+    "seam_side": 1.06,
+    "seam_top": 0.9,
+    "stripe": 0.174,
+    "clear": false
+  },
+  "warnings": [],
+  "recipe": {
+    "file": "clay-worn.toml",
+    "sha256": "40de14a8921508ae6c062ff487afb7bb6511712cc7607f492d279c2476d8520f",
+    "resolved": {
+      "light": {
+        "even": 0.9,
+        "wide": 0.08
+      },
+      "name": "clay-worn",
+      "kind": "roof",
+      "seed": 6,
+      "sources": {
+        "photo": {
+          "title": "Roofing Tiles 013 A (RoofingTiles013A)",
+          "authors": [
+            "ambientCG"
+          ],
+          "address": "https://ambientcg.com/view?id=RoofingTiles013A",
+          "license": "CC0-1.0",
+          "color": {
+            "file": "RoofingTiles013A/RoofingTiles013A_1K-JPG_Color.jpg",
+            "sha256": "13779a23d342e1f80001d380889744eb6795460e8b8b993f7b9bb89da78089d4"
+          },
+          "normal": {
+            "file": "RoofingTiles013A/RoofingTiles013A_1K-JPG_NormalGL.jpg",
+            "sha256": "08d9718bd62c5de5c4cc886a68cf3dbad5996136f52f16249b07a896e0c29005",
+            "green": "up"
+          },
+          "height": {
+            "file": "RoofingTiles013A/RoofingTiles013A_1K-JPG_Displacement.jpg",
+            "sha256": "0be3de6e781717477dd3ffbf8165dfd5b5c73fa6bc2476fd4b3d542005455c47"
+          },
+          "rough": {
+            "file": "RoofingTiles013A/RoofingTiles013A_1K-JPG_Roughness.jpg",
+            "sha256": "4cb93f5e8d84b97f3247aad4051c3805ea51f88a05a6c703abe32ab0bcec65c6"
+          }
+        }
+      },
+      "size": {
+        "width": 192,
+        "height": 224,
+        "margin": 0
+      },
+      "build": {
+        "way": "tiles",
+        "count": 13,
+        "first": [
+          29.0,
+          80.0
+        ],
+        "rows": 12,
+        "columns": 15,
+        "worn": 0.2,
+        "worn_seed": 61
+      },
+      "look": {
+        "color": [
+          151.0,
+          101.0,
+          75.0
+        ],
+        "bright": 112.0,
+        "contrast": 1.0,
+        "chroma": 1.0,
+        "darkest": 0.42,
+        "sharpen": 0.3,
+        "lift": true,
+        "tone": 1,
+        "dye": [
+          1,
+          1,
+          1
+        ]
+      },
+      "relief": {
+        "tilt": 0.4,
+        "shine": 0.12,
+        "smooth": 0.6,
+        "smooth_px": 0.9
+      }
+    }
+  },
+  "tools": {
+    "sprite-material": {
+      "version": "1",
+      "files": {
+        "sprite_render/__init__.py": "bbdd895647466d70bf3d7d630c81600a84d2e35c79da95c5c1d7a7521fcef6de",
+        "sprite_render/assemble.py": "b6debccbb3f65e8f49885cd8bb173ce1802a926ad4498db2823a0ce4332ea549",
+        "sprite_render/finish.py": "16063dbb41a8dccc3d119646a961113072923de9c469253669eb8471e22f856a",
+        "sprite_render/material.py": "af5e5614121fe45854bdbcaa3aa638b6ac87f590b7a810c674aa86efd862f345",
+        "sprite_render/material_make.py": "4aaa711343943cae9717bd0ebf1d84e39d952cba7009d04fb54fdaa6e17d3c10",
+        "sprite_render/material_tools.py": "3dd9a2c068403c32d3672ec561c962fc7503c73fa250f917a8f5dc117272ed73",
+        "sprite_render/material_ways.py": "a8934855167e62b50d661df159749facbf3df5b57e08b3e84ba0a54947feb4b9",
+        "sprite_render/png.py": "0c5d15c0a801fd6a7578bf2894b09c34b939b138885b3496b0cbcbdd3d00238b",
+        "sprite_render/recipe.py": "e9a64d9d50d48e80499f02ea0a6656e399bba53a0bf3ed2326aee9bcf080023c",
+        "sprite_render/run.py": "c66b48034827bd55870aa83e83f15d9b0bfbd31eac1ecd793a0a849d96f09a0a",
+        "sprite_render/scene.py": "9873795949bc97b547546179bf955c9a80c46cc1362283e66127463f8d6d4a8a",
+        "sprite_render/scene_assemble.py": "fb07547c929d43515a78ae054a082454d09f55f02a7280b83627bf7951974eab",
+        "presets/atrinik.toml": "464019067911c682f8164befbade81f66f0a32eb8a0b012eef5c304de8867961",
+        "presets/lpc.toml": "2e4ba1b9a315c029c566dfaeea93ac0cbcedbbb6b6ca72263a4b9ebfa7b65670"
+      }
+    },
+    "blender": {
+      "version": "5.2.6",
+      "build_hash": "7ff2de0bb2c1",
+      "archive_sha256": "cb46b4a3f2cb033e4a1813d024ca5b184bd8738194e5aca8e6d313cd8a4cde4e",
+      "used for": "its Python, numpy and OpenImageIO"
+    }
+  }
+}

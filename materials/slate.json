@@ -1,0 +1,194 @@
+{
+  "name": "slate",
+  "kind": "roof",
+  "map_color": "#666a70",
+  "repeat": {
+    "width": 192,
+    "height": 224
+  },
+  "margin": 0,
+  "bytes": 233003,
+  "files": {
+    "slate.png": {
+      "use": "color",
+      "scale": 1.0,
+      "width": 192,
+      "height": 224,
+      "bytes": 83171,
+      "sha256": "422e1e16dbcb5c6fb62b6710b6965fcffa50a1cd81c9b3ac9ac1fec066abb902"
+    },
+    "slate-relief.png": {
+      "use": "relief",
+      "scale": 1.0,
+      "width": 192,
+      "height": 224,
+      "bytes": 101845,
+      "sha256": "07cde88bb182af1716755873ea0b8ff44de9fa3f6a96a1152d0d1011e1ae332a"
+    },
+    "slate-half.png": {
+      "use": "color",
+      "scale": 0.5,
+      "width": 96,
+      "height": 112,
+      "bytes": 21604,
+      "sha256": "cdc88d19c14be7cabeb4c7c87ab7cd8d2b6f65094cd2173ccbf1be9e4cf0861e"
+    },
+    "slate-half-relief.png": {
+      "use": "relief",
+      "scale": 0.5,
+      "width": 96,
+      "height": 112,
+      "bytes": 26383,
+      "sha256": "ed985f106871e0272a597e99b011d95d1c283029b9e12df949fbdcc2cc657cd6"
+    }
+  },
+  "sources": {
+    "photo": {
+      "title": "3TD Fantasy Ruins Pack",
+      "authors": [
+        "Ron Kapaun/3TD Studios"
+      ],
+      "address": "https://opengameart.org/node/30813",
+      "license": "CC0-1.0",
+      "files": {
+        "Fantasy Ruins Pack.zip/FantasyRuins_Ready/game/art/shapes/Ruins/SpeakingStones_01/3td_Stone_24.jpg": {
+          "use": [
+            "color"
+          ],
+          "bytes": 79383,
+          "sha256": "922a474d0f9dce79660ac263b31d78e4475119a3d2e162998e57ac3e4255a010"
+        },
+        "Fantasy Ruins Pack.zip/FantasyRuins_Ready/game/art/shapes/Ruins/SpeakingStones_01/3td_Stone_24_NRM.png": {
+          "use": [
+            "normal"
+          ],
+          "bytes": 574956,
+          "sha256": "280bcff2e43c579353fb5b73852a70f440a854d70d5653070ad8a41b2cfd0e32"
+        }
+      }
+    }
+  },
+  "measured": {
+    "color_side": 1.07,
+    "color_top": 1.04,
+    "normal_side": 0.95,
+    "normal_top": 0.83,
+    "painted light": 0.198,
+    "relief": 0.3,
+    "brightness": 106.0,
+    "darkest": 0.677,
+    "lightest": 138.0,
+    "seam_side": 0.66,
+    "seam_top": 0.24,
+    "stripe": 0.115,
+    "clear": false
+  },
+  "warnings": [],
+  "recipe": {
+    "file": "slate.toml",
+    "sha256": "7368138e1706fdaf9017720717625eec33d40e1a647184a5e11c2636982e3787",
+    "resolved": {
+      "light": {
+        "even": 1.0,
+        "wide": 0.1
+      },
+      "name": "slate",
+      "kind": "roof",
+      "seed": 3,
+      "sources": {
+        "photo": {
+          "title": "3TD Fantasy Ruins Pack",
+          "authors": [
+            "Ron Kapaun/3TD Studios"
+          ],
+          "address": "https://opengameart.org/node/30813",
+          "license": "CC0-1.0",
+          "color": {
+            "file": "Fantasy Ruins Pack.zip/FantasyRuins_Ready/game/art/shapes/Ruins/SpeakingStones_01/3td_Stone_24.jpg",
+            "sha256": "922a474d0f9dce79660ac263b31d78e4475119a3d2e162998e57ac3e4255a010"
+          },
+          "normal": {
+            "file": "Fantasy Ruins Pack.zip/FantasyRuins_Ready/game/art/shapes/Ruins/SpeakingStones_01/3td_Stone_24_NRM.png",
+            "sha256": "280bcff2e43c579353fb5b73852a70f440a854d70d5653070ad8a41b2cfd0e32",
+            "green": "down"
+          }
+        }
+      },
+      "size": {
+        "width": 192,
+        "height": 224,
+        "margin": 0
+      },
+      "build": {
+        "way": "laid",
+        "pitch": 16.0,
+        "length": 14.0,
+        "apart": 3.0,
+        "under": 2.0,
+        "edge": 0.9,
+        "joint": 1.1,
+        "vary": 0.085,
+        "hue": 0.028,
+        "ground": 0.62,
+        "skin": 0.6,
+        "lean": 2.6,
+        "uneven": 0.35,
+        "high": 200.0,
+        "dark": 0.5,
+        "turn": false
+      },
+      "look": {
+        "color": [
+          113.0,
+          118.0,
+          124.0
+        ],
+        "bright": 107.0,
+        "contrast": 0.4,
+        "chroma": 0.3,
+        "darkest": 0.42,
+        "sharpen": 0.2,
+        "lift": true,
+        "tone": 1,
+        "dye": [
+          1,
+          1,
+          1
+        ]
+      },
+      "relief": {
+        "tilt": 0.3,
+        "shine": 0.3,
+        "smooth": 0.6,
+        "smooth_px": 0.9
+      }
+    }
+  },
+  "tools": {
+    "sprite-material": {
+      "version": "1",
+      "files": {
+        "sprite_render/__init__.py": "bbdd895647466d70bf3d7d630c81600a84d2e35c79da95c5c1d7a7521fcef6de",
+        "sprite_render/assemble.py": "b6debccbb3f65e8f49885cd8bb173ce1802a926ad4498db2823a0ce4332ea549",
+        "sprite_render/finish.py": "16063dbb41a8dccc3d119646a961113072923de9c469253669eb8471e22f856a",
+        "sprite_render/material.py": "af5e5614121fe45854bdbcaa3aa638b6ac87f590b7a810c674aa86efd862f345",
+        "sprite_render/material_make.py": "4aaa711343943cae9717bd0ebf1d84e39d952cba7009d04fb54fdaa6e17d3c10",
+        "sprite_render/material_tools.py": "3dd9a2c068403c32d3672ec561c962fc7503c73fa250f917a8f5dc117272ed73",
+        "sprite_render/material_ways.py": "a8934855167e62b50d661df159749facbf3df5b57e08b3e84ba0a54947feb4b9",
+        "sprite_render/png.py": "0c5d15c0a801fd6a7578bf2894b09c34b939b138885b3496b0cbcbdd3d00238b",
+        "sprite_render/recipe.py": "e9a64d9d50d48e80499f02ea0a6656e399bba53a0bf3ed2326aee9bcf080023c",
+        "sprite_render/run.py": "c66b48034827bd55870aa83e83f15d9b0bfbd31eac1ecd793a0a849d96f09a0a",
+        "sprite_render/scene.py": "9873795949bc97b547546179bf955c9a80c46cc1362283e66127463f8d6d4a8a",
+        "sprite_render/scene_assemble.py": "fb07547c929d43515a78ae054a082454d09f55f02a7280b83627bf7951974eab",
+        "presets/atrinik.toml": "464019067911c682f8164befbade81f66f0a32eb8a0b012eef5c304de8867961",
+        "presets/lpc.toml": "2e4ba1b9a315c029c566dfaeea93ac0cbcedbbb6b6ca72263a4b9ebfa7b65670"
+      }
+    },
+    "blender": {
+      "version": "5.2.6",
+      "build_hash": "7ff2de0bb2c1",
+      "archive_sha256": "cb46b4a3f2cb033e4a1813d024ca5b184bd8738194e5aca8e6d313cd8a4cde4e",
+      "used for": "its Python, numpy and OpenImageIO"
+    }
+  }
+}

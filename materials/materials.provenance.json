@@ -1,0 +1,310 @@
+{
+  "bytes": 5195776,
+  "materials": {
+    "brown-stone": {
+      "kind": "wall",
+      "map_color": "#907d68",
+      "bytes": 346914
+    },
+    "clay-worn": {
+      "kind": "roof",
+      "map_color": "#95644a",
+      "bytes": 204966
+    },
+    "clay": {
+      "kind": "roof",
+      "map_color": "#95644a",
+      "bytes": 203798
+    },
+    "coping": {
+      "kind": "cap",
+      "map_color": "#a5a094",
+      "bytes": 201807
+    },
+    "cut-stone": {
+      "kind": "wall",
+      "map_color": "#a1937d",
+      "bytes": 332408
+    },
+    "grey-blocks": {
+      "kind": "wall",
+      "map_color": "#948f85",
+      "bytes": 337028
+    },
+    "marble": {
+      "kind": "smooth",
+      "map_color": "#b6b3ab",
+      "bytes": 319268
+    },
+    "planks": {
+      "kind": "wood",
+      "map_color": "#705437",
+      "bytes": 427585
+    },
+    "rock": {
+      "kind": "rock",
+      "map_color": "#9e9a93",
+      "bytes": 1779195
+    },
+    "rough-blocks": {
+      "kind": "wall",
+      "map_color": "#81847d",
+      "bytes": 324500
+    },
+    "shingle": {
+      "kind": "roof",
+      "map_color": "#806950",
+      "bytes": 250199
+    },
+    "slate": {
+      "kind": "roof",
+      "map_color": "#666a70",
+      "bytes": 233003
+    },
+    "thatch": {
+      "kind": "roof",
+      "map_color": "#917a53",
+      "bytes": 235105
+    }
+  },
+  "authors": [
+    "ambientCG",
+    "Dario Barresi",
+    "Rico Cilliers",
+    "Rob Tuytel",
+    "Ron Kapaun/3TD Studios",
+    "rubberduck"
+  ],
+  "licenses": [
+    "CC0-1.0"
+  ],
+  "sources": [
+    {
+      "title": "3D Castle / Dungeon Tileset Extended",
+      "authors": [
+        "rubberduck"
+      ],
+      "address": "https://opengameart.org/content/3d-castle-dungeon-tileset-extended",
+      "license": "CC0-1.0",
+      "materials": [
+        "marble"
+      ],
+      "files": {
+        "dungeon-tileset-extended.zip/ground-4.jpg": "c0758900f5ed63688caa8eec92547c25784c2969abda21b37b237cc4211e9815",
+        "dungeon-tileset-extended.zip/ground-4_norm.jpg": "fc96432373b1b2a35c7a7df8a604ccb70d538d8a38fce771d7c55c00a2e9e765"
+      }
+    },
+    {
+      "title": "3TD Fantasy Ruins Pack",
+      "authors": [
+        "Ron Kapaun/3TD Studios"
+      ],
+      "address": "https://opengameart.org/node/30813",
+      "license": "CC0-1.0",
+      "materials": [
+        "brown-stone",
+        "coping",
+        "cut-stone",
+        "grey-blocks",
+        "rough-blocks",
+        "slate"
+      ],
+      "files": {
+        "Fantasy Ruins Pack.zip/FantasyRuins_Ready/game/art/shapes/Ruins/CathedralRuins_01/3td_BrickOldRound_03.jpg": "9e277b3d78628a20cf76105be0b79fe53e7243a8df9fd0eb741d7b5ccfd02ae6",
+        "Fantasy Ruins Pack.zip/FantasyRuins_Ready/game/art/shapes/Ruins/CathedralRuins_01/3td_BrickOldRound_03_NRM.png": "d453d6a01682b69afd51d268db5e212e3465e7f2ceaea2324a7ec5c5a5dbb77e",
+        "Fantasy Ruins Pack.zip/FantasyRuins_Ready/game/art/shapes/Ruins/RomanTypeCol_01/3td_Concrete_01.jpg": "05b3ec3e4437dde5ec8b8cd37bbced764dc7e3d9bacaa5b6d29e036e93f47057",
+        "Fantasy Ruins Pack.zip/FantasyRuins_Ready/game/art/shapes/Ruins/RomanTypeCol_01/3td_Concrete_mossy_01_NRM.png": "bd89bc64a5daf1c4143614c72847a8a11ed5dead42242cd71758747fd9d235b8",
+        "Fantasy Ruins Pack.zip/FantasyRuins_Ready/game/art/shapes/Ruins/RuinArch_01/3td_BrickOldSharp_03.jpg": "cd6bda1cfc0c453ceb9d6b9b13a5018c6eb314a187b922ff61590779e4d37945",
+        "Fantasy Ruins Pack.zip/FantasyRuins_Ready/game/art/shapes/Ruins/RuinArch_01/3td_BrickOldSharp_03_NRM.png": "5d621b625d6d7fd372254138b017e54299e283613b607cecfd508d73226d9ce2",
+        "Fantasy Ruins Pack.zip/FantasyRuins_Ready/game/art/shapes/Ruins/RuinWallSegment_01/3td_BrickOldGray_02.jpg": "d531424f985b78d9711f750194c1a1bdf9d71fb26c59922a94fe0b4b90d0dd81",
+        "Fantasy Ruins Pack.zip/FantasyRuins_Ready/game/art/shapes/Ruins/RuinWallSegment_01/3td_BrickOldGray_02_NRM.png": "66aed85726fedef149521cfaa07f60702d5c5c6019eb229ad8e86edb4de05604",
+        "Fantasy Ruins Pack.zip/FantasyRuins_Ready/game/art/shapes/Ruins/FoundationRuin_01/3td_BrickOldRound_01.jpg": "69a9a087323fea4020712cfab9c818bcf01962b7e2d2476c9c557070873a280b",
+        "Fantasy Ruins Pack.zip/FantasyRuins_Ready/game/art/shapes/Ruins/FoundationRuin_01/3td_BrickOldRound_01_NRM.png": "570a5b26d7c30b0f951ffe8a9be378dc6913cce5d57cbc3f6d928b5e2a41536b",
+        "Fantasy Ruins Pack.zip/FantasyRuins_Ready/game/art/shapes/Ruins/SpeakingStones_01/3td_Stone_24.jpg": "922a474d0f9dce79660ac263b31d78e4475119a3d2e162998e57ac3e4255a010",
+        "Fantasy Ruins Pack.zip/FantasyRuins_Ready/game/art/shapes/Ruins/SpeakingStones_01/3td_Stone_24_NRM.png": "280bcff2e43c579353fb5b73852a70f440a854d70d5653070ad8a41b2cfd0e32"
+      }
+    },
+    {
+      "title": "Planks 037 A (Planks037A)",
+      "authors": [
+        "ambientCG"
+      ],
+      "address": "https://ambientcg.com/view?id=Planks037A",
+      "license": "CC0-1.0",
+      "materials": [
+        "planks"
+      ],
+      "files": {
+        "Planks037A/Planks037A_1K-JPG_Color.jpg": "e584e1db148c27a4185b5e2397b1bc708beaab2ee88fc46f938ba65fd56d33bc",
+        "Planks037A/Planks037A_1K-JPG_NormalGL.jpg": "eff680947108272c090927344cca34e5e92140ee2274d48bc843e8262731aaa4",
+        "Planks037A/Planks037A_1K-JPG_Displacement.jpg": "b58ddcfbd49486732e6831577004a4a054e3ad1abc43cf7c7677b02402c57f51",
+        "Planks037A/Planks037A_1K-JPG_Roughness.jpg": "b90f02676f75f1b82dd00d7568c436095846b9006117aac14be80d2449a50df3"
+      }
+    },
+    {
+      "title": "Rock Face 03 (rock_face_03)",
+      "authors": [
+        "Dario Barresi",
+        "Rico Cilliers"
+      ],
+      "address": "https://polyhaven.com/a/rock_face_03",
+      "license": "CC0-1.0",
+      "materials": [
+        "rock"
+      ],
+      "files": {
+        "rock_face_03/rock_face_03_diff_1k.jpg": "ea48e0e47ad42c8bd312476178b1248ec66f0eb19156a26a1c222f2a40caaf2d",
+        "rock_face_03/rock_face_03_nor_gl_1k.jpg": "c6423169583f31715cf0636954bad524e806848a5f2861fcea6794275f726ff0",
+        "rock_face_03/rock_face_03_disp_1k.jpg": "fb053bfd46cef976da9cfee67f045367469cddd69469dcacd67d3fca4bd41545",
+        "rock_face_03/rock_face_03_rough_1k.jpg": "9e3d9a2fd75244892e7acb6bab2eaed1279299510a7970672c0ee27ff1c19fea"
+      }
+    },
+    {
+      "title": "Roof slates 02 (roof_slates_02)",
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "address": "https://polyhaven.com/a/roof_slates_02",
+      "license": "CC0-1.0",
+      "materials": [
+        "shingle"
+      ],
+      "files": {
+        "roof_slates_02/roof_slates_02_diff_1k.jpg": "de3d2729ab385c5f7dd7106d3b435c737f6d2c3ea8883cea37de53cec2a34867",
+        "roof_slates_02/roof_slates_02_nor_gl_1k.jpg": "32be0c0ba1565856156a315dc98a773d72f1a03415930657b8a8ad62bf60c1bf",
+        "roof_slates_02/roof_slates_02_disp_1k.jpg": "7a75aab66664bc54dc16506cad0fb135216a3139d700637decca01426d6a203e",
+        "roof_slates_02/roof_slates_02_rough_1k.jpg": "737f95fdbb09e49670cbce09a78fe75c18bbaed597524db832f0227df0dce2cd"
+      }
+    },
+    {
+      "title": "Roofing Tiles 013 A (RoofingTiles013A)",
+      "authors": [
+        "ambientCG"
+      ],
+      "address": "https://ambientcg.com/view?id=RoofingTiles013A",
+      "license": "CC0-1.0",
+      "materials": [
+        "clay-worn",
+        "clay"
+      ],
+      "files": {
+        "RoofingTiles013A/RoofingTiles013A_1K-JPG_Color.jpg": "13779a23d342e1f80001d380889744eb6795460e8b8b993f7b9bb89da78089d4",
+        "RoofingTiles013A/RoofingTiles013A_1K-JPG_NormalGL.jpg": "08d9718bd62c5de5c4cc886a68cf3dbad5996136f52f16249b07a896e0c29005",
+        "RoofingTiles013A/RoofingTiles013A_1K-JPG_Displacement.jpg": "0be3de6e781717477dd3ffbf8165dfd5b5c73fa6bc2476fd4b3d542005455c47",
+        "RoofingTiles013A/RoofingTiles013A_1K-JPG_Roughness.jpg": "4cb93f5e8d84b97f3247aad4051c3805ea51f88a05a6c703abe32ab0bcec65c6"
+      }
+    },
+    {
+      "title": "Thatched Roof 001 A (ThatchedRoof001A)",
+      "authors": [
+        "ambientCG"
+      ],
+      "address": "https://ambientcg.com/view?id=ThatchedRoof001A",
+      "license": "CC0-1.0",
+      "materials": [
+        "thatch"
+      ],
+      "files": {
+        "ThatchedRoof001A/ThatchedRoof001A_1K-JPG_Color.jpg": "19d7b3629f126825b0f1bd6abe25d530dd0f67b7d5a49f520a6c609e88e0bf79",
+        "ThatchedRoof001A/ThatchedRoof001A_1K-JPG_NormalGL.jpg": "a27fbcea5446f6f84d579a916d964b66a7968a343f4dd12dcb2e741f92ec49fe",
+        "ThatchedRoof001A/ThatchedRoof001A_1K-JPG_Displacement.jpg": "b978b27e2f17859dccd6b5174fab41359c2abe7a6135bf8baf32db6408dcfe22",
+        "ThatchedRoof001A/ThatchedRoof001A_1K-JPG_Roughness.jpg": "65af6119eaa38908691bbf0febcd88c7ae061eeee7ff202c6210f936e4a3c4e7"
+      }
+    }
+  ],
+  "tools": {
+    "sprite-material": {
+      "version": "1",
+      "files": {
+        "sprite_render/__init__.py": "bbdd895647466d70bf3d7d630c81600a84d2e35c79da95c5c1d7a7521fcef6de",
+        "sprite_render/assemble.py": "b6debccbb3f65e8f49885cd8bb173ce1802a926ad4498db2823a0ce4332ea549",
+        "sprite_render/finish.py": "16063dbb41a8dccc3d119646a961113072923de9c469253669eb8471e22f856a",
+        "sprite_render/material.py": "af5e5614121fe45854bdbcaa3aa638b6ac87f590b7a810c674aa86efd862f345",
+        "sprite_render/material_make.py": "4aaa711343943cae9717bd0ebf1d84e39d952cba7009d04fb54fdaa6e17d3c10",
+        "sprite_render/material_tools.py": "3dd9a2c068403c32d3672ec561c962fc7503c73fa250f917a8f5dc117272ed73",
+        "sprite_render/material_ways.py": "a8934855167e62b50d661df159749facbf3df5b57e08b3e84ba0a54947feb4b9",
+        "sprite_render/png.py": "0c5d15c0a801fd6a7578bf2894b09c34b939b138885b3496b0cbcbdd3d00238b",
+        "sprite_render/recipe.py": "e9a64d9d50d48e80499f02ea0a6656e399bba53a0bf3ed2326aee9bcf080023c",
+        "sprite_render/run.py": "c66b48034827bd55870aa83e83f15d9b0bfbd31eac1ecd793a0a849d96f09a0a",
+        "sprite_render/scene.py": "9873795949bc97b547546179bf955c9a80c46cc1362283e66127463f8d6d4a8a",
+        "sprite_render/scene_assemble.py": "fb07547c929d43515a78ae054a082454d09f55f02a7280b83627bf7951974eab",
+        "presets/atrinik.toml": "464019067911c682f8164befbade81f66f0a32eb8a0b012eef5c304de8867961",
+        "presets/lpc.toml": "2e4ba1b9a315c029c566dfaeea93ac0cbcedbbb6b6ca72263a4b9ebfa7b65670"
+      }
+    },
+    "blender": {
+      "version": "5.2.6",
+      "build_hash": "7ff2de0bb2c1",
+      "archive_sha256": "cb46b4a3f2cb033e4a1813d024ca5b184bd8738194e5aca8e6d313cd8a4cde4e",
+      "used for": "its Python, numpy and OpenImageIO"
+    }
+  },
+  "outputs": {
+    "brown-stone-half-relief.png": "f302edd96a1ac50d30b62ae37d6bf61ebd5237d5db522610b68810daff41c011",
+    "brown-stone-half.png": "62f36eb5ad1cb86b4b8d47b26e1675278b5a16cf00a55c6210efadc8603e7ed1",
+    "brown-stone-relief.png": "dcc50f92d959c7c51edc4c3eb91169d5166718d679f6d3ade202d0c32d1286df",
+    "brown-stone.json": "6a54f5bbdba56bfca1c8893961b40c3b81c210c4f203b901f727f48b458e1adb",
+    "brown-stone.png": "9acae541323db93ecaf02997d83f246b23cecb7ddf750b7a5b6d4984ef486ec7",
+    "clay-half-relief.png": "7d2e6d0f6abc8cf4f4aa81f227d1b08bef31b6b2a90d2a0bd959a7e02c24c907",
+    "clay-half.png": "46670a5f9e20ec3ddae898767e46fe1b7efd56a6acef8d56db49f91a12253319",
+    "clay-relief.png": "426fe82d8b8cab029e1faf433ff3e65b423e20d2c5fc7644b07a6da5316de894",
+    "clay-worn-half-relief.png": "7d2e6d0f6abc8cf4f4aa81f227d1b08bef31b6b2a90d2a0bd959a7e02c24c907",
+    "clay-worn-half.png": "bb8d272bfba4d89976241a978eb5b58deedc1b20469b73e9ed20f08761ec17b4",
+    "clay-worn-relief.png": "426fe82d8b8cab029e1faf433ff3e65b423e20d2c5fc7644b07a6da5316de894",
+    "clay-worn.json": "3420b38f8dcdacbb59101bc6bd96b1821f898b32efe42a29dd210645afeda36a",
+    "clay-worn.png": "6b85e1d562cb8e290e831e48424bd0bbe2a050ddb9511062879d0c436f0f48f4",
+    "clay.json": "75824391bd92e6c7ffffbb3acd68ee2b039700acd301fd6af16c4d98b67fb28d",
+    "clay.png": "e9c6124fd937438be040bcdb4c9291ea631684b7e778bc62468168a91ae990d0",
+    "coping-half-relief.png": "b7355d40ab28e6480a09ae4fdb9e69b29ad9bb9bdf08686f3b290af87657b175",
+    "coping-half.png": "e00bff93882602b2d800f66b74c6f852e9b5735a15534b93da271d516696ff26",
+    "coping-relief.png": "3d60d1cabc12338eb99ec4ee416832c42bfba107aa3817edabc74aea170a96cb",
+    "coping.json": "1b2000a2964743649f1661e666212ccd2df10882cf1d49d0b96766e53f34155a",
+    "coping.png": "a0c7f6312180cbb5c4e863d15638fd39abf6f1f70af9fe0f8c4b02889c2901da",
+    "credits.md": "eab954bd5fc851a150ab5f31169721cb417d3c9410ef65a78707263afe74024a",
+    "cut-stone-half-relief.png": "58fe7a3b7f48e7da6a9379331652e649b3abee2f4470e5f0086cbf7c20f0e8c4",
+    "cut-stone-half.png": "c23f91c3565735c842cf66fb723105aabdeb4b8635fb49eb49259cc45c1130b0",
+    "cut-stone-relief.png": "1cf316d7579da66e9d5743058b3802a5ce29fd41ec99b527946739a78edac72e",
+    "cut-stone.json": "1d3abe1403892bea4b47f69e39dce4e82ce66217ecf5694a4c1b402962d5cb84",
+    "cut-stone.png": "dcc65fd29b5e47892ab759f7acba343d9aa17f79cb957669096bc3cb3d58d487",
+    "grey-blocks-half-relief.png": "8a1085b7c12d3358dfad2d1849709cdd9f9570059a2249026eb49bbd95cfd8ec",
+    "grey-blocks-half.png": "7106f6c149772e0a2db5d7d04077647bde29ff396edc884ca21b3754044cdfd8",
+    "grey-blocks-relief.png": "3cdf32e9b17adf1a0796267cd6e939a3deb3c43072e7e251465ba42a844c6c8d",
+    "grey-blocks.json": "6ec5a7282aa0beb21a129803fab0f81b14e807f4fc0aa41d0df9516f39613cd7",
+    "grey-blocks.png": "4d3a0e1297531b57bf1045a2e60c884748007a3b4448f1c89ec7459297356b14",
+    "marble-half-relief.png": "28dc1996f3446e49b18c6818dccd417ea4b6c69dd80c7e23f391f7864101f4ba",
+    "marble-half.png": "82173c4bc219675778ab26464b2c1cb28ab174bfdf798990e6dfedd8d7c7661c",
+    "marble-relief.png": "b591a78423b4ef390a3a0d7444a73ab631c776f13bb345cdcdc147040b4d32c4",
+    "marble.json": "acb8bb16a2e43f05968a410148cee3fda9a58fe3d89c914dd22dc351ddddad27",
+    "marble.png": "9e7dc5d62d274946bfdbcfc9f18b50c324e456beb697c3721326ee40b63db609",
+    "planks-half-relief.png": "176f4c172021fb26de64efa05baeddf2f9837ab13e393fe0c414ff7631e7f340",
+    "planks-half.png": "edd0d0a29e9e56e87ddeafdddc1282bce2a2e98ee6481e27c294766dfecebf4b",
+    "planks-relief.png": "49881bb7b0a180e8a59e5e70f3cb46e5990a9f884704be75181c61e6d89b1a46",
+    "planks.json": "12d14871668bf504a279293e6ea5055a00f8e929a0247146744233807a9484f2",
+    "planks.png": "87532ad7ad0757430c2d9bfc900b4a220496c3e212ea8ddcc4ce4c0f87dd0edd",
+    "rock-half-relief.png": "445801b0b903fd4e9ef77c89f8e8f1656f018ef7c933a0b277f285570041167c",
+    "rock-half.png": "e2b92a60440a098df00e21657c20af068bd76c9eef8dbb22ac8610c7e1741e48",
+    "rock-relief.png": "afa7d08b29a2972f01be3cd823b7e464d1396cffd3c9c65b942afbe3b4809eae",
+    "rock.json": "13c177848a82993d2fd4df6c33bf683f4ecbe71b4ed98e33b60e543af6a04811",
+    "rock.png": "2af330c288506454ea10a1bdfa9cc9763f62c1153ffbd09d41546996a549d7be",
+    "rough-blocks-half-relief.png": "dea07b992dd56e7e629c11b90ea3a79d2c859467b83d71990486403981a76184",
+    "rough-blocks-half.png": "90bd2727f552c8bc6c0dd28e706a3ff513c943209e1acd65738d3050724dfd7b",
+    "rough-blocks-relief.png": "803792c5319b871e10db33f71fc96805fd65ed3fa0923382e6b4a65a351d2abe",
+    "rough-blocks.json": "2ed4ce1234a88730c89def4a110b31e32480169c28682a103fc33f431c72dc89",
+    "rough-blocks.png": "7adb7758cb3d9b52793e0b2d1645de12d81b78c044c2d84a9cc9ad290041bddf",
+    "shingle-half-relief.png": "3cc364665295332c924cdd3638f5f39f85d0f70baa8b79d50b5b70c6e29c0922",
+    "shingle-half.png": "0b9082e118266b8ca0be4d231caf7bf782c525644d69da3a201f5be60a2af1d9",
+    "shingle-relief.png": "b01599a2547622f56c1dacbfbe1f78cf921f17ff7bbc9ea8568bfaf92398c03f",
+    "shingle.json": "29808c24c8c692911920ea1056be9d155b77469d0252d5aae8eabd3eec9b79fc",
+    "shingle.png": "f4bc3cc4cdb5813864e36d05f967a7a588ffd9817da27b10fc960884792939f9",
+    "slate-half-relief.png": "ed985f106871e0272a597e99b011d95d1c283029b9e12df949fbdcc2cc657cd6",
+    "slate-half.png": "cdc88d19c14be7cabeb4c7c87ab7cd8d2b6f65094cd2173ccbf1be9e4cf0861e",
+    "slate-relief.png": "07cde88bb182af1716755873ea0b8ff44de9fa3f6a96a1152d0d1011e1ae332a",
+    "slate.json": "b72f71d0165dde2bacdf60924895411d27920f1c9a5b061c5dccd96685f64c68",
+    "slate.png": "422e1e16dbcb5c6fb62b6710b6965fcffa50a1cd81c9b3ac9ac1fec066abb902",
+    "thatch-half-relief.png": "44b89a12c1c24a95a0ddccac9017610f1f5b66b32a4d0a638aa6462675498725",
+    "thatch-half.png": "3cd2bf98d547e8447bb57c81fe253f7f8ce5cde04036052a50e9fa9a05e71212",
+    "thatch-relief.png": "3c143cd3cec37840a63640318e1b1d3aa88e939480021f3d20fb4ccf58ce7d61",
+    "thatch.json": "7848f197952a79bec595fb873b7e97d4052b420533a657cbc5ba127f20fbba5b",
+    "thatch.png": "2cb8f52261b9595f805944b39f39671d3a0e88deb0995206b7ffd54d4acc9251"
+  }
+}

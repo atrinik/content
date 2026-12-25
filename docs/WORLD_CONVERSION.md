@@ -21,8 +21,8 @@ counts, everything to check by hand, and every setting that was left out. It the
 it with the authored files: every object with its fields and elevation, every
 definition, map setting, zone and map position, and where every portal leads. For
 the fields it turns the new names and units back into Classic's. For the talks it has
-the same conversations in Classic's own scripts and in the definitions, and buys everything
-once. Any difference is
+the same conversations in Classic's own scripts and in the definitions, and buys what
+merchants, smiths and temples offer. Any difference is
 an error.
 
 With `--tilewright PATH`, the Tilewright tool also checks the world and compiles it

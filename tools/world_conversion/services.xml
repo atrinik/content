@@ -352,87 +352,88 @@
     </interface>
     <interface state="Guard.Guard">
         <dialog name="hello">
-            <and>
-                <check uses_bow="1"/>
-                <choice>
-                    <message>Stay out of trouble and you won't get hurt.</message>
-                    <message>Move along.</message>
-                    <message>Keep moving.</message>
-                    <message>Watch yourself. We don't want any trouble here.</message>
-                    <message>Watch yourself, stranger.</message>
-                    <message>I have my eye on you.</message>
-                    <message>I would not cause any fuss if I were you.</message>
-                    <message>We're watching you.</message>
-                    <message>You seem to be new around here. Make sure you do not cross the law.</message>
-                    <message>Start any trouble and you'll have to deal with me.</message>
-                    <message>I'm the law around here and don't you forget it.</message>
-                    <message>Cross me and you might get more than you bargained for.</message>
-                    <message>Welcome. We do not tolerate law breakers here.</message>
-                    <message>I'm not going to cross you, unless you give me a reason to.</message>
-                    <message>It would not be wise at all for you to anger me.</message>
-                    <message>You're welcome here, as long as you keep to the law.</message>
-                    <message>Not now, my shift is almost over.</message>
-                    <message>You should respect the law, for I am the law here.</message>
-                    <message>We welcome strangers, but law breakers will not be taken kindly.</message>
-                    <message>I hope you're not here to cause any sort of trouble.</message>
-                    <message>If you're here to cause trouble, things might get particularly unpleasant for you.</message>
-                    <message>What is it, stranger? We do not want any trouble here, so move along.</message>
-                    <message>There is something suspicious about you. I'll be watching you.</message>
-                    <message>You better not be up to anything unlawful.</message>
-                    <message>Have you come here to cause trouble? If so, you came to the wrong place.</message>
-                    <message>I haven't seen you before, so I'll make a deal with you. Stay out of trouble and I won't have a reason to hurt you.</message>
-                    <message>You look like a shady character. Make one wrong move and you will wish you had never came here.</message>
-                    <message>You have my ear, citizen.</message>
-                    <message>Speak.</message>
-                    <message>What is it, citizen?</message>
-                    <message>Is there a problem?</message>
-                    <message>Yes, citizen? What is it?</message>
-                    <message>Disrespect the law, and you disrespect me.</message>
-                    <message>I used to be an adventurer like you... but then I took a sword to the gut.</message>
-                    <message>Envious of my bow, aren't you? I know, it is of quite high quality. Guards get the best stuff.</message>
-                    <message>Please don't disturb me, I have to keep a lookout!</message>
-                    <message>What was that over there?! ... Just a wild rabbit. Again.</message>
-                    <message>Movement spotted! Oh. That's you. Hi. Can you please not do that again, I'm quite jumpy today...</message>
-                </choice>
-            </and>
-            <and>
-                <choice>
-                    <message>Stay out of trouble and you won't get hurt.</message>
-                    <message>Move along.</message>
-                    <message>Keep moving.</message>
-                    <message>Watch yourself. We don't want any trouble here.</message>
-                    <message>Watch yourself, stranger.</message>
-                    <message>I have my eye on you.</message>
-                    <message>I would not cause any fuss if I were you.</message>
-                    <message>We're watching you.</message>
-                    <message>You seem to be new around here. Make sure you do not cross the law.</message>
-                    <message>Start any trouble and you'll have to deal with me.</message>
-                    <message>I'm the law around here and don't you forget it.</message>
-                    <message>Cross me and you might get more than you bargained for.</message>
-                    <message>Welcome. We do not tolerate law breakers here.</message>
-                    <message>I'm not going to cross you, unless you give me a reason to.</message>
-                    <message>It would not be wise at all for you to anger me.</message>
-                    <message>You're welcome here, as long as you keep to the law.</message>
-                    <message>Not now, my shift is almost over.</message>
-                    <message>You should respect the law, for I am the law here.</message>
-                    <message>We welcome strangers, but law breakers will not be taken kindly.</message>
-                    <message>I hope you're not here to cause any sort of trouble.</message>
-                    <message>If you're here to cause trouble, things might get particularly unpleasant for you.</message>
-                    <message>What is it, stranger? We do not want any trouble here, so move along.</message>
-                    <message>There is something suspicious about you. I'll be watching you.</message>
-                    <message>You better not be up to anything unlawful.</message>
-                    <message>Have you come here to cause trouble? If so, you came to the wrong place.</message>
-                    <message>I haven't seen you before, so I'll make a deal with you. Stay out of trouble and I won't have a reason to hurt you.</message>
-                    <message>You look like a shady character. Make one wrong move and you will wish you had never came here.</message>
-                    <message>You have my ear, citizen.</message>
-                    <message>Speak.</message>
-                    <message>What is it, citizen?</message>
-                    <message>Is there a problem?</message>
-                    <message>Yes, citizen? What is it?</message>
-                    <message>Disrespect the law, and you disrespect me.</message>
-                    <message>I used to be an adventurer like you... but then I took a sword to the gut.</message>
-                </choice>
-            </and>
+            <and><check uses_bow="1"/><inherit name="::greeting_with_bow"/></and>
+            <and><inherit name="::greeting"/></and>
+        </dialog>
+        <dialog name="::greeting_with_bow">
+            <choice>
+                <message>Stay out of trouble and you won't get hurt.</message>
+                <message>Move along.</message>
+                <message>Keep moving.</message>
+                <message>Watch yourself. We don't want any trouble here.</message>
+                <message>Watch yourself, stranger.</message>
+                <message>I have my eye on you.</message>
+                <message>I would not cause any fuss if I were you.</message>
+                <message>We're watching you.</message>
+                <message>You seem to be new around here. Make sure you do not cross the law.</message>
+                <message>Start any trouble and you'll have to deal with me.</message>
+                <message>I'm the law around here and don't you forget it.</message>
+                <message>Cross me and you might get more than you bargained for.</message>
+                <message>Welcome. We do not tolerate law breakers here.</message>
+                <message>I'm not going to cross you, unless you give me a reason to.</message>
+                <message>It would not be wise at all for you to anger me.</message>
+                <message>You're welcome here, as long as you keep to the law.</message>
+                <message>Not now, my shift is almost over.</message>
+                <message>You should respect the law, for I am the law here.</message>
+                <message>We welcome strangers, but law breakers will not be taken kindly.</message>
+                <message>I hope you're not here to cause any sort of trouble.</message>
+                <message>If you're here to cause trouble, things might get particularly unpleasant for you.</message>
+                <message>What is it, stranger? We do not want any trouble here, so move along.</message>
+                <message>There is something suspicious about you. I'll be watching you.</message>
+                <message>You better not be up to anything unlawful.</message>
+                <message>Have you come here to cause trouble? If so, you came to the wrong place.</message>
+                <message>I haven't seen you before, so I'll make a deal with you. Stay out of trouble and I won't have a reason to hurt you.</message>
+                <message>You look like a shady character. Make one wrong move and you will wish you had never came here.</message>
+                <message>You have my ear, citizen.</message>
+                <message>Speak.</message>
+                <message>What is it, citizen?</message>
+                <message>Is there a problem?</message>
+                <message>Yes, citizen? What is it?</message>
+                <message>Disrespect the law, and you disrespect me.</message>
+                <message>I used to be an adventurer like you... but then I took a sword to the gut.</message>
+                <message>Envious of my bow, aren't you? I know, it is of quite high quality. Guards get the best stuff.</message>
+                <message>Please don't disturb me, I have to keep a lookout!</message>
+                <message>What was that over there?! ... Just a wild rabbit. Again.</message>
+                <message>Movement spotted! Oh. That's you. Hi. Can you please not do that again, I'm quite jumpy today...</message>
+            </choice>
+        </dialog>
+        <dialog name="::greeting">
+            <choice>
+                <message>Stay out of trouble and you won't get hurt.</message>
+                <message>Move along.</message>
+                <message>Keep moving.</message>
+                <message>Watch yourself. We don't want any trouble here.</message>
+                <message>Watch yourself, stranger.</message>
+                <message>I have my eye on you.</message>
+                <message>I would not cause any fuss if I were you.</message>
+                <message>We're watching you.</message>
+                <message>You seem to be new around here. Make sure you do not cross the law.</message>
+                <message>Start any trouble and you'll have to deal with me.</message>
+                <message>I'm the law around here and don't you forget it.</message>
+                <message>Cross me and you might get more than you bargained for.</message>
+                <message>Welcome. We do not tolerate law breakers here.</message>
+                <message>I'm not going to cross you, unless you give me a reason to.</message>
+                <message>It would not be wise at all for you to anger me.</message>
+                <message>You're welcome here, as long as you keep to the law.</message>
+                <message>Not now, my shift is almost over.</message>
+                <message>You should respect the law, for I am the law here.</message>
+                <message>We welcome strangers, but law breakers will not be taken kindly.</message>
+                <message>I hope you're not here to cause any sort of trouble.</message>
+                <message>If you're here to cause trouble, things might get particularly unpleasant for you.</message>
+                <message>What is it, stranger? We do not want any trouble here, so move along.</message>
+                <message>There is something suspicious about you. I'll be watching you.</message>
+                <message>You better not be up to anything unlawful.</message>
+                <message>Have you come here to cause trouble? If so, you came to the wrong place.</message>
+                <message>I haven't seen you before, so I'll make a deal with you. Stay out of trouble and I won't have a reason to hurt you.</message>
+                <message>You look like a shady character. Make one wrong move and you will wish you had never came here.</message>
+                <message>You have my ear, citizen.</message>
+                <message>Speak.</message>
+                <message>What is it, citizen?</message>
+                <message>Is there a problem?</message>
+                <message>Yes, citizen? What is it?</message>
+                <message>Disrespect the law, and you disrespect me.</message>
+                <message>I used to be an adventurer like you... but then I took a sword to the gut.</message>
+            </choice>
         </dialog>
     </interface>
 </interfaces>

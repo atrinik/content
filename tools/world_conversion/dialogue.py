@@ -1120,6 +1120,8 @@ class _Steps:
                         {**({"if": way} if way else {}), "steps": inside}
                     )
             elif node.tag not in ("check", "ncheck", "or"):
+                if nested and node.tag == "choice":
+                    raise self.talk._refuse(node, "a random text in a case, not in its own topic")
                 if nested and node.tag == "inherit":
                     name = (node.get("name") or "").replace(" ", "_")
                     if not name.startswith("::"):
@@ -1466,7 +1468,6 @@ def schemas() -> dict[str, dict[str, Any]]:
     service = words(WAITING.values())
     step = {
         "say": text,
-        "say_one_of": several(text),
         "tell": text,
         "color": text,
         "show": reference("proto"),
@@ -1500,7 +1501,14 @@ def schemas() -> dict[str, dict[str, Any]]:
         "said_when": words(dict.fromkeys(SAID_WHEN.values())),
         "offer": text,
         "is_incomplete": flag,
-        "steps": needed(several(record({**step, "choose": several(record(case))}))),
+        # A schema may be 8 deep at most, so a case has no `say_one_of` of its own.
+        "steps": needed(
+            several(
+                record(
+                    {**step, "say_one_of": several(text), "choose": several(record(case))}
+                )
+            )
+        ),
     }
     opening = {"if": conditions, "talk": text, "service": service}
     part = {

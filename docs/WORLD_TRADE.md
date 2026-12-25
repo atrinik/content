@@ -70,8 +70,9 @@ level; the price here already contains that.
 
 ## Prices
 
-An item costs what it is worth, and a character who buys pays a part of that, rounded down,
-but at least 1 copper if the item has any value. The value is `price` of the item, and:
+An item costs what it is worth, and a character who buys pays a part of that. The protocol
+says how parts of a coin count: prices go out in thousandths of a copper coin, and only the
+sum is rounded down. (Classic gives at least 1 copper for anything with a value.) The value is `price` of the item, and:
 
 - a rod, potion or scroll: once more for each of its levels;
 - a wand: once more for each level and charge;
@@ -101,19 +102,21 @@ spell.
 
 | `said_when` | Say it when |
 |---|---|
-| `bought`, `sold` | It worked. Not after free food |
+| `bought`, `sold` | It worked |
 | `too_little_money`, `too_heavy` | It did not, for this reason |
 | `sold_out` | The offer is gone. The only words that Classic has but never says |
 | `not_needed` | The player knows the spell, or has eaten enough |
 
 A topic with an `offer` as well is for this one alone and comes first. Look for these topics
 in the talk that the player would get now, by the openings, as with an answer. With no such
-topic, nothing is said. The condition `has_offers` holds if the window would show this
+topic, the character says nothing and only the window tells why: a smith who also keeps a
+shop has no words for goods that are too heavy. The condition `has_offers` holds if the window would show this
 player anything to buy or to give: something without a limit, or with some left.
 
 `tools/world_conversion/services.xml` holds the words that Classic's Python says for
 merchants, taverns, smiths, temples and guards, in the form of the interface files. Talks
-build on them as before.
+build on them as before. Ordinary guards do not have theirs yet: they get them from a script
+of their own, which also shouts in a fight.
 
 ## Walk-in shops
 
@@ -158,7 +161,8 @@ things of Classic that have no place here, with the reason:
 | `a shop that is not in the list` | Goods or shop floors on a map that `trade.json` does not name. They stay in the world as they are |
 | `costs less than another pays for it` | A way to make money out of nothing |
 | `waits for step 4: a service with a program of its own` | Banks, the post, auctions, houses and apartments, and posters. They keep the script in `event.script` |
-| `broken: ...` | A merchant without goods, a trade that no talk opens, and the like |
+| `waits for the scripts: a character with words in Python` | Ordinary guards. Their words are ready in `services.xml` |
+| `broken: ...` | A merchant without goods, a trade that no talk opens, words for goods that are not there, and the like |
 
 Guards who stop a player for a bounty, and those who end it, are in `talks` of the report.
 
@@ -167,5 +171,7 @@ Guards who stop a player for a bounty, and those who end it, are in `talks` of t
 After every conversion, `compare.py` works out each trade a second time from Classic's
 files, with code of its own: which goods lie in which room or event, their price, number,
 treasure lists and services. It also makes sure that nothing else is gone from the maps.
-Then `play.py` buys every offer once in Classic's own scripts: with enough money, without
-any, and as somebody who cannot carry more. The price and every word must be the same here.
+Then `play.py` buys what a character offers once in Classic's own scripts: with enough
+money, without any, and as somebody who cannot carry more. The price, every word and what a
+service does must be the same here. Goods from the floor of a shop have no script, so only
+`compare.py` looks at them.

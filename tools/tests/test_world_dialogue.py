@@ -555,6 +555,16 @@ class WorldDialogueTests(SmallWorld):
             ),
             (interface(dialog("hello", '<inherit name="::gone"/>')), "no topic ::gone"),
             (interface(dialog("hello", "<inherit/>")), "contains itself"),
+            (
+                interface(
+                    dialog(
+                        "hello",
+                        '<and><check gender="male"/>'
+                        "<choice><message>A</message><message>B</message></choice></and>",
+                    )
+                ),
+                "a random text in a case",
+            ),
             (interface('<dialog name="a" regex="a.*"/>'), "unclear words"),
             (
                 interface(

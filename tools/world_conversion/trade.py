@@ -25,6 +25,7 @@ from .source import ClassicMap, Source, Thing, Values
 
 TABLE = Path(__file__).with_name("trade.json")
 EVENT, SHOP_FLOOR, SAY = 118, 68, 6
+PLAIN_FLOOR = "shop_floor_normal"  # The definition of a shop floor without the shop.
 CHARACTERS = (80, 83)
 SHOP_MAT = "shop_mat"
 # What makes a floor a shop. `no_magic` stays: as before, nobody casts spells there.
@@ -35,6 +36,7 @@ NO_LIST = (None, "none", "empty")
 MERCHANT = "/python/generic/merchant.py"
 OWN_WORDS = re.compile(r"@match \^hello\$\n(.+)", re.S)
 WAND, SPELL_BOOK = 109, 85
+UNKNOWN_IS_CHEAPER = (5, 59, 60, 116, 117)  # Potions, pearls, gems, jewels and nuggets.
 SPELL_TOOLS = (WAND, 3, 5, 111, SPELL_BOOK)  # Also rods, potions and scrolls.
 SHOPS = "/interfaces/shops/"
 
@@ -46,6 +48,8 @@ INSIDE_GOODS = "broken: goods inside other goods, which nobody can buy"
 NOTHING = "broken: a merchant without goods"
 NEVER = "broken: a trade that no talk opens"
 WAITS = "waits for step 4: a service with a program of its own"
+WAITS_FOR_SCRIPTS = "waits for the scripts: a character with words in Python"
+NO_SUCH_OFFER = "broken: words for an offer that is not there"
 TOO_CHEAP = "costs less than another pays for it"
 
 
@@ -66,7 +70,11 @@ class Table:
         self.shopkeepers_buy: Mapping[str, Any] = table["shopkeepers_buy"]
         self.bartenders_buy: Mapping[str, Any] = table["bartenders_buy"]
         self.services: Mapping[str, list[Mapping[str, Any]]] = table["services"]
-        self.waits: Mapping[str, str] = table["waits"]
+        self.waits: Mapping[str, tuple[str, str]] = {
+            script: (kind, what)
+            for kind, name in ((WAITS, "waits"), (WAITS_FOR_SCRIPTS, "waits_for_scripts"))
+            for script, what in table[name].items()
+        }
         self.left_out: Mapping[str, str] = table["left_out"]
 
 
@@ -148,6 +156,11 @@ class Shops:
         for path, item in source.maps.items():
             for thing in item.things:
                 self._list_waiting(place_of(path, thing), thing)
+        for name, prototype in source.prototypes.items():
+            # Some events are definitions of their own, which treasure lists give.
+            thing = Thing(name, (), None, ())
+            holder = Thing(name, (), None, (thing, *prototype.children))
+            self._list_waiting(f"in {name}", holder)
         for place in (self._mats.keys() | self.keepers.keys()) - self._found:
             raise ConversionError(f"{TABLE.name}: nothing fits on {place}")
         for shop, stock in self.stock.items():
@@ -164,9 +177,10 @@ class Shops:
     def _list_waiting(self, place: str, thing: Thing) -> None:
         for child in thing.children:
             if self.values.integer(child, "type") == EVENT:
-                what = self.known.waits.get(self.values.get(child, "race") or "")
-                if what:
-                    self._find(WAITS, place, self.values.get(thing, "name") or "", what)
+                found = self.known.waits.get(self.values.get(child, "race") or "")
+                if found:
+                    kind, what = found
+                    self._find(kind, place, self.values.get(thing, "name") or "", what)
             self._list_waiting(place, child)
 
     def _find(self, kind: str, place: str, who: str, reason: str) -> None:
@@ -222,10 +236,24 @@ class Shops:
                     bool(number(thing, "cursed")),
                 )
                 self.stock[shop].rolls[roll] += 1
-            return without(thing, FLOOR_FIELDS)
+            return self._plain_floor(place, without(thing, FLOOR_FIELDS))
         elif place in self.keepers:
             return self._keeper(place, thing) or thing
         return thing
+
+    def _plain_floor(self, place: str, thing: Thing) -> Thing:
+        """Use another definition if that of a floor makes it a shop."""
+
+        if self.values.integer(thing, "type") != SHOP_FLOOR:
+            return thing
+        plain = thing._replace(name=PLAIN_FLOOR)
+        if self.values.integer(thing, "no_magic") and not thing.get("no_magic"):
+            plain = plain._replace(fields=(*thing.fields, ("no_magic", "1")))
+        before, after = (self.values.fields(floor) for floor in (thing, plain))
+        for name in (before.keys() | after.keys()) - set(FLOOR_FIELDS):
+            if before.get(name) != after.get(name):
+                raise ConversionError(f"{place}: {PLAIN_FLOOR} has another {name}")
+        return plain
 
     def _keeper(self, place: str, thing: Thing) -> Optional[Thing]:
         """Give a shop to a character, who may have to learn to speak for it."""
@@ -358,6 +386,7 @@ class Trades:
         kinds = self.talks.bases_of(trader.speaker)
         if "event_option" in repr(self.talks.definitions[trader.speaker]):
             raise ConversionError(f"{trader.id}: a talk needs the list of spells")
+        self._all_is_used(trader, kinds)
         offers: dict[str, dict[str, Any]] = {}
         rolls: dict[str, dict[str, Any]] = {}
 
@@ -410,6 +439,9 @@ class Trades:
                 {"item": thing.name.lower(), "price": self._price(trader, thing)}
                 for thing in trader.event.children
             ]
+        for topic in self.talks.definitions[trader.speaker]["topics"]:
+            if "offer" in topic and topic["offer"] not in offers:
+                self._find(NO_SUCH_OFFER, trader, f"{topic['id']} in {trader.speaker}")
         if not result:
             self._find(NOTHING, trader, "the talk says that everything is sold out")
         topics = self.talks.definitions[trader.speaker]["topics"]
@@ -419,11 +451,28 @@ class Trades:
             self._find(NEVER, trader, f"no topic of {trader.speaker} opens it")
         return result
 
-    def _price(self, trader: Trader, thing: Thing) -> int:
-        if thing.get("value") and not (
-            self.values.integer(thing, "identified")
-            or self.values.integer(trader.event, "stock")
+    def _all_is_used(self, trader: Trader, kinds: Iterable[str]) -> None:
+        """Refuse what an event has for a trade, if its script does not look at that."""
+
+        event, trades_goods = trader.event, {"Merchant.Seller", "Merchant.Buyer"} & set(kinds)
+        for what, is_there, is_used in (
+            ("goods", event.children, trades_goods),
+            ("a stock", event.get("stock"), "Merchant.Seller" in kinds),
+            ("a message", self.values.message(event), "Merchant.Seller" in kinds),
+            ("an option", event.get("slaying"), "Merchant.SpellSeller" in kinds),
         ):
+            if is_there and not is_used:
+                raise ConversionError(f"{trader.place}: {trader.speaker} has no use for {what}")
+        for name, count in Counter(child.name.lower() for child in event.children).items():
+            if count > 1:
+                raise ConversionError(f"{trader.place}: {name} is there twice")
+
+    def _price(self, trader: Trader, thing: Thing) -> int:
+        is_known = self.values.integer(thing, "identified") or self.values.integer(
+            trader.event, "stock"
+        )
+        is_cheaper = self.values.integer(thing, "type") in UNKNOWN_IS_CHEAPER
+        if not is_known and (thing.get("value") or is_cheaper):
             raise ConversionError(f"{trader.place}: Classic ignores the price of {thing.name}")
         return worth(self.values, thing)
 
@@ -449,6 +498,8 @@ class Trades:
                 if number or more != -1:
                     raise ConversionError(f"{trader.place}: unclear stock {message}")
                 made.append((one, count, more))
+            elif more < 1:
+                raise ConversionError(f"{trader.place}: unclear stock {message}")
             else:
                 number = {"stock_least": count + 1, "stock_most": count + more}
         if message and not is_limited:

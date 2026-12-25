@@ -896,11 +896,34 @@ def _taken_apart(original: Source, source: Source, dialogues, values: Values) ->
     keepers = {shop["keeper"] for shop in known}
     marks = {"type", "auto_apply", "randomitems", "cursed", "damned", "exp"}
 
+    def keeps_all(thing: Thing, kept: Thing) -> bool:
+        """Whether a keeper only learned to speak, with an event as the last thing inside."""
+
+        if kept == thing:
+            return True
+        if kept[:2] != thing[:2]:
+            return False
+        if values.integer(thing, "type") in (80, 83):
+            *others, event = kept.children or (None,)
+            has_event = event is not None and values.integer(event, "type") == EVENT_TYPE
+            has_words = kept.message in (thing.message, None)
+            return has_event and has_words and tuple(others) == thing.children
+        same = len(kept.children) == len(thing.children) and kept.message == thing.message
+        return same and all(map(keeps_all, thing.children, kept.children))
+
     def good(place: str, thing: Thing, kept: Thing) -> bool:
         if is_inside and values.integer(thing, "type") == SHOP_FLOOR:
             rest = tuple(field for field in thing.fields if field[0] not in marks)
-            return kept == thing._replace(fields=rest)
-        return place in keepers and kept.name == thing.name and kept.fields == thing.fields
+            rest = thing._replace(fields=rest)
+            if values.integer(rest, "type") != SHOP_FLOOR:
+                return kept == rest
+            # Its definition was a shop. The other one may differ in nothing else.
+            before, after = (dict(values.fields(floor)) for floor in (rest, kept))
+            for name in marks:
+                before.pop(name, None)
+                after.pop(name, None)
+            return before == after and values.integer(kept, "type") == 71
+        return place in keepers and keeps_all(thing, kept)
 
     for path, item in original.maps.items():
         rest = iter(source.maps[path].things)

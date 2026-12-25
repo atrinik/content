@@ -17,6 +17,11 @@ layer 1
 is_floor 1
 type 68
 end
+Object shop_floor_normal
+layer 1
+is_floor 1
+type 71
+end
 Object shop_mat
 layer 3
 type 66
@@ -132,7 +137,7 @@ class WorldTradeTests(SmallWorld):
             thing("shop_floor", 2, 0, **(floor or lots)),
             thing("shop_floor", 3, 0, **(floor or lots)),
             thing("grass", 2, 1, type=68, no_magic=1),
-            thing("shop_floor", 3, 1),
+            thing("shop_floor", 3, 1, auto_apply=1, randomitems="empty"),
             thing("shop_mat", 1, 0),
             thing("shop_mat", 2, 0),
             thing("quest_box", 0, 0, keeper),
@@ -190,6 +195,10 @@ class WorldTradeTests(SmallWorld):
             self.assertNotIn(gone, text)
         self.assertIn('"dialogue": "shops.isle", "trade": "old_mel"', text)
         self.assertIn('{"at": [2, 1], "proto": "grass", "fields": {"forbids_magic": true}}', text)
+        everything = json.dumps(chunk)
+        self.assertIn('"shop_floor_normal"', everything)
+        self.assertNotIn('"shop_floor"', everything)
+        self.assertNotIn('"shop"', text)
         kinds = [(finding.kind, finding.who) for finding in self.world.trade_findings]
         self.assertEqual(kinds, [(trade.NO_WAY_IN, "isle")])
 
@@ -287,6 +296,55 @@ class WorldTradeTests(SmallWorld):
         self.assertEqual(self.trade()["buys"], {"groups": ["food"], "percent": 20})
         self.merchant(thing("bread"), attributes='inherit="Merchant.Buyer"')
         self.assertEqual(self.trade(), {"buys_items": [{"item": "bread", "price": 6}]})
+
+    def test_what_a_script_does_not_look_at_is_refused(self):
+        torch, smith = thing("torch", nrof=2), 'inherit="Smith.Smith"'
+        for goods, fields, reason in (
+            ((torch,), {"attributes": smith}, "no use for goods"),
+            ((), {"attributes": smith, "stock": 1}, "no use for a stock"),
+            ((), {"slaying": "light"}, "no use for an option"),
+            ((torch, torch), {"stock": 1}, "torch is there twice"),
+            ((message("[[null, 5, 0]]"), torch), {"stock": 1}, "unclear stock"),
+            ((thing("draught"),), {}, "ignores the price of draught"),
+        ):
+            with self.subTest(reason), self.assertRaisesRegex(ConversionError, reason):
+                self.merchant(*goods, **fields)
+
+    def test_words_for_goods_that_are_not_there(self):
+        self.merchant(thing("torch"), body=(dialog("::bought_troch", "<message>A!</message>"),))
+        found = [f.reason for f in self.world.trade_findings if f.kind == trade.NO_SUCH_OFFER]
+        self.assertEqual(found, ["bought troch in isle.mel"])
+
+    def test_the_comparison_notices_another_service(self):
+        def change(name, key, value):
+            def changed(fields):
+                (offer,) = (one for one in fields["offers"] if one["id"] == name)
+                offer["service"][key] = value
+
+            return changed
+
+        self.merchant(attributes='inherit="Temple.TempleElathiel"')
+        for name, key, value in (
+            ("remove_curse", "spell", "spell_cure_poison"),
+            ("remove_curse", "kind", "cure_poison"),
+            ("food", "feeds_up_to", 5),
+        ):
+            with self.subTest(key):
+                self.broken("defs/trade/old_mel.jsonc", change(name, key, value), "Classic does")
+        self.merchant(attributes='inherit="Smith.Smith"')
+        self.broken("defs/trade/old_mel.jsonc", change("identify_all", "items", "one"), "Classic")
+
+    def test_a_keeper_loses_nothing(self):
+        self.shop()
+        keep = trade.Shops._keeper
+
+        def careless(shops, place, thing):
+            kept = keep(shops, place, thing)
+            return kept and kept._replace(children=())
+
+        with mock.patch.object(trade.Shops, "_keeper", careless):
+            with self.assertRaises(ConversionError):
+                self.compare()
 
     def test_a_profit_is_reported(self):
         cheap = thing("bread", value=1, identified=1)

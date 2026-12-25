@@ -225,6 +225,9 @@
     "/python/auctions/clerk.py": "a clerk of the auction",
     "/python/auctions/mevent.py": "the shelves of the auction"
   },
+  "waits_for_scripts": {
+    "/python/generic/guard.py": "a guard greets, with words that `services.xml` already has, and shouts in a fight"
+  },
   "left_out": {
     "how many of something, and whether one is sure": "the trade window asks this",
     "you pay, you receive": "the trade window shows it",

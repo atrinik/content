@@ -201,8 +201,8 @@ class _Npc(_Object):
     def Cast(self, spell, _):
         self._events.append(("cast", spell.lower()))
 
-    def CastIdentify(self, *_):
-        self._events.append(("identify",))
+    def CastIdentify(self, _, mode, __):
+        self._events.append(("identify", mode))
 
     def LocateBeacon(self, name):
         def apply(*_):
@@ -310,8 +310,8 @@ def _stand_ins(
         WhatIsEvent=lambda: meeting().event,
         CostString=str,
         GT_ONLY_GOOD=0,
-        IDENTIFY_ALL=0,
-        IDENTIFY_MARKED=0,
+        IDENTIFY_ALL="all",
+        IDENTIFY_MARKED="one",
         **{f"COLOR_{name.upper()}": name for name in COLORS},
     )
     packet = ModuleType("Packet")
@@ -1257,10 +1257,27 @@ def _purchases(classic: Classic, case: Case, situation: Situation, new: Converte
                     f"{case.speaker.id}, {case.npc}: {when} {name}\n"
                     f"Classic: {paid} {texts}\nhere:    {price} {mine}"
                 )
+            if service and when == "bought":
+                _same_service(service, events, meeting._player.food)
             count += 1
         if service and service["kind"] != "feed":
             _service_words(classic.meet(case, situation), link, target, service)
     return count
+
+
+def _same_service(service: Mapping[str, Any], events: list[Event], food: int) -> None:
+    """What Classic casts, or feeds the player with, is what the service says."""
+
+    spell, kind = service.get("spell"), service["kind"]
+    done = [event for event in events if event[0] in ("cast", "identify")]
+    wanted = [("cast", spell)] if spell else []
+    if kind == "identify":
+        wanted = [("identify", service["items"])]
+    # The kinds are named after the spells, except for one.
+    usual = {"end_weakness": "remove_depletion"}.get(kind, kind)
+    is_named = spell == f"spell_{usual}" if spell else kind in ("identify", "feed")
+    if done != wanted or not is_named or food != service.get("feeds_up_to", 0):
+        raise ConversionError(f"{service['name']}: Classic does {done}, and food is {food}")
 
 
 def _service_words(meeting: "Meeting", link: str, target: str, service) -> None:

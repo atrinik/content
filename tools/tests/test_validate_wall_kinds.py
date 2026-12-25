@@ -298,14 +298,17 @@ class ValidateWallKindsTest(unittest.TestCase):
             ({"statue.101": {}}, "ground-schema"),
             ({"statue.101": {"kind": "../ground/rock"}}, "ground-schema"),
             ({"statue.101": {"kind": "rock", "tint": [1, 1, 2.1]}}, "ground-schema"),
+            ({"statue.101": {"kind": "rock", "tint": [-1, 1, 1]}}, "ground-schema"),
             ({"statue.101": {"kind": "rock", "tint": [1, 1]}}, "ground-schema"),
+            ({"statue.101": {"kind": "rock", "tint": [1, 1, 1, 1]}}, "ground-schema"),
             ({"statue.101": {"kind": "rock", "turn": "z"}}, "ground-schema"),
             ({"statue.101": {"kind": "rock", "tint_": [1, 1, 1]}}, "ground-schema"),
         ):
             self.floors(floors)
             self.assertEqual(self.codes(), [code], floors)
-        self.floors({}, version=2)
-        self.assertEqual(self.codes(), ["ground-schema"])
+        for changes in ({"version": 2}, {"walls": {}}):
+            self.floors({}, **changes)
+            self.assertEqual(self.codes(), ["ground-schema"], changes)
 
     def test_ground_needs_its_table(self):
         self.ground()

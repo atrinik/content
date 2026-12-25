@@ -153,7 +153,7 @@ def main() -> int:
     kinds_report = validate_wall_kinds(ROOT)
     if not kinds_report["ok"]:
         raise ValueError(
-            "the table of wall kinds does not fit the art and the maps: {}".format(
+            "the tables or files in materials/ do not fit the art and the maps: {}".format(
                 json.dumps(kinds_report["diagnostics"], sort_keys=True)
             )
         )

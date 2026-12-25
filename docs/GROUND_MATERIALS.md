@@ -18,11 +18,12 @@ as `floor_grit1.101`. Each says
   `y` from north to south; see [below](#files). Without it, use the picture as it is.
 
 Draw the old picture for every floor that is not in the table. That is on purpose for
-water, lava, patterned and coloured floors, and for ground that will get plants.
-`field` is a kind that no floor has yet, for the same reason.
+water, lava, most patterned and coloured floors, and for ground that will get plants.
+Two kinds have no floor yet: `field` waits for those plants, and `mud` is not used.
 
-The table is for floors only. Some of these pictures also belong to objects above the
-floor, or are moved sideways (`align`); draw those as before. A client ignores fields
+The table is for floors only: objects on layer 1, whatever their type, since the floors
+of shops have a type of their own. A few objects on other layers use the same pictures,
+some of them moved sideways (`align`); draw those as before. A client ignores fields
 that it does not know. A change of what a field means raises `version`.
 
 The form of the table is `schemas/ground-kinds-v1/ground-kinds.schema.json`.
@@ -42,6 +43,10 @@ tile.
 Lines, as in `planks`, `slabs-long`, `setts`, `slate` and `field`, run from west to east.
 For lines from north to south, mirror the picture from left to right, and in the relief
 also replace red by 256 - red. Red is never 0.
+
+`slabs-long` has no `turn` in the table, although some of the old slabs ran from north to
+south. Most maps mix both directions from tile to tile, which would tear the new pattern
+apart.
 
 ## Relief
 

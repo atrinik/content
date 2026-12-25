@@ -65,7 +65,7 @@ The name of a player picks from these lists, so everybody sees the same:
 1. Take the UTF-8 bytes of the name in lower case and make their FNV-1a number of 32 bits:
    start with `0x811C9DC5`, and for each byte xor it, multiply by `0x01000193` and keep 32
    bits.
-2. The skin is number modulo the length of `skins`. Divide the number by that length,
+2. The skin is the number modulo the length of `skins`. Divide the number by that length,
    without the rest.
 3. The hair is the number modulo the length of the skin's `hair`. Divide by that length in
    the same way.

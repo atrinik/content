@@ -14,7 +14,8 @@ describes in its own `docs/FIGURES.md`.
 
 It names its pictures, which lie beside it. Take the names from there. Each sheet has two:
 
-- `color`: the piece as it is drawn. Pieces that are dyed are grey.
+- `color`: the piece as it is drawn. Gear is grey where it can be dyed. Bodies, hair and
+  plain clothes have colours of their own, which a dye replaces.
 - `guide`: numbers, not colours. Red is the area of a dye, green is the depth, which
   says what covers what. Read it without any colour correction, or dyes and depths shift.
 
@@ -22,7 +23,7 @@ It names its pictures, which lie beside it. Take the names from there. Each shee
 half its size, and 1 in the half size, for a view from far away. Both have the same
 actions and pieces.
 
-Two pieces are only in one of the bodies: the man has `forearms` and `hands`, the woman
+Three pieces are only in one of the bodies: the man has `forearms` and `hands`, the woman
 has `gloves`.
 
 ## Credit and release
@@ -39,6 +40,10 @@ release uses another version of tar or gzip.
 - a picture that is missing or has another size than its figure file says
 - a frame that is not inside its picture or not inside the box of the figure
 - an action without all eight directions, or with too many or too few frames
-- a whole and a half figure file with different actions, places, pieces or numbers of
-  dyed areas
+- `pixels` that is not 2 in the whole size and 1 in the half size
+- a whole and a half figure file that differ in more than their pictures, sizes and the
+  places of their frames
 - a file that no figure file names
+
+It does not read the pictures beyond their size, and it does not check every rule of the
+form. The renderer refuses a figure file that breaks the others.

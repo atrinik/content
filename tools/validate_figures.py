@@ -24,7 +24,9 @@ FOLDER = Path("figures")
 FORMAT = "tilewright.figure/1"
 FACINGS = 8
 SHARED_FILES = ("COPYING", "credits.md")
-# Of a whole and a half figure file, these have to be the same.
+# The figure files of a body: the end of their name and their `pixels`.
+SIZES = ((".figure.json", 2), (".half.figure.json", 1))
+# Besides the pieces, these have to be the same in both.
 SAME = ("actions", "rest", "places")
 
 
@@ -81,18 +83,28 @@ def _check_frames(figure: Mapping[str, Any]) -> Iterator[dict[str, Any]]:
                         yield {"code": "frame-outside", "facing": facing, "frame": frame, **where}
 
 
-def _names(figure: Mapping[str, Any]) -> dict[str, Any]:
+def _shared(figure: Mapping[str, Any]) -> dict[str, Any]:
     """Return what a whole and a half figure file have to share."""
 
-    areas = {
-        kind: {name: len(item.get("areas", ())) for name, item in figure[kind].items()}
+    pieces = {
+        kind: {
+            name: {key: value for key, value in item.items() if key != "art"}
+            for name, item in figure[kind].items()
+        }
         for kind in ("bodies", "shapes")
     }
-    return {**{key: figure[key] for key in SAME}, **areas}
+    shown = {
+        art: {
+            action: [frames and [frame is not None for frame in frames] for frames in facings]
+            for action, facings in actions.items()
+        }
+        for art, actions in _arts(figure)
+    }
+    return {**{key: figure[key] for key in SAME}, **pieces, "shown": shown}
 
 
-def _check_figure(folder: Path, path: Path) -> tuple[list[dict[str, Any]], set[str], Any]:
-    """Check one figure file. Return the findings, its pictures and what it names."""
+def _check_figure(folder: Path, path: Path, pixels: int) -> tuple[list[dict[str, Any]], set[str], Any]:
+    """Check one figure file. Return the findings, its pictures and what the other size shares."""
 
     found: list[dict[str, Any]] = []
     files: set[str] = set()
@@ -100,6 +112,8 @@ def _check_figure(folder: Path, path: Path) -> tuple[list[dict[str, Any]], set[s
         figure = load_json(path)
         if figure["format"] != FORMAT:
             return [{"code": "unknown-format"}], files, None
+        if figure["pixels"] != pixels:
+            found.append({"code": "wrong-pixels", "pixels": figure["pixels"], "expected": pixels})
         for sheet in figure["sheets"]:
             for use in ("color", "guide"):
                 name = sheet[use]
@@ -107,7 +121,7 @@ def _check_figure(folder: Path, path: Path) -> tuple[list[dict[str, Any]], set[s
                 if Path(name).name != name or _png_size(folder / name) != sheet["size"]:
                     found.append({"code": "sheet-missing-or-of-another-size", "picture": name})
         found.extend(_check_frames(figure))
-        return found, files, _names(figure)
+        return found, files, _shared(figure)
     except (ContractError, KeyError, TypeError, ValueError, AttributeError, IndexError) as error:
         return [*found, {"code": "bad-figure-file", "message": f"{type(error).__name__}: {error}"}], files, None
 
@@ -123,20 +137,25 @@ def validate(root: Path) -> dict[str, Any]:
     if not bodies:
         diagnostics.append({"code": "no-figures"})
     pictures = 0
+    unread = set()
     for body in bodies:
-        names = []
-        for file in (f"{body}.figure.json", f"{body}.half.figure.json"):
+        both = []
+        for end, pixels in SIZES:
+            file = body + end
             expected.add(f"{body}/{file}")
-            found, files, shared = _check_figure(folder / body, folder / body / file)
+            found, files, shared = _check_figure(folder / body, folder / body / file, pixels)
             diagnostics += [{"file": f"{body}/{file}", **finding} for finding in found]
             expected |= {f"{body}/{name}" for name in files}
             pictures += len(files)
-            names.append(shared)
-        if None not in names and names[0] != names[1]:
+            both.append(shared)
+        if None in both:
+            unread.add(body)
+        elif both[0] != both[1]:
             diagnostics.append({"code": "half-size-differs", "file": f"{body}/{body}.half.figure.json"})
     for path in sorted(folder.rglob("*")):
         file = path.relative_to(folder).as_posix()
-        if not path.is_dir() and file not in expected:
+        # What belongs to a figure file that cannot be read is not known.
+        if not path.is_dir() and file not in expected and file.split("/")[0] not in unread:
             diagnostics.append({"code": "file-of-no-figure", "file": file})
     return {
         "ok": not diagnostics,

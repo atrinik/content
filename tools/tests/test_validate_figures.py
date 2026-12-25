@@ -87,6 +87,7 @@ class ValidateFiguresTest(unittest.TestCase):
         for frame in (
             [1, 0, 0, 4, 6, 2, 1], [-1, 0, 0, 4, 6, 2, 1], [0, 5, 0, 4, 6, 2, 1], [0, 0, 1, 4, 6, 2, 1],
             [0, -1, 0, 4, 6, 2, 1], [0, 0, 0, 0, 6, 2, 1], [0, 0, 0, 4, 6, 7, 1], [0, 0, 0, 4, 6, 2, 7],
+            [0, 0, 0, 4, 6, -1, 1], [0, 0, 0, 4, 6, 2, -1],
         ):
             self.whole = copy.deepcopy(FIGURE)
             self.whole["shapes"]["hat"]["art"]["person"]["frames"]["stand"][0][0] = frame
@@ -95,18 +96,22 @@ class ValidateFiguresTest(unittest.TestCase):
     def test_finds_actions_with_other_frames_or_facings(self):
         frames = self.whole["bodies"]["man"]["art"]["frames"]
         frames["stand"][0].append(None)
-        self.assertEqual(self.codes(), ["number-of-frames"])
+        self.assertEqual(self.codes(), ["half-size-differs", "number-of-frames"])
         frames["stand"] = [None] * 7
-        self.assertEqual(self.codes(), ["unknown-action-or-facings"])
+        self.assertEqual(self.codes(), ["half-size-differs", "unknown-action-or-facings"])
         frames.clear()
         frames["dance"] = [None] * 8
-        self.assertEqual(self.codes(), ["unknown-action-or-facings"])
+        self.assertEqual(self.codes(), ["half-size-differs", "unknown-action-or-facings"])
 
     def test_both_sizes_have_the_same_pieces(self):
         for change in (
             lambda figure: figure["shapes"].pop("hat"),
             lambda figure: figure["shapes"]["hat"]["areas"].append("cloth"),
+            lambda figure: figure["shapes"]["hat"].update(takes=["hair"]),
+            lambda figure: figure["shapes"]["hat"]["art"]["person"]["frames"]["stand"].__setitem__(0, None),
+            lambda figure: figure["bodies"]["man"].update(areas=["leather"]),
             lambda figure: figure["places"][0].update(lift=2),
+            lambda figure: figure.update(rest="walk"),
             lambda figure: figure["actions"]["stand"].update(millis=[100, 90]),
         ):
             self.whole = copy.deepcopy(FIGURE)
@@ -118,15 +123,22 @@ class ValidateFiguresTest(unittest.TestCase):
         for text in ("{", "[]", "{}", json.dumps({**FIGURE, "sheets": [1]}), json.dumps({**FIGURE, "bodies": []})):
             (self.folder / "man.figure.json").write_text(text, encoding="utf-8")
             codes = {item["code"] for item in validate(self.root)["diagnostics"]}
-            self.assertIn("bad-figure-file", codes, text)
+            self.assertEqual(codes, {"bad-figure-file"}, text)
         self.whole["format"] = "tilewright.figure/2"
-        self.assertIn("unknown-format", self.codes())
+        self.assertEqual(self.codes(), ["unknown-format"])
+
+    def test_each_size_has_its_own_pixels(self):
+        self.whole["pixels"], self.half["pixels"] = 1, 2
+        found = [(item["code"], item["file"]) for item in self.report()["diagnostics"]]
+        self.assertEqual(
+            found, [("wrong-pixels", "man/man.figure.json"), ("wrong-pixels", "man/man.half.figure.json")]
+        )
 
     def test_finds_missing_and_left_over_files(self):
         self.report()
         (self.folder / "man.half.figure.json").unlink()
         codes = sorted({item["code"] for item in validate(self.root)["diagnostics"]})
-        self.assertEqual(codes, ["bad-figure-file", "file-of-no-figure"])
+        self.assertEqual(codes, ["bad-figure-file"])
         self.report()
         (self.folder / "man.json").write_text("{}", encoding="utf-8")
         self.assertEqual(self.codes(), ["file-of-no-figure"])

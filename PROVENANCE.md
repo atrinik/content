@@ -10,6 +10,12 @@ license files remain authoritative and must move with the assets they cover.
 The Atrinik maintainers own content review, collection tooling, digest
 generation, and immutable semantic-version releases.
 
+## Pictures of people
+
+The pictures in `figures/` were made for this repository. The gear is Atrinik's own; the
+bodies, hair, plain clothes and movements come from the CC0 1.0 packs that
+`figures/credits.md` lists. `figures/COPYING` has the licence.
+
 ## Materials of walls and roofs
 
 The pictures in `materials/` were made for this repository from the CC0 1.0

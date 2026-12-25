@@ -1,0 +1,44 @@
+# Pictures of people
+
+`figures/` has the finished pictures of a man and a woman, with hair, plain clothes,
+armour and weapons. No client draws them yet: a table that says which item in the game
+gets which piece comes later.
+
+## Files
+
+Each body has a folder with two figure files, `<body>.figure.json` and
+`<body>.half.figure.json`. A figure file says how the pieces go together: the actions and
+their timing, where each piece is worn, which parts of it can be dyed, and where each
+frame lies in the pictures. Its form is `tilewright.figure/1`, which the renderer
+describes in its own `docs/FIGURES.md`.
+
+It names its pictures, which lie beside it. Take the names from there. Each sheet has two:
+
+- `color`: the piece as it is drawn. Pieces that are dyed are grey.
+- `guide`: numbers, not colours. Red is the area of a dye, green is the depth, which
+  says what covers what. Read it without any colour correction, or dyes and depths shift.
+
+`pixels` is how many pixels of the picture make one of the game: 2 in the whole size, so it is drawn at
+half its size, and 1 in the half size, for a view from far away. Both have the same
+actions and pieces.
+
+Two pieces are only in one of the bodies: the man has `forearms` and `hands`, the woman
+has `gloves`.
+
+## Credit and release
+
+`figures/COPYING` says how to credit the pictures, and `figures/credits.md` lists the
+sources. Each release has the whole folder as `atrinik-content-<version>-figures.tar.gz`.
+While nothing in it changes, the file has the same bytes in every release, unless the
+release uses another version of tar or gzip.
+
+## Changing it
+
+`python3 tools/validate_figures.py --check` is part of `tools/validate.py`. It fails on
+
+- a picture that is missing or has another size than its figure file says
+- a frame that is not inside its picture or not inside the box of the figure
+- an action without all eight directions, or with too many or too few frames
+- a whole and a half figure file with different actions, places, pieces or numbers of
+  dyed areas
+- a file that no figure file names

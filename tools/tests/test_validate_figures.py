@@ -1,0 +1,151 @@
+from __future__ import annotations
+
+import contextlib
+import copy
+import io
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+from tools.validate_figures import main, validate
+
+
+def png(width: int, height: int) -> bytes:
+    """Return the start of a PNG file, which is all that the check reads."""
+
+    return b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR" + width.to_bytes(4, "big") + height.to_bytes(4, "big")
+
+
+STAND = [[[0, 0, 0, 4, 6, 2, 1], None], *[None] * 7]
+FIGURE = {
+    "format": "tilewright.figure/1",
+    "pixels": 2,
+    "frame": [10, 12],
+    "feet": [5, 11],
+    "sheets": [{"size": [8, 6], "color": "man.body.png", "guide": "man.body.guide.png"}],
+    "actions": {"stand": {"millis": [100, 100]}},
+    "rest": "stand",
+    "places": [{"name": "head", "lift": 1}],
+    "bodies": {"man": {"build": "person", "art": {"frames": {"stand": STAND}}}},
+    "shapes": {
+        "hat": {
+            "place": "head", "areas": ["cloth"],
+            "art": {"person": {"frames": {"stand": [[[0, 4, 0, 4, 6, 6, 6], None], *[None] * 7]}}},
+        }
+    },
+}
+
+
+class ValidateFiguresTest(unittest.TestCase):
+    def setUp(self):
+        temporary_directory = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary_directory.cleanup)
+        self.root = Path(temporary_directory.name)
+        self.folder = self.root / "figures" / "man"
+        self.folder.mkdir(parents=True)
+        for name in ("COPYING", "credits.md"):
+            (self.root / "figures" / name).write_text("Ann", encoding="utf-8")
+        self.whole = copy.deepcopy(FIGURE)
+        self.half = copy.deepcopy(FIGURE)
+        self.half["pixels"] = 1
+        self.half["sheets"][0].update(color="man.body.half.png", guide="man.body.half.guide.png")
+        for name in ("man.body", "man.body.half"):
+            for end in (".png", ".guide.png"):
+                (self.folder / (name + end)).write_bytes(png(8, 6))
+
+    def report(self) -> dict:
+        for name, figure in (("man.figure.json", self.whole), ("man.half.figure.json", self.half)):
+            (self.folder / name).write_text(json.dumps(figure), encoding="utf-8")
+        return validate(self.root)
+
+    def codes(self) -> list[str]:
+        return sorted({item["code"] for item in self.report()["diagnostics"]})
+
+    def test_accepts_whole_figures(self):
+        report = self.report()
+        self.assertEqual(report["diagnostics"], [])
+        self.assertEqual(report["scan"], {"bodies": 1, "pictures": 4})
+
+    def test_finds_pictures_that_are_missing_or_of_another_size(self):
+        code = ["sheet-missing-or-of-another-size"]
+        guide = self.folder / "man.body.guide.png"
+        for data in (png(8, 7), b"version https://git-lfs.github.com/spec/v1\n"):
+            guide.write_bytes(data)
+            self.assertEqual(self.codes(), code)
+        guide.unlink()
+        self.assertEqual(self.codes(), code)
+        guide.symlink_to(self.folder / "man.body.png")
+        self.assertEqual(self.codes(), code)
+
+    def test_a_figure_file_names_only_pictures_beside_it(self):
+        (self.root / "figures" / "up.png").write_bytes(png(8, 6))
+        self.whole["sheets"][0]["color"] = "../up.png"
+        self.assertIn("sheet-missing-or-of-another-size", self.codes())
+
+    def test_finds_frames_outside_their_picture_or_box(self):
+        for frame in (
+            [1, 0, 0, 4, 6, 2, 1], [-1, 0, 0, 4, 6, 2, 1], [0, 5, 0, 4, 6, 2, 1], [0, 0, 1, 4, 6, 2, 1],
+            [0, -1, 0, 4, 6, 2, 1], [0, 0, 0, 0, 6, 2, 1], [0, 0, 0, 4, 6, 7, 1], [0, 0, 0, 4, 6, 2, 7],
+        ):
+            self.whole = copy.deepcopy(FIGURE)
+            self.whole["shapes"]["hat"]["art"]["person"]["frames"]["stand"][0][0] = frame
+            self.assertEqual(self.codes(), ["frame-outside"], frame)
+
+    def test_finds_actions_with_other_frames_or_facings(self):
+        frames = self.whole["bodies"]["man"]["art"]["frames"]
+        frames["stand"][0].append(None)
+        self.assertEqual(self.codes(), ["number-of-frames"])
+        frames["stand"] = [None] * 7
+        self.assertEqual(self.codes(), ["unknown-action-or-facings"])
+        frames.clear()
+        frames["dance"] = [None] * 8
+        self.assertEqual(self.codes(), ["unknown-action-or-facings"])
+
+    def test_both_sizes_have_the_same_pieces(self):
+        for change in (
+            lambda figure: figure["shapes"].pop("hat"),
+            lambda figure: figure["shapes"]["hat"]["areas"].append("cloth"),
+            lambda figure: figure["places"][0].update(lift=2),
+            lambda figure: figure["actions"]["stand"].update(millis=[100, 90]),
+        ):
+            self.whole = copy.deepcopy(FIGURE)
+            change(self.whole)
+            self.assertEqual(self.codes(), ["half-size-differs"])
+
+    def test_a_bad_figure_file_is_a_finding_and_no_crash(self):
+        self.report()
+        for text in ("{", "[]", "{}", json.dumps({**FIGURE, "sheets": [1]}), json.dumps({**FIGURE, "bodies": []})):
+            (self.folder / "man.figure.json").write_text(text, encoding="utf-8")
+            codes = {item["code"] for item in validate(self.root)["diagnostics"]}
+            self.assertIn("bad-figure-file", codes, text)
+        self.whole["format"] = "tilewright.figure/2"
+        self.assertIn("unknown-format", self.codes())
+
+    def test_finds_missing_and_left_over_files(self):
+        self.report()
+        (self.folder / "man.half.figure.json").unlink()
+        codes = sorted({item["code"] for item in validate(self.root)["diagnostics"]})
+        self.assertEqual(codes, ["bad-figure-file", "file-of-no-figure"])
+        self.report()
+        (self.folder / "man.json").write_text("{}", encoding="utf-8")
+        self.assertEqual(self.codes(), ["file-of-no-figure"])
+        (self.folder / "man.json").unlink()
+        (self.root / "figures" / "COPYING").unlink()
+        self.assertEqual(self.codes(), ["missing-file"])
+
+    def test_the_command_fails_only_when_asked_to(self):
+        self.whole["frame"] = [1, 1]
+        self.report()
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(main(["--root", str(self.root)]), 0)
+            self.assertEqual(main(["--root", str(self.root), "--check"]), 1)
+
+    def test_a_folder_without_figures_is_a_finding(self):
+        with tempfile.TemporaryDirectory() as empty:
+            codes = {item["code"] for item in validate(Path(empty))["diagnostics"]}
+        self.assertEqual(codes, {"missing-file", "no-figures"})
+
+
+if __name__ == "__main__":
+    unittest.main()

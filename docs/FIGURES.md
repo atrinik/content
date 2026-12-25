@@ -31,6 +31,20 @@ pictures at another depth: `cloak_over` is a cloak that lies over a robe. `hair_
 pictures of its own, hair that fits under a helmet. The renderer chooses stand-ins by
 itself, so a list of what somebody wears never names them.
 
+## Walking and running
+
+The figure files say how long each frame of an action lasts, but not how far somebody
+gets. The feet stand still on the ground if one round of the action covers this way:
+
+| Action | Tiles in one round |
+| --- | --- |
+| `walk` | 0.8 |
+| `run` | 3.4 |
+
+So choose the frame by the way somebody has come, not by the time. At the same part of a
+round the same foot is in front in both actions. Keep that part when changing from one to
+the other.
+
 ## What items look like
 
 `figures/looks.json` has a line for the picture of every item that can be worn or held,

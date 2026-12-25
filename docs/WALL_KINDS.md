@@ -58,12 +58,15 @@ where the roof goes on:
 - right: if there is roof on the tile to the east
 - left: if there is roof on the tile to the south
 - front: if the roof goes on across every edge that the piece falls to, which is south for
-  `south`, east for `east` and both for the others. It goes on across an edge if there is
-  roof on that tile and the piece there does not fall to the other edge, or if there is
-  roof on the tile in front (south and east) as well. A `valley` always needs the latter.
+  `south`, east for `east` and both for `hip` and `valley`. It goes on across the south
+  edge if there is roof on that tile other than `east`, `hip` or `east-end`, and across the
+  east edge if there is roof on that tile other than `south`, `hip` or `south-end`. With
+  roof on the tile in front (one south and one east) any roof on these tiles will do. A
+  `valley` needs roof on the tile in front, too.
 
-Roof here means a piece of the same picture name whose foot is at the same height, but not
-a strip. A piece with four high corners is flat.
+Roof here means a piece with the same `height` whose foot is about as high, whatever its
+material, but not a strip. Other things on a roof, such as a chimney, count as roof as
+well. A piece with four high corners is flat.
 
 | `fall` | Always high | Form at the edge of a roof |
 |---|---|---|

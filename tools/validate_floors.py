@@ -22,12 +22,11 @@ if str(ROOT) not in sys.path:
 from tools.world_conversion.source import Values, load_maps, load_prototypes
 
 
+SYSTEM_LAYER = 0
 FLOOR_LAYER = 1
-# Items, second items and creatures.
-STANDING_LAYERS = (3, 4, 6)
-# Walls reach below a deck on purpose, for example the wall that carries it. A
-# few of them are drawn on an item layer.
+# Walls reach below a deck on purpose, for example the wall that carries it.
 WALL_TYPE = 77
+SPAWNED_CREATURE_TYPE = 83
 SPAWN_POINT_TYPE = 81
 # Neighbouring ground joins across steps this small, and ladders start a few
 # pixels below the floor that they stand on.
@@ -55,10 +54,12 @@ def validate(root: Path) -> dict[str, Any]:
                 if integer(thing, "type") == SPAWN_POINT_TYPE:
                     # A spawned creature keeps its own sub-layer.
                     standing = [("spawn-point", thing)] + [
-                        ("spawned-creature", child) for child in thing.children
+                        ("spawned-creature", child)
+                        for child in thing.children
+                        if integer(child, "type") == SPAWNED_CREATURE_TYPE
                     ]
                 elif (
-                    integer(thing, "layer") in STANDING_LAYERS
+                    integer(thing, "layer") not in (SYSTEM_LAYER, FLOOR_LAYER)
                     and integer(thing, "type") != WALL_TYPE
                 ):
                     standing = [("thing", thing)]

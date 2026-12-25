@@ -30,13 +30,10 @@ def bound_names(tree: ast.AST) -> set[str]:
     return names
 
 
-def missing_modules(tree: ast.AST, exported: dict[str, set[str]]) -> set[str]:
+def missing_modules(tree: ast.AST) -> set[str]:
     """Return the standard modules that a script uses without importing them."""
 
     known = bound_names(tree) | set(dir(builtins))
-    for node in ast.walk(tree):
-        if isinstance(node, ast.ImportFrom) and node.names[0].name == "*":
-            known |= exported.get((node.module or "").split(".")[-1], set())
     return {
         node.id
         for node in ast.walk(tree)
@@ -52,7 +49,6 @@ class PythonScriptsTest(unittest.TestCase):
             path: ast.parse(path.read_text(encoding="utf-8"))
             for path in sorted(MAPS.rglob("*.py"))
         }
-        exported = {path.stem: bound_names(tree) for path, tree in trees.items()}
 
         self.assertGreater(len(trees), 100)
         self.assertEqual(
@@ -60,18 +56,16 @@ class PythonScriptsTest(unittest.TestCase):
             {
                 path.relative_to(ROOT).as_posix(): missing
                 for path, tree in trees.items()
-                if (missing := missing_modules(tree, exported))
+                if (missing := missing_modules(tree))
             },
         )
 
     def test_missing_module_is_found(self):
-        script = "from Atrinik import *\nfrom Helper import *\nrandom.choice([1])\n"
-        tree = ast.parse(script)
+        script = "from Atrinik import *\nrandom.choice([1])\n"
 
-        self.assertEqual({"random"}, missing_modules(tree, {}))
-        self.assertEqual(set(), missing_modules(tree, {"Helper": {"random"}}))
+        self.assertEqual({"random"}, missing_modules(ast.parse(script)))
         self.assertEqual(
-            set(), missing_modules(ast.parse("import random\n" + script), {})
+            set(), missing_modules(ast.parse("import random\n" + script))
         )
 
     def test_guard_shouts_at_its_enemy(self):

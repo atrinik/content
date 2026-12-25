@@ -24,6 +24,13 @@ Object chair
 type 79
 layer 4
 end
+Object cannon
+type 79
+layer 5
+end
+Object beacon
+type 126
+end
 Object wall
 type 77
 layer 5
@@ -55,7 +62,9 @@ class ValidateFloorsTest(unittest.TestCase):
 
     def test_spawn_point_and_its_creature_are_checked_separately(self):
         deck = self.thing("floor", "sub_layer 1\nz 50\n")
-        low, high = "arch guard\nend\n", "arch guard\nsub_layer 1\nend\n"
+        low = "arch guard\ntype 83\nend\n"
+        high = "arch guard\ntype 83\nsub_layer 1\nend\n"
+        beacon = "arch beacon\nend\n"
         point = ("spawn-point-below-raised-floor", "spawn_point")
         creature = ("spawned-creature-below-raised-floor", "guard")
 
@@ -70,7 +79,10 @@ class ValidateFloorsTest(unittest.TestCase):
             self.findings(deck, self.thing("spawn_point", "sub_layer 1\n", low)),
         )
         self.assertEqual(
-            [], self.findings(deck, self.thing("spawn_point", "sub_layer 1\n", high))
+            [],
+            self.findings(
+                deck, self.thing("spawn_point", "sub_layer 1\n", high + beacon)
+            ),
         )
 
     def test_ground_below_the_deck_is_a_floor_too(self):
@@ -79,7 +91,7 @@ class ValidateFloorsTest(unittest.TestCase):
             self.findings(
                 self.thing("floor"),
                 self.thing("floor", "sub_layer 1\nz 50\n"),
-                self.thing("spawn_point", "", "arch guard\nend\n"),
+                self.thing("spawn_point", "", "arch guard\ntype 83\nend\n"),
                 self.thing("chair", "sub_layer 2\n"),
             ),
         )
@@ -96,6 +108,14 @@ class ValidateFloorsTest(unittest.TestCase):
         )
         self.assertEqual(
             [], self.findings(deck, self.thing("chair", "sub_layer 1\nz 42\n"))
+        )
+
+    def test_scenery_on_the_wall_layer_is_checked(self):
+        deck = self.thing("floor", "sub_layer 1\nz 50\n")
+
+        self.assertEqual(
+            [("thing-below-raised-floor", "cannon")],
+            self.findings(deck, self.thing("cannon")),
         )
 
     def test_walls_may_reach_below_a_deck(self):

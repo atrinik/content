@@ -410,6 +410,7 @@ x 2
 y 2
 end
 arch bench2.111
+sub_layer 1
 direction 7
 name pew
 x 2
@@ -1039,6 +1040,7 @@ x 6
 y 2
 end
 arch bench2.111
+sub_layer 1
 direction 7
 name pew
 x 6
@@ -1395,6 +1397,7 @@ x 8
 y 2
 end
 arch bench2.111
+sub_layer 1
 direction 7
 name pew
 x 8
@@ -1727,6 +1730,7 @@ x 10
 y 2
 end
 arch bench2.111
+sub_layer 1
 direction 7
 name pew
 x 10

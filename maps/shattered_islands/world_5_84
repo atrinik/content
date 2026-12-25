@@ -1317,6 +1317,7 @@ x 7
 y 5
 end
 arch small_stones
+sub_layer 1
 x 7
 y 5
 end
@@ -1351,6 +1352,7 @@ x 7
 y 10
 end
 arch plant_mushroom3
+sub_layer 1
 x 7
 y 10
 end
@@ -1373,6 +1375,7 @@ x 7
 y 13
 end
 arch small_stones
+sub_layer 1
 x 7
 y 13
 end
@@ -1399,6 +1402,7 @@ x 7
 y 15
 end
 arch plant_flower13
+sub_layer 1
 x 7
 y 15
 end
@@ -1517,6 +1521,7 @@ x 8
 y 5
 end
 arch plant_flower6
+sub_layer 1
 x 8
 y 5
 end
@@ -2243,6 +2248,7 @@ x 11
 y 14
 end
 arch plant_flower1
+sub_layer 1
 x 11
 y 14
 end

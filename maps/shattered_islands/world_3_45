@@ -2992,6 +2992,7 @@ x 18
 y 16
 end
 arch plant_flower5
+sub_layer 2
 x 18
 y 16
 end

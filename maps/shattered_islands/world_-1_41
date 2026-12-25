@@ -3721,6 +3721,7 @@ x 23
 y 1
 end
 arch desk1.111
+sub_layer 1
 x 23
 y 1
 end
@@ -3731,6 +3732,7 @@ x 23
 y 2
 end
 arch chair_small2
+sub_layer 1
 x 23
 y 2
 end

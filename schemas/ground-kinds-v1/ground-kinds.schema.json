@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atrinik.org/schema/content/ground-kinds-v1/ground-kinds.schema.json",
+  "title": "What old floors are made of",
+  "description": "materials/ground-kinds.json. docs/GROUND_MATERIALS.md explains the fields. tools/validate_wall_kinds.py checks what a schema cannot.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "floors"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "floors": {
+      "description": "By the whole name of the old picture.",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/floor"
+      }
+    }
+  },
+  "$defs": {
+    "floor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "description": "A name in materials/ground.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+        },
+        "tint": {
+          "description": "Red, green and blue that the stored colour, 0 to 255, is multiplied with.",
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 2
+          }
+        },
+        "turn": {
+          "description": "The direction of the lines: x is from west to east, as they are drawn; y is from north to south.",
+          "enum": [
+            "x",
+            "y"
+          ]
+        }
+      }
+    }
+  }
+}

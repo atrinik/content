@@ -9,4 +9,4 @@ They were made from photographs and textures that are CC0 1.0
 (https://creativecommons.org/publicdomain/zero/1.0/). credits.md lists these
 with their authors. This licence changes nothing for those sources.
 
-It does not cover kinds.json. The directory ground has a COPYING of its own.
+It does not cover kinds.json or ground-kinds.json. The directory ground has a COPYING of its own.

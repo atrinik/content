@@ -71,6 +71,11 @@
   points, spawned creatures and other things that stand below a tile whose floors are
   all raised. `docs/AUTHORED_FLOOR_VALIDATION.md` has the rule. Fix the map:
   move the thing to the floor's `sub_layer`, or give it its own `z`.
+- `materials/kinds.json` says for each old wall, rock and roof picture which shape and
+  material clients draw instead; `docs/WALL_KINDS.md` explains it and
+  `tools/validate_wall_kinds.py`, part of the aggregate validator, checks it. A map that
+  uses a new picture of a wall, rock or roof needs it in the table, as a shape or with
+  the reason why it stays a picture. Take its sides from the picture, not from its number.
 - The `Map checker` CI job builds the classic runtime and runs the Qt map
   checker from the `atrinik/tools` revision pinned in `check.yml`. It fails on
   any finding (`--fail-on-findings`). It skips `maps/celestial-fixtures/`

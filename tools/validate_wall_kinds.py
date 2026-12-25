@@ -301,11 +301,24 @@ def _check_files(
             data = path.read_bytes()
             if len(data) != facts["bytes"] or hashlib.sha256(data).hexdigest() != facts["sha256"]:
                 report.add("changed-file", material=name, file=file)
+                continue
+            margin = described.get("margin", 0)
+            sizes = tuple((described["repeat"][side] + margin) * facts["scale"] for side in ("width", "height"))
+            if not _png_size(data) == (facts["width"], facts["height"]) == sizes:
+                report.add("size-of-picture", material=name, file=file)
     for path in sorted(folder.rglob("*")):
         file = path.relative_to(folder).as_posix()
         if not path.is_dir() and file not in expected:
             report.add("file-of-no-material", file=file)
     return ready
+
+
+def _png_size(data: bytes) -> tuple[int, int]:
+    """Return the width and height of a PNG file, or zeros for anything else."""
+
+    if len(data) < 24 or data[:8] != b"\x89PNG\r\n\x1a\n" or data[12:16] != b"IHDR":
+        return 0, 0
+    return int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
 
 
 def _unsupported(schema: Any) -> set[str]:

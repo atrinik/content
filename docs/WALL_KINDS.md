@@ -39,7 +39,7 @@ South and east are the two front edges of a tile: front left (higher y) and fron
 | `round` | A block whose missing corner is a quarter circle with a radius of one tile, around the opposite corner | the rounded corner |
 | `rock` | Fills its tile; its form follows from the tiles around it | |
 | `slope` | Low rock between high and low corners | the high corners |
-| `roof` | Falls from `height` to `eave` | which way it falls |
+| `roof` | Lies at `height` and falls to `eave` at its outer edge, see below | which way it falls |
 | `picture` | Stays a picture, for the reason in `why` | |
 
 - **`height`** is in art pixels. A `wall`, `block`, `cut`, `round` or `rock` that the
@@ -51,9 +51,21 @@ South and east are the two front edges of a tile: front left (higher y) and fron
 
 ### How a roof falls
 
-All roofs of a building lie at one height, and only their outermost row falls to `eave`.
+The maps lay all of a roof at one height, so a piece falls only where the roof ends. The
+table gives the corners that are always high. Another corner is at `eave`, but at `height`
+where the roof goes on:
 
-| `fall` | High corners | Form |
+- right: if there is roof on the tile to the east
+- left: if there is roof on the tile to the south
+- front: if the roof goes on across every edge that the piece falls to, which is south for
+  `south`, east for `east` and both for the others. It goes on across an edge if there is
+  roof on that tile and the piece there does not fall to the other edge, or if there is
+  roof on the tile in front (south and east) as well. A `valley` always needs the latter.
+
+Roof here means a piece of the same picture name whose foot is at the same height, but not
+a strip. A piece with four high corners is flat.
+
+| `fall` | Always high | Form at the edge of a roof |
 |---|---|---|
 | `south` | back, right | Falls to the front left edge |
 | `east` | back, left | Falls to the front right edge |
@@ -85,7 +97,9 @@ brightness of the caps along the hips of a roof.
 
 A material that is not `planned` has a file `materials/<name>.json`, whose form is
 `schemas/wall-kinds-v1/material.schema.json`: its pictures with their use, size and hash,
-when they repeat, and its colour on the map.
+when they repeat, and its colour on the map. `repeat` and `margin` count pixels of the
+full-size picture; a picture is `repeat` and `margin` together in both directions, times
+its `scale`. Without `margin` it is 0. There is always one `color` picture of full size.
 
 A dye multiplies the colour of a material, and the material's colour on the map too.
 
@@ -100,4 +114,4 @@ A dye multiplies the colour of a material, and the material's colour on the map 
 - a name of a material, dye or `sides` that does not exist or is never used
 - a field that a shape needs and lacks, or `sides` that belong to another shape
 - a material without files that is not `planned`, a planned one with files, and files that
-  are missing, changed, badly described or of no material
+  are missing, changed, of another size, badly described or of no material

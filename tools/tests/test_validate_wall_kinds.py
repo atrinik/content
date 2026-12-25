@@ -48,6 +48,8 @@ PICTURES = (
     "walls/roof/roof_brick.121",
     "indoor/statue.101",
 )
+# The start of a PNG file of 8 by 8 pixels, which is all that the check reads.
+ROCK = b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x08\x00\x00\x00\x08"
 TABLE = {
     "version": 1,
     "materials": {
@@ -182,13 +184,13 @@ class ValidateWallKindsTest(unittest.TestCase):
         self.table["materials"]["rock"].pop("planned")
         self.assertEqual(self.codes(), ["material-without-files"])
         folder = self.root / "materials"
-        (folder / "rock.png").write_bytes(b"rock")
+        (folder / "rock.png").write_bytes(ROCK)
         self.describe()
         self.assertEqual(self.codes(), [])
         self.table["materials"]["rock"]["planned"] = True
         self.assertEqual(self.codes(), ["planned-material-with-files"])
         del self.table["materials"]["rock"]["planned"]
-        (folder / "rock.png").write_bytes(b"rack")
+        (folder / "rock.png").write_bytes(ROCK[:-1] + b"\x09")
         (folder / "old").mkdir()
         (folder / "old" / "other.webp").write_bytes(b"")
         self.assertEqual(self.codes(), ["changed-file", "file-of-no-material"])
@@ -198,7 +200,7 @@ class ValidateWallKindsTest(unittest.TestCase):
     def describe(self, **changes) -> None:
         facts = {
             "use": "color", "scale": 1, "width": 8, "height": 8,
-            "bytes": 4, "sha256": hashlib.sha256(b"rock").hexdigest(),
+            "bytes": len(ROCK), "sha256": hashlib.sha256(ROCK).hexdigest(),
         }
         about = {
             "name": "rock", "map_color": "#9e9a93", "repeat": {"width": 8, "height": 8},
@@ -208,7 +210,7 @@ class ValidateWallKindsTest(unittest.TestCase):
 
     def test_a_badly_described_material_is_a_finding_and_no_crash(self):
         del self.table["materials"]["rock"]["planned"]
-        (self.root / "materials" / "rock.png").write_bytes(b"rock")
+        (self.root / "materials" / "rock.png").write_bytes(ROCK)
         for text in ("{", "[]", '{"name": "rock"}'):
             (self.root / "materials" / "rock.json").write_text(text, encoding="utf-8")
             self.assertEqual(self.codes(), ["material-schema"])
@@ -219,6 +221,16 @@ class ValidateWallKindsTest(unittest.TestCase):
         self.assertEqual(self.codes(), ["material-of-another-name"])
         self.describe(files={})
         self.assertEqual(self.codes(), ["file-of-no-material", "material-without-picture"])
+
+    def test_finds_a_picture_of_another_size(self):
+        del self.table["materials"]["rock"]["planned"]
+        (self.root / "materials" / "rock.png").write_bytes(ROCK)
+        self.describe(repeat={"width": 6, "height": 6}, margin=2)
+        self.assertEqual(self.codes(), [])
+        self.describe(repeat={"width": 8, "height": 4})
+        self.assertEqual(self.codes(), ["size-of-picture"])
+        self.describe(margin=2)
+        self.assertEqual(self.codes(), ["size-of-picture"])
 
     def test_names_of_a_piece_that_stays_a_picture_are_checked_too(self):
         self.table["families"].append(

@@ -41,13 +41,13 @@
       }
     },
     "margin": {
-      "description": "Pixels that the picture goes on after that.",
+      "description": "Pixels of the full-size picture, to the right and down, that it goes on after that; 0 if it is missing.",
       "type": "integer",
       "minimum": 0,
       "maximum": 4096
     },
     "files": {
-      "description": "Its pictures by file name.",
+      "description": "Its pictures by file name. One of them is a color picture of full size.",
       "type": "object",
       "additionalProperties": {
         "$ref": "#/$defs/file"

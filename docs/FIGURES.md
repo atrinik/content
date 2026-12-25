@@ -26,6 +26,11 @@ actions and pieces.
 Three pieces are only in one of the bodies: the man has `forearms` and `hands`, the woman
 has `gloves`.
 
+Some pieces are stand-ins: the `instead` of another piece names them, and they show the
+same pictures at another depth. `cloak_over`, for example, is a cloak that lies over a
+robe. The renderer chooses them by itself, so a list of what somebody wears never names
+them.
+
 ## Credit and release
 
 `figures/COPYING` says how to credit the pictures, and `figures/credits.md` lists the

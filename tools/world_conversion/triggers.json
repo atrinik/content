@@ -1,0 +1,217 @@
+{
+  "triggers": {
+    "deserted_island.lake": {
+      "script": "/shattered_islands/scripts/deserted_tutorial_island/lake_trigger.py",
+      "when": "reach",
+      "cases": [
+        {
+          "if": [
+            {"check": "part_begun", "quest": "escaping_deserted_island", "part": "explore"},
+            {"check": "part_completed", "quest": "escaping_deserted_island", "part": "explore", "not": true},
+            {"check": "part_failed", "quest": "escaping_deserted_island", "part": "explore", "not": true}
+          ],
+          "steps": [
+            {
+              "tell": "You find a relatively small lake, with seemingly clean water. You try tasting it, and discover that it is quite fresh and delicious. You should report your findings to Sam Goodberry...",
+              "color": "yellow"
+            },
+            {"do": "start_part", "quest": "escaping_deserted_island", "part": "explore_report"},
+            {"do": "complete_part", "quest": "escaping_deserted_island", "part": "explore"}
+          ]
+        },
+        {
+          "if": [
+            {"check": "part_begun", "quest": "escaping_deserted_island", "part": "fill_barrel"},
+            {"check": "part_has_all", "quest": "escaping_deserted_island", "part": "fill_barrel", "not": true},
+            {
+              "check": "part_completed",
+              "quest": "escaping_deserted_island",
+              "part": "fill_barrel",
+              "not": true
+            }
+          ],
+          "steps": [
+            {
+              "tell": "In order to fill the empty barrel with water from the lake, stand next to the lake and interact with the water barrel inside your inventory.",
+              "color": "yellow"
+            }
+          ]
+        }
+      ]
+    },
+    "deserted_island.fill_barrel": {
+      "script": "/python/items/sam_goodberry_empty_barrel.py",
+      "when": "use_item",
+      "item": "deserted_island_empty_barrel",
+      "cases": [
+        {
+          "if": [{"check": "used_on", "layer": "floor", "named": "clean water", "tiles": 1}],
+          "prevents": true,
+          "steps": [
+            {"do": "take", "item": "deserted_island_empty_barrel", "count": 1},
+            {"do": "give", "item": "deserted_island_filled_barrel", "count": 1},
+            {
+              "tell": "You fill the empty barrel up to the brim with the clean water. You should return to Sam Goodberry.",
+              "color": "yellow"
+            },
+            {"do": "hint", "text": "Tutorial Available: Weight", "help": "basics_weight", "seconds": 60}
+          ]
+        },
+        {
+          "prevents": true,
+          "steps": [
+            {
+              "tell": "You need to stand next to some clean water in order to fill up the empty barrel...",
+              "color": "yellow"
+            }
+          ]
+        }
+      ]
+    },
+    "deserted_island.mushroom_cave": {
+      "script": "/shattered_islands/deserted_tutorial_island/scripts/mushroom_cave_trigger.py",
+      "when": "reach",
+      "cases": [
+        {
+          "if": [
+            {"check": "faces", "direction": "west"},
+            {"check": "part_begun", "quest": "escaping_deserted_island", "part": "get_mushrooms"},
+            {
+              "check": "part_has_all",
+              "quest": "escaping_deserted_island",
+              "part": "get_mushrooms",
+              "not": true
+            },
+            {
+              "check": "part_completed",
+              "quest": "escaping_deserted_island",
+              "part": "get_mushrooms",
+              "not": true
+            }
+          ],
+          "steps": [
+            {"tell": "You find an abundance of mushrooms...", "color": "yellow"},
+            {
+              "tell": "Sam Goodberry will be pleased - you should pick up some of the mushrooms and return to him. You reckon seventy mushrooms should be enough...",
+              "color": "yellow"
+            },
+            {
+              "do": "hint",
+              "text": "Tutorial Available: Taking and dropping items",
+              "help": "basics_taking_dropping",
+              "seconds": 90
+            }
+          ]
+        },
+        {
+          "if": [{"check": "faces", "direction": "west"}],
+          "steps": [{"tell": "You find an abundance of mushrooms...", "color": "yellow"}]
+        }
+      ]
+    },
+    "deserted_island.mushrooms": {
+      "script": "/shattered_islands/deserted_tutorial_island/scripts/mushroom_cave.py",
+      "when": "pick_up",
+      "stays_for_others": true,
+      "cases": [
+        {
+          "if": [
+            {"check": "part_begun", "quest": "escaping_deserted_island", "part": "get_mushrooms"},
+            {
+              "check": "part_has_all",
+              "quest": "escaping_deserted_island",
+              "part": "get_mushrooms",
+              "not": true
+            },
+            {
+              "check": "part_completed",
+              "quest": "escaping_deserted_island",
+              "part": "get_mushrooms",
+              "not": true
+            }
+          ],
+          "steps": [
+            {
+              "do": "change_item",
+              "fields": {"is_quest_item": true, "vanishes_when_dropped": true, "is_identified": true}
+            }
+          ]
+        },
+        {
+          "prevents": true,
+          "steps": [{"tell": "You don't see the need to take so many mushrooms with you...", "color": "yellow"}]
+        }
+      ]
+    },
+    "deserted_island.saw_branches": {
+      "script": "/python/items/sam_goodberry_saw.py",
+      "when": "use_item",
+      "item": "sam_goodberry_saw",
+      "cases": [
+        {
+          "if": [{"check": "part_has_all", "quest": "escaping_deserted_island", "part": "get_branches"}],
+          "prevents": true,
+          "steps": [{"tell": "You should return with the branches to Sam Goodberry.", "color": "yellow"}]
+        },
+        {
+          "if": [{"check": "used_on", "layer": "wall", "named": "thick branch tree", "tiles": 1}],
+          "prevents": true,
+          "steps": [
+            {"do": "give", "item": "deserted_island_branch", "count": 10},
+            {
+              "tell": "You cut down ten thick branches from the tree. You should return with the branches to Sam Goodberry.",
+              "color": "yellow"
+            }
+          ]
+        },
+        {
+          "prevents": true,
+          "steps": [{"tell": "Stand right next to a tree in order to cut down some branches.", "color": "#fdd017"}]
+        }
+      ]
+    }
+  },
+  "waits": {
+    "step 4: data": [
+      "/python/generic/bard_story.py",
+      "/python/generic/guard_drunk.py",
+      "/python/generic/npc_poker.py",
+      "/python/generic/random_move_block.py",
+      "/python/generic/waypoint_random_next.py",
+      "/python/items/",
+      "/python/monsters/death_message.py",
+      "/python/events/trigger/",
+      "/shattered_islands/berri_lur/temple_loki/desert_plane/scripts/old_treant.py",
+      "/shattered_islands/berri_lur/temple_loki/scripts/derwent.py",
+      "/shattered_islands/scripts/",
+      "/shattered_islands/eld_woods_island/clearhaven/mine/scripts/bomb_chest.py",
+      "/shattered_islands/everlink/scripts/hoofyard.py",
+      "/shattered_islands/lyondale_archipelago/morliana/hierro/scripts/",
+      "/shattered_islands/strakewood_island/"
+    ],
+    "step 4: Starlark": [
+      "/shattered_islands/scripts/strakewood_island/dark_cave_geyser.py",
+      "/shattered_islands/berri_lur/temple_loki/desert_plane/scripts/ladder.py",
+      "/python/houses/gardener.py",
+      "/shattered_islands/strakewood_island/underground_city/scripts/torches.py"
+    ],
+    "step 4: a part of the server": [
+      "/python/auctions/",
+      "/python/generic/apartment_out.py",
+      "/python/generic/apartment_seller.py",
+      "/python/generic/apartment_teleport.py",
+      "/python/generic/bank.py",
+      "/python/generic/info_poster.py",
+      "/python/generic/jail_exit.py",
+      "/python/generic/jail_guard.py",
+      "/python/generic/jail_manager.py",
+      "/python/generic/postoffice_clerk.py",
+      "/python/generic/postoffice_mailbox.py",
+      "/python/guilds/",
+      "/python/houses/",
+      "Arena",
+      "/shattered_islands/scripts/strakewood_island/greyton/greyton.arena"
+    ],
+    "nothing, it can be dropped": ["/planes/creation/scripts/"]
+  }
+}

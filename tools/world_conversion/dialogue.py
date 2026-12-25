@@ -10,12 +10,12 @@ from __future__ import annotations
 
 from collections import defaultdict
 import re
-from typing import Any, Callable, Iterable, Mapping, NamedTuple, Optional, Sequence
+from typing import AbstractSet, Any, Callable, Iterable, Mapping, NamedTuple, Optional, Sequence
 
 from . import ConversionError
 from .exits import Place
 from .interfaces import Node, Part, Quest, Speaker, State, services, slug, speaker_id
-from .source import Source, Thing, Values
+from .source import LAYERS, Source, Thing, Values
 
 
 Steps = list[dict[str, Any]]
@@ -83,9 +83,13 @@ CHECKS = {
     "friend_of": ("faction",),
     "speaker_fights_player": (),
     "speaker_fights": (),
+    "speaker_fights_a": ("race",),
     "event_option": ("option",),
     "has_offers": (),
     "speaker_uses_bow": (),
+    # Only in triggers.
+    "faces": ("direction",),
+    "used_on": ("layer", "named", "tiles"),
 }
 EFFECTS = {
     "start_part": ("quest", "part"),
@@ -100,10 +104,19 @@ EFFECTS = {
     "attack_player": (),
     "use_beacon": ("beacon",),
     "say_aloud": ("text",),
+    "say_aloud_one_of": ("texts",),
     "hint": ("text", "help", "seconds"),
     "close": (),
     "open_trade": (),
+    # Only in triggers.
+    "change_item": ("fields",),
 }
+
+# After these, the same talk is still open.
+HARMLESS = (None, "close", "hint", "say_aloud", "say_aloud_one_of", "open_trade")
+# What starts a trigger, with the kind of event that Classic has for it.
+WHEN = {"reach": "10", "use_item": "1", "pick_up": "5"}
+DIRECTIONS = "north northeast east southeast south southwest west northwest".split()
 
 PYTHON = "waits for step 4: Python code"
 TYPED = "waits for step 4: a typed word"
@@ -238,6 +251,8 @@ class Dialogues:
         uses: Uses,
         treasure: frozenset[str],
         shops: Mapping[str, Sequence[str]] = {},
+        given_by_triggers: AbstractSet[str] = frozenset(),
+        comes_with: Callable[[Thing, Thing], bool] = lambda item, inside: False,
     ):
         self.speakers, self.quests = speakers, quests
         self.values, self.fields = values, fields
@@ -245,6 +260,9 @@ class Dialogues:
         self.treasure = treasure  # What treasure lists give.
         # Who has a walk-in shop, and which topics besides the greeting offer its goods.
         self.shops = shops
+        self.given_by_triggers = given_by_triggers
+        # Whether an event inside an item is a trigger that all such items have.
+        self.comes_with = comes_with
         self.found: dict[TalkFinding, None] = {}
         self.given: list[tuple[str, dict[str, Any], TalkFinding]] = []
         self.given_again: set[tuple[str, str]] = set()  # Item and name.
@@ -369,7 +387,7 @@ class Dialogues:
                 for node in part.node.of("item"):
                     arch = node.attributes["arch"]
                     if (quest.id, part.id) not in ready and arch not in (
-                        given | self.uses.items | self.treasure
+                        given | self.uses.items | self.treasure | self.given_by_triggers
                     ):
                         reason = f"no map, treasure or talk gives {arch}"
                         self.find(BY_SCRIPT, quest.file, node, place, reason)
@@ -911,6 +929,8 @@ class _Talk:
             elif name == "enemy" and value in ("player", "any"):
                 who = "speaker_fights_player" if value == "player" else "speaker_fights"
                 found.append({"check": who})
+            elif name == "enemy_race":
+                found.append({"check": "speaker_fights_a", "race": value})
             elif name == "gender" and value in ("male", "female"):
                 found.append({"check": "gender", "gender": value})
             elif name == "faction_friend":
@@ -960,7 +980,7 @@ class _Talk:
             steps = list(_all_steps({"openings": (), "topics": [topic]}))
             # What happens in a topic can open another talk, which then has the answer.
             changes = any(
-                step.get("do") not in (None, "close", "hint", "say_aloud", "open_trade")
+                step.get("do") not in HARMLESS
                 or "go_on_with" in step
                 for step in steps
             ) or topic.get("is_part")
@@ -1120,7 +1140,7 @@ class _Steps:
                         {**({"if": way} if way else {}), "steps": inside}
                     )
             elif node.tag not in ("check", "ncheck", "or"):
-                if nested and node.tag == "choice":
+                if nested and (node.tag == "choice" or node.tag == "say" and node.children):
                     raise self.talk._refuse(node, "a random text in a case, not in its own topic")
                 if nested and node.tag == "inherit":
                     name = (node.get("name") or "").replace(" ", "_")
@@ -1152,6 +1172,9 @@ class _Steps:
             return self.of(found, name)
         if node.tag == "response":
             return self._answer(node, method)
+        if node.tag == "say" and node.children:
+            texts = [self._raw(child, child.text) for child in node.children[0].children]
+            return [{"do": "say_aloud_one_of", "texts": texts}]
         if node.tag == "say":
             return [{"do": "say_aloud", "text": self._raw(node, node.text)}]
         if node.tag == "trade":
@@ -1323,8 +1346,9 @@ class _Steps:
         step = {"do": "give", "item": thing.name.lower(), "count": given}
         if fields:
             step["fields"] = fields
-        if thing.children:
-            step["holds"] = [_held(talk.all, child) for child in thing.children]
+        inside = [child for child in thing.children if not talk.all.comes_with(thing, child)]
+        if inside:
+            step["holds"] = [_held(talk.all, child) for child in inside]
         happens_once = any(
             True
             for name in ("start", "complete")
@@ -1428,7 +1452,7 @@ def _held(talks: Dialogues, thing: Thing) -> dict[str, Any]:
 
 
 def schemas() -> dict[str, dict[str, Any]]:
-    """Return the Tilewright fields of a dialogue and a quest."""
+    """Return the Tilewright fields of a dialogue, a quest and a trigger."""
 
     text, flag, integer = {"type": "string"}, {"type": "boolean"}, {"type": "integer"}
 
@@ -1462,6 +1486,10 @@ def schemas() -> dict[str, dict[str, Any]]:
         "gender": words(("male", "female")),
         "faction": reference("faction"),
         "option": text,
+        "race": text,
+        "direction": words(DIRECTIONS),
+        "layer": words(LAYERS),
+        "tiles": integer,
         "not": flag,
     }
     conditions = several(record(condition))
@@ -1505,7 +1533,12 @@ def schemas() -> dict[str, dict[str, Any]]:
         "steps": needed(
             several(
                 record(
-                    {**step, "say_one_of": several(text), "choose": several(record(case))}
+                    {
+                        **step,
+                        "say_one_of": several(text),
+                        "texts": several(text),
+                        "choose": several(record(case)),
+                    }
                 )
             )
         ),
@@ -1537,5 +1570,11 @@ def schemas() -> dict[str, dict[str, Any]]:
             "can_be_repeated": flag,
             "repeat_after_seconds": integer,
             "parts": needed(several(record(part))),
+        },
+        "trigger": {
+            "when": needed(words(WHEN)),
+            "item": reference("proto"),
+            "stays_for_others": flag,
+            "cases": needed(several(record({**case, "prevents": flag}))),
         },
     }

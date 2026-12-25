@@ -416,7 +416,7 @@ otherwise. [World conversion](WORLD_CONVERSION.md) explains the rest.
 | `event.ai_actions` | any of: random_move, guard_stop | `path_attuned` |  | event | Only read when event.trigger is ai |
 | `event.inventory_is_shop_stock` | yes or no | `stock` |  | event | A merchant sells what is inside this event. Read by the script python/Merchant.py:76, which sets it to 0 once the stock is laid out |
 | `event.option` | text | `slaying` |  | event, map_event | Passed to the script |
-| `event.script` | text | `race` |  | event, map_event | Where the script is a talk, `event.dialogue` names its definition instead |
+| `event.script` | text | `race` |  | event, map_event | Where the script is a talk, `event.dialogue` names its definition instead, and where it is a trigger, `event.does` |
 | `event.trigger` | one of: none, apply, attack, death, drop, pickup, say, stop, time, throw, trigger, close, quest, ask_show, ai | `sub_type` |  | event |  |
 | `event.trigger` | one of: enter, leave, reset, spell_cast, skill_used, drop, pickup, put_in_container, apply, login, drop_command, take_command, examine; missing means none of them | `sub_type` |  | map_event | Things that happen anywhere on the map |
 

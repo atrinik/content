@@ -13,11 +13,14 @@ from typing import Iterator, Mapping, NamedTuple, Optional, Sequence
 from xml.parsers import expat
 
 from . import ConversionError
+from .changes import changed
 
 
 FOLDER = "maps/interfaces"
 QUEST_FILE = "quest.xml"
 SERVICES_FILE = Path(__file__).with_name("services.xml")
+# Who has a script of their own that talks in more than one way.
+CHARACTERS_FILE = Path(__file__).with_name("characters.xml")
 # Scripts that let many characters offer the same service.
 GENERIC = {
     f"/python/generic/{name}.py": (f"services.{name}", base)
@@ -26,6 +29,7 @@ GENERIC = {
         ("bartender", "Tavern.Bartender"),
         ("spell_seller", "Merchant.SpellSeller"),
         ("smith", "Smith.Smith"),
+        ("guard", "Guard.Guard"),
     )
 }
 PART_STATES = ("need_start", "need_finish", "need_complete", "need_complete_before_start")
@@ -190,12 +194,21 @@ def _check(node: Node, where: str, attributes: Sequence[str], children: Sequence
         )
 
 
+def characters() -> Mapping[str, Speaker]:
+    """Return those of characters.xml, as if their file were in a folder `services`."""
+
+    found: dict[str, Speaker] = {}
+    for node in parse(CHARACTERS_FILE.read_bytes(), CHARACTERS_FILE.name).children:
+        _interface(found, node, f"services/{CHARACTERS_FILE.name}", None, None)
+    return found
+
+
 def load_interfaces(root: Path) -> tuple[dict[str, Speaker], dict[str, Quest]]:
     speakers: dict[str, Speaker] = {}
     quests: dict[str, Quest] = {}
     for path in sorted((root / FOLDER).rglob("*.xml")):
         file = path.relative_to(root).as_posix()
-        top = parse(path.read_bytes(), file)
+        top = parse(changed(path.read_bytes(), file), file)
         found: dict[str, Speaker] = {}
         _check(top, file, (), ("quest", "interface"))
         for node in top.children:
@@ -219,7 +232,8 @@ def load_interfaces(root: Path) -> tuple[dict[str, Speaker], dict[str, Quest]]:
     for script, (name, base) in GENERIC.items():
         file = "maps" + script
         if (root / file).exists():
-            speakers[name] = simple_speaker(name, file, base)
+            speaker = characters().get(name) or simple_speaker(name, file, base)
+            speakers[name] = speaker._replace(file=file)
     return speakers, quests
 
 

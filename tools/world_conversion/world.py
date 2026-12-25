@@ -15,14 +15,14 @@ from .interfaces import speaker_id
 from .layout import Layout, arrange
 from .names import Names, names
 from .rules import LEVELS, level_schema, rules
-from .source import FLOOR, INTO_SOLID, ClassicMap, Material, Source, Thing, Values
+from .source import FLOOR, INTO_SOLID, LAYERS, ClassicMap, Material, Source, Thing, Values
 from .trade import Shops, TradeFinding, Trades, table, trade_schema, traders, without_goods
 from .translate import PLACED_FIELDS, LeftOut, Translator
 from .treasure import depth, faction, faction_schema, treasure_list, treasure_schema
+from .triggers import Script, Triggers
 
 
 CHUNK = 32
-LAYERS = ("sys", "floor", "mask", "item", "item2", "wall", "living", "effect")
 IDENTIFIER = re.compile(r"[a-z0-9][a-z0-9_.-]{0,127}")
 MAPS_FILE = "classic-maps.json"
 SEAM = "atrinik.org/seam"
@@ -67,6 +67,7 @@ class World(NamedTuple):
     items: Items
     talk_findings: tuple[TalkFinding, ...] = ()
     trade_findings: tuple[TradeFinding, ...] = ()
+    scripts: tuple[Script, ...] = ()  # Those that are still in the world.
 
 
 def identifier(name: str) -> str:
@@ -157,6 +158,7 @@ class Builder:
         self.findings: list[Finding] = []
         self.other_groups: dict[tuple[str, str], list[str]] = defaultdict(list)
         self.without_group: dict[str, dict[str, list[str]]] = {}
+        self.triggers = Triggers(source, self.values)
         self.talks = self._talks()
         self.traders = {
             (trader.place, id(trader.event)): trader
@@ -217,6 +219,7 @@ class Builder:
             ("dialogue", talks.definitions),
             ("quest", talks.quest_definitions),
             ("trade", trades.definitions),
+            ("trigger", self.triggers.definitions),
         ):
             for name, fields in sorted(found.items()):
                 documents[f"defs/{kind}/{name}.jsonc"] = _document(
@@ -234,6 +237,7 @@ class Builder:
             topics=sum(len(item["topics"]) for item in talks.definitions.values()),
             quests=len(talks.quest_definitions),
             trades=len(trades.definitions),
+            triggers=len(self.triggers.definitions),
             offers=sum(len(item.get("offers", ())) for item in trades.definitions.values()),
             items=sum(map(len, items.groups.values())),
             bags=len(items.bags),
@@ -259,6 +263,7 @@ class Builder:
             items,
             talks.findings,
             tuple(sorted(trades.findings)),
+            self.triggers.scripts,
         )
 
     def _without_group(self, thing: Thing, places: str, where: str) -> None:
@@ -347,6 +352,8 @@ class Builder:
             find_uses(source, self.values),
             frozenset().union(*(given(item.entries) for item in source.treasures.values())),
             self.shops.opens,
+            self.triggers.given,
+            self.triggers.comes_with,
         )
 
     def _at(self, place: Place) -> tuple[_Chunk, tuple[int, int]]:
@@ -478,6 +485,10 @@ class Builder:
         self._leave_out(left_out, f"{where} {thing.name}")
         self._note_group(thing, fields, where)
         self._link_talk(fields, owner)
+        trigger = self.triggers.of(thing, where)
+        if trigger:
+            del fields["event"]["script"]
+            fields["event"]["does"] = trigger
         if trader:
             fields["event"]["trade"] = trader.id
         if fields:
@@ -635,8 +646,8 @@ def _profile(table: Names, treasure_depth: int) -> dict[str, Any]:
     protos = {"type": "list", "items": proto}
     layer = {"type": "string", "values": list(LAYERS), "required": True}
     fields = table.schema()
-    for name in ("dialogue", "trade"):
-        fields["event"]["fields"][name] = {"type": "reference", "target": name}
+    for name, target in (("dialogue", "dialogue"), ("trade", "trade"), ("does", "trigger")):
+        fields["event"]["fields"][name] = {"type": "reference", "target": target}
     from_rules = rules().schema()
     talks = schemas()
     artifact = {
@@ -665,7 +676,7 @@ def _profile(table: Names, treasure_depth: int) -> dict[str, Any]:
         "profile/profile.jsonc": {
             "format": "tilewright.profile/1",
             "id": "atrinik",
-            "version": "0.5.0",
+            "version": "0.6.0",
             "projection": {"kind": "isometric", "tile_width": 48, "tile_height": 24},
             "render_layers": list(LAYERS),
             "ground_layers": ["floor", "mask"],
@@ -677,6 +688,7 @@ def _profile(table: Names, treasure_depth: int) -> dict[str, Any]:
                 "dialogue": {"schema": "schema/dialogue.jsonc"},
                 "quest": {"schema": "schema/quest.jsonc"},
                 "trade": {"schema": "schema/trade.jsonc"},
+                "trigger": {"schema": "schema/trigger.jsonc"},
                 "level_table": {"schema": "schema/level_table.jsonc"},
             },
             "object_fields": "schema/object.jsonc",
@@ -692,6 +704,7 @@ def _profile(table: Names, treasure_depth: int) -> dict[str, Any]:
         "profile/schema/faction.jsonc": schema(faction_schema(table)),
         "profile/schema/dialogue.jsonc": schema(talks["dialogue"]),
         "profile/schema/quest.jsonc": schema(talks["quest"]),
+        "profile/schema/trigger.jsonc": schema(talks["trigger"]),
         "profile/schema/trade.jsonc": schema(trade_schema()),
         "profile/schema/level_table.jsonc": schema(level_schema()),
         "profile/schema/zone.jsonc": schema(table.zone_schema()),
@@ -711,7 +724,7 @@ def _text(document: Mapping[str, Any]) -> str:
     A dialogue gets a line for each step, and a quest one for each setting of a part.
     """
 
-    is_talk = document.get("type") in ("dialogue", "quest")
+    is_talk = document.get("type") in ("dialogue", "quest", "trigger")
 
     def compact(value: Any) -> str:
         return json.dumps(value, ensure_ascii=False, separators=(", ", ": "))

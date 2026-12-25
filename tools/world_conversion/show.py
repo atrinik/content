@@ -1,4 +1,4 @@
-"""Print the talks, quests and trades of a converted world for a person to read.
+"""Print the talks, quests, trades and triggers of a converted world for a person to read.
 
     python3 -m tools.world_conversion.show build/world-conversion melanye
 """
@@ -130,6 +130,23 @@ def quest(name: str, item: Fields) -> Iterator[str]:
             yield f"      needs {part['needs_kills']} kills"
 
 
+def trigger(name: str, item: Fields) -> Iterator[str]:
+    what = f" {item['item']}" if "item" in item else ""
+    stays = ", and it stays for others" if item.get("stays_for_others") else ""
+    yield f"Trigger {name}"
+    yield f"  When a player does this: {item['when']}{what}{stays}"
+    for number, case in enumerate(item["cases"], 1):
+        when = f"if {_conditions(case)}" if "if" in case else "in any other case"
+        instead = ", instead of what usually happens" if case.get("prevents") else ""
+        yield f"  {number}. {when}{instead}:"
+        yield from _steps(case["steps"], "      ")
+
+
+def _is_about(item: Fields, quests: set[str]) -> bool:
+    steps = [one for case in item["cases"] for one in (*case.get("if", ()), *case["steps"])]
+    return any(one.get("quest") in quests for one in steps)
+
+
 def _stock(item: Fields) -> str:
     if "stock" in item:
         return f", {item['stock']} in stock"
@@ -217,17 +234,20 @@ def find(root: Path, wanted: str) -> list[str]:
         lines += [*quest(name, quests[name]), ""]
     for name in shown:
         lines += [*talk(name, talks[name]), ""]
+    for name, item in _load(root, "trigger").items():
+        if word in name or _is_about(item, about):
+            lines += [*trigger(name, item), ""]
     return lines
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = argparse.ArgumentParser(prog="python3 -m tools.world_conversion.show")
     parser.add_argument("conversion", type=Path, help="the output of a conversion")
-    parser.add_argument("name", help="a part of the name of a character or quest")
+    parser.add_argument("name", help="a part of the name of a character, quest or trigger")
     arguments = parser.parse_args(argv)
     lines = find(arguments.conversion, arguments.name)
     if not lines:
-        print(f"no talk, quest or trade with {arguments.name}", file=sys.stderr)
+        print(f"no talk, quest, trade or trigger with {arguments.name}", file=sys.stderr)
         return 1
     print("\n".join(lines).rstrip())
     return 0

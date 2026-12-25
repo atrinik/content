@@ -115,8 +115,9 @@ player anything to buy or to give: something without a limit, or with some left.
 
 `tools/world_conversion/services.xml` holds the words that Classic's Python says for
 merchants, taverns, smiths, temples and guards, in the form of the interface files. Talks
-build on them as before. Ordinary guards do not have theirs yet: they get them from a script
-of their own, which also shouts in a fight.
+build on them as before. What ordinary guards shout in a fight is in
+`characters.xml` beside it. In Classic they are silent then, because their script forgets to
+import `random` and stops. The new world has what it was meant to say.
 
 ## Walk-in shops
 
@@ -161,7 +162,6 @@ things of Classic that have no place here, with the reason:
 | `a shop that is not in the list` | Goods or shop floors on a map that `trade.json` does not name. They stay in the world as they are |
 | `costs less than another pays for it` | A way to make money out of nothing |
 | `waits for step 4: a service with a program of its own` | Banks, the post, auctions, houses and apartments, and posters. They keep the script in `event.script` |
-| `waits for the scripts: a character with words in Python` | Ordinary guards. Their words are ready in `services.xml` |
 | `broken: ...` | A merchant without goods, a trade that no talk opens, words for goods that are not there, and the like |
 
 Guards who stop a player for a bounty, and those who end it, are in `talks` of the report.

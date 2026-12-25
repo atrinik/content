@@ -46,6 +46,7 @@ the Tilewright release pinned in `.github/workflows/check.yml`.
 | Interface files | Definitions of the types `dialogue` and `quest`. See [Dialogue and quests](WORLD_DIALOGUE.md) |
 | Goods and services: in walk-in shops, in the events of merchants, and in Python | Definitions of the type `trade`. See [Trade and services](WORLD_TRADE.md) |
 | Tables in Classic's program: levels, colors, values of spells | A definition of the type `level_table`, and the group `spell` of each spell. See [Groups, bags, levels and spells](WORLD_RULES.md) |
+| Simple scripts, now those of the Deserted Island | Definitions of the type `trigger`. See [Triggers](WORLD_TRIGGERS.md) |
 | Fields | Fields with clear names and plain units |
 | Exits | Portals to an exact tile |
 | Where each old map lies, and all its settings | `classic-maps.json`, because scripts, quests and map resets go by map |
@@ -92,7 +93,14 @@ lists what waits for a later step and what is broken. To read one talk with its 
 python3 -m tools.world_conversion.show build/world melanye
 ```
 
-Scripts and map paths follow with their own stages.
+A few texts and places differ from Classic on purpose, such as where the boat from the
+Deserted Island goes. `changed_on_purpose` in the report lists them.
+
+## Scripts
+
+Scripts that only say "when this happens, do that" become definitions of the type
+`trigger`. [Triggers](WORLD_TRIGGERS.md) describes them. `scripts` in the report lists all
+others with their places and what they wait for.
 
 ## Trade and services
 

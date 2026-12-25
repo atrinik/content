@@ -13,6 +13,7 @@ from typing import Any, Mapping, Optional, Sequence
 
 from . import ConversionError
 from .compare import compare
+from .changes import changes
 from .names import names
 from .play import Outcome
 from .rules import rules
@@ -23,6 +24,7 @@ from .world import Builder, World, write
 
 REPORT = "report.json"
 REPORT_FORMATS = (  # The current one first.
+    "atrinik.world-conversion/6",
     "atrinik.world-conversion/5",
     "atrinik.world-conversion/4",
     "atrinik.world-conversion/3",
@@ -57,9 +59,13 @@ def _summary(world: World, compared: Optional[Outcome]) -> str:
     findings = Counter(finding.kind for finding in world.findings)
     talks = Counter(finding.kind for finding in world.talk_findings)
     trade = Counter(finding.kind for finding in world.trade_findings)
+    scripts: Counter[str] = Counter()
+    for script in world.scripts:
+        scripts[script.waits_for] += len(script.places)
     told = {
         "talks": compared.talks,
         "replies": compared.replies,
+        "situations of triggers": compared.triggers,
         "openings, topics, cases and answers that never came up": len(compared.unused),
         "answers at which Classic's own script stops": len(compared.broken),
     } if compared else {}
@@ -88,6 +94,7 @@ def _summary(world: World, compared: Optional[Outcome]) -> str:
             *rows_of("To check by hand", dict(findings.most_common())),
             *rows_of("Talks and quests: what is left", dict(sorted(talks.items()))),
             *rows_of("Shops and services: to check by hand", dict(sorted(trade.items()))),
+            *rows_of("Scripts that wait, by who gets them: places", dict(sorted(scripts.items()))),
             *rows_of("Talks compared with Classic", told),
             *rows_of("Left out, as nothing uses it", dict(left_out.most_common())),
         ]
@@ -117,6 +124,8 @@ def convert(
             for item, places in world.left_out.items()
         ],
         "trade": [finding._asdict() for finding in world.trade_findings],
+        "changed_on_purpose": changes(),
+        "scripts": [script._asdict() for script in world.scripts],
         "trade_left_out": table().left_out,
         "items": world.items._asdict(),
         "rules_left_out": rules().left_out,
@@ -129,6 +138,7 @@ def convert(
         world.findings,
         world.left_out,
         world.talk_findings,
+        world.scripts,
     )
     if compared.talks:
         report["talks_compared"] = compared.talks._asdict()

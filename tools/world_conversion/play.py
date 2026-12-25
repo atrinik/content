@@ -23,9 +23,10 @@ from types import CodeType, ModuleType, SimpleNamespace
 from typing import Any, Callable, Iterable, Iterator, Mapping, NamedTuple, Optional
 
 from . import ConversionError
-from .dialogue import WAITING, within
+from .changes import changed, changes
+from .dialogue import DIRECTIONS, WAITING, within
 from .interfaces import FOLDER, GENERIC, Node, Quest, Speaker, slug
-from .source import Thing
+from .source import LAYERS, Thing
 
 
 PLAYER = "Somebody"
@@ -37,6 +38,9 @@ REPOSITORY = Path(__file__).resolve().parents[2]
 SCRIPTS = REPOSITORY / "maps/python"
 OWN_MODULES = ("Language", "Interface", "QuestManager")
 SERVICE_MODULES = ("Merchant", "Tavern", "Smith", "Temple", "Guard")
+# Classic forgets to import this, so its guards say nothing while they fight. The world
+# has the words that they were meant to say.
+MISSING_IMPORTS = {"services.guard": ("random",)}
 CLICKS = 6
 MOST_SITUATIONS = 1200
 MOST_ANSWERS, MOST_TEXT = 16, 4096
@@ -75,6 +79,7 @@ class Asked(NamedTuple):
     regions: tuple[str, ...]
     factions: tuple[str, ...]
     options: tuple[str, ...]
+    races: tuple[str, ...] = ()  # Of whoever is fought.
 
 
 class Case(NamedTuple):
@@ -100,6 +105,7 @@ class _Object:
         self.archname, self.name, self.title, self.msg = arch, name, "", ""
         self.type = self.magic = self.sub_type = self.last_sp = self.exp = 0
         self.nrof = 1
+        self.race = ""
         self.env: Any = None
         self.map: Any = None
         self.inv: list[_Object] = []
@@ -196,6 +202,9 @@ class _Npc(_Object):
         self._events.append(("attack_player",))
 
     def Say(self, text):
+        if isinstance(text, _OneOf):
+            self._events.append(("say_aloud_one_of", *text.texts))
+            return
         self._events.append(("say_aloud", text))
 
     def Cast(self, spell, _):
@@ -291,8 +300,11 @@ def _stand_ins(
     server = ModuleType("Atrinik")
     vars(server).update(
         Type=SimpleNamespace(
-            PLAYER=1, MONSTER=80, REGION_MAP=REGION_MAP, SKILL=43, SPELL=29, CONTAINER=122
+            PLAYER=1, MONSTER=80, REGION_MAP=REGION_MAP, SKILL=43, SPELL=29, CONTAINER=122,
+            FLOOR=71,
         ),
+        SetReturnValue=lambda value: events().append(("returns", value)),
+        **{f"LAYER_{name.upper()}": number for number, name in enumerate(LAYERS)},
         Gender=SimpleNamespace(NEUTER=0, MALE=1, FEMALE=2, HERMAPHRODITE=3),
         QUEST_TYPE_KILL=1,
         QUEST_TYPE_ITEM=2,
@@ -361,6 +373,10 @@ class Classic:
             folder = Path(stack.enter_context(tempfile.TemporaryDirectory()))
             maps = folder / "maps"
             shutil.copytree(self._root / FOLDER, maps / "interfaces")
+            for file in {change["file"] for change in changes()}:
+                path = folder / file  # Not a map: the scripts are not given any.
+                if path.exists():
+                    path.write_bytes(changed(path.read_bytes(), file))
             (maps / "python").mkdir()
             stack.enter_context(_modules_of(REPOSITORY / "tools", ("utils", "compilers")))
             from compilers.interface_compiler import InterfaceCompiler  # type: ignore
@@ -493,9 +509,9 @@ class Meeting:
         self._npc = _Npc(case, self._events, classic._name_of)
         quest = case.speaker.quest
         self._player = _Player(situation, quest, self._events)
-        self._npc._enemy = {"player": self._player, "other": self._npc}.get(
-            situation.enemy or ""
-        )
+        enemies: dict[str, Any] = {"player": self._player, "other": self._npc}
+        enemies.update((race, _Object(race=race)) for race in case.asked.races)
+        self._npc._enemy = enemies.get(situation.enemy or "")
         self._npc.f_can_use_bow = situation.uses_bow
         self.event = _Object(type=118)
         # By the text and target of a link. If goods share a name, only the first of them
@@ -563,6 +579,8 @@ class Meeting:
             "me": self._npc,
             "msg": message,
         }
+        for name in MISSING_IMPORTS.get(self._case.speaker.id, ()):
+            names[name] = self._classic._modules[name]
         try:
             exec(self._classic._codes[self._case.speaker.id], names)
         except KeyError as error:
@@ -809,6 +827,8 @@ class Converted:
             found = self._enemy == "player"
         elif what == "speaker_fights":
             found = self._enemy is not None
+        elif what == "speaker_fights_a":
+            found = self._enemy == condition["race"]
         elif what == "has_offers":
             found = bool(self._offered())
         elif what == "speaker_uses_bow":
@@ -893,6 +913,8 @@ class Converted:
         elif what == "close":
             self.closed = True
             yield (what,)
+        elif what == "say_aloud_one_of":
+            yield (what, *step["texts"])
         else:
             yield what, step[{"cast": "spell", "use_beacon": "beacon"}.get(what, "text")]
 
@@ -1041,7 +1063,7 @@ def situations(case: Case) -> Iterator[Situation]:
             frozenset(some(asked.regions)),
             frozenset(some(asked.factions)),
             chance.choice(tuple(GENDERS)),
-            chance.choice((None, None, "player", "other")),
+            chance.choice((None, None, "player", "other", *asked.races)),
             chance.choice(("", *asked.options)),
             chance.random() < 0.2,
             chance.random() < 0.2,
@@ -1053,7 +1075,9 @@ def asked(speaker: Speaker, title_of: Callable[[Mapping[str, Any]], str]) -> Ask
     """Collect from the interface files what the conditions of a talk ask for."""
 
     items: dict[Item, None] = {}
-    words: dict[str, dict[str, None]] = {"region_map": {}, "faction_friend": {}, "options": {}}
+    words: dict[str, dict[str, None]] = {
+        name: {} for name in ("region_map", "faction_friend", "options", "enemy_race")
+    }
 
     def add(node: Node, count: int) -> None:
         arch = (node.get("arch") or "").lower()
@@ -1079,6 +1103,7 @@ def asked(speaker: Speaker, title_of: Callable[[Mapping[str, Any]], str]) -> Ask
         tuple(words["region_map"]),
         tuple(name.lower() for name in words["faction_friend"]),
         tuple(words["options"]),
+        tuple(words["enemy_race"]),
     )
 
 
@@ -1087,6 +1112,7 @@ class Outcome(NamedTuple):
     replies: int  # Everything that was compared.
     unused: tuple[str, ...]  # Openings, topics, cases and answers that never came up.
     broken: tuple[str, ...]  # Where Classic's own script stops with an error.
+    triggers: int = 0  # Situations in which triggers were compared.
 
 
 class Checks(NamedTuple):
@@ -1095,6 +1121,8 @@ class Checks(NamedTuple):
     title_of: Callable[[Mapping[str, Any]], str]  # The name of a given item.
     place_of: Callable[[str, int, int], tuple]
     same_gift: Callable[[Thing, bool, Mapping[str, Any]], bool]
+    # What the flags are called that a script can set, as in "f_quest_item".
+    flags: Mapping[str, str] = {}
 
 
 def play(
@@ -1196,6 +1224,254 @@ def play(
 
 
 HELLO = "hello"
+
+
+class Deed(NamedTuple):
+    """Somebody reaches a place, or uses or picks up something."""
+
+    situation: Situation
+    direction: int  # 1 to 8, clockwise from north, or 0.
+    near: Optional[tuple[int, str, int, int]]  # Layer, name, and how far away.
+
+
+# What a script may call without a word in its trigger: sounds, the journal, statistics.
+UNSEEN = {"Sound", "JournalIntent", "JournalCommit", "JournalAbort"}
+UNSEEN |= {"MetricAdd", "MetricKeyedAdd", "MetricMarkUnique", "QuestStatus"}
+# What the comparison looks at in another way.
+SEEN_ELSEWHERE = {"env", "inv", "quest_container", "nrof", "thing"}
+SEEN_ELSEWHERE |= {"savebed_map", "bed_x", "bed_y"}
+
+
+def _looks(thing: _Object) -> tuple:
+    """Return everything about an object and what is in it that a script could change."""
+
+    own = {
+        key: list(value) if isinstance(value, list) else value
+        for key, value in vars(thing).items()
+        if not key.startswith("_") and key not in SEEN_ELSEWHERE
+    }
+    return own, [(inside.nrof, _looks(inside)) for inside in thing.inv]
+
+
+def _notes(thing: _Object) -> list[tuple]:
+    """Return what a script has written on a quest and its parts, apart from their status."""
+
+    found = [(thing.name, thing.keys)] if thing.keys else []
+    return found + [note for inside in thing.inv for note in _notes(inside)]
+
+
+class _Doer(_Player):
+    def __init__(self, classic: Classic, deed: Deed, quest: Optional[Quest], events):
+        super().__init__(deed.situation, quest, events)
+        self._classic, self._near, self.direction = classic, deed.near, deed.direction
+        self.map = self
+
+    def SquaresAround(self, tiles):
+        around = range(-tiles, tiles + 1)  # Without the tile of the player.
+        return [(self, x, y) for x in around for y in around if x or y]
+
+    def GetLayer(self, x, y, layer):
+        if self._near and self._near[0] == layer and self._near[2:] == (x, y):
+            return [_Object(name=self._near[1], type=71)]
+        return []
+
+    def CreateObject(self, arch):
+        made = self._classic._create(arch)
+        made.InsertInto(self)
+        return made
+
+    def __getattr__(self, name):
+        if name in UNSEEN:
+            return lambda *_, **__: None
+        if name.startswith("__"):
+            raise AttributeError(name)
+        raise ConversionError(f"no trigger has the effect of {name}")
+
+
+class _Trigger(Converted):
+    """Carries out the definition of a trigger, as `docs/WORLD_TRIGGERS.md` says."""
+
+    closed = True  # There is no window.
+
+    def __init__(self, deed: Deed, definition, quest: Optional[str], quests, title_of):
+        asked = Asked((), (), (), ())
+        nobody = Case(None, "", (), asked)  # type: ignore[arg-type]
+        super().__init__(nobody, {"quest": quest}, quests, deed.situation, title_of)
+        self._deed, self._definition = deed, definition
+
+    def holds(self, condition: Mapping[str, Any]) -> bool:
+        what = condition["check"]
+        if what == "faces":
+            found = self._deed.direction == 1 + DIRECTIONS.index(condition["direction"])
+        elif what == "used_on":
+            found = False
+            if self._deed.near:
+                layer, name, x, y = self._deed.near
+                found = (LAYERS[layer], name) == (condition["layer"], condition["named"])
+                found = found and 1 <= max(abs(x), abs(y)) <= condition["tiles"]
+        else:
+            return super().holds(condition)
+        return found is not condition.get("not", False)
+
+    def act(self) -> tuple[Optional[int], bool, list[Event]]:
+        """Return which case it was, whether it prevents the usual, and what it did."""
+
+        for index, case in enumerate(self._definition["cases"]):
+            if all(map(self.holds, case.get("if", ()))):
+                events = [event for step in case["steps"] for event in self._run(step)]
+                return index, case.get("prevents", False), events
+        return None, False, []
+
+    def _do(self, step: Mapping[str, Any]) -> Iterator[Event]:
+        if step["do"] == "change_item":
+            yield "change_item", dict(step["fields"])
+        else:
+            yield from super()._do(step)
+
+
+def _deeds(definition: Mapping[str, Any], quest: Optional[Quest], title_of, targets):
+    """Return every situation that can matter to a trigger, and some that must not."""
+
+    steps = [one for case in definition["cases"] for one in (*case.get("if", ()), *case["steps"])]
+    parts = sorted({one["part"] for one in steps if "part" in one})
+    needs = [node for part in parts for node in quest.parts[part].node.of("item")] if quest else []
+    used = definition.get("item")
+    own = (Item(used, title_of({"item": used})),) if used else ()
+    places: list[tuple[int, Optional[tuple[int, str, int, int]]]] = [(d, None) for d in range(9)]
+    around = [(x, y) for x in (-1, 0, 1) for y in (-1, 0, 1)]
+    for layer, name in targets:
+        places += [(0, (layer, name, x, y)) for x, y in (*around, (2, 0), (0, -2))]
+        places += [(0, (layer + 1, name, 1, 0)), (0, (layer, name + " ", 1, 0))]
+    counts = [
+        [
+            (node, number)
+            for number in sorted({0, 1, int(node.get("nrof") or 1) - 1,
+                                  int(node.get("nrof") or 1), int(node.get("nrof") or 1) + 5})
+        ]
+        for node in needs
+    ]  # fmt: skip
+    for states in itertools.product((NONE, STARTED, COMPLETED, FAILED), repeat=len(parts)):
+        known = {part: (state, 0) for part, state in zip(parts, states) if state != NONE}
+        ends = {state for state, _ in known.values()}
+        whole = next((s for s in (STARTED, FAILED, COMPLETED) if s in ends), NONE)
+        for having in itertools.product(*counts):
+            items = tuple(
+                Item(node.attributes["arch"].lower(), node.get("name") or "", number)
+                for node, number in having
+                if number
+            )
+            situation = Situation(
+                whole, known, own + items, frozenset(), frozenset(), "male", None, "", False
+            )
+            for direction, near in places:
+                yield Deed(situation, direction, near)
+
+
+def play_triggers(
+    classic: Classic,
+    triggers: Mapping[str, tuple[str, Mapping[str, Any]]],  # Script and definition.
+    quests_of_classic: Mapping[str, Quest],
+    quests: Mapping[str, Any],
+    checks: Checks,
+) -> int:
+    """Run the script and the definition of each trigger side by side, and count."""
+
+    count = 0
+    all_steps = [one for _, item in triggers.values() for case in item["cases"]
+                 for one in case.get("if", ())]  # fmt: skip
+    targets = sorted(
+        {(LAYERS.index(c["layer"]), c["named"]) for c in all_steps if c["check"] == "used_on"}
+    )
+    for name, (script, definition) in triggers.items():
+        path = classic._root / f"maps{script}"
+        code = compile(path.read_text(encoding="utf-8"), str(path), "exec")
+        steps = [one for case in definition["cases"]
+                 for one in (*case.get("if", ()), *case["steps"])]  # fmt: skip
+        about = {one["quest"] for one in steps if "quest" in one}
+        if len(about) > 1:
+            raise ConversionError(f"{name}: a trigger about several quests is not compared yet")
+        quest = next(iter(about), None)
+        old_quest = quests_of_classic[quest] if quest else None
+        cases = set(range(len(definition["cases"])))
+        for deed in _deeds(definition, old_quest, checks.title_of, targets):
+            new = _Trigger(deed, definition, quest, quests, checks.title_of)
+            index, prevents, mine = new.act()
+            cases.discard(index)  # type: ignore[arg-type]
+            returned, theirs, state, safe = _in_classic(
+                classic, code, deed, old_quest, definition, checks
+            )
+            if definition["when"] == "reach":
+                returned = prevents  # Nothing else happens there.
+            if (
+                _same(theirs, mine, checks) is None
+                or bool(returned) != prevents
+                or state != new.state()
+                or safe != new.safe_place
+            ):
+                raise ConversionError(
+                    f"{name}: in {deed}\nClassic: {returned} {theirs}\n         {state}\n"
+                    f"here:    {prevents} {mine}\n         {new.state()}"
+                )
+            count += 1
+        if cases:
+            raise ConversionError(f"{name}: these cases never come up: {sorted(cases)}")
+    return count
+
+
+def _in_classic(classic: Classic, code: CodeType, deed: Deed, quest, definition, checks: Checks):
+    """Return what a script returns and does, and the state of the player afterwards."""
+
+    events: list[Event] = []
+    player = _Doer(classic, deed, quest, events)
+    if "item" in definition:
+        thing = player.FindObject(archname=definition["item"])
+    else:
+        # Not yes and not no, so that both would be a change.
+        thing = _Object(nrof=10, **dict.fromkeys(checks.flags))
+    carried = list(player.inv)
+
+    def looks() -> list:
+        # The number of a used item is in the inventory, which is compared as well.
+        quests = player.quest_container
+        return [
+            _looks(player)[0],
+            _looks(thing),
+            None if "item" in definition else thing.nrof,
+            [(id(one), _looks(one)) for one in carried if one in player.inv or one is thing],
+            quests.magic,
+            _notes(quests),
+        ]
+
+    before = looks()
+    classic._events, classic._meeting = events, None
+    exec(code, {"__name__": "trigger", "activator": player, "pl": player, "me": thing})
+    returned = None
+    result: list[Event] = []
+    for event in events:
+        if event[0] == "returns":
+            returned = event[1]
+        elif event[0] == "tell":
+            # Classic begins many of these lines with an empty one.
+            result.append(("tell", event[1].strip("\n"), event[2] and event[2].lower()))
+        else:
+            result.append(event)
+    if definition["when"] == "pick_up":
+        own = {flag: vars(thing)[flag] for flag in checks.flags}
+        fields = {checks.flags[flag]: on for flag, on in own.items() if on is not None}
+        if fields:
+            result.append(("change_item", fields))
+        vars(thing).update(dict.fromkeys(checks.flags))
+    gone = [id(one) for one in carried if one not in player.inv and one is not thing]
+    before[3] = [one for one in before[3] if one[0] not in gone]
+    others = list(zip(before, looks()))
+    for made in player.inv:
+        if not any(made is one for one in carried):
+            others.append((_looks(classic._create(made.archname)), _looks(made)))
+    result += [("changes something else", old, new) for old, new in others if old != new]
+    where = (player.savebed_map, player.bed_x, player.bed_y)
+    safe = checks.place_of(*where) if player.savebed_map else None
+    state = Meeting.state(SimpleNamespace(_player=player))  # type: ignore[arg-type]
+    return returned, result, state, safe
 
 
 def _purchases(classic: Classic, case: Case, situation: Situation, new: Converted) -> int:

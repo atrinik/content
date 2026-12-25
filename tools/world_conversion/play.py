@@ -1234,9 +1234,9 @@ class Deed(NamedTuple):
     near: Optional[tuple[int, str, int, int]]  # Layer, name, and how far away.
 
 
-# What a script may call without a word in its trigger: Classic counts, plays or saves here.
+# What a script may call without a word in its trigger: sounds, the journal, statistics.
 UNSEEN = {"Sound", "JournalIntent", "JournalCommit", "JournalAbort"}
-UNSEEN |= {"MetricAdd", "MetricKeyedAdd", "MetricMarkUnique"}
+UNSEEN |= {"MetricAdd", "MetricKeyedAdd", "MetricMarkUnique", "QuestStatus"}
 # What the comparison looks at in another way: the inventory, the quests and a safe place.
 SEEN_ELSEWHERE = {"inv", "env", "quest_container", "savebed_map", "bed_x", "bed_y"}
 

@@ -115,7 +115,7 @@ class Looks:
                 self._definitions[name] = found
         elif found and found != self._shown(Thing(thing.name, (), None, ())):
             key = name, json.dumps(found)
-            self._others.setdefault(key, (found, []))[1].append(where)
+            self._others.setdefault(key, (found, []))[1].append(where.rstrip(":"))
 
     def _shown(self, thing: Thing) -> Optional[dict[str, Any]]:
         fields = self.values.fields(thing)
@@ -141,12 +141,17 @@ class Looks:
             found["look"] = in_words(self.parts[picture])
         else:
             found["why"] = ON_PURPOSE
+        # The server only goes by the picture.
+        if not found["look"] and self.parts.get(picture):
+            raise ConversionError(
+                f"{thing.name}: a {kind} shows nothing, but its picture {picture} has a look"
+            )
         return {**found, "magic": magic(fields)}
 
     def report(self) -> dict[str, Any]:
         """Return what every item shows, and the looks that only special items have.
 
-        Special is an artifact, or something at a place with a picture that no plain
+        Special is an artifact, or something at a place, with a look that no plain
         definition has. The special looks must be those of the list kept by hand, so
         that nobody adds one unknowingly.
         """
@@ -166,10 +171,11 @@ class Looks:
         for found in others:
             if found["look"] and found["look"] not in plain:
                 special[found["look"]].update(
-                    f"{found['definition']} at {place}" for place in found["places"]
+                    f"{found['definition']}: {place}" for place in found["places"]
                 )
         known = set(by_hand()["only_special"])
-        new, gone = sorted(special.keys() - known), sorted(known - special.keys())
+        new = {look: sorted(special[look]) for look in sorted(special.keys() - known)}
+        gone = sorted(known - special.keys())
         if new or gone:
             raise ConversionError(
                 "the looks that only special items have are not those of only_special in"

@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+import re
 import tempfile
 import unittest
 from unittest import mock
@@ -524,8 +525,13 @@ class WorldConversionTests(unittest.TestCase):
             thing("sword", 1, cursed=1, item_quality=5, name="secret"),
             thing("chest", 1, 1, "arch sword\nis_magical 1\nend\n"),
         )
-        with self.assertRaisesRegex(ConversionError, "New: .'sword gold gold'., gone: ..[.]"):
-            self.convert()
+        for listed, message in (
+            ([], "New: {'sword gold gold': ['red']}, gone: []"),
+            (["sword gold gold", "axe steel"], "New: {}, gone: ['axe steel']"),
+        ):
+            with mock.patch.dict(by_hand(), {"only_special": listed}):
+                with self.assertRaisesRegex(ConversionError, re.escape(message)):
+                    self.convert()
         with mock.patch.dict(by_hand(), {"only_special": ["sword gold gold"]}):
             world = self.convert()
         output = self.check_written(world)
@@ -577,9 +583,35 @@ class WorldConversionTests(unittest.TestCase):
             with self.assertRaisesRegex(ConversionError, f"{message} of worn items"):
                 self.compare(output, world)
 
-        self.add("arch/new.arc", "Object axe\ntype 15\nface axe.101\nend\n")
-        with self.assertRaisesRegex(ConversionError, "axe has no line"):
-            self.convert()
+        twice = json.loads(good)
+        twice["fields"]["pictures"].append(twice["fields"]["pictures"][0])
+        path.write_text(json.dumps(twice), encoding="utf-8")
+        with self.assertRaisesRegex(ConversionError, "looks of worn items"):
+            self.compare(output, world)
+
+        for item, message in (
+            ("type 15\nface axe.101", "axe has no line"),
+            # An arrow shows nothing, but the server would find the look of its picture.
+            ("type 13\nface sword.101", "sword has a look"),
+        ):
+            self.add("arch/new.arc", f"Object axe\n{item}\nend\n")
+            with self.assertRaisesRegex(ConversionError, message):
+                self.convert()
+
+    def test_things_at_places_can_have_a_special_look(self):
+        self.add(
+            "arch/things.arc",
+            "Object sword\ntype 15\nface sword.101\nend\n"
+            "Object ogre_with_sword\ntype 80\narch sword\nface sword_red.102\nend\nend\n",
+        )
+        self.add_map("a", lawn(), thing("chest", 1, 1, "arch sword\nface mail.101\nend\n"))
+        looks = {
+            "shirt steel woad, pauldrons steel": ["sword: /a 1,1"],
+            "sword gold gold": ["sword: in ogre_with_sword"],
+        }
+        with mock.patch.dict(by_hand(), {"only_special": list(looks)}):
+            world = self.convert()
+        self.assertEqual(world.looks["only_special"], looks)
 
     def test_bad_looks_are_refused(self):
         self.add_map("a", lawn())
@@ -590,9 +622,19 @@ class WorldConversionTests(unittest.TestCase):
             [["s" * 41, "steel"]],
             [["sword", "pink"]],
             [["sword", *["steel"] * 5]],
+            [["sword", "steel", "gold", "woad"], ["shield", "bone", "iron"]],
         ):
-            self.add("figures/looks.json", json.dumps({**LOOKS, "items": {"sword": look}}))
+            colours = {"dyes": {"woad": "#3560b4", "bone": "#e6decb"}}
+            colours["metals"] = {"steel": "#8996ac", "gold": "#d19a35", "iron": "#6c717e"}
+            looks = {**LOOKS, "colours": colours, "items": {"sword": look}}
+            self.add("figures/looks.json", json.dumps(looks))
             with self.subTest(look), self.assertRaisesRegex(ConversionError, "look of sword"):
+                self.convert()
+        for colours in ({"Woad": "#3560b4"}, {"woad": "blue"}, {"steel": "#3560b4"}):
+            groups = {"dyes": colours, "metals": {"steel": "#8996ac"}}
+            looks = {**LOOKS, "colours": groups, "items": {}}
+            self.add("figures/looks.json", json.dumps(looks))
+            with self.subTest(colours), self.assertRaisesRegex(ConversionError, "colours? of looks"):
                 self.convert()
 
     def test_magic_shows_the_strongest_harm(self):
@@ -614,9 +656,15 @@ class WorldConversionTests(unittest.TestCase):
         self.assertEqual(set(table["worn"]), {kinds[str(number)] for number in WORN})
         self.assertLessEqual(set(table["without_look"]), set(kinds.values()))
         self.assertEqual(set(table["not_worn"]), {FORCE})
-        for kind, group in rules().group_of.items():
-            if group in ("weapons", "clothing", "jewellery"):
-                self.assertIn(kind, [*table["worn"], *table["without_look"]])
+        # A new kind of item has to go into one of the three.
+        never_worn = (
+            "scroll spell_book mana_crystal potion food drink flesh gem pearl jewel nugget book"
+            " lamp_fuel compass start_map region_map organic inorganic building_material painting"
+            " remains container misc key"
+        ).split()
+        self.assertCountEqual(
+            [*table["worn"], *table["without_look"], *never_worn], rules().group_of
+        )
 
     def test_spells_and_levels_come_from_the_rules(self):
         self.add_map("a", lawn())

@@ -23,8 +23,9 @@ already has.
 - **Take the picture that the owner sees.** For an item that is not identified that is the
   one of its plain kind. An artifact can have a picture of its own, which would tell what
   the item is.
-- **Empty `parts`** show nothing, on purpose, such as for rings. The same goes for a picture that is not in the
-  table: arrows, things to throw, rods and wands.
+- **Empty `parts`** mean that there is nothing to draw, on purpose, such as for rings. The same
+  goes for a picture that is not in the table: arrows, things to throw, rods and wands. If
+  such an item is magical, others are still told of its magic, as a part without a name.
 - **Nothing else counts.** Two items with the same picture look the same, whatever their name,
   quality, condition, curse, level or strength.
 - An item uses at most four different colours in all. Dyes will replace them by number, in
@@ -52,7 +53,10 @@ the server, by an enchantment made at random. The rule:
 - `others`: the same for things in the maps, talks and shops that show something else than
   their definition, with their places.
 - `only_special`: the looks that only special items have, with those items. Special is an
-  artifact, or a thing in the maps with a picture that no plain item has.
+  artifact, or a thing at a place, with a look that no plain item has.
+
+A thing with `becomes_artifact` is listed as it is before it becomes that artifact. The
+artifact has a line of its own.
 
 ## What only special items look like
 

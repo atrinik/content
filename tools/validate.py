@@ -159,7 +159,9 @@ def main() -> int:
         )
     print(
         "Wall kinds: {families} families name {names} pictures; {shapes} pieces on maps "
-        "have a shape and {pictures} stay pictures.".format(**kinds_report["scan"]),
+        "have a shape and {pictures} stay pictures. {floors} floors have a kind of ground.".format(
+            **kinds_report["scan"]
+        ),
         flush=True,
     )
     tiling_report = validate_tiling(ROOT, fast=True)

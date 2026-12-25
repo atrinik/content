@@ -2,8 +2,9 @@
 
 Clients draw `materials/kinds.json` instead of the old pictures and leave a
 picture alone that is not in it, so a gap or a slip would show only in the game.
-docs/WALL_KINDS.md explains the table. The pictures of ground beside it have no
-table yet; docs/GROUND_MATERIALS.md explains them, and their files are checked here.
+docs/WALL_KINDS.md explains the table. `materials/ground-kinds.json` does the same for
+floors, with the pictures in `materials/ground/`; docs/GROUND_MATERIALS.md explains
+both, and they are checked here too.
 """
 
 from __future__ import annotations
@@ -34,6 +35,8 @@ from tools.world_conversion.source import Thing, Values, load_maps, load_prototy
 TABLE = Path("materials/kinds.json")
 SCHEMA = Path("schemas/wall-kinds-v1/kinds.schema.json")
 MATERIAL_SCHEMA = Path("schemas/wall-kinds-v1/material.schema.json")
+GROUND_TABLE = Path("materials/ground-kinds.json")
+GROUND_SCHEMA = Path("schemas/ground-kinds-v1/ground-kinds.schema.json")
 # Files beside the table that belong to all materials.
 CREDITS = "credits.md"
 RECORD = "materials.provenance.json"
@@ -270,6 +273,29 @@ def _check_pictures(
     return {"maps": len(maps), "names": len(known), **counts}
 
 
+def _check_floors(
+    root: Path, walls: Mapping[str, Any], schema: Mapping[str, Any], report: Report
+) -> int:
+    """Check the table of floors against the art, the kinds of ground and the other table."""
+
+    try:
+        table = load_json(root / GROUND_TABLE)
+        validate_instance(table, schema)
+    except ContractError as error:
+        report.add("ground-schema", message=str(error))
+        return 0
+    pictures = {path.stem for path in (root / "arch").rglob("*.png")}
+    named = {name for name, _ in looks(walls)}
+    for floor, look in table["floors"].items():
+        if floor not in pictures:
+            report.add("no-such-floor", picture=floor)
+        if split(floor)[0] in named:
+            report.add("floor-in-both-tables", picture=floor)
+        if not (root / TABLE.parent / GROUND / f"{look['kind']}.json").is_file():
+            report.add("unknown-ground", picture=floor, kind=look["kind"])
+    return len(table["floors"])
+
+
 def _check_files(
     root: Path, table: Mapping[str, Any], schema: Mapping[str, Any], report: Report
 ) -> tuple[int, int]:
@@ -301,6 +327,7 @@ def _check_files(
             files |= _check_material(folder, f"{GROUND}/{name}", schema, report)
         _check_record(ground, f"{GROUND}/", {Path(file).name for file in files}, report)
         expected |= {f"{GROUND}/{file}" for file in SHARED_FILES} | (files - {CREDITS})
+        expected.add(GROUND_TABLE.name)
 
     for path in sorted(folder.rglob("*")):
         file = path.relative_to(folder).as_posix()
@@ -407,8 +434,9 @@ def validate(root: Path, schema_root: Path = ROOT) -> dict[str, Any]:
     report = Report()
     scan: dict[str, int] = {}
     try:
-        schema, material_schema = (load_json(schema_root / path) for path in (SCHEMA, MATERIAL_SCHEMA))
-        unsupported = _unsupported(schema) | _unsupported(material_schema)
+        schemas = [load_json(schema_root / path) for path in (SCHEMA, MATERIAL_SCHEMA, GROUND_SCHEMA)]
+        schema, material_schema, ground_schema = schemas
+        unsupported = set().union(*map(_unsupported, schemas))
         if unsupported:
             raise ContractError(f"unsupported schema keywords: {sorted(unsupported)}")
         table = load_json(root / TABLE)
@@ -421,6 +449,8 @@ def validate(root: Path, schema_root: Path = ROOT) -> dict[str, Any]:
         scan["families"] = len(table["families"])
         scan["materials"] = len(table["materials"])
         scan["materials_ready"], scan["ground"] = _check_files(root, table, material_schema, report)
+        if (root / TABLE.parent / GROUND).is_dir():
+            scan["floors"] = _check_floors(root, table, ground_schema, report)
     return {"ok": not report.diagnostics, "diagnostics": report.diagnostics, "scan": scan}
 
 

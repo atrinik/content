@@ -1,9 +1,31 @@
 # Pictures of ground
 
 `materials/ground/` has 20 kinds of ground, such as grass, sand and paving, as finished
-pictures. No client draws them yet: a table that says which old ground gets which kind
-comes later. [`WALL_KINDS.md`](WALL_KINDS.md) explains the materials of walls, rocks and
+pictures, and `materials/ground-kinds.json` says which old floor gets which. No client
+draws them yet. [`WALL_KINDS.md`](WALL_KINDS.md) explains the materials of walls, rocks and
 roofs. `marble`, `planks` and `slate` are names in both folders, for different pictures.
+
+## The table
+
+`floors` in `materials/ground-kinds.json` has the whole names of the old pictures, such
+as `floor_grit1.101`. Each says
+
+- `kind`: the name of a kind in `materials/ground/`
+- `tint`: red, green and blue that the colour of the picture is multiplied with, and its
+  `map_color` too. They are factors for the stored colour, 0 to 255, and can be up to 2;
+  what comes out above 255 is 255. Without it the picture stays as it is.
+- `turn`: the direction of the lines. `x` is from west to east, as they are drawn, and
+  `y` from north to south; see [below](#files). Without it, use the picture as it is.
+
+Draw the old picture for every floor that is not in the table. That is on purpose for
+water, lava, patterned and coloured floors, and for ground that will get plants.
+`field` is a kind that no floor has yet, for the same reason.
+
+The table is for floors only. Some of these pictures also belong to objects above the
+floor, or are moved sideways (`align`); draw those as before. A client ignores fields
+that it does not know. A change of what a field means raises `version`.
+
+The form of the table is `schemas/ground-kinds-v1/ground-kinds.schema.json`.
 
 ## Files
 
@@ -40,6 +62,8 @@ sources. The pictures are part of `atrinik-content-<version>-materials.tar.gz`.
 `python3 tools/validate_wall_kinds.py --check`, part of `tools/validate.py`, checks them
 like the materials of walls. It also fails if
 
+- the table names a floor that is not in the art or that `kinds.json` names too, or a kind
+  that is not there
 - `tile`, `height` or the relief of full size is missing
 - a picture ends within a tile (`repeat` is not a multiple of `tile`)
 - a relief has no alpha

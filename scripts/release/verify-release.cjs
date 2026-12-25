@@ -13,6 +13,7 @@ const RELEASE_ASSETS = Object.freeze([
   "atrinik-content-${version}.tar.gz",
   "atrinik-content-${version}-runtime.tar.gz",
   "atrinik-content-${version}-classic-runtime.tar.gz",
+  "atrinik-content-${version}-figures.tar.gz",
   "atrinik-content-${version}-materials.tar.gz",
 ]);
 

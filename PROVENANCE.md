@@ -35,3 +35,9 @@ Zoey Rose grant in `atrinik/atrinik@d64a8e958ca2adad783ad8912493d468a805f3fd`
 source/destination paths, transformations, and the unchanged 1.x copies.
 No blanket grant or license claim applies to the Python, maps, graphics, or
 other mixed content.
+
+## Pictures of people
+
+The pictures in `figures/` were made for this repository. The gear is Atrinik's own; the
+bodies, hair, plain clothes and movements come from the CC0 1.0 packs that
+`figures/credits.md` lists. `figures/COPYING` has the licence.

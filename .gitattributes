@@ -5,6 +5,7 @@ tools/package-release.sh export-ignore
 
 # These inputs are byte-sensitive and must not be rewritten by Windows Git.
 /contracts/content-v1/** text eol=lf
+/figures/** text eol=lf
 /maps/** text eol=lf
 /materials/** text eol=lf
 /prototypes/authored-syntax-v1/** text eol=lf

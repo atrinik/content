@@ -27,6 +27,7 @@ fi
 
 # Finds pictures that Git LFS left out, among others, before anything is packed.
 python3 tools/validate_wall_kinds.py --check >&2
+python3 tools/validate_figures.py --check >&2
 
 git archive --format=tar.gz --prefix="${package}/" \
   --output="${output_directory}/${package}.tar.gz" "${tag}"
@@ -45,14 +46,17 @@ tar --sort=name --mtime="@${source_epoch}" --owner=0 --group=0 --numeric-owner \
   -czf "${output_directory}/${package}-classic-runtime.tar.gz" \
   -C "${runtime_directory}" "${package}-classic-runtime"
 
-# Nothing in this archive depends on the release, so that the same materials give
+# Nothing in these archives depends on the release, so that the same files give
 # the same bytes in every release, as long as tar and gzip stay the same.
-tar --sort=name --format=ustar --mtime="@0" --owner=0 --group=0 --numeric-owner \
-  --mode="u=rwX,go=rX" -cf - materials |
-  gzip -n >"${output_directory}/${package}-materials.tar.gz"
+for folder in figures materials; do
+  tar --sort=name --format=ustar --mtime="@0" --owner=0 --group=0 --numeric-owner \
+    --mode="u=rwX,go=rX" -cf - "${folder}" |
+    gzip -n >"${output_directory}/${package}-${folder}.tar.gz"
+done
 
 (
   cd "${output_directory}"
   sha256sum "${package}.tar.gz" "${package}-runtime.tar.gz" \
-    "${package}-classic-runtime.tar.gz" "${package}-materials.tar.gz" >SHA256SUMS
+    "${package}-classic-runtime.tar.gz" "${package}-figures.tar.gz" \
+    "${package}-materials.tar.gz" >SHA256SUMS
 )

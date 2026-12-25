@@ -22,6 +22,7 @@ from tools.m1_foundations import validate as validate_m1_foundations
 from tools.release_line_parity import load_and_validate as validate_release_line_parity
 from tools.validate_status_icons import validate as validate_status_icons
 from tools.validate_exits import validate as validate_exits
+from tools.validate_figures import validate as validate_figures
 from tools.validate_floors import validate as validate_floors
 from tools.validate_tiling import validate as validate_tiling
 from tools.validate_wall_kinds import validate as validate_wall_kinds
@@ -33,6 +34,7 @@ ROOT = Path(__file__).parents[1].resolve()
 def main() -> int:
     required = (
         ROOT / "arch" / "COPYING",
+        ROOT / "figures" / "COPYING",
         ROOT / "maps" / "COPYING",
         ROOT / "materials" / "COPYING",
         ROOT / "materials" / "ground" / "COPYING",
@@ -42,7 +44,7 @@ def main() -> int:
         if not path.is_file() or path.stat().st_size == 0:
             raise ValueError(f"missing required license file: {path.relative_to(ROOT)}")
 
-    for root_name in ("arch", "contracts", "maps", "materials", "editor", "schemas", "tools"):
+    for root_name in ("arch", "contracts", "figures", "maps", "materials", "editor", "schemas", "tools"):
         for path in (ROOT / root_name).rglob("*"):
             if path.is_symlink():
                 raise ValueError(f"symbolic links are not allowed: {path.relative_to(ROOT)}")
@@ -80,6 +82,7 @@ def main() -> int:
             "tools.tests.test_python_scripts",
             "tools.tests.test_status_icons",
             "tools.tests.test_validate_exits",
+            "tools.tests.test_validate_figures",
             "tools.tests.test_validate_floors",
             "tools.tests.test_validate_tiling",
             "tools.tests.test_validate_wall_kinds",
@@ -147,6 +150,19 @@ def main() -> int:
     print(
         "Authored floors: nothing stands below a raised floor in {} maps.".format(
             floor_report["scan"]["maps"]
+        ),
+        flush=True,
+    )
+    figures_report = validate_figures(ROOT)
+    if not figures_report["ok"]:
+        raise ValueError(
+            "the pictures of people do not fit their figure files: {}".format(
+                json.dumps(figures_report["diagnostics"], sort_keys=True)
+            )
+        )
+    print(
+        "Figures: {pictures} pictures of {bodies} bodies fit their figure files.".format(
+            **figures_report["scan"]
         ),
         flush=True,
     )

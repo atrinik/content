@@ -76,6 +76,7 @@
   `tools/validate_wall_kinds.py`, part of the aggregate validator, checks it. A map that
   uses a new picture of a wall, rock or roof needs it in the table, as a shape or with
   the reason why it stays a picture. Take its sides from the picture, not from its number.
+  `materials/ground/` has pictures of ground; `docs/GROUND_MATERIALS.md` explains them.
 - The `Map checker` CI job builds the classic runtime and runs the Qt map
   checker from the `atrinik/tools` revision pinned in `check.yml`. It fails on
   any finding (`--fail-on-findings`). It skips `maps/celestial-fixtures/`

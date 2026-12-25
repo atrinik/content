@@ -10,12 +10,15 @@ license files remain authoritative and must move with the assets they cover.
 The Atrinik maintainers own content review, collection tooling, digest
 generation, and immutable semantic-version releases.
 
-## Materials of walls and roofs
+## Materials of walls, roofs and ground
 
 The pictures in `materials/` were made for this repository from the CC0 1.0
 photographs and textures that `materials/credits.md` lists.
 `materials/materials.provenance.json` records the hashes of those sources, of
 the tools and of the pictures. `materials/COPYING` has the licence.
+
+`materials/ground/` has the same files for the pictures of ground. Eleven of its 20
+kinds were drawn without a source; its `credits.md` names them.
 
 ## Clean-room M1 evidence
 

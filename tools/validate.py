@@ -35,6 +35,7 @@ def main() -> int:
         ROOT / "arch" / "COPYING",
         ROOT / "maps" / "COPYING",
         ROOT / "materials" / "COPYING",
+        ROOT / "materials" / "ground" / "COPYING",
         ROOT / "tools" / "COPYING",
     )
     for path in required:

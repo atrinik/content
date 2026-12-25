@@ -12,5 +12,6 @@ is the target, but inaccurate attribution is worse than an explicit unresolved
 entry.
 
 The pictures in `materials/` are not part of that inventory. `materials/COPYING`
-and `materials/credits.md` cover all of them.
+and `materials/credits.md` cover all of them, except those in `materials/ground/`,
+which has a `COPYING` and a `credits.md` of its own.
 

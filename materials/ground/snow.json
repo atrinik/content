@@ -1,0 +1,138 @@
+{
+  "name": "snow",
+  "kind": "ground",
+  "map_color": "#d3dae4",
+  "repeat": {
+    "width": 768,
+    "height": 384
+  },
+  "margin": 0,
+  "tile": {
+    "width": 96,
+    "height": 48
+  },
+  "height": {
+    "file": "relief",
+    "channel": "alpha",
+    "flat": 128,
+    "steps_per_pixel": 12
+  },
+  "bytes": 1128912,
+  "files": {
+    "snow.png": {
+      "use": "color",
+      "scale": 1.0,
+      "width": 768,
+      "height": 384,
+      "bytes": 205727,
+      "sha256": "ca50f4acbb6b397940f9c5e3328bf440a57aeb114d7912916f790939b0b7710c"
+    },
+    "snow-relief.png": {
+      "use": "relief",
+      "scale": 1.0,
+      "width": 768,
+      "height": 384,
+      "bytes": 702140,
+      "sha256": "6eb6a4b7d457f912c5015f0b39b1f7acdcdf6cba3bf40119ade193590cb50209"
+    },
+    "snow-half.png": {
+      "use": "color",
+      "scale": 0.5,
+      "width": 384,
+      "height": 192,
+      "bytes": 42928,
+      "sha256": "8c85760a7d6ff006ede972c30c7272a4a4f78a41795158bbbe29c83269ffad55"
+    },
+    "snow-half-relief.png": {
+      "use": "relief",
+      "scale": 0.5,
+      "width": 384,
+      "height": 192,
+      "bytes": 178117,
+      "sha256": "f28e3854dc89249ac1451893b4819fbdbba34c22f626562125779691b646f434"
+    }
+  },
+  "sources": {},
+  "measured": {
+    "relief": 0.05,
+    "brightness": 217.0,
+    "darkest": 0.969,
+    "lightest": 231.0,
+    "seam_side": 0.9,
+    "seam_top": 0.89,
+    "stripe": 0.007,
+    "clear": false
+  },
+  "warnings": [],
+  "recipe": {
+    "file": "snow.toml",
+    "sha256": "2acf5f9f010242b2ea64ee6ce4ec83ca06bdfc070550dfc83391d400eac2049a",
+    "resolved": {
+      "name": "snow",
+      "kind": "ground",
+      "seed": 11,
+      "build": {
+        "way": "snow",
+        "base": [
+          226.0,
+          232.0,
+          240.0
+        ],
+        "dark": [
+          200.0,
+          211.0,
+          227.0
+        ]
+      },
+      "look": {
+        "color": [
+          212.0,
+          219.0,
+          229.0
+        ],
+        "bright": 217.0,
+        "darkest": 0.5,
+        "lightest": 3.0,
+        "sharpen": 0.2
+      },
+      "relief": {
+        "tilt": 0.05,
+        "shine": 0.06
+      },
+      "sources": {},
+      "size": {
+        "width": 768,
+        "height": 384,
+        "margin": 0
+      }
+    }
+  },
+  "tools": {
+    "sprite-material": {
+      "version": "1",
+      "files": {
+        "sprite_render/__init__.py": "bbdd895647466d70bf3d7d630c81600a84d2e35c79da95c5c1d7a7521fcef6de",
+        "sprite_render/assemble.py": "b6debccbb3f65e8f49885cd8bb173ce1802a926ad4498db2823a0ce4332ea549",
+        "sprite_render/finish.py": "16063dbb41a8dccc3d119646a961113072923de9c469253669eb8471e22f856a",
+        "sprite_render/material.py": "3264fb3470d3cd56c8d86ec74904d0dd524577489e042b685977f54877dd7a4e",
+        "sprite_render/material_ground.py": "51c0052866eb4d996d3599163dfc45ba6d3af08ab41fae29b5306065db8f5736",
+        "sprite_render/material_make.py": "f7bed80fed0f7123dee5f096a223bbcef7342f5b8d6b9ccd0d3667d703a275c4",
+        "sprite_render/material_tools.py": "edbf0eab413033ba40656faba3d69bc300a4b76303cd4eddb8dc8c514f5132cb",
+        "sprite_render/material_ways.py": "4b635eccc1b4b86e95ce2baa4d652b977aad3c564104bc5aad5823239685403b",
+        "sprite_render/png.py": "0c5d15c0a801fd6a7578bf2894b09c34b939b138885b3496b0cbcbdd3d00238b",
+        "sprite_render/recipe.py": "e9a64d9d50d48e80499f02ea0a6656e399bba53a0bf3ed2326aee9bcf080023c",
+        "sprite_render/run.py": "c66b48034827bd55870aa83e83f15d9b0bfbd31eac1ecd793a0a849d96f09a0a",
+        "sprite_render/scene.py": "9873795949bc97b547546179bf955c9a80c46cc1362283e66127463f8d6d4a8a",
+        "sprite_render/scene_assemble.py": "57cd36bf1556ea2b64f437b000808c899bb39bbbcc6f767407777054dc110746",
+        "presets/atrinik.toml": "464019067911c682f8164befbade81f66f0a32eb8a0b012eef5c304de8867961",
+        "presets/lpc.toml": "2e4ba1b9a315c029c566dfaeea93ac0cbcedbbb6b6ca72263a4b9ebfa7b65670"
+      }
+    },
+    "blender": {
+      "version": "5.2.6",
+      "build_hash": "7ff2de0bb2c1",
+      "archive_sha256": "cb46b4a3f2cb033e4a1813d024ca5b184bd8738194e5aca8e6d313cd8a4cde4e",
+      "used for": "its Python, numpy and OpenImageIO"
+    }
+  }
+}

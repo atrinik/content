@@ -50,6 +50,8 @@ PICTURES = (
 )
 # The start of a PNG file of 8 by 8 pixels, which is all that the check reads.
 ROCK = b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x08\x00\x00\x00\x08"
+# The same with alpha.
+RELIEF = ROCK + b"\x08\x06"
 TABLE = {
     "version": 1,
     "materials": {
@@ -241,6 +243,108 @@ class ValidateWallKindsTest(unittest.TestCase):
         self.record()
         (folder / "COPYING").unlink()
         self.assertEqual(self.codes(), ["missing-file"])
+
+    def ground(self, relief: bytes = RELIEF, **changes) -> Path:
+        """Write one kind of ground, "rock" like a material of walls, and its record."""
+
+        folder = self.root / "materials" / "ground"
+        folder.mkdir(exist_ok=True)
+        pictures = {"rock.png": ("color", ROCK), "rock-relief.png": ("relief", relief)}
+        about = {
+            "name": "rock", "map_color": "#9e9a93", "repeat": {"width": 8, "height": 8},
+            "tile": {"width": 4, "height": 2},
+            "height": {"file": "relief", "channel": "alpha", "flat": 128, "steps_per_pixel": 12},
+            "files": {
+                file: {
+                    "use": use, "scale": 1, "width": 8, "height": 8,
+                    "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(),
+                }
+                for file, (use, data) in pictures.items()
+            },
+            **changes,
+        }
+        for file, (_, data) in pictures.items():
+            (folder / file).write_bytes(data)
+        about = {key: value for key, value in about.items() if value is not None}
+        (folder / "rock.json").write_text(json.dumps(about), encoding="utf-8")
+        (folder / "COPYING").write_text("Free.", encoding="utf-8")
+        (folder / "credits.md").write_text("Ann", encoding="utf-8")
+        outputs = {
+            path.name: hashlib.sha256(path.read_bytes()).hexdigest()
+            for path in folder.iterdir() if path.name.startswith(("rock", "credits"))
+        }
+        (folder / "materials.provenance.json").write_text(json.dumps({"outputs": outputs}), encoding="utf-8")
+        return folder
+
+    def test_ground_has_a_folder_of_its_own(self):
+        self.ground()
+        report = self.report()
+        self.assertEqual(report["diagnostics"], [])
+        self.assertEqual((report["scan"]["ground"], report["scan"]["materials_ready"]), (1, 0))
+
+    def test_ground_needs_a_tile_and_a_height(self):
+        for changes, code in (
+            ({"tile": None}, "ground-without-tile-or-height"),
+            ({"height": None}, "ground-without-tile-or-height"),
+            ({"tile": {"width": 3, "height": 2}}, "repeat-within-a-tile"),
+            ({"tile": {"width": 0, "height": 2}}, "material-schema"),
+            ({"height": {"file": "relief", "channel": "blue", "flat": 128, "steps_per_pixel": 12}}, "material-schema"),
+            ({"name": "stone"}, "material-of-another-name"),
+            ({"relief": ROCK + b"\x08\x02"}, "relief-without-height"),
+        ):
+            self.ground(**changes)
+            self.assertEqual(self.codes(), [code], changes)
+
+    def test_ground_needs_a_relief_of_full_size(self):
+        folder = self.ground()
+        whole = json.loads((folder / "rock.json").read_text(encoding="utf-8"))["files"]
+        self.ground(files={"rock.png": whole["rock.png"]})
+        self.assertIn("height-without-relief", self.codes())
+        self.ground(files={**whole, "rock-relief.png": {**whole["rock-relief.png"], "scale": 0.5}})
+        self.assertIn("height-without-relief", self.codes())
+
+    def test_a_relief_of_walls_needs_no_height(self):
+        del self.table["materials"]["rock"]["planned"]
+        relief = ROCK + b"\x08\x02"
+        (self.root / "materials" / "rock.png").write_bytes(relief)
+        facts = {
+            "scale": 1, "width": 8, "height": 8,
+            "bytes": len(relief), "sha256": hashlib.sha256(relief).hexdigest(),
+        }
+        (self.root / "materials" / "rock-relief.png").write_bytes(relief)
+        self.describe(files={"rock.png": {"use": "color", **facts}, "rock-relief.png": {"use": "relief", **facts}})
+        self.assertEqual(self.codes(), [])
+
+    def test_findings_in_ground_name_the_folder(self):
+        folder = self.ground()
+        (folder / "credits.md").write_text("Bob", encoding="utf-8")
+        self.assertEqual(
+            self.report()["diagnostics"], [{"code": "record-of-another-file", "file": "ground/credits.md"}]
+        )
+        (folder / "materials.provenance.json").write_text("[]", encoding="utf-8")
+        self.assertEqual(
+            [(item["code"], item["file"]) for item in self.report()["diagnostics"]],
+            [("bad-record", "ground/materials.provenance.json")],
+        )
+
+    def test_finds_ground_files_that_are_missing_changed_or_left_over(self):
+        folder = self.ground()
+        (folder / "rock-relief.png").write_bytes(RELIEF + b"\x01")
+        self.assertEqual(self.codes(), ["changed-file", "record-of-another-file"])
+        (folder / "rock-relief.png").unlink()
+        self.assertEqual(self.codes(), ["missing-file", "record-of-another-file"])
+        folder = self.ground()
+        (folder / "sand.png").write_bytes(ROCK)
+        self.assertEqual(self.codes(), ["file-of-no-material"])
+        (folder / "sand.png").unlink()
+        # A kind that is gone, but not from the record.
+        (folder / "rock.json").unlink()
+        self.assertEqual(self.codes(), ["file-of-no-material", "record-of-another-file"])
+        for file in ("COPYING", "credits.md", "materials.provenance.json"):
+            folder = self.ground()
+            (folder / file).unlink()
+            found = [item for item in self.report()["diagnostics"] if item["code"] == "missing-file"]
+            self.assertEqual([item["file"] for item in found], [f"ground/{file}"])
 
     def test_a_badly_described_material_is_a_finding_and_no_crash(self):
         del self.table["materials"]["rock"]["planned"]

@@ -1,0 +1,298 @@
+{
+  "bytes": 26165484,
+  "materials": {
+    "cave": {
+      "kind": "ground",
+      "map_color": "#63615d",
+      "bytes": 1604089
+    },
+    "cobbles": {
+      "kind": "ground",
+      "map_color": "#777267",
+      "bytes": 1752510
+    },
+    "dirt": {
+      "kind": "ground",
+      "map_color": "#6f583e",
+      "bytes": 1288136
+    },
+    "field": {
+      "kind": "ground",
+      "map_color": "#534126",
+      "bytes": 1469263
+    },
+    "granite": {
+      "kind": "ground",
+      "map_color": "#797a7a",
+      "bytes": 730750
+    },
+    "grass": {
+      "kind": "ground",
+      "map_color": "#394b21",
+      "bytes": 1459373
+    },
+    "gravel": {
+      "kind": "ground",
+      "map_color": "#7a6a58",
+      "bytes": 1443995
+    },
+    "ice": {
+      "kind": "ground",
+      "map_color": "#a8c5d9",
+      "bytes": 610224
+    },
+    "marble": {
+      "kind": "ground",
+      "map_color": "#9e9e99",
+      "bytes": 213699
+    },
+    "mud": {
+      "kind": "ground",
+      "map_color": "#4f3f2c",
+      "bytes": 1443814
+    },
+    "paving": {
+      "kind": "ground",
+      "map_color": "#8e8373",
+      "bytes": 1636209
+    },
+    "planks": {
+      "kind": "ground",
+      "map_color": "#6d5033",
+      "bytes": 991654
+    },
+    "sandstone": {
+      "kind": "ground",
+      "map_color": "#a6876c",
+      "bytes": 1440784
+    },
+    "sand": {
+      "kind": "ground",
+      "map_color": "#b0976c",
+      "bytes": 1254556
+    },
+    "setts": {
+      "kind": "ground",
+      "map_color": "#9c836a",
+      "bytes": 1662163
+    },
+    "slabs-long": {
+      "kind": "ground",
+      "map_color": "#7e7a71",
+      "bytes": 1440404
+    },
+    "slabs": {
+      "kind": "ground",
+      "map_color": "#847f74",
+      "bytes": 1456909
+    },
+    "slate": {
+      "kind": "ground",
+      "map_color": "#58595a",
+      "bytes": 1448113
+    },
+    "snow": {
+      "kind": "ground",
+      "map_color": "#d3dae4",
+      "bytes": 1128912
+    },
+    "swamp": {
+      "kind": "ground",
+      "map_color": "#40462a",
+      "bytes": 1689927
+    }
+  },
+  "authors": [
+    "ambientCG",
+    "Dario Barresi",
+    "Rico Cilliers"
+  ],
+  "licenses": [
+    "CC0-1.0"
+  ],
+  "sources": [
+    {
+      "title": "Planks 037 A (Planks037A)",
+      "authors": [
+        "ambientCG"
+      ],
+      "address": "https://ambientcg.com/view?id=Planks037A",
+      "license": "CC0-1.0",
+      "materials": [
+        "planks"
+      ],
+      "files": {
+        "Planks037A/Planks037A_1K-JPG_Color.jpg": "e584e1db148c27a4185b5e2397b1bc708beaab2ee88fc46f938ba65fd56d33bc",
+        "Planks037A/Planks037A_1K-JPG_NormalGL.jpg": "eff680947108272c090927344cca34e5e92140ee2274d48bc843e8262731aaa4"
+      }
+    },
+    {
+      "title": "Rock Face 03 (rock_face_03)",
+      "authors": [
+        "Dario Barresi",
+        "Rico Cilliers"
+      ],
+      "address": "https://polyhaven.com/a/rock_face_03",
+      "license": "CC0-1.0",
+      "materials": [
+        "cave",
+        "cobbles",
+        "paving",
+        "sandstone",
+        "setts",
+        "slabs-long",
+        "slabs",
+        "slate"
+      ],
+      "files": {
+        "rock_face_03/rock_face_03_diff_1k.jpg": "ea48e0e47ad42c8bd312476178b1248ec66f0eb19156a26a1c222f2a40caaf2d",
+        "rock_face_03/rock_face_03_nor_gl_1k.jpg": "c6423169583f31715cf0636954bad524e806848a5f2861fcea6794275f726ff0",
+        "rock_face_03/rock_face_03_disp_1k.jpg": "fb053bfd46cef976da9cfee67f045367469cddd69469dcacd67d3fca4bd41545"
+      }
+    }
+  ],
+  "drawn": [
+    "dirt",
+    "field",
+    "granite",
+    "grass",
+    "gravel",
+    "ice",
+    "marble",
+    "mud",
+    "sand",
+    "snow",
+    "swamp"
+  ],
+  "tools": {
+    "sprite-material": {
+      "version": "1",
+      "files": {
+        "sprite_render/__init__.py": "bbdd895647466d70bf3d7d630c81600a84d2e35c79da95c5c1d7a7521fcef6de",
+        "sprite_render/assemble.py": "b6debccbb3f65e8f49885cd8bb173ce1802a926ad4498db2823a0ce4332ea549",
+        "sprite_render/finish.py": "16063dbb41a8dccc3d119646a961113072923de9c469253669eb8471e22f856a",
+        "sprite_render/material.py": "3264fb3470d3cd56c8d86ec74904d0dd524577489e042b685977f54877dd7a4e",
+        "sprite_render/material_ground.py": "51c0052866eb4d996d3599163dfc45ba6d3af08ab41fae29b5306065db8f5736",
+        "sprite_render/material_make.py": "f7bed80fed0f7123dee5f096a223bbcef7342f5b8d6b9ccd0d3667d703a275c4",
+        "sprite_render/material_tools.py": "edbf0eab413033ba40656faba3d69bc300a4b76303cd4eddb8dc8c514f5132cb",
+        "sprite_render/material_ways.py": "4b635eccc1b4b86e95ce2baa4d652b977aad3c564104bc5aad5823239685403b",
+        "sprite_render/png.py": "0c5d15c0a801fd6a7578bf2894b09c34b939b138885b3496b0cbcbdd3d00238b",
+        "sprite_render/recipe.py": "e9a64d9d50d48e80499f02ea0a6656e399bba53a0bf3ed2326aee9bcf080023c",
+        "sprite_render/run.py": "c66b48034827bd55870aa83e83f15d9b0bfbd31eac1ecd793a0a849d96f09a0a",
+        "sprite_render/scene.py": "9873795949bc97b547546179bf955c9a80c46cc1362283e66127463f8d6d4a8a",
+        "sprite_render/scene_assemble.py": "57cd36bf1556ea2b64f437b000808c899bb39bbbcc6f767407777054dc110746",
+        "presets/atrinik.toml": "464019067911c682f8164befbade81f66f0a32eb8a0b012eef5c304de8867961",
+        "presets/lpc.toml": "2e4ba1b9a315c029c566dfaeea93ac0cbcedbbb6b6ca72263a4b9ebfa7b65670"
+      }
+    },
+    "blender": {
+      "version": "5.2.6",
+      "build_hash": "7ff2de0bb2c1",
+      "archive_sha256": "cb46b4a3f2cb033e4a1813d024ca5b184bd8738194e5aca8e6d313cd8a4cde4e",
+      "used for": "its Python, numpy and OpenImageIO"
+    }
+  },
+  "outputs": {
+    "cave-half-relief.png": "23e2aefe5bc4ae5f3924bc449af557147b1ab67e94c0f14bb9ecafecd75dc0e0",
+    "cave-half.png": "dc31e04ebbc835a31ad19d892df763c47f0a1cb55f013de27bfce41f75b39688",
+    "cave-relief.png": "4f45a83a48882e6f6b599e66899130b31cfb2e709f81d39809cd5c1e659f2afc",
+    "cave.json": "b0bd1142ce39de1c4eb1e4722fa57969d71675ad50047c3ef55fd5f572d8bd4a",
+    "cave.png": "5507914d0f7a0328a72dea351703ae0f3afc2001f3800965601990f94ffa4f85",
+    "cobbles-half-relief.png": "160cfd2591f6553993bf585ed10713db4d1073122d326d0fb30d2e8b46ecd5f6",
+    "cobbles-half.png": "eaf50e6cf41a849b95f99ce007f6b45429f71e02bb637f8c15ef13a71a9212cd",
+    "cobbles-relief.png": "a656792c96bd058168a4d30dde06b70ad1d11c750f09952269afb3d27a141d55",
+    "cobbles.json": "453f93e20c4e3fd5f59393fca57a861f00edce368d75367e9ad5913ee71a2d5f",
+    "cobbles.png": "a0425cd86e8bb4988b151b2d34ff5996c45c7c236c04b5edb2038406d1f3abd0",
+    "credits.md": "6331aa3f8f87a75e224da4958e1e7b3ae755dbf516d9e5af573a7436057f1187",
+    "dirt-half-relief.png": "2ff7e5e580634c11bd165c40dd0a9dc099587f8f617e2c1790efbed3ed7dce7d",
+    "dirt-half.png": "7994c8c97e93ac2d918e9e35fe3e3e6750b260a87cc1b356910a422a279cc29f",
+    "dirt-relief.png": "6dcf0464cd333a675925ff14b56984a053a14daf8acc921be42da63c41286a0d",
+    "dirt.json": "affca11e9e50c41263fcc4145ce73e21d779a8067db53d011944ac52de9a2d27",
+    "dirt.png": "ba2b5b333d2868a1fb9e24f57000858c6dbb8780eef64499986f19abdd78683b",
+    "field-half-relief.png": "5d08c1a6e8d167ee0814a338ef888d132350639ceaf5cf1c6e0e9b2b4e4916a6",
+    "field-half.png": "c9a3126cb9d37b76fcdaeb689867eec3c0e4ac28f6f5edc8f88277e2027db482",
+    "field-relief.png": "343c35e650d7fa35c983bc8bd8b5fd87ba5ab441bb3325ca8450695518cd1fb7",
+    "field.json": "8fdf0dd9e4b554f45bc78a6173fe62b6d43ba172f89e1be2d3e4d991f9399c84",
+    "field.png": "f07f3e235157f7d27c3828180612e62eb036608bf2ae68d90410b52991b86bd4",
+    "granite-half-relief.png": "fec54c41a6bc29ae3151c6bc98c76578317be2738410e0a3aa33f38f44b2c498",
+    "granite-half.png": "1570846da58b4f08587ef4baa4856c323190746d6d05ac476a13539cf0357132",
+    "granite-relief.png": "a50b8ddd5bbb4aa4a7f69f1787fadc6f244ccb9a523f7bcea22c1e1f2d2166f7",
+    "granite.json": "fbaf6b11a6db0f0455c43d1c15745fc30b59976f6df3bd2936869dbfa4fcd6f7",
+    "granite.png": "73ed60fb94f923a60cee15badc9b044d28e2a9c3c088438f21df453d2d82cde0",
+    "grass-half-relief.png": "1f1a646d50b5c61b21d07f7610553ccceb7b81914c7cb3ffc2ad7c4aa4913c51",
+    "grass-half.png": "41c7edb75b20e6483a29d424af93590acfdbe4af638eca4739769a68b46b1856",
+    "grass-relief.png": "24c6fb4e316d0dc6b69d3bd71ad23a0e5725179e24274969c472277d7e511365",
+    "grass.json": "074e3c6bb3cc730ebc610c85fc236a0843a9c2cb72be04a20a7fdb6eaf3687f0",
+    "grass.png": "8dd823ce9d9f098d27fcf655189326d2d07a52a84e69ac3fbbb0961910be517a",
+    "gravel-half-relief.png": "4475a145dfeca332b31cd9b6f2278a71e720b60be169e031ac5c64d4848822f9",
+    "gravel-half.png": "8aaeab2e5a4122db5421cae39accec75f15b7f0ea7468726a44c85a08d71d7ff",
+    "gravel-relief.png": "7207f47abd90ed8c3fd93b71b49b70a64967231ee0a7ce015dae5ba8d27b411c",
+    "gravel.json": "896aee2156d8bd9438064536cd88fd37932262bceb52944a8fe1d19b6926d5c9",
+    "gravel.png": "e18ab276d540c3e3cbc5e890be6c97665cce850c6ca636203de8502b63c69b9a",
+    "ice-half-relief.png": "5aec99e21fa07916cc9d528da2defce70198e11ee35d2ed586a6e8f9af1d5a95",
+    "ice-half.png": "d24bee32cc60fba85343732396357cddcf54402fdebe17eb30ae281546601858",
+    "ice-relief.png": "7b07b0c178cd5f957a83c79f12bf9116f887d022d8ee5d57a99d2f3a37c92449",
+    "ice.json": "2312fa2b19f6e5e94b486d0c71ea9019c151034280706f69ba537f953f28c8b0",
+    "ice.png": "144116008aed158efbdaaff38967c5860312bd30cccfb4197fd7ecd85f54b51d",
+    "marble-half-relief.png": "d87c475f0624608d6583f71b05bfa8542c503e6afb6a9a028e16d3d7cd63871f",
+    "marble-half.png": "7236f5c450ff60af309189fe74d44cfad1ec142b22b2f08a3785ad9016966861",
+    "marble-relief.png": "a60195cf8c001b3b82c35209d622b4b6bb8d29fe1341e7677bd54a59f48e2d23",
+    "marble.json": "7cb408161e51449ea2ede7a348ecab1caa6be7878be670862ed975b714203747",
+    "marble.png": "49b1c2caa280fa9906537d351539a77872d3e5995bb71524575ee9d841f7fd56",
+    "mud-half-relief.png": "694a067a432d109ef01d4aeb108e55fa7c2799f535192dbd21a61d1660e1adcd",
+    "mud-half.png": "05b464a3a1153250205b0b0ad09d12b0abdf26f34a9e438f2ae91d36ed086a5b",
+    "mud-relief.png": "794d17da0937d13ef72e175708744e0153100d310b19c5a6ec2c4b6f1eb025f6",
+    "mud.json": "beea1ec50b0399d254fed3af554fbc674a4666946d530a8263fe1c76c8ec8dcb",
+    "mud.png": "4f2239fc1f06f9a34460649d4bf943a8ab0e84f1a1569f37b826b4f87a59aacb",
+    "paving-half-relief.png": "ca1aa56caa9b06d416cc63a050ce026648a782d58a90511654533e8390b652be",
+    "paving-half.png": "0c5996e60c95c2a92318ce4bc53a777e4ea102c2eb3d42e1b2cf04ece456dc03",
+    "paving-relief.png": "775a411f8fa41ecef29de97c806cbf60e6de7e597b3191a5ee8efae7889dc6ec",
+    "paving.json": "919ceb632a3106226f086bd4bd7fd2be25c5d91674c7ef49711fca33c84f7786",
+    "paving.png": "54af6fbb7ee86bb24bc7dd3d833ca0a932670f9b64511f1eff401ffd54437ac7",
+    "planks-half-relief.png": "37ea84c108849ce024d6a577d00b19153bd1160874afd63c0f83bc7bff654a94",
+    "planks-half.png": "6d2238a0120d8bdcfe9e0aaf2d549176e4d096e8426e3beea77c29fbf929ab65",
+    "planks-relief.png": "b4801b65310e0f3b012b2a2238dd957c5d60d9798487926489b5cd48a81b8af1",
+    "planks.json": "be718901d7f2d26ae4dfa762bebb90c19396cf1af226e5a0c65cbd031967eb30",
+    "planks.png": "d29863a44e1863bf71085544bbbb9546f9a3e58007defce111eedf49eac9c99c",
+    "sand-half-relief.png": "797fe506f61aef50541a738fbea9cf19ad9ec9e9c38478cab3f8205e551bac40",
+    "sand-half.png": "0a4ae5e55e5a4d505bffe13d0251ead93060eed6672be4e92d068a4d9fa64fda",
+    "sand-relief.png": "ad1abdddac2c32e38aecd51b9258ad4f2be5e568554cc55e74a2883d01b9c4f9",
+    "sand.json": "c70f4f2ac12d71cab936bbbfe194023a4fa8105e711f2100f91634384b68aa52",
+    "sand.png": "e31fdddeefccb9ad8428bac6bb0b73c06a4b0db25c0e05623fafdf946a1bf97c",
+    "sandstone-half-relief.png": "dba7dcdf8f107665cd6457b7e0ee5abff165a63cae5e5d1719b63c47e2af574d",
+    "sandstone-half.png": "61fc6fe319285ef3e2b208e0318643890eefe379c5b8720675ef1210013a31ed",
+    "sandstone-relief.png": "a6f57486e1eb5e10cc88bf5df1d7200e5e1c895e20ab9b642db965b459872088",
+    "sandstone.json": "62de6dfeb5dc78a254635f727899b283da36e675ef81c6b533ee1adb538143e2",
+    "sandstone.png": "04e3dc1e3e4df0a0485c1c5d546c30a1a55f3de269bfe20d7929d549053b52b7",
+    "setts-half-relief.png": "00f433282c26a106d18dfe6008a27b435fd11c0c2a1c20d74335d52735f52456",
+    "setts-half.png": "ce13e643d175534aa2f1518c3e927e0c45ed4458a7a529641d2c3fd4d33399a2",
+    "setts-relief.png": "71e088064d9a08cffc2d38760c897bbcaae30553171ac2ec725536c5ba83b045",
+    "setts.json": "e55cfd714ff2fd6579a9bac3cfad92430756d565daf7d37104c42cf561b4e160",
+    "setts.png": "6575b01211fbd69a7d1e6ef5f4b2a621f2581586ddd37be1afd51789b922f3b3",
+    "slabs-half-relief.png": "de8099ea9d3d59874f0104c6623cb58d1bb555db267129a6598cd1eec48608d2",
+    "slabs-half.png": "1779d65c62cc2d0c7441acf3d80aef63bf909bd3f830b52a670a1192d3a7f678",
+    "slabs-long-half-relief.png": "d5c40c65fc250596bbeea6fb709c31e91161b6476c8831881d270faa2f35e8b1",
+    "slabs-long-half.png": "9d7e3a4bd91b8a9a128a8ea7b2371f1947f9e18f318d1f2383ab0c3ca671c692",
+    "slabs-long-relief.png": "3e238d5d4d2d4b35d7d118550f08c8a380c80f54506e2b5dfd70038d5594bca5",
+    "slabs-long.json": "f072c34e83062aa289c0a565541287c4af2083bf4430f85118be83ef67c81069",
+    "slabs-long.png": "745ee131fa4f69fa8f516989724e116b65d36e43faea9b02ddaafd8375698eb7",
+    "slabs-relief.png": "b5e003e7f5348149f22c4bf29ff90a7da261502f02bba2e19c258dd286dac7ed",
+    "slabs.json": "cc4859527a6af35a4dfdb2d9f3d8bd949d27ed876ed3b1283582c4f3252b0abf",
+    "slabs.png": "354e1894a59fd69d3b21f116c09630b3983ee19d1dfb1794c094bf9d19e7631a",
+    "slate-half-relief.png": "0f9c828ab6fd779dd40e2851bcbd20d7b85e9727a95e4203baf94463a9d646db",
+    "slate-half.png": "5ab3c7af3e7f0d8e7cf1e68bdb30dd15d71811df4e0650b8d8d9acfc74631fdb",
+    "slate-relief.png": "8ffd0ace740c4bcb8a594d099aa3ec3e85c424923d10669c7d8970e8b4dcd934",
+    "slate.json": "e137136703e60b98f54c6348c39630f2283a8ed4883f6db80beae5a6d93f2258",
+    "slate.png": "e5f6fb5d2dcda3677182c296dc4d837dade2c043d2cfd9abeb5251edcfcdebd6",
+    "snow-half-relief.png": "f28e3854dc89249ac1451893b4819fbdbba34c22f626562125779691b646f434",
+    "snow-half.png": "8c85760a7d6ff006ede972c30c7272a4a4f78a41795158bbbe29c83269ffad55",
+    "snow-relief.png": "6eb6a4b7d457f912c5015f0b39b1f7acdcdf6cba3bf40119ade193590cb50209",
+    "snow.json": "5724c2c70b6cf25f290b67642fec5e871dd7496cdac545ce3cf1e5c77263d5c1",
+    "snow.png": "ca50f4acbb6b397940f9c5e3328bf440a57aeb114d7912916f790939b0b7710c",
+    "swamp-half-relief.png": "e6b27a2aae2e845a02e081629d093a8a0dd7595b900c201f56da8365ebeec105",
+    "swamp-half.png": "e34bd2649b05563b9b1ce0d199e4460af365533b69e5e3f9ec53cf0cd6909e71",
+    "swamp-relief.png": "0a493bad5a89568be2e7ada30bb96a10c544195769944df5ba91d3f9be1391d5",
+    "swamp.json": "493d73b21436c694ef0d2cbd87f8382362d9d1aac2de6dd4e14623e974e864d6",
+    "swamp.png": "7dc23c27619e095bba6bbf6c422fd35761e95c041270d691f43e1caf6783775b"
+  }
+}

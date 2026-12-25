@@ -1,0 +1,164 @@
+{
+  "name": "field",
+  "kind": "ground",
+  "map_color": "#534126",
+  "repeat": {
+    "width": 768,
+    "height": 384
+  },
+  "margin": 0,
+  "tile": {
+    "width": 96,
+    "height": 48
+  },
+  "height": {
+    "file": "relief",
+    "channel": "alpha",
+    "flat": 128,
+    "steps_per_pixel": 12
+  },
+  "bytes": 1469263,
+  "files": {
+    "field.png": {
+      "use": "color",
+      "scale": 1.0,
+      "width": 768,
+      "height": 384,
+      "bytes": 340853,
+      "sha256": "f07f3e235157f7d27c3828180612e62eb036608bf2ae68d90410b52991b86bd4"
+    },
+    "field-relief.png": {
+      "use": "relief",
+      "scale": 1.0,
+      "width": 768,
+      "height": 384,
+      "bytes": 836755,
+      "sha256": "343c35e650d7fa35c983bc8bd8b5fd87ba5ab441bb3325ca8450695518cd1fb7"
+    },
+    "field-half.png": {
+      "use": "color",
+      "scale": 0.5,
+      "width": 384,
+      "height": 192,
+      "bytes": 87925,
+      "sha256": "c9a3126cb9d37b76fcdaeb689867eec3c0e4ac28f6f5edc8f88277e2027db482"
+    },
+    "field-half-relief.png": {
+      "use": "relief",
+      "scale": 0.5,
+      "width": 384,
+      "height": 192,
+      "bytes": 203730,
+      "sha256": "5d08c1a6e8d167ee0814a338ef888d132350639ceaf5cf1c6e0e9b2b4e4916a6"
+    }
+  },
+  "sources": {},
+  "measured": {
+    "relief": 0.17,
+    "brightness": 67.7,
+    "darkest": 0.822,
+    "lightest": 99.0,
+    "seam_side": 0.87,
+    "seam_top": 0.89,
+    "stripe": 0.017,
+    "clear": false
+  },
+  "warnings": [],
+  "recipe": {
+    "file": "field.toml",
+    "sha256": "daedcf99fb11cc4a20e45c28cd0ec9ef2a9f80c48edc372cf9ff77765f5efdbd",
+    "resolved": {
+      "name": "field",
+      "kind": "ground",
+      "seed": 24,
+      "build": {
+        "way": "field",
+        "base": [
+          104.0,
+          82.0,
+          55.0
+        ],
+        "dark": [
+          80.0,
+          61.0,
+          40.0
+        ],
+        "spots": 0.07,
+        "rough": 1.3,
+        "smooth_px": 0.5,
+        "pebbles": 4200,
+        "pebble_size": [
+          1.1,
+          3.0
+        ],
+        "pebble_tones": [
+          [
+            98.0,
+            80.0,
+            58.0
+          ],
+          [
+            86.0,
+            69.0,
+            48.0
+          ],
+          [
+            108.0,
+            90.0,
+            66.0
+          ]
+        ],
+        "on_tile": 3
+      },
+      "look": {
+        "color": [
+          86.0,
+          67.0,
+          40.0
+        ],
+        "bright": 68.0,
+        "darkest": 0.5,
+        "lightest": 1.75,
+        "sharpen": 0.2
+      },
+      "relief": {
+        "tilt": 0.17,
+        "shine": 0
+      },
+      "sources": {},
+      "size": {
+        "width": 768,
+        "height": 384,
+        "margin": 0
+      }
+    }
+  },
+  "tools": {
+    "sprite-material": {
+      "version": "1",
+      "files": {
+        "sprite_render/__init__.py": "bbdd895647466d70bf3d7d630c81600a84d2e35c79da95c5c1d7a7521fcef6de",
+        "sprite_render/assemble.py": "b6debccbb3f65e8f49885cd8bb173ce1802a926ad4498db2823a0ce4332ea549",
+        "sprite_render/finish.py": "16063dbb41a8dccc3d119646a961113072923de9c469253669eb8471e22f856a",
+        "sprite_render/material.py": "3264fb3470d3cd56c8d86ec74904d0dd524577489e042b685977f54877dd7a4e",
+        "sprite_render/material_ground.py": "51c0052866eb4d996d3599163dfc45ba6d3af08ab41fae29b5306065db8f5736",
+        "sprite_render/material_make.py": "f7bed80fed0f7123dee5f096a223bbcef7342f5b8d6b9ccd0d3667d703a275c4",
+        "sprite_render/material_tools.py": "edbf0eab413033ba40656faba3d69bc300a4b76303cd4eddb8dc8c514f5132cb",
+        "sprite_render/material_ways.py": "4b635eccc1b4b86e95ce2baa4d652b977aad3c564104bc5aad5823239685403b",
+        "sprite_render/png.py": "0c5d15c0a801fd6a7578bf2894b09c34b939b138885b3496b0cbcbdd3d00238b",
+        "sprite_render/recipe.py": "e9a64d9d50d48e80499f02ea0a6656e399bba53a0bf3ed2326aee9bcf080023c",
+        "sprite_render/run.py": "c66b48034827bd55870aa83e83f15d9b0bfbd31eac1ecd793a0a849d96f09a0a",
+        "sprite_render/scene.py": "9873795949bc97b547546179bf955c9a80c46cc1362283e66127463f8d6d4a8a",
+        "sprite_render/scene_assemble.py": "57cd36bf1556ea2b64f437b000808c899bb39bbbcc6f767407777054dc110746",
+        "presets/atrinik.toml": "464019067911c682f8164befbade81f66f0a32eb8a0b012eef5c304de8867961",
+        "presets/lpc.toml": "2e4ba1b9a315c029c566dfaeea93ac0cbcedbbb6b6ca72263a4b9ebfa7b65670"
+      }
+    },
+    "blender": {
+      "version": "5.2.6",
+      "build_hash": "7ff2de0bb2c1",
+      "archive_sha256": "cb46b4a3f2cb033e4a1813d024ca5b184bd8738194e5aca8e6d313cd8a4cde4e",
+      "used for": "its Python, numpy and OpenImageIO"
+    }
+  }
+}

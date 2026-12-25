@@ -1,0 +1,294 @@
+from __future__ import annotations
+
+import contextlib
+import copy
+import hashlib
+import io
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+from tools.validate_wall_kinds import _unsupported, looks, main, validate
+
+
+ARCHETYPES = """Object stone
+face wall_stone.d.111
+type 77
+layer 5
+end
+Object marble
+face wall_marble.d.131-03
+type 77
+layer 5
+end
+Object block
+face fwall_rock.d.101
+type 77
+layer 5
+end
+Object roof
+animation roof_brick
+type 77
+layer 5
+end
+Object statue
+face statue.101
+layer 5
+end
+"""
+ANIMATION = "anim roof_brick\nfacings 3\ntrans.101\nroof_brick.111\nroof_brick.121\nmina\n"
+PICTURES = (
+    "walls/wall_stone.d.111",
+    "walls/wall_stone.d.131",
+    "walls/wall_marble.d.131-03",
+    "walls/wall_marble.d.131-c-03-00",
+    "walls/fwall_rock.d.101",
+    "walls/roof/roof_brick.111",
+    "walls/roof/roof_brick.121",
+    "indoor/statue.101",
+)
+# The start of a PNG file of 8 by 8 pixels, which is all that the check reads.
+ROCK = b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x08\x00\x00\x00\x08"
+TABLE = {
+    "version": 1,
+    "materials": {
+        "stone": {"cap": "stone", "planned": True},
+        "rock": {"cap": "none", "planned": True},
+    },
+    "dyes": {"green": [0.8, 1, 0.6]},
+    "sides": {
+        "usual": {"111": {"edges": ["south"]}, "131": {"edges": ["east"]}},
+        "swapped": {"111": {"edges": ["east"]}, "131": {"edges": ["south"]}},
+        "roof": {"111": {"fall": "south"}},
+    },
+    "families": [
+        {
+            "family": "stone-wall", "pictures": ["wall_stone.d"], "shape": "wall",
+            "sides": "usual", "thickness": 0.25, "height": 24, "material": "stone",
+            "colours": {"03": "green"},
+            "except": [{"pictures": ["wall_marble.d"], "sides": "swapped"}],
+        },
+        {"family": "rock", "pictures": ["fwall_rock.d"], "shape": "rock", "height": 24, "material": "rock"},
+        {
+            "family": "roof", "pictures": ["roof_brick"], "shape": "roof", "sides": "roof",
+            "height": 24, "eave": 3, "material": "stone",
+        },
+    ],
+}
+
+
+class ValidateWallKindsTest(unittest.TestCase):
+    def setUp(self):
+        temporary_directory = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary_directory.cleanup)
+        self.root = Path(temporary_directory.name)
+        for folder in ("arch", "maps", "materials"):
+            (self.root / folder).mkdir()
+        (self.root / "arch" / "test.arc").write_text(ARCHETYPES, encoding="utf-8")
+        (self.root / "arch" / "test.anim").write_text(ANIMATION, encoding="utf-8")
+        for picture in PICTURES:
+            self.draw(picture)
+        self.table = copy.deepcopy(TABLE)
+        self.place("arch stone\nend\narch marble\nend\narch block\nend\narch roof\ndirection 1\nend\narch statue\nend\n")
+
+    def draw(self, picture: str) -> None:
+        path = self.root / "arch" / f"{picture}.png"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(b"")
+
+    def place(self, things: str) -> None:
+        (self.root / "maps" / "town").write_text(
+            "arch map\nwidth 1\nheight 1\nend\n" + things, encoding="utf-8"
+        )
+
+    def report(self) -> dict:
+        (self.root / "materials" / "kinds.json").write_text(json.dumps(self.table), encoding="utf-8")
+        return validate(self.root)
+
+    def codes(self) -> list[str]:
+        return sorted({item["code"] for item in self.report()["diagnostics"]})
+
+    def test_accepts_a_whole_table(self):
+        report = self.report()
+        self.assertEqual(report["diagnostics"], [])
+        self.assertEqual(report["scan"]["shapes"], 4)
+
+    def test_an_exception_changes_only_its_own_fields(self):
+        found = dict(looks(self.table))
+        self.assertEqual(found["wall_marble.d"]["sides"], "swapped")
+        self.assertEqual(found["wall_marble.d"]["material"], "stone")
+        self.assertEqual(found["wall_stone.d"]["sides"], "usual")
+
+    def test_finds_a_used_wall_that_is_not_in_the_table(self):
+        self.table["families"][0]["except"] = [{"pictures": ["wall_stone_w"], "opening": "window"}]
+        self.draw("walls/wall_stone_w.111")
+        self.table["sides"].pop("swapped")
+        self.table["dyes"].pop("green")
+        self.table["families"][0].pop("colours")
+        self.assertEqual(self.codes(), ["not-in-table"])
+
+    def test_ignores_pictures_of_other_folders_and_unused_ones(self):
+        self.draw("walls/wall_new.111")
+        self.assertEqual(self.codes(), [])
+
+    def test_finds_a_picture_named_twice_or_not_in_the_art(self):
+        self.table["families"][1]["pictures"] += ["wall_stone.d", "wall_ston.d"]
+        self.assertEqual(self.codes(), ["no-such-picture", "picture-twice"])
+
+    def test_finds_a_number_that_the_sides_lack(self):
+        del self.table["sides"]["swapped"]["131"]
+        self.assertEqual(self.codes(), ["unknown-number"])
+
+    def test_uses_the_picture_of_the_direction(self):
+        self.place("arch stone\nend\narch roof\ndirection 2\nend\n")
+        self.assertEqual(self.codes(), ["unknown-number"])
+
+    def test_finds_an_unknown_dye_of_a_piece(self):
+        self.place("arch marble\nface wall_marble.d.131-c-03-00\nend\n")
+        self.assertEqual(self.codes(), [])
+        self.place("arch marble\nface wall_marble.d.131-04\nend\n")
+        self.assertEqual(self.codes(), ["unknown-colour"])
+        self.place("arch marble\nface wall_marble.d.131x\nend\n")
+        self.assertEqual(self.codes(), ["unknown-ending"])
+
+    def test_finds_unknown_and_unused_names(self):
+        self.table["families"][1].update(material="rok", dye="gren")
+        self.table["families"][2]["sides"] = "rof"
+        self.assertEqual(
+            self.codes(), ["unknown-dye", "unknown-material", "unknown-sides", "unused"]
+        )
+
+    def test_finds_fields_that_do_not_fit_the_shape(self):
+        del self.table["families"][0]["thickness"]
+        self.table["families"][1]["opening"] = "window"
+        self.table["families"][2]["sides"] = "usual"
+        self.table["sides"].pop("roof")
+        self.assertEqual(
+            self.codes(), ["field-of-another-shape", "missing-field", "sides-of-another-shape"]
+        )
+
+    def test_a_picture_needs_a_reason(self):
+        self.table["families"][1]["except"] = [{"pictures": ["wall_new"], "shape": "picture"}]
+        self.draw("walls/wall_new.111")
+        self.assertEqual(self.codes(), ["missing-field"])
+
+    def test_the_schema_refuses_unknown_fields_and_values(self):
+        self.table["families"][0]["hight"] = 24
+        self.assertEqual(self.codes(), ["schema"])
+        self.table = copy.deepcopy(TABLE)
+        self.table["dyes"]["green"] = [0.8, 1.2, 0.6]
+        self.assertEqual(self.codes(), ["schema"])
+
+    def test_materials_are_planned_or_have_whole_files(self):
+        self.table["materials"]["rock"].pop("planned")
+        self.assertEqual(self.codes(), ["material-without-files"])
+        folder = self.root / "materials"
+        (folder / "rock.png").write_bytes(ROCK)
+        self.describe()
+        self.assertEqual(self.codes(), [])
+        self.table["materials"]["rock"]["planned"] = True
+        self.assertEqual(self.codes(), ["planned-material-with-files"])
+        del self.table["materials"]["rock"]["planned"]
+        (folder / "rock.png").write_bytes(ROCK[:-1] + b"\x09")
+        (folder / "old").mkdir()
+        (folder / "old" / "other.webp").write_bytes(b"")
+        self.assertEqual(self.codes(), ["changed-file", "file-of-no-material"])
+        (folder / "rock.png").unlink()
+        self.assertEqual(self.codes(), ["file-of-no-material", "missing-file"])
+
+    def describe(self, **changes) -> None:
+        facts = {
+            "use": "color", "scale": 1, "width": 8, "height": 8,
+            "bytes": len(ROCK), "sha256": hashlib.sha256(ROCK).hexdigest(),
+        }
+        about = {
+            "name": "rock", "map_color": "#9e9a93", "repeat": {"width": 8, "height": 8},
+            "files": {"rock.png": facts}, **changes,
+        }
+        (self.root / "materials" / "rock.json").write_text(json.dumps(about), encoding="utf-8")
+
+    def test_a_badly_described_material_is_a_finding_and_no_crash(self):
+        del self.table["materials"]["rock"]["planned"]
+        (self.root / "materials" / "rock.png").write_bytes(ROCK)
+        for text in ("{", "[]", '{"name": "rock"}'):
+            (self.root / "materials" / "rock.json").write_text(text, encoding="utf-8")
+            self.assertEqual(self.codes(), ["material-schema"])
+        for changes in ({"files": ["rock.png"]}, {"files": {"rock.png": {"use": "color"}}}, {"map_color": "grey"}):
+            self.describe(**changes)
+            self.assertEqual(self.codes(), ["material-schema"])
+        self.describe(name="stone")
+        self.assertEqual(self.codes(), ["material-of-another-name"])
+        self.describe(files={})
+        self.assertEqual(self.codes(), ["file-of-no-material", "material-without-picture"])
+
+    def test_finds_a_picture_of_another_size(self):
+        del self.table["materials"]["rock"]["planned"]
+        (self.root / "materials" / "rock.png").write_bytes(ROCK)
+        self.describe(repeat={"width": 6, "height": 6}, margin=2)
+        self.assertEqual(self.codes(), [])
+        self.describe(repeat={"width": 8, "height": 4})
+        self.assertEqual(self.codes(), ["size-of-picture"])
+        self.describe(margin=2)
+        self.assertEqual(self.codes(), ["size-of-picture"])
+        # The description agrees with itself, but not with the file.
+        for data, size in ((ROCK, 16), (b"GIF89a" + ROCK[6:], 8)):
+            (self.root / "materials" / "rock.png").write_bytes(data)
+            facts = {
+                "use": "color", "scale": 1, "width": size, "height": size,
+                "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(),
+            }
+            self.describe(repeat={"width": size, "height": size}, files={"rock.png": facts})
+            self.assertEqual(self.codes(), ["size-of-picture"])
+
+    def test_names_of_a_piece_that_stays_a_picture_are_checked_too(self):
+        self.table["families"].append(
+            {
+                "family": "new", "pictures": ["wall_new"], "shape": "picture", "why": "Broken.",
+                "material": "rok", "dye": "gren", "sides": "rof",
+            }
+        )
+        self.draw("walls/wall_new.111")
+        self.assertEqual(self.codes(), ["unknown-dye", "unknown-material", "unknown-sides"])
+
+    def test_finds_bad_names_numbers_and_colours(self):
+        self.table["materials"]["stone"].update(cap="ston", worn="ston")
+        self.assertEqual(self.codes(), ["unknown-material"])
+        for change, code in (
+            (lambda t: t["dyes"].update({"Green": [1, 1, 1]}), "bad-name"),
+            (lambda t: t["materials"].update({"own": {"cap": "none", "planned": True}}), "bad-name"),
+            (lambda t: t["sides"]["usual"].update({"11": {"edges": []}}), "bad-sides"),
+            (lambda t: t["sides"]["usual"].update({"141": {"edges": ["south", "south"]}}), "bad-sides"),
+            (lambda t: t["sides"]["usual"].update({"141": {"without": "back"}}), "bad-sides"),
+            (lambda t: t["families"][0]["colours"].update({"00": "green"}), "bad-colour"),
+            (lambda t: t["families"][1].update(family="roof"), "family-twice"),
+            (lambda t: t["families"][2].update(eave=25), "eave-above-height"),
+            (lambda t: t["families"][1].update(why="It is grey."), "field-of-another-shape"),
+        ):
+            self.table = copy.deepcopy(TABLE)
+            change(self.table)
+            self.assertIn(code, self.codes())
+
+    def test_looks_at_every_picture_of_an_animation_without_facings(self):
+        (self.root / "arch" / "wave.anim").write_text(
+            "anim wave\nwall_stone.d.111\nwall_wave.101\nmina\n", encoding="utf-8"
+        )
+        self.draw("walls/wall_wave.101")
+        self.assertEqual(self.codes(), [])
+        self.place("arch stone\nend\narch marble\nanimation wave\nend\n")
+        self.assertEqual(self.codes(), ["not-in-table"])
+
+    def test_refuses_schema_keywords_that_would_be_ignored(self):
+        self.assertEqual(_unsupported({"type": "object", "properties": {"a": {"uniqueItems": True}}}), {"uniqueItems"})
+        self.assertEqual(_unsupported({"oneOf": [{"items": {"if": {}}}]}), {"if"})
+
+    def test_the_command_fails_only_when_asked_to(self):
+        self.table["families"][1]["pictures"].append("wall_ston.d")
+        self.report()
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(main(["--root", str(self.root)]), 0)
+            self.assertEqual(main(["--root", str(self.root), "--check"]), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

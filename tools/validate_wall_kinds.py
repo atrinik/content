@@ -1,0 +1,367 @@
+"""Check the table that says what old walls, rocks and roofs are made of.
+
+Clients draw `materials/kinds.json` instead of the old pictures and leave a
+picture alone that is not in it, so a gap or a slip would show only in the game.
+docs/WALL_KINDS.md explains the table.
+"""
+
+from __future__ import annotations
+
+import argparse
+from collections import defaultdict
+import hashlib
+import json
+from pathlib import Path
+import re
+import sys
+from typing import Any, Iterator, Mapping, Optional
+
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from tools.content_contracts.contracts import (
+    SUPPORTED_SCHEMA_KEYS,
+    ContractError,
+    load_json,
+    validate_instance,
+)
+from tools.world_conversion.source import Thing, Values, load_maps, load_prototypes
+
+
+TABLE = Path("materials/kinds.json")
+SCHEMA = Path("schemas/wall-kinds-v1/kinds.schema.json")
+MATERIAL_SCHEMA = Path("schemas/wall-kinds-v1/material.schema.json")
+# Files beside the table that belong to all materials.
+SHARED_FILES = ("COPYING", "credits.md", "materials.provenance.json")
+# Folders below arch/ with walls, rocks and roofs. The table has to name every
+# picture in them that a map uses, also those that stay pictures.
+FOLDERS = (
+    "floors/fmasks/flagwall",
+    "landscape/crystals",
+    "landscape/rocks",
+    "magic/forcefield",
+    "ship/prow",
+    "ship/rail",
+    "structures/cave",
+    "structures/ruin",
+    "walls",
+)
+NAME = re.compile(r"[a-z][a-z0-9]*(-[a-z0-9]+)*")
+# "131", "131-03" with a dye, "131-c-01-03" from one dye to another.
+ENDING = re.compile(r"(\d{3})(?:-(\d\d)|-c-(\d\d)-(\d\d))?")
+UNDYED = "00"
+# What each shape needs, and the kind of placement that its sides give.
+NEEDS: Mapping[str, tuple[str, ...]] = {
+    "wall": ("material", "height", "sides", "thickness"),
+    "block": ("material", "height"),
+    "cut": ("material", "height", "sides"),
+    "round": ("material", "height", "sides"),
+    "rock": ("material", "height"),
+    "slope": ("material", "height", "sides"),
+    "roof": ("material", "height", "sides", "eave"),
+    "picture": ("why",),
+}
+PLACEMENTS = {"wall": "edges", "cut": "without", "round": "without", "slope": "high", "roof": "fall"}
+ONLY_FOR = {"thickness": "wall", "opening": "wall", "top": "wall", "eave": "roof", "why": "picture"}
+CAPS = ("own", "none")
+
+
+class Report:
+    def __init__(self) -> None:
+        self.diagnostics: list[dict[str, Any]] = []
+
+    def add(self, code: str, **where: Any) -> None:
+        self.diagnostics.append({"code": code, **where})
+
+
+def split(picture: str) -> tuple[str, str]:
+    """Split a picture's name into the name in the table and its ending."""
+
+    name, _, ending = picture.rpartition(".")
+    return name, ending
+
+
+def looks(table: Mapping[str, Any]) -> Iterator[tuple[str, dict[str, Any]]]:
+    """Yield each picture name of the table with all fields that hold for it."""
+
+    for family in table["families"]:
+        own = {key: value for key, value in family.items() if key not in ("pictures", "except")}
+        for name in family["pictures"]:
+            yield name, own
+        for exception in family.get("except", ()):
+            changed = {key: value for key, value in exception.items() if key != "pictures"}
+            for name in exception["pictures"]:
+                yield name, {**own, **changed}
+
+
+def _art(root: Path) -> dict[str, tuple[str, set[str]]]:
+    """Return the folder and the endings of every picture name."""
+
+    art: dict[str, tuple[str, set[str]]] = {}
+    for path in sorted((root / "arch").rglob("*.png")):
+        name, ending = split(path.stem)
+        folder = path.parent.relative_to(root / "arch").as_posix()
+        art.setdefault(name, (folder, set()))[1].add(ending)
+    return art
+
+
+def _animations(root: Path) -> dict[str, tuple[int, list[str]]]:
+    """Return the number of facings and the pictures of every animation."""
+
+    animations: dict[str, tuple[int, list[str]]] = {}
+    for path in sorted((root / "arch").rglob("*.anim")):
+        name, facings, pictures = "", 1, []
+        for line in path.read_text(encoding="utf-8").splitlines():
+            word, _, value = line.strip().partition(" ")
+            if word == "anim":
+                name, facings, pictures = value, 1, []
+            elif word == "facings":
+                facings = int(value)
+            elif word == "mina":
+                animations[name] = facings, pictures
+            elif word and not value:
+                pictures.append(word)
+    return animations
+
+
+def _shown(
+    thing: Thing, values: Values, animations: Mapping[str, tuple[int, list[str]]]
+) -> Iterator[str]:
+    """Yield the pictures that a thing on a map can show."""
+
+    face = values.get(thing, "face")
+    if face:
+        yield face
+    facings, pictures = animations.get(values.get(thing, "animation") or "", (1, []))
+    direction = values.integer(thing, "direction")
+    if facings > 1 and 0 <= direction < facings:
+        each = len(pictures) // facings
+        pictures = pictures[direction * each : (direction + 1) * each]
+    yield from pictures
+
+
+def _check_references(table: Mapping[str, Any], report: Report) -> None:
+    """Check every name that points to another part of the table."""
+
+    materials, dyes, sides = table["materials"], table["dyes"], table["sides"]
+    used: dict[str, set[str]] = {"material": set(), "dye": set(), "sides": set()}
+    tables = {"material": materials, "dye": dyes, "sides": sides}
+
+    def use(kind: str, name: str, where: str) -> None:
+        used[kind].add(name)
+        if name not in tables[kind]:
+            report.add(f"unknown-{kind}", name=name, where=where)
+
+    for kind, known in tables.items():
+        for name in known:
+            if not NAME.fullmatch(name) or (kind == "material" and name in CAPS):
+                report.add("bad-name", kind=kind, name=name)
+    for name, material in materials.items():
+        if material["cap"] not in CAPS:
+            use("material", material["cap"], f"cap of {name}")
+        if "worn" in material:
+            use("material", material["worn"], f"worn of {name}")
+    for name, table_of_sides in sides.items():
+        kinds = {next(iter(placement)) for placement in table_of_sides.values()}
+        lists = [value for placement in table_of_sides.values() for value in placement.values() if isinstance(value, list)]
+        if (
+            len(kinds) != 1
+            or any(not re.fullmatch(r"[0-9]{3}", number) for number in table_of_sides)
+            or any(len(set(value)) != len(value) for value in lists)
+        ):
+            report.add("bad-sides", name=name)
+
+    families = set()
+    for family in table["families"]:
+        name = family["family"]
+        if name in families:
+            report.add("family-twice", family=name)
+        families.add(name)
+        for code, dye in family.get("colours", {}).items():
+            if not re.fullmatch(r"\d\d", code) or code == UNDYED:
+                report.add("bad-colour", family=name, colour=code)
+            use("dye", dye, name)
+
+    for picture, look in looks(table):
+        shape = look["shape"]
+        for field in NEEDS[shape]:
+            if field not in look:
+                report.add("missing-field", picture=picture, shape=shape, field=field)
+        for kind in used:
+            if kind in look:
+                use(kind, look[kind], picture)
+        if shape == "picture":
+            continue
+        for field, needed in ONLY_FOR.items():
+            if field in look and shape != needed:
+                report.add("field-of-another-shape", picture=picture, shape=shape, field=field)
+        if "eave" in look and look["eave"] > look.get("height", look["eave"]):
+            report.add("eave-above-height", picture=picture)
+        placements = sides.get(look.get("sides"), {}).values()
+        if any(PLACEMENTS.get(shape) not in placement for placement in placements):
+            report.add("sides-of-another-shape", picture=picture, shape=shape, sides=look["sides"])
+
+    for kind, known in tables.items():
+        for name in sorted(set(known) - used[kind]):
+            report.add("unused", kind=kind, name=name)
+
+
+def _check_pictures(
+    root: Path, table: Mapping[str, Any], report: Report
+) -> dict[str, int]:
+    """Check the names of pictures against the art and the maps."""
+
+    art = _art(root)
+    known: dict[str, dict[str, Any]] = {}
+    for name, look in looks(table):
+        if name in known:
+            report.add("picture-twice", picture=name)
+        elif name not in art:
+            report.add("no-such-picture", picture=name)
+        known[name] = look
+
+    values = Values(load_prototypes(root))
+    animations = _animations(root)
+    maps = load_maps(root)
+    first: dict[str, str] = {}
+    counts: dict[str, int] = defaultdict(int)
+    for path, authored in sorted(maps.items()):
+        for thing in authored.things:
+            shown = set(_shown(thing, values, animations))
+            for picture in shown:
+                first.setdefault(picture, path)
+            shapes = {known[name]["shape"] for name, _ in map(split, shown) if name in known}
+            if shapes:
+                counts["pictures" if shapes == {"picture"} else "shapes"] += 1
+
+    missing: dict[str, str] = {}
+    for picture, path in sorted(first.items()):
+        name, ending = split(picture)
+        look = known.get(name)
+        if look is None:
+            if art.get(name, ("",))[0].startswith(tuple(f"{folder}/" for folder in FOLDERS)) or (
+                art.get(name, ("",))[0] in FOLDERS
+            ):
+                missing.setdefault(name, path)
+            continue
+        if look["shape"] == "picture":
+            continue
+        match = ENDING.fullmatch(ending)
+        if match is None:
+            report.add("unknown-ending", picture=picture, map=path)
+            continue
+        number, *colours = match.groups()
+        if "sides" in look and number not in table["sides"].get(look["sides"], {number: None}):
+            report.add("unknown-number", picture=picture, sides=look["sides"], map=path)
+        for colour in colours:
+            if colour not in (None, UNDYED) and colour not in look.get("colours", {}):
+                report.add("unknown-colour", picture=picture, map=path)
+    for name, path in missing.items():
+        report.add("not-in-table", picture=name, map=path)
+    return {"maps": len(maps), "names": len(known), **counts}
+
+
+def _check_files(
+    root: Path, table: Mapping[str, Any], schema: Mapping[str, Any], report: Report
+) -> int:
+    """Check that materials are there, or planned, and that their files are whole."""
+
+    folder = root / TABLE.parent
+    expected = {TABLE.name, *SHARED_FILES}
+    ready = 0
+    for name, material in table["materials"].items():
+        about = folder / f"{name}.json"
+        if not about.is_file():
+            if "planned" not in material:
+                report.add("material-without-files", material=name)
+            continue
+        expected.add(about.name)
+        ready += 1
+        if "planned" in material:
+            report.add("planned-material-with-files", material=name)
+        try:
+            described = load_json(about)
+            validate_instance(described, schema)
+        except ContractError as error:
+            report.add("material-schema", material=name, message=str(error))
+            expected.update(path.name for path in folder.glob(f"{name}*.png"))
+            continue
+        if described["name"] != name:
+            report.add("material-of-another-name", material=name)
+        if not any(file["use"] == "color" and file["scale"] == 1 for file in described["files"].values()):
+            report.add("material-without-picture", material=name)
+        for file, facts in described["files"].items():
+            expected.add(file)
+            path = folder / file
+            if Path(file).name != file or path.is_symlink() or not path.is_file():
+                report.add("missing-file", material=name, file=file)
+                continue
+            data = path.read_bytes()
+            if len(data) != facts["bytes"] or hashlib.sha256(data).hexdigest() != facts["sha256"]:
+                report.add("changed-file", material=name, file=file)
+                continue
+            margin = described.get("margin", 0)
+            sizes = tuple((described["repeat"][side] + margin) * facts["scale"] for side in ("width", "height"))
+            if not _png_size(data) == (facts["width"], facts["height"]) == sizes:
+                report.add("size-of-picture", material=name, file=file)
+    for path in sorted(folder.rglob("*")):
+        file = path.relative_to(folder).as_posix()
+        if not path.is_dir() and file not in expected:
+            report.add("file-of-no-material", file=file)
+    return ready
+
+
+def _png_size(data: bytes) -> tuple[int, int]:
+    """Return the width and height of a PNG file, or zeros for anything else."""
+
+    if len(data) < 24 or data[:8] != b"\x89PNG\r\n\x1a\n" or data[12:16] != b"IHDR":
+        return 0, 0
+    return int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+
+
+def _unsupported(schema: Any) -> set[str]:
+    """Return keywords that the schema checker of this repository would ignore."""
+
+    found = set(schema) - SUPPORTED_SCHEMA_KEYS
+    children = [*schema.get("properties", {}).values(), *schema.get("$defs", {}).values()]
+    children += [schema[key] for key in ("items", "additionalProperties") if isinstance(schema.get(key), dict)]
+    for child in [*children, *schema.get("oneOf", ())]:
+        found |= _unsupported(child)
+    return found
+
+
+def validate(root: Path, schema_root: Path = ROOT) -> dict[str, Any]:
+    report = Report()
+    scan: dict[str, int] = {}
+    try:
+        schema, material_schema = (load_json(schema_root / path) for path in (SCHEMA, MATERIAL_SCHEMA))
+        unsupported = _unsupported(schema) | _unsupported(material_schema)
+        if unsupported:
+            raise ContractError(f"unsupported schema keywords: {sorted(unsupported)}")
+        table = load_json(root / TABLE)
+        validate_instance(table, schema)
+    except ContractError as error:
+        report.add("schema", message=str(error))
+    else:
+        _check_references(table, report)
+        scan = _check_pictures(root, table, report)
+        scan["families"] = len(table["families"])
+        scan["materials"] = len(table["materials"])
+        scan["materials_ready"] = _check_files(root, table, material_schema, report)
+    return {"ok": not report.diagnostics, "diagnostics": report.diagnostics, "scan": scan}
+
+
+def main(argv: Optional[list[str]] = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=ROOT)
+    parser.add_argument("--check", action="store_true", help="fail on findings")
+    arguments = parser.parse_args(argv)
+    report = validate(arguments.root.resolve())
+    print(json.dumps(report, indent=2, sort_keys=True))
+    return 1 if arguments.check and not report["ok"] else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

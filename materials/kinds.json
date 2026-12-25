@@ -1,0 +1,452 @@
+{
+  "version": 1,
+  "materials": {
+    "grey-blocks": {"cap": "coping", "planned": true},
+    "rough-blocks": {"cap": "coping", "planned": true},
+    "brown-stone": {"cap": "coping", "planned": true},
+    "cut-stone": {"cap": "coping", "planned": true},
+    "marble": {"cap": "coping", "planned": true},
+    "planks": {"cap": "own", "planned": true},
+    "rock": {"cap": "none", "planned": true},
+    "coping": {"cap": "none", "planned": true},
+    "clay": {"cap": "none", "worn": "clay-worn", "hip": [8, 0.92], "planned": true},
+    "clay-worn": {"cap": "none", "planned": true},
+    "slate": {"cap": "none", "hip": [10, 0.86], "planned": true},
+    "shingle": {"cap": "none", "hip": [10, 0.86], "planned": true},
+    "thatch": {"cap": "none", "hip": [10, 0.86], "planned": true},
+    "field-stone": {"cap": "coping", "planned": true},
+    "plaster": {"cap": "coping", "planned": true},
+    "patterned-stone": {"cap": "coping", "planned": true},
+    "ice": {"cap": "own", "planned": true},
+    "lava": {"cap": "none", "planned": true},
+    "hedge": {"cap": "own", "planned": true}
+  },
+  "dyes": {
+    "dark-slate": [0.6, 0.64, 0.7],
+    "earth": [0.86, 0.77, 0.65],
+    "dark-earth": [0.61, 0.54, 0.42],
+    "dark-rock": [0.62, 0.62, 0.66],
+    "brown-clay": [0.62, 0.56, 0.52],
+    "sandstone": [1, 0.86, 0.76],
+    "cream": [0.84, 0.76, 0.56],
+    "dark-blue": [0.05, 0.37, 0.46],
+    "brown": [0.79, 0.68, 0.48],
+    "sand": [1, 0.85, 0.6],
+    "blue": [0.68, 0.89, 1],
+    "green": [0.84, 1, 0.62],
+    "red": [1, 0.62, 0.6],
+    "violet": [0.74, 0.66, 1],
+    "teal": [0.66, 1, 0.97],
+    "orange": [1, 0.66, 0.36]
+  },
+  "sides": {
+    "usual": {
+      "111": {"edges": ["south"]},
+      "131": {"edges": ["east"]},
+      "141": {"edges": ["south", "east"]},
+      "181": {"edges": []}
+    },
+    "swapped": {
+      "111": {"edges": ["east"]},
+      "131": {"edges": ["south"]},
+      "141": {"edges": ["south", "east"]},
+      "181": {"edges": []}
+    },
+    "post": {"101": {"edges": []}},
+    "cave": {
+      "101": {"high": ["front"]},
+      "111": {"high": ["back", "right"]},
+      "121": {"high": ["left"]},
+      "131": {"high": ["right", "front"]},
+      "141": {"high": ["back"]},
+      "151": {"high": ["front", "left"]},
+      "161": {"high": ["right"]},
+      "171": {"high": ["back", "left"]},
+      "181": {"high": ["back", "right", "left"]}
+    },
+    "cave-inner": {
+      "121": {"high": ["back", "right", "front"]},
+      "141": {"high": ["right", "front", "left"]},
+      "161": {"high": ["back", "front", "left"]}
+    },
+    "cut-right": {"101": {"without": "right"}},
+    "cut-left": {"101": {"without": "left"}},
+    "cut-back": {"101": {"without": "back"}},
+    "cut-front": {"101": {"without": "front"}},
+    "cut-front-flat": {"100": {"without": "front"}},
+    "rounded": {
+      "102": {"without": "right"},
+      "104": {"without": "front"},
+      "106": {"without": "left"},
+      "108": {"without": "back"}
+    },
+    "roof": {
+      "111": {"fall": "south"},
+      "121": {"fall": "east-end"},
+      "131": {"fall": "west-strip"},
+      "141": {"fall": "valley"},
+      "151": {"fall": "north-strip"},
+      "161": {"fall": "south-end"},
+      "171": {"fall": "east"},
+      "181": {"fall": "hip"}
+    },
+    "flat-roof": {
+      "111": {"fall": "south"},
+      "131": {"fall": "west-strip"},
+      "141": {"fall": "corner-strip"},
+      "151": {"fall": "north-strip"},
+      "171": {"fall": "east"},
+      "181": {"fall": "hip"}
+    }
+  },
+  "families": [
+    {
+      "family": "brown-stone-wall",
+      "pictures": ["wall_stone.d", "wall_stone1.d", "wall_stone4.d", "wall_stone5.d", "wall_stone15.d", "wall_stone16.d"],
+      "shape": "wall", "sides": "usual", "thickness": 0.25, "height": 24, "material": "brown-stone",
+      "except": [
+        {"pictures": ["wall_stone_w", "wall_stone1_w", "wall_stone4_w", "wall_stone5_w", "wall_stone15_w", "wall_stone16_w"], "opening": "window", "height": 50}
+      ]
+    },
+    {
+      "family": "field-stone-wall",
+      "pictures": ["wall_stone2.d", "wall_stone17.d"],
+      "shape": "wall", "sides": "usual", "thickness": 0.25, "height": 24, "material": "field-stone",
+      "except": [
+        {"pictures": ["wall_stone17_w"], "opening": "window", "height": 50}
+      ]
+    },
+    {
+      "family": "cut-stone-wall",
+      "pictures": ["wall_stone3.d", "wall_stone6.d", "wall_stone7.d", "wall_stone9.d"],
+      "shape": "wall", "sides": "usual", "thickness": 0.25, "height": 24, "material": "cut-stone",
+      "except": [
+        {"pictures": ["wall_stone3_w", "wall_stone6_w", "wall_stone7_w", "wall_stone9_w"], "opening": "window", "height": 50},
+        {"pictures": ["wall_stone9_w1"], "opening": "grille", "height": 50},
+        {"pictures": ["wall_stone9_w2"], "opening": "framed", "height": 50}
+      ]
+    },
+    {
+      "family": "grey-stone-wall",
+      "pictures": [
+        "wall_stone10.d", "wall_stone11.d", "wall_stone13.d", "wall_stone14.d", "wall_flagstone1.d",
+        "wall_flagstone1b.d", "wall_flagstone2.d"
+      ],
+      "shape": "wall", "sides": "usual", "thickness": 0.25, "height": 24, "material": "grey-blocks",
+      "except": [
+        {"pictures": ["wall_stone10_w", "wall_stone11_w", "wall_stone13_w", "wall_stone14_w", "wall_flagstone1_w2", "wall_flagstone1b_w", "wall_flagstone2_w"], "opening": "window", "height": 50},
+        {"pictures": ["wall_stone10_w1", "wall_flagstone1_w"], "opening": "grille", "height": 50},
+        {"pictures": ["wall_stone10_w2"], "opening": "open", "height": 50}
+      ]
+    },
+    {
+      "family": "granite-wall",
+      "pictures": ["wall_stone8.d", "wall_stone12.d"],
+      "shape": "wall", "sides": "usual", "thickness": 0.25, "height": 24, "material": "rough-blocks", "dye": "dark-slate",
+      "except": [
+        {"pictures": ["wall_stone8_w", "wall_stone12_w"], "opening": "window", "height": 50},
+        {"pictures": ["wall_stone12_w1"], "opening": "grille", "height": 50},
+        {"pictures": ["wall_stone12_w2"], "opening": "open", "height": 50}
+      ]
+    },
+    {
+      "family": "slate-wall",
+      "pictures": ["wall_black1.d", "wall_black1a.d", "wall_black1b.d"],
+      "shape": "wall", "sides": "usual", "thickness": 0.25, "height": 24, "material": "grey-blocks", "dye": "dark-slate",
+      "except": [
+        {"pictures": ["wall_black1_w"], "opening": "window", "height": 50},
+        {"pictures": ["wall_black1win"], "opening": "open", "height": 50},
+        {"pictures": ["wall_black1_d1", "wall_black1_d2"], "shape": "picture", "why": "Broken wall. Its outline breaks off."}
+      ]
+    },
+    {
+      "family": "marble-wall",
+      "pictures": ["wall_marble1.d", "wall_marble1a.d"],
+      "shape": "wall", "sides": "swapped", "thickness": 0.25, "height": 24, "material": "marble",
+      "colours": {"01": "sand", "02": "blue", "03": "green", "04": "red", "05": "violet", "06": "teal", "07": "orange"},
+      "except": [
+        {"pictures": ["wall_marble1_w"], "opening": "grille", "height": 50},
+        {"pictures": ["wall_marble1_w2"], "opening": "framed", "height": 50},
+        {"pictures": ["wall_marble1_wb"], "opening": "window", "height": 50, "sides": "usual"}
+      ]
+    },
+    {
+      "family": "wooden-wall",
+      "pictures": ["wall_wood.d", "wall_wood2.d", "wall_wood3.d"],
+      "shape": "wall", "sides": "usual", "thickness": 0.25, "height": 24, "material": "planks",
+      "except": [
+        {"pictures": ["wall_wood_w"], "opening": "window", "height": 50}
+      ]
+    },
+    {
+      "family": "plaster-wall",
+      "pictures": ["wall_white1.d", "wall_white2.d", "wall_pattern3.d"],
+      "shape": "wall", "sides": "usual", "thickness": 0.25, "height": 24, "material": "plaster",
+      "except": [
+        {"pictures": ["wall_white1_w", "wall_white2_w", "wall_pattern3_w"], "opening": "window", "height": 50},
+        {"pictures": ["wall_blue1.d"], "dye": "dark-blue"},
+        {"pictures": ["wall_blue1_w"], "opening": "window", "height": 50, "dye": "dark-blue"},
+        {"pictures": ["wall_pattern2.d"], "dye": "cream"},
+        {"pictures": ["wall_pattern2_w"], "opening": "window", "height": 50, "dye": "cream"}
+      ]
+    },
+    {
+      "family": "patterned-wall",
+      "pictures": ["wall_pattern1.d"],
+      "shape": "wall", "sides": "usual", "thickness": 0.25, "height": 24, "material": "patterned-stone",
+      "except": [
+        {"pictures": ["wall_pattern1_w"], "opening": "window", "height": 50},
+        {"pictures": ["wall_pattern4.d"], "dye": "brown"},
+        {"pictures": ["wall_pattern4_w"], "opening": "window", "height": 50, "dye": "brown"}
+      ]
+    },
+    {
+      "family": "dungeon-wall",
+      "pictures": ["wall_dungeon.d", "wall_dungeon2.d", "wall_dungeon2b.d"],
+      "shape": "wall", "sides": "usual", "thickness": 0.45, "height": 24, "material": "rough-blocks"
+    },
+    {
+      "family": "ruin-wall",
+      "pictures": ["wall_ruin1a.d", "wall_ruin1b.d", "wall_ruin1c.d", "wall_ruin1d.d", "wall_ruin1e.d"],
+      "shape": "wall", "sides": "usual", "thickness": 0.45, "height": 24, "material": "cut-stone",
+      "except": [
+        {"pictures": ["wall_ruin_c1", "wall_ruin_c2", "wall_ruin_c3"], "shape": "picture", "why": "Broken wall. Its outline breaks off."}
+      ]
+    },
+    {
+      "family": "fortress-wall",
+      "pictures": ["wall_fortified_high"],
+      "shape": "wall", "sides": "swapped", "thickness": 0.25, "height": 66, "material": "grey-blocks", "top": "battlements",
+      "except": [
+        {"pictures": ["wall_fortified_low", "wall_fortified_low_b"], "height": 18},
+        {"pictures": ["wall_fortified_high_1", "wall_fortified_high_2", "wall_fortified_high_3", "wall_fortified_high_4"], "shape": "picture", "why": "Follows a stair, step by step."},
+        {"pictures": ["wall_fortified_high_a", "wall_fortified_high_b", "wall_fortified_high_c"], "shape": "picture", "why": "Only the upper end of a wall, over something lower."}
+      ]
+    },
+    {
+      "family": "low-stone-edge",
+      "pictures": ["flagwall_short_brick1"],
+      "shape": "wall", "sides": "usual", "thickness": 0.15, "height": 6, "material": "grey-blocks"
+    },
+    {
+      "family": "fortress-block",
+      "pictures": ["fwall_fstone2.d"],
+      "shape": "block", "height": 24, "material": "grey-blocks",
+      "except": [
+        {"pictures": ["fwall_fstone2a.d"], "shape": "cut", "sides": "cut-right"},
+        {"pictures": ["fwall_fstone2b.d"], "shape": "cut", "sides": "cut-left"},
+        {"pictures": ["fwall_fstone2c.d"], "shape": "cut", "sides": "cut-back"},
+        {"pictures": ["fwall_fstone2d.d"], "shape": "cut", "sides": "cut-front"},
+        {"pictures": ["wall_fstone"], "shape": "cut", "sides": "cut-front-flat"},
+        {"pictures": ["wall_fstone_round"], "shape": "round", "sides": "rounded"},
+        {"pictures": ["wall_fstone_half"], "shape": "wall", "sides": "post", "thickness": 0.25},
+        {"pictures": ["wall_fstone_pillar"], "shape": "picture", "why": "Round pillar."}
+      ]
+    },
+    {
+      "family": "slate-block",
+      "pictures": ["fwall_fstone1a.d", "fwall_fstone1b.d", "fwall_fstone1c.d", "fwall_flagstone2a.d"],
+      "shape": "block", "height": 24, "material": "grey-blocks", "dye": "dark-slate"
+    },
+    {
+      "family": "brown-stone-block",
+      "pictures": ["fwall_flagstone1a.d", "fwall_pattern12.d"],
+      "shape": "block", "height": 24, "material": "brown-stone"
+    },
+    {
+      "family": "marble-block",
+      "pictures": [
+        "fwall_marble2a.d", "fwall_marble2b.d", "fwall_marble2c.d", "fwall_marble3a.d",
+        "fwall_marble3b.d", "fwall_marble3c.d"
+      ],
+      "shape": "block", "height": 24, "material": "marble",
+      "except": [
+        {"pictures": ["fwall_marble1a.d", "fwall_marble1b.d", "fwall_marble1c.d", "fwall_grey1.d"], "dye": "sandstone"}
+      ]
+    },
+    {
+      "family": "wooden-block",
+      "pictures": ["fwall_wood1a.d", "fwall_wood1b.d", "fwall_wood1c.d"],
+      "shape": "block", "height": 24, "material": "planks"
+    },
+    {
+      "family": "ruin-block",
+      "pictures": ["fwall_ruin1a.d", "fwall_ruin1b.d", "fwall_ruin1c.d"],
+      "shape": "block", "height": 24, "material": "cut-stone"
+    },
+    {
+      "family": "ice-block",
+      "pictures": ["fwall_ice"],
+      "shape": "block", "height": 24, "material": "ice"
+    },
+    {
+      "family": "hedge",
+      "pictures": ["fwall_plant.d"],
+      "shape": "block", "height": 24, "material": "hedge"
+    },
+    {
+      "family": "brown-rock",
+      "pictures": ["fwall_rock1.d", "fwall_rock2.d", "fwall_rock3.d"],
+      "shape": "rock", "height": 24, "material": "rock", "dye": "earth",
+      "except": [
+        {"pictures": ["fwall_sand1a.d", "fwall_sand1b.d"], "dye": "dark-earth"}
+      ]
+    },
+    {
+      "family": "grey-rock",
+      "pictures": ["fwall_grit1a.d", "fwall_grit1b.d", "fwall_grit1c.d"],
+      "shape": "rock", "height": 24, "material": "rock",
+      "except": [
+        {"pictures": ["fwall_grit2a.d", "fwall_grit2b.d", "fwall_cave1a.d", "fwall_cave1b.d", "fwall_cave1c.d"], "dye": "dark-rock"}
+      ]
+    },
+    {
+      "family": "lava-rock",
+      "pictures": [
+        "fwall_lava1a.d", "fwall_lava1b.d", "fwall_lava1c.d", "fwall_lava1d.d", "fwall_lava1e.d", "fwall_lava1f.d",
+        "fwall_fire1a.d", "fwall_fire1b.d", "fwall_fire1c.d"
+      ],
+      "shape": "rock", "height": 24, "material": "lava"
+    },
+    {
+      "family": "cave-slope",
+      "pictures": ["wall_cave1"],
+      "shape": "slope", "sides": "cave", "height": 24, "material": "rock",
+      "except": [
+        {"pictures": ["wall_cave1b"], "sides": "cave-inner"}
+      ]
+    },
+    {
+      "family": "tile-roof",
+      "pictures": ["roof_brick"],
+      "shape": "roof", "sides": "roof", "height": 24, "eave": 3, "material": "clay",
+      "except": [
+        {"pictures": ["roof_brick_brown"], "dye": "brown-clay"},
+        {"pictures": ["roof_brick_gray"], "material": "slate"}
+      ]
+    },
+    {
+      "family": "shingle-roof",
+      "pictures": ["roof_wood"],
+      "shape": "roof", "sides": "roof", "height": 32, "eave": 3, "material": "shingle"
+    },
+    {
+      "family": "thatch-roof",
+      "pictures": ["roof_thatch"],
+      "shape": "roof", "sides": "flat-roof", "height": 10, "eave": 5, "material": "thatch"
+    },
+    {
+      "family": "stone-roof",
+      "pictures": ["roof_sandstone"],
+      "shape": "roof", "sides": "flat-roof", "height": 8, "eave": 8, "material": "coping", "dye": "sandstone"
+    },
+    {
+      "family": "palace-piece",
+      "pictures": [
+        "wall_palace_01", "wall_palace_02", "wall_palace_03", "wall_palace_04", "wall_palace_05", "wall_palace_06",
+        "wall_palace_07", "wall_palace_08", "wall_palace_09", "wall_palace_10", "wall_palace_11", "wall_palace_12",
+        "wall_palace_13", "wall_palace_18", "wall_palace_19", "wall_palace_20", "wall_palace_21", "wall_palace_22",
+        "wall_palace_23", "wall_palace_24", "wall_palace_25", "wall_palace_27", "wall_palace_28", "wall_palace_29",
+        "wall_palace_30", "wall_palace_31", "wall_palace_32", "wall_palace_33", "wall_palace_34", "wall_palace_35",
+        "wall_palace_36", "wall_palace_37"
+      ],
+      "shape": "picture", "why": "Plain walls, corners, columns and stained glass that do not stand on the edges of tiles."
+    },
+    {
+      "family": "big-cave-picture",
+      "pictures": [
+        "wall_cave2_e1", "wall_cave2_m", "wall_cave2_md1", "wall_cave2_mu1", "wall_cave2_n1", "wall_cave2_n2",
+        "wall_cave2_ne1", "wall_cave2_ne2", "wall_cave2_nw1", "wall_cave2_nw2", "wall_cave2_s1", "wall_cave2_s2",
+        "wall_cave2_se1", "wall_cave2_se2", "wall_cave2_sw1", "wall_cave2_w1", "wall_cave2_w2"
+      ],
+      "shape": "picture", "why": "Large pictures of one cave."
+    },
+    {
+      "family": "window-frame",
+      "pictures": ["wall_window"],
+      "shape": "picture", "why": "Only a window, over a wall of its own."
+    },
+    {
+      "family": "chimney",
+      "pictures": ["chimney", "chimney2"],
+      "shape": "picture", "why": "Stands on a roof and is hollow."
+    },
+    {
+      "family": "door",
+      "pictures": [
+        "curtain1", "door_lock1", "door_wood1", "door_wood2", "doorway_curtain", "doorway_stone", "doorway_wood1",
+        "gate_lock1"
+      ],
+      "shape": "picture", "why": "Doors and doorways move or are clicked."
+    },
+    {
+      "family": "fence",
+      "pictures": ["fence_01", "fence_metal", "grate1", "grate1_end", "wall_stone_fence"],
+      "shape": "picture", "why": "One sees through it."
+    },
+    {
+      "family": "ship-side",
+      "pictures": [
+        "ship_prow_e", "ship_prow_e_long", "ship_prow_e_midship", "ship_prow_e_starboard_a",
+        "ship_prow_e_starboard_b", "ship_prow_e_starboard_c", "ship_prow_e_strokeside_a", "ship_prow_e_strokeside_b",
+        "ship_prow_e_strokeside_c", "ship_prow_n", "ship_prow_n_long", "ship_prow_n_midship",
+        "ship_prow_n_starboard_a", "ship_prow_n_starboard_b", "ship_prow_n_starboard_c", "ship_prow_n_strokeside_a",
+        "ship_prow_n_strokeside_b", "ship_prow_n_strokeside_c", "ship_prow_s", "ship_prow_s_long",
+        "ship_prow_s_midship", "ship_prow_s_starboard_a", "ship_prow_s_starboard_b", "ship_prow_s_starboard_c",
+        "ship_prow_s_strokeside_a", "ship_prow_s_strokeside_b", "ship_prow_s_strokeside_c", "ship_prow_w_long",
+        "ship_prow_w_midship", "ship_prow_w_starboard_a", "ship_prow_w_starboard_b", "ship_prow_w_strokeside_a",
+        "ship_prow_w_strokeside_b", "ship_rail_e", "ship_rail_e_high", "ship_rail_e_hole", "ship_rail_n",
+        "ship_rail_n_high", "ship_rail_n_hole", "ship_rail_ne", "ship_rail_ne_high", "ship_rail_nw", "ship_rail_s",
+        "ship_rail_s_high", "ship_rail_s_hole", "ship_rail_se", "ship_rail_se_high", "ship_rail_sw",
+        "ship_rail_sw_high", "ship_rail_w", "ship_rail_w_high", "ship_rail_w_hole"
+      ],
+      "shape": "picture", "why": "Slanted or thin boards of a ship, on all four edges of a tile."
+    },
+    {
+      "family": "force-field",
+      "pictures": ["forcefield_blue", "forcefield_orange", "forcefield_red", "forcefield_yellow"],
+      "shape": "picture", "why": "Light, not a wall."
+    },
+    {
+      "family": "crystal",
+      "pictures": [
+        "crystal10", "crystal11", "crystal12", "crystal13", "crystal14", "crystal_blue", "crystal_blue_s",
+        "crystal_green_s", "crystal_purple", "crystal_purple_s", "crystal_red", "crystal_red_s", "crystal_white",
+        "crystal_white_s", "crystal_yellow", "crystal_yellow_s", "pillar_blue", "pillar_blue1", "pillar_blue2",
+        "pillar_blue3", "pillar_blue4", "pillar_blue5", "pillar_blue6", "pillar_blue7", "pillar_blue8",
+        "pillar_blue9", "pillar_blue10"
+      ],
+      "shape": "picture", "why": "Free form, and some glow."
+    },
+    {
+      "family": "cave-thing",
+      "pictures": [
+        "cave_deco", "cave_deco1", "cave_deco2", "cave_deco3", "cave_deco_f1", "cave_deco_f2", "cave_deco_f3",
+        "cave_deco_f4", "cave_deco_f5", "cave_deco_f6", "cave_deco_f7", "cave_deco_f8", "cave_deco_full.u",
+        "cave_deco_w1.u", "cave_deco_w2.u", "cave_deco_w3.u", "cave_deco_w4.u", "cave_deco_w5.u", "cave_pillar1",
+        "cave_pillar2", "cave_pillar3", "cave_pillar4", "cave_pillar5"
+      ],
+      "shape": "picture", "why": "Pillars and stones of caves, each with a form of its own."
+    },
+    {
+      "family": "ruin-thing",
+      "pictures": [
+        "fmask_ruin1_s1", "fmask_ruin1_s2", "fmask_ruin1_s3", "fmask_ruin1_s4", "fmask_ruin1a", "pillar_ruin1a",
+        "pillar_ruin1b", "pillar_ruin1c", "pillar_ruin1d", "pillar_ruin1e", "wmask_ruin1a", "wmask_ruin1b"
+      ],
+      "shape": "picture", "why": "Rubble and broken pillars."
+    },
+    {
+      "family": "loose-rock",
+      "pictures": [
+        "boulder", "rock1", "rock2", "rock3", "rock4", "rock5", "rock6", "rock_bb1", "rock_bb2", "rock_big1",
+        "rock_big1_snow", "rock_big1_snow2", "rock_big1_snow3", "rock_big2", "rock_big2_waterfall", "rock_big3",
+        "rock_big3_snow", "rock_big3_snow2", "rock_big3_snow3", "rock_big4", "rock_big5", "rock_big6", "rock_big7",
+        "rock_big8", "rock_big9", "rock_big10", "rock_wall1", "rock_wall2", "rock_wall3", "rock_wall4", "rock_wall5",
+        "rock_wall6", "rock_wall7", "rock_wall8", "small_stones", "stone1", "stone2", "stone3", "stone4", "stone5",
+        "stone6", "waterfall_huge"
+      ],
+      "shape": "picture", "why": "Loose rocks and stones, each with an outline of its own."
+    }
+  ]
+}

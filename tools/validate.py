@@ -24,6 +24,7 @@ from tools.validate_status_icons import validate as validate_status_icons
 from tools.validate_exits import validate as validate_exits
 from tools.validate_floors import validate as validate_floors
 from tools.validate_tiling import validate as validate_tiling
+from tools.validate_wall_kinds import validate as validate_wall_kinds
 
 
 ROOT = Path(__file__).parents[1].resolve()
@@ -39,7 +40,7 @@ def main() -> int:
         if not path.is_file() or path.stat().st_size == 0:
             raise ValueError(f"missing required license file: {path.relative_to(ROOT)}")
 
-    for root_name in ("arch", "contracts", "maps", "editor", "schemas", "tools"):
+    for root_name in ("arch", "contracts", "maps", "materials", "editor", "schemas", "tools"):
         for path in (ROOT / root_name).rglob("*"):
             if path.is_symlink():
                 raise ValueError(f"symbolic links are not allowed: {path.relative_to(ROOT)}")
@@ -79,6 +80,7 @@ def main() -> int:
             "tools.tests.test_validate_exits",
             "tools.tests.test_validate_floors",
             "tools.tests.test_validate_tiling",
+            "tools.tests.test_validate_wall_kinds",
             "tools.tests.test_world_conversion",
             "tools.tests.test_world_dialogue",
             "tools.tests.test_world_trade",
@@ -144,6 +146,18 @@ def main() -> int:
         "Authored floors: nothing stands below a raised floor in {} maps.".format(
             floor_report["scan"]["maps"]
         ),
+        flush=True,
+    )
+    kinds_report = validate_wall_kinds(ROOT)
+    if not kinds_report["ok"]:
+        raise ValueError(
+            "the table of wall kinds does not fit the art and the maps: {}".format(
+                json.dumps(kinds_report["diagnostics"], sort_keys=True)
+            )
+        )
+    print(
+        "Wall kinds: {families} families name {names} pictures; {shapes} pieces on maps "
+        "have a shape and {pictures} stay pictures.".format(**kinds_report["scan"]),
         flush=True,
     )
     tiling_report = validate_tiling(ROOT, fast=True)

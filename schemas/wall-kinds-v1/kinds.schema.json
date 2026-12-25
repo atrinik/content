@@ -1,0 +1,345 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atrinik.org/schema/content/wall-kinds-v1/kinds.schema.json",
+  "title": "What old walls, rocks and roofs are made of",
+  "description": "docs/WALL_KINDS.md explains the fields. tools/validate_wall_kinds.py checks what a schema cannot.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "materials",
+    "dyes",
+    "sides",
+    "families"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "materials": {
+      "description": "Every material that is used, by name.",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/material"
+      }
+    },
+    "dyes": {
+      "description": "Red, green and blue that a colour is multiplied with, by name.",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/dye"
+      }
+    },
+    "sides": {
+      "description": "How a piece stands on its tile, by the three digits at the end of its picture's name.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/$defs/placement"
+        }
+      }
+    },
+    "families": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/family"
+      }
+    }
+  },
+  "$defs": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+    },
+    "corner": {
+      "enum": [
+        "back",
+        "right",
+        "front",
+        "left"
+      ]
+    },
+    "material": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cap"
+      ],
+      "properties": {
+        "cap": {
+          "description": "What lies on top of a wall or block: a material, or 'own' or 'none'.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+        },
+        "worn": {
+          "description": "A second material that is mixed in.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+        },
+        "hip": {
+          "description": "The caps along the hips of a roof: width in picture pixels, brightness.",
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "planned": {
+          "description": "It has no files yet.",
+          "const": true
+        }
+      }
+    },
+    "dye": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    },
+    "placement": {
+      "description": "edges: of a wall; none is a post. high: corners of a slope. without: the corner a cut or round block lacks. fall: of a roof.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "edges"
+          ],
+          "properties": {
+            "edges": {
+              "type": "array",
+              "maxItems": 2,
+              "items": {
+                "enum": [
+                  "south",
+                  "east"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "high"
+          ],
+          "properties": {
+            "high": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 3,
+              "items": {
+                "$ref": "#/$defs/corner"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "without"
+          ],
+          "properties": {
+            "without": {
+              "$ref": "#/$defs/corner"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "fall"
+          ],
+          "properties": {
+            "fall": {
+              "enum": [
+                "south",
+                "east",
+                "hip",
+                "valley",
+                "south-end",
+                "east-end",
+                "west-strip",
+                "north-strip",
+                "corner-strip"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "pictures": {
+      "description": "Names of pictures without the last dot and what follows it.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_.]*$"
+      }
+    },
+    "shape": {
+      "enum": [
+        "wall",
+        "block",
+        "cut",
+        "round",
+        "rock",
+        "slope",
+        "roof",
+        "picture"
+      ]
+    },
+    "thickness": {
+      "description": "Of a wall, in tiles.",
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 1
+    },
+    "height": {
+      "description": "Art pixels. For a roof, of its high edge.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "eave": {
+      "description": "Art pixels of the low edge of a roof.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "top": {
+      "enum": [
+        "battlements"
+      ]
+    },
+    "opening": {
+      "enum": [
+        "window",
+        "framed",
+        "grille",
+        "open"
+      ]
+    },
+    "why": {
+      "description": "Why it stays a picture.",
+      "type": "string",
+      "minLength": 1
+    },
+    "exception": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pictures"
+      ],
+      "properties": {
+        "pictures": {
+          "$ref": "#/$defs/pictures"
+        },
+        "shape": {
+          "$ref": "#/$defs/shape"
+        },
+        "sides": {
+          "$ref": "#/$defs/name"
+        },
+        "thickness": {
+          "$ref": "#/$defs/thickness"
+        },
+        "height": {
+          "$ref": "#/$defs/height"
+        },
+        "eave": {
+          "$ref": "#/$defs/eave"
+        },
+        "top": {
+          "$ref": "#/$defs/top"
+        },
+        "opening": {
+          "$ref": "#/$defs/opening"
+        },
+        "material": {
+          "$ref": "#/$defs/name"
+        },
+        "dye": {
+          "$ref": "#/$defs/name"
+        },
+        "why": {
+          "$ref": "#/$defs/why"
+        }
+      }
+    },
+    "family": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "family",
+        "pictures",
+        "shape"
+      ],
+      "properties": {
+        "pictures": {
+          "$ref": "#/$defs/pictures"
+        },
+        "shape": {
+          "$ref": "#/$defs/shape"
+        },
+        "sides": {
+          "$ref": "#/$defs/name"
+        },
+        "thickness": {
+          "$ref": "#/$defs/thickness"
+        },
+        "height": {
+          "$ref": "#/$defs/height"
+        },
+        "eave": {
+          "$ref": "#/$defs/eave"
+        },
+        "top": {
+          "$ref": "#/$defs/top"
+        },
+        "opening": {
+          "$ref": "#/$defs/opening"
+        },
+        "material": {
+          "$ref": "#/$defs/name"
+        },
+        "dye": {
+          "$ref": "#/$defs/name"
+        },
+        "why": {
+          "$ref": "#/$defs/why"
+        },
+        "family": {
+          "$ref": "#/$defs/name"
+        },
+        "colours": {
+          "description": "Dyes by the two digits after the number in the names of dyed pictures.",
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/name"
+          }
+        },
+        "except": {
+          "description": "Pictures that differ, with only the fields that differ.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/exception"
+          }
+        }
+      }
+    }
+  }
+}

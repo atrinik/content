@@ -2,6 +2,8 @@
 Generic script for guards.
 """
 
+import random
+
 from Atrinik import *
 from Guard import Guard
 

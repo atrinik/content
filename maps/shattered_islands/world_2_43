@@ -2433,9 +2433,11 @@ x 22
 y 22
 end
 arch spawn_point
+sub_layer 1
 x 22
 y 22
 arch guard
+sub_layer 1
 name Asterian Guard
 type 83
 level 30

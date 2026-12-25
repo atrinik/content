@@ -2356,6 +2356,7 @@ x 17
 y 7
 end
 arch spawn_point
+sub_layer 1
 x 17
 y 7
 arch archer
@@ -2447,6 +2448,7 @@ x 17
 y 16
 end
 arch spawn_point
+sub_layer 1
 x 17
 y 16
 arch archer
@@ -2577,6 +2579,7 @@ x 18
 y 7
 end
 arch spawn_point
+sub_layer 1
 x 18
 y 7
 arch archer
@@ -2676,6 +2679,7 @@ x 18
 y 16
 end
 arch spawn_point
+sub_layer 1
 x 18
 y 16
 arch archer

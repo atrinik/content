@@ -351,6 +351,7 @@ x 1
 y 13
 end
 arch plant_mushroom4
+sub_layer 2
 x 1
 y 13
 end
@@ -548,6 +549,7 @@ x 2
 y 14
 end
 arch plant_mushroom3
+sub_layer 2
 x 2
 y 14
 end

@@ -395,6 +395,7 @@ x 2
 y 23
 end
 arch spawn_point
+sub_layer 1
 x 2
 y 23
 arch guard

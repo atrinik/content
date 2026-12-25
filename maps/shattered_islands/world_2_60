@@ -809,6 +809,7 @@ x 6
 y 22
 end
 arch spawn_point
+sub_layer 1
 x 6
 y 22
 arch mage_old
@@ -2459,6 +2460,7 @@ x 18
 y 22
 end
 arch spawn_point
+sub_layer 1
 x 18
 y 22
 arch mage_old

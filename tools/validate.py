@@ -22,6 +22,7 @@ from tools.m1_foundations import validate as validate_m1_foundations
 from tools.release_line_parity import load_and_validate as validate_release_line_parity
 from tools.validate_status_icons import validate as validate_status_icons
 from tools.validate_exits import validate as validate_exits
+from tools.validate_floors import validate as validate_floors
 from tools.validate_tiling import validate as validate_tiling
 
 
@@ -73,8 +74,10 @@ def main() -> int:
             "tools.tests.test_pr_metadata",
             "tools.tests.test_packet_commands",
             "tools.tests.test_python_commands",
+            "tools.tests.test_python_scripts",
             "tools.tests.test_status_icons",
             "tools.tests.test_validate_exits",
+            "tools.tests.test_validate_floors",
             "tools.tests.test_validate_tiling",
             "tools.tests.test_world_conversion",
             "tools.tests.test_world_dialogue",
@@ -127,6 +130,19 @@ def main() -> int:
         "Authored exits: {} findings across {} parsed maps.".format(
             len(exit_report["diagnostics"]),
             exit_report["scan"]["parsed_maps"],
+        ),
+        flush=True,
+    )
+    floor_report = validate_floors(ROOT)
+    if not floor_report["ok"]:
+        raise ValueError(
+            "authored floor validation rejected the corpus: {}".format(
+                json.dumps(floor_report["diagnostics"], sort_keys=True)
+            )
+        )
+    print(
+        "Authored floors: nothing stands below a raised floor in {} maps.".format(
+            floor_report["scan"]["maps"]
         ),
         flush=True,
     )

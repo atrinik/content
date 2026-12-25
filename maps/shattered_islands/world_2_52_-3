@@ -1213,6 +1213,7 @@ y 7
 end
 arch cave_deco_wall3
 sub_layer 1
+z 50
 direction 7
 draw_direction 0
 x 13
@@ -1439,6 +1440,7 @@ y 6
 end
 arch cave_deco_wall2
 sub_layer 1
+z 50
 draw_direction 0
 x 16
 y 6

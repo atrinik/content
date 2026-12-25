@@ -2564,6 +2564,7 @@ x 12
 y 16
 end
 arch chair1_111
+sub_layer 1
 direction 5
 x 12
 y 16
@@ -3625,6 +3626,7 @@ x 17
 y 13
 end
 arch tree_branch3
+sub_layer 2
 x 17
 y 13
 end
@@ -3686,6 +3688,7 @@ x 17
 y 21
 end
 arch tree_branch2
+sub_layer 1
 x 17
 y 21
 end

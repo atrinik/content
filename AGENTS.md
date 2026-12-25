@@ -67,6 +67,10 @@
   lossless-core tests/audit, provenance/license gates, and an isolated runtime
   build. Run focused commands or the read-only world audit only when relevant;
   use wrapper builds/topologies for gameplay verification.
+- `tools/validate_floors.py`, part of the aggregate validator, rejects spawn
+  points, spawned creatures and items that stand below a tile whose floors are
+  all raised. `docs/AUTHORED_FLOOR_VALIDATION.md` has the rule. Fix the map:
+  move the thing to the floor's `sub_layer`, or give it its own `z`.
 - The `Map checker` CI job builds the classic runtime and runs the Qt map
   checker from the `atrinik/tools` revision pinned in `check.yml`. It fails on
   any finding (`--fail-on-findings`). It skips `maps/celestial-fixtures/`

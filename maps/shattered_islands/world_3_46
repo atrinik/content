@@ -2227,6 +2227,7 @@ x 16
 y 16
 end
 arch spawn_point
+sub_layer 1
 x 16
 y 16
 arch guard
@@ -2606,6 +2607,7 @@ x 18
 y 9
 end
 arch plant_mushroom5
+sub_layer 2
 x 18
 y 9
 end

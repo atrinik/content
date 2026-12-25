@@ -14,7 +14,7 @@ from typing import Any, Callable, Iterable, Mapping, NamedTuple, Optional, Seque
 
 from . import ConversionError
 from .exits import Place
-from .interfaces import Node, Part, Quest, Speaker, State, slug, speaker_id
+from .interfaces import Node, Part, Quest, Speaker, State, services, slug, speaker_id
 from .source import Source, Thing, Values
 
 
@@ -24,27 +24,36 @@ EVENT_TYPE, QUEST_TYPE, BEACON_TYPE = "118", "120", "126"
 HELLO = "hello"
 USUAL = "usual"  # The talk of a state without a name.
 
-# What only Python says today. Row C4 of the server's design turns them into offers.
-SERVICES = {
-    "Merchant.Seller": "seller",
-    "Merchant.Buyer": "buyer",
-    "Merchant.SpellSeller": "spell_seller",
-    "Tavern.Bartender": "bartender",
-    "Smith.Smith": "smith",
-    "Guard.Guard": "guard",
+# Services that are not converted yet. Only Python knows what they say.
+WAITING = {
     "Guard.GuardStop": "guard_who_stops",
     "Thieves.ThievesBountyEraser": "bounty_eraser",
-    **{
-        f"Temple.Temple{god}": f"temple_{god.lower()}"
-        for god in (
-            "Dalosha Drolaxi Elathiel Grumthar Grunhilde Jotarl Rashindel Rogroth "
-            "Shaligar Terria Tylowyn Zechna"
-        ).split()
-    },
 }
-# The parts of a service that a talk can put between its own words.
-OFFERS = ("goods", "stock", "services", "spells")
-SELLERS = ("seller", "bartender")  # They sell what their event carries.
+# Those that offer something in the trade window, with what builds on them.
+TRADERS = (
+    "Merchant.Seller",
+    "Merchant.Buyer",
+    "Merchant.SpellSeller",
+    "Smith.Smith",
+    "Temple.Temple",
+)
+# Parts of a talk that are heard when something happens in the trade window. A name
+# that goes on, as in "bought_beer", is for that offer alone.
+SAID_WHEN = {
+    "::boughtitem": "bought",
+    "::purchased_service": "bought",
+    "::bought_spell": "bought",
+    "::bought": "bought",  # Only with the name of an offer.
+    "::solditem": "sold",
+    "::fail_money": "too_little_money",
+    "::fail_weight": "too_heavy",
+    "::stockoutitem": "sold_out",
+    "::buy_spell_known": "not_needed",
+    "::not_needed": "not_needed",
+}
+# The window itself asks how many of what.
+BY_THE_WINDOW = ("::buyitem", "::buy", "::sellitem", "::sell", "::noitem")
+CAN_BUY = "::can_buy_"
 
 PLACEHOLDERS = {
     "{activator.name}": "{player}",
@@ -52,6 +61,9 @@ PLACEHOLDERS = {
     "{self.gender}": "{mister_or_miss}",
     "{self.gender2}": "{sir_or_lady}",
     "{self.numtofinish}": "{missing}",
+    "{self.buy_item.name}": "{item}",
+    "{self.sell_item.name}": "{item}",
+    "{self.buy_spell.name}": "{item}",
 }
 COLORS = re.compile(r"#[0-9a-f]{6}|[a-z]+")
 
@@ -72,6 +84,8 @@ CHECKS = {
     "speaker_fights_player": (),
     "speaker_fights": (),
     "event_option": ("option",),
+    "has_offers": (),
+    "speaker_uses_bow": (),
 }
 EFFECTS = {
     "start_part": ("quest", "part"),
@@ -88,11 +102,13 @@ EFFECTS = {
     "say_aloud": ("text",),
     "hint": ("text", "help", "seconds"),
     "close": (),
+    "open_trade": (),
 }
 
 PYTHON = "waits for step 4: Python code"
 TYPED = "waits for step 4: a typed word"
-SERVICE = "waits for C4: text of a service"
+SERVICE = "waits for step 4: a service"
+WINDOW = "left out: the trade window asks it"
 BROKEN = "broken: "
 BY_SCRIPT = "waits for a trigger: only a script can give it"
 LOST = "a quest item from a talk can be lost"
@@ -221,20 +237,22 @@ class Dialogues:
         places: Places,
         uses: Uses,
         treasure: frozenset[str],
+        shops: Mapping[str, Sequence[str]] = {},
     ):
         self.speakers, self.quests = speakers, quests
         self.values, self.fields = values, fields
         self.places, self.uses = places, uses
         self.treasure = treasure  # What treasure lists give.
+        # Who has a walk-in shop, and which topics besides the greeting offer its goods.
+        self.shops = shops
         self.found: dict[TalkFinding, None] = {}
         self.given: list[tuple[str, dict[str, Any], TalkFinding]] = []
         self.given_again: set[tuple[str, str]] = set()  # Item and name.
         self.quest_definitions = {
             quest.id: self._quest(quest) for quest in quests.values()
         }
-        self.definitions = {
-            speaker.id: _Talk(self, speaker).definition() for speaker in speakers.values()
-        }
+        self.talks = {speaker.id: _Talk(self, speaker) for speaker in speakers.values()}
+        self.definitions = {name: talk.definition() for name, talk in self.talks.items()}
         for speaker in speakers.values():
             if not uses.speakers.get(speaker.id):
                 node = next(iter(speaker.states.values())).node
@@ -361,13 +379,33 @@ class Dialogues:
 
         return own.get("name") or self.values.get(Thing(proto, (), None, ()), "name") or proto
 
+    def trades(self, speaker: str) -> set[str]:
+        """Return the kinds of trade that Classic's script of a speaker has."""
+
+        return self.bases_of(speaker) & set(TRADERS)
+
+    def bases_of(self, speaker: str) -> set[str]:
+        """Return the services on which the talk of a speaker builds."""
+
+        found: set[str] = set()
+
+        def add(bases: Iterable[str]) -> None:
+            for base in bases:
+                if base in services():
+                    found.add(base)
+                    add(services()[base].bases)
+
+        for state in self.speakers[speaker].states.values():
+            add(state.bases)
+        return found
+
     def _items_to_lose(self) -> None:
         """List items that a talk gives once, that count later and that can be dropped."""
 
         sold = {
             item
-            for name, definition in self.definitions.items()
-            if any(opening.get("service") in SELLERS for opening in definition["openings"])
+            for name in self.definitions
+            if "Merchant.Seller" in self.trades(name)
             for item in self.uses.goods.get(name, ())
         }
         wanted: list[tuple[str, Optional[str], str]] = []  # Item, name and why.
@@ -415,11 +453,17 @@ def _all_steps(definition: Mapping[str, Any]) -> Iterable[Mapping[str, Any]]:
 
     yield from definition["openings"]
     for topic in definition["topics"]:
-        for step in topic["steps"]:
-            yield step
-            for case in step.get("choose", ()):
-                yield case
-                yield from case["steps"]
+        yield from all_steps(topic)
+
+
+def all_steps(topic: Mapping[str, Any]) -> Iterable[Mapping[str, Any]]:
+    """Return the steps of a topic, its cases and the steps in cases."""
+
+    for step in topic["steps"]:
+        yield step
+        for case in step.get("choose", ()):
+            yield case
+            yield from case["steps"]
 
 
 class _Talk:
@@ -430,10 +474,17 @@ class _Talk:
         self.values = all_talks.values
         self.quest = speaker.quest
         self.holders = all_talks.uses.speakers.get(speaker.id, [])
-        self.methods = {name: self._methods(s) for name, s in speaker.states.items()}
+        self.keeps_shop = speaker.id in all_talks.shops
+        self.states = dict(speaker.states)
+        if self.keeps_shop and not all_talks.trades(speaker.id):
+            # Whoever gets a shop talks about buying as other merchants do.
+            for name, state in speaker.states.items():
+                if not state.bases:
+                    self.states[name] = state._replace(bases=("Merchant.Seller",))
+        self.methods = {name: self._methods(s) for name, s in self.states.items()}
         self.orders: dict[str, tuple[str, ...]] = {}
         classes: dict[str, type] = {}
-        for state in speaker.states.values():
+        for state in self.states.values():
             # Python itself says in which order the states are asked.
             bases = tuple(self._class(classes, base) for base in state.bases)
             try:
@@ -446,9 +497,16 @@ class _Talk:
         self.reached: set[tuple[str, str]] = set()
 
     def _class(self, classes: dict[str, type], name: str) -> type:
-        if "." in name and name not in SERVICES:
-            raise ConversionError(f"{self.speaker.file}: unknown service {name}")
-        return classes.setdefault(name, type(name, (), {}))
+        if name not in classes:
+            bases: tuple[type, ...] = ()
+            if name in services():
+                service = services()[name]
+                self.methods[name] = self._methods(service)
+                bases = tuple(self._class(classes, base) for base in service.bases)
+            elif "." in name and name not in WAITING:
+                raise ConversionError(f"{self.speaker.file}: unknown service {name}")
+            classes[name] = type(name, bases, {})
+        return classes[name]
 
     def _find(self, kind: str, node: Node, state: State, topic: str, reason: str) -> None:
         place = " / ".join(filter(None, (self.speaker.id, state.name, topic)))
@@ -525,9 +583,9 @@ class _Talk:
         """Return the first state's version of a topic, or the service that has it."""
 
         for name in order:
-            if name in SERVICES:
+            if name in WAITING:
                 if key == HELLO or key.startswith("::"):
-                    return SERVICES[name]
+                    return WAITING[name]
             elif key in self.methods[name]:
                 return self.methods[name][key]
         return None
@@ -565,7 +623,7 @@ class _Talk:
     def _openings(self) -> list[tuple[list[dict[str, Any]], Optional[State], Optional[Part]]]:
         """Return when each state is used, in the order in which Classic asks."""
 
-        states = self.speaker.states
+        states = self.states
         usual = states.get("")
         result: list[tuple[list[dict[str, Any]], Optional[State], Optional[Part]]] = []
         for state in states.values():
@@ -655,15 +713,8 @@ class _Talk:
                 if not key.startswith("::") and key not in keys:
                     keys.append(key)
         for name in order:
-            for key, method in self.methods.get(name, {}).items():
-                service = self._service_of(state)
-                if key.startswith("::") and service:
-                    self._find(
-                        SERVICE, method.node, method.state, key, f"goes with the {service}"
-                    )
-        for name in order:
-            if name in SERVICES:
-                self._find(SERVICE, state.node, state, "", f"what the {SERVICES[name]} says")
+            if name in WAITING:
+                self._find(SERVICE, state.node, state, "", f"what the {WAITING[name]} says")
         self.parts: dict[str, dict[str, Any]] = {}
         result = []
         ids = {}
@@ -676,6 +727,8 @@ class _Talk:
             if words:
                 made["typed"] = words
             result.append({**made, **self._topic(state, part, order, key)})
+        if self._trades(order):
+            self._add_trade(state, part, order, result, ids)
         done: set[str] = set()
         while self.parts.keys() - done:
             for key in sorted(self.parts.keys() - done):
@@ -700,6 +753,73 @@ class _Talk:
                             raise self._refuse(state.node, f"{target} is only for typing")
         self._order_does_not_matter(state, result)
         return result
+
+    def _trades(self, order: Sequence[str]) -> bool:
+        return any(name in TRADERS for name in order)
+
+    def _add_trade(self, state: State, part, order, result, ids) -> None:
+        """Say what goes with the trade window, which replaces Classic's questions."""
+
+        opens = [{"do": "open_trade"}]
+        for topic in result:
+            shown = self.all.shops.get(self.speaker.id, ())
+            if topic["id"] == HELLO and self.keeps_shop or topic["id"] in shown:
+                if opens[0] not in topic["steps"]:
+                    topic["steps"].extend(opens)
+        wanted = {
+            step["leads_to"]
+            for step in _all_steps({"openings": (), "topics": result})
+            if "leads_to" in step and "with" not in step
+        }
+        for target in sorted(wanted - set(ids.values())):
+            # Classic goes straight to the question about one of the goods.
+            if target.startswith("buy "):
+                ids[target] = target
+                result.append({"id": target, "steps": list(opens)})
+        # Not every part of a quest leads to the trade that its state builds on.
+        is_open = any(opens[0] in topic["steps"] or "is_incomplete" in topic for topic in result)
+        seen = set()
+        for name in order:
+            for key, method in self.methods.get(name, {}).items():
+                if key in seen or not key.startswith("::"):
+                    continue
+                seen.add(key)
+                when, offer = said_when(key)
+                if when and is_open:
+                    made = {"id": key[2:].replace("_", " "), "said_when": when}
+                    if offer:
+                        made["offer"] = offer
+                    found = self._topic(state, part, order, key)
+                    if found["steps"]:
+                        ids[key] = made["id"]
+                        result.append({**made, **found})
+                elif name not in services() and any(
+                    key == asked or key.startswith(asked + "_") for asked in BY_THE_WINDOW
+                ):
+                    self._find(WINDOW, method.node, method.state, key, "before a purchase")
+
+    def may_buy(self, arch: str) -> list[dict[str, Any]]:
+        """Return the conditions under which these goods are offered."""
+
+        found = []
+        for name, state in self.states.items():
+            order = self.orders[name]
+            if self._trades(order):
+                method = self._lookup(order, f"{CAN_BUY}{arch.lower()}")
+                if method is None:
+                    found.append([])
+                    continue
+                assert isinstance(method, _Method)
+                blocks = list(method.node.of("and"))
+                if len(blocks) != 1 or len(method.node.children) != 1:
+                    raise self._refuse(method.node, "unclear when it can be bought")
+                ways = self._conditions(blocks[0], state, state.part)
+                if len(ways) != 1 or len(list(blocks[0].of("check"))) != len(blocks[0].children):
+                    raise self._refuse(method.node, "unclear when it can be bought")
+                found.append(ways[0])
+        if any(one != found[0] for one in found):
+            raise self._refuse(state.node, f"{arch} can be bought in different ways")
+        return found[0] if found else []
 
     # One topic.
 
@@ -779,6 +899,10 @@ class _Talk:
                     "failed": "part_failed",
                 }[name]
                 found.append({"check": check, **self.part_of(node, value)})
+            elif name == "for_sale":
+                found.append({"check": "has_offers"})
+            elif name == "uses_bow":
+                found.append({"check": "speaker_uses_bow"})
             elif name == "num2finish" and part and self.quest:
                 misses = {"check": "part_misses", "quest": self.quest.id, "part": part.id}
                 found.append({**misses, "count": int(value)})
@@ -820,15 +944,15 @@ class _Talk:
     # Checks of the finished talk.
 
     def _state_of(self, topic: Mapping[str, Any]) -> State:
-        return self.speaker.states["" if topic["talk"] == USUAL else topic["talk"]]
+        return self.states["" if topic["talk"] == USUAL else topic["talk"]]
 
     def _service_of(self, state: State) -> Optional[str]:
-        return next((SERVICES[n] for n in self.orders[state.name] if n in SERVICES), None)
+        return next((WAITING[n] for n in self.orders[state.name] if n in WAITING), None)
 
     def _answers_lead_somewhere(self, topics: Sequence[Mapping[str, Any]]) -> None:
         there = defaultdict(set)
         for topic in topics:
-            if not topic.get("is_part"):
+            if not topic.keys() & {"is_part", "said_when"}:
                 there[topic["talk"]].add(topic["id"])
         everywhere = set().union(*there.values()) if there else set()
         led_to = {HELLO}
@@ -836,7 +960,7 @@ class _Talk:
             steps = list(_all_steps({"openings": (), "topics": [topic]}))
             # What happens in a topic can open another talk, which then has the answer.
             changes = any(
-                step.get("do") not in (None, "close", "hint", "say_aloud")
+                step.get("do") not in (None, "close", "hint", "say_aloud", "open_trade")
                 or "go_on_with" in step
                 for step in steps
             ) or topic.get("is_part")
@@ -847,7 +971,7 @@ class _Talk:
                 led_to.add(target)
                 if target not in (everywhere if changes else there[topic["talk"]]):
                     state = self._state_of(topic)
-                    # A service understands words of its own, such as "buy bread".
+                    # A service understands words of its own.
                     service = self._service_of(state)
                     self._find(
                         SERVICE if service else BROKEN + "an answer leads nowhere",
@@ -857,7 +981,7 @@ class _Talk:
                         f"{step['answer']!r} leads to {target}",
                     )
         for topic in topics:
-            if topic["id"] not in led_to and not topic.get("is_part") and "typed" not in topic:
+            if topic["id"] not in led_to and not topic.keys() & {"is_part", "said_when", "typed"}:
                 state = self._state_of(topic)
                 reason = "no answer leads here, a player has to type it"
                 self._find(TYPED, state.node, state, topic["id"], reason)
@@ -939,8 +1063,6 @@ class _Steps:
         if isinstance(method, str):
             if key == HELLO:
                 return [{"service": "greeting"}]
-            if key[2:] in OFFERS:
-                return [{"service": "offers"}]
             raise ConversionError(f"{self.talk.speaker.id}: unknown part {key} of a service")
         mark = method.state.name, key
         if mark in self.doing:
@@ -1030,6 +1152,8 @@ class _Steps:
             return self._answer(node, method)
         if node.tag == "say":
             return [{"do": "say_aloud", "text": self._raw(node, node.text)}]
+        if node.tag == "trade":
+            return [{"do": "open_trade"}]
         if node.tag == "close":
             closed[0] = True
             return [{"do": "close"}]
@@ -1270,6 +1394,19 @@ class _Steps:
         return [{"do": "send_to", **place._asdict(), **safe}]
 
 
+def said_when(key: str) -> tuple[Optional[str], Optional[str]]:
+    """Say when a part of a merchant's talk is heard, and for which offer alone."""
+
+    if key == "::bought":
+        return None, None  # The picture of what was bought.
+    if key in SAID_WHEN:
+        return SAID_WHEN[key], None
+    for start in ("::bought_", "::not_needed_"):
+        if key.startswith(start):
+            return SAID_WHEN[start[:-1]], key[len(start) :]
+    return None, None
+
+
 def key_is_part(method: _Method) -> bool:
     """A part of others may be used by a topic that happens only once."""
 
@@ -1326,9 +1463,10 @@ def schemas() -> dict[str, dict[str, Any]]:
         "not": flag,
     }
     conditions = several(record(condition))
-    service = words(SERVICES.values())
+    service = words(WAITING.values())
     step = {
         "say": text,
+        "say_one_of": several(text),
         "tell": text,
         "color": text,
         "show": reference("proto"),
@@ -1337,7 +1475,7 @@ def schemas() -> dict[str, dict[str, Any]]:
         "leads_to": text,
         "with": reference("dialogue"),
         "go_on_with": text,
-        "service": words(("greeting", "offers")),
+        "service": words(("greeting",)),
         "do": words(EFFECTS),
         **about,
         "fields": {"type": "json"},
@@ -1359,14 +1497,10 @@ def schemas() -> dict[str, dict[str, Any]]:
         "title": text,
         "shows_player": flag,
         "is_part": flag,
+        "said_when": words(dict.fromkeys(SAID_WHEN.values())),
+        "offer": text,
         "is_incomplete": flag,
-        "steps": needed(
-            several(
-                record(
-                    {**step, "say_one_of": several(text), "choose": several(record(case))}
-                )
-            )
-        ),
+        "steps": needed(several(record({**step, "choose": several(record(case))}))),
     }
     opening = {"if": conditions, "talk": text, "service": service}
     part = {

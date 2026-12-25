@@ -16,6 +16,7 @@ from .layout import Layout, arrange
 from .names import Names, names
 from .rules import LEVELS, level_schema, rules
 from .source import FLOOR, INTO_SOLID, ClassicMap, Material, Source, Thing, Values
+from .trade import Shops, TradeFinding, Trades, table, trade_schema, traders, without_goods
 from .translate import PLACED_FIELDS, LeftOut, Translator
 from .treasure import depth, faction, faction_schema, treasure_list, treasure_schema
 
@@ -65,6 +66,7 @@ class World(NamedTuple):
     left_out: Mapping[LeftOut, list[str]]  # Unused settings, and where they were.
     items: Items
     talk_findings: tuple[TalkFinding, ...] = ()
+    trade_findings: tuple[TradeFinding, ...] = ()
 
 
 def identifier(name: str) -> str:
@@ -125,6 +127,8 @@ class Builder:
         self,
         source: Source,
     ):
+        self.shops = Shops(source, table())
+        source = self.shops.source
         maps, prototypes = source.maps, source.prototypes
         self.source = source
         self.maps = maps
@@ -153,6 +157,11 @@ class Builder:
         self.findings: list[Finding] = []
         self.other_groups: dict[tuple[str, str], list[str]] = defaultdict(list)
         self.without_group: dict[str, dict[str, list[str]]] = {}
+        self.talks = self._talks()
+        self.traders = {
+            (trader.place, id(trader.event)): trader
+            for trader in traders(source, self.shops, self.talks.trades)
+        }
 
     def build(self) -> World:
         records = [self._map(path) for path in sorted(self.maps)]
@@ -201,11 +210,13 @@ class Builder:
         documents[f"defs/level_table/{LEVELS}.jsonc"] = _document(
             "level_table", LEVELS, rules().level_table()
         )
-        talks = self._talks()
+        talks = self.talks
+        trades = Trades(self.shops, self.traders.values(), talks, self._told)
         items = self._items()
         for kind, found in (
             ("dialogue", talks.definitions),
             ("quest", talks.quest_definitions),
+            ("trade", trades.definitions),
         ):
             for name, fields in sorted(found.items()):
                 documents[f"defs/{kind}/{name}.jsonc"] = _document(
@@ -222,6 +233,8 @@ class Builder:
             dialogues=len(talks.definitions),
             topics=sum(len(item["topics"]) for item in talks.definitions.values()),
             quests=len(talks.quest_definitions),
+            trades=len(trades.definitions),
+            offers=sum(len(item.get("offers", ())) for item in trades.definitions.values()),
             items=sum(map(len, items.groups.values())),
             bags=len(items.bags),
             levels=len(rules().levels),
@@ -245,6 +258,7 @@ class Builder:
             {key: sorted(self.left_out[key]) for key in sorted(self.left_out)},
             items,
             talks.findings,
+            tuple(sorted(trades.findings)),
         )
 
     def _without_group(self, thing: Thing, places: str, where: str) -> None:
@@ -332,6 +346,7 @@ class Builder:
             ),
             find_uses(source, self.values),
             frozenset().union(*(given(item.entries) for item in source.treasures.values())),
+            self.shops.opens,
         )
 
     def _at(self, place: Place) -> tuple[_Chunk, tuple[int, int]]:
@@ -446,6 +461,9 @@ class Builder:
     ) -> dict[str, Any]:
         if z is None:
             z = self.values.integer(thing, "z")
+        trader = self.traders.get((where, id(thing)))
+        if trader:
+            thing = without_goods(thing)
         result: dict[str, Any] = {"proto": self._prototype(thing.name)}
         layer = LAYERS[self.values.integer(thing, "layer")]
         if layer != self.layers[result["proto"]]:
@@ -460,6 +478,8 @@ class Builder:
         self._leave_out(left_out, f"{where} {thing.name}")
         self._note_group(thing, fields, where)
         self._link_talk(fields, owner)
+        if trader:
+            fields["event"]["trade"] = trader.id
         if fields:
             result["fields"] = fields
         if thing.children:
@@ -615,7 +635,8 @@ def _profile(table: Names, treasure_depth: int) -> dict[str, Any]:
     protos = {"type": "list", "items": proto}
     layer = {"type": "string", "values": list(LAYERS), "required": True}
     fields = table.schema()
-    fields["event"]["fields"]["dialogue"] = {"type": "reference", "target": "dialogue"}
+    for name in ("dialogue", "trade"):
+        fields["event"]["fields"][name] = {"type": "reference", "target": name}
     from_rules = rules().schema()
     talks = schemas()
     artifact = {
@@ -655,6 +676,7 @@ def _profile(table: Names, treasure_depth: int) -> dict[str, Any]:
                 "faction": {"schema": "schema/faction.jsonc"},
                 "dialogue": {"schema": "schema/dialogue.jsonc"},
                 "quest": {"schema": "schema/quest.jsonc"},
+                "trade": {"schema": "schema/trade.jsonc"},
                 "level_table": {"schema": "schema/level_table.jsonc"},
             },
             "object_fields": "schema/object.jsonc",
@@ -670,6 +692,7 @@ def _profile(table: Names, treasure_depth: int) -> dict[str, Any]:
         "profile/schema/faction.jsonc": schema(faction_schema(table)),
         "profile/schema/dialogue.jsonc": schema(talks["dialogue"]),
         "profile/schema/quest.jsonc": schema(talks["quest"]),
+        "profile/schema/trade.jsonc": schema(trade_schema()),
         "profile/schema/level_table.jsonc": schema(level_schema()),
         "profile/schema/zone.jsonc": schema(table.zone_schema()),
     }

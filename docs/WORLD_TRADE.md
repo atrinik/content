@@ -1,0 +1,171 @@
+# Trade and services in the converted world
+
+Whoever sells, buys or does something for money has a list of offers in the converted
+world. This page describes that data, for the server that sells and for the browser that
+shows the window. [World conversion](WORLD_CONVERSION.md) explains the converter,
+[Dialogue and quests](WORLD_DIALOGUE.md) the talks, and [decision
+0007](https://github.com/atrinik/server/blob/main/decisions/0007-play-one-area.md) of the
+server why there is one window for everything.
+
+To read what somebody offers, with the talk that goes with it:
+
+```sh
+python3 -m tools.world_conversion --output build/world
+python3 -m tools.world_conversion.show build/world conbran
+```
+
+## A trade
+
+The event that starts the talk of a character names a definition of the type `trade` in
+`event.trade`, beside `event.dialogue`. Every trader has one of their own, also if several
+share a talk: a stock belongs to one character.
+
+| Field | Meaning |
+|---|---|
+| `offers` | What the character always has, in the order of the window |
+| `random_offers` | Treasure lists from which goods are made |
+| `refills_every_seconds` | When the whole stock is made anew. Without it, nothing here runs out |
+| `buys` | The `groups` of items the character takes, and at how many `percent` of the value |
+| `buys_items` | Single items the character wants, each for its own `price` |
+
+An offer has one of `item`, `spell` and `service`:
+
+| Field | Meaning |
+|---|---|
+| `id` | The name of the offer. **It stays the same from one conversion to the next**, and is unique within the trade. For an item it is the name of its definition |
+| `item`, `fields` | What the player gets, one piece, with the fields in which it differs from its definition |
+| `spell` | The spell that the player learns. Its own `requires` says who can learn it |
+| `service` | What the character does, see below |
+| `price` | For one piece, in copper. 0 is free |
+| `price_per_player_level` | Comes on top for each level of the player |
+| `costs` | Items to give as well as the price. Nobody asks for any yet, see [Barter](#barter) |
+| `stock` | How many there are when the stock is new |
+| `stock_least`, `stock_most` | The same, picked at random |
+| `if` | The offer is there only for players for whom this holds, with the conditions of a talk |
+
+An entry of `random_offers` makes several offers each time the stock is new:
+
+| Field | Meaning |
+|---|---|
+| `id` | The name of the entry. The server gives each item that comes out a name of its own from this and a number, and a new one with each new stock |
+| `list`, `level`, `times` | Go through this treasure list so many times, for this level |
+| `has_no_artifacts` | Nothing special comes out, whatever the list says |
+| `is_what_was_made` | There is as much of an item as came out. Otherwise `stock_least` and `stock_most` say how much, and without these there is no end to it |
+
+The price of such an item is the value of what came out, by the rule under
+[Prices](#prices). Cursed and damned items are thrown away, as in Classic. If two items are
+the same, the server can put them together.
+
+## Services
+
+| `kind` | What the character does |
+|---|---|
+| `identify` | Identifies the item the player picks, or everything they carry, also in bags (`items`: `one` or `all`) |
+| `end_weakness` | Casts `spell` with `level` on the player, which ends the weakness after a death |
+| `remove_curse`, `remove_damnation`, `cure_disease`, `cure_poison` | Casts `spell` with `level` on the player |
+| `feed` | Fills the player's food up to `feeds_up_to`. In Classic it does nothing for those who have more |
+
+`name` and `text` are the words of Classic. A smith asks for more the higher their own
+level; the price here already contains that.
+
+## Prices
+
+An item costs what it is worth, and a character who buys pays a part of that, rounded down,
+but at least 1 copper if the item has any value. The value is `price` of the item, and:
+
+- a rod, potion or scroll: once more for each of its levels;
+- a wand: once more for each level and charge;
+- a book of spells: once more for each level of the spell, and the price of the spell;
+- nothing if it is cursed or damned.
+
+Items in an offer already have their price; the rule is for random goods and for what
+players sell. **Everything bought here is identified.** An item that is not identified sells
+for a part of the price of its definition, whatever is special about it. In Classic an
+unknown potion counts as worth 50, and an unknown gem, jewel, nugget or pearl as worth 3.
+
+Nobody can buy something here and sell it at a profit elsewhere. If prices ever allow that,
+the report lists it as `costs less than another pays for it`.
+
+## New goods
+
+Every two hours all characters whose stock can run out get a new one, all at once and also
+while players are around. In Classic, new goods came whenever a map was loaded again. The
+old stock is gone then, so a list that a player is looking at has to be sent again.
+
+## The talk around it
+
+Nothing in the talks lists goods or asks how many. The step `open_trade` opens the window,
+beside what is said. A few topics have `said_when`: no answer leads to them, but the server
+says them when something happens in the window. `{item}` in them is the name of the item or
+spell.
+
+| `said_when` | Say it when |
+|---|---|
+| `bought`, `sold` | It worked. Not after free food |
+| `too_little_money`, `too_heavy` | It did not, for this reason |
+| `sold_out` | The offer is gone. The only words that Classic has but never says |
+| `not_needed` | The player knows the spell, or has eaten enough |
+
+A topic with an `offer` as well is for this one alone and comes first. Look for these topics
+in the talk that the player would get now, by the openings, as with an answer. With no such
+topic, nothing is said. The condition `has_offers` holds if the window would show this
+player anything to buy or to give: something without a limit, or with some left.
+
+`tools/world_conversion/services.xml` holds the words that Classic's Python says for
+merchants, taverns, smiths, temples and guards, in the form of the interface files. Talks
+build on them as before.
+
+## Walk-in shops
+
+In Classic some shops are a room full of goods, which players enter over a mat. Their goods
+are now in the trade of a character nearby. `tools/world_conversion/trade.json` says who has
+which shop, and is kept by hand:
+
+- `shops`: the character (`keeper`), the `rooms` and the `mats` of each shop;
+- `names`: names of trades, where several characters nearby are called the same;
+- what shopkeepers and bartenders buy, what services cost, and how often there are new goods.
+
+Goods, mats and treasure lists of these rooms are gone from the world. The rooms are still
+there, empty and without a way in, until someone changes them in the editor; the report
+lists them. As before, nobody can cast spells in them.
+
+A character who only had a text to say keeps it, as the talk `shops.<shop>`.
+
+## Barter
+
+Only items that are identified can be given in payment, and many ordinary items start out
+unidentified. No trade of Classic breaks by that: its merchants take only money, and what
+quests ask for is given in a talk, which does not look at that. `costs` is there for later.
+Whoever writes the first one should ask only for things that are identified when they are
+found, or bought.
+
+## What a player must not learn
+
+The offers a player can see now may be sent: name, looks and values of the item, the `name`
+and `text` of a service, the price, and how many are left. Never sent are offers whose `if`
+does not hold and the reason for it, `random_offers` with their lists and levels, and
+`stock_least` and `stock_most`. Everything goes out under a number.
+
+## What is left
+
+`trade` in `report.json` lists what a person should look at, and `trade_left_out` the few
+things of Classic that have no place here, with the reason:
+
+| Kind | Meaning |
+|---|---|
+| `a shop that nobody has` | `keeper` is `null` in `trade.json`, so its goods would be lost. Only possible for a shop without any |
+| `an empty room without a way in` | The room of a former walk-in shop |
+| `a shop that is not in the list` | Goods or shop floors on a map that `trade.json` does not name. They stay in the world as they are |
+| `costs less than another pays for it` | A way to make money out of nothing |
+| `waits for step 4: a service with a program of its own` | Banks, the post, auctions, houses and apartments, and posters. They keep the script in `event.script` |
+| `broken: ...` | A merchant without goods, a trade that no talk opens, and the like |
+
+Guards who stop a player for a bounty, and those who end it, are in `talks` of the report.
+
+## How it is checked
+
+After every conversion, `compare.py` works out each trade a second time from Classic's
+files, with code of its own: which goods lie in which room or event, their price, number,
+treasure lists and services. It also makes sure that nothing else is gone from the maps.
+Then `play.py` buys every offer once in Classic's own scripts: with enough money, without
+any, and as somebody who cannot carry more. The price and every word must be the same here.

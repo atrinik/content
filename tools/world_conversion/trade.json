@@ -1,0 +1,237 @@
+{
+  "shops": {
+    "everlink_decorations": {
+      "keeper": "/shattered_islands/everlink/everlink_0301 10,12",
+      "rooms": {"/shattered_islands/everlink/everlink_0301": [[10, 14, 20, 15]]},
+      "mats": [
+        "/shattered_islands/everlink/everlink_0301 20,14",
+        "/shattered_islands/everlink/everlink_0301 20,12"
+      ]
+    },
+    "everlink_materials": {
+      "keeper": "/shattered_islands/everlink/everlink_0301 17,0",
+      "rooms": {
+        "/shattered_islands/everlink/everlink_0301": [[14, 0, 15, 0]],
+        "/shattered_islands/everlink/everlink_0302": [[14, 11, 15, 23]]
+      },
+      "mats": [
+        "/shattered_islands/everlink/everlink_0302 15,11",
+        "/shattered_islands/everlink/everlink_0302 17,11"
+      ]
+    },
+    "incuna": {
+      "keeper": "/shattered_islands/world_4_84 20,9",
+      "rooms": {"/shattered_islands/world_4_84_-1": [[13, 5, 20, 19]]},
+      "mats": ["/shattered_islands/world_4_84_-1 20,5", "/shattered_islands/world_4_84_-1 22,5"]
+    },
+    "morgeean": {
+      "keeper": "/shattered_islands/world_6_51 15,16",
+      "rooms": {"/shattered_islands/world_6_51_-1": [[20, 14, 22, 21]]},
+      "mats": ["/shattered_islands/world_6_51_-1 20,21", "/shattered_islands/world_6_51_-1 18,21"],
+      "also_opens": ["aboutshop"]
+    },
+    "asteria_sewers": {
+      "keeper": "/shattered_islands/world_7_45_-1 19,18",
+      "rooms": {
+        "/shattered_islands/world_7_45_-1": [[23, 16, 23, 21]],
+        "/shattered_islands/world_8_45_-1": [[0, 16, 1, 21]]
+      },
+      "mats": ["/shattered_islands/world_7_45_-1 23,16", "/shattered_islands/world_7_45_-1 21,16"]
+    },
+    "aris": {
+      "keeper": "/shattered_islands/world_5_58 2,18",
+      "rooms": {"/shattered_islands/world_5_58": [[5, 17, 9, 21]]},
+      "mats": ["/shattered_islands/world_5_58 5,17", "/shattered_islands/world_5_58 3,17"]
+    },
+    "asteria_bows": {
+      "keeper": "/shattered_islands/world_5_46 19,12",
+      "rooms": {"/shattered_islands/world_5_46": [[14, 10, 17, 13]]},
+      "mats": ["/shattered_islands/world_5_46 17,10", "/shattered_islands/world_5_46 19,10"]
+    },
+    "asteria_armour": {
+      "keeper": "/shattered_islands/world_5_46 19,12",
+      "rooms": {"/shattered_islands/world_6_46": [[0, 11, 2, 17]]},
+      "mats": ["/shattered_islands/world_6_46 2,11", "/shattered_islands/world_6_46 4,11"]
+    },
+    "brynknot": {
+      "keeper": "/shattered_islands/world_0_69 22,11",
+      "rooms": {
+        "/shattered_islands/world_0_69": [[15, 4, 23, 9]],
+        "/shattered_islands/world_1_69": [[0, 4, 0, 9]]
+      },
+      "mats": ["/shattered_islands/world_0_69 15,9", "/shattered_islands/world_0_69 15,11"]
+    },
+    "asteria_weapons": {
+      "keeper": "/shattered_islands/world_6_46 17,4",
+      "rooms": {
+        "/shattered_islands/world_6_46": [[21, 1, 23, 7]],
+        "/shattered_islands/world_7_46": [[0, 1, 2, 7]]
+      },
+      "mats": ["/shattered_islands/world_6_46 21,1", "/shattered_islands/world_6_46 19,1"]
+    },
+    "asteria_magic": {
+      "keeper": "/shattered_islands/world_6_46 17,12",
+      "rooms": {
+        "/shattered_islands/world_6_46": [[21, 11, 23, 16]],
+        "/shattered_islands/world_7_46": [[0, 11, 2, 16]]
+      },
+      "mats": ["/shattered_islands/world_6_46 21,11", "/shattered_islands/world_6_46 19,11"]
+    },
+    "clearhaven_food": {
+      "keeper": "/shattered_islands/world_7_78 12,11",
+      "rooms": {"/shattered_islands/world_7_78": [[6, 7, 9, 11]]},
+      "mats": ["/shattered_islands/world_7_78 9,7", "/shattered_islands/world_7_78 11,7"]
+    },
+    "clearhaven": {
+      "keeper": "/shattered_islands/world_8_79 4,9",
+      "rooms": {"/shattered_islands/world_8_79": [[4, 5, 13, 7]]},
+      "mats": ["/shattered_islands/world_8_79 13,7", "/shattered_islands/world_8_79 13,9"]
+    },
+    "centennial": {
+      "keeper": "/shattered_islands/world_0_52 8,17",
+      "rooms": {"/shattered_islands/world_0_52": [[2, 16, 4, 19]]},
+      "mats": ["/shattered_islands/world_0_52 4,16", "/shattered_islands/world_0_52 6,16"]
+    },
+    "greyton": {
+      "keeper": "/shattered_islands/world_9_67 15,11",
+      "rooms": {
+        "/shattered_islands/world_9_67": [[14, 7, 23, 9]],
+        "/shattered_islands/world_10_67": [[0, 7, 1, 9]]
+      },
+      "mats": ["/shattered_islands/world_10_67 1,9", "/shattered_islands/world_10_67 1,11"]
+    },
+    "asteria_auction_house": {
+      "keeper": null,
+      "rooms": {
+        "/shattered_islands/world_9_44": [[22, 18, 23, 20]],
+        "/shattered_islands/world_10_44": [[0, 18, 1, 20]]
+      },
+      "mats": ["/shattered_islands/world_10_44 1,20", "/shattered_islands/world_10_44 3,20"]
+    },
+    "portu_baserrian": {
+      "keeper": "/shattered_islands/world_12_63 17,15",
+      "rooms": {"/shattered_islands/world_12_63": [[15, 10, 18, 13]]},
+      "mats": ["/shattered_islands/world_12_63 15,13", "/shattered_islands/world_12_63 15,15"]
+    },
+    "morliana": {
+      "keeper": "/shattered_islands/world_14_5 17,17",
+      "rooms": {"/shattered_islands/world_14_5_1": [[15, 10, 18, 17]]},
+      "mats": ["/shattered_islands/world_14_5_1 16,10", "/shattered_islands/world_14_5_1 14,10"]
+    }
+  },
+  "names": {
+    "/shattered_islands/world_4_47 4,7": "asteria_snack_merchant",
+    "/shattered_islands/world_4_47 4,13": "asteria_potion_merchant",
+    "/shattered_islands/world_4_47 4,18": "asteria_drink_merchant"
+  },
+  "refills_every_seconds": 7200,
+  "shopkeepers_buy": {
+    "groups": [
+      "weapons",
+      "clothing",
+      "jewellery",
+      "magic",
+      "potions",
+      "food",
+      "valuables",
+      "books",
+      "tools",
+      "materials",
+      "keys"
+    ],
+    "percent": 20
+  },
+  "bartenders_buy": {"groups": ["food"], "percent": 20},
+  "services": {
+    "smith": [
+      {
+        "id": "identify_all",
+        "kind": "identify",
+        "name": "Identification of all objects",
+        "text": "I will identify all of the objects in your inventory, including containers.",
+        "items": "all",
+        "price": 200,
+        "price_per_speaker_level": 50
+      },
+      {
+        "id": "identify",
+        "kind": "identify",
+        "name": "Identification of a single object",
+        "text": "I will identify a single object in your inventory.",
+        "items": "one",
+        "price": 50,
+        "price_per_speaker_level": 10
+      }
+    ],
+    "temple": [
+      {
+        "id": "remove_depletion",
+        "kind": "end_weakness",
+        "name": "Removal of depletion",
+        "text": "Depletion most commonly occurs when you die, and it drains some of your stat attributes. In order to get them back, [green]remove depletion[/green] prayer can be used. I can cast this prayer on you, if you wish.",
+        "spell": "spell_remove_depletion",
+        "price": 525,
+        "price_per_player_level": 65
+      },
+      {
+        "id": "remove_curse",
+        "kind": "remove_curse",
+        "name": "Removal of curse from all cursed items",
+        "text": "I will remove any curse from all cursed items in your inventory. Note that the curse may still come back, if the item is permanently cursed...",
+        "spell": "spell_remove_curse",
+        "price": 3000
+      },
+      {
+        "id": "remove_damnation",
+        "kind": "remove_damnation",
+        "name": "Removal of damnation from all damned items",
+        "text": "I will remove any damnation from all damned items in your inventory. Note that the damnation may still come back, if the item is permanently damned...",
+        "spell": "spell_remove_damnation",
+        "price": 5000
+      },
+      {
+        "id": "cure_disease",
+        "kind": "cure_disease",
+        "name": "Curing of disease",
+        "text": "I can attempt to cure any disease that is troubling you.",
+        "spell": "spell_cure_disease",
+        "price": 1000
+      },
+      {
+        "id": "cure_poison",
+        "kind": "cure_poison",
+        "name": "Curing of poison",
+        "text": "I can heal your poisoning, if you wish.",
+        "spell": "spell_cure_poison",
+        "price": 500
+      },
+      {
+        "id": "food",
+        "kind": "feed",
+        "name": "Spare bit of food",
+        "feeds_up_to": 500,
+        "price": 0
+      }
+    ]
+  },
+  "waits": {
+    "/python/generic/bank.py": "a bank",
+    "/python/generic/postoffice_clerk.py": "a clerk of the post",
+    "/python/generic/postoffice_mailbox.py": "a mailbox",
+    "/python/generic/apartment_seller.py": "sells apartments",
+    "/python/generic/info_poster.py": "a poster that tells what waits at the bank and post",
+    "/python/houses/manager.py": "sells houses",
+    "/python/houses/fees_checker.py": "asks for the fees of a house",
+    "/python/auctions/clerk.py": "a clerk of the auction",
+    "/python/auctions/mevent.py": "the shelves of the auction"
+  },
+  "left_out": {
+    "how many of something, and whether one is sure": "the trade window asks this",
+    "you pay, you receive": "the trade window shows it",
+    "smith: identify everything in a marked bag instead": "nothing is marked in the new game; `items` is `one` or `all`",
+    "smith: the words for a single marked object": "they are `a single object` here, for the same reason",
+    "temple: food for somebody who has more than that": "it does nothing, and `not_needed` in the talk says so",
+    "spells: the level that is needed": "the offer shows the spell, which has it in `requires.level`",
+    "anybody can sell on a shop floor, without anybody there": "now a character buys"
+  }
+}

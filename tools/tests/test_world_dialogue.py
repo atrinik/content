@@ -94,7 +94,9 @@ def dialog(name, *content):
     return f'<dialog name="{name}">{"".join(content)}</dialog>'
 
 
-class WorldDialogueTests(unittest.TestCase):
+class SmallWorld(unittest.TestCase):
+    """A map with room for a few characters, and what their talks need."""
+
     def setUp(self):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
@@ -105,6 +107,7 @@ class WorldDialogueTests(unittest.TestCase):
         self.add("arch/hfiles", "help basics\nend\n")
         self.add("maps/regions.reg", "region isle\nend\n")
         self.add("maps/all.factions", "faction guards\nend\n")
+        (self.root / "maps/interfaces").mkdir()
 
     def add(self, path, text):
         target = self.root / path
@@ -134,6 +137,15 @@ class WorldDialogueTests(unittest.TestCase):
             world.talk_findings,
         ).talks
 
+    def left(self, *kinds):
+        return [
+            (item.kind, item.place, item.reason)
+            for item in self.world.talk_findings
+            if not kinds or item.kind in kinds
+        ]
+
+
+class WorldDialogueTests(SmallWorld):
     def talk(self, *body, inside=(), **fields):
         """Convert one talk outside of any quest, and return its fields."""
 
@@ -145,13 +157,6 @@ class WorldDialogueTests(unittest.TestCase):
     def steps(self, *content, inside=()):
         found = self.talk(interface(dialog("hello", *content)), inside=inside)
         return found["topics"][0]["steps"]
-
-    def left(self, *kinds):
-        return [
-            (item.kind, item.place, item.reason)
-            for item in self.world.talk_findings
-            if not kinds or item.kind in kinds
-        ]
 
     def lost_stick(self):
         self.add("maps" + QUEST, interfaces(LOST_STICK))
@@ -347,17 +352,17 @@ class WorldDialogueTests(unittest.TestCase):
                 attributes='inherit="Merchant.Seller"',
             )
         )
-        self.assertEqual(talk["openings"], [{"talk": "usual", "service": "seller"}])
+        self.assertEqual(talk["openings"], [{"talk": "usual"}])
         topics = {topic["id"]: topic for topic in talk["topics"]}
-        self.assertEqual(topics["hello"]["steps"][1], {"service": "offers"})
+        self.assertEqual(topics["hello"]["steps"][0], {"say": "Hi."})
+        self.assertEqual(topics["hello"]["steps"][-1], {"do": "open_trade"})
         self.assertEqual(topics["fairy"]["typed"], ["fairy", "(9)"])
         self.assertTrue(topics["odd"]["is_incomplete"])
         kinds = [(kind, place.split(" / ")[-1]) for kind, place, _ in self.left()]
         self.assertEqual(
             sorted(kinds),
             [
-                ("waits for C4: text of a service", "::buyitem"),
-                ("waits for C4: text of a service", "isle.mel"),
+                ("left out: the trade window asks it", "::buyitem"),
                 ("waits for step 4: Python code", "odd"),
                 ("waits for step 4: a typed word", "fairy"),
                 ("waits for step 4: a typed word", "odd"),
@@ -503,14 +508,14 @@ class WorldDialogueTests(unittest.TestCase):
             interface(
                 dialog("hello", '<response npc="Sam" destination="who" message="Who?"/>'),
                 '<dialog name="fairy" regex="fairy|elf"><message>Me!</message></dialog>',
-                attributes='inherit="Smith.Smith"',
+                attributes='inherit="Guard.GuardStop"',
             )
         )
         path = self.output / "world/defs/dialogue/isle.mel.jsonc"
         good = path.read_text(encoding="utf-8")
         for old, new in (
-            ('"service": "smith"', '"service": "temple"'),
-            (',\n        "service": "smith"', ""),
+            ('"service": "guard_who_stops"', '"service": "bounty_eraser"'),
+            (',\n        "service": "guard_who_stops"', ""),
             ('"with": "isle.sam"', '"with": "isle.mel"'),
             ('"leads_to": "who"', '"leads_to": "hello"'),
             ('"elf"', '"dwarf"'),

@@ -84,7 +84,9 @@
   `tools/world_conversion/dialogue.py` and `docs/WORLD_DIALOGUE.md`. A new
   kind of item needs a group, a new container that players carry a place among the
   bags or not, and a new spell its values, in `tools/world_conversion/rules.json`
-  (`docs/WORLD_RULES.md`). The
+  (`docs/WORLD_RULES.md`). A new walk-in shop needs a character who gets its goods, in
+  `tools/world_conversion/trade.json`, and new words of a merchant or priest in Python
+  the same ones in `services.xml` beside it (`docs/WORLD_TRADE.md`). The
   authored files stay the source; do not commit converted output.
 - Implementing agents must read the latest dependency review job summary for the
   current PR head even when a bot comment exists; comments may be stale. Fix

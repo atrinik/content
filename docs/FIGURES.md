@@ -26,10 +26,10 @@ actions and pieces.
 Three pieces are only in one of the bodies: the man has `forearms` and `hands`, the woman
 has `gloves`.
 
-Some pieces are stand-ins: the `instead` of another piece names them, and they show the
-same pictures at another depth. `cloak_over`, for example, is a cloak that lies over a
-robe. The renderer chooses them by itself, so a list of what somebody wears never names
-them.
+Some pieces are stand-ins that the `instead` of another piece names. Most show the same
+pictures at another depth: `cloak_over` is a cloak that lies over a robe. `hair_low` has
+pictures of its own, hair that fits under a helmet. The renderer chooses stand-ins by
+itself, so a list of what somebody wears never names them.
 
 ## Credit and release
 

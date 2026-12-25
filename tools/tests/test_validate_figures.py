@@ -109,6 +109,7 @@ class ValidateFiguresTest(unittest.TestCase):
             lambda figure: figure["shapes"]["hat"]["areas"].append("cloth"),
             lambda figure: figure["shapes"]["hat"].update(takes=["hair"]),
             lambda figure: figure["shapes"]["hat"]["art"]["person"]["frames"]["stand"].__setitem__(0, None),
+            lambda figure: figure["shapes"]["hat"]["art"]["person"]["frames"]["stand"][0].__setitem__(0, None),
             lambda figure: figure["bodies"]["man"].update(areas=["leather"]),
             lambda figure: figure["places"][0].update(lift=2),
             lambda figure: figure.update(rest="walk"),

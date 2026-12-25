@@ -465,6 +465,25 @@ def _definitions(
                 raise ConversionError(f"definition {name}: {child.name} differs")
 
 
+def _looks(source: Mapping[str, Any], found: Mapping[str, Any]) -> None:
+    """Compare what worn items look like, with every colour written out."""
+
+    expected = [
+        (name, group, colour)
+        for group, named in source["colours"].items()
+        for name, colour in named.items()
+    ]
+    written = [(row["name"], row["group"], row["colour"]) for row in found["colours"]]
+    if sorted(written) != sorted(expected):
+        raise ConversionError("the colours of worn items differ from figures/looks.json")
+    pictures = {
+        row["picture"]: [[part["name"], *part["colours"]] for part in row["parts"]]
+        for row in found["pictures"]
+    }
+    if len(pictures) != len(found["pictures"]) or pictures != source["items"]:
+        raise ConversionError("the looks of worn items differ from figures/looks.json")
+
+
 def _definitions_of(kind: str, source: Mapping[str, Any], root: Path) -> dict[str, Any]:
     items = [_read(path) for path in root.glob(f"defs/{kind}/*.jsonc")]
     found = {item["id"]: item["fields"] for item in items}
@@ -1180,6 +1199,7 @@ def compare(
     levels = fields.rules["levels"]
     if of_levels != {"highest_level": len(levels), "levels": levels}:
         raise ConversionError("the table of levels differs from the rules")
+    _looks(source.looks, _definitions_of("item_looks", {"item_looks": None}, root)["item_looks"])
     # An exit into something solid has a portal all the same.
     listed = {tuple(finding[1:]) for finding in findings if finding[0] != INTO_SOLID}
 

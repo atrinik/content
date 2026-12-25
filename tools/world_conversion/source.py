@@ -4,9 +4,10 @@ from __future__ import annotations
 
 from concurrent.futures import ProcessPoolExecutor
 from functools import partial
+import json
 import os
 from pathlib import Path
-from typing import Iterator, Mapping, NamedTuple, Optional, Sequence
+from typing import Any, Iterator, Mapping, NamedTuple, Optional, Sequence
 
 from tools.content_contracts.contracts import confined_file
 from tools.content_core import Document, Node, parse_bytes
@@ -285,6 +286,7 @@ class Source(NamedTuple):
     quests: Mapping[str, Quest]
     regions: frozenset[str]
     help_topics: frozenset[str]
+    looks: Mapping[str, Any]  # The whole of figures/looks.json.
 
 
 class _Lines:
@@ -414,6 +416,7 @@ def load(root: Path, material_words: Mapping[str, str]) -> Source:
         *load_interfaces(root),
         _named(root / "maps/regions.reg", "region"),
         _named(root / "arch/hfiles", "help"),
+        json.loads((root / "figures/looks.json").read_text(encoding="utf-8")),
     )
 
 

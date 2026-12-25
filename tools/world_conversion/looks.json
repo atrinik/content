@@ -1,0 +1,40 @@
+{
+  "worn": [
+    "weapon", "bow", "shield", "helmet", "armor", "cloak", "bracers", "gloves", "girdle", "pants",
+    "boots", "amulet", "ring", "trinket", "skill_item", "lamp"
+  ],
+  "without_look": {
+    "ammunition": "arrows, and things to throw, are too small or gone at once",
+    "rod": "no piece comes near, and what it does shows when it is used",
+    "wand": "no piece comes near, and what it does shows when it is used"
+  },
+  "not_worn": {
+    "force": "monsters throw stones with a bow that has this picture"
+  },
+  "only_special": [
+    "amulet bronze bronze",
+    "amulet copper copper",
+    "amulet emerald gold",
+    "amulet frost gold",
+    "amulet gold gold",
+    "amulet rose rose",
+    "amulet silver silver",
+    "amulet teal teal",
+    "boots iron",
+    "cloak bone gold gold",
+    "cloak charcoal gold gold",
+    "cloak forest emerald gold",
+    "cloak madder gold gold",
+    "cloak madder madder gold",
+    "cloak plum gold gold",
+    "cloak slate gold silver",
+    "cloak woad gold gold",
+    "crown iron black",
+    "crown ruby copper",
+    "crown ruby teal",
+    "crown weld gold",
+    "gauntlets bronze gold",
+    "gloves madder",
+    "shield_tall madder bone gold"
+  ]
+}

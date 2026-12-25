@@ -46,6 +46,7 @@ the Tilewright release pinned in `.github/workflows/check.yml`.
 | Interface files | Definitions of the types `dialogue` and `quest`. See [Dialogue and quests](WORLD_DIALOGUE.md) |
 | Goods and services: in walk-in shops, in the events of merchants, and in Python | Definitions of the type `trade`. See [Trade and services](WORLD_TRADE.md) |
 | Tables in Classic's program: levels, colors, values of spells | A definition of the type `level_table`, and the group `spell` of each spell. See [Groups, bags, levels and spells](WORLD_RULES.md) |
+| `figures/looks.json`: what others see of worn items | A definition of the type `item_looks`. See [What others see](WORLD_LOOKS.md) |
 | Simple scripts, now those of the Deserted Island | Definitions of the type `trigger`. See [Triggers](WORLD_TRIGGERS.md) |
 | Fields | Fields with clear names and plain units |
 | Exits | Portals to an exact tile |
@@ -116,6 +117,12 @@ lighter. Levels and spells have the values that Classic keeps in its program.
 [Groups, bags, levels and spells](WORLD_RULES.md) describes them. `items` in the report shows
 every item in its group, and what is in none.
 
+## What others see of worn items
+
+One table says for the picture of an item which parts of a figure show it, and in which
+colours. [What others see](WORLD_LOOKS.md) describes it. `looks` in the report shows what each
+item that can be worn looks like, or why it shows nothing.
+
 ## Treasure lists
 
 A treasure list says what a monster, chest or shop gets. It works in one of two
@@ -155,7 +162,7 @@ Where the other end is a wall, or nothing, it adds none.
 
 The converter refuses what it does not know instead of guessing: a field or value
 without a meaning for its kind of object, an unknown map setting, artifact setting or
-archetype, an unknown or unclear part of a treasure list, faction, talk or quest, a spell without values, a neighbour that is missing, overlaps or
+archetype, an unknown or unclear part of a treasure list, faction, talk or quest, a spell without values, an item that can be worn and has no look, a neighbour that is missing, overlaps or
 does not link back, an object outside its map, another loop, two floors in one
 place, or a field given twice in a map. Where an archetype repeats a field, the
 last value counts, as in Classic. Comments in archetype and artifact files are

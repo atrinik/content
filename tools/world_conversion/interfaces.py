@@ -6,6 +6,7 @@ talk, which inherit from each other. This keeps that shape; `dialogue` flattens 
 
 from __future__ import annotations
 
+from functools import lru_cache
 from pathlib import Path
 import re
 from typing import Iterator, Mapping, NamedTuple, Optional, Sequence
@@ -16,6 +17,17 @@ from . import ConversionError
 
 FOLDER = "maps/interfaces"
 QUEST_FILE = "quest.xml"
+SERVICES_FILE = Path(__file__).with_name("services.xml")
+# Scripts that let many characters offer the same service.
+GENERIC = {
+    f"/python/generic/{name}.py": (f"services.{name}", base)
+    for name, base in (
+        ("merchant", "Merchant.Seller"),
+        ("bartender", "Tavern.Bartender"),
+        ("spell_seller", "Merchant.SpellSeller"),
+        ("smith", "Smith.Smith"),
+    )
+}
 PART_STATES = ("need_start", "need_finish", "need_complete", "need_complete_before_start")
 
 
@@ -126,6 +138,8 @@ def speaker_id(script: str, name: Optional[str]) -> Optional[str]:
     character. `.py` is what Classic makes of the file, and names a speaker directly.
     """
 
+    if script in GENERIC:
+        return GENERIC[script][0]
     match = re.fullmatch(r"/interfaces/(.+)\.(?:xml|py)", script)
     if not match:
         return None
@@ -140,6 +154,31 @@ def speaker_id(script: str, name: Optional[str]) -> Optional[str]:
 
 def slug(name: str) -> str:
     return re.sub(r"\W+", "", name.lower().replace(" ", "_"))
+
+
+@lru_cache(maxsize=1)
+def services() -> Mapping[str, State]:
+    """Return what Classic's Python classes say, as if they were interface files."""
+
+    top = parse(SERVICES_FILE.read_bytes(), SERVICES_FILE.name)
+    found: dict[str, State] = {}
+    for node in top.children:
+        base = node.get("inherit")
+        if base and base not in found:
+            raise ConversionError(f"{SERVICES_FILE.name}:{node.line}: no {base} before it")
+        name = node.attributes["state"]
+        found[name] = State(name, node, None, (base,) if base else ())
+    return found
+
+
+def simple_speaker(name: str, file: str, *bases: str, words: Optional[str] = None) -> Speaker:
+    """Return somebody without an interface file, who has one state."""
+
+    node = Node("interface", {}, 0, [], [])
+    if words is not None:
+        message = Node("message", {}, 0, [], [words])
+        node.children.append(Node("dialog", {"name": "hello"}, 0, [message], []))
+    return Speaker(name, file, None, {"": State("", node, None, bases)})
 
 
 def _check(node: Node, where: str, attributes: Sequence[str], children: Sequence[str]):
@@ -177,6 +216,10 @@ def load_interfaces(root: Path) -> tuple[dict[str, Speaker], dict[str, Quest]]:
             if speaker.id in speakers:
                 raise ConversionError(f"{file}: a second speaker {speaker.id}")
             speakers[speaker.id] = speaker
+    for script, (name, base) in GENERIC.items():
+        file = "maps" + script
+        if (root / file).exists():
+            speakers[name] = simple_speaker(name, file, base)
     return speakers, quests
 
 

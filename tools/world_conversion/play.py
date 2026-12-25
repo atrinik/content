@@ -3,7 +3,8 @@
 Classic compiles the interface files into Python modules. This runs those modules with
 its own Interface and QuestManager, on a stand-in for the server, and works through the
 definitions beside them as `docs/WORLD_DIALOGUE.md` describes it. In many situations,
-both must say, offer and do the same.
+both must say, offer and do the same. Whoever trades also sells each offer once, and
+turns away a player without money, for example.
 """
 
 from __future__ import annotations
@@ -22,8 +23,8 @@ from types import CodeType, ModuleType, SimpleNamespace
 from typing import Any, Callable, Iterable, Iterator, Mapping, NamedTuple, Optional
 
 from . import ConversionError
-from .dialogue import SERVICES, within
-from .interfaces import FOLDER, Node, Quest, Speaker, slug
+from .dialogue import WAITING, within
+from .interfaces import FOLDER, GENERIC, Node, Quest, Speaker, slug
 from .source import Thing
 
 
@@ -35,6 +36,7 @@ REGION_MAP = 7
 REPOSITORY = Path(__file__).resolve().parents[2]
 SCRIPTS = REPOSITORY / "maps/python"
 OWN_MODULES = ("Language", "Interface", "QuestManager")
+SERVICE_MODULES = ("Merchant", "Tavern", "Smith", "Temple", "Guard")
 CLICKS = 6
 MOST_SITUATIONS = 1200
 MOST_ANSWERS, MOST_TEXT = 16, 4096
@@ -62,6 +64,8 @@ class Situation(NamedTuple):
     enemy: Optional[str]
     option: str
     may_repeat: bool  # The time until an ended quest can begin again is over.
+    is_sold_out: bool = False  # All goods of which there is only a number.
+    uses_bow: bool = False  # Whoever is spoken to.
 
 
 class Asked(NamedTuple):
@@ -80,6 +84,9 @@ class Case(NamedTuple):
     npc: str
     carried: tuple[Thing, ...]
     asked: Asked
+    level: int = 1
+    event: Optional[Thing] = None  # What runs the script.
+    trade: Optional[Mapping[str, Any]] = None
 
 
 class Broken(Exception):
@@ -90,18 +97,42 @@ class _Object:
     """A stand-in for one of Classic's objects."""
 
     def __init__(self, arch: str = "", name: str = "", **fields: Any):
-        self.archname, self.name, self.msg = arch, name, ""
+        self.archname, self.name, self.title, self.msg = arch, name, "", ""
         self.type = self.magic = self.sub_type = self.last_sp = self.exp = 0
         self.nrof = 1
         self.env: Any = None
         self.map: Any = None
         self.inv: list[_Object] = []
+        self.keys: dict[str, str] = {}
+        self.weight = self.carrying = self.price = self.food = 0
+        self.face = [""]
         self.thing: Optional[Thing] = None
         self.f_no_drop = None
         self.f_soulbound = False
         self.f_quest_item = True
-        self.arch = SimpleNamespace(clone=SimpleNamespace(f_no_drop=AS_DEFINED, face=[""]))
+        self.arch = SimpleNamespace(
+            name=arch, clone=SimpleNamespace(f_no_drop=AS_DEFINED, face=[""], value=0)
+        )
         self.__dict__.update(fields)
+
+    def GetName(self):
+        return f"{self.name} {self.title}".rstrip()
+
+    def GetCost(self):
+        return self.price
+
+    @property
+    def count(self):
+        return id(self)
+
+    def ReadKey(self, key):
+        return self.keys.get(key)
+
+    def WriteKey(self, key, value=None):
+        self.keys = {**self.keys, key: value}
+
+    def CreateTreasure(self, *_, **__):
+        """Random goods are compared by their lists, not here."""
 
     def FindObjects(self, mode=0, archname=None, name=None, type=None):  # noqa: A002
         return [
@@ -145,6 +176,8 @@ class _Object:
 class _Npc(_Object):
     def __init__(self, case: Case, events: list[Event], name_of: Callable[[Thing], str]):
         super().__init__("", case.npc, animation=(0, 0), anim_speed=0, direction=0)
+        self.level = case.level
+        self.f_can_use_bow = False
         self._events = events
         self._enemy: Any = None
         self.map = self
@@ -168,8 +201,8 @@ class _Npc(_Object):
     def Cast(self, spell, _):
         self._events.append(("cast", spell.lower()))
 
-    def WriteKey(self, *_):
-        pass
+    def CastIdentify(self, _, mode, __):
+        self._events.append(("identify", mode))
 
     def LocateBeacon(self, name):
         def apply(*_):
@@ -200,6 +233,22 @@ class _Player(_Object):
             _Object("region_map", region, type=REGION_MAP).InsertInto(self)
         self.savebed_map: Optional[str] = None
         self.bed_x = self.bed_y = 0
+        self.has_money = self.is_strong = True
+        self.marked: Optional[_Object] = None
+
+    def PayAmount(self, cost):
+        if self.has_money:
+            self._events.append(("pays", cost))
+        return self.has_money
+
+    def InsertCoins(self, cost):
+        self._events.append(("gets", cost))
+
+    def CanCarry(self, _):
+        return self.is_strong
+
+    def FindMarkedObject(self):
+        return self.marked
 
     def happened(self, *event: Any) -> None:
         self._events.append(event)
@@ -227,17 +276,23 @@ class _Player(_Object):
 
 
 def _stand_ins(
-    events: Callable[[], list[Event]], name_of: Callable[[Thing], str]
+    events: Callable[[], list[Event]],
+    create: Callable[[str], _Object],
+    meeting: Callable[[], "Meeting"],
 ) -> dict[str, ModuleType]:
     """Return modules in place of the server and of the services."""
 
-    def create(arch: str) -> _Object:
-        thing = Thing(arch, (), None, ())
-        return _Object(arch, name_of(thing), thing=thing)
+    def archetype(name: str) -> SimpleNamespace:
+        made = create(name)
+        made.sp = name  # type: ignore[attr-defined]
+        made.value = made.price  # type: ignore[attr-defined]
+        return SimpleNamespace(clone=made)
 
     server = ModuleType("Atrinik")
     vars(server).update(
-        Type=SimpleNamespace(PLAYER=1, MONSTER=80, REGION_MAP=REGION_MAP, SKILL=43, SPELL=29),
+        Type=SimpleNamespace(
+            PLAYER=1, MONSTER=80, REGION_MAP=REGION_MAP, SKILL=43, SPELL=29, CONTAINER=122
+        ),
         Gender=SimpleNamespace(NEUTER=0, MALE=1, FEMALE=2, HERMAPHRODITE=3),
         QUEST_TYPE_KILL=1,
         QUEST_TYPE_ITEM=2,
@@ -250,7 +305,13 @@ def _stand_ins(
         APPLY_NORMAL=0,
         CLIENT_CMD_INTERFACE=0,
         CreateObject=create,
-        GetArchetype=lambda arch: SimpleNamespace(clone=SimpleNamespace(sp=arch)),
+        GetArchetype=archetype,
+        GetOptions=lambda: meeting().option(),
+        WhatIsEvent=lambda: meeting().event,
+        CostString=str,
+        GT_ONLY_GOOD=0,
+        IDENTIFY_ALL="all",
+        IDENTIFY_MARKED="one",
         **{f"COLOR_{name.upper()}": name for name in COLORS},
     )
     packet = ModuleType("Packet")
@@ -260,7 +321,7 @@ def _stand_ins(
 
     vars(packet)["Notification"] = notification
     chance = ModuleType("random")
-    vars(chance)["choice"] = _OneOf
+    vars(chance).update(choice=_OneOf, randint=lambda _, most: most)
     return {"Atrinik": server, "Packet": packet, "random": chance}
 
 
@@ -281,9 +342,16 @@ class _OneOf(str):
 class Classic:
     """Runs Classic's compiled scripts. Use it as a context manager."""
 
-    def __init__(self, root: Path, name_of: Callable[[Thing], str]):
-        self._root, self._name_of = root, name_of
+    def __init__(
+        self,
+        root: Path,
+        name_of: Callable[[Thing], str],
+        goods_of: Callable[[Thing], tuple[str, int]] = lambda _: ("", 0),
+    ):
+        # The last one says what follows the name of an item, and what one is worth.
+        self._root, self._name_of, self._goods_of = root, name_of, goods_of
         self._events: list[Event] = []
+        self._meeting: Any = None
         self._codes: dict[str, CodeType] = {}
         self._stack = contextlib.ExitStack()
         self._modules: dict[str, ModuleType] = {}
@@ -298,14 +366,12 @@ class Classic:
             from compilers.interface_compiler import InterfaceCompiler  # type: ignore
 
             InterfaceCompiler({"maps": str(maps)}).compile()
-            modules = _stand_ins(lambda: self._events, self._name_of)
-            stack.enter_context(_modules_of(None, (*OWN_MODULES, *modules)))
+            modules = _stand_ins(lambda: self._events, self._create, lambda: self._meeting)
+            names = (*OWN_MODULES, *SERVICE_MODULES, "Thieves", *modules)
+            stack.enter_context(_modules_of(None, names))
             sys.modules.update(modules)
             for name in OWN_MODULES:
-                path = SCRIPTS / f"{name}.py"
-                module = ModuleType(name)
-                sys.modules[name] = module
-                exec(compile(path.read_text(encoding="utf-8"), str(path), "exec"), vars(module))
+                self._load(name)
             self._record(sys.modules["Interface"])
             path = maps / "python/InterfaceQuests.py"
             quests = ModuleType("InterfaceQuests")
@@ -319,6 +385,11 @@ class Classic:
                         f"{FOLDER}/{name}: Classic makes a script of it that cannot run: {error}"
                     ) from None
                 self._codes[name.replace("/", ".")] = code
+            for script, (name, _) in GENERIC.items():
+                path = self._root / f"maps{script}"
+                if path.exists():
+                    text = path.read_text(encoding="utf-8")
+                    self._codes[name] = compile(text, str(path), "exec")
             self._modules = {name: sys.modules[name] for name in (*OWN_MODULES, *modules)}
             self._modules["InterfaceQuests"] = quests
             self._services()
@@ -331,6 +402,22 @@ class Classic:
     def __exit__(self, *error: Any) -> None:
         self._stack.__exit__(*error)
 
+    @staticmethod
+    def _load(name: str) -> ModuleType:
+        path = SCRIPTS / f"{name}.py"
+        module = sys.modules[name] = ModuleType(name)
+        exec(compile(path.read_text(encoding="utf-8"), str(path), "exec"), vars(module))
+        return module
+
+    def _create(self, arch: str) -> _Object:
+        return self._object(Thing(arch, (), None, ()))
+
+    def _object(self, thing: Thing) -> _Object:
+        made = _Object(thing.name, self._name_of(thing), thing=thing)
+        made.title, made.price = self._goods_of(thing)
+        made.nrof = int(thing.get("nrof") or 1)
+        return made
+
     def _record(self, module: ModuleType) -> None:
         events = lambda: self._events  # noqa: E731
         original = module.InterfaceBuilder
@@ -338,7 +425,9 @@ class Classic:
         class Recorder(original):  # type: ignore[misc, valid-type]
             def add_msg(self, msg, color=None, newline=True, **words):
                 def filled(text):
-                    return text.format(activator=self._activator, npc=self._npc, self=self)
+                    return text.format(
+                        activator=self._activator, npc=self._npc, self=self, **words
+                    )
 
                 if isinstance(msg, _OneOf):
                     events().append(("say_one_of", *map(filled, msg.texts)))
@@ -365,27 +454,24 @@ class Classic:
         module.Interface.send = lambda *_: None  # type: ignore[attr-defined]
 
     def _services(self) -> None:
-        """What a service says is not converted, only where it says something."""
+        """Load the scripts of the services, with stand-ins for those that wait."""
 
         builder = self._modules["Interface"].InterfaceBuilder
 
-        def says(what: str) -> Callable[[Any], None]:
-            return lambda _: self._events.append(("service", what))
+        def greets(_: Any) -> None:
+            self._events.append(("service", "greeting"))
 
-        for path, service in SERVICES.items():
+        waiting: dict[str, dict[str, Any]] = {}
+        for path, service in WAITING.items():
             module, name = path.split(".")
-            offers = ("goods", "stock", "services", "spells")
-            made = type(
-                name,
-                (builder,),
-                {
-                    "__init__": self._starts(builder, service),
-                    "dialog_hello": says("greeting"),
-                    **{f"subdialog_{offer}": says("offers") for offer in offers},
-                },
-            )
-            holder = self._modules.setdefault(module, ModuleType(module))
-            setattr(holder, name, made)
+            content = {"__init__": self._starts(builder, service), "dialog_hello": greets}
+            waiting.setdefault(module, {})[name] = type(name, (builder,), content)
+        thieves = sys.modules["Thieves"] = self._modules["Thieves"] = ModuleType("Thieves")
+        vars(thieves).update(waiting.pop("Thieves"), clear_bounty=None)
+        for name in SERVICE_MODULES:
+            self._modules[name] = self._load(name)
+            vars(self._modules[name]).update(waiting.pop(name, {}))
+        assert not waiting
 
     def _starts(self, builder: type, service: str) -> Callable[..., None]:
         def start(this: Any, *arguments: Any) -> None:
@@ -410,18 +496,73 @@ class Meeting:
         self._npc._enemy = {"player": self._player, "other": self._npc}.get(
             situation.enemy or ""
         )
+        self._npc.f_can_use_bow = situation.uses_bow
+        self.event = _Object(type=118)
+        # By the text and target of a link. If goods share a name, only the first of them
+        # can be bought in Classic.
+        self.offers: dict[tuple[str, str], tuple[str, ...]] = {}
+        event = case.event
+        if event:
+            is_limited = event.get("stock") == "1"
+            self.event.keys = {"stock": event.get("stock") or ""}
+            for thing in event.children:
+                good = classic._object(thing)
+                good.InsertInto(self.event)
+                if is_limited and situation.is_sold_out:
+                    good.keys = {"stock_nrof": "0"}
+                    self.event.keys = {}
+        modules, kinds = classic._modules, set(case.trade["kinds"]) if case.trade else set()
+        for kind, word in (("Merchant.Seller", "buy"), ("Merchant.Buyer", "sell")):
+            for good in self.event.inv if kind in kinds else ():
+                link = good.GetName().capitalize(), f"{word} {good.GetName()}"
+                self.offers[link] = (*self.offers.get(link, ()), good.archname.lower())
+        if "Merchant.SpellSeller" in kinds:
+            for spell in self.option().split(","):
+                spell = spell.strip()
+                link = spell.capitalize(), spell
+                self.offers[link] = ("spell_" + spell.replace(" ", "_"),)
+        for name in ("Smith", "Temple"):
+            if f"{name}.{name}" in kinds:
+                for key, item in vars(modules[name])[f"{name.lower()}_services"].items():
+                    self.offers[item[1], key] = (key.replace(" ", "_"),)
+
+    def option(self) -> str:
+        fixed = self._case.event and self._case.event.get("slaying")
+        if fixed and not self._case.asked.options:
+            return fixed
+        return self._situation.option
+
+    def buy(self, message: str, *, player: Mapping[str, Any]) -> list[Event]:
+        """Return what happens to a player of this kind who wants to buy something."""
+
+        vars(self._player).update(player)
+        return self._hear(message)
 
     def hear(self, message: str) -> list[Event]:
+        """Return what happens, with one event in place of all links that offer goods."""
+
+        result: list[Event] = []
+        offered = set()
+        place = None
+        for event in self._hear(message):
+            if event[0] == "answer" and (event[1], event[3]) in self.offers:
+                place = len(result) if place is None else place
+                offered.update(self.offers[event[1], event[3]])
+            else:
+                result.append(event)
+        if place is not None:
+            result.insert(place, ("trade", *sorted(offered)))
+        return result
+
+    def _hear(self, message: str) -> list[Event]:
         self._events.clear()
-        self._classic._events = self._events
+        self._classic._events, self._classic._meeting = self._events, self
         names = {
             "__name__": self._case.speaker.id,
             "activator": self._player,
             "me": self._npc,
             "msg": message,
-            "GetOptions": lambda: self._situation.option,
         }
-        sys.modules["Atrinik"].GetOptions = names["GetOptions"]  # type: ignore[attr-defined]
         try:
             exec(self._classic._codes[self._case.speaker.id], names)
         except KeyError as error:
@@ -489,6 +630,7 @@ class Converted:
         title_of: Callable[[Mapping[str, Any]], str],
     ):
         self._npc, self._dialogue, self._title_of = case.npc, dialogue, title_of
+        self._trade = case.trade or {}
         self._situation = situation
         self.quest_id = dialogue.get("quest")
         quest = quests.get(self.quest_id, {})
@@ -504,21 +646,59 @@ class Converted:
         self.used: set[Way] = set()  # What came up and could be compared.
         self.offered: dict[tuple[str, str], Way] = {}  # Where an answer comes from.
 
-    def hear(self, message: str, *, clicked: bool = False) -> Optional[list[Event]]:
-        """Return what happens, or None if the definition is marked as incomplete."""
+    def begin_again(self) -> None:
+        """Forget an ended quest that can be repeated, as every first word does."""
 
         if self._may_repeat and self.quest in (COMPLETED, FAILED):
             self.quest, self.parts, self._kills = NONE, {}, {}
+
+    def _offered(self) -> list[str]:
+        """Return what this player can have now, apart from the goods of a shop."""
+
+        limited = {"stock", "stock_least"}
+        found = [
+            offer["id"]
+            for offer in self._trade.get("offers", ())
+            if offer["id"] in self._trade["known"]
+            and not (self._situation.is_sold_out and offer.keys() & limited)
+            and all(map(self.holds, offer.get("if", ())))
+        ]
+        return sorted([*found, *(one["item"] for one in self._trade.get("buys_items", ()))])
+
+    def _topics_now(self) -> tuple[int, Mapping[str, Any], dict[str, Mapping[str, Any]]]:
         index, opening = next(
             (index, opening)
             for index, opening in enumerate([*self._dialogue["openings"], {}])
             if all(map(self.holds, opening.get("if", ())))
         )
-        topics = {
+        found = {
             topic["id"]: topic
             for topic in self._dialogue["topics"]
             if topic["talk"] == opening.get("talk")
         }
+        return index, opening, found
+
+    def after(self, when: str, offer: str, item: str) -> list[str]:
+        """Return the texts that go with a purchase."""
+
+        topics = self._topics_now()[2]
+        fitting = [topic for topic in topics.values() if topic.get("said_when") == when]
+        own = [topic for topic in fitting if topic.get("offer") == offer]
+        usual = [topic for topic in fitting if "offer" not in topic]
+        ways: list[Way] = []
+        texts = []
+        for topic in (own or usual)[:1]:
+            for step in self._chosen(topic, topics, ways) or ():
+                if "say" in step:
+                    texts.append(self._filled(step["say"], {**step, "item": item}))
+        self.used.update(ways)
+        return texts
+
+    def hear(self, message: str, *, clicked: bool = False) -> Optional[list[Event]]:
+        """Return what happens, or None if the definition is marked as incomplete."""
+
+        self.begin_again()
+        index, opening, topics = self._topics_now()
         events: list[Event] = []
         if "service" in opening:
             events.append(("runs", opening["service"]))
@@ -530,7 +710,7 @@ class Converted:
                     found = topic
                     ways.append((topic["talk"], topic["id"], "typed"))
                     break
-        if not found or found.get("is_part"):
+        if not found or found.keys() & {"is_part", "said_when"}:
             self.used.update(ways)
             return events
         if "title" in found:
@@ -544,7 +724,12 @@ class Converted:
         self.used.update(ways)
         for step in steps:
             events.extend(self._run(step))
-        return events
+        # The window is there once, however often it is opened.
+        return [
+            event
+            for index, event in enumerate(events)
+            if event[0] != "trade" or event not in events[:index]
+        ]
 
     def _chosen(self, topic, topics, ways) -> Optional[list[Mapping[str, Any]]]:
         name = topic["talk"], topic["id"]
@@ -624,6 +809,10 @@ class Converted:
             found = self._enemy == "player"
         elif what == "speaker_fights":
             found = self._enemy is not None
+        elif what == "has_offers":
+            found = bool(self._offered())
+        elif what == "speaker_uses_bow":
+            found = self._situation.uses_bow
         elif what == "event_option":
             found = self._situation.option == condition["option"]
         else:
@@ -642,6 +831,8 @@ class Converted:
             self._of_this_quest(step)
             number = self._missing(step["part"])
             words["missing"] = sys.modules["Language"].int2english(number)  # type: ignore
+        if "{item}" in text:
+            words["item"] = step["item"]
         return re.sub(r"\{(\w+)\}", lambda match: words[match[1]], text)
 
     def _run(self, step: Mapping[str, Any]) -> Iterator[Event]:
@@ -695,6 +886,10 @@ class Converted:
         elif what == "attack_player":
             self._enemy = "player"
             yield (what,)
+        elif what == "open_trade":
+            offered = self._offered()
+            if offered:
+                yield ("trade", *offered)
         elif what == "close":
             self.closed = True
             yield (what,)
@@ -744,10 +939,24 @@ def _click(name: Way, step: Mapping[str, Any]) -> Way:
     return (*name, f"{step['answer']!r} to {step['leads_to']}")
 
 
-def _ways(dialogue: Mapping[str, Any]) -> set[Way]:
+def _ways(dialogue: Mapping[str, Any], trade: Optional[Mapping[str, Any]]) -> set[Way]:
     """Return everything in a talk that should come up in a comparison."""
 
-    topics = dialogue["topics"]
+    offered = trade["known"] if trade else frozenset()
+
+    def can_be_said(topic: Mapping[str, Any]) -> bool:
+        """Whether Classic has goods for it, and says it at all."""
+
+        if topic["said_when"] == "sold_out":
+            return False
+        own = {
+            other.get("offer")
+            for other in dialogue["topics"]
+            if other["talk"] == topic["talk"] and other.get("said_when") == topic["said_when"]
+        }
+        return topic["offer"] in offered if "offer" in topic else not offered <= own
+
+    topics = [t for t in dialogue["topics"] if "said_when" not in t or can_be_said(t)]
     incomplete = {(t["talk"], t["id"]) for t in topics if t.get("is_incomplete")}
     found: set[Way] = {
         ("opening", str(index)) for index in range(len(dialogue["openings"]))
@@ -835,6 +1044,8 @@ def situations(case: Case) -> Iterator[Situation]:
             chance.choice((None, None, "player", "other")),
             chance.choice(("", *asked.options)),
             chance.random() < 0.2,
+            chance.random() < 0.2,
+            chance.random() < 0.5,
         )
 
 
@@ -898,10 +1109,13 @@ def play(
     talks = replies = 0
     unused = []
     broken: dict[str, None] = {}
+    # Several can have the same talk, each with a trade of their own.
+    left: dict[str, set[Way]] = {}
     for case in cases:
         name = case.speaker.id
         dialogue = dialogues[name]
-        wanted = _ways(dialogue)
+        wanted = _ways(dialogue, case.trade)
+        thanks = {(t["talk"], t["id"]) for t in dialogue["topics"] if "said_when" in t}
         needs = sum(len(opening.get("if", ())) for opening in dialogue["openings"])
         inner = sum("choose" in step for t in dialogue["topics"] for step in t["steps"])
         number = min(400, 2 + 12 * (needs + 3 * inner))
@@ -911,6 +1125,10 @@ def play(
             # Go on for a while if something has not come up yet.
             if turn >= number and (not wanted or turn >= MOST_SITUATIONS):
                 break
+            if case.trade and (turn < 5 or not wanted.isdisjoint(thanks)):
+                new = Converted(case, dialogue, quests, situation, checks.title_of)
+                replies += _purchases(classic, case, situation, new)
+                wanted -= new.used
             messages = [HELLO, *chance.sample(firsts, min(3, len(firsts)))]
             if turn < 30:
                 messages = [HELLO, *firsts]
@@ -949,6 +1167,9 @@ def play(
                         )
                     if problems:
                         break
+                    if message[0].startswith("buy ") and mine[:1] and mine[0][0] == "trade":
+                        # Classic asks how many, which the window does here.
+                        break
                     answers = _same(theirs, mine, checks)
                     safe = old.safe_place()
                     if (
@@ -968,11 +1189,106 @@ def play(
                     message = chance.choice(fresh or answers) if answers else None
                     clicked = True
                 wanted -= new.used
+        left[name] = left.get(name, wanted) & wanted
+    for name, wanted in left.items():
         unused += [" / ".join((name, *way)) for way in sorted(wanted)]
     return Outcome(talks, replies, tuple(unused), tuple(broken))
 
 
 HELLO = "hello"
+
+
+def _purchases(classic: Classic, case: Case, situation: Situation, new: Converted) -> int:
+    """Buy everything once in Classic, and compare prices and words. Return how much."""
+
+    trade = case.trade
+    assert trade
+
+    def name_of(item: str) -> str:
+        return new._title_of({"item": item, **offers[item]})
+
+    offers = {offer["id"]: offer for offer in trade.get("offers", ())}
+    offers.update((one["item"], one) for one in trade.get("buys_items", ()))
+    new.begin_again()
+    if "open_trade" not in repr(new._topics_now()[2]):
+        return 0  # Not in this part of a quest.
+    visible = set(new._offered())
+    count = 0
+    for (link, target), (name, *_) in classic.meet(case, situation).offers.items():
+        if name not in visible:
+            continue
+        offer, kind = offers[name], target.partition(" ")[0]
+        service = offer.get("service", {})
+        of_goods = kind in ("buy", "sell") and not service
+        title = target.partition(" ")[2] if of_goods else target
+        buy = f"{kind} 1 {title}" if of_goods else f"buy {target}"
+        rich = {"has_money": True, "is_strong": True, "level": 7, "food": 0}
+        rich["marked"] = _Object()
+        tries: list[tuple[str, str, dict[str, Any]]] = []
+        if service.get("kind") == "feed":
+            tries = [("bought", target, rich), ("not_needed", target, {**rich, "food": 999})]
+        elif kind == "sell":
+            tries = [("sold", buy, rich)]
+        else:
+            tries = [("bought", buy, rich), ("too_little_money", buy, {**rich, "has_money": False})]
+            if of_goods:
+                tries.append(("too_heavy", buy, {**rich, "is_strong": False}))
+            if "spell" in offer:
+                tries.append(("not_needed", target, rich))
+        price = offer["price"] + 7 * offer.get("price_per_player_level", 0)
+        for when, message, player in tries:
+            meeting = classic.meet(case, situation)
+            if kind == "sell" or when == "not_needed" and "spell" in offer:
+                _Object(name, title, type=29 if "spell" in offer else 0).InsertInto(
+                    meeting._player
+                )
+            events = meeting.buy(message, player=player)
+            paid = [event[1] for event in events if event[0] in ("pays", "gets")]
+            texts = [
+                event[1]
+                for event in events
+                if event[0] == "say"
+                and not re.match(r"You (pay|receive) |\[title\]|Ah, so you want to buy", event[1])
+            ]
+            mine = new.after(when, name, title if "spell" in offer else name_of(name))
+            done = when in ("bought", "sold") and service.get("kind") != "feed"
+            if texts != mine or paid != ([price] if done else []):
+                raise ConversionError(
+                    f"{case.speaker.id}, {case.npc}: {when} {name}\n"
+                    f"Classic: {paid} {texts}\nhere:    {price} {mine}"
+                )
+            if service and when == "bought":
+                _same_service(service, events, meeting._player.food)
+            count += 1
+        if service and service["kind"] != "feed":
+            _service_words(classic.meet(case, situation), link, target, service)
+    return count
+
+
+def _same_service(service: Mapping[str, Any], events: list[Event], food: int) -> None:
+    """What Classic casts, or feeds the player with, is what the service says."""
+
+    spell, kind = service.get("spell"), service["kind"]
+    done = [event for event in events if event[0] in ("cast", "identify")]
+    wanted = [("cast", spell)] if spell else []
+    if kind == "identify":
+        wanted = [("identify", service["items"])]
+    # The kinds are named after the spells, except for one.
+    usual = {"end_weakness": "remove_depletion"}.get(kind, kind)
+    is_named = spell == f"spell_{usual}" if spell else kind in ("identify", "feed")
+    if done != wanted or not is_named or food != service.get("feeds_up_to", 0):
+        raise ConversionError(f"{service['name']}: Classic does {done}, and food is {food}")
+
+
+def _service_words(meeting: "Meeting", link: str, target: str, service) -> None:
+    """The window shows a name and a text, which Classic says first."""
+
+    said = [event[1] for event in meeting.buy(target, player={}) if event[0] == "say"]
+    texts = [f"[title]{service['name']}[/title]", service["text"]]
+    # Nothing is marked in the new game.
+    known = [text.replace("a single marked", "a single") for text in said[:2]]
+    if texts != known or link.replace("a single marked", "a single") != service["name"]:
+        raise ConversionError(f"{target}: other words than in Classic: {said}")
 
 
 def _fits(name: str, said: list[str], events: list[Event]) -> None:

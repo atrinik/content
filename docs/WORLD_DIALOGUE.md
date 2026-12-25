@@ -25,7 +25,7 @@ who share a dialogue.
 |---|---|
 | `quest` | The quest this talk belongs to |
 | `openings` | When the character says what. **The first one whose `if` holds counts**. Its `talk` names a set of topics. One without a `talk` means that the character says nothing |
-| `openings.service` | What else the character does, such as `seller` or `smith` |
+| `openings.service` | A service that is not converted yet: `guard_who_stops` or `bounty_eraser` |
 | `topics` | All texts, by `talk` and `id`. A conversation starts with the topic `hello` |
 
 The opening is chosen again for every answer, as in Classic. So once a quest has begun, the
@@ -42,6 +42,7 @@ A topic:
 |---|---|
 | `steps` | What happens, in this order |
 | `title`, `shows_player` | Another title for the window, or the player's own picture in it |
+| `said_when`, `offer` | The server says this when something happens in the trade window. No answer leads to it. See [Trade](WORLD_TRADE.md) |
 | `is_part` | Only other topics use it, by `go_on_with`. No answer may lead to it |
 | `typed` | In Classic, typing something that begins with one of these words leads here |
 | `is_incomplete` | Something in here is not converted, mostly because Python decides it. See below |
@@ -62,7 +63,7 @@ A step has exactly one of these:
 | `show` | An item to look at, with a `text` |
 | `do` | An effect, see below |
 | `choose` | Cases, each with `steps`. The first case whose `if` holds counts, and one without `if` always holds. If none holds, nothing happens |
-| `service` | Here the service speaks: its `greeting`, or what it `offers` |
+| `service` | Here the service speaks: its `greeting` |
 | `go_on_with` | Here come the steps of this other topic of the same talk |
 
 Texts keep Classic's markup, such as `[b]`. The server fills in:
@@ -72,6 +73,7 @@ Texts keep Classic's markup, such as `[b]`. The server fills in:
 | `{player}`, `{speaker}` | A name |
 | `{mister_or_miss}`, `{sir_or_lady}` | A way to address the player |
 | `{missing}` | How many items or kills the `part` named in this step still needs, as a word |
+| `{item}` | The name of what is bought or sold, in topics with `said_when` |
 
 ## Quests
 
@@ -123,6 +125,8 @@ converter refuses a topic for which that would make a difference.
 | `friend_of` | The `faction` counts the player as a friend |
 | `speaker_fights_player`, `speaker_fights` | The character fights this player, or anyone |
 | `event_option` | The event that started the talk has this `event.option` |
+| `has_offers` | The trade of the character has something for this player now |
+| `speaker_uses_bow` | The character can use a bow |
 
 ## Effects
 
@@ -140,6 +144,7 @@ converter refuses a topic for which that would make a difference.
 | `use_beacon` | Uses what holds the `beacon` of this name, for example a lever |
 | `say_aloud` | The character says the `text` for all to hear |
 | `hint` | Shows the `text` with a link to the page `help` for some `seconds` |
+| `open_trade` | Opens the trade window of the character, beside the talk. See [Trade](WORLD_TRADE.md) |
 | `close` | Closes the window. What follows still happens |
 
 Triggers and scripts use the same names for the same things. A name never changes its
@@ -179,7 +184,8 @@ and reason:
 |---|---|
 | `waits for step 4: a typed word` | Reached only by typing a word, not by an answer. The text is in the data |
 | `waits for step 4: Python code` | Python decides something. The topic is `is_incomplete` |
-| `waits for C4: text of a service` | The words of a merchant, smith, temple and so on, which are in Python, and where a talk changes them |
+| `waits for step 4: a service` | What guards say who stop a player for a bounty, and those who end it for money |
+| `left out: the trade window asks it` | What a merchant says before a purchase, such as how many the player wants |
 | `waits for a trigger: only a script can give it` | A part needs an item that no map, treasure list or talk gives |
 | `waits for step 4: an apartment` | The program of Classic gives the player an apartment here |
 | `broken: ...` | Something that is named does not exist: an item to give, a place, a topic and so on. If an effect cannot be written, the topic is `is_incomplete` |
@@ -205,5 +211,8 @@ answers at which Classic's own script stops with an error. It also makes sure th
 is missing, that no topic is `is_incomplete` without a reason in the list, and that a reply
 keeps to the server's 16 answers and 4 KiB of text.
 
-Three things cannot be compared this way: what a service says, topics that are
+Whoever trades is played once for each character, and sells everything once. [Trade and
+services](WORLD_TRADE.md#how-it-is-checked) says more.
+
+Three things cannot be compared this way: the two services that are left, topics that are
 `is_incomplete`, and items inside containers.

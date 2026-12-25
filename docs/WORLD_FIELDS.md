@@ -77,7 +77,7 @@ otherwise. [World conversion](WORLD_CONVERSION.md) explains the rest.
 | `experience` | whole number | `exp` |  | disease | For a player who casts its cure; adjusted by the levels of both |
 | `expires` | yes or no | `is_used_up` |  | remains, container, misc | Vanishes after actions_until_gone actions |
 | `first_action_delay_actions` | number | `speed_left` | times -1 | spawned_monster, lasting_effect, wall_caster, misc | Actions that pass before its first one. 0 or less: acts at once |
-| `forbids_magic` | yes or no | `no_magic` |  | shop_floor, bed, map_area |  |
+| `forbids_magic` | yes or no | `no_magic` |  | floor, shop_floor, bed, map_area |  |
 | `forbids_player_combat` | yes or no | `no_pvp` |  | floor, map_area |  |
 | `fullness` | whole number | `food` |  | player | At the start of a new character; 999 is full, 0 is starving |
 | `has_directions` | yes or no | `is_turnable` |  | all | It has a picture for each direction |
@@ -647,7 +647,7 @@ otherwise. [World conversion](WORLD_CONVERSION.md) explains the rest.
 
 | Field | Value | Classic | Changed | Kinds | Notes |
 |---|---|---|---|---|---|
-| `shop.generates_stock` | yes or no | `auto_apply` |  | shop_floor | Makes the goods when the map loads |
+| `shop.generates_stock` | yes or no | `auto_apply` |  | shop_floor | Makes the goods when the map loads. Only in a shop that `trade.json` does not name, see WORLD_TRADE.md |
 | `shop.has_no_artifacts` | yes or no | `damned` |  | shop_floor |  |
 | `shop.item_level` | whole number | `exp` |  | shop_floor | 0: difficulty of the map |
 | `shop.stock` | treasure list | `randomitems` |  | shop_floor |  |

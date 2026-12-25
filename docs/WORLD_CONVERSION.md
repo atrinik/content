@@ -21,7 +21,8 @@ counts, everything to check by hand, and every setting that was left out. It the
 it with the authored files: every object with its fields and elevation, every
 definition, map setting, zone and map position, and where every portal leads. For
 the fields it turns the new names and units back into Classic's. For the talks it has
-the same conversations in Classic's own scripts and in the definitions. Any difference is
+the same conversations in Classic's own scripts and in the definitions, and buys what
+merchants, smiths and temples offer. Any difference is
 an error.
 
 With `--tilewright PATH`, the Tilewright tool also checks the world and compiles it
@@ -43,6 +44,7 @@ the Tilewright release pinned in `.github/workflows/check.yml`.
 | Treasure lists | Definitions of the type `treasure_list` |
 | Factions | Definitions of the type `faction` |
 | Interface files | Definitions of the types `dialogue` and `quest`. See [Dialogue and quests](WORLD_DIALOGUE.md) |
+| Goods and services: in walk-in shops, in the events of merchants, and in Python | Definitions of the type `trade`. See [Trade and services](WORLD_TRADE.md) |
 | Tables in Classic's program: levels, colors, values of spells | A definition of the type `level_table`, and the group `spell` of each spell. See [Groups, bags, levels and spells](WORLD_RULES.md) |
 | Fields | Fields with clear names and plain units |
 | Exits | Portals to an exact tile |
@@ -91,6 +93,13 @@ python3 -m tools.world_conversion.show build/world melanye
 ```
 
 Scripts and map paths follow with their own stages.
+
+## Trade and services
+
+Every character who sells, buys or does something for money has a `trade` with all their
+offers. The walk-in shops are taken apart: their goods belong to a character nearby.
+[Trade and services](WORLD_TRADE.md) describes the data. `trade` in the report lists what to
+look at.
 
 ## Groups, bags, levels and spells
 
@@ -166,7 +175,7 @@ Not converted: `maps/celestial-fixtures` and `maps/python` (test data) and
 3. **A look.** Brynknot in the Tilewright editor, with its pictures, walked through
    by the owner.
 4. **Dialogue and quests.** The interface files become definitions. This tool does it
-   now. What services such as merchants say is still missing.
+   now, with trade and services.
 5. **Scripts.** Every Python script gets an owner: data, server code or dropped on
    purpose. This also settles which places are private to one player.
 6. **The switch.** The owner accepts the world, this repository changes over, and

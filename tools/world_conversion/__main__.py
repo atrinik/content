@@ -17,11 +17,13 @@ from .names import names
 from .play import Outcome
 from .rules import rules
 from .source import load
+from .trade import table
 from .world import Builder, World, write
 
 
 REPORT = "report.json"
 REPORT_FORMATS = (  # The current one first.
+    "atrinik.world-conversion/5",
     "atrinik.world-conversion/4",
     "atrinik.world-conversion/3",
     "atrinik.world-conversion/2",
@@ -48,12 +50,13 @@ def _prepare(output: Path) -> None:
 
 
 def _summary(world: World, compared: Optional[Outcome]) -> str:
-    def table(title: str, rows: Mapping[str, int]) -> list[str]:
+    def rows_of(title: str, rows: Mapping[str, int]) -> list[str]:
         lines = [f"| {title} | Count |", "|---|---:|"]
         return [*lines, *(f"| {name} | {count:,} |" for name, count in rows.items()), ""]
 
     findings = Counter(finding.kind for finding in world.findings)
     talks = Counter(finding.kind for finding in world.talk_findings)
+    trade = Counter(finding.kind for finding in world.trade_findings)
     told = {
         "talks": compared.talks,
         "replies": compared.replies,
@@ -77,15 +80,16 @@ def _summary(world: World, compared: Optional[Outcome]) -> str:
         [
             "## World conversion",
             "",
-            *table("Converted", world.counts),
-            *table("Exits", world.exits),
-            *table("Items by group", groups),
-            *table("Can be picked up, but in no group", without_group),
-            *table("Bags: percent that the contents still weigh", bags),
-            *table("To check by hand", dict(findings.most_common())),
-            *table("Talks and quests: what is left", dict(sorted(talks.items()))),
-            *table("Talks compared with Classic", told),
-            *table("Left out, as nothing uses it", dict(left_out.most_common())),
+            *rows_of("Converted", world.counts),
+            *rows_of("Exits", world.exits),
+            *rows_of("Items by group", groups),
+            *rows_of("Can be picked up, but in no group", without_group),
+            *rows_of("Bags: percent that the contents still weigh", bags),
+            *rows_of("To check by hand", dict(findings.most_common())),
+            *rows_of("Talks and quests: what is left", dict(sorted(talks.items()))),
+            *rows_of("Shops and services: to check by hand", dict(sorted(trade.items()))),
+            *rows_of("Talks compared with Classic", told),
+            *rows_of("Left out, as nothing uses it", dict(left_out.most_common())),
         ]
     )
 
@@ -112,6 +116,8 @@ def convert(
             {**item._asdict(), "places": places}
             for item, places in world.left_out.items()
         ],
+        "trade": [finding._asdict() for finding in world.trade_findings],
+        "trade_left_out": table().left_out,
         "items": world.items._asdict(),
         "rules_left_out": rules().left_out,
     }

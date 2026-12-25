@@ -78,6 +78,7 @@ def main() -> int:
             "tools.tests.test_validate_tiling",
             "tools.tests.test_world_conversion",
             "tools.tests.test_world_dialogue",
+            "tools.tests.test_world_trade",
         ],
         cwd=ROOT,
         check=True,

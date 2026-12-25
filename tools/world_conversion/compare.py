@@ -15,9 +15,9 @@ from pathlib import Path
 import posixpath
 from typing import Any, Iterable, Mapping, NamedTuple, Optional, Sequence
 
-from . import ConversionError
-from .dialogue import BROKEN, PYTHON, SERVICE, UNUSED
-from .interfaces import speaker_id
+from . import ConversionError, trade
+from .dialogue import BROKEN, PYTHON, SERVICE, UNUSED, WINDOW
+from .interfaces import SERVICES_FILE, services, speaker_id
 from .layout import LOOP, OFFSETS, filename_coordinates
 from .names import Entry, Names, companion, companion_applies, names
 from .play import Case, Checks, Classic, Outcome, asked, play
@@ -35,7 +35,7 @@ from .source import (
 )
 
 
-EXIT_TYPE = 66
+EXIT_TYPE, EVENT_TYPE, SHOP_FLOOR = 66, 118, 68
 UP, DOWN = 9, 10
 # Directions 1 to 8, clockwise from north.
 STEPS = ([0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1])
@@ -72,6 +72,15 @@ def _flat(fields: Mapping[str, Any], prefix: str = "") -> dict[str, Any]:
     return result
 
 
+class _Trader(NamedTuple):
+    """Someone whose event names a trade, as the world was written."""
+
+    place: str
+    trade: str
+    character: Thing
+    event: Thing
+
+
 class _Fields:
     """Turns clear names back into Classic's fields, and compares the two."""
 
@@ -86,6 +95,8 @@ class _Fields:
         self.definitions: dict[str, Flat] = {}  # With what they inherit.
         self.left_out: Counter[tuple[str, str, str]] = Counter()
         self._good: set[tuple] = set()
+        self.place = ""  # Of what is compared now.
+        self.traders: list[_Trader] = []
         self.rules = _read(TABLE)
 
     def materials(self, definitions, materials: Mapping[str, Material]) -> None:
@@ -278,6 +289,7 @@ class _Fields:
         number = self.values.integer
         proto = item["proto"]
         inventory = item.get("inventory", ())
+        is_trade = "trade" in item.get("fields", {}).get("event", {})
         definition = self.definitions.get(proto, {})
         if not item.keys() <= OBJECT_KEYS:
             return False
@@ -288,15 +300,29 @@ class _Fields:
             or item.get("sub_layer", 0) != number(thing, "sub_layer")
             or inside
             and item.get("z", 0) != number(thing, "z")
-            or len(inventory) != len(thing.children)
+            or len(inventory) != (0 if is_trade else len(thing.children))
         ):
             return False
-        own = self.with_script(thing, _flat(item.get("fields", {})), owner)
+        own = _flat(item.get("fields", {}))
+        if "event.trade" in own:
+            # The definition of the trade has what is inside, and _trades compares it.
+            assert owner
+            self.traders.append(_Trader(self.place, own["event.trade"], owner, thing))
+            thing = _without_goods(thing)
+            own = {key: value for key, value in own.items() if key != "event.trade"}
+        own = self.with_script(thing, own, owner)
         self.check(thing, own, definition, thing)
         return all(
             self.same_object(child, found, True, thing)
             for child, found in zip(thing.children, inventory)
         )
+
+
+def _without_goods(event: Thing) -> Thing:
+    """Return an event without what only a trade needs."""
+
+    fields = tuple(field for field in event.fields if field[0] not in ("stock", "slaying"))
+    return event._replace(fields=fields, message=None, children=())
 
 
 def _read(path: Path) -> Any:
@@ -484,18 +510,18 @@ def _factions(source: Mapping[str, Faction], fields: _Fields, root: Path) -> Non
             fields.check_listed("parent", classic, parent, name)
 
 
-def _holders(source: Source, values: Values) -> dict[str, Thing]:
-    """Return someone for each speaker, with what he carries."""
+def _holders(source: Source, values: Values) -> dict[str, list[tuple[Thing, Thing]]]:
+    """Return who has each talk, and the event that runs it."""
 
-    found: dict[str, Thing] = {}
+    found: dict[str, list[tuple[Thing, Thing]]] = defaultdict(list)
 
     def walk(thing: Thing) -> None:
         for child in thing.children:
-            script = values.get(child, "race") or ""
-            if script.startswith("/interfaces/"):
+            if values.integer(child, "type") == EVENT_TYPE:
+                script = values.get(child, "race") or ""
                 speaker = speaker_id(script, values.get(thing, "name"))
                 if speaker:
-                    found.setdefault(speaker, thing)
+                    found[speaker].append((thing, child))
             walk(child)
 
     for item in source.maps.values():
@@ -521,13 +547,15 @@ def _named_items(speaker) -> Iterable[Thing]:
 def _texts(source: Source, dialogues: Mapping[str, Any], findings) -> None:
     """Every text is in the talk of its speaker, or in the list of what is left."""
 
-    listed = {(item[1], item[2]) for item in findings if item[0] in (SERVICE, PYTHON)}
+    listed = {(item[1], item[2]) for item in findings if item[0] in (SERVICE, PYTHON, WINDOW)}
     words = {
         "{activator.name}": "{player}",
         "{npc.name}": "{speaker}",
         "{self.gender}": "{mister_or_miss}",
         "{self.gender2}": "{sir_or_lady}",
         "{self.numtofinish}": "{missing}",
+        "{self.buy_item.name}": "{item}",
+        "{self.buy_spell.name}": "{item}",
     }
 
     def strings(value: Any) -> Iterable[str]:
@@ -622,7 +650,13 @@ def _quests(source: Source, quests: Mapping[str, Any]) -> None:
 
 
 def _talks(
-    source: Source, fields: _Fields, root: Path, records, findings=()
+    source: Source,
+    original: Source,
+    fields: _Fields,
+    root: Path,
+    records,
+    trades: Mapping[int, Mapping[str, Any]],
+    findings=(),
 ) -> Optional[Outcome]:
     """Hold every conversation in Classic's scripts and in the definitions."""
 
@@ -660,25 +694,266 @@ def _talks(
         }
         return fields.same_object(thing._replace(fields=own), item, False)
 
-    holders = _holders(source, values)
+    holders = _holders(original, values)
     cases = []
     for name, speaker in source.speakers.items():
-        holder = holders.get(name)
-        cases.append(
-            Case(
-                speaker,
-                (holder and values.get(holder, "name")) or "Nobody",
-                holder.children if holder else tuple(_named_items(speaker)),
-                asked(speaker, title_of),
+        if name not in original.speakers:
+            continue  # Classic runs no script for this one, and _shop_words compares it.
+        found = holders.get(name, [])
+        traders = [holder for holder in found if id(holder[1]) in trades]
+        for holder, event in traders or found[:1] or [(None, None)]:
+            cases.append(
+                Case(
+                    speaker,
+                    (holder and values.get(holder, "name")) or "Nobody",
+                    holder.children if holder else tuple(_named_items(speaker)),
+                    asked(speaker, title_of),
+                    values.integer(holder, "level") if holder else 1,
+                    event,
+                    trades.get(id(event)),
+                )
             )
-        )
     checks = Checks(title_of, place_of, same_gift)
 
     def name_of(thing: Thing) -> str:
         return values.get(thing, "name") or ""
 
-    with Classic(source.root, name_of) as classic:
+    def goods_of(thing: Thing) -> tuple[str, int]:
+        return values.get(thing, "title") or "", _worth(values, thing)
+
+    with Classic(source.root, name_of, goods_of) as classic:
         return play(classic, cases, dialogues, quests, checks)
+
+
+def _worth(values: Values, thing: Thing) -> int:
+    """Return what Classic's shop_get_cost() says about one identified item."""
+
+    number = values.integer
+    if number(thing, "cursed") or number(thing, "damned"):
+        return 0
+    value, kind, level = (number(thing, name) for name in ("value", "type", "level"))
+    if kind == 85:  # A spell book goes by its spell.
+        spell = Thing(names().spells[number(thing, "sp")], (), None, ())
+        return value * (1 + number(spell, "level")) + number(spell, "value")
+    if kind == 109:  # A wand counts its charges.
+        return value * (1 + level * number(thing, "food"))
+    return value * (1 + level) if kind in (3, 5, 111) else value
+
+
+LYING = ("x", "y", "z", "layer", "sub_layer", "unpaid", "no_pick", "identified", "nrof")
+KINDS = {
+    "Merchant.Seller", "Merchant.Buyer", "Merchant.SpellSeller", "Smith.Smith",
+    "Temple.Temple", "Tavern.Bartender",
+}  # fmt: skip
+
+
+def _shop(original: Source, values: Values, shop) -> tuple[dict[str, Thing], Counter]:
+    """Return the goods of a walk-in shop, and what its floors make at random."""
+
+    goods: dict[str, Thing] = {}
+    lists: Counter[tuple] = Counter()
+    for path, boxes in shop["rooms"].items():
+        item = original.maps[path[1:]]
+        for thing in item.things:
+            x, y = (int(thing.get(axis, "0")) for axis in "xy")
+            if not any(a <= x <= c and b <= y <= d for a, b, c, d in boxes):
+                continue
+            own = values.fields(thing)
+            if own.get("unpaid") == "1":
+                goods[thing.name.lower()] = thing
+            elif own.get("type") == "68" and own.get("auto_apply") == "1":
+                made = own.get("randomitems", "none").lower()
+                level = int(own.get("exp", 0)) or int(item.header.get("difficulty", 1)) or 1
+                if made not in ("none", "empty"):
+                    marks = own.get("damned") == "1", own.get("cursed") == "1"
+                    lists[(made, level, *marks)] += 1
+    return goods, lists
+
+
+def _trades(
+    original: Source, source: Source, fields: _Fields, root: Path
+) -> dict[int, Mapping[str, Any]]:
+    """Compare all trades with what Classic's maps have, and return them by event."""
+
+    known, values = _read(trade.TABLE), fields.values
+    found = {
+        item["id"]: item["fields"]
+        for item in (_read(path) for path in root.glob("defs/trade/*.jsonc"))
+    }
+    if sorted(found) != sorted(trader.trade for trader in fields.traders):
+        raise ConversionError("a trade belongs to nobody, or to several")
+
+    def bases(speaker: str) -> set[str]:
+        result, new = set(), {b for s in source.speakers[speaker].states.values() for b in s.bases}
+        while new:
+            result |= new & services().keys()
+            new = {b for one in new if one in services() for b in services()[one].bases}
+        return result & KINDS
+
+    result = {}
+    keepers = set()
+    for trader in fields.traders:
+        found_trade = found[trader.trade]
+        where = f"{trader.trade} on {trader.place}"
+        name = values.get(trader.character, "name")
+        speaker = speaker_id(values.get(trader.event, "race") or "", name)
+        kinds = bases(speaker or "")
+        level = values.integer(trader.character, "level")
+        shops = [shop for shop in known["shops"].values() if shop["keeper"] == trader.place]
+        keepers |= {trader.place} if shops else set()
+        # Goods, by their definition: thing, what it costs, and how many there are.
+        goods: dict[str, tuple[Thing, int, Any]] = {}
+        lists: Counter[tuple] = Counter()
+        for shop in shops:
+            here, more = _shop(original, values, shop)
+            goods.update({key: (thing, _worth(values, thing), None) for key, thing in here.items()})
+            lists += more
+        entries = json.loads(values.message(trader.event) or "[]")
+        number = next(((a + 1, a + b) for name, a, b in entries if not name), None)
+        for made, times, _ in entries:
+            if made:
+                lists[made.lower(), level, False, number or True] += times
+        known_here = set()
+        if "Merchant.Seller" in kinds:
+            for thing in trader.event.children:
+                key = thing.name.lower()
+                known_here.add(key)
+                plain = tuple(field for field in thing.fields if field[0] != "value")
+                count = number or max(1, values.integer(thing, "nrof", 1))
+                stock = count if trader.event.get("stock") == "1" else None
+                goods[key] = thing._replace(fields=plain), _worth(values, thing), stock
+        offers = {offer["id"]: offer for offer in found_trade.get("offers", ())}
+        others = {key: offer for key, offer in offers.items() if "item" not in offer}
+        is_unique = len(offers) == len(found_trade.get("offers", ()))
+        if not is_unique or offers.keys() - others.keys() != set(goods):
+            raise ConversionError(f"{where}: other goods than in Classic")
+        for key, (thing, price, stock) in goods.items():
+            offer = offers[key]
+            own = tuple(field for field in thing.fields if field[0] not in LYING)
+            item = {
+                "proto": offer["item"],
+                "layer": fields.definitions[key]["layer"],
+                "sub_layer": values.integer(Thing(thing.name, (), None, ()), "sub_layer"),
+                "fields": offer.get("fields", {}),
+            }
+            has = offer.get("stock")
+            if "stock_least" in offer:
+                has = offer["stock_least"], offer["stock_most"]
+            same = fields.same_object(thing._replace(fields=own, children=()), item, False)
+            if offer["price"] != price or has != stock or not same:
+                raise ConversionError(f"{where}: {key} differs, {price} and {stock} in Classic")
+        mine: Counter[tuple] = Counter()
+        for one in found_trade.get("random_offers", ()):
+            limit = one.get("is_what_was_made", False)
+            if "stock_least" in one:
+                limit = one["stock_least"], one["stock_most"]
+            is_plain = one.get("has_no_artifacts", False)
+            mine[one["list"], one["level"], is_plain, limit] += one["times"]
+        if mine != lists:
+            raise ConversionError(f"{where}: other random goods than in Classic")
+        wanted = set()
+        if "Merchant.SpellSeller" in kinds:
+            words = (values.get(trader.event, "slaying") or "").split(",")
+            wanted = {"spell_" + word.strip().replace(" ", "_") for word in words}
+        for kind, what in (("Smith.Smith", "smith"), ("Temple.Temple", "temple")):
+            wanted |= {one["id"] for one in known["services"][what]} if kind in kinds else set()
+        if set(others) != wanted or any(
+            offer["service"].get("level", level) != level
+            for offer in others.values()
+            if "service" in offer
+        ):
+            raise ConversionError(f"{where}: other services or spells than in Classic")
+        buys = known["shopkeepers_buy"] if shops else None
+        if not shops and "Tavern.Bartender" in kinds:
+            buys = known["bartenders_buy"]
+        items = [
+            {"item": thing.name.lower(), "price": _worth(values, thing)}
+            for thing in (trader.event.children if "Merchant.Buyer" in kinds else ())
+        ]
+        if found_trade.get("buys") != buys or found_trade.get("buys_items", []) != items:
+            raise ConversionError(f"{where}: buys something else")
+        is_limited = any(stock for _, _, stock in goods.values()) or any(key[3] for key in lists)
+        delay = known["refills_every_seconds"] if is_limited else None
+        if found_trade.get("refills_every_seconds") != delay:
+            raise ConversionError(f"{where}: refills at another time")
+        result[id(trader.event)] = {**found_trade, "kinds": kinds, "known": known_here | wanted}
+    # Shops without their maps are only possible in the small worlds of the tests.
+    here = {
+        shop["keeper"]
+        for shop in known["shops"].values()
+        if shop["keeper"] and all(path[1:] in original.maps for path in shop["rooms"])
+    }
+    if keepers != here:
+        raise ConversionError(f"these keep no shop: {sorted(here - keepers)}")
+    return result
+
+
+def _taken_apart(original: Source, source: Source, dialogues, values: Values) -> None:
+    """Nothing is gone from the maps but goods, their mats and the marks of shop floors."""
+
+    known = _read(trade.TABLE)["shops"].values()
+    mats = {mat for shop in known for mat in shop["mats"]}
+    keepers = {shop["keeper"] for shop in known}
+    marks = {"type", "auto_apply", "randomitems", "cursed", "damned", "exp"}
+
+    def keeps_all(thing: Thing, kept: Thing) -> bool:
+        """Whether a keeper only learned to speak, with an event as the last thing inside."""
+
+        if kept == thing:
+            return True
+        if kept[:2] != thing[:2]:
+            return False
+        if values.integer(thing, "type") in (80, 83):
+            *others, event = kept.children or (None,)
+            has_event = event is not None and values.integer(event, "type") == EVENT_TYPE
+            has_words = kept.message in (thing.message, None)
+            return has_event and has_words and tuple(others) == thing.children
+        same = len(kept.children) == len(thing.children) and kept.message == thing.message
+        return same and all(map(keeps_all, thing.children, kept.children))
+
+    def good(place: str, thing: Thing, kept: Thing) -> bool:
+        if is_inside and values.integer(thing, "type") == SHOP_FLOOR:
+            rest = tuple(field for field in thing.fields if field[0] not in marks)
+            rest = thing._replace(fields=rest)
+            if values.integer(rest, "type") != SHOP_FLOOR:
+                return kept == rest
+            # Its definition was a shop. The other one may differ in nothing else.
+            before, after = (dict(values.fields(floor)) for floor in (rest, kept))
+            for name in marks:
+                before.pop(name, None)
+                after.pop(name, None)
+            return before == after and values.integer(kept, "type") == 71
+        return place in keepers and keeps_all(thing, kept)
+
+    for path, item in original.maps.items():
+        rest = iter(source.maps[path].things)
+        rooms = [box for shop in known for box in shop["rooms"].get(f"/{path}", ())]
+        for thing in item.things:
+            x, y = int(thing.get("x", "0")), int(thing.get("y", "0"))
+            place = f"/{path} {x},{y}"
+            is_inside = any(a <= x <= c and b <= y <= d for a, b, c, d in rooms)
+            if is_inside and values.integer(thing, "unpaid"):
+                continue
+            if thing.name == "shop_mat" and place in mats:
+                continue
+            kept = next(rest, None)
+            if kept is None or kept != thing and not good(place, thing, kept):
+                raise ConversionError(f"{place}: {thing.name} is gone, or another one")
+        if next(rest, None) is not None:
+            raise ConversionError(f"{path}: something new")
+    for name in source.speakers.keys() - original.speakers.keys():
+        path = source.speakers[name].file.removeprefix("maps/")
+        words = " ".join(
+            step["say"] for topic in dialogues[name]["topics"] if topic["id"] == "hello"
+            for step in topic["steps"] if "say" in step
+        )  # fmt: skip
+        texts = {
+            values.message(thing)
+            for top in original.maps[path].things
+            for thing in top.children
+        }
+        if f"@match ^hello$\n{words}" not in {(text or "").strip() for text in texts}:
+            raise ConversionError(f"{name}: other words than in Classic")
 
 
 def _positions(records: Mapping[str, Any]) -> None:
@@ -837,6 +1112,8 @@ def compare(
     not in the world must be on a line, or inside something, of `talk_findings`.
     """
 
+    original = source
+    source = trade.Shops(source, trade.table()).source
     maps, prototypes = source.maps, source.prototypes
     values = Values(prototypes)
     layers = _read(root / "profile/profile.jsonc")["render_layers"]
@@ -848,9 +1125,9 @@ def compare(
     _definitions(prototypes, fields, {item["id"]: item["fields"] for item in definitions})
     _treasures(source.treasures, fields, root)
     _factions(source.factions, fields, root)
-    table = _definitions_of("level_table", {LEVELS: None}, root)[LEVELS]
+    of_levels = _definitions_of("level_table", {LEVELS: None}, root)[LEVELS]
     levels = fields.rules["levels"]
-    if table != {"highest_level": len(levels), "levels": levels}:
+    if of_levels != {"highest_level": len(levels), "levels": levels}:
         raise ConversionError("the table of levels differs from the rules")
     # An exit into something solid has a portal all the same.
     listed = {tuple(finding[1:]) for finding in findings if finding[0] != INTO_SOLID}
@@ -859,7 +1136,6 @@ def compare(
     if set(records) != set(maps):
         raise ConversionError("the list of maps differs from the source")
     _positions(records)
-    talks = _talks(source, fields, root, records, talk_findings)
     world = _load(root)
     _seams(maps, values, records, world)
     count = 0
@@ -875,6 +1151,7 @@ def compare(
             expected[int(thing.get("x", "0")), int(thing.get("y", "0"))].append(thing)
         for (x, y), things in expected.items():
             place = record["plane"], record["layer"], left + x, top + y
+            fields.place = f"/{path} {x},{y}"
             found = world.tiles.pop(place, [])
             ground, elevations = values.elevations(things)
             # In order: what lies on top of what must not change.
@@ -900,5 +1177,9 @@ def compare(
                     raise ConversionError(f"{path}: exit at {x},{y} leads elsewhere")
     if world.tiles:
         raise ConversionError(f"the world has objects the maps lack: {min(world.tiles)}")
+    dialogues = _definitions_of("dialogue", source.speakers, root)
+    _taken_apart(original, source, dialogues, values)
+    trades = _trades(original, source, fields, root)
+    talks = _talks(source, original, fields, root, records, trades, talk_findings)
     _left_out(prototypes, fields, left_out)
     return Compared(count, talks)

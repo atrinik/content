@@ -1,0 +1,439 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- What merchants, smiths, taverns, temples and guards say in Classic's scripts, in the
+     form of the interface files. Kept by hand; the conversion compares every word with
+     the scripts. "trade" opens the trade window, and "for_sale" asks whether it would
+     offer this player anything. docs/WORLD_TRADE.md explains the rest. -->
+<interfaces>
+    <interface state="Merchant.Seller">
+        <dialog name="hello">
+            <message>Welcome, dear customer!</message>
+            <inherit name="::goods"/>
+        </dialog>
+        <dialog name="::goods">
+            <and><check for_sale="1"/><inherit name="::stockin"/></and>
+            <and><inherit name="::stockout"/></and>
+            <trade/>
+        </dialog>
+        <dialog name="::stock">
+            <trade/>
+        </dialog>
+        <dialog name="::stockin">
+            <message>I can offer you the following.</message>
+        </dialog>
+        <dialog name="::stockout">
+            <message>Sorry, it seems I am out of stock! Please come back later.</message>
+        </dialog>
+        <dialog name="::stockoutitem">
+            <message>Sorry, it seems I am out of stock for {self.buy_item.name}! Please come back later.</message>
+        </dialog>
+        <dialog name="::buy">
+        </dialog>
+        <dialog name="::bought">
+        </dialog>
+        <dialog name="::stockitem">
+        </dialog>
+        <dialog name="::boughtitem">
+            <inherit name="::bought"/>
+            <message>Pleasure doing business with you!</message>
+        </dialog>
+        <dialog name="::fail_weight">
+            <message>You can't carry that much weight...</message>
+        </dialog>
+        <dialog name="::fail_money">
+            <message>Sorry, you don't have enough money...</message>
+        </dialog>
+    </interface>
+    <interface state="Tavern.Bartender" inherit="Merchant.Seller">
+        <dialog name="hello">
+            <message>Welcome to my tavern, dear customer! I am {npc.name}, the bartender.</message>
+            <message>I can offer you the following provisions.</message>
+            <inherit name="::stock"/>
+        </dialog>
+        <dialog name="::boughtitem">
+            <message>Here you go!</message>
+            <inherit name="::bought"/>
+            <message>Pleasure doing business with you!</message>
+        </dialog>
+    </interface>
+    <interface state="Merchant.Buyer">
+        <dialog name="hello">
+            <message>Welcome, dear customer!</message>
+            <message>I would be interested in the following items.</message>
+            <inherit name="::goods"/>
+        </dialog>
+        <dialog name="::goods">
+            <trade/>
+        </dialog>
+        <dialog name="::sold">
+        </dialog>
+        <dialog name="::solditem">
+            <inherit name="::sold"/>
+            <message>Pleasure doing business with you!</message>
+        </dialog>
+    </interface>
+    <interface state="Merchant.SpellSeller">
+        <dialog name="hello">
+            <message>Welcome, dear customer! I'm {npc.name}.</message>
+            <message>Are you here to buy one of my spells? I can offer you the following spells.</message>
+            <inherit name="::spells"/>
+        </dialog>
+        <dialog name="::spells">
+            <trade/>
+        </dialog>
+        <dialog name="::bought_spell">
+            <message>Pleasure doing business with you!</message>
+        </dialog>
+        <dialog name="::buy_spell_known">
+            <message>... but you already know {self.buy_spell.name}.</message>
+        </dialog>
+        <dialog name="::fail_money">
+            <message>You don't have enough money...</message>
+        </dialog>
+    </interface>
+    <interface state="Smith.Smith">
+        <dialog name="hello">
+            <message>Welcome! I am {npc.name}, the smith.</message>
+            <message>I can offer you the following services.</message>
+            <inherit name="::services"/>
+        </dialog>
+        <dialog name="::services">
+            <trade/>
+        </dialog>
+        <dialog name="::purchased_service">
+            <message>Thank you for your business!</message>
+        </dialog>
+        <dialog name="::fail_money">
+            <message>Sorry, you don't have enough money...</message>
+        </dialog>
+    </interface>
+    <interface state="Temple.Temple">
+        <dialog name="::fail_money">
+            <message>You do not have enough money...</message>
+        </dialog>
+        <dialog name="::bought_remove_depletion">
+            <message>Okay, I will cast [green]remove depletion[/green] on you now.</message>
+        </dialog>
+        <dialog name="::bought_remove_curse">
+            <message>Okay, I will cast [green]remove curse[/green] on you now.</message>
+        </dialog>
+        <dialog name="::bought_remove_damnation">
+            <message>Okay, I will cast [green]remove damnation[/green] on you now.</message>
+        </dialog>
+        <dialog name="::bought_cure_disease">
+            <message>Okay, I will cast [green]cure disease[/green] on you now.</message>
+        </dialog>
+        <dialog name="::bought_cure_poison">
+            <message>Okay, I will cast [green]cure poison[/green] on you now.</message>
+        </dialog>
+        <dialog name="::bought_food">
+            <message>Your stomach is filled again.</message>
+        </dialog>
+        <dialog name="::not_needed_food">
+            <message>You don't look very hungry to me...</message>
+        </dialog>
+    </interface>
+    <interface state="Temple.TempleDalosha" inherit="Temple.Temple">
+        <dialog name="hello">
+            <message>Welcome to the church of Dalosha. I am {npc.name}, a devoted servant of Dalosha.</message>
+            <message>Beware that followers of Tylowyn are not welcome here.</message>
+            <message>I can offer you the following services.</message>
+            <inherit name="::services"/>
+        </dialog>
+        <dialog name="::services">
+            <trade/>
+            <response destination="dalosha" message="Tell me about Dalosha."/>
+            <response destination="tylowyn" message="Tell me about Tylowyn."/>
+        </dialog>
+        <dialog name="dalosha">
+            <message>I am a servant of the first Queen of the Drow and Spider Goddess, Dalosha.</message>
+        </dialog>
+        <dialog name="tylowyn">
+            <message>The high elves and their oppressive queen! Do not be swayed by her traps, she started the war with her attempt to enforce proper elven conduct in war. Tylowyn was too cowardly and weak to realize that it was our destiny to rule the world, so now she and her elves shall also perish!</message>
+        </dialog>
+    </interface>
+    <interface state="Temple.TempleDrolaxi" inherit="Temple.Temple">
+        <dialog name="hello">
+            <message>Welcome to the church of Drolaxi. I am {npc.name}, a devoted servant of Drolaxi.</message>
+            <message>Beware that followers of Shaligar are not welcome here.</message>
+            <message>I can offer you the following services.</message>
+            <inherit name="::services"/>
+        </dialog>
+        <dialog name="::services">
+            <trade/>
+            <response destination="drolaxi" message="Tell me about Drolaxi."/>
+            <response destination="shaligar" message="Tell me about Shaligar."/>
+        </dialog>
+        <dialog name="drolaxi">
+            <message>I am a servant of Queen of the Chaotic Seas and the Goddess of Water, Drolaxi.</message>
+        </dialog>
+        <dialog name="shaligar">
+            <message>Flames and terror does he seek to spread. Do not be deceived, although the flame be kin to the Lady, he is complerely mad. Avoid the scorching flames or they will consume you. We shall rule the world and all shall be seas!</message>
+        </dialog>
+    </interface>
+    <interface state="Temple.TempleElathiel" inherit="Temple.Temple">
+        <dialog name="hello">
+            <message>Welcome to the church of Elathiel. I am {npc.name}, a devoted servant of Elathiel.</message>
+            <message>Beware that followers of Rashindel are not welcome here.</message>
+            <message>I can offer you the following services.</message>
+            <inherit name="::services"/>
+        </dialog>
+        <dialog name="::services">
+            <trade/>
+            <response destination="elathiel" message="Tell me about Elathiel."/>
+            <response destination="rashindel" message="Tell me about Rashindel."/>
+        </dialog>
+        <dialog name="elathiel">
+            <message>I am a servant of the God of Light and King of the Angels, Elathiel.</message>
+        </dialog>
+        <dialog name="rashindel">
+            <message>Caution child, for you speak of the Fallen One. In the days before the worlds were created by our Lord Elathiel, the archangel Rashindel stood at his right hand. In that day, however, Rashindel sought to claim the throne of Heaven and unseat the Mighty Elathiel. The Demon King was quickly defeated and banished to Hell with the angels he managed to deceive and they were transformed into the awful demons and devils which threaten the lands to this day.</message>
+        </dialog>
+    </interface>
+    <interface state="Temple.TempleGrumthar" inherit="Temple.Temple">
+        <dialog name="hello">
+            <message>Welcome to the church of Grumthar. I am {npc.name}, a devoted servant of Grumthar.</message>
+            <message>Beware that followers of Jotarl are not welcome here.</message>
+            <message>I can offer you the following services.</message>
+            <inherit name="::services"/>
+        </dialog>
+        <dialog name="::services">
+            <trade/>
+            <response destination="grumthar" message="Tell me about Grumthar."/>
+            <response destination="jotarl" message="Tell me about Jotarl."/>
+        </dialog>
+        <dialog name="grumthar">
+            <message>I am a servant of the First Dwarven Lord and the God of Smithery, Grumthar.</message>
+        </dialog>
+        <dialog name="jotarl">
+            <message>Do not be speaking of that Giant tyrant amongst us. Him and his giants have long sought to crush the little folk. He has those goblin vermin under his wing also.</message>
+        </dialog>
+    </interface>
+    <interface state="Temple.TempleGrunhilde" inherit="Temple.Temple">
+        <dialog name="hello">
+            <message>Welcome to the church of Grunhilde. I am {npc.name}, a devoted servant of Grunhilde.</message>
+            <message>I can offer you the following services.</message>
+            <inherit name="::services"/>
+        </dialog>
+        <dialog name="::services">
+            <trade/>
+            <response destination="grunhilde" message="Tell me about Grunhilde."/>
+        </dialog>
+        <dialog name="grunhilde">
+            <message>I am a servant of the Valkyrie Queen and the Goddess of Victory, Grunhilde.</message>
+        </dialog>
+    </interface>
+    <interface state="Temple.TempleJotarl" inherit="Temple.Temple">
+        <dialog name="hello">
+            <message>Welcome to the church of Jotarl. I am {npc.name}, a devoted servant of Jotarl.</message>
+            <message>Beware that followers of Grumthar are not welcome here.</message>
+            <message>I can offer you the following services.</message>
+            <inherit name="::services"/>
+        </dialog>
+        <dialog name="::services">
+            <trade/>
+            <response destination="jotarl" message="Tell me about Jotarl."/>
+            <response destination="grumthar" message="Tell me about Grumthar."/>
+        </dialog>
+        <dialog name="jotarl">
+            <message>I am a servant of the Titan King and the God of the Giants, Jotarl.</message>
+        </dialog>
+        <dialog name="grumthar">
+            <message>Puny dwarves do not scare Jotarl with their technology and mithril weapons, we shall rule the caves! The Dwarves shall fall and we shall claim their gold for ourselves.</message>
+        </dialog>
+    </interface>
+    <interface state="Temple.TempleRashindel" inherit="Temple.Temple">
+        <dialog name="hello">
+            <message>Welcome to the church of Rashindel. I am {npc.name}, a devoted servant of Rashindel.</message>
+            <message>Beware that followers of Elathiel are not welcome here.</message>
+            <message>I can offer you the following services.</message>
+            <inherit name="::services"/>
+        </dialog>
+        <dialog name="::services">
+            <trade/>
+            <response destination="rashindel" message="Tell me about Rashindel."/>
+            <response destination="elathiel" message="Tell me about Elathiel."/>
+        </dialog>
+        <dialog name="rashindel">
+            <message>I am a servant of the Demonic King and the Overlord of Hell, Rashindel.</message>
+        </dialog>
+        <dialog name="elathiel">
+            <message>Accursed fool, do not mention that name in our presence! In the days before this world, the Tyrant sought to oppress us with the his oppressive ideals of truth and justice. After our master freed us from the simpleton lots who follow him, he was bound into the darkness which is now our glorious kingdom.</message>
+        </dialog>
+    </interface>
+    <interface state="Temple.TempleRogroth" inherit="Temple.Temple">
+        <dialog name="hello">
+            <message>Welcome to the church of Rogroth. I am {npc.name}, a devoted servant of Rogroth.</message>
+            <message>I can offer you the following services.</message>
+            <inherit name="::services"/>
+        </dialog>
+        <dialog name="::services">
+            <trade/>
+            <response destination="rogroth" message="Tell me about Rogroth."/>
+        </dialog>
+        <dialog name="rogroth">
+            <message>I am a servant of the King of the Stormy Skies and the God of Lightning, Rogroth.</message>
+        </dialog>
+    </interface>
+    <interface state="Temple.TempleShaligar" inherit="Temple.Temple">
+        <dialog name="hello">
+            <message>Welcome to the church of Shaligar. I am {npc.name}, a devoted servant of Shaligar.</message>
+            <message>Beware that followers of Drolaxi are not welcome here.</message>
+            <message>I can offer you the following services.</message>
+            <inherit name="::services"/>
+        </dialog>
+        <dialog name="::services">
+            <trade/>
+            <response destination="shaligar" message="Tell me about Shaligar."/>
+            <response destination="drolaxi" message="Tell me about Drolaxi."/>
+        </dialog>
+        <dialog name="shaligar">
+            <message>I am a servant of King of the Lava and the God of Flame, Shaligar.</message>
+        </dialog>
+        <dialog name="drolaxi">
+            <message>Ah, the weak and cowardly sister of the Flame Lord. One day, she shall no longer be able to keep our flames from consuming all things and our flames shall make all subjects to our will.</message>
+        </dialog>
+    </interface>
+    <interface state="Temple.TempleTerria" inherit="Temple.Temple">
+        <dialog name="hello">
+            <message>Welcome to the church of Terria. I am {npc.name}, a devoted servant of Terria.</message>
+            <message>Beware that followers of Zechna are not welcome here.</message>
+            <message>I can offer you the following services.</message>
+            <inherit name="::services"/>
+        </dialog>
+        <dialog name="::services">
+            <trade/>
+            <response destination="terria" message="Tell me about Terria."/>
+            <response destination="zechna" message="Tell me about Zechna."/>
+        </dialog>
+        <dialog name="terria">
+            <message>I am a servant of Mother Earth and the Goddess of Life, Terria.</message>
+        </dialog>
+        <dialog name="zechna">
+            <message>Speak not of the Dark Lord here! The King of Death with his awful necromantic minions that rise from the sleep of death are not to be trifled with, for they are dangerous. Our Lady has long sought to remove the plague of death from the lands after that foul Lich ascended.</message>
+        </dialog>
+    </interface>
+    <interface state="Temple.TempleTylowyn" inherit="Temple.Temple">
+        <dialog name="hello">
+            <message>Welcome to the church of Tylowyn. I am {npc.name}, a devoted servant of Tylowyn.</message>
+            <message>Beware that followers of Dalosha are not welcome here.</message>
+            <message>I can offer you the following services.</message>
+            <inherit name="::services"/>
+        </dialog>
+        <dialog name="::services">
+            <trade/>
+            <response destination="tylowyn" message="Tell me about Tylowyn."/>
+            <response destination="dalosha" message="Tell me about Dalosha."/>
+        </dialog>
+        <dialog name="tylowyn">
+            <message>I am a servant of the first Queen of Elven Kind and Elven Goddess of Luck, Tylowyn.</message>
+        </dialog>
+        <dialog name="dalosha">
+            <message>That rebellious heretic! In the days of the First Elven Kings, the first daughter of our gracious Tylowyn sought to overthrow the Elven Kingdoms with her lies and treachery. After she was routed from the Elven lands, she took her band of rebel dark elves and hid in the caves, but unfortunately managed to survive there. Avoid those drow if you know what is best for you.</message>
+        </dialog>
+    </interface>
+    <interface state="Temple.TempleZechna" inherit="Temple.Temple">
+        <dialog name="hello">
+            <message>Welcome to the church of Zechna. I am {npc.name}, a devoted servant of Zechna.</message>
+            <message>Beware that followers of Terria are not welcome here.</message>
+            <message>I can offer you the following services.</message>
+            <inherit name="::services"/>
+        </dialog>
+        <dialog name="::services">
+            <trade/>
+            <response destination="zechna" message="Tell me about Zechna."/>
+            <response destination="terria" message="Tell me about Terria."/>
+        </dialog>
+        <dialog name="zechna">
+            <message>I am a servant of the Lord of the Grave and King of Undeath, Zechna.</message>
+        </dialog>
+        <dialog name="terria">
+            <message>Do you honestly believe the lies of those naturists? The powers of undeath will rule the universe and the servants of Nature will fail. The Dark Lord shall not fail to dominate the land and all be consumed in glorious Death.</message>
+        </dialog>
+    </interface>
+    <interface state="Guard.Guard">
+        <dialog name="hello">
+            <and><check uses_bow="1"/><inherit name="::greeting_with_bow"/></and>
+            <and><inherit name="::greeting"/></and>
+        </dialog>
+        <dialog name="::greeting_with_bow">
+            <choice>
+                <message>Stay out of trouble and you won't get hurt.</message>
+                <message>Move along.</message>
+                <message>Keep moving.</message>
+                <message>Watch yourself. We don't want any trouble here.</message>
+                <message>Watch yourself, stranger.</message>
+                <message>I have my eye on you.</message>
+                <message>I would not cause any fuss if I were you.</message>
+                <message>We're watching you.</message>
+                <message>You seem to be new around here. Make sure you do not cross the law.</message>
+                <message>Start any trouble and you'll have to deal with me.</message>
+                <message>I'm the law around here and don't you forget it.</message>
+                <message>Cross me and you might get more than you bargained for.</message>
+                <message>Welcome. We do not tolerate law breakers here.</message>
+                <message>I'm not going to cross you, unless you give me a reason to.</message>
+                <message>It would not be wise at all for you to anger me.</message>
+                <message>You're welcome here, as long as you keep to the law.</message>
+                <message>Not now, my shift is almost over.</message>
+                <message>You should respect the law, for I am the law here.</message>
+                <message>We welcome strangers, but law breakers will not be taken kindly.</message>
+                <message>I hope you're not here to cause any sort of trouble.</message>
+                <message>If you're here to cause trouble, things might get particularly unpleasant for you.</message>
+                <message>What is it, stranger? We do not want any trouble here, so move along.</message>
+                <message>There is something suspicious about you. I'll be watching you.</message>
+                <message>You better not be up to anything unlawful.</message>
+                <message>Have you come here to cause trouble? If so, you came to the wrong place.</message>
+                <message>I haven't seen you before, so I'll make a deal with you. Stay out of trouble and I won't have a reason to hurt you.</message>
+                <message>You look like a shady character. Make one wrong move and you will wish you had never came here.</message>
+                <message>You have my ear, citizen.</message>
+                <message>Speak.</message>
+                <message>What is it, citizen?</message>
+                <message>Is there a problem?</message>
+                <message>Yes, citizen? What is it?</message>
+                <message>Disrespect the law, and you disrespect me.</message>
+                <message>I used to be an adventurer like you... but then I took a sword to the gut.</message>
+                <message>Envious of my bow, aren't you? I know, it is of quite high quality. Guards get the best stuff.</message>
+                <message>Please don't disturb me, I have to keep a lookout!</message>
+                <message>What was that over there?! ... Just a wild rabbit. Again.</message>
+                <message>Movement spotted! Oh. That's you. Hi. Can you please not do that again, I'm quite jumpy today...</message>
+            </choice>
+        </dialog>
+        <dialog name="::greeting">
+            <choice>
+                <message>Stay out of trouble and you won't get hurt.</message>
+                <message>Move along.</message>
+                <message>Keep moving.</message>
+                <message>Watch yourself. We don't want any trouble here.</message>
+                <message>Watch yourself, stranger.</message>
+                <message>I have my eye on you.</message>
+                <message>I would not cause any fuss if I were you.</message>
+                <message>We're watching you.</message>
+                <message>You seem to be new around here. Make sure you do not cross the law.</message>
+                <message>Start any trouble and you'll have to deal with me.</message>
+                <message>I'm the law around here and don't you forget it.</message>
+                <message>Cross me and you might get more than you bargained for.</message>
+                <message>Welcome. We do not tolerate law breakers here.</message>
+                <message>I'm not going to cross you, unless you give me a reason to.</message>
+                <message>It would not be wise at all for you to anger me.</message>
+                <message>You're welcome here, as long as you keep to the law.</message>
+                <message>Not now, my shift is almost over.</message>
+                <message>You should respect the law, for I am the law here.</message>
+                <message>We welcome strangers, but law breakers will not be taken kindly.</message>
+                <message>I hope you're not here to cause any sort of trouble.</message>
+                <message>If you're here to cause trouble, things might get particularly unpleasant for you.</message>
+                <message>What is it, stranger? We do not want any trouble here, so move along.</message>
+                <message>There is something suspicious about you. I'll be watching you.</message>
+                <message>You better not be up to anything unlawful.</message>
+                <message>Have you come here to cause trouble? If so, you came to the wrong place.</message>
+                <message>I haven't seen you before, so I'll make a deal with you. Stay out of trouble and I won't have a reason to hurt you.</message>
+                <message>You look like a shady character. Make one wrong move and you will wish you had never came here.</message>
+                <message>You have my ear, citizen.</message>
+                <message>Speak.</message>
+                <message>What is it, citizen?</message>
+                <message>Is there a problem?</message>
+                <message>Yes, citizen? What is it?</message>
+                <message>Disrespect the law, and you disrespect me.</message>
+                <message>I used to be an adventurer like you... but then I took a sword to the gut.</message>
+            </choice>
+        </dialog>
+    </interface>
+</interfaces>

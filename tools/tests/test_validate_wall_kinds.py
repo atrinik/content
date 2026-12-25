@@ -9,7 +9,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from tools.validate_wall_kinds import looks, main, validate
+from tools.validate_wall_kinds import _unsupported, looks, main, validate
 
 
 ARCHETYPES = """Object stone
@@ -183,18 +183,83 @@ class ValidateWallKindsTest(unittest.TestCase):
         self.assertEqual(self.codes(), ["material-without-files"])
         folder = self.root / "materials"
         (folder / "rock.png").write_bytes(b"rock")
-        facts = {"bytes": 4, "sha256": hashlib.sha256(b"rock").hexdigest()}
-        about = {"name": "rock", "map_color": "#9e9a93", "files": {"rock.png": facts}}
-        (folder / "rock.json").write_text(json.dumps(about), encoding="utf-8")
+        self.describe()
         self.assertEqual(self.codes(), [])
         self.table["materials"]["rock"]["planned"] = True
         self.assertEqual(self.codes(), ["planned-material-with-files"])
         del self.table["materials"]["rock"]["planned"]
         (folder / "rock.png").write_bytes(b"rack")
-        (folder / "other.png").write_bytes(b"")
+        (folder / "old").mkdir()
+        (folder / "old" / "other.webp").write_bytes(b"")
         self.assertEqual(self.codes(), ["changed-file", "file-of-no-material"])
         (folder / "rock.png").unlink()
         self.assertEqual(self.codes(), ["file-of-no-material", "missing-file"])
+
+    def describe(self, **changes) -> None:
+        facts = {
+            "use": "color", "scale": 1, "width": 8, "height": 8,
+            "bytes": 4, "sha256": hashlib.sha256(b"rock").hexdigest(),
+        }
+        about = {
+            "name": "rock", "map_color": "#9e9a93", "repeat": {"width": 8, "height": 8},
+            "files": {"rock.png": facts}, **changes,
+        }
+        (self.root / "materials" / "rock.json").write_text(json.dumps(about), encoding="utf-8")
+
+    def test_a_badly_described_material_is_a_finding_and_no_crash(self):
+        del self.table["materials"]["rock"]["planned"]
+        (self.root / "materials" / "rock.png").write_bytes(b"rock")
+        for text in ("{", "[]", '{"name": "rock"}'):
+            (self.root / "materials" / "rock.json").write_text(text, encoding="utf-8")
+            self.assertEqual(self.codes(), ["material-schema"])
+        for changes in ({"files": ["rock.png"]}, {"files": {"rock.png": {"use": "color"}}}, {"map_color": "grey"}):
+            self.describe(**changes)
+            self.assertEqual(self.codes(), ["material-schema"])
+        self.describe(name="stone")
+        self.assertEqual(self.codes(), ["material-of-another-name"])
+        self.describe(files={})
+        self.assertEqual(self.codes(), ["file-of-no-material", "material-without-picture"])
+
+    def test_names_of_a_piece_that_stays_a_picture_are_checked_too(self):
+        self.table["families"].append(
+            {
+                "family": "new", "pictures": ["wall_new"], "shape": "picture", "why": "Broken.",
+                "material": "rok", "dye": "gren", "sides": "rof",
+            }
+        )
+        self.draw("walls/wall_new.111")
+        self.assertEqual(self.codes(), ["unknown-dye", "unknown-material", "unknown-sides"])
+
+    def test_finds_bad_names_numbers_and_colours(self):
+        self.table["materials"]["stone"].update(cap="ston", worn="ston")
+        self.assertEqual(self.codes(), ["unknown-material"])
+        for change, code in (
+            (lambda t: t["dyes"].update({"Green": [1, 1, 1]}), "bad-name"),
+            (lambda t: t["materials"].update({"own": {"cap": "none", "planned": True}}), "bad-name"),
+            (lambda t: t["sides"]["usual"].update({"11": {"edges": []}}), "bad-sides"),
+            (lambda t: t["sides"]["usual"].update({"141": {"edges": ["south", "south"]}}), "bad-sides"),
+            (lambda t: t["sides"]["usual"].update({"141": {"without": "back"}}), "bad-sides"),
+            (lambda t: t["families"][0]["colours"].update({"00": "green"}), "bad-colour"),
+            (lambda t: t["families"][1].update(family="roof"), "family-twice"),
+            (lambda t: t["families"][2].update(eave=25), "eave-above-height"),
+            (lambda t: t["families"][1].update(why="It is grey."), "field-of-another-shape"),
+        ):
+            self.table = copy.deepcopy(TABLE)
+            change(self.table)
+            self.assertIn(code, self.codes())
+
+    def test_looks_at_every_picture_of_an_animation_without_facings(self):
+        (self.root / "arch" / "wave.anim").write_text(
+            "anim wave\nwall_stone.d.111\nwall_wave.101\nmina\n", encoding="utf-8"
+        )
+        self.draw("walls/wall_wave.101")
+        self.assertEqual(self.codes(), [])
+        self.place("arch stone\nend\narch marble\nanimation wave\nend\n")
+        self.assertEqual(self.codes(), ["not-in-table"])
+
+    def test_refuses_schema_keywords_that_would_be_ignored(self):
+        self.assertEqual(_unsupported({"type": "object", "properties": {"a": {"uniqueItems": True}}}), {"uniqueItems"})
+        self.assertEqual(_unsupported({"oneOf": [{"items": {"if": {}}}]}), {"if"})
 
     def test_the_command_fails_only_when_asked_to(self):
         self.table["families"][1]["pictures"].append("wall_ston.d")

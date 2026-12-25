@@ -40,7 +40,7 @@ def main() -> int:
         if not path.is_file() or path.stat().st_size == 0:
             raise ValueError(f"missing required license file: {path.relative_to(ROOT)}")
 
-    for root_name in ("arch", "contracts", "maps", "editor", "schemas", "tools"):
+    for root_name in ("arch", "contracts", "maps", "materials", "editor", "schemas", "tools"):
         for path in (ROOT / root_name).rglob("*"):
             if path.is_symlink():
                 raise ValueError(f"symbolic links are not allowed: {path.relative_to(ROOT)}")

@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atrinik.org/schema/content/wall-kinds-v1/material.schema.json",
+  "title": "One material and its pictures",
+  "description": "materials/<name>.json. The tool that makes the pictures also writes how it made them; those fields are not for clients.",
+  "type": "object",
+  "required": [
+    "name",
+    "map_color",
+    "repeat",
+    "files"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+    },
+    "map_color": {
+      "description": "Its colour on the map, before a dye.",
+      "type": "string",
+      "pattern": "^#[0-9a-f]{6}$"
+    },
+    "repeat": {
+      "description": "Pixels of the full-size picture after which it repeats.",
+      "type": "object",
+      "required": [
+        "width",
+        "height"
+      ],
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        }
+      }
+    },
+    "margin": {
+      "description": "Pixels that the picture goes on after that.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4096
+    },
+    "files": {
+      "description": "Its pictures by file name.",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/file"
+      }
+    }
+  },
+  "$defs": {
+    "file": {
+      "type": "object",
+      "required": [
+        "use",
+        "scale",
+        "width",
+        "height",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "use": {
+          "description": "color, or relief: red is right, green is up, blue is shine.",
+          "enum": [
+            "color",
+            "relief"
+          ]
+        },
+        "scale": {
+          "description": "1 is full size, 0.5 half of it.",
+          "type": "number",
+          "minimum": 0.125,
+          "maximum": 1
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8192
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8192
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16777216
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  }
+}

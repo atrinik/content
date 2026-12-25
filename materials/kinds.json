@@ -140,13 +140,22 @@
       ]
     },
     {
-      "family": "slate-wall",
-      "pictures": ["wall_stone8.d", "wall_stone12.d", "wall_black1.d", "wall_black1a.d", "wall_black1b.d"],
+      "family": "granite-wall",
+      "pictures": ["wall_stone8.d", "wall_stone12.d"],
       "shape": "wall", "sides": "usual", "thickness": 0.25, "height": 24, "material": "rough-blocks", "dye": "dark-slate",
       "except": [
-        {"pictures": ["wall_stone8_w", "wall_stone12_w", "wall_black1_w"], "opening": "window", "height": 50},
+        {"pictures": ["wall_stone8_w", "wall_stone12_w"], "opening": "window", "height": 50},
         {"pictures": ["wall_stone12_w1"], "opening": "grille", "height": 50},
-        {"pictures": ["wall_stone12_w2", "wall_black1win"], "opening": "open", "height": 50},
+        {"pictures": ["wall_stone12_w2"], "opening": "open", "height": 50}
+      ]
+    },
+    {
+      "family": "slate-wall",
+      "pictures": ["wall_black1.d", "wall_black1a.d", "wall_black1b.d"],
+      "shape": "wall", "sides": "usual", "thickness": 0.25, "height": 24, "material": "grey-blocks", "dye": "dark-slate",
+      "except": [
+        {"pictures": ["wall_black1_w"], "opening": "window", "height": 50},
+        {"pictures": ["wall_black1win"], "opening": "open", "height": 50},
         {"pictures": ["wall_black1_d1", "wall_black1_d2"], "shape": "picture", "why": "Broken wall. Its outline breaks off."}
       ]
     },
@@ -209,7 +218,7 @@
       "pictures": ["wall_fortified_high"],
       "shape": "wall", "sides": "swapped", "thickness": 0.25, "height": 66, "material": "grey-blocks", "top": "battlements",
       "except": [
-        {"pictures": ["wall_fortified_low", "wall_fortified_low_b"], "height": 16},
+        {"pictures": ["wall_fortified_low", "wall_fortified_low_b"], "height": 18},
         {"pictures": ["wall_fortified_high_1", "wall_fortified_high_2", "wall_fortified_high_3", "wall_fortified_high_4"], "shape": "picture", "why": "Follows a stair, step by step."},
         {"pictures": ["wall_fortified_high_a", "wall_fortified_high_b", "wall_fortified_high_c"], "shape": "picture", "why": "Only the upper end of a wall, over something lower."}
       ]
@@ -217,7 +226,7 @@
     {
       "family": "low-stone-edge",
       "pictures": ["flagwall_short_brick1"],
-      "shape": "wall", "sides": "usual", "thickness": 0.15, "height": 10, "material": "grey-blocks"
+      "shape": "wall", "sides": "usual", "thickness": 0.15, "height": 6, "material": "grey-blocks"
     },
     {
       "family": "fortress-block",
@@ -290,7 +299,10 @@
     },
     {
       "family": "lava-rock",
-      "pictures": ["fwall_lava1a.d", "fwall_lava1b.d", "fwall_lava1c.d", "fwall_lava1d.d", "fwall_lava1e.d", "fwall_lava1f.d"],
+      "pictures": [
+        "fwall_lava1a.d", "fwall_lava1b.d", "fwall_lava1c.d", "fwall_lava1d.d", "fwall_lava1e.d", "fwall_lava1f.d",
+        "fwall_fire1a.d", "fwall_fire1b.d", "fwall_fire1c.d"
+      ],
       "shape": "rock", "height": 24, "material": "lava"
     },
     {
@@ -326,7 +338,7 @@
       "shape": "roof", "sides": "flat-roof", "height": 8, "eave": 8, "material": "coping", "dye": "sandstone"
     },
     {
-      "family": "palace-carving",
+      "family": "palace-piece",
       "pictures": [
         "wall_palace_01", "wall_palace_02", "wall_palace_03", "wall_palace_04", "wall_palace_05", "wall_palace_06",
         "wall_palace_07", "wall_palace_08", "wall_palace_09", "wall_palace_10", "wall_palace_11", "wall_palace_12",
@@ -335,7 +347,7 @@
         "wall_palace_30", "wall_palace_31", "wall_palace_32", "wall_palace_33", "wall_palace_34", "wall_palace_35",
         "wall_palace_36", "wall_palace_37"
       ],
-      "shape": "picture", "why": "Carved pieces and stained glass, each with a form of its own."
+      "shape": "picture", "why": "Plain walls, corners, columns and stained glass that do not stand on the edges of tiles."
     },
     {
       "family": "big-cave-picture",

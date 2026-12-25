@@ -67,8 +67,8 @@ each player finds the things for themselves:
   leaves 7 for this player and 10 for everybody else. At 0 the pile is gone for them.
 - **It has to come back.** The mushrooms vanish when they are dropped, so somebody can lose
   what they took. If the piles stayed empty for good, the quest could no longer be done. The
-  piles must be full again when the player comes back to the place after they left it. The
-  conditions already refuse whoever has enough.
+  piles must be full again when the player enters the plane again, also after logging in.
+  The conditions already refuse whoever has enough.
 
 This is a deliberate difference from Classic, where all share the same piles until the reset.
 

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from functools import lru_cache
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Mapping, Sequence
 
 from . import ConversionError
@@ -15,7 +15,12 @@ CHANGES_FILE = Path(__file__).with_name("changes.json")
 
 @lru_cache(maxsize=1)
 def changes() -> Sequence[Mapping[str, str]]:
-    return json.loads(CHANGES_FILE.read_text(encoding="utf-8"))
+    found = json.loads(CHANGES_FILE.read_text(encoding="utf-8"))
+    for change in found:
+        path = PurePosixPath(change["file"])
+        if path.parts[0] != "maps" or path.suffix not in ("", ".xml"):
+            raise ConversionError(f"{CHANGES_FILE.name}: neither a map nor a talk: {path}")
+    return found
 
 
 def changed(text: bytes, file: str) -> bytes:

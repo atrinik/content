@@ -246,6 +246,12 @@ class WorldTriggerTests(SmallWorld):
             (clearing, IMPORTS, "activator.food = 1\n"),
             (clearing, IMPORTS, 'activator.WriteKey("a", "b")\n'),
             (clearing, IMPORTS, "activator.Hit(activator, 5)\n"),
+            (clearing, IMPORTS, 'activator.Controller().savebed_map = "/a"\n'),
+            (clearing, IMPORTS, 'if qm.quest_object: qm.state_set("seen", 1)\n'),
+            (clearing, IMPORTS, "activator.quest_container.magic = 5\n"),
+            (clearing, IMPORTS, "for one in activator.inv: one.value = 7\n"),
+            (heap, flag, '    me.CreateObject("stick")\n'),
+            (saw, stick, '                stick.CreateObject("coin")\n'),
         ):
             with self.subTest(more.strip()):
                 self.assertIn(before, SCRIPTS[script])
@@ -271,6 +277,7 @@ class WorldTriggerTests(SmallWorld):
             (clearing, None, {"do": "change_item", "fields": {}}, "only what is picked up"),
             (saw, None, {"do": "give", "item": "nothing", "count": 1}, "no such item"),
             (saw, None, {"do": "give", "item": "stick"}, "other settings"),
+            (saw, None, {"do": "give", "item": "stick", "count": 1, "fields": {}}, "not compared"),
             (heap, None, {"do": "start_part", "quest": "lost_stick", "part": "x"}, "no such quest"),
             (heap, None, {"do": "hint", "text": "", "help": "x", "seconds": 1}, "no such help"),
             (heap, {"if": [{"check": "speaker_fights"}]}, None, "nobody speaks"),

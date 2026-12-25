@@ -176,7 +176,7 @@ class Triggers:
             raise refuse(f"is in {owner.name}, not in {trigger['item']}")
         # Reaching a place cannot be prevented, so nothing else may happen there.
         if trigger["when"] == "reach":
-            does_more = any(self.values.get(owner, key) for key in ("connected", "walk_off"))
+            does_more = any(self.values.get(owner, key) for key in ("connected", "walk_off", "fly_off"))
             is_sign = self.values.get(owner, "type") == SIGN_TYPE
             if does_more or not is_sign or self.values.message(owner) is not None:
                 raise refuse("would stop what the place itself does")
@@ -244,5 +244,7 @@ def _check(name: str, item: Mapping[str, Any], source: Source, named) -> None:
             if "do" not in step or step["do"] in ONLY_IN_TALKS:
                 raise refuse(f"not a step of a trigger: {step}")
             about(step, EFFECTS, "do")
+            if step["do"] == "give" and step.keys() & {"fields", "holds"}:
+                raise refuse("an item that differs from its definition is not compared yet")
             if step["do"] == "change_item" and item["when"] != "pick_up":
                 raise refuse("only what is picked up can be changed")

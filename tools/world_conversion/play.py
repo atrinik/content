@@ -1237,18 +1237,27 @@ class Deed(NamedTuple):
 # What a script may call without a word in its trigger: sounds, the journal, statistics.
 UNSEEN = {"Sound", "JournalIntent", "JournalCommit", "JournalAbort"}
 UNSEEN |= {"MetricAdd", "MetricKeyedAdd", "MetricMarkUnique", "QuestStatus"}
-# What the comparison looks at in another way: the inventory, the quests and a safe place.
-SEEN_ELSEWHERE = {"inv", "env", "quest_container", "savebed_map", "bed_x", "bed_y"}
+# What the comparison looks at in another way.
+SEEN_ELSEWHERE = {"env", "inv", "quest_container", "nrof", "thing"}
+SEEN_ELSEWHERE |= {"savebed_map", "bed_x", "bed_y"}
 
 
-def _looks(thing: _Object, *without: str) -> dict[str, Any]:
-    """Return everything about an object that a script could change."""
+def _looks(thing: _Object) -> tuple:
+    """Return everything about an object and what is in it that a script could change."""
 
-    return {
-        key: value
+    own = {
+        key: list(value) if isinstance(value, list) else value
         for key, value in vars(thing).items()
-        if not key.startswith("_") and key not in SEEN_ELSEWHERE and key not in without
+        if not key.startswith("_") and key not in SEEN_ELSEWHERE
     }
+    return own, [(inside.nrof, _looks(inside)) for inside in thing.inv]
+
+
+def _notes(thing: _Object) -> list[tuple]:
+    """Return what a script has written on a quest and its parts, apart from their status."""
+
+    found = [(thing.name, thing.keys)] if thing.keys else []
+    return found + [note for inside in thing.inv for note in _notes(inside)]
 
 
 class _Doer(_Player):
@@ -1388,13 +1397,16 @@ def play_triggers(
             new = _Trigger(deed, definition, quest, quests, checks.title_of)
             index, prevents, mine = new.act()
             cases.discard(index)  # type: ignore[arg-type]
-            returned, theirs, state = _in_classic(classic, code, deed, old_quest, definition, checks)
+            returned, theirs, state, safe = _in_classic(
+                classic, code, deed, old_quest, definition, checks
+            )
             if definition["when"] == "reach":
                 returned = prevents  # Nothing else happens there.
             if (
                 _same(theirs, mine, checks) is None
                 or bool(returned) != prevents
                 or state != new.state()
+                or safe != new.safe_place
             ):
                 raise ConversionError(
                     f"{name}: in {deed}\nClassic: {returned} {theirs}\n         {state}\n"
@@ -1416,8 +1428,21 @@ def _in_classic(classic: Classic, code: CodeType, deed: Deed, quest, definition,
     else:
         # Not yes and not no, so that both would be a change.
         thing = _Object(nrof=10, **dict.fromkeys(checks.flags))
-    before, carried = (_looks(player), _looks(thing, "nrof")), list(player.inv)
-    pile = thing.nrof
+    carried = list(player.inv)
+
+    def looks() -> list:
+        # The number of a used item is in the inventory, which is compared as well.
+        quests = player.quest_container
+        return [
+            _looks(player)[0],
+            _looks(thing),
+            None if "item" in definition else thing.nrof,
+            [(id(one), _looks(one)) for one in carried if one in player.inv or one is thing],
+            quests.magic,
+            _notes(quests),
+        ]
+
+    before = looks()
     classic._events, classic._meeting = events, None
     exec(code, {"__name__": "trigger", "activator": player, "pl": player, "me": thing})
     returned = None
@@ -1436,15 +1461,17 @@ def _in_classic(classic: Classic, code: CodeType, deed: Deed, quest, definition,
         if fields:
             result.append(("change_item", fields))
         vars(thing).update(dict.fromkeys(checks.flags))
-    # The number of a used item is in the inventory, which is compared as well.
-    others = [] if "item" in definition else [(pile, thing.nrof)]
-    others += zip(before, (_looks(player), _looks(thing, "nrof")))
+    gone = [id(one) for one in carried if one not in player.inv and one is not thing]
+    before[3] = [one for one in before[3] if one[0] not in gone]
+    others = list(zip(before, looks()))
     for made in player.inv:
         if not any(made is one for one in carried):
-            fresh = classic._create(made.archname)
-            others.append((_looks(fresh, "nrof", "thing"), _looks(made, "nrof", "thing")))
+            others.append((_looks(classic._create(made.archname)), _looks(made)))
     result += [("changes something else", old, new) for old, new in others if old != new]
-    return returned, result, Meeting.state(SimpleNamespace(_player=player))  # type: ignore[arg-type]
+    where = (player.savebed_map, player.bed_x, player.bed_y)
+    safe = checks.place_of(*where) if player.savebed_map else None
+    state = Meeting.state(SimpleNamespace(_player=player))  # type: ignore[arg-type]
+    return returned, result, state, safe
 
 
 def _purchases(classic: Classic, case: Case, situation: Situation, new: Converted) -> int:

@@ -5,10 +5,10 @@ the collection tools that turn those sources into server runtime input.
 See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the ownership boundaries
 and source-to-runtime validation flow.
 
-The content has heterogeneous licensing. `arch/COPYING`, `maps/COPYING`, and
-the nearest `LICENSE` file for an asset are authoritative; the repository does
-not apply one blanket license to every file. Releases preserve those notices
-and include a machine-readable digest manifest.
+The content has heterogeneous licensing. `arch/COPYING`, `maps/COPYING`,
+`materials/COPYING`, and the nearest `LICENSE` file for an asset are
+authoritative; the repository does not apply one blanket license to every file.
+Releases preserve those notices and include a machine-readable digest manifest.
 
 The clean-room replacement boundary is recorded under
 [`provenance/m1`](provenance/m1/README.md). It inventories every Python behavior

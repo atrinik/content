@@ -34,7 +34,9 @@ TABLE = Path("materials/kinds.json")
 SCHEMA = Path("schemas/wall-kinds-v1/kinds.schema.json")
 MATERIAL_SCHEMA = Path("schemas/wall-kinds-v1/material.schema.json")
 # Files beside the table that belong to all materials.
-SHARED_FILES = ("COPYING", "credits.md", "materials.provenance.json")
+CREDITS = "credits.md"
+RECORD = "materials.provenance.json"
+SHARED_FILES = ("COPYING", CREDITS, RECORD)
 # Folders below arch/ with walls, rocks and roofs. The table has to name every
 # picture in them that a map uses, also those that stay pictures.
 FOLDERS = (
@@ -306,11 +308,37 @@ def _check_files(
             sizes = tuple((described["repeat"][side] + margin) * facts["scale"] for side in ("width", "height"))
             if not _png_size(data) == (facts["width"], facts["height"]) == sizes:
                 report.add("size-of-picture", material=name, file=file)
+    if ready:
+        _check_record(folder, expected - {TABLE.name, "COPYING", RECORD}, report)
     for path in sorted(folder.rglob("*")):
         file = path.relative_to(folder).as_posix()
         if not path.is_dir() and file not in expected:
             report.add("file-of-no-material", file=file)
     return ready
+
+
+def _check_record(folder: Path, files: set[str], report: Report) -> None:
+    """Check that the record of how the pictures were made has the hashes of the files."""
+
+    for file in SHARED_FILES:
+        if not (folder / file).is_file():
+            report.add("missing-file", file=file)
+    if not (folder / RECORD).is_file():
+        return
+    try:
+        recorded = load_json(folder / RECORD)
+        outputs = recorded.get("outputs") if isinstance(recorded, dict) else None
+    except ContractError as error:
+        report.add("bad-record", message=str(error))
+        return
+    if not isinstance(outputs, dict):
+        report.add("bad-record", message="outputs is not an object")
+        return
+    for file in sorted(files | set(outputs)):
+        path = folder / file
+        found = hashlib.sha256(path.read_bytes()).hexdigest() if file in files and path.is_file() else None
+        if found is None or outputs.get(file) != found:
+            report.add("record-of-another-file", file=file)
 
 
 def _png_size(data: bytes) -> tuple[int, int]:

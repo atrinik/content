@@ -1,0 +1,194 @@
+{
+  "name": "marble",
+  "kind": "smooth",
+  "map_color": "#b6b3ab",
+  "repeat": {
+    "width": 384,
+    "height": 200
+  },
+  "margin": 0,
+  "bytes": 319268,
+  "files": {
+    "marble.png": {
+      "use": "color",
+      "scale": 1.0,
+      "width": 384,
+      "height": 200,
+      "bytes": 148235,
+      "sha256": "9e7dc5d62d274946bfdbcfc9f18b50c324e456beb697c3721326ee40b63db609"
+    },
+    "marble-relief.png": {
+      "use": "relief",
+      "scale": 1.0,
+      "width": 384,
+      "height": 200,
+      "bytes": 104305,
+      "sha256": "b591a78423b4ef390a3a0d7444a73ab631c776f13bb345cdcdc147040b4d32c4"
+    },
+    "marble-half.png": {
+      "use": "color",
+      "scale": 0.5,
+      "width": 192,
+      "height": 100,
+      "bytes": 37239,
+      "sha256": "82173c4bc219675778ab26464b2c1cb28ab174bfdf798990e6dfedd8d7c7661c"
+    },
+    "marble-half-relief.png": {
+      "use": "relief",
+      "scale": 0.5,
+      "width": 192,
+      "height": 100,
+      "bytes": 29489,
+      "sha256": "28dc1996f3446e49b18c6818dccd417ea4b6c69dd80c7e23f391f7864101f4ba"
+    }
+  },
+  "sources": {
+    "photo": {
+      "title": "3D Castle / Dungeon Tileset Extended",
+      "authors": [
+        "rubberduck"
+      ],
+      "address": "https://opengameart.org/content/3d-castle-dungeon-tileset-extended",
+      "license": "CC0-1.0",
+      "files": {
+        "dungeon-tileset-extended.zip/ground-4.jpg": {
+          "use": [
+            "color"
+          ],
+          "bytes": 54314,
+          "sha256": "c0758900f5ed63688caa8eec92547c25784c2969abda21b37b237cc4211e9815"
+        },
+        "dungeon-tileset-extended.zip/ground-4_norm.jpg": {
+          "use": [
+            "normal"
+          ],
+          "bytes": 55718,
+          "sha256": "fc96432373b1b2a35c7a7df8a604ccb70d538d8a38fce771d7c55c00a2e9e765"
+        }
+      }
+    }
+  },
+  "measured": {
+    "color_side": 0.9,
+    "color_top": 1.02,
+    "normal_side": 1.23,
+    "normal_top": 1.46,
+    "painted light": 0.0,
+    "relief": 0.14,
+    "brightness": 179.1,
+    "darkest": 0.799,
+    "lightest": 202.0,
+    "seam_side": 0.33,
+    "seam_top": 0.42,
+    "stripe": 0.087,
+    "clear": false
+  },
+  "warnings": [],
+  "recipe": {
+    "file": "marble.toml",
+    "sha256": "7f0e39dfaad3f01d1ad32ae0dd5ca135e6721847d2bd93315adcf53ac64dbd10",
+    "resolved": {
+      "light": {
+        "even": 0.6,
+        "wide": 0.2
+      },
+      "name": "marble",
+      "kind": "smooth",
+      "seed": 31,
+      "sources": {
+        "photo": {
+          "title": "3D Castle / Dungeon Tileset Extended",
+          "authors": [
+            "rubberduck"
+          ],
+          "address": "https://opengameart.org/content/3d-castle-dungeon-tileset-extended",
+          "license": "CC0-1.0",
+          "color": {
+            "file": "dungeon-tileset-extended.zip/ground-4.jpg",
+            "sha256": "c0758900f5ed63688caa8eec92547c25784c2969abda21b37b237cc4211e9815"
+          },
+          "normal": {
+            "file": "dungeon-tileset-extended.zip/ground-4_norm.jpg",
+            "sha256": "fc96432373b1b2a35c7a7df8a604ccb70d538d8a38fce771d7c55c00a2e9e765",
+            "green": "up"
+          }
+        }
+      },
+      "size": {
+        "width": 384,
+        "height": 200,
+        "margin": 0
+      },
+      "build": {
+        "way": "laid",
+        "pitch": 50.0,
+        "length": 62.0,
+        "apart": 12.0,
+        "under": 0,
+        "edge": 1.6,
+        "joint": 0.7,
+        "vary": 0.035,
+        "hue": 0.012,
+        "ground": 0.72,
+        "skin": 0.8,
+        "lean": 0,
+        "uneven": 0,
+        "high": 330.0,
+        "dark": 0.25,
+        "turn": false
+      },
+      "look": {
+        "color": [
+          222.0,
+          218.0,
+          208.0
+        ],
+        "bright": 204.0,
+        "contrast": 1.5,
+        "chroma": 0.7,
+        "darkest": 0.42,
+        "sharpen": 0.35,
+        "lift": false,
+        "tone": 0.88,
+        "dye": [
+          1,
+          1,
+          1
+        ]
+      },
+      "relief": {
+        "tilt": 0.14,
+        "shine": 0.6,
+        "smooth": 0.6,
+        "smooth_px": 0.9
+      }
+    }
+  },
+  "tools": {
+    "sprite-material": {
+      "version": "1",
+      "files": {
+        "sprite_render/__init__.py": "bbdd895647466d70bf3d7d630c81600a84d2e35c79da95c5c1d7a7521fcef6de",
+        "sprite_render/assemble.py": "b6debccbb3f65e8f49885cd8bb173ce1802a926ad4498db2823a0ce4332ea549",
+        "sprite_render/finish.py": "16063dbb41a8dccc3d119646a961113072923de9c469253669eb8471e22f856a",
+        "sprite_render/material.py": "9296b70a3dbbf52b56be07067829e7dbcd208626c97146a60cce66892b7f852c",
+        "sprite_render/material_make.py": "403b1f176bbe42fd21d619f7cf480f5f9b18e6dcff24a97c3cd94309797d3dbe",
+        "sprite_render/material_tools.py": "3b9250ae2a56bfffb346363a8eaf1b5a679db5aa93f5e046b8f5dfe40eddf7d8",
+        "sprite_render/material_ways.py": "a8934855167e62b50d661df159749facbf3df5b57e08b3e84ba0a54947feb4b9",
+        "sprite_render/png.py": "0c5d15c0a801fd6a7578bf2894b09c34b939b138885b3496b0cbcbdd3d00238b",
+        "sprite_render/recipe.py": "e9a64d9d50d48e80499f02ea0a6656e399bba53a0bf3ed2326aee9bcf080023c",
+        "sprite_render/run.py": "c66b48034827bd55870aa83e83f15d9b0bfbd31eac1ecd793a0a849d96f09a0a",
+        "sprite_render/scene.py": "9873795949bc97b547546179bf955c9a80c46cc1362283e66127463f8d6d4a8a",
+        "sprite_render/scene_assemble.py": "57cd36bf1556ea2b64f437b000808c899bb39bbbcc6f767407777054dc110746",
+        "presets/atrinik.toml": "464019067911c682f8164befbade81f66f0a32eb8a0b012eef5c304de8867961",
+        "presets/lpc.toml": "2e4ba1b9a315c029c566dfaeea93ac0cbcedbbb6b6ca72263a4b9ebfa7b65670"
+      }
+    },
+    "blender": {
+      "version": "5.2.6",
+      "build_hash": "7ff2de0bb2c1",
+      "archive_sha256": "cb46b4a3f2cb033e4a1813d024ca5b184bd8738194e5aca8e6d313cd8a4cde4e",
+      "used for": "its Python, numpy and OpenImageIO"
+    }
+  }
+}

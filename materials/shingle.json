@@ -1,0 +1,248 @@
+{
+  "name": "shingle",
+  "kind": "roof",
+  "map_color": "#806950",
+  "repeat": {
+    "width": 192,
+    "height": 224
+  },
+  "margin": 0,
+  "bytes": 250199,
+  "files": {
+    "shingle.png": {
+      "use": "color",
+      "scale": 1.0,
+      "width": 192,
+      "height": 224,
+      "bytes": 88206,
+      "sha256": "f4bc3cc4cdb5813864e36d05f967a7a588ffd9817da27b10fc960884792939f9"
+    },
+    "shingle-relief.png": {
+      "use": "relief",
+      "scale": 1.0,
+      "width": 192,
+      "height": 224,
+      "bytes": 111603,
+      "sha256": "b01599a2547622f56c1dacbfbe1f78cf921f17ff7bbc9ea8568bfaf92398c03f"
+    },
+    "shingle-half.png": {
+      "use": "color",
+      "scale": 0.5,
+      "width": 96,
+      "height": 112,
+      "bytes": 22348,
+      "sha256": "0b9082e118266b8ca0be4d231caf7bf782c525644d69da3a201f5be60a2af1d9"
+    },
+    "shingle-half-relief.png": {
+      "use": "relief",
+      "scale": 0.5,
+      "width": 96,
+      "height": 112,
+      "bytes": 28042,
+      "sha256": "3cc364665295332c924cdd3638f5f39f85d0f70baa8b79d50b5b70c6e29c0922"
+    }
+  },
+  "sources": {
+    "photo": {
+      "title": "Roof slates 02 (roof_slates_02)",
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "address": "https://polyhaven.com/a/roof_slates_02",
+      "license": "CC0-1.0",
+      "files": {
+        "roof_slates_02/roof_slates_02_diff_1k.jpg": {
+          "use": [
+            "color"
+          ],
+          "bytes": 515626,
+          "sha256": "de3d2729ab385c5f7dd7106d3b435c737f6d2c3ea8883cea37de53cec2a34867"
+        },
+        "roof_slates_02/roof_slates_02_nor_gl_1k.jpg": {
+          "use": [
+            "normal"
+          ],
+          "bytes": 763206,
+          "sha256": "32be0c0ba1565856156a315dc98a773d72f1a03415930657b8a8ad62bf60c1bf"
+        },
+        "roof_slates_02/roof_slates_02_disp_1k.jpg": {
+          "use": [
+            "height"
+          ],
+          "bytes": 180954,
+          "sha256": "7a75aab66664bc54dc16506cad0fb135216a3139d700637decca01426d6a203e"
+        },
+        "roof_slates_02/roof_slates_02_rough_1k.jpg": {
+          "use": [
+            "rough"
+          ],
+          "bytes": 307076,
+          "sha256": "737f95fdbb09e49670cbce09a78fe75c18bbaed597524db832f0227df0dce2cd"
+        }
+      }
+    }
+  },
+  "measured": {
+    "color_side": 0.7,
+    "color_top": 0.78,
+    "normal_side": 0.75,
+    "normal_top": 0.95,
+    "painted light": 0.232,
+    "relief": 0.32,
+    "brightness": 108.9,
+    "darkest": 0.671,
+    "lightest": 158.0,
+    "seam_side": 0.45,
+    "seam_top": 0.66,
+    "stripe": 0.138,
+    "clear": false
+  },
+  "warnings": [],
+  "recipe": {
+    "file": "shingle.toml",
+    "sha256": "e0e2e294c0bf9c0eb60adb8052b2f005ddefc6c6d35c1225613c7f1ace2ebc54",
+    "resolved": {
+      "light": {
+        "even": 0.9,
+        "wide": 0.1
+      },
+      "name": "shingle",
+      "kind": "roof",
+      "seed": 4,
+      "sources": {
+        "photo": {
+          "title": "Roof slates 02 (roof_slates_02)",
+          "authors": [
+            "Rob Tuytel"
+          ],
+          "address": "https://polyhaven.com/a/roof_slates_02",
+          "license": "CC0-1.0",
+          "color": {
+            "file": "roof_slates_02/roof_slates_02_diff_1k.jpg",
+            "sha256": "de3d2729ab385c5f7dd7106d3b435c737f6d2c3ea8883cea37de53cec2a34867"
+          },
+          "normal": {
+            "file": "roof_slates_02/roof_slates_02_nor_gl_1k.jpg",
+            "sha256": "32be0c0ba1565856156a315dc98a773d72f1a03415930657b8a8ad62bf60c1bf",
+            "green": "up"
+          },
+          "height": {
+            "file": "roof_slates_02/roof_slates_02_disp_1k.jpg",
+            "sha256": "7a75aab66664bc54dc16506cad0fb135216a3139d700637decca01426d6a203e"
+          },
+          "rough": {
+            "file": "roof_slates_02/roof_slates_02_rough_1k.jpg",
+            "sha256": "737f95fdbb09e49670cbce09a78fe75c18bbaed597524db832f0227df0dce2cd"
+          }
+        }
+      },
+      "size": {
+        "width": 192,
+        "height": 224,
+        "margin": 0
+      },
+      "build": {
+        "way": "plates",
+        "edges": [
+          0,
+          45,
+          83,
+          123,
+          166,
+          209,
+          252,
+          293,
+          334,
+          376,
+          414,
+          451,
+          490,
+          528,
+          568,
+          607,
+          645,
+          684,
+          723,
+          761,
+          799,
+          838,
+          876,
+          916,
+          953,
+          991
+        ],
+        "order": [
+          1,
+          2,
+          5,
+          7,
+          8,
+          9,
+          10,
+          13,
+          17,
+          18,
+          19,
+          20
+        ],
+        "course": 39.4,
+        "stretch": 1.1,
+        "joint": 0.7,
+        "shade": 0.45,
+        "hue": 0.012
+      },
+      "look": {
+        "color": [
+          128.0,
+          105.0,
+          80.0
+        ],
+        "bright": 110.0,
+        "contrast": 0.95,
+        "chroma": 0.65,
+        "darkest": 0.42,
+        "sharpen": 0.2,
+        "lift": true,
+        "tone": 1,
+        "dye": [
+          1,
+          1,
+          1
+        ]
+      },
+      "relief": {
+        "tilt": 0.32,
+        "shine": 0.08,
+        "smooth": 0.6,
+        "smooth_px": 0.9
+      }
+    }
+  },
+  "tools": {
+    "sprite-material": {
+      "version": "1",
+      "files": {
+        "sprite_render/__init__.py": "bbdd895647466d70bf3d7d630c81600a84d2e35c79da95c5c1d7a7521fcef6de",
+        "sprite_render/assemble.py": "b6debccbb3f65e8f49885cd8bb173ce1802a926ad4498db2823a0ce4332ea549",
+        "sprite_render/finish.py": "16063dbb41a8dccc3d119646a961113072923de9c469253669eb8471e22f856a",
+        "sprite_render/material.py": "9296b70a3dbbf52b56be07067829e7dbcd208626c97146a60cce66892b7f852c",
+        "sprite_render/material_make.py": "403b1f176bbe42fd21d619f7cf480f5f9b18e6dcff24a97c3cd94309797d3dbe",
+        "sprite_render/material_tools.py": "3b9250ae2a56bfffb346363a8eaf1b5a679db5aa93f5e046b8f5dfe40eddf7d8",
+        "sprite_render/material_ways.py": "a8934855167e62b50d661df159749facbf3df5b57e08b3e84ba0a54947feb4b9",
+        "sprite_render/png.py": "0c5d15c0a801fd6a7578bf2894b09c34b939b138885b3496b0cbcbdd3d00238b",
+        "sprite_render/recipe.py": "e9a64d9d50d48e80499f02ea0a6656e399bba53a0bf3ed2326aee9bcf080023c",
+        "sprite_render/run.py": "c66b48034827bd55870aa83e83f15d9b0bfbd31eac1ecd793a0a849d96f09a0a",
+        "sprite_render/scene.py": "9873795949bc97b547546179bf955c9a80c46cc1362283e66127463f8d6d4a8a",
+        "sprite_render/scene_assemble.py": "57cd36bf1556ea2b64f437b000808c899bb39bbbcc6f767407777054dc110746",
+        "presets/atrinik.toml": "464019067911c682f8164befbade81f66f0a32eb8a0b012eef5c304de8867961",
+        "presets/lpc.toml": "2e4ba1b9a315c029c566dfaeea93ac0cbcedbbb6b6ca72263a4b9ebfa7b65670"
+      }
+    },
+    "blender": {
+      "version": "5.2.6",
+      "build_hash": "7ff2de0bb2c1",
+      "archive_sha256": "cb46b4a3f2cb033e4a1813d024ca5b184bd8738194e5aca8e6d313cd8a4cde4e",
+      "used for": "its Python, numpy and OpenImageIO"
+    }
+  }
+}

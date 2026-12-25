@@ -1,0 +1,184 @@
+{
+  "name": "rough-blocks",
+  "kind": "wall",
+  "map_color": "#81847d",
+  "repeat": {
+    "width": 384,
+    "height": 200
+  },
+  "margin": 0,
+  "bytes": 324500,
+  "files": {
+    "rough-blocks.png": {
+      "use": "color",
+      "scale": 1.0,
+      "width": 384,
+      "height": 200,
+      "bytes": 106474,
+      "sha256": "7adb7758cb3d9b52793e0b2d1645de12d81b78c044c2d84a9cc9ad290041bddf"
+    },
+    "rough-blocks-relief.png": {
+      "use": "relief",
+      "scale": 1.0,
+      "width": 384,
+      "height": 200,
+      "bytes": 145946,
+      "sha256": "803792c5319b871e10db33f71fc96805fd65ed3fa0923382e6b4a65a351d2abe"
+    },
+    "rough-blocks-half.png": {
+      "use": "color",
+      "scale": 0.5,
+      "width": 192,
+      "height": 100,
+      "bytes": 29872,
+      "sha256": "90bd2727f552c8bc6c0dd28e706a3ff513c943209e1acd65738d3050724dfd7b"
+    },
+    "rough-blocks-half-relief.png": {
+      "use": "relief",
+      "scale": 0.5,
+      "width": 192,
+      "height": 100,
+      "bytes": 42208,
+      "sha256": "dea07b992dd56e7e629c11b90ea3a79d2c859467b83d71990486403981a76184"
+    }
+  },
+  "sources": {
+    "photo": {
+      "title": "3TD Fantasy Ruins Pack",
+      "authors": [
+        "Ron Kapaun/3TD Studios"
+      ],
+      "address": "https://opengameart.org/node/30813",
+      "license": "CC0-1.0",
+      "files": {
+        "Fantasy Ruins Pack.zip/FantasyRuins_Ready/game/art/shapes/Ruins/FoundationRuin_01/3td_BrickOldRound_01.jpg": {
+          "use": [
+            "color"
+          ],
+          "bytes": 388429,
+          "sha256": "69a9a087323fea4020712cfab9c818bcf01962b7e2d2476c9c557070873a280b"
+        },
+        "Fantasy Ruins Pack.zip/FantasyRuins_Ready/game/art/shapes/Ruins/FoundationRuin_01/3td_BrickOldRound_01_NRM.png": {
+          "use": [
+            "normal"
+          ],
+          "bytes": 640536,
+          "sha256": "570a5b26d7c30b0f951ffe8a9be378dc6913cce5d57cbc3f6d928b5e2a41536b"
+        }
+      }
+    }
+  },
+  "measured": {
+    "color_side": 0.65,
+    "color_top": 0.78,
+    "normal_side": 0.75,
+    "normal_top": 0.93,
+    "painted light": 0.186,
+    "stretched": [
+      1.0,
+      1.0
+    ],
+    "relief": 0.36,
+    "brightness": 130.9,
+    "darkest": 0.678,
+    "lightest": 154.0,
+    "seam_side": 0.68,
+    "seam_top": 0.72,
+    "stripe": 0.156,
+    "clear": false
+  },
+  "warnings": [],
+  "recipe": {
+    "file": "rough-blocks.toml",
+    "sha256": "8be51ab46178a2a0927e1f85599ff1d4345794c6aa55584a34969c985785e4e6",
+    "resolved": {
+      "light": {
+        "even": 0.8,
+        "wide": 0.12
+      },
+      "name": "rough-blocks",
+      "kind": "wall",
+      "seed": 1232,
+      "sources": {
+        "photo": {
+          "title": "3TD Fantasy Ruins Pack",
+          "authors": [
+            "Ron Kapaun/3TD Studios"
+          ],
+          "address": "https://opengameart.org/node/30813",
+          "license": "CC0-1.0",
+          "color": {
+            "file": "Fantasy Ruins Pack.zip/FantasyRuins_Ready/game/art/shapes/Ruins/FoundationRuin_01/3td_BrickOldRound_01.jpg",
+            "sha256": "69a9a087323fea4020712cfab9c818bcf01962b7e2d2476c9c557070873a280b"
+          },
+          "normal": {
+            "file": "Fantasy Ruins Pack.zip/FantasyRuins_Ready/game/art/shapes/Ruins/FoundationRuin_01/3td_BrickOldRound_01_NRM.png",
+            "sha256": "570a5b26d7c30b0f951ffe8a9be378dc6913cce5d57cbc3f6d928b5e2a41536b",
+            "green": "down"
+          }
+        }
+      },
+      "size": {
+        "width": 384,
+        "height": 200,
+        "margin": 0
+      },
+      "build": {
+        "way": "courses",
+        "high": 150.0
+      },
+      "look": {
+        "color": [
+          150.0,
+          154.0,
+          146.0
+        ],
+        "bright": 150.0,
+        "contrast": 0.7,
+        "chroma": 0.6,
+        "darkest": 0.42,
+        "sharpen": 0.35,
+        "lift": false,
+        "tone": 0.88,
+        "dye": [
+          1,
+          1,
+          1
+        ]
+      },
+      "relief": {
+        "tilt": 0.36,
+        "shine": 0.12,
+        "smooth": 0.6,
+        "smooth_px": 0.9
+      }
+    }
+  },
+  "tools": {
+    "sprite-material": {
+      "version": "1",
+      "files": {
+        "sprite_render/__init__.py": "bbdd895647466d70bf3d7d630c81600a84d2e35c79da95c5c1d7a7521fcef6de",
+        "sprite_render/assemble.py": "b6debccbb3f65e8f49885cd8bb173ce1802a926ad4498db2823a0ce4332ea549",
+        "sprite_render/finish.py": "16063dbb41a8dccc3d119646a961113072923de9c469253669eb8471e22f856a",
+        "sprite_render/material.py": "9296b70a3dbbf52b56be07067829e7dbcd208626c97146a60cce66892b7f852c",
+        "sprite_render/material_make.py": "403b1f176bbe42fd21d619f7cf480f5f9b18e6dcff24a97c3cd94309797d3dbe",
+        "sprite_render/material_tools.py": "3b9250ae2a56bfffb346363a8eaf1b5a679db5aa93f5e046b8f5dfe40eddf7d8",
+        "sprite_render/material_ways.py": "a8934855167e62b50d661df159749facbf3df5b57e08b3e84ba0a54947feb4b9",
+        "sprite_render/png.py": "0c5d15c0a801fd6a7578bf2894b09c34b939b138885b3496b0cbcbdd3d00238b",
+        "sprite_render/recipe.py": "e9a64d9d50d48e80499f02ea0a6656e399bba53a0bf3ed2326aee9bcf080023c",
+        "sprite_render/run.py": "c66b48034827bd55870aa83e83f15d9b0bfbd31eac1ecd793a0a849d96f09a0a",
+        "sprite_render/scene.py": "9873795949bc97b547546179bf955c9a80c46cc1362283e66127463f8d6d4a8a",
+        "sprite_render/scene_assemble.py": "57cd36bf1556ea2b64f437b000808c899bb39bbbcc6f767407777054dc110746",
+        "presets/atrinik.toml": "464019067911c682f8164befbade81f66f0a32eb8a0b012eef5c304de8867961",
+        "presets/lpc.toml": "2e4ba1b9a315c029c566dfaeea93ac0cbcedbbb6b6ca72263a4b9ebfa7b65670"
+      }
+    },
+    "blender": {
+      "version": "5.2.6",
+      "build_hash": "7ff2de0bb2c1",
+      "archive_sha256": "cb46b4a3f2cb033e4a1813d024ca5b184bd8738194e5aca8e6d313cd8a4cde4e",
+      "used for": "its Python, numpy and OpenImageIO"
+    }
+  }
+}

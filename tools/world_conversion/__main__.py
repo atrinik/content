@@ -24,6 +24,7 @@ from .world import Builder, World, write
 
 REPORT = "report.json"
 REPORT_FORMATS = (  # The current one first.
+    "atrinik.world-conversion/7",
     "atrinik.world-conversion/6",
     "atrinik.world-conversion/5",
     "atrinik.world-conversion/4",
@@ -82,6 +83,10 @@ def _summary(world: World, compared: Optional[Outcome]) -> str:
         f"{name} ({bag.get('only_for', 'any group')})": bag["weight_percent"]
         for name, bag in items.bags.items()
     }
+    shown = [*world.looks["definitions"].values(), *world.looks["others"]]
+    looks = Counter("something" if item["look"] else item["why"] for item in shown)
+    magic = Counter(item["magic"] for item in shown)
+    special = {look: len(found) for look, found in world.looks["only_special"].items()}
     return "\n".join(
         [
             "## World conversion",
@@ -91,6 +96,9 @@ def _summary(world: World, compared: Optional[Outcome]) -> str:
             *rows_of("Items by group", groups),
             *rows_of("Can be picked up, but in no group", without_group),
             *rows_of("Bags: percent that the contents still weigh", bags),
+            *rows_of("What others see of worn items", dict(looks.most_common())),
+            *rows_of("Magic that others see on them", dict(magic.most_common())),
+            *rows_of("Looks that only special items have", special),
             *rows_of("To check by hand", dict(findings.most_common())),
             *rows_of("Talks and quests: what is left", dict(sorted(talks.items()))),
             *rows_of("Shops and services: to check by hand", dict(sorted(trade.items()))),
@@ -128,6 +136,7 @@ def convert(
         "scripts": [script._asdict() for script in world.scripts],
         "trade_left_out": table().left_out,
         "items": world.items._asdict(),
+        "looks": world.looks,
         "rules_left_out": rules().left_out,
     }
     _write(output, report)  # It helps to have it if the comparison fails.

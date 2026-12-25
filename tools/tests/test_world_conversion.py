@@ -4,9 +4,11 @@ import tempfile
 import unittest
 from unittest import mock
 
+from tools.validate_looks import FORCE, WORN
 from tools.world_conversion import ConversionError
 from tools.world_conversion.__main__ import convert
 from tools.world_conversion.compare import compare
+from tools.world_conversion.looks import by_hand, magic
 from tools.world_conversion.names import document, names
 from tools.world_conversion.rules import COLORS, rules
 from tools.world_conversion.source import load
@@ -129,6 +131,18 @@ type 2
 end
 """
 
+LOOKS = {
+    "version": 1,
+    "colours": {"dyes": {"woad": "#3560b4"}, "metals": {"steel": "#8996ac", "gold": "#d19a35"}},
+    "bodies": {},
+    "items": {
+        "sword": [["sword", "steel", "gold"]],
+        "sword_red": [["sword", "gold", "gold"]],
+        "mail": [["shirt", "steel", "woad"], ["pauldrons", "steel"]],
+        "ring": [],
+    },
+}
+
 TREASURES = """# Comment
 treasure Tried
   arch gem
@@ -212,6 +226,10 @@ class WorldConversionTests(unittest.TestCase):
         self.add("arch/all.arc", ARCHETYPES)
         self.add("arch/all.art", ARTIFACTS)
         self.add("arch/materials", MATERIALS)
+        self.add("figures/looks.json", json.dumps(LOOKS))
+        nothing = mock.patch.dict(by_hand(), {"only_special": []})
+        nothing.start()
+        self.addCleanup(nothing.stop)
 
     def add(self, path, text):
         target = self.root / path
@@ -475,6 +493,124 @@ class WorldConversionTests(unittest.TestCase):
             with self.assertRaises(ConversionError):
                 self.compare(output, world)
             path.write_text(good, encoding="utf-8")
+
+    def test_worn_items_have_looks(self):
+        self.add(
+            "arch/things.arc",
+            "Object sword\ntype 15\nface sword.101\nend\n"
+            "Object mail\ntype 16\nface mail.112\nend\n"
+            "Object ring\ntype 70\nface ring.101\nis_magical 1\nend\n"
+            "Object whip\ntype 15\nend\n"
+            "Object arrow\ntype 13\nface arrow.101\nmagic 2\nend\n"
+            "Object stones\ntype 14\nface force.101\nend\n"
+            "Object statue\ntype 15\nface statue.101\nno_pick 1\nend\n",
+        )
+        self.add(
+            "arch/things.art",
+            "Allowed none\nartifact red\ndef_arch sword\nObject\nface sword_red.101\n"
+            "is_magical 1\nattack_fire 5\nend\n"
+            "Allowed none\nartifact fine\ndef_arch sword\nObject\nitem_quality 99\nend\n",
+        )
+        self.add_map(
+            "a",
+            lawn(),
+            thing("sword", 0, face="mail.101"),
+            thing("sword", 1, cursed=1, item_quality=5, name="secret"),
+            thing("chest", 1, 1, "arch sword\nis_magical 1\nend\n"),
+        )
+        with self.assertRaisesRegex(ConversionError, "New: .'sword gold gold'., gone: ..[.]"):
+            self.convert()
+        with mock.patch.dict(by_hand(), {"only_special": ["sword gold gold"]}):
+            world = self.convert()
+        output = self.check_written(world)
+
+        table = world.documents["defs/item_looks/item_looks.jsonc"]["fields"]
+        self.assertIn({"name": "woad", "group": "dyes", "colour": "#3560b4"}, table["colours"])
+        self.assertIn(
+            {
+                "picture": "mail",
+                "parts": [
+                    {"name": "shirt", "colours": ["steel", "woad"]},
+                    {"name": "pauldrons", "colours": ["steel"]},
+                ],
+            },
+            table["pictures"],
+        )
+        found = world.looks["definitions"]
+        self.assertEqual(
+            {name: (item["look"], item["magic"]) for name, item in found.items()},
+            {
+                "sword": ("sword steel gold", "none"),
+                "fine": ("sword steel gold", "none"),
+                "red": ("sword gold gold", "flames"),
+                "mail": ("shirt steel woad, pauldrons steel", "none"),
+                "ring": ("", "gleam"),
+                "whip": ("", "none"),
+                "arrow": ("", "gleam"),
+                "stones": ("", "none"),
+            },
+        )
+        for name, item in found.items():
+            self.assertEqual("why" in item, not item["look"], name)
+        self.assertEqual(
+            [(item["look"], item["magic"], item["places"]) for item in world.looks["others"]],
+            [
+                ("shirt steel woad, pauldrons steel", "none", ["/a 0,0"]),
+                ("sword steel gold", "gleam", ["/a 1,1"]),
+            ],
+        )
+        self.assertEqual(world.looks["only_special"], {"sword gold gold": ["red"]})
+
+        path = output / "defs/item_looks/item_looks.jsonc"
+        good = path.read_text(encoding="utf-8")
+        for old, new, message in (
+            ("#3560b4", "#3560b5", "colours"),
+            ('"shirt"', '"plate"', "looks"),
+        ):
+            path.write_text(good.replace(old, new, 1), encoding="utf-8")
+            with self.assertRaisesRegex(ConversionError, f"{message} of worn items"):
+                self.compare(output, world)
+
+        self.add("arch/new.arc", "Object axe\ntype 15\nface axe.101\nend\n")
+        with self.assertRaisesRegex(ConversionError, "axe has no line"):
+            self.convert()
+
+    def test_bad_looks_are_refused(self):
+        self.add_map("a", lawn())
+        part = ["sword", "steel"]
+        for look in (
+            [part] * 3,
+            [["Sword", "steel"]],
+            [["s" * 41, "steel"]],
+            [["sword", "pink"]],
+            [["sword", *["steel"] * 5]],
+        ):
+            self.add("figures/looks.json", json.dumps({**LOOKS, "items": {"sword": look}}))
+            with self.subTest(look), self.assertRaisesRegex(ConversionError, "look of sword"):
+                self.convert()
+
+    def test_magic_shows_the_strongest_harm(self):
+        for expected, fields in (
+            ("none", {}),
+            ("none", {"attack_fire": "10"}),
+            ("gleam", {"magic": "-1"}),
+            ("gleam", {"is_magical": "1", "protection_fire": "30", "attack_acid": "50"}),
+            ("gleam", {"magic": "1", "attack_fire": "-5"}),
+            ("flames", {"magic": "1", "attack_fire": "10", "attack_cold": "10"}),
+            ("frost", {"magic": "1", "attack_fire": "10", "attack_cold": "11"}),
+            ("sparks", {"is_magical": "1", "attack_electricity": "1", "attack_acid": "50"}),
+        ):
+            self.assertEqual(magic(fields), expected, fields)
+
+    def test_every_kind_that_is_worn_is_the_same_everywhere(self):
+        table = by_hand()
+        kinds = names().kinds
+        self.assertEqual(set(table["worn"]), {kinds[str(number)] for number in WORN})
+        self.assertLessEqual(set(table["without_look"]), set(kinds.values()))
+        self.assertEqual(set(table["not_worn"]), {FORCE})
+        for kind, group in rules().group_of.items():
+            if group in ("weapons", "clothing", "jewellery"):
+                self.assertIn(kind, [*table["worn"], *table["without_look"]])
 
     def test_spells_and_levels_come_from_the_rules(self):
         self.add_map("a", lawn())

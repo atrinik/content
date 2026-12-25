@@ -102,9 +102,11 @@
   `tools/world_conversion/dialogue.py` and `docs/WORLD_DIALOGUE.md`. A new
   kind of item needs a group, a new container that players carry a place among the
   bags or not, and a new spell its values, in `tools/world_conversion/rules.json`
-  (`docs/WORLD_RULES.md`). A new walk-in shop needs a character who gets its goods, in
-  `tools/world_conversion/trade.json`, and new words of a merchant or priest in Python
-  the same ones in `services.xml` or `characters.xml` beside it (`docs/WORLD_TRADE.md`).
+  (`docs/WORLD_RULES.md`). A look that only special items have needs a line in
+  `tools/world_conversion/looks.json` (`docs/WORLD_LOOKS.md`). A new walk-in shop needs a
+  character who gets its goods, in `tools/world_conversion/trade.json`, and new words of a
+  merchant or priest in Python the same ones in `services.xml` or `characters.xml` beside
+  it (`docs/WORLD_TRADE.md`).
   A new script needs an owner, and a changed script of a trigger the same change, in
   `tools/world_conversion/triggers.json` (`docs/WORLD_TRIGGERS.md`). The
   authored files stay the source; do not commit converted output.

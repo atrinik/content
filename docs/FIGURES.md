@@ -58,6 +58,9 @@ for them, or for any other picture without a line.
 Many old pictures have no piece of their own and get the nearest one. A trident, for
 example, is a spear.
 
+An item has at most two parts and four different colours. The new server gets these lines
+with the converted world: see [What others see](WORLD_LOOKS.md).
+
 ## What players look like
 
 `figures/outfits.json` has skins with the hair that goes with them, and 16 outfits for

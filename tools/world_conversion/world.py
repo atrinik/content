@@ -13,6 +13,7 @@ from .dialogue import Dialogues, Places, TalkFinding, find_uses, schemas
 from .exits import Exits, Place
 from .interfaces import speaker_id
 from .layout import Layout, arrange
+from .looks import ITEM_LOOKS, Looks, look_schema
 from .names import Names, names
 from .rules import LEVELS, level_schema, rules
 from .source import FLOOR, INTO_SOLID, LAYERS, ClassicMap, Material, Source, Thing, Values
@@ -65,6 +66,7 @@ class World(NamedTuple):
     findings: tuple[Finding, ...]
     left_out: Mapping[LeftOut, list[str]]  # Unused settings, and where they were.
     items: Items
+    looks: Mapping[str, Any]  # What others see of each item that can be worn.
     talk_findings: tuple[TalkFinding, ...] = ()
     trade_findings: tuple[TradeFinding, ...] = ()
     scripts: tuple[Script, ...] = ()  # Those that are still in the world.
@@ -158,6 +160,7 @@ class Builder:
         self.findings: list[Finding] = []
         self.other_groups: dict[tuple[str, str], list[str]] = defaultdict(list)
         self.without_group: dict[str, dict[str, list[str]]] = {}
+        self.looks = Looks(source.looks, self.values, self.names)
         self.triggers = Triggers(source, self.values)
         self.talks = self._talks()
         self.traders = {
@@ -212,6 +215,9 @@ class Builder:
         documents[f"defs/level_table/{LEVELS}.jsonc"] = _document(
             "level_table", LEVELS, rules().level_table()
         )
+        documents[f"defs/{ITEM_LOOKS}/{ITEM_LOOKS}.jsonc"] = _document(
+            ITEM_LOOKS, ITEM_LOOKS, self.looks.fields()
+        )
         talks = self.talks
         trades = Trades(self.shops, self.traders.values(), talks, self._told)
         items = self._items()
@@ -248,6 +254,7 @@ class Builder:
                     for path, item in documents.items()
                     if path.startswith("defs/proto/")
                 ),
+                "pictures of worn items": len(self.looks.parts),
                 "treasure lists": len(self.source.treasures),
                 "parts of quests": sum(
                     len(item["parts"]) for item in talks.quest_definitions.values()
@@ -261,6 +268,7 @@ class Builder:
             tuple(sorted(self.findings)),
             {key: sorted(self.left_out[key]) for key in sorted(self.left_out)},
             items,
+            self.looks.report(),
             talks.findings,
             tuple(sorted(trades.findings)),
             self.triggers.scripts,
@@ -276,6 +284,7 @@ class Builder:
         known[places].append(where)
 
     def _note_group(self, thing: Thing, fields: Mapping[str, Any], where: str) -> None:
+        self.looks.note(thing, where)
         if "group" in fields:
             self.other_groups[identifier(thing.name), fields["group"]].append(where)
         self._without_group(thing, "places", f"{where} {thing.name}")
@@ -293,6 +302,7 @@ class Builder:
         for name in sorted(self.classic_names):
             thing = Thing(self.classic_names[name], (), None, ())
             self._without_group(thing, "definitions", name)
+            self.looks.note(thing)
             group = self.translator.group(thing)
             if not group:
                 continue
@@ -676,7 +686,7 @@ def _profile(table: Names, treasure_depth: int) -> dict[str, Any]:
         "profile/profile.jsonc": {
             "format": "tilewright.profile/1",
             "id": "atrinik",
-            "version": "0.6.0",
+            "version": "0.7.0",
             "projection": {"kind": "isometric", "tile_width": 48, "tile_height": 24},
             "render_layers": list(LAYERS),
             "ground_layers": ["floor", "mask"],
@@ -690,6 +700,7 @@ def _profile(table: Names, treasure_depth: int) -> dict[str, Any]:
                 "trade": {"schema": "schema/trade.jsonc"},
                 "trigger": {"schema": "schema/trigger.jsonc"},
                 "level_table": {"schema": "schema/level_table.jsonc"},
+                ITEM_LOOKS: {"schema": f"schema/{ITEM_LOOKS}.jsonc"},
             },
             "object_fields": "schema/object.jsonc",
             "zone_properties": "schema/zone.jsonc",
@@ -707,6 +718,7 @@ def _profile(table: Names, treasure_depth: int) -> dict[str, Any]:
         "profile/schema/trigger.jsonc": schema(talks["trigger"]),
         "profile/schema/trade.jsonc": schema(trade_schema()),
         "profile/schema/level_table.jsonc": schema(level_schema()),
+        f"profile/schema/{ITEM_LOOKS}.jsonc": schema(look_schema()),
         "profile/schema/zone.jsonc": schema(table.zone_schema()),
     }
 
@@ -748,6 +760,6 @@ def _text(document: Mapping[str, Any]) -> str:
         depth = 5
     elif "terrain" in document:
         depth = 4
-    elif document.get("fields", {}).keys() & {"entries", "levels"}:
+    elif document.get("fields", {}).keys() & {"entries", "levels", "pictures"}:
         depth = 3
     return lines(document, "", depth) + "\n"

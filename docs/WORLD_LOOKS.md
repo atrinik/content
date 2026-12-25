@@ -1,0 +1,71 @@
+# What others see of worn items in the converted world
+
+Others see what a character wears: the picture, its colours and that it is magical, but
+never which item it is. This page says how the converted world holds that, for the server.
+[Decision 0007](https://github.com/atrinik/server/blob/main/decisions/0007-play-one-area.md)
+of the server, under "What others see", says why. [Figures](FIGURES.md) describes the
+pictures.
+
+## In the world
+
+The definition `item_looks`, of the type `item_looks`, holds `figures/looks.json`:
+
+| Field | Meaning |
+|---|---|
+| `colours` | Each has a `name`, its `group` (`dyes`, `metals` or `stones`) and a `colour` such as `#ae3029`. No two share a name |
+| `pictures` | Each has a `picture` and its `parts`: at most two, in their order. A part has a `name` and up to four `colours`, by name, one for each of its areas |
+
+`picture` is the `image` of an item without the number at its end: `sword.101` is `sword`.
+Several items share a picture, so the table goes by picture, and an item has no field of its
+own for its look. This is also true of an item made at random, and of one that a player
+already has.
+
+- **Take the picture that the owner sees.** For an item that is not identified that is the
+  one of its plain kind. An artifact can have a picture of its own, which would tell what
+  the item is.
+- **Empty `parts`** show nothing, on purpose, such as for rings. The same goes for a picture that is not in the
+  table: arrows, things to throw, rods and wands.
+- **Nothing else counts.** Two items with the same picture look the same, whatever their name,
+  quality, condition, curse, level or strength.
+- An item uses at most four different colours in all. Dyes will replace them by number, in
+  the order in which they first come.
+- **Never rename or remove a dye** once items can be dyed: an item keeps the names of its dyes.
+
+## Magic
+
+The world has no field for the magic that others see, because an item can become magical in
+the server, by an enchantment made at random. The rule:
+
+1. An item is magical if it has `is_magical`, or an `enchantment` that is not 0, also below 0.
+   Otherwise it shows `none`.
+2. Take the highest of `attack.fire`, `attack.cold` and `attack.electricity`. If it is above 0,
+   the item shows `flames`, `frost` or `sparks`. If two are equal, the first in this order counts.
+3. Any other magical item shows `gleam`, whatever else it does or protects from.
+
+## In the report
+
+`looks` in the report lists:
+
+- `definitions`: each item that can be worn or held, with its `kind`, its `picture`, its `look`
+  in one line and its `magic`. The look is the one that it has once it is identified. If it is
+  empty, `why` gives the reason.
+- `others`: the same for things in the maps, talks and shops that show something else than
+  their definition, with their places.
+- `only_special`: the looks that only special items have, with those items. Special is an
+  artifact, or a thing in the maps with a picture that no plain item has.
+
+## What only special items look like
+
+Whoever knows the content can tell such an item by its look once it is identified. The owner
+decided that this is fine, but it should not happen unnoticed. So the list `only_special` in
+`tools/world_conversion/looks.json` names these looks, and the conversion stops if the list is
+not exact. If yours is new, either choose a look that a plain item has as well, or add it to
+the list.
+
+## Adding items
+
+- **A new picture** of an item that can be worn needs a line in `figures/looks.json`, which may
+  be `[]`. Without one, both `tools/validate.py` and the conversion stop.
+- **A new kind** of item that can be worn goes into `worn` in
+  `tools/world_conversion/looks.json`, or into `without_look` with the reason. A test finds
+  one that is missing.

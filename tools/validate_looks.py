@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 import re
 import sys
-from typing import Any, Iterator, Mapping, Optional
+from typing import Any, Iterable, Iterator, Mapping, Optional
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -101,6 +101,9 @@ class Body:
             for name, shape in shapes.items()
         }
 
+    def places(self, pieces: Iterable[str]) -> list[str]:
+        return [self.pieces[piece][0] for piece in pieces if piece in self.pieces]
+
     def check(self, piece: str, colours: int) -> Iterator[Finding]:
         """Check that a piece can be named and has as many areas as colours."""
 
@@ -160,7 +163,7 @@ def _check_looks(
             places: list[str] = []
             for name, *colours in parts:
                 if name in table:
-                    places += {bodies[body].pieces[piece][0] for piece, *_ in table[name] if piece in bodies[body].pieces}
+                    places += bodies[body].places(piece for piece, *_ in table[name])
                     if takes.get(name, len(colours)) != len(colours):
                         yield {"code": "number-of-colours", "item": item, "role": name, "body": body}
                     continue
@@ -206,6 +209,9 @@ def _check_outfits(
         for piece, names in areas.items():
             for finding in bodies[body].check(piece, len(names)):
                 yield {**finding, "body": body}
+        places = bodies[body].places(areas)
+        if len(set(places)) != len(places):
+            yield {"code": "place-twice", "body": body}
         wanted = {piece: len(names) for piece, names in areas.items()}
         if not outfits["outfits"][body]:
             yield {"code": "no-outfits", "body": body}

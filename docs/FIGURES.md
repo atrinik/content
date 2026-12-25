@@ -42,15 +42,17 @@ without the number at its end: `sword.101` is `sword`.
 "whip": []
 ```
 
-- Each part is a name and then its colours, by their names in `colours`.
+- Each part is a name and then its colours. `colours` has them in three groups, `dyes`,
+  `metals` and `stones`; each name is in only one of them.
 - If `bodies` has the name for the body, it is a role, and the body has its own pieces for
   it: each line there is a piece and, for each of its areas, the number of the part's
   colour, counted from 0. Look here first, since `shirt` is a role and a piece.
 - Any other name is a piece of the figure file, with one colour for each of its areas.
 - `[]` shows nothing, on purpose: rings, belts, and what no piece comes near.
 
-What an item shows replaces the plain clothes at the same place. A few kinds of items are
-not in the list: arrows and things to throw, rods, horns, wands and quivers. Show nothing
+What an item shows replaces the plain clothes at the same place. If two worn items show a
+piece at the same place, draw only one: a cloak before armour, and leg armour before
+boots. A few kinds of items are not in the list: arrows and things to throw, rods, horns, wands and quivers. Show nothing
 for them, or for any other picture without a line.
 
 Many old pictures have no piece of their own and get the nearest one. A trident, for
@@ -60,6 +62,9 @@ example, is a spear.
 
 `figures/outfits.json` has skins with the hair that goes with them, and 16 outfits for
 each body: the pieces and a dye for each of their areas. `areas` says what the areas are.
+These names are pieces, never the roles of `looks.json`. The `colour` of the skin dyes the
+body, and the colour of the hair dyes the piece `hair`.
+
 The name of a player picks from these lists, so everybody sees the same:
 
 1. Take the UTF-8 bytes of the name in lower case and make their FNV-1a number of 32 bits:

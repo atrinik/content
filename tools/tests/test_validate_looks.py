@@ -23,6 +23,7 @@ type 70
 face ring.101
 inv_face ring_known.101
 animation shining
+inv_animation turning
 end
 Object lamp
 type 74
@@ -42,9 +43,9 @@ type 122
 face chest.101
 end
 """
-ANIMATION = "anim shining\nring_shine.101\nring_shine.102\nmina\n"
+ANIMATION = "anim shining\nring_shine.101\nring_shine.102\nmina\nanim turning\nring_turn.101\nmina\n"
 ARTIFACT = "artifact sword_red\ndef_arch sword\nObject\nface sword_red.101\nend\n"
-ITEMS = ["ring", "ring_blue", "ring_known", "ring_shine", "sword", "sword_red"]
+ITEMS = ["ring", "ring_blue", "ring_known", "ring_shine", "ring_turn", "sword", "sword_red"]
 
 
 def shape(place: str, *areas: Any, **rest: Any) -> dict[str, Any]:
@@ -59,10 +60,13 @@ MAN = {
         "cloak": shape("back", "cloth", instead="cloak_over"),
         "cloak_over": shape("back_over", "cloth"),
         "hood": shape("head", "cloth"),
+        "axe": shape("weapon", "metal"),
     }
 }
 WOMAN = copy.deepcopy(MAN)
 WOMAN["shapes"]["shirt"]["areas"].insert(1, "cloth")
+# How bright a piece is may differ between the bodies.
+WOMAN["shapes"]["sword"]["areas"][0]["level"] = 95
 WOMAN["shapes"]["gloves"] = WOMAN["shapes"].pop("hands")
 LOOKS = {
     "version": 1,
@@ -72,7 +76,7 @@ LOOKS = {
         "woman": {"shirt": [["shirt", 0, 0, 1]], "gloves": [["gloves", 0]]},
     },
     "items": {
-        "ring": [], "ring_blue": [], "ring_known": [], "ring_shine": [["cloak", "blue"], ["shirt", "red", "blue"]],
+        "ring": [], "ring_blue": [], "ring_known": [], "ring_shine": [["cloak", "blue"], ["shirt", "red", "blue"]], "ring_turn": [],
         "sword": [["sword", "steel", "red"]], "sword_red": [["sword", "red", "red"]],
     },
 }
@@ -141,6 +145,16 @@ class ValidateLooksTest(unittest.TestCase):
         self.assertEqual([item["item"] for item in found], ITEMS)
         self.assertEqual({item["of"] for item in found}, {"ring", "sword", "sword_red", "town"})
 
+    def test_finds_what_a_map_changes(self):
+        for change in ("face new.101", "inv_face new.101", "animation new", "inv_animation new"):
+            (self.root / "arch" / "test.anim").write_text(ANIMATION + "anim new\nnew.101\nmina\n", encoding="utf-8")
+            self.place(f"arch ring\n{change}\nend\narch ring\nface ring_blue.101\nend\n")
+            found = [(item["code"], item["item"], item["of"]) for item in self.report()["diagnostics"]]
+            self.assertEqual(found, [("item-without-look", "new", "town")], change)
+        self.place("arch arrow\ntype 15\nend\narch ring\nface ring_blue.101\nend\n")
+        found = [(item["code"], item["item"], item["of"]) for item in self.report()["diagnostics"]]
+        self.assertEqual(found, [("item-without-look", "arrow", "town")])
+
     def test_a_look_belongs_to_an_item(self):
         for name in ("arrow", "lamp", "force", "chest", "nothing"):
             self.looks["items"] = {**LOOKS["items"], name: []}
@@ -148,7 +162,7 @@ class ValidateLooksTest(unittest.TestCase):
 
     def test_finds_items_with_wrong_pieces_or_colours(self):
         for parts, code in (
-            ([["axe", "red"]], "unknown-piece"),
+            ([["whip", "red"]], "unknown-piece"),
             ([["hands", "red"]], "unknown-piece"),
             ([["cloak_over", "red"]], "stand-in"),
             ([["sword", "red"]], "number-of-colours"),
@@ -171,12 +185,17 @@ class ValidateLooksTest(unittest.TestCase):
         for role, code in (
             ([], "roles-differ"),
             ([["gloves", 1]], "roles-differ"),
+            ([["shirt", 0, 1, 1]], "roles-differ"),
             ([["gloves", 0, 0]], "number-of-colours"),
             ([["hands", 0]], "unknown-piece"),
         ):
             self.looks["bodies"]["woman"]["gloves"] = role
             self.assertEqual(self.codes(), [code], role)
+        self.looks["bodies"]["woman"]["gloves"] = [["gloves", 0], ["gloves", 0]]
+        self.looks["items"]["ring"] = [["gloves", "red"]]
+        self.assertEqual(self.codes(), ["place-twice"])
         del self.looks["bodies"]["woman"]["gloves"]
+        self.looks["items"]["ring"] = []
         self.assertEqual(self.codes(), ["roles-differ"])
         del self.looks["bodies"]["woman"]
         self.assertEqual(self.codes(), ["other-bodies"])
@@ -184,10 +203,14 @@ class ValidateLooksTest(unittest.TestCase):
     def test_finds_wrong_colours(self):
         self.looks["colours"]["stones"]["red"] = "#ff0000"
         self.assertEqual(self.codes(), ["colour-twice"])
-        self.looks["colours"]["stones"] = {"ruby": "red"}
-        self.assertEqual(self.codes(), ["bad-colour"])
+        for value in ("red", "#aa0000ff"):
+            self.looks["colours"]["stones"] = {"ruby": value}
+            self.assertEqual(self.codes(), ["bad-colour"])
         self.looks["colours"]["stones"] = {}
         self.outfits["hair"]["black"] = "#000"
+        self.assertEqual(self.codes(), ["bad-colour"])
+        self.outfits["hair"]["black"] = "#000000"
+        self.outfits["skins"][0]["colour"] = "#000"
         self.assertEqual(self.codes(), ["bad-colour"])
 
     def test_finds_wrong_outfits(self):
@@ -202,6 +225,7 @@ class ValidateLooksTest(unittest.TestCase):
             (lambda data: data["skins"][0]["hair"].clear(), "unknown-hair"),
             (lambda data: data["dyes"].update(red="#ab0000"), "dyes-differ"),
             (lambda data: data["areas"]["man"].update(cloak_over=["cloth"]), "stand-in"),
+            (lambda data: data["areas"]["man"].update(axe=["metal"], sword=["metal", "grip"]), "place-twice"),
         ):
             self.outfits = copy.deepcopy(OUTFITS)
             change(self.outfits)
@@ -251,11 +275,14 @@ class PlayersKeepTheirLookTest(unittest.TestCase):
                 ("dark", ["black", "black", "black", "black", "white"]),
             ],
         )
-        shirts = {
-            body: [outfit["shirt"][0] for outfit in outfits]
+        # The colours of shirt and trousers tell all outfits of a body apart.
+        clothes = {
+            body: [f"{outfit['shirt'][0]} {outfit['trousers'][0]}" for outfit in outfits]
             for body, outfits in self.outfits["outfits"].items()
         }
-        self.assertEqual(shirts, {"man": MAN_SHIRTS, "woman": WOMAN_SHIRTS})
+        self.assertEqual(clothes, {"man": MAN_CLOTHES, "woman": WOMAN_CLOTHES})
+        for names in clothes.values():
+            self.assertEqual(len(set(names)), len(names))
 
     def test_names_pick_what_the_document_says(self):
         for name, body, expected in (
@@ -267,13 +294,17 @@ class PlayersKeepTheirLookTest(unittest.TestCase):
             self.assertEqual(pick(self.outfits, name.upper(), body), expected)
 
 
-MAN_SHIRTS = [
-    "bone", "sand", "slate", "moss", "walnut", "charcoal", "bone", "madder",
-    "woad", "forest", "teal", "plum", "rust", "weld", "bone", "sand",
+MAN_CLOTHES = [
+    "bone slate", "sand charcoal", "slate sand", "moss charcoal",
+    "walnut sand", "charcoal slate", "bone moss", "madder charcoal",
+    "woad sand", "forest walnut", "teal sand", "plum slate",
+    "rust charcoal", "weld walnut", "bone forest", "sand teal",
 ]
-WOMAN_SHIRTS = [
-    "bone", "sand", "slate", "moss", "walnut", "charcoal", "bone", "madder",
-    "woad", "forest", "teal", "plum", "rose", "weld", "rust", "sand",
+WOMAN_CLOTHES = [
+    "bone slate", "sand moss", "slate charcoal", "moss walnut",
+    "walnut sand", "charcoal slate", "bone plum", "madder charcoal",
+    "woad slate", "forest sand", "teal charcoal", "plum charcoal",
+    "rose walnut", "weld walnut", "rust slate", "sand teal",
 ]
 
 

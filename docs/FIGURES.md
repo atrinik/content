@@ -1,8 +1,8 @@
 # Pictures of people
 
 `figures/` has the finished pictures of a man and a woman, with hair, plain clothes,
-armour and weapons. No client draws them yet: a table that says which item in the game
-gets which piece comes later.
+armour and weapons. `looks.json` says which pieces show an item, and `outfits.json` which
+skin, hair and clothes a player has. No client draws them yet.
 
 ## Files
 
@@ -31,6 +31,64 @@ pictures at another depth: `cloak_over` is a cloak that lies over a robe. `hair_
 pictures of its own, hair that fits under a helmet. The renderer chooses stand-ins by
 itself, so a list of what somebody wears never names them.
 
+## What items look like
+
+`figures/looks.json` has a line for the picture of every item that can be worn or held,
+without the number at its end: `sword.101` is `sword`.
+
+```json
+"chainmail": [["shirt", "steel", "walnut"]],
+"plate_mail": [["plate", "silver", "steel", "walnut"], ["pauldrons", "silver", "steel"]],
+"whip": []
+```
+
+- Each part is a name and then its colours. `colours` has them in three groups, `dyes`,
+  `metals` and `stones`; each name is in only one of them.
+- If `bodies` has the name for the body, it is a role, and the body has its own pieces for
+  it: each line there is a piece and, for each of its areas, the number of the part's
+  colour, counted from 0. Look here first, since `shirt` is a role and a piece.
+- Any other name is a piece of the figure file, with one colour for each of its areas.
+- `[]` shows nothing, on purpose: rings, belts, and what no piece comes near.
+
+What an item shows replaces the plain clothes at the same place. If two worn items show a
+piece at the same place, draw only one: a cloak before armour, and leg armour before
+boots. A few kinds of items are not in the list: arrows and things to throw, rods, horns, wands and quivers. Show nothing
+for them, or for any other picture without a line.
+
+Many old pictures have no piece of their own and get the nearest one. A trident, for
+example, is a spear.
+
+## What players look like
+
+`figures/outfits.json` has skins with the hair that goes with them, and 16 outfits for
+each body: the pieces and a dye for each of their areas. `areas` says what the areas are.
+These names are pieces, never the roles of `looks.json`. The `colour` of the skin dyes the
+body, and the colour of the hair dyes the piece `hair`.
+
+The name of a player picks from these lists, so everybody sees the same:
+
+1. Take the UTF-8 bytes of the name in lower case and make their FNV-1a number of 32 bits:
+   start with `0x811C9DC5`, and for each byte xor it, multiply by `0x01000193` and keep 32
+   bits.
+2. The skin is the number modulo the length of `skins`. Divide the number by that length,
+   without the rest.
+3. The hair is the number modulo the length of the skin's `hair`. Divide by that length in
+   the same way.
+4. The outfit is the number modulo the length of the body's `outfits`.
+
+All places count from 0. To test:
+
+| Name | Number | Skin | Hair | Outfit |
+| --- | --- | --- | --- | --- |
+| Ingrid, a woman | 827063334 | porcelain | blond | 9 |
+| Borin, a man | 4089420443 | dark | black | 14 |
+| Ásta, a woman | 1872476765 | dark | black | 4 |
+
+**Never change the order or the length of these lists**, or players look like somebody
+else. A colour may change; it changes for everybody who has it.
+
+In both files, a change of what a field means raises `version`.
+
 ## Credit and release
 
 `figures/COPYING` says how to credit the pictures, and `figures/credits.md` lists the
@@ -52,3 +110,13 @@ release uses another version of tar or gzip.
 
 It does not read the pictures beyond their size, and it does not check every rule of the
 form. The renderer refuses a figure file that breaks the others.
+
+`python3 tools/validate_looks.py --check` is part of it too. It fails on
+
+- an item that can be worn and has no line, or a line that belongs to no such item
+- a piece that a body does not have, or a stand-in
+- a number of colours that does not fit the areas, or a colour that is not in the list
+- two pieces at one place, or a role or piece that differs between the bodies
+- an outfit that does not have exactly the pieces and areas that `areas` names
+
+A test keeps the lists for the players as they are.

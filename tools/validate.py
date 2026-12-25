@@ -24,6 +24,7 @@ from tools.validate_status_icons import validate as validate_status_icons
 from tools.validate_exits import validate as validate_exits
 from tools.validate_figures import validate as validate_figures
 from tools.validate_floors import validate as validate_floors
+from tools.validate_looks import validate as validate_looks
 from tools.validate_tiling import validate as validate_tiling
 from tools.validate_wall_kinds import validate as validate_wall_kinds
 
@@ -84,6 +85,7 @@ def main() -> int:
             "tools.tests.test_validate_exits",
             "tools.tests.test_validate_figures",
             "tools.tests.test_validate_floors",
+            "tools.tests.test_validate_looks",
             "tools.tests.test_validate_tiling",
             "tools.tests.test_validate_wall_kinds",
             "tools.tests.test_world_conversion",
@@ -163,6 +165,19 @@ def main() -> int:
     print(
         "Figures: {pictures} pictures of {bodies} bodies fit their figure files.".format(
             **figures_report["scan"]
+        ),
+        flush=True,
+    )
+    looks_report = validate_looks(ROOT)
+    if not looks_report["ok"]:
+        raise ValueError(
+            "the looks of items or people do not fit the figure files and the items: {}".format(
+                json.dumps(looks_report["diagnostics"], sort_keys=True)
+            )
+        )
+    print(
+        "Looks: {items} items that can be worn have a look; {outfits} outfits.".format(
+            **looks_report["scan"]
         ),
         flush=True,
     )

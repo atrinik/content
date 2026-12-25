@@ -72,8 +72,11 @@
   all raised. `docs/AUTHORED_FLOOR_VALIDATION.md` has the rule. Fix the map:
   move the thing to the floor's `sub_layer`, or give it its own `z`.
 - `figures/` has the pictures of people and the figure files that put them together;
-  `docs/FIGURES.md` explains them and `tools/validate_figures.py`, part of the aggregate
-  validator, checks them.
+  `docs/FIGURES.md` explains them. `tools/validate_figures.py` and
+  `tools/validate_looks.py`, both part of the aggregate validator, check them.
+  A new picture of an item that can be worn needs a line in `figures/looks.json`. Never
+  change the order or length of the lists in `figures/outfits.json`: players would look
+  like somebody else.
 - `materials/kinds.json` says for each old wall, rock and roof picture which shape and
   material clients draw instead; `docs/WALL_KINDS.md` explains it and
   `tools/validate_wall_kinds.py`, part of the aggregate validator, checks it. A map that

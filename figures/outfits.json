@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "dyes": {
+    "madder": "#ae3029", "woad": "#3560b4", "weld": "#ddae33", "forest": "#3e7d3c", "plum": "#74408c",
+    "walnut": "#70482c", "charcoal": "#3a3a44", "bone": "#e6decb", "teal": "#2a848a", "rose": "#cb7488",
+    "rust": "#b8622c", "slate": "#66768a", "moss": "#7f8443", "sand": "#c9ae82"
+  },
+  "hair": {
+    "black": "#33302f", "brown": "#6b452e", "chestnut": "#8a4a2a", "blond": "#d9b368", "red": "#bc5527",
+    "grey": "#a9a8a6", "white": "#e4e1da"
+  },
+  "skins": [
+    {"name": "porcelain", "colour": "#f0cdb4", "hair": ["black", "brown", "chestnut", "red", "blond"]},
+    {"name": "fair", "colour": "#e2af8c", "hair": ["black", "brown", "chestnut", "red", "white"]},
+    {"name": "tan", "colour": "#c68b62", "hair": ["black", "black", "brown", "brown", "white"]},
+    {"name": "olive", "colour": "#b58a5e", "hair": ["black", "black", "brown", "chestnut", "white"]},
+    {"name": "brown", "colour": "#8e5b3c", "hair": ["black", "black", "black", "black", "grey"]},
+    {"name": "dark", "colour": "#5f3b2a", "hair": ["black", "black", "black", "black", "white"]}
+  ],
+  "areas": {
+    "man": {"shirt": ["cloth", "belt"], "sleeves": ["cloth"], "trousers": ["cloth"], "boots": ["leather"]},
+    "woman": {"shirt": ["vest", "blouse", "belt"], "sleeves": ["cloth", "bracers"], "trousers": ["cloth"], "boots": ["leather"], "gloves": ["leather"]}
+  },
+  "outfits": {
+    "man": [
+      {"shirt": ["bone", "walnut"], "sleeves": ["bone"], "trousers": ["slate"], "boots": ["walnut"]},
+      {"shirt": ["sand", "walnut"], "sleeves": ["sand"], "trousers": ["charcoal"], "boots": ["walnut"]},
+      {"shirt": ["slate", "charcoal"], "sleeves": ["slate"], "trousers": ["sand"], "boots": ["walnut"]},
+      {"shirt": ["moss", "walnut"], "sleeves": ["moss"], "trousers": ["charcoal"], "boots": ["walnut"]},
+      {"shirt": ["walnut", "charcoal"], "sleeves": ["walnut"], "trousers": ["sand"], "boots": ["charcoal"]},
+      {"shirt": ["charcoal", "sand"], "sleeves": ["charcoal"], "trousers": ["slate"], "boots": ["walnut"]},
+      {"shirt": ["bone", "charcoal"], "sleeves": ["bone"], "trousers": ["moss"], "boots": ["charcoal"]},
+      {"shirt": ["madder", "walnut"], "sleeves": ["madder"], "trousers": ["charcoal"], "boots": ["walnut"]},
+      {"shirt": ["woad", "walnut"], "sleeves": ["woad"], "trousers": ["sand"], "boots": ["walnut"]},
+      {"shirt": ["forest", "walnut"], "sleeves": ["forest"], "trousers": ["walnut"], "boots": ["charcoal"]},
+      {"shirt": ["teal", "charcoal"], "sleeves": ["teal"], "trousers": ["sand"], "boots": ["charcoal"]},
+      {"shirt": ["plum", "charcoal"], "sleeves": ["plum"], "trousers": ["slate"], "boots": ["charcoal"]},
+      {"shirt": ["rust", "walnut"], "sleeves": ["rust"], "trousers": ["charcoal"], "boots": ["charcoal"]},
+      {"shirt": ["weld", "walnut"], "sleeves": ["weld"], "trousers": ["walnut"], "boots": ["charcoal"]},
+      {"shirt": ["bone", "walnut"], "sleeves": ["bone"], "trousers": ["forest"], "boots": ["walnut"]},
+      {"shirt": ["sand", "charcoal"], "sleeves": ["sand"], "trousers": ["teal"], "boots": ["charcoal"]}
+    ],
+    "woman": [
+      {"shirt": ["bone", "bone", "walnut"], "sleeves": ["bone", "walnut"], "trousers": ["slate"], "boots": ["walnut"], "gloves": ["walnut"]},
+      {"shirt": ["sand", "sand", "charcoal"], "sleeves": ["bone", "charcoal"], "trousers": ["moss"], "boots": ["charcoal"], "gloves": ["charcoal"]},
+      {"shirt": ["slate", "slate", "walnut"], "sleeves": ["bone", "walnut"], "trousers": ["charcoal"], "boots": ["walnut"], "gloves": ["walnut"]},
+      {"shirt": ["moss", "moss", "walnut"], "sleeves": ["sand", "walnut"], "trousers": ["walnut"], "boots": ["charcoal"], "gloves": ["walnut"]},
+      {"shirt": ["walnut", "walnut", "charcoal"], "sleeves": ["bone", "charcoal"], "trousers": ["sand"], "boots": ["charcoal"], "gloves": ["charcoal"]},
+      {"shirt": ["charcoal", "charcoal", "walnut"], "sleeves": ["slate", "walnut"], "trousers": ["slate"], "boots": ["walnut"], "gloves": ["walnut"]},
+      {"shirt": ["bone", "bone", "charcoal"], "sleeves": ["bone", "charcoal"], "trousers": ["plum"], "boots": ["charcoal"], "gloves": ["charcoal"]},
+      {"shirt": ["madder", "madder", "walnut"], "sleeves": ["bone", "walnut"], "trousers": ["charcoal"], "boots": ["walnut"], "gloves": ["walnut"]},
+      {"shirt": ["woad", "woad", "walnut"], "sleeves": ["bone", "walnut"], "trousers": ["slate"], "boots": ["walnut"], "gloves": ["walnut"]},
+      {"shirt": ["forest", "forest", "walnut"], "sleeves": ["forest", "walnut"], "trousers": ["sand"], "boots": ["walnut"], "gloves": ["walnut"]},
+      {"shirt": ["teal", "teal", "charcoal"], "sleeves": ["teal", "charcoal"], "trousers": ["charcoal"], "boots": ["walnut"], "gloves": ["charcoal"]},
+      {"shirt": ["plum", "plum", "charcoal"], "sleeves": ["sand", "charcoal"], "trousers": ["charcoal"], "boots": ["charcoal"], "gloves": ["charcoal"]},
+      {"shirt": ["rose", "rose", "walnut"], "sleeves": ["rose", "walnut"], "trousers": ["walnut"], "boots": ["walnut"], "gloves": ["walnut"]},
+      {"shirt": ["weld", "weld", "walnut"], "sleeves": ["weld", "walnut"], "trousers": ["walnut"], "boots": ["charcoal"], "gloves": ["walnut"]},
+      {"shirt": ["rust", "rust", "charcoal"], "sleeves": ["sand", "charcoal"], "trousers": ["slate"], "boots": ["charcoal"], "gloves": ["charcoal"]},
+      {"shirt": ["sand", "sand", "walnut"], "sleeves": ["sand", "walnut"], "trousers": ["teal"], "boots": ["walnut"], "gloves": ["walnut"]}
+    ]
+  }
+}

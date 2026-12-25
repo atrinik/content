@@ -330,6 +330,10 @@ def _check_material(
         report.add("material-without-picture", material=material)
     if place and not {"tile", "height"} <= described.keys():
         report.add("ground-without-tile-or-height", material=material)
+    if "height" in described and not any(
+        file["use"] == "relief" and file["scale"] == 1 for file in described["files"].values()
+    ):
+        report.add("height-without-relief", material=material)
     if any(described["repeat"][side] % size for side, size in described.get("tile", {}).items()):
         report.add("repeat-within-a-tile", material=material)
 

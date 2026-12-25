@@ -68,7 +68,7 @@
       }
     },
     "height": {
-      "description": "Only for ground: where its height is. The alpha of the relief is no opacity, but a height: flat is the usual one, and so many steps are one pixel up.",
+      "description": "Only for ground: where its height is. The alpha of the relief is no opacity, but a height: flat is the usual one, and so many steps are one pixel of the full-size picture up, in the relief of half size too.",
       "type": "object",
       "required": [
         "file",

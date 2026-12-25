@@ -295,6 +295,38 @@ class ValidateWallKindsTest(unittest.TestCase):
             self.ground(**changes)
             self.assertEqual(self.codes(), [code], changes)
 
+    def test_ground_needs_a_relief_of_full_size(self):
+        folder = self.ground()
+        whole = json.loads((folder / "rock.json").read_text(encoding="utf-8"))["files"]
+        self.ground(files={"rock.png": whole["rock.png"]})
+        self.assertIn("height-without-relief", self.codes())
+        self.ground(files={**whole, "rock-relief.png": {**whole["rock-relief.png"], "scale": 0.5}})
+        self.assertIn("height-without-relief", self.codes())
+
+    def test_a_relief_of_walls_needs_no_height(self):
+        del self.table["materials"]["rock"]["planned"]
+        relief = ROCK + b"\x08\x02"
+        (self.root / "materials" / "rock.png").write_bytes(relief)
+        facts = {
+            "scale": 1, "width": 8, "height": 8,
+            "bytes": len(relief), "sha256": hashlib.sha256(relief).hexdigest(),
+        }
+        (self.root / "materials" / "rock-relief.png").write_bytes(relief)
+        self.describe(files={"rock.png": {"use": "color", **facts}, "rock-relief.png": {"use": "relief", **facts}})
+        self.assertEqual(self.codes(), [])
+
+    def test_findings_in_ground_name_the_folder(self):
+        folder = self.ground()
+        (folder / "credits.md").write_text("Bob", encoding="utf-8")
+        self.assertEqual(
+            self.report()["diagnostics"], [{"code": "record-of-another-file", "file": "ground/credits.md"}]
+        )
+        (folder / "materials.provenance.json").write_text("[]", encoding="utf-8")
+        self.assertEqual(
+            [(item["code"], item["file"]) for item in self.report()["diagnostics"]],
+            [("bad-record", "ground/materials.provenance.json")],
+        )
+
     def test_finds_ground_files_that_are_missing_changed_or_left_over(self):
         folder = self.ground()
         (folder / "rock-relief.png").write_bytes(RELIEF + b"\x01")

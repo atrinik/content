@@ -25,7 +25,8 @@ also replace red by 256 - red. Red is never 0.
 
 Red is right, green is up and blue is shine, as for walls. **Alpha is a height, not
 opacity.** `height` in `<name>.json` says how to read it: `flat` is the usual height, and
-`steps_per_pixel` steps are one pixel up.
+`steps_per_pixel` steps are one pixel of the full-size picture up. That holds for the
+relief of half size too, so there they are half a pixel of that picture.
 
 So load the relief without multiplying its colours by alpha, and do not send these files
 through a tool that makes PNG files smaller: many change the colours of pixels that they
@@ -39,7 +40,7 @@ sources. The pictures are part of `atrinik-content-<version>-materials.tar.gz`.
 `python3 tools/validate_wall_kinds.py --check`, part of `tools/validate.py`, checks them
 like the materials of walls. It also fails if
 
-- `tile` or `height` is missing
+- `tile`, `height` or the relief of full size is missing
 - a picture ends within a tile (`repeat` is not a multiple of `tile`)
 - a relief has no alpha
 - a file is in the folder that no `<name>.json` names, or one of `COPYING`, `credits.md`

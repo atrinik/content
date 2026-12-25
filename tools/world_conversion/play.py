@@ -23,8 +23,9 @@ from types import CodeType, ModuleType, SimpleNamespace
 from typing import Any, Callable, Iterable, Iterator, Mapping, NamedTuple, Optional
 
 from . import ConversionError
+from .changes import changed, changes
 from .dialogue import DIRECTIONS, WAITING, within
-from .interfaces import FOLDER, GENERIC, Node, Quest, Speaker, changed, changes, slug
+from .interfaces import FOLDER, GENERIC, Node, Quest, Speaker, slug
 from .source import LAYERS, Thing
 
 
@@ -373,7 +374,7 @@ class Classic:
             maps = folder / "maps"
             shutil.copytree(self._root / FOLDER, maps / "interfaces")
             for file in {change["file"] for change in changes()}:
-                path = folder / file
+                path = folder / file  # Not a map: the scripts are not given any.
                 if path.exists():
                     path.write_bytes(changed(path.read_bytes(), file))
             (maps / "python").mkdir()
@@ -1233,6 +1234,23 @@ class Deed(NamedTuple):
     near: Optional[tuple[int, str, int, int]]  # Layer, name, and how far away.
 
 
+# What a script may call without a word in its trigger: Classic counts, plays or saves here.
+UNSEEN = {"Sound", "JournalIntent", "JournalCommit", "JournalAbort"}
+UNSEEN |= {"MetricAdd", "MetricKeyedAdd", "MetricMarkUnique"}
+# What the comparison looks at in another way: the inventory, the quests and a safe place.
+SEEN_ELSEWHERE = {"inv", "env", "quest_container", "savebed_map", "bed_x", "bed_y"}
+
+
+def _looks(thing: _Object, *without: str) -> dict[str, Any]:
+    """Return everything about an object that a script could change."""
+
+    return {
+        key: value
+        for key, value in vars(thing).items()
+        if not key.startswith("_") and key not in SEEN_ELSEWHERE and key not in without
+    }
+
+
 class _Doer(_Player):
     def __init__(self, classic: Classic, deed: Deed, quest: Optional[Quest], events):
         super().__init__(deed.situation, quest, events)
@@ -1240,8 +1258,8 @@ class _Doer(_Player):
         self.map = self
 
     def SquaresAround(self, tiles):
-        around = range(-tiles, tiles + 1)
-        return [(self, x, y) for x in around for y in around]
+        around = range(-tiles, tiles + 1)  # Without the tile of the player.
+        return [(self, x, y) for x in around for y in around if x or y]
 
     def GetLayer(self, x, y, layer):
         if self._near and self._near[0] == layer and self._near[2:] == (x, y):
@@ -1252,6 +1270,13 @@ class _Doer(_Player):
         made = self._classic._create(arch)
         made.InsertInto(self)
         return made
+
+    def __getattr__(self, name):
+        if name in UNSEEN:
+            return lambda *_, **__: None
+        if name.startswith("__"):
+            raise AttributeError(name)
+        raise ConversionError(f"no trigger has the effect of {name}")
 
 
 class _Trigger(Converted):
@@ -1274,7 +1299,7 @@ class _Trigger(Converted):
             if self._deed.near:
                 layer, name, x, y = self._deed.near
                 found = (LAYERS[layer], name) == (condition["layer"], condition["named"])
-                found = found and max(abs(x), abs(y)) <= condition["tiles"]
+                found = found and 1 <= max(abs(x), abs(y)) <= condition["tiles"]
         else:
             return super().holds(condition)
         return found is not condition.get("not", False)
@@ -1307,7 +1332,7 @@ def _deeds(definition: Mapping[str, Any], quest: Optional[Quest], title_of, targ
     around = [(x, y) for x in (-1, 0, 1) for y in (-1, 0, 1)]
     for layer, name in targets:
         places += [(0, (layer, name, x, y)) for x, y in (*around, (2, 0), (0, -2))]
-        places += [(0, (layer + 1, name, 0, 0)), (0, (layer, name + " ", 0, 0))]
+        places += [(0, (layer + 1, name, 1, 0)), (0, (layer, name + " ", 1, 0))]
     counts = [
         [
             (node, number)
@@ -1389,7 +1414,10 @@ def _in_classic(classic: Classic, code: CodeType, deed: Deed, quest, definition,
     if "item" in definition:
         thing = player.FindObject(archname=definition["item"])
     else:
-        thing = _Object(**dict.fromkeys(checks.flags, False))
+        # Not yes and not no, so that both would be a change.
+        thing = _Object(nrof=10, **dict.fromkeys(checks.flags))
+    before, carried = (_looks(player), _looks(thing, "nrof")), list(player.inv)
+    pile = thing.nrof
     classic._events, classic._meeting = events, None
     exec(code, {"__name__": "trigger", "activator": player, "pl": player, "me": thing})
     returned = None
@@ -1402,10 +1430,20 @@ def _in_classic(classic: Classic, code: CodeType, deed: Deed, quest, definition,
             result.append(("tell", event[1].strip("\n"), event[2] and event[2].lower()))
         else:
             result.append(event)
-    if "item" not in definition:
-        changes = {checks.flags[flag]: vars(thing)[flag] for flag in checks.flags}
-        if any(changes.values()):
-            result.append(("change_item", {key: on for key, on in changes.items() if on}))
+    if definition["when"] == "pick_up":
+        own = {flag: vars(thing)[flag] for flag in checks.flags}
+        fields = {checks.flags[flag]: on for flag, on in own.items() if on is not None}
+        if fields:
+            result.append(("change_item", fields))
+        vars(thing).update(dict.fromkeys(checks.flags))
+    # The number of a used item is in the inventory, which is compared as well.
+    others = [] if "item" in definition else [(pile, thing.nrof)]
+    others += zip(before, (_looks(player), _looks(thing, "nrof")))
+    for made in player.inv:
+        if not any(made is one for one in carried):
+            fresh = classic._create(made.archname)
+            others.append((_looks(fresh, "nrof", "thing"), _looks(made, "nrof", "thing")))
+    result += [("changes something else", old, new) for old, new in others if old != new]
     return returned, result, Meeting.state(SimpleNamespace(_player=player))  # type: ignore[arg-type]
 
 

@@ -13,7 +13,7 @@ from typing import Any, Mapping, Optional, Sequence
 
 from . import ConversionError
 from .compare import compare
-from .interfaces import changes
+from .changes import changes
 from .names import names
 from .play import Outcome
 from .rules import rules

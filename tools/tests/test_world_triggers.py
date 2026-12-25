@@ -5,7 +5,7 @@ from unittest import mock
 
 from tools.tests.test_world_conversion import thing
 from tools.tests.test_world_dialogue import LOST_STICK, QUEST, SmallWorld, interfaces
-from tools.world_conversion import ConversionError, interfaces as interface_files, show, triggers
+from tools.world_conversion import ConversionError, changes, show, triggers
 
 
 ARCHETYPES = """Object place
@@ -186,6 +186,7 @@ class WorldTriggerTests(SmallWorld):
             self.place("isle/deep/one.py"),
             self.place("/isle/deep/two.py"),
             self.place("/elsewhere.py"),
+            self.place("Arena"),  # A word for another plugin.
         ]
         self.convert(*others)
         self.assertEqual(
@@ -195,6 +196,7 @@ class WorldTriggerTests(SmallWorld):
                 ("/isle/deep/one.py", "step 4: data", ("/a 1,0",)),
                 ("/isle/deep/two.py", "nobody", ("/a 1,0",)),
                 ("/isle/other.py", "step 4: data", ("/a 1,0",)),
+                ("Arena", triggers.UNDECIDED, ("/a 1,0",)),
             ],
         )
 
@@ -230,6 +232,37 @@ class WorldTriggerTests(SmallWorld):
                 with self.assertRaisesRegex(ConversionError, r"^isle\."):
                     self.everything()
 
+    def test_the_comparison_notices_what_only_the_script_does(self):
+        clearing, saw, heap = SCRIPTS
+        first = "    SetReturnValue(1)\n"
+        flag = "    me.f_quest_item = True\n"
+        stick = "                stick.nrof = 2\n"
+        for script, before, more in (
+            (heap, flag, "    me.f_no_drop = True\n"),
+            (heap, flag, "    me.nrof = 1\n"),
+            (heap, flag, "    me.f_identified = False\n"),
+            (saw, first, "    me.value = 0\n"),
+            (saw, stick, "                stick.value = 5\n"),
+            (clearing, IMPORTS, "activator.food = 1\n"),
+            (clearing, IMPORTS, 'activator.WriteKey("a", "b")\n'),
+            (clearing, IMPORTS, "activator.Hit(activator, 5)\n"),
+        ):
+            with self.subTest(more.strip()):
+                self.assertIn(before, SCRIPTS[script])
+                text = SCRIPTS[script].replace(before, before + more, 1)
+                self.add("maps" + script, text)
+                with self.assertRaisesRegex(ConversionError, r"isle\.|the effect of Hit"):
+                    self.everything()
+                self.add("maps" + script, SCRIPTS[script])
+
+    def test_the_own_tile_is_not_beside_the_player(self):
+        """Classic's SquaresAround leaves it out."""
+
+        cases = self.known["isle.saw"]["cases"]
+        cases[0]["if"][0]["tiles"] = 0
+        with self.assertRaisesRegex(ConversionError, "isle.saw"):
+            self.everything()
+
     def test_what_a_trigger_cannot_do_is_refused(self):
         clearing, saw, heap = known_triggers()
         cases = [
@@ -263,6 +296,10 @@ class WorldTriggerTests(SmallWorld):
             ),
             "what the place itself does": self.place(connected=3),
             "without its script": thing("coin", 0, 0),
+            "stop what the place itself": self.place(walk_off=1),
+            "stop what the place itself does": thing(
+                "tree", 0, 0, thing("on_reach", race="/isle/clearing.py")
+            ),
         }
         for why, one in wrong.items():
             with self.subTest(why):
@@ -292,19 +329,51 @@ class ChangeTests(SmallWorld):
             (b"one", b"two\n", False),
         ):
             change = {"file": "a", "old": old.decode(), "new": new.decode()}
-            with mock.patch.object(interface_files, "changes", lambda c=change: [c]):
+            with mock.patch.object(changes, "changes", lambda c=change: [c]):
                 if fits:
-                    self.assertEqual(interface_files.changed(b"one or", "a"), b"two or")
-                    self.assertEqual(interface_files.changed(b"one or", "b"), b"one or")
+                    self.assertEqual(changes.changed(b"one or", "a"), b"two or")
+                    self.assertEqual(changes.changed(b"one or", "b"), b"one or")
                 else:
                     with self.assertRaises(ConversionError):
-                        interface_files.changed(b"one or", "a")
+                        changes.changed(b"one or", "a")
+
+    def test_a_whole_conversion_uses_the_changes(self):
+        script = "/interfaces/isle/mel.xml"
+        self.add(
+            "maps" + script,
+            interfaces(
+                '<interface><dialog name="hello"><message>Go east.</message>'
+                '<response destination="old" message="Old?"/></dialog>\n'
+                '<dialog name="old"><message>Old.</message></dialog></interface>'
+            ),
+        )
+        sign = "arch mouth\nmsg\nTo the east.\nendmsg\nend\n"
+        self.add("arch/triggers.arc", ARCHETYPES)
+        file = "maps" + script
+        known = [
+            {"file": file, "old": "Go east.", "new": "Go west."},
+            {"file": file, "old": '<response destination="old" message="Old?"/>', "new": ""},
+            {
+                "file": file,
+                "old": '<dialog name="old"><message>Old.</message></dialog>',
+                "new": "",
+            },
+            {"file": "maps/a", "old": "To the east.", "new": "To the west."},
+        ]
+        with mock.patch.object(changes, "changes", lambda: known):
+            with mock.patch("tools.world_conversion.play.changes", lambda: known):
+                documents = self.convert(self.speaker(script), sign)
+        text = json.dumps(documents)
+        for gone in ("Go east.", "To the east.", "Old?", "Old."):
+            self.assertNotIn(gone, text)
+        self.assertIn("Go west.", text)
+        self.assertIn("To the west.", text)
 
     def test_the_changes_fit_the_real_files(self):
         root = Path(__file__).resolve().parents[2]
-        for file in {change["file"] for change in interface_files.changes()}:
+        for file in {change["file"] for change in changes.changes()}:
             text = (root / file).read_bytes()
-            changed = interface_files.changed(text, file)
+            changed = changes.changed(text, file)
             self.assertNotEqual(changed, text)
             self.assertEqual(changed.count(b"\n"), text.count(b"\n"))
 

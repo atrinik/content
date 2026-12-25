@@ -209,7 +209,7 @@
       "/python/generic/postoffice_mailbox.py",
       "/python/guilds/",
       "/python/houses/",
-      "/shattered_islands/Arena",
+      "Arena",
       "/shattered_islands/scripts/strakewood_island/greyton/greyton.arena"
     ],
     "nothing, it can be dropped": ["/planes/creation/scripts/"]

@@ -22,6 +22,7 @@ from .source import LAYERS, Source, Thing, Values
 
 TABLE = Path(__file__).with_name("triggers.json")
 MAP_EVENT_TYPE = "127"
+SIGN_TYPE = "98"  # Also a magic mouth.
 # Effects of a talk that need its window or its speaker.
 ONLY_IN_TALKS = {
     "cast", "attack_player", "say_aloud", "say_aloud_one_of", "close", "open_trade", "use_beacon"
@@ -75,7 +76,8 @@ def script_of(values: Values, event: Thing, place: str) -> Optional[str]:
     if values.get(event, "type") not in (EVENT_TYPE, MAP_EVENT_TYPE):
         return None
     script = values.get(event, "race")
-    if not script or script.startswith("/"):
+    # Without a "." it is a word for another plugin, such as that of the arena.
+    if not script or script.startswith("/") or "." not in script:
         return script or None
     if not place.startswith("/"):
         raise ConversionError(f"{place}: {script} is named from the folder of a map")
@@ -174,7 +176,9 @@ class Triggers:
             raise refuse(f"is in {owner.name}, not in {trigger['item']}")
         # Reaching a place cannot be prevented, so nothing else may happen there.
         if trigger["when"] == "reach":
-            if self.values.message(owner) is not None or self.values.get(owner, "connected"):
+            does_more = any(self.values.get(owner, key) for key in ("connected", "walk_off"))
+            is_sign = self.values.get(owner, "type") == SIGN_TYPE
+            if does_more or not is_sign or self.values.message(owner) is not None:
                 raise refuse("would stop what the place itself does")
 
     def _check_items(self, source: Source) -> None:

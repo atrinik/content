@@ -33,7 +33,7 @@ the type `trigger`. `event.script` is gone then.
 |---|---|
 | `reach` | A player enters the tile of the thing. Not when they stand there already, and not when they only turn |
 | `use_item` | A player uses the item, by itself or on something |
-| `pick_up` | A player is about to pick up the thing. The cases are looked at before anything moves |
+| `pick_up` | A player is about to pick up the thing where it lies in the world. The cases are looked at before anything moves. What the player then has is an ordinary item: the event stays behind, so taking it out of a bag or picking it up again after dropping it starts nothing |
 
 Only players start triggers. As in a talk, **all conditions are looked at first**, with the
 world as it was, and then the steps are done.
@@ -47,7 +47,7 @@ effect that needs a speaker or a window is not possible in a trigger: the conver
 | Condition | Holds if |
 |---|---|
 | `faces` | The player looks in this `direction` after the step. In Classic's directions, west is towards a lower x |
-| `used_on` | The item is used on a thing with this `layer` and name (`named`), at most so many `tiles` away, also diagonally. **Used by itself**, it holds if there is such a thing within that distance |
+| `used_on` | The item is used on a thing with this `layer` and name (`named`), at most so many `tiles` away, also diagonally, but not on the player's own tile. **Used by itself**, it holds if there is such a thing within that distance |
 
 | Effect | Does |
 |---|---|
@@ -61,19 +61,35 @@ the same to the letter. The layers are `sys`, `floor`, `mask`, `item`, `item2`, 
 
 In Classic the mushrooms in the cave come back when the map resets. The new server has no
 reset, and a quest must not depend on who was there first. So `stays_for_others` means that
-each player finds the things for themselves: whoever takes one no longer sees it, and all
-others still do. How long that lasts is up to the server. This is a deliberate difference
-from Classic.
+each player finds the things for themselves:
+
+- The server counts for each player and each pile how many they have taken. Taking 3 of 10
+  leaves 7 for this player and 10 for everybody else. At 0 the pile is gone for them.
+- **It has to come back.** The mushrooms vanish when they are dropped, so somebody can lose
+  what they took. If the piles stayed empty for good, the quest could no longer be done. The
+  piles must be full again when the player comes back to the place after they left it. The
+  conditions already refuse whoever has enough.
+
+This is a deliberate difference from Classic, where all share the same piles until the reset.
+
+## What players must not learn
+
+As in [talks](WORLD_DIALOGUE.md#what-players-must-not-learn), only what was reached may be
+sent: the text and `color` of a `tell`, the text, `help` and `seconds` of a `hint`, and the
+looks and `count` of an item that was given. **Never sent**: the name of a trigger,
+`event.does`, `cases` with their conditions, what a trigger would do, and where the places
+are that start one by `reach`. Those are invisible in Classic as well.
 
 ## Changed on purpose
 
-`tools/world_conversion/changes.json` lists the few texts and places in which the new world
+`tools/world_conversion/changes.json` lists the few texts and places, in interface files and maps, in which the new world
 differs from Classic on purpose, with the reason. The Classic files stay as they are. The
 converter reads them with these changes, and so does the comparison, so that everything
 else is still compared. `changed_on_purpose` in the report repeats the list.
 
 Now it holds one thing: the boat from the Deserted Island goes straight to Brynknot,
-because Incuna comes later.
+because Incuna comes later. Until then nobody and no sign on the ship in Brynknot offers the
+way back to Incuna.
 
 ## What is left
 
@@ -100,7 +116,8 @@ and help page exists, and that the trigger fits every place where the script was
 Classic's own `QuestManager.py`. It goes through every state of the quest parts that the
 trigger names, with none, some, enough and too many of the items, all directions, and the
 things of `used_on` at every distance that matters, with a wrong name and in a wrong layer.
-Both sides must tell, give, take, change, prevent and save the same. Every case must come
-up at least once.
+Both sides must tell, give, take, change, prevent and save the same. If a script calls or
+changes anything else, the comparison stops. Only sounds, the journal and statistics are
+passed over. Every case must come up at least once.
 
 Empty lines around a text, which Classic uses for spacing, are not compared.

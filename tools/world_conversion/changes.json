@@ -8,6 +8,12 @@
   {
     "file": "maps/interfaces/quests/escaping_deserted_island/quest.xml",
     "why": "Incuna comes with step 4. Until then the boat goes from the Deserted Island to Brynknot",
+    "old": "You feel tired after all that hard work, perhaps you should speak to {npc.name}...",
+    "new": "You feel tired after all that hard work and sleep through most of the journey. When you wake up, the ship lies in the harbor of Brynknot."
+  },
+  {
+    "file": "maps/interfaces/quests/escaping_deserted_island/quest.xml",
+    "why": "Incuna comes with step 4. Until then the boat goes from the Deserted Island to Brynknot",
     "old": "/shattered_islands/world_-6_79 4 6 savebed",
     "new": "/shattered_islands/world_0_70 1 14 savebed"
   },
@@ -28,5 +34,17 @@
     "why": "Incuna comes with step 4. Until then the boat goes from the Deserted Island to Brynknot",
     "old": "        <dialog name=\"incuna\">\n            <close/>\n            <action teleport=\"/shattered_islands/world_2_87 5 6\"/>\n        </dialog>",
     "new": "\n\n\n"
+  },
+  {
+    "file": "maps/shattered_islands/world_0_70",
+    "why": "Incuna comes with step 4. Until then the boat goes from the Deserted Island to Brynknot",
+    "old": "You should talk to Sam Goodberry if you wish to sail back to Incuna...",
+    "new": "There is nothing for you to do below deck."
+  },
+  {
+    "file": "maps/shattered_islands/world_0_70",
+    "why": "Incuna comes with step 4. Until then the boat goes from the Deserted Island to Brynknot",
+    "old": "This ship will take you to back to Incuna.\nendmsg\nname To Incuna\n",
+    "new": "This ship is not sailing anywhere at the moment.\nendmsg\nname Sam Goodberry's ship\n"
   }
 ]

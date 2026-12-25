@@ -8,9 +8,11 @@ import os
 from pathlib import Path
 from typing import Iterator, Mapping, NamedTuple, Optional, Sequence
 
-from tools.content_core import Document, Node, parse_bytes, parse_file
+from tools.content_contracts.contracts import confined_file
+from tools.content_core import Document, Node, parse_bytes
 
 from . import ConversionError
+from .changes import changed
 from .interfaces import Quest, Speaker, load_interfaces
 
 
@@ -87,7 +89,9 @@ def _content(
 
 
 def _parse(root: Path, relative: str, format_name: str) -> Document:
-    document = parse_file(root, relative, format_name=format_name)
+    path = confined_file(root.resolve(strict=True), relative, "authored content input")
+    text = changed(path.read_bytes(), relative)
+    document = parse_bytes(text, path=relative, format_name=format_name)
     if not document.valid:
         raise ConversionError(f"{relative}: the content core rejects this file")
     return document

@@ -135,6 +135,7 @@ class SmallWorld(unittest.TestCase):
             world.findings,
             world.left_out,
             world.talk_findings,
+            world.scripts,
         ).talks
 
     def left(self, *kinds):

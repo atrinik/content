@@ -20,8 +20,9 @@ from .dialogue import BROKEN, PYTHON, SERVICE, UNUSED, WINDOW
 from .interfaces import SERVICES_FILE, services, speaker_id
 from .layout import LOOP, OFFSETS, filename_coordinates
 from .names import Entry, Names, companion, companion_applies, names
-from .play import Case, Checks, Classic, Outcome, asked, play
+from .play import Case, Checks, Classic, Outcome, asked, play, play_triggers
 from .rules import LEVELS, TABLE
+from .triggers import Script, script_of, table as trigger_table
 from .source import (
     INTO_SOLID,
     ClassicMap,
@@ -56,7 +57,7 @@ class _World(NamedTuple):
 
 Flat = Mapping[str, Any]
 PLACED = ("x", "y", "layer", "sub_layer", "z")
-TALKS = {"event.dialogue", "event.script"}
+TALKS = {"event.dialogue", "event.script", "event.does"}
 OBJECT_KEYS = set("at proto layer sub_layer z fields inventory portal".split())
 
 
@@ -98,6 +99,8 @@ class _Fields:
         self.place = ""  # Of what is compared now.
         self.traders: list[_Trader] = []
         self.rules = _read(TABLE)
+        self.triggers: set[str] = set()
+        self.scripts: Counter[str] = Counter()  # Those that are still in the world.
 
     def materials(self, definitions, materials: Mapping[str, Material]) -> None:
         numbers = {tuple(item): number for number, item in materials.items()}
@@ -265,12 +268,23 @@ class _Fields:
         """Put Classic's script back where an event names a dialogue."""
 
         script = self.values.get(thing, "race") or ""
+        trigger = trigger_table().triggers.get(own.get("event.does", ""))
+        if trigger:
+            self.triggers.add(own["event.does"])
+            if trigger["script"] != script_of(self.values, thing, self.place):
+                raise ConversionError(f"{thing.name}: {script} became another trigger")
+            if own.keys() & {"event.script", "event.dialogue"}:
+                raise ConversionError(f"{thing.name}: both a trigger and a script")
+            rest = {key: value for key, value in own.items() if key != "event.does"}
+            return {**rest, "event.script": script}
         name = self.values.get(owner, "name") if owner else None
         speaker = speaker_id(script, name) if own.keys() & TALKS else None
         speaker = speaker if speaker in self.speakers else None
         if own.get("event.dialogue") != speaker:
             raise ConversionError(f"{thing.name}: {script} became another dialogue")
         if not speaker:
+            if "event.script" in own:
+                self.scripts[script_of(self.values, thing, self.place) or ""] += 1
             return own
         if "event.script" in own:
             raise ConversionError(f"{thing.name}: both a dialogue and a script")
@@ -656,6 +670,7 @@ def _talks(
     root: Path,
     records,
     trades: Mapping[int, Mapping[str, Any]],
+    triggers: Mapping[str, tuple[str, Mapping[str, Any]]],
     findings=(),
 ) -> Optional[Outcome]:
     """Hold every conversation in Classic's scripts and in the definitions."""
@@ -684,6 +699,13 @@ def _talks(
         if as_usual:
             apart.add("no_drop")
         own = tuple(field for field in thing.fields if field[0] not in apart)
+        # What every item of this kind does is in the trigger, not in the item.
+        does = {
+            trigger["script"]
+            for trigger in trigger_table().triggers.values()
+            if trigger.get("item") == thing.name.lower()
+        }
+        inside = tuple(c for c in thing.children if values.get(c, "race") not in does)
         proto = step.get("item", step.get("spell"))
         item = {
             "proto": proto,
@@ -692,7 +714,9 @@ def _talks(
             "fields": step.get("fields", {}),
             "inventory": step.get("holds", ()),
         }
-        return fields.same_object(thing._replace(fields=own), item, False)
+        return fields.same_object(
+            thing._replace(fields=own, children=inside), item, False
+        )
 
     holders = _holders(original, values)
     cases = []
@@ -713,7 +737,12 @@ def _talks(
                     trades.get(id(event)),
                 )
             )
-    checks = Checks(title_of, place_of, same_gift)
+    flags = {
+        "f_" + entry["classic"]: entry["name"]
+        for entry in names().entries
+        if entry["classic"] in ("quest_item", "startequip", "identified")
+    }
+    checks = Checks(title_of, place_of, same_gift, flags)
 
     def name_of(thing: Thing) -> str:
         return values.get(thing, "name") or ""
@@ -722,7 +751,9 @@ def _talks(
         return values.get(thing, "title") or "", _worth(values, thing)
 
     with Classic(source.root, name_of, goods_of) as classic:
-        return play(classic, cases, dialogues, quests, checks)
+        outcome = play(classic, cases, dialogues, quests, checks)
+        count = play_triggers(classic, triggers, source.quests, quests, checks)
+        return outcome._replace(triggers=count)
 
 
 def _worth(values: Values, thing: Thing) -> int:
@@ -1077,6 +1108,24 @@ def _portal(path, thing, portal, records, values) -> bool:
     return place == (plane, layer, at)
 
 
+def _triggers(
+    fields: _Fields, root: Path, scripts: Sequence[Script]
+) -> dict[str, tuple[str, Mapping[str, Any]]]:
+    """Return the script and definition of each trigger. All other scripts are listed."""
+
+    listed = {script.script: len(script.places) for script in scripts}
+    if listed != fields.scripts:
+        raise ConversionError("the list of scripts differs from those in the world")
+    known = trigger_table().triggers
+    still = fields.scripts.keys() & {item["script"] for item in known.values()}
+    if still:
+        raise ConversionError(f"these scripts should be triggers: {sorted(still)}")
+    found = [_read(path) for path in root.glob("defs/trigger/*.jsonc")]
+    if {item["id"] for item in found} != fields.triggers:
+        raise ConversionError("the triggers differ from those that something in the world starts")
+    return {item["id"]: (known[item["id"]]["script"], item["fields"]) for item in found}
+
+
 def _left_out(prototypes, fields: _Fields, listed) -> None:
     expected = fields.left_out
     for name, source in prototypes.items():
@@ -1103,13 +1152,15 @@ def compare(
     findings: Iterable[tuple] = (),
     left_out: Mapping[tuple, Sequence[str]] = {},
     talk_findings: Sequence[tuple] = (),
+    scripts: Sequence[Script] = (),
 ) -> Compared:
     """Return what was compared, or raise on any difference.
 
     An exit without a portal must be among the findings, which are tuples of
     a kind, a map path, x, y and an object name. A setting nothing uses must be in
     `left_out`, by kind, field, value and reason, once for every place. A text that is
-    not in the world must be on a line, or inside something, of `talk_findings`.
+    not in the world must be on a line, or inside something, of `talk_findings`. The
+    scripts that are still in the world must be in `scripts`, with all their places.
     """
 
     original = source
@@ -1180,6 +1231,7 @@ def compare(
     dialogues = _definitions_of("dialogue", source.speakers, root)
     _taken_apart(original, source, dialogues, values)
     trades = _trades(original, source, fields, root)
-    talks = _talks(source, original, fields, root, records, trades, talk_findings)
+    triggers = _triggers(fields, root, scripts)
+    talks = _talks(source, original, fields, root, records, trades, triggers, talk_findings)
     _left_out(prototypes, fields, left_out)
     return Compared(count, talks)

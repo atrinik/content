@@ -1,0 +1,32 @@
+[
+  {
+    "file": "maps/interfaces/quests/escaping_deserted_island/quest.xml",
+    "why": "Incuna comes with step 4. Until then the boat goes from the Deserted Island to Brynknot",
+    "old": "I think we should head for Incuna - we should be close by, as I saw the island in the distance, before the storm hit us. We could take refuge there for a little while, and resupply, in order to continue the journey to Strakewood. And you need to regain your memory... Perhaps learning some basic fighting in Incuna from the townsfolk would refresh your memory.",
+    "new": "I think we should head straight for Strakewood, as you wanted, and land in Brynknot. We should be close by, as I saw the island in the distance, before the storm hit us. And you need to regain your memory... Perhaps learning some basic fighting in Brynknot from the townsfolk would refresh your memory."
+  },
+  {
+    "file": "maps/interfaces/quests/escaping_deserted_island/quest.xml",
+    "why": "Incuna comes with step 4. Until then the boat goes from the Deserted Island to Brynknot",
+    "old": "/shattered_islands/world_-6_79 4 6 savebed",
+    "new": "/shattered_islands/world_0_70 1 14 savebed"
+  },
+  {
+    "file": "maps/interfaces/strakewood_island/brynknot/sam_goodberry.xml",
+    "why": "Incuna comes with step 4. Until then the boat goes from the Deserted Island to Brynknot",
+    "old": " If you wish to sail back to Incuna, come see me any time.",
+    "new": ""
+  },
+  {
+    "file": "maps/interfaces/strakewood_island/brynknot/sam_goodberry.xml",
+    "why": "Incuna comes with step 4. Until then the boat goes from the Deserted Island to Brynknot",
+    "old": "<response destination=\"incuna\" message=\"Let's go back to Incuna.\"/>",
+    "new": ""
+  },
+  {
+    "file": "maps/interfaces/strakewood_island/brynknot/sam_goodberry.xml",
+    "why": "Incuna comes with step 4. Until then the boat goes from the Deserted Island to Brynknot",
+    "old": "        <dialog name=\"incuna\">\n            <close/>\n            <action teleport=\"/shattered_islands/world_2_87 5 6\"/>\n        </dialog>",
+    "new": "\n\n\n"
+  }
+]

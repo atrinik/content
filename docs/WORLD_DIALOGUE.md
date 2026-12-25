@@ -124,6 +124,7 @@ converter refuses a topic for which that would make a difference.
 | `gender` | The player is `male` or `female` |
 | `friend_of` | The `faction` counts the player as a friend |
 | `speaker_fights_player`, `speaker_fights` | The character fights this player, or anyone |
+| `speaker_fights_a` | The character fights someone of this `race` |
 | `event_option` | The event that started the talk has this `event.option` |
 | `has_offers` | The trade of the character has something for this player now |
 | `speaker_uses_bow` | The character can use a bow |
@@ -143,11 +144,12 @@ converter refuses a topic for which that would make a difference.
 | `attack_player` | The character attacks the player |
 | `use_beacon` | Uses what holds the `beacon` of this name, for example a lever |
 | `say_aloud` | The character says the `text` for all to hear |
+| `say_aloud_one_of` | The same with one of the `texts`, picked at random |
 | `hint` | Shows the `text` with a link to the page `help` for some `seconds` |
 | `open_trade` | Opens the trade window of the character, beside the talk. See [Trade](WORLD_TRADE.md) |
 | `close` | Closes the window. What follows still happens |
 
-Triggers and scripts use the same names for the same things. A name never changes its
+[Triggers](WORLD_TRIGGERS.md) and scripts use the same names for the same things. A name never changes its
 meaning; something different gets a new name. `tools/world_conversion/dialogue.py` holds
 both lists.
 
@@ -158,8 +160,8 @@ them and why, quests they have not begun, and what an answer will do. The rule g
 field, so that the server does not have to judge a text:
 
 - **May be sent**, once the server has worked through the topic: the text of `say`,
-  `say_one_of` (only the one picked), `tell`, `show`, `give`, `teach`, `say_aloud` and
-  `hint` steps that were reached, their `color`, the looks and `count` of the item, the
+  `say_one_of` and `say_aloud_one_of` (only the one picked), `tell`, `show`, `give`, `teach`,
+  `say_aloud` and `hint` steps that were reached, their `color`, the looks and `count` of the item, the
   `help` and `seconds` of a hint, the text of `answer` steps that were reached, `title` and
   `shows_player`.
 - **May be sent for parts that have begun**: the quest's `name`, and the `name`, `text` and
@@ -186,7 +188,7 @@ and reason:
 | `waits for step 4: Python code` | Python decides something. The topic is `is_incomplete` |
 | `waits for step 4: a service` | What guards say who stop a player for a bounty, and those who end it for money |
 | `left out: the trade window asks it` | What a merchant says before a purchase, such as how many the player wants |
-| `waits for a trigger: only a script can give it` | A part needs an item that no map, treasure list or talk gives |
+| `waits for a trigger: only a script can give it` | A part needs an item that no map, treasure list, talk or trigger gives |
 | `waits for step 4: an apartment` | The program of Classic gives the player an apartment here |
 | `broken: ...` | Something that is named does not exist: an item to give, a place, a topic and so on. If an effect cannot be written, the topic is `is_incomplete` |
 | `left out: nothing uses it` | A key of Classic's client that a hint names |

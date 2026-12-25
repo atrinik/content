@@ -48,7 +48,6 @@ INSIDE_GOODS = "broken: goods inside other goods, which nobody can buy"
 NOTHING = "broken: a merchant without goods"
 NEVER = "broken: a trade that no talk opens"
 WAITS = "waits for step 4: a service with a program of its own"
-WAITS_FOR_SCRIPTS = "waits for the scripts: a character with words in Python"
 NO_SUCH_OFFER = "broken: words for an offer that is not there"
 TOO_CHEAP = "costs less than another pays for it"
 
@@ -70,11 +69,7 @@ class Table:
         self.shopkeepers_buy: Mapping[str, Any] = table["shopkeepers_buy"]
         self.bartenders_buy: Mapping[str, Any] = table["bartenders_buy"]
         self.services: Mapping[str, list[Mapping[str, Any]]] = table["services"]
-        self.waits: Mapping[str, tuple[str, str]] = {
-            script: (kind, what)
-            for kind, name in ((WAITS, "waits"), (WAITS_FOR_SCRIPTS, "waits_for_scripts"))
-            for script, what in table[name].items()
-        }
+        self.waits: Mapping[str, str] = table["waits"]
         self.left_out: Mapping[str, str] = table["left_out"]
 
 
@@ -179,8 +174,7 @@ class Shops:
             if self.values.integer(child, "type") == EVENT:
                 found = self.known.waits.get(self.values.get(child, "race") or "")
                 if found:
-                    kind, what = found
-                    self._find(kind, place, self.values.get(thing, "name") or "", what)
+                    self._find(WAITS, place, self.values.get(thing, "name") or "", found)
             self._list_waiting(place, child)
 
     def _find(self, kind: str, place: str, who: str, reason: str) -> None:

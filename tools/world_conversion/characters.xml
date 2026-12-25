@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- What characters say who have a script in place of an interface file. `play.py`
+     compares it with that script. The words of guards are in services.xml. -->
+<interfaces>
+    <interface npc_id="guard" state="fights_a_demon">
+        <and><check enemy="any" enemy_race="demon"/></and>
+        <dialog name="hello">
+            <say><choice>
+                <message>Die, you filth!</message>
+                <message>Arrghhh!!</message>
+                <message>Begone, evil spawn of the devil!</message>
+            </choice></say>
+        </dialog>
+    </interface>
+    <interface npc_id="guard" state="fights">
+        <and><check enemy="any"/></and>
+        <dialog name="hello">
+            <say><choice>
+                <message>Die, you filth!</message>
+                <message>Arrghhh!!</message>
+            </choice></say>
+        </dialog>
+    </interface>
+    <interface npc_id="guard" inherit="Guard.Guard"/>
+</interfaces>

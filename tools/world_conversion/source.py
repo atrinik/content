@@ -24,6 +24,7 @@ FLOOR_TYPES = (68, 71)  # A shop's and any other.
 DOOR_TYPE, CHECK_TYPE = 20, 64
 SOLID_TYPES = (*FLOOR_TYPES, 77, 91)  # Walls and gates too, if they block.
 WALKABLE_TERRAIN = 1 | 64  # Ground and shallow water.
+LAYERS = ("sys", "floor", "mask", "item", "item2", "wall", "living", "effect")
 INTO_SOLID = "exit: leads into something solid"
 
 

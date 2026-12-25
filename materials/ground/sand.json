@@ -1,0 +1,155 @@
+{
+  "name": "sand",
+  "kind": "ground",
+  "map_color": "#b0976c",
+  "repeat": {
+    "width": 768,
+    "height": 384
+  },
+  "margin": 0,
+  "tile": {
+    "width": 96,
+    "height": 48
+  },
+  "height": {
+    "file": "relief",
+    "channel": "alpha",
+    "flat": 128,
+    "steps_per_pixel": 12
+  },
+  "bytes": 1254556,
+  "files": {
+    "sand.png": {
+      "use": "color",
+      "scale": 1.0,
+      "width": 768,
+      "height": 384,
+      "bytes": 282421,
+      "sha256": "e31fdddeefccb9ad8428bac6bb0b73c06a4b0db25c0e05623fafdf946a1bf97c"
+    },
+    "sand-relief.png": {
+      "use": "relief",
+      "scale": 1.0,
+      "width": 768,
+      "height": 384,
+      "bytes": 738264,
+      "sha256": "ad1abdddac2c32e38aecd51b9258ad4f2be5e568554cc55e74a2883d01b9c4f9"
+    },
+    "sand-half.png": {
+      "use": "color",
+      "scale": 0.5,
+      "width": 384,
+      "height": 192,
+      "bytes": 58309,
+      "sha256": "0a4ae5e55e5a4d505bffe13d0251ead93060eed6672be4e92d068a4d9fa64fda"
+    },
+    "sand-half-relief.png": {
+      "use": "relief",
+      "scale": 0.5,
+      "width": 384,
+      "height": 192,
+      "bytes": 175562,
+      "sha256": "797fe506f61aef50541a738fbea9cf19ad9ec9e9c38478cab3f8205e551bac40"
+    }
+  },
+  "sources": {},
+  "measured": {
+    "relief": 0.09,
+    "brightness": 154.0,
+    "darkest": 0.953,
+    "lightest": 183.0,
+    "seam_side": 0.9,
+    "seam_top": 0.86,
+    "stripe": 0.006,
+    "clear": false
+  },
+  "warnings": [],
+  "recipe": {
+    "file": "sand.toml",
+    "sha256": "315bbbd1939c9c82189cf1f76b05cd1f31ec1afe84644439f7987da58074b3ac",
+    "resolved": {
+      "name": "sand",
+      "kind": "ground",
+      "seed": 6,
+      "build": {
+        "way": "sand",
+        "base": [
+          204.0,
+          178.0,
+          130.0
+        ],
+        "dark": [
+          180.0,
+          152.0,
+          106.0
+        ],
+        "pebbles": 50,
+        "pebble_size": [
+          0.9,
+          1.8
+        ],
+        "pebble_tones": [
+          [
+            170.0,
+            150.0,
+            118.0
+          ],
+          [
+            156.0,
+            137.0,
+            108.0
+          ]
+        ]
+      },
+      "look": {
+        "color": [
+          180.0,
+          154.0,
+          111.0
+        ],
+        "bright": 154.0,
+        "darkest": 0.5,
+        "lightest": 1.75,
+        "sharpen": 0.2
+      },
+      "relief": {
+        "tilt": 0.09,
+        "shine": 0
+      },
+      "sources": {},
+      "size": {
+        "width": 768,
+        "height": 384,
+        "margin": 0
+      }
+    }
+  },
+  "tools": {
+    "sprite-material": {
+      "version": "1",
+      "files": {
+        "sprite_render/__init__.py": "bbdd895647466d70bf3d7d630c81600a84d2e35c79da95c5c1d7a7521fcef6de",
+        "sprite_render/assemble.py": "b6debccbb3f65e8f49885cd8bb173ce1802a926ad4498db2823a0ce4332ea549",
+        "sprite_render/finish.py": "16063dbb41a8dccc3d119646a961113072923de9c469253669eb8471e22f856a",
+        "sprite_render/material.py": "3264fb3470d3cd56c8d86ec74904d0dd524577489e042b685977f54877dd7a4e",
+        "sprite_render/material_ground.py": "51c0052866eb4d996d3599163dfc45ba6d3af08ab41fae29b5306065db8f5736",
+        "sprite_render/material_make.py": "f7bed80fed0f7123dee5f096a223bbcef7342f5b8d6b9ccd0d3667d703a275c4",
+        "sprite_render/material_tools.py": "edbf0eab413033ba40656faba3d69bc300a4b76303cd4eddb8dc8c514f5132cb",
+        "sprite_render/material_ways.py": "4b635eccc1b4b86e95ce2baa4d652b977aad3c564104bc5aad5823239685403b",
+        "sprite_render/png.py": "0c5d15c0a801fd6a7578bf2894b09c34b939b138885b3496b0cbcbdd3d00238b",
+        "sprite_render/recipe.py": "e9a64d9d50d48e80499f02ea0a6656e399bba53a0bf3ed2326aee9bcf080023c",
+        "sprite_render/run.py": "c66b48034827bd55870aa83e83f15d9b0bfbd31eac1ecd793a0a849d96f09a0a",
+        "sprite_render/scene.py": "9873795949bc97b547546179bf955c9a80c46cc1362283e66127463f8d6d4a8a",
+        "sprite_render/scene_assemble.py": "57cd36bf1556ea2b64f437b000808c899bb39bbbcc6f767407777054dc110746",
+        "presets/atrinik.toml": "464019067911c682f8164befbade81f66f0a32eb8a0b012eef5c304de8867961",
+        "presets/lpc.toml": "2e4ba1b9a315c029c566dfaeea93ac0cbcedbbb6b6ca72263a4b9ebfa7b65670"
+      }
+    },
+    "blender": {
+      "version": "5.2.6",
+      "build_hash": "7ff2de0bb2c1",
+      "archive_sha256": "cb46b4a3f2cb033e4a1813d024ca5b184bd8738194e5aca8e6d313cd8a4cde4e",
+      "used for": "its Python, numpy and OpenImageIO"
+    }
+  }
+}

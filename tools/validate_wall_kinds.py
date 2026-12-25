@@ -2,7 +2,8 @@
 
 Clients draw `materials/kinds.json` instead of the old pictures and leave a
 picture alone that is not in it, so a gap or a slip would show only in the game.
-docs/WALL_KINDS.md explains the table.
+docs/WALL_KINDS.md explains the table. The pictures of ground beside it have no
+table yet; docs/GROUND_MATERIALS.md explains them, and their files are checked here.
 """
 
 from __future__ import annotations
@@ -37,6 +38,8 @@ MATERIAL_SCHEMA = Path("schemas/wall-kinds-v1/material.schema.json")
 CREDITS = "credits.md"
 RECORD = "materials.provenance.json"
 SHARED_FILES = ("COPYING", CREDITS, RECORD)
+# The folder beside the table with the materials of ground, which share some names.
+GROUND = "ground"
 # Folders below arch/ with walls, rocks and roofs. The table has to name every
 # picture in them that a map uses, also those that stay pictures.
 FOLDERS = (
@@ -68,6 +71,8 @@ NEEDS: Mapping[str, tuple[str, ...]] = {
 PLACEMENTS = {"wall": "edges", "cut": "without", "round": "without", "slope": "high", "roof": "fall"}
 ONLY_FOR = {"thickness": "wall", "opening": "wall", "top": "wall", "eave": "roof", "why": "picture"}
 CAPS = ("own", "none")
+# Bits and colour type of a PNG file with red, green, blue and alpha.
+RGBA = bytes((8, 6))
 
 
 class Report:
@@ -267,78 +272,112 @@ def _check_pictures(
 
 def _check_files(
     root: Path, table: Mapping[str, Any], schema: Mapping[str, Any], report: Report
-) -> int:
-    """Check that materials are there, or planned, and that their files are whole."""
+) -> tuple[int, int]:
+    """Check that materials are there, or planned, and that all files are whole.
+
+    Return how many materials of walls and of ground have files.
+    """
 
     folder = root / TABLE.parent
     expected = {TABLE.name, *SHARED_FILES}
     ready = 0
     for name, material in table["materials"].items():
-        about = folder / f"{name}.json"
-        if not about.is_file():
+        if not (folder / f"{name}.json").is_file():
             if "planned" not in material:
                 report.add("material-without-files", material=name)
             continue
-        expected.add(about.name)
         ready += 1
         if "planned" in material:
             report.add("planned-material-with-files", material=name)
-        try:
-            described = load_json(about)
-            validate_instance(described, schema)
-        except ContractError as error:
-            report.add("material-schema", material=name, message=str(error))
-            expected.update(path.name for path in folder.glob(f"{name}*.png"))
-            continue
-        if described["name"] != name:
-            report.add("material-of-another-name", material=name)
-        if not any(file["use"] == "color" and file["scale"] == 1 for file in described["files"].values()):
-            report.add("material-without-picture", material=name)
-        for file, facts in described["files"].items():
-            expected.add(file)
-            path = folder / file
-            if Path(file).name != file or path.is_symlink() or not path.is_file():
-                report.add("missing-file", material=name, file=file)
-                continue
-            data = path.read_bytes()
-            if len(data) != facts["bytes"] or hashlib.sha256(data).hexdigest() != facts["sha256"]:
-                report.add("changed-file", material=name, file=file)
-                continue
-            margin = described.get("margin", 0)
-            sizes = tuple((described["repeat"][side] + margin) * facts["scale"] for side in ("width", "height"))
-            if not _png_size(data) == (facts["width"], facts["height"]) == sizes:
-                report.add("size-of-picture", material=name, file=file)
+        expected |= _check_material(folder, name, schema, report)
     if ready:
-        _check_record(folder, expected - {TABLE.name, "COPYING", RECORD}, report)
+        _check_record(folder, "", expected - {TABLE.name, "COPYING", RECORD}, report)
+
+    ground = folder / GROUND
+    kinds = sorted(path.stem for path in ground.glob("*.json") if path.name != RECORD)
+    if ground.is_dir():
+        files = {CREDITS}
+        for name in kinds:
+            files |= _check_material(folder, f"{GROUND}/{name}", schema, report)
+        _check_record(ground, f"{GROUND}/", {Path(file).name for file in files}, report)
+        expected |= {f"{GROUND}/{file}" for file in SHARED_FILES} | (files - {CREDITS})
+
     for path in sorted(folder.rglob("*")):
         file = path.relative_to(folder).as_posix()
         if not path.is_dir() and file not in expected:
             report.add("file-of-no-material", file=file)
-    return ready
+    return ready, len(kinds)
 
 
-def _check_record(folder: Path, files: set[str], report: Report) -> None:
-    """Check that the record of how the pictures were made has the hashes of the files."""
+def _check_material(
+    folder: Path, material: str, schema: Mapping[str, Any], report: Report
+) -> set[str]:
+    """Check the files of one material and return them, as paths below the folder."""
+
+    place, slash, name = material.rpartition("/")
+    place += slash
+    about = f"{material}.json"
+    try:
+        described = load_json(folder / about)
+        validate_instance(described, schema)
+    except ContractError as error:
+        report.add("material-schema", material=material, message=str(error))
+        pictures = (folder / place).glob(f"{name}*.png")
+        return {about, *(path.relative_to(folder).as_posix() for path in pictures)}
+    if described["name"] != name:
+        report.add("material-of-another-name", material=material)
+    if not any(file["use"] == "color" and file["scale"] == 1 for file in described["files"].values()):
+        report.add("material-without-picture", material=material)
+    if place and not {"tile", "height"} <= described.keys():
+        report.add("ground-without-tile-or-height", material=material)
+    if any(described["repeat"][side] % size for side, size in described.get("tile", {}).items()):
+        report.add("repeat-within-a-tile", material=material)
+
+    expected = {about}
+    for file, facts in described["files"].items():
+        expected.add(place + file)
+        path = folder / place / file
+        if Path(file).name != file or path.is_symlink() or not path.is_file():
+            report.add("missing-file", material=material, file=file)
+            continue
+        data = path.read_bytes()
+        if len(data) != facts["bytes"] or hashlib.sha256(data).hexdigest() != facts["sha256"]:
+            report.add("changed-file", material=material, file=file)
+            continue
+        margin = described.get("margin", 0)
+        sizes = tuple((described["repeat"][side] + margin) * facts["scale"] for side in ("width", "height"))
+        if not _png_size(data) == (facts["width"], facts["height"]) == sizes:
+            report.add("size-of-picture", material=material, file=file)
+        elif "height" in described and facts["use"] == "relief" and data[24:26] != RGBA:
+            report.add("relief-without-height", material=material, file=file)
+    return expected
+
+
+def _check_record(folder: Path, place: str, files: set[str], report: Report) -> None:
+    """Check that the record of how the pictures were made has the hashes of the files.
+
+    Findings name a file with its place below the folder of the table.
+    """
 
     for file in SHARED_FILES:
         if not (folder / file).is_file():
-            report.add("missing-file", file=file)
+            report.add("missing-file", file=place + file)
     if not (folder / RECORD).is_file():
         return
     try:
         recorded = load_json(folder / RECORD)
         outputs = recorded.get("outputs") if isinstance(recorded, dict) else None
     except ContractError as error:
-        report.add("bad-record", message=str(error))
+        report.add("bad-record", file=place + RECORD, message=str(error))
         return
     if not isinstance(outputs, dict):
-        report.add("bad-record", message="outputs is not an object")
+        report.add("bad-record", file=place + RECORD, message="outputs is not an object")
         return
     for file in sorted(files | set(outputs)):
         path = folder / file
         found = hashlib.sha256(path.read_bytes()).hexdigest() if file in files and path.is_file() else None
         if found is None or outputs.get(file) != found:
-            report.add("record-of-another-file", file=file)
+            report.add("record-of-another-file", file=place + file)
 
 
 def _png_size(data: bytes) -> tuple[int, int]:
@@ -377,7 +416,7 @@ def validate(root: Path, schema_root: Path = ROOT) -> dict[str, Any]:
         scan = _check_pictures(root, table, report)
         scan["families"] = len(table["families"])
         scan["materials"] = len(table["materials"])
-        scan["materials_ready"] = _check_files(root, table, material_schema, report)
+        scan["materials_ready"], scan["ground"] = _check_files(root, table, material_schema, report)
     return {"ok": not report.diagnostics, "diagnostics": report.diagnostics, "scan": scan}
 
 

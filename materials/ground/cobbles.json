@@ -1,0 +1,231 @@
+{
+  "name": "cobbles",
+  "kind": "ground",
+  "map_color": "#777267",
+  "repeat": {
+    "width": 768,
+    "height": 384
+  },
+  "margin": 0,
+  "tile": {
+    "width": 96,
+    "height": 48
+  },
+  "height": {
+    "file": "relief",
+    "channel": "alpha",
+    "flat": 128,
+    "steps_per_pixel": 12
+  },
+  "bytes": 1752510,
+  "files": {
+    "cobbles.png": {
+      "use": "color",
+      "scale": 1.0,
+      "width": 768,
+      "height": 384,
+      "bytes": 532955,
+      "sha256": "a0425cd86e8bb4988b151b2d34ff5996c45c7c236c04b5edb2038406d1f3abd0"
+    },
+    "cobbles-relief.png": {
+      "use": "relief",
+      "scale": 1.0,
+      "width": 768,
+      "height": 384,
+      "bytes": 860205,
+      "sha256": "a656792c96bd058168a4d30dde06b70ad1d11c750f09952269afb3d27a141d55"
+    },
+    "cobbles-half.png": {
+      "use": "color",
+      "scale": 0.5,
+      "width": 384,
+      "height": 192,
+      "bytes": 142227,
+      "sha256": "eaf50e6cf41a849b95f99ce007f6b45429f71e02bb637f8c15ef13a71a9212cd"
+    },
+    "cobbles-half-relief.png": {
+      "use": "relief",
+      "scale": 0.5,
+      "width": 384,
+      "height": 192,
+      "bytes": 217123,
+      "sha256": "160cfd2591f6553993bf585ed10713db4d1073122d326d0fb30d2e8b46ecd5f6"
+    }
+  },
+  "sources": {
+    "photo": {
+      "title": "Rock Face 03 (rock_face_03)",
+      "authors": [
+        "Dario Barresi",
+        "Rico Cilliers"
+      ],
+      "address": "https://polyhaven.com/a/rock_face_03",
+      "license": "CC0-1.0",
+      "files": {
+        "rock_face_03/rock_face_03_diff_1k.jpg": {
+          "use": [
+            "color"
+          ],
+          "bytes": 927082,
+          "sha256": "ea48e0e47ad42c8bd312476178b1248ec66f0eb19156a26a1c222f2a40caaf2d"
+        },
+        "rock_face_03/rock_face_03_nor_gl_1k.jpg": {
+          "use": [
+            "normal"
+          ],
+          "bytes": 1146788,
+          "sha256": "c6423169583f31715cf0636954bad524e806848a5f2861fcea6794275f726ff0"
+        },
+        "rock_face_03/rock_face_03_disp_1k.jpg": {
+          "use": [
+            "height"
+          ],
+          "bytes": 264231,
+          "sha256": "fb053bfd46cef976da9cfee67f045367469cddd69469dcacd67d3fca4bd41545"
+        }
+      }
+    }
+  },
+  "measured": {
+    "color_side": 0.76,
+    "color_top": 0.82,
+    "normal_side": 1.06,
+    "normal_top": 0.86,
+    "painted light": 0.037,
+    "pieces": 36,
+    "left out shown": 0.0045,
+    "relief": 0.21,
+    "brightness": 114.1,
+    "darkest": 0.713,
+    "lightest": 143.0,
+    "seam_side": 0.74,
+    "seam_top": 0.91,
+    "stripe": 0.019,
+    "clear": false
+  },
+  "warnings": [],
+  "recipe": {
+    "file": "cobbles.toml",
+    "sha256": "8b5f18b3cf088e5a5b7110b0eac7b88af1de161fb488926793299f527a0cbbb6",
+    "resolved": {
+      "light": {
+        "even": 0.95,
+        "wide": 0.06
+      },
+      "name": "cobbles",
+      "kind": "ground",
+      "seed": 3,
+      "sources": {
+        "photo": {
+          "title": "Rock Face 03 (rock_face_03)",
+          "authors": [
+            "Dario Barresi",
+            "Rico Cilliers"
+          ],
+          "address": "https://polyhaven.com/a/rock_face_03",
+          "license": "CC0-1.0",
+          "color": {
+            "file": "rock_face_03/rock_face_03_diff_1k.jpg",
+            "sha256": "ea48e0e47ad42c8bd312476178b1248ec66f0eb19156a26a1c222f2a40caaf2d"
+          },
+          "normal": {
+            "file": "rock_face_03/rock_face_03_nor_gl_1k.jpg",
+            "sha256": "c6423169583f31715cf0636954bad524e806848a5f2861fcea6794275f726ff0",
+            "green": "up"
+          },
+          "height": {
+            "file": "rock_face_03/rock_face_03_disp_1k.jpg",
+            "sha256": "fb053bfd46cef976da9cfee67f045367469cddd69469dcacd67d3fca4bd41545"
+          }
+        }
+      },
+      "build": {
+        "way": "cobbles",
+        "contrast": 0.6,
+        "chroma": 0.2,
+        "shrink": 2.2,
+        "leave_out": [
+          [
+            150,
+            800,
+            825,
+            1000
+          ],
+          [
+            340,
+            590,
+            335,
+            520
+          ],
+          [
+            190,
+            260,
+            480,
+            530
+          ]
+        ],
+        "skin": 0.16,
+        "ground": [
+          98.0,
+          91.0,
+          80.0
+        ],
+        "joint": 1.2,
+        "edge": 4.6,
+        "vary": 0.065,
+        "hue": 0.02,
+        "rise": 3.4,
+        "lean": 0.03,
+        "on_tile": 4
+      },
+      "look": {
+        "color": [
+          124.0,
+          119.0,
+          110.0
+        ],
+        "bright": 116.0,
+        "darkest": 0.5,
+        "lightest": 1.75,
+        "sharpen": 0.2
+      },
+      "relief": {
+        "tilt": 0.21,
+        "shine": 0.1
+      },
+      "size": {
+        "width": 768,
+        "height": 384,
+        "margin": 0
+      }
+    }
+  },
+  "tools": {
+    "sprite-material": {
+      "version": "1",
+      "files": {
+        "sprite_render/__init__.py": "bbdd895647466d70bf3d7d630c81600a84d2e35c79da95c5c1d7a7521fcef6de",
+        "sprite_render/assemble.py": "b6debccbb3f65e8f49885cd8bb173ce1802a926ad4498db2823a0ce4332ea549",
+        "sprite_render/finish.py": "16063dbb41a8dccc3d119646a961113072923de9c469253669eb8471e22f856a",
+        "sprite_render/material.py": "3264fb3470d3cd56c8d86ec74904d0dd524577489e042b685977f54877dd7a4e",
+        "sprite_render/material_ground.py": "51c0052866eb4d996d3599163dfc45ba6d3af08ab41fae29b5306065db8f5736",
+        "sprite_render/material_make.py": "f7bed80fed0f7123dee5f096a223bbcef7342f5b8d6b9ccd0d3667d703a275c4",
+        "sprite_render/material_tools.py": "edbf0eab413033ba40656faba3d69bc300a4b76303cd4eddb8dc8c514f5132cb",
+        "sprite_render/material_ways.py": "4b635eccc1b4b86e95ce2baa4d652b977aad3c564104bc5aad5823239685403b",
+        "sprite_render/png.py": "0c5d15c0a801fd6a7578bf2894b09c34b939b138885b3496b0cbcbdd3d00238b",
+        "sprite_render/recipe.py": "e9a64d9d50d48e80499f02ea0a6656e399bba53a0bf3ed2326aee9bcf080023c",
+        "sprite_render/run.py": "c66b48034827bd55870aa83e83f15d9b0bfbd31eac1ecd793a0a849d96f09a0a",
+        "sprite_render/scene.py": "9873795949bc97b547546179bf955c9a80c46cc1362283e66127463f8d6d4a8a",
+        "sprite_render/scene_assemble.py": "57cd36bf1556ea2b64f437b000808c899bb39bbbcc6f767407777054dc110746",
+        "presets/atrinik.toml": "464019067911c682f8164befbade81f66f0a32eb8a0b012eef5c304de8867961",
+        "presets/lpc.toml": "2e4ba1b9a315c029c566dfaeea93ac0cbcedbbb6b6ca72263a4b9ebfa7b65670"
+      }
+    },
+    "blender": {
+      "version": "5.2.6",
+      "build_hash": "7ff2de0bb2c1",
+      "archive_sha256": "cb46b4a3f2cb033e4a1813d024ca5b184bd8738194e5aca8e6d313cd8a4cde4e",
+      "used for": "its Python, numpy and OpenImageIO"
+    }
+  }
+}

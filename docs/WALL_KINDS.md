@@ -2,7 +2,7 @@
 
 `materials/kinds.json` says for each old picture of a wall, rock or roof which shape and
 material a client draws instead. Its form is `schemas/wall-kinds-v1/kinds.schema.json`.
-Ground is not part of it.
+Ground is not part of it; [`GROUND_MATERIALS.md`](GROUND_MATERIALS.md) explains its pictures.
 
 ## Finding a piece
 

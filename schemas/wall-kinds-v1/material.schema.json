@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://atrinik.org/schema/content/wall-kinds-v1/material.schema.json",
   "title": "One material and its pictures",
-  "description": "materials/<name>.json. The tool that makes the pictures also writes how it made them; those fields are not for clients.",
+  "description": "materials/<name>.json and materials/ground/<name>.json. The tool that makes the pictures also writes how it made them; those fields are not for clients.",
   "type": "object",
   "required": [
     "name",
@@ -45,6 +45,59 @@
       "type": "integer",
       "minimum": 0,
       "maximum": 4096
+    },
+    "tile": {
+      "description": "Only for ground: pixels of the full-size picture that one tile covers.",
+      "type": "object",
+      "required": [
+        "width",
+        "height"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        }
+      }
+    },
+    "height": {
+      "description": "Only for ground: where its height is. The alpha of the relief is no opacity, but a height: flat is the usual one, and so many steps are one pixel up.",
+      "type": "object",
+      "required": [
+        "file",
+        "channel",
+        "flat",
+        "steps_per_pixel"
+      ],
+      "properties": {
+        "file": {
+          "enum": [
+            "relief"
+          ]
+        },
+        "channel": {
+          "enum": [
+            "alpha"
+          ]
+        },
+        "flat": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "steps_per_pixel": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 255
+        }
+      }
     },
     "files": {
       "description": "Its pictures by file name. One of them is a color picture of full size.",

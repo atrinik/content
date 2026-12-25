@@ -45,8 +45,9 @@ For lines from north to south, mirror the picture from left to right, and in the
 also replace red by 256 - red. Red is never 0.
 
 `slabs-long` has no `turn` in the table, although some of the old slabs ran from north to
-south. Most maps mix both directions from tile to tile, which would tear the new pattern
-apart.
+south. Most maps that have those mix them with slabs from west to east, tile by tile, and
+a `turn` for each picture would tear the new pattern apart. On the few maps that have
+only slabs from north to south, the direction changes.
 
 ## Relief
 

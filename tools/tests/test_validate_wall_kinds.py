@@ -274,13 +274,46 @@ class ValidateWallKindsTest(unittest.TestCase):
             for path in folder.iterdir() if path.name.startswith(("rock", "credits"))
         }
         (folder / "materials.provenance.json").write_text(json.dumps({"outputs": outputs}), encoding="utf-8")
+        self.floors({"statue.101": {"kind": "rock", "tint": [0.5, 1, 2], "turn": "y"}})
         return folder
+
+    def floors(self, floors: dict, **changes) -> None:
+        table = {"version": 1, "floors": floors, **changes}
+        (self.root / "materials" / "ground-kinds.json").write_text(json.dumps(table), encoding="utf-8")
 
     def test_ground_has_a_folder_of_its_own(self):
         self.ground()
         report = self.report()
         self.assertEqual(report["diagnostics"], [])
         self.assertEqual((report["scan"]["ground"], report["scan"]["materials_ready"]), (1, 0))
+
+    def test_floors_have_a_picture_and_a_kind(self):
+        self.ground()
+        self.assertEqual(self.report()["scan"]["floors"], 1)
+        for floors, code in (
+            ({"statue": {"kind": "rock"}}, "no-such-floor"),
+            ({"statue.102": {"kind": "rock"}}, "no-such-floor"),
+            ({"statue.101": {"kind": "stone"}}, "unknown-ground"),
+            ({"wall_stone.d.111": {"kind": "rock"}}, "floor-in-both-tables"),
+            ({"statue.101": {}}, "ground-schema"),
+            ({"statue.101": {"kind": "../ground/rock"}}, "ground-schema"),
+            ({"statue.101": {"kind": "rock", "tint": [1, 1, 2.1]}}, "ground-schema"),
+            ({"statue.101": {"kind": "rock", "tint": [-1, 1, 1]}}, "ground-schema"),
+            ({"statue.101": {"kind": "rock", "tint": [1, 1]}}, "ground-schema"),
+            ({"statue.101": {"kind": "rock", "tint": [1, 1, 1, 1]}}, "ground-schema"),
+            ({"statue.101": {"kind": "rock", "turn": "z"}}, "ground-schema"),
+            ({"statue.101": {"kind": "rock", "tint_": [1, 1, 1]}}, "ground-schema"),
+        ):
+            self.floors(floors)
+            self.assertEqual(self.codes(), [code], floors)
+        for changes in ({"version": 2}, {"walls": {}}):
+            self.floors({}, **changes)
+            self.assertEqual(self.codes(), ["ground-schema"], changes)
+
+    def test_ground_needs_its_table(self):
+        self.ground()
+        (self.root / "materials" / "ground-kinds.json").unlink()
+        self.assertEqual(self.codes(), ["ground-schema"])
 
     def test_ground_needs_a_tile_and_a_height(self):
         for changes, code in (
@@ -339,7 +372,7 @@ class ValidateWallKindsTest(unittest.TestCase):
         (folder / "sand.png").unlink()
         # A kind that is gone, but not from the record.
         (folder / "rock.json").unlink()
-        self.assertEqual(self.codes(), ["file-of-no-material", "record-of-another-file"])
+        self.assertEqual(self.codes(), ["file-of-no-material", "record-of-another-file", "unknown-ground"])
         for file in ("COPYING", "credits.md", "materials.provenance.json"):
             folder = self.ground()
             (folder / file).unlink()

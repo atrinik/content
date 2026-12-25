@@ -153,13 +153,15 @@ def main() -> int:
     kinds_report = validate_wall_kinds(ROOT)
     if not kinds_report["ok"]:
         raise ValueError(
-            "the table of wall kinds does not fit the art and the maps: {}".format(
+            "the tables or files in materials/ do not fit the art and the maps: {}".format(
                 json.dumps(kinds_report["diagnostics"], sort_keys=True)
             )
         )
     print(
         "Wall kinds: {families} families name {names} pictures; {shapes} pieces on maps "
-        "have a shape and {pictures} stay pictures.".format(**kinds_report["scan"]),
+        "have a shape and {pictures} stay pictures. {floors} floors have a kind of ground.".format(
+            **kinds_report["scan"]
+        ),
         flush=True,
     )
     tiling_report = validate_tiling(ROOT, fast=True)

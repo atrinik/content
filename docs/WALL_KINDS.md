@@ -57,16 +57,17 @@ where the roof goes on:
 
 - right: if there is roof on the tile to the east
 - left: if there is roof on the tile to the south
-- front: if the roof goes on across every edge that the piece falls to, which is south for
-  `south`, east for `east` and both for `hip` and `valley`. It goes on across the south
-  edge if there is roof on that tile other than `east`, `hip` or `east-end`, and across the
-  east edge if there is roof on that tile other than `south`, `hip` or `south-end`. With
-  roof on the tile in front (one south and one east) any roof on these tiles will do. A
-  `valley` needs roof on the tile in front, too.
+- front: if the roof goes on across both the south and the east edge. It does if there is
+  roof on that tile, other than `east`, `hip` or `east-end` to the south, and other than
+  `south`, `hip` or `south-end` to the east. With roof on the tile in front (one south and
+  one east) any roof on these two tiles will do. An `east` may also have no roof to the
+  south, and a `south` none to the east. A `valley` needs roof on the tile in front, too.
 
-Roof here means a piece with the same `height` whose foot is about as high, whatever its
-material, but not a strip. Other things on a roof, such as a chimney, count as roof as
-well. A piece with four high corners is flat.
+Roof here means a piece with the same `height`, whatever its material, whose foot is at
+most 8 art pixels higher or lower. If a tile has several, the one with the nearest foot
+counts. A strip is not roof, so if that one is a strip, the tile has none. On a tile
+without such a piece, other things that belong to a roof, such as a chimney, count as roof.
+A piece with four high corners is flat.
 
 | `fall` | Always high | Form at the edge of a roof |
 |---|---|---|

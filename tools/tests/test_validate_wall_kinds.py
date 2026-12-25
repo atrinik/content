@@ -231,6 +231,15 @@ class ValidateWallKindsTest(unittest.TestCase):
         self.assertEqual(self.codes(), ["size-of-picture"])
         self.describe(margin=2)
         self.assertEqual(self.codes(), ["size-of-picture"])
+        # The description agrees with itself, but not with the file.
+        for data, size in ((ROCK, 16), (b"GIF89a" + ROCK[6:], 8)):
+            (self.root / "materials" / "rock.png").write_bytes(data)
+            facts = {
+                "use": "color", "scale": 1, "width": size, "height": size,
+                "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(),
+            }
+            self.describe(repeat={"width": size, "height": size}, files={"rock.png": facts})
+            self.assertEqual(self.codes(), ["size-of-picture"])
 
     def test_names_of_a_piece_that_stays_a_picture_are_checked_too(self):
         self.table["families"].append(

@@ -3,7 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from tools.tests.test_world_conversion import MATERIALS, header, thing
+from tools.tests.test_world_conversion import MATERIALS, add_looks, header, thing
 from tools.world_conversion import ConversionError, show
 from tools.world_conversion.compare import compare
 from tools.world_conversion.names import names
@@ -104,6 +104,7 @@ class SmallWorld(unittest.TestCase):
         self.output = self.root.parent / "conversion"
         self.add("arch/all.arc", ARCHETYPES)
         self.add("arch/materials", MATERIALS)
+        add_looks(self)
         self.add("arch/hfiles", "help basics\nend\n")
         self.add("maps/regions.reg", "region isle\nend\n")
         self.add("maps/all.factions", "faction guards\nend\n")

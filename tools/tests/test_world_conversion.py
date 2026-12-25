@@ -218,6 +218,15 @@ def thing(archetype, x=0, y=0, /, *inside, **fields):
     return "\n".join([*lines, ""]) + "".join(inside) + "end\n"
 
 
+def add_looks(test):
+    """Give the small world of a test some looks, none of which gives away an item."""
+
+    test.add("figures/looks.json", json.dumps(LOOKS))
+    nothing = mock.patch.dict(by_hand(), {"only_special": []})
+    nothing.start()
+    test.addCleanup(nothing.stop)
+
+
 class WorldConversionTests(unittest.TestCase):
     def setUp(self):
         temporary = tempfile.TemporaryDirectory()
@@ -226,10 +235,7 @@ class WorldConversionTests(unittest.TestCase):
         self.add("arch/all.arc", ARCHETYPES)
         self.add("arch/all.art", ARTIFACTS)
         self.add("arch/materials", MATERIALS)
-        self.add("figures/looks.json", json.dumps(LOOKS))
-        nothing = mock.patch.dict(by_hand(), {"only_special": []})
-        nothing.start()
-        self.addCleanup(nothing.stop)
+        add_looks(self)
 
     def add(self, path, text):
         target = self.root / path

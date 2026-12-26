@@ -126,8 +126,10 @@ class ValidateFiguresTest(unittest.TestCase):
     def test_both_sizes_have_the_same_points(self):
         self.points([2, 3, 1])
         art = self.half["shapes"]["hat"]["art"]["person"]
-        art["points"]["tip"]["stand"] = [[[1, 1.5, 0]] * 2, *[None] * 7]
+        art["points"]["tip"]["stand"] = [[[1, 1.5, 1]] * 2, *[None] * 7]
         self.assertEqual(self.codes(), [])
+        art["points"]["tip"]["stand"] = [[[1, 1.5, 0]] * 2, *[None] * 7]
+        self.assertEqual(self.codes(), ["half-size-differs"])
         art["points"]["tip"]["stand"] = [None] * 8
         self.assertEqual(self.codes(), ["half-size-differs"])
         art.pop("points")

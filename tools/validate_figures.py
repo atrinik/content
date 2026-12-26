@@ -10,7 +10,7 @@ import argparse
 import json
 from pathlib import Path
 import sys
-from typing import Any, Iterator, Mapping, Optional
+from typing import Any, Callable, Iterator, Mapping, Optional
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -119,15 +119,16 @@ def _shared(figure: Mapping[str, Any]) -> dict[str, Any]:
         }
         for kind in ("bodies", "shapes")
     }
-    def shown(actions: Mapping[str, Any]) -> dict[str, Any]:
+
+    def entries(actions: Mapping[str, Any], read: Callable[[Any], Any]) -> dict[str, Any]:
         return {
-            action: [frames and [frame is not None for frame in frames] for frames in facings]
+            action: [frames and [None if entry is None else read(entry) for entry in frames] for frames in facings]
             for action, facings in actions.items()
         }
 
-    frames = {art: shown(parts["frames"]) for art, parts in _arts(figure)}
+    frames = {art: entries(parts["frames"], lambda frame: True) for art, parts in _arts(figure)}
     points = {
-        art: {point: shown(actions) for point, actions in parts.get("points", {}).items()}
+        art: {point: entries(actions, lambda entry: entry[2]) for point, actions in parts.get("points", {}).items()}
         for art, parts in _arts(figure)
     }
     return {**{key: figure[key] for key in SAME}, **pieces, "shown": frames, "points": points}

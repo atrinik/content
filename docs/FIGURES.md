@@ -61,9 +61,9 @@ the bow has a place of its own.
 | `bow` | middle of the handle, in the left hand | end of the limb that is the upper one when standing |
 
 Each entry is `[x, y, front]`, in pixels of the box of that file; the half size has numbers of its
-own. `front` is 0 where the body in plain clothes, with its hands and hair, lies before the
-point, and otherwise 1. Armour, robe, cloak and shield are not counted, so a point with 1 can still be
-hidden by them.
+own. `front` is 0 where the body in plain clothes, with its hair, lies clearly before the point,
+and otherwise 1. The hand that closes around the handle does not count, and neither do armour, robe,
+cloak and shield. So a point with 1 can still be covered by them.
 
 ## What items look like
 
@@ -144,7 +144,7 @@ release uses another version of tar or gzip.
   numbers than a place and a `front` of 0 or 1
 - `pixels` that is not 2 in the whole size and 1 in the half size
 - a whole and a half figure file that differ in more than their pictures, sizes and the
-  places of their frames and points
+  places of their frames and points; `front` is the same in both
 - a file that no figure file names
 
 It does not read the pictures beyond their size, and it does not check every rule of the

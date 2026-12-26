@@ -1,0 +1,248 @@
+from collections import Counter
+from fractions import Fraction
+import json
+from pathlib import Path
+import unittest
+from unittest import mock
+
+from tools.tests.test_world_conversion import thing
+from tools.tests.test_world_dialogue import SmallWorld
+from tools.world_conversion import ConversionError, dye_world, dyes, trade
+from tools.world_conversion.dyes import DYE, METAL, Dyes, numbers, pot_of
+
+
+COLOURS = {
+    "dyes": dict.fromkeys([*dyes.by_hand()["ordinary"], *dyes.by_hand()["special"]], "#000000"),
+    "metals": {"steel": "#8996ac", "gold": "#d19a35"},
+    "stones": {"ruby": "#d8283a"},
+}
+FIGURES = {
+    "man": {"axe": ["metal", "metal", "leather"], "vest": ["cloth"], "belt": ["metal"]},
+    "woman": {"axe": ["metal", "metal", "leather"], "vest": ["cloth"], "belt": ["leather"]},
+}
+BODIES = {body: {"dress": [["vest", 0], ["belt", 1]]} for body in FIGURES}
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def read(**items):
+    looks = {"colours": COLOURS, "bodies": BODIES, "items": items}
+    return Dyes(looks, FIGURES)
+
+
+def offer(item, price, gives=1, **costs):
+    made = {"id": item, "item": item, "price": price}
+    if costs:
+        made["costs"] = [{"item": name, "count": count} for name, count in costs.items()]
+    return {**made, "gives": gives} if gives != 1 else made
+
+
+class TakesTests(unittest.TestCase):
+    def test_equal_colours_share_a_number(self):
+        self.assertEqual(numbers([["axe", "steel", "gold", "steel"], ["vest", "gold"]]), [1, 2, 1, 2])
+        self.assertEqual(numbers([]), [])
+
+    def test_metal_in_the_colour_of_metal_takes_no_dye(self):
+        for look, takes in (
+            ([["axe", "steel", "ruby", "walnut"]], [METAL, METAL, DYE]),
+            # Painted metal, and leather that looks like metal.
+            ([["axe", "madder", "steel", "gold"]], [DYE, METAL, DYE]),
+            # One number for metal and leather.
+            ([["axe", "madder", "steel", "steel"]], [DYE, METAL]),
+            # The belt is metal on one of the bodies only.
+            ([["dress", "steel", "gold"]], [DYE, METAL]),
+            ([], []),
+        ):
+            with self.subTest(look):
+                self.assertEqual(read(thing=look).takes["thing"], takes)
+
+    def test_the_list_by_hand_has_to_change_something(self):
+        look = {"thing": [["axe", "madder", "steel", "gold"]]}
+        for number, what, is_good in (
+            ("1", METAL, True), ("2", DYE, True), ("1", DYE, False), ("4", DYE, False), ("1", "ink", False)
+        ):
+            changed = {"takes": {"thing": {number: what}, "gone": {"1": METAL}}}
+            with self.subTest([number, what]), mock.patch.dict(dyes.by_hand(), changed):
+                if is_good:
+                    self.assertEqual(read(**look).takes["thing"][int(number) - 1], what)
+                else:
+                    with self.assertRaisesRegex(ConversionError, f"number {number} of thing"):
+                        read(**look)
+
+    def test_a_piece_that_no_body_has_is_refused(self):
+        for look in ([["hat", "madder"]], [["axe", "madder"]]):
+            with self.subTest(look), self.assertRaisesRegex(ConversionError, "no such piece"):
+                read(thing=look)
+
+    def test_every_dye_is_ordinary_or_special(self):
+        with mock.patch.dict(dyes.by_hand(), {"special": ["raven"]}):
+            with self.assertRaisesRegex(ConversionError, "either ordinary or special"):
+                read()
+        with mock.patch.dict(dyes.by_hand()["ordinary"], {"sand": {"price": 0, "costs": {"dye_raven": 1}}}):
+            with self.assertRaisesRegex(ConversionError, "sand is made of"):
+                read()
+
+
+class ProfitTests(unittest.TestCase):
+    def check(self, *rows, found=()):
+        trade.refuse_profit([("me", one, Fraction(pays)) for one, pays in rows], found)
+
+    def test_what_an_item_costs_counts_over_several_steps(self):
+        steps = (offer("a", 6), 0), (offer("b", 1, a=2), 0), (offer("c", 3, gives=4, b=1), 0)
+        # c comes to (3 + 1 + 2 * 6) / 4 = 4.
+        self.check(*steps, (offer("c", 9), 4))
+        with self.assertRaisesRegex(ConversionError, "c comes to 4 for one piece, but somebody pays 5"):
+            self.check(*steps[:2], (steps[2][0], 5))
+
+    def test_the_order_of_the_offers_does_not_matter(self):
+        rows = [(offer("c", 0, b=1), 5), (offer("b", 0, a=1), 0), (offer("a", 4), 0)]
+        for order in (rows, rows[::-1]):
+            with self.assertRaisesRegex(ConversionError, "c comes to 4"):
+                self.check(*order)
+
+    def test_what_can_be_found_is_free(self):
+        rows = (offer("a", 5), 0), (offer("b", 1, a=1), 2)
+        self.check(*rows)
+        with self.assertRaisesRegex(ConversionError, "b comes to 1 "):
+            self.check(*rows, found={"a"})
+        # Nobody offers what creatures leave.
+        with self.assertRaisesRegex(ConversionError, "b comes to 1 "):
+            self.check(rows[1])
+        # Somebody who finds a lamp and sells it is no loop.
+        self.check((offer("lamp", 5), 1), found={"lamp"})
+
+    def test_beginners_pay_nothing(self):
+        with self.assertRaisesRegex(ConversionError, "a comes to 0"):
+            self.check(({**offer("a", 5), "free_up_to_player_level": 5}, 1))
+
+    def test_offers_that_need_each_other(self):
+        # Two for one and back, also if nobody buys either.
+        with self.assertRaisesRegex(ConversionError, "more and more"):
+            self.check((offer("a", 9), 0), (offer("b", 0, gives=2, a=1), 0), (offer("a", 0, b=1), 0))
+        self.check((offer("a", 9), 9), (offer("b", 0, a=1), 9), (offer("a", 0, b=1), 9))
+
+    def test_offers_that_only_need_a_first_one(self):
+        # It could come from a chest. One for one is fine, and two for one is not.
+        self.check((offer("a", 0, b=1), 9), (offer("b", 0, a=1), 9))
+        for rows in (
+            [(offer("a", 0, gives=2, a=1), 9)],
+            [(offer("a", 0, b=1), 9), (offer("b", 0, gives=2, a=1), 9)],
+            # Nobody buys the first, but what is made of it.
+            [(offer("a", 0, gives=2, a=1), 0), (offer("b", 1, a=1), 9)],
+        ):
+            with self.subTest(rows), self.assertRaisesRegex(ConversionError, "more and more|b comes to 1 "):
+                self.check(*rows)
+
+
+class SpecialPotTests(unittest.TestCase):
+    def documents(self, **more):
+        found = {
+            "defs/trade/mel.jsonc": {"offers": [{"id": "sack", "item": "sack", "price": 1}],
+                                     "random_offers": [{"list": "goods"}]},
+            "defs/treasure_list/goods.jsonc": {"entries": [{"list": "inner", "then": [{"item": "gem"}]}]},
+            "defs/treasure_list/inner.jsonc": {"entries": [{"item": "gem"}, {"list": "goods"}]},
+            "defs/treasure_list/chests.jsonc": {"entries": [{"item": pot_of("raven")}]},
+            "defs/proto/sack.jsonc": {},
+            "defs/proto/gem.jsonc": {},
+            **more,
+        }
+        return {path: {"id": path[5:-6].partition("/")[2], "fields": fields} for path, fields in found.items()}
+
+    def test_no_trader_has_one(self):
+        dyes.refuse_special_pots(self.documents(), ["raven"])
+
+    def test_every_way_to_one_is_found(self):
+        raven = {"item": pot_of("raven")}
+        for path, fields, way in (
+            ("trade/mel", {"offers": [{"id": "x", "price": 1, **raven}]}, "mel, dye_raven"),
+            ("treasure_list/goods", {"entries": [raven]}, "mel, goods, dye_raven"),
+            ("treasure_list/inner", {"entries": [{"list": "x", "otherwise": [{"list": "chests"}]}]},
+             "mel, goods, inner, chests, dye_raven"),
+            ("proto/sack", {"carries": [{"proto": pot_of("raven")}]}, "mel, sack, dye_raven"),
+            ("proto/gem", {"base": "sack", "loot": "chests"}, "mel, goods, gem, chests, dye_raven"),
+        ):
+            with self.subTest(way), self.assertRaisesRegex(ConversionError, f"to one: {way}$"):
+                dyes.refuse_special_pots(self.documents(**{f"defs/{path}.jsonc": fields}), ["raven"])
+
+    def test_somebody_may_ask_for_one(self):
+        raven = pot_of("raven")
+        fields = {"offers": [offer("gem", 1, **{raven: 1})], "buys_items": [{"item": raven, "price": 1}]}
+        dyes.refuse_special_pots(self.documents(**{"defs/trade/mel.jsonc": fields}), ["raven"])
+
+
+class WorldDyesTests(SmallWorld):
+    def test_pots_and_what_they_are_made_from_are_new_items(self):
+        documents = self.convert()
+        pot = documents["defs/proto/dye_madder.jsonc"]["fields"]
+        self.assertEqual(
+            {name: pot[name] for name in ("name", "dyes_with", "price", "group", "is_identified")},
+            {"name": "pot of madder dye", "dyes_with": "madder", "price": 20, "group": "materials",
+             "is_identified": True},
+        )
+        self.assertEqual(documents["defs/proto/dye_raven.jsonc"]["fields"]["price"], 200)
+        self.assertEqual(documents["defs/proto/chalk_piece.jsonc"]["fields"]["price"], 0)
+        self.assertIn("dye_raven", self.world.items.groups["materials"])
+
+        path = self.output / "world/defs/proto/dye_madder.jsonc"
+        good = path.read_text(encoding="utf-8")
+        for old, new in (('"dyes_with": "madder"', '"dyes_with": "raven"'), ('"price": 20', '"price": 2')):
+            path.write_text(good.replace(old, new), encoding="utf-8")
+            with self.assertRaisesRegex(ConversionError, "new item dye_madder differs"):
+                self.compare()
+
+    def test_classic_may_not_have_the_same_item(self):
+        self.add("arch/new.arc", "Object dye_madder\nend\n")
+        with self.assertRaisesRegex(ConversionError, "Classic has one as well"):
+            self.convert()
+
+    def test_what_a_dyer_makes_may_not_give_a_profit(self):
+        madder = {**dyes.by_hand()["ordinary"]["madder"], "price": 3}
+        wants_all = {"groups": ["materials"], "percent": 20}
+        with mock.patch.dict(dyes.by_hand()["ordinary"], {"madder": madder}):
+            self.convert()  # Nobody buys here.
+            with mock.patch.object(trade.table(), "bartenders_buy", wants_all):
+                event = thing("event_obj", sub_type=6, race="/python/generic/bartender.py")
+                self.add("arch/event.arc", "Object event_obj\ntype 118\nend\n")
+                self.add("maps/python/generic/bartender.py", "")
+                with self.assertRaisesRegex(ConversionError, "make.dye_madder comes to 3 .* pays 4"):
+                    self.convert(thing("old_woman", 0, 0, event))
+
+
+class RealTableTests(unittest.TestCase):
+    def test_what_the_design_says(self):
+        looks = json.loads((ROOT / "figures/looks.json").read_text(encoding="utf-8"))
+        found = Dyes(looks, dyes.read_figures(ROOT))
+        self.assertEqual((len(found.ordinary), len(found.special)), (14, 8))
+        offers = {one["id"]: one for one in found.offers()}
+        self.assertEqual(
+            offers["make.dye_teal"],
+            {"id": "make.dye_teal", "item": "dye_teal", "price": 0, "gives": 2,
+             "costs": [{"item": "dye_woad", "count": 1}, {"item": "dye_forest", "count": 1}]},
+        )
+        self.assertNotIn("gives", offers["make.dye_madder"])
+        self.assertEqual(offers["dye_teal"]["price"], 20)
+        self.assertEqual(found.takes["cloak_leather"], [DYE, DYE, METAL])
+        self.assertEqual(found.takes["amulet_mithril"], [METAL])
+
+    def test_the_small_world_has_all_that_dyeing_needs(self):
+        documents = dye_world.build(ROOT).documents
+        offers = documents["defs/trade/dyer.jsonc"]["fields"]["offers"]
+        self.assertEqual(offers[-1]["service"]["kind"], "wash")
+        (talk,) = (item for path, item in documents.items() if "/dialogue/" in path)
+        self.assertIn({"do": "open_trade"}, talk["fields"]["topics"][0]["steps"])
+        lies = Counter(
+            item["proto"]
+            for path, document in documents.items()
+            if "/layers/" in path
+            for item in document["objects"]
+        )
+        for offer in offers:
+            for cost in offer.get("costs", ()):
+                # Two pots are mixed, and pots are made.
+                self.assertTrue(cost["item"].startswith("dye_") or lies[cost["item"]] >= 2 * cost["count"])
+        for dye in dyes.by_hand()["special"]:
+            self.assertEqual(lies[pot_of(dye)], 1)
+        self.assertEqual(lies["cloak"], 3)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -9,13 +9,25 @@ and what services cost. `docs/WORLD_TRADE.md` describes the result.
 from __future__ import annotations
 
 from collections import Counter, defaultdict
+from fractions import Fraction
 from functools import lru_cache
 import json
 from pathlib import Path
 import re
-from typing import Any, Callable, Iterable, Iterator, Mapping, NamedTuple, Optional
+from typing import (
+    Any,
+    Callable,
+    Collection,
+    Iterable,
+    Iterator,
+    Mapping,
+    NamedTuple,
+    Optional,
+    Sequence,
+)
 
 from . import ConversionError
+from .dyes import Dyes
 from .dialogue import Dialogues, all_steps, schemas
 from .interfaces import Speaker, simple_speaker, slug, speaker_id
 from .names import names
@@ -51,7 +63,6 @@ NOTHING = "broken: a merchant without goods"
 NEVER = "broken: a trade that no talk opens"
 WAITS = "waits for step 4: a service with a program of its own"
 NO_SUCH_OFFER = "broken: words for an offer that is not there"
-TOO_CHEAP = "costs less than another pays for it"
 
 
 class TradeFinding(NamedTuple):
@@ -381,7 +392,6 @@ class Trades:
             if not trader and path[1:] in shops.source.maps:
                 raise ConversionError(f"{TABLE.name}: no trade {name} to change")
         self.definitions = {name: self._trade(item) for name, item in self.traders.items()}
-        self._resale()
 
     def _find(self, kind: str, trader: Trader, reason: str) -> None:
         self.findings.append(TradeFinding(kind, trader.place, trader.id, reason))
@@ -559,8 +569,11 @@ class Trades:
             result["price_per_player_level"] = item["price_per_player_level"]
         return result
 
-    def _resale(self) -> None:
-        """List what somebody could buy here and sell there with a profit."""
+    def refuse_profit(self, dyes: Dyes, lies_in_world: Collection[str]) -> None:
+        """Stop if somebody could buy or make something here and sell it for more.
+
+        What dyers offer counts already, although none of them is in the world yet.
+        """
 
         wanted: dict[str, int] = {}
         for trade in self.definitions.values():
@@ -570,22 +583,82 @@ class Trades:
         for trade in self.definitions.values():
             for group in trade.get("buys", {}).get("groups", ()):
                 percent[group] = max(percent[group], trade["buys"]["percent"])
+
+        def pays(item: str, group: str, value: int) -> Fraction:
+            return max(Fraction(value * percent.get(group, 0), 100), Fraction(wanted.get(item, 0)))
+
+        rows = []
         for name, trade in self.definitions.items():
             trader = self.traders[name]
             goods = {
-                thing.name.lower(): without(thing, ("value",))
-                for thing in trader.event.children
+                thing.name.lower(): without(thing, ("value",)) for thing in trader.event.children
             }
+            for shop in trader.shops:
+                # There an item can have a value of its own.
+                goods.update((g.name.lower(), g) for _, g in self.shops.stock[shop].goods)
             for one in trade.get("offers", ()):
-                if "item" not in one:
-                    continue
-                thing = goods.get(one["id"], Thing(one["item"], (), None, ()))
-                kind = names().kind(self.values.get(thing, "type"))
-                part = percent.get(rules().group_of.get(kind, ""), 0)
-                of_all = worth(self.values, thing) * part / 100
-                best = max(of_all, wanted.get(one["item"], 0))
-                if one["price"] < best:
-                    self._find(TOO_CHEAP, trader, f"{one['id']}: {one['price']}, not {best:g}")
+                if "item" in one:
+                    thing = goods.get(one["id"], Thing(one["item"], (), None, ()))
+                    kind = names().kind(self.values.get(thing, "type"))
+                    group = rules().group_of.get(kind, "")
+                    rows.append((name, one, pays(one["item"], group, worth(self.values, thing))))
+        pots = dyes.definitions()
+        for one in dyes.offers():
+            pot = pots[one["item"]]
+            rows.append(("a dyer", one, pays(one["item"], pot["group"], pot["price"])))
+        refuse_profit(rows, lies_in_world)
+
+
+def refuse_profit(
+    rows: Sequence[tuple[str, Mapping[str, Any], Fraction]], lies_in_world: Collection[str]
+) -> None:
+    """Stop if an offer comes to less than somebody pays for what it gives.
+
+    Each row is a trader, an offer and what the best buyer pays for one piece. An item
+    that has to be given for it is free if one can find it, and otherwise comes to as
+    much as the cheapest offer of it, over as many steps as it takes. If all offers of an
+    item need it already, somebody may still get one from a chest: then it comes to what
+    one would get for it, and making more of it must not be cheaper than that.
+    """
+
+    least: dict[str, Fraction] = {}
+    offered = {offer["item"] for _, offer, _ in rows}
+
+    def comes_to(offer: Mapping[str, Any]) -> Optional[Fraction]:
+        # Everybody counts as a beginner, for whom all conditions hold.
+        total = Fraction(0 if "free_up_to_player_level" in offer else offer["price"])
+        for cost in offer.get("costs", ()):
+            item = cost["item"]
+            if item in offered and item not in lies_in_world:
+                if item not in least:
+                    return None  # Nobody can have it yet.
+                total += least[item] * cost["count"]
+        return total / offer.get("gives", 1)
+
+    def search() -> None:
+        # An amount that still falls after so many rounds needs itself.
+        for _ in range(len(offered) + 1):
+            lower = []
+            for trader, offer, _ in rows:
+                amount = comes_to(offer)
+                if amount is not None and amount < least.get(offer["item"], amount + 1):
+                    least[offer["item"]] = amount
+                    lower.append(f"{offer['id']} of {trader}")
+            if not lower:
+                return
+        raise ConversionError(f"offers that make more and more out of each other: {lower}")
+
+    search()
+    for item in offered - least.keys():
+        least[item] = max(pays for _, offer, pays in rows if offer["item"] == item)
+    search()
+    for trader, offer, pays in rows:
+        amount = comes_to(offer)
+        if amount is not None and amount < pays:
+            raise ConversionError(
+                f"{trader}: {offer['id']} comes to {float(amount):g} for one piece,"
+                f" but somebody pays {float(pays):g}"
+            )
 
 
 def trade_schema() -> dict[str, Any]:
@@ -622,6 +695,7 @@ def trade_schema() -> dict[str, Any]:
                 "costs": several(
                     {"item": {**proto, **needed}, "named": text, "count": {**integer, **needed}}
                 ),
+                "gives": integer,
                 **number,
                 "if": schemas()["dialogue"]["openings"]["items"]["fields"]["if"],
             }

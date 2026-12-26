@@ -24,6 +24,7 @@ from tools.validate_status_icons import validate as validate_status_icons
 from tools.validate_exits import validate as validate_exits
 from tools.validate_figures import validate as validate_figures
 from tools.validate_floors import validate as validate_floors
+from tools.validate_dyes import validate as validate_dyes
 from tools.validate_looks import validate as validate_looks
 from tools.validate_tiling import validate as validate_tiling
 from tools.validate_wall_kinds import validate as validate_wall_kinds
@@ -82,6 +83,7 @@ def main() -> int:
             "tools.tests.test_python_commands",
             "tools.tests.test_python_scripts",
             "tools.tests.test_status_icons",
+            "tools.tests.test_validate_dyes",
             "tools.tests.test_validate_exits",
             "tools.tests.test_validate_figures",
             "tools.tests.test_validate_floors",
@@ -90,6 +92,7 @@ def main() -> int:
             "tools.tests.test_validate_wall_kinds",
             "tools.tests.test_world_conversion",
             "tools.tests.test_world_dialogue",
+            "tools.tests.test_world_dyes",
             "tools.tests.test_world_trade",
             "tools.tests.test_world_triggers",
         ],
@@ -179,6 +182,21 @@ def main() -> int:
     print(
         "Looks: {items} items that can be worn have a look; {outfits} outfits.".format(
             **looks_report["scan"]
+        ),
+        flush=True,
+    )
+    dyes_report = validate_dyes(ROOT)
+    if not dyes_report["ok"]:
+        raise ValueError(
+            "items that somebody has dyed would change, or new lines are missing"
+            " (python3 tools/validate_dyes.py --add): {}".format(
+                json.dumps(dyes_report["diagnostics"], sort_keys=True)
+            )
+        )
+    print(
+        "Dyes: {can_be_dyed} items take one of {dyes} dyes; the areas of {pictures} pictures "
+        "are as before. {others} items have another picture than before.".format(
+            others=len(dyes_report["items_with_another_picture"]), **dyes_report["scan"]
         ),
         flush=True,
     )

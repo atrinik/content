@@ -24,6 +24,7 @@ from .world import Builder, World, write
 
 REPORT = "report.json"
 REPORT_FORMATS = (  # The current one first.
+    "atrinik.world-conversion/9",
     "atrinik.world-conversion/8",
     "atrinik.world-conversion/7",
     "atrinik.world-conversion/6",
@@ -87,6 +88,8 @@ def _summary(world: World, compared: Optional[Outcome]) -> str:
     shown = [*world.looks["definitions"].values(), *world.looks["others"]]
     looks = Counter("something" if item["look"] else item["why"] for item in shown)
     magic = Counter(item["magic"] for item in shown)
+    dyed = Counter(item["kind"] for item in shown if "dye" in item.get("takes", ()))
+    kinds = Counter(item["kind"] for item in shown)
     special = {look: len(found) for look, found in world.looks["only_special"].items()}
     return "\n".join(
         [
@@ -99,6 +102,7 @@ def _summary(world: World, compared: Optional[Outcome]) -> str:
             *rows_of("Bags: percent that the contents still weigh", bags),
             *rows_of("What others see of worn items", dict(looks.most_common())),
             *rows_of("Magic that others see on them", dict(magic.most_common())),
+            *rows_of("Can be dyed, by kind", {f"{k} (of {kinds[k]})": dyed[k] for k in sorted(kinds)}),
             *rows_of("Looks that only special items have", special),
             *rows_of("To check by hand", dict(findings.most_common())),
             *rows_of("Talks and quests: what is left", dict(sorted(talks.items()))),

@@ -23,7 +23,7 @@ from tools.content_contracts.contracts import ContractError, load_json
 FOLDER = Path("figures")
 FORMAT = "tilewright.figure/1"
 FACINGS = 8
-SHARED_FILES = ("COPYING", "credits.md", "looks.json", "outfits.json")
+SHARED_FILES = ("COPYING", "credits.md", "dyes_kept.json", "looks.json", "outfits.json")
 # The figure files of a body: the end of their name and their `pixels`.
 SIZES = ((".figure.json", 2), (".half.figure.json", 1))
 # Besides the pieces, these have to be the same in both.

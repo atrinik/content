@@ -197,7 +197,8 @@ def _check_outfits(
         return
     for colours in (outfits["dyes"], outfits["hair"], {skin["name"]: skin["colour"] for skin in outfits["skins"]}):
         yield from _check_colours({"": colours})
-    if outfits["dyes"] != dyes:
+    # Dyes that only players use are not in the outfits.
+    if not outfits["dyes"].items() <= dyes.items():
         yield {"code": "dyes-differ"}
     for skin in outfits["skins"]:
         if not skin["hair"] or set(skin["hair"]) - outfits["hair"].keys():

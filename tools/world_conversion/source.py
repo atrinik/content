@@ -14,6 +14,7 @@ from tools.content_core import Document, Node, parse_bytes
 
 from . import ConversionError
 from .changes import changed
+from .dyes import read_figures
 from .interfaces import Quest, Speaker, load_interfaces
 
 
@@ -287,6 +288,7 @@ class Source(NamedTuple):
     regions: frozenset[str]
     help_topics: frozenset[str]
     looks: Mapping[str, Any]  # The whole of figures/looks.json.
+    figures: Mapping[str, Any]  # What the areas of each piece are made of, by body.
 
 
 class _Lines:
@@ -405,10 +407,16 @@ def _named(path: Path, key: str) -> frozenset[str]:
     return frozenset(line.split()[1] for line in lines if line.startswith(key + " "))
 
 
-def load(root: Path, material_words: Mapping[str, str]) -> Source:
+def load(
+    root: Path,
+    material_words: Mapping[str, str],
+    maps: Optional[Mapping[str, ClassicMap]] = None,
+) -> Source:
+    """Read everything, or everything but the maps if others are given."""
+
     return Source(
         root,
-        load_maps(root),
+        load_maps(root) if maps is None else maps,
         load_prototypes(root),
         load_materials(root, material_words),
         load_treasures(root),
@@ -417,6 +425,7 @@ def load(root: Path, material_words: Mapping[str, str]) -> Source:
         _named(root / "maps/regions.reg", "region"),
         _named(root / "arch/hfiles", "help"),
         json.loads((root / "figures/looks.json").read_text(encoding="utf-8")),
+        read_figures(root),
     )
 
 

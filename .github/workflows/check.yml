@@ -111,6 +111,11 @@ jobs:
           python3 -m tools.world_conversion --output build/world
           --tilewright "${TILEWRIGHT}" --summary "${GITHUB_STEP_SUMMARY}"
 
+      - name: Write and pack the small world to try dyes in
+        run: >-
+          python3 -m tools.world_conversion.dye_world --output build/dyes
+          --tilewright "${TILEWRIGHT}"
+
   release-safety:
     name: Release safety
     runs-on: ubuntu-24.04

@@ -212,6 +212,16 @@
         "feeds_up_to": 500,
         "price": 0
       }
+    ],
+    "dyer": [
+      {
+        "id": "wash",
+        "kind": "wash",
+        "name": "Washing out dyes",
+        "text": "I will wash all dyes out of one item. What it was dyed with is gone then.",
+        "items": "one",
+        "price": 0
+      }
     ]
   },
   "changed_on_purpose": {

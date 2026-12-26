@@ -1,0 +1,46 @@
+{
+  "pot": {
+    "name": "pot of {dye} dye",
+    "plural_name": "pots of {dye} dye",
+    "image": "potion_empty.101",
+    "made_of": ["glass"],
+    "weight_kg": 0.1
+  },
+  "price": 20,
+  "special_price": 200,
+  "ingredients": {
+    "madder_flower": {"name": "madder flower", "plural_name": "madder flowers", "image": "plant_flower15.101", "made_of": ["organic"], "weight_kg": 0.01},
+    "weld_flower": {"name": "weld flower", "plural_name": "weld flowers", "image": "plant_flower6.101", "made_of": ["organic"], "weight_kg": 0.01},
+    "woad_flower": {"name": "woad flower", "plural_name": "woad flowers", "image": "plant_flower13.101", "made_of": ["organic"], "weight_kg": 0.01},
+    "walnut_husk": {"name": "walnut husk", "plural_name": "walnut husks", "image": "plant_mushroom1.101", "made_of": ["organic"], "weight_kg": 0.02},
+    "charcoal_lump": {"name": "lump of charcoal", "plural_name": "lumps of charcoal", "image": "graphite.101", "made_of": ["organic"], "weight_kg": 0.05},
+    "chalk_piece": {"name": "piece of chalk", "plural_name": "pieces of chalk", "image": "gypsum.101", "made_of": ["stone"], "weight_kg": 0.05}
+  },
+  "ordinary": {
+    "madder": {"price": 5, "costs": {"madder_flower": 3}},
+    "weld": {"price": 5, "costs": {"weld_flower": 3}},
+    "woad": {"price": 5, "costs": {"woad_flower": 3}},
+    "walnut": {"price": 5, "costs": {"walnut_husk": 3}},
+    "charcoal": {"price": 5, "costs": {"charcoal_lump": 3}},
+    "bone": {"price": 5, "costs": {"chalk_piece": 3}},
+    "forest": {"price": 0, "costs": {"dye_woad": 1, "dye_weld": 1}, "gives": 2},
+    "plum": {"price": 0, "costs": {"dye_madder": 1, "dye_woad": 1}, "gives": 2},
+    "rust": {"price": 0, "costs": {"dye_madder": 1, "dye_weld": 1}, "gives": 2},
+    "teal": {"price": 0, "costs": {"dye_woad": 1, "dye_forest": 1}, "gives": 2},
+    "rose": {"price": 0, "costs": {"dye_madder": 1, "dye_bone": 1}, "gives": 2},
+    "slate": {"price": 0, "costs": {"dye_woad": 1, "dye_charcoal": 1}, "gives": 2},
+    "moss": {"price": 0, "costs": {"dye_weld": 1, "dye_charcoal": 1}, "gives": 2},
+    "sand": {"price": 0, "costs": {"dye_walnut": 1, "dye_bone": 1}, "gives": 2}
+  },
+  "special": ["crimson", "saffron", "lilac", "sky", "jade", "midnight", "snow", "raven"],
+  "takes": {
+    "amulet_adamant": {"1": "metal"},
+    "amulet_mithril": {"1": "metal"},
+    "crown_gold": {"1": "metal"},
+    "crown_mage": {"2": "metal"},
+    "hammer_giant": {"1": "metal"},
+    "longsword": {"2": "metal"},
+    "no_dachi": {"2": "metal"},
+    "pick_axe": {"1": "metal"}
+  }
+}

@@ -44,7 +44,7 @@ class ValidateFiguresTest(unittest.TestCase):
         self.root = Path(temporary_directory.name)
         self.folder = self.root / "figures" / "man"
         self.folder.mkdir(parents=True)
-        for name in ("COPYING", "credits.md", "looks.json", "outfits.json"):
+        for name in ("COPYING", "credits.md", "dyes_kept.json", "looks.json", "outfits.json"):
             (self.root / "figures" / name).write_text("Ann", encoding="utf-8")
         self.whole = copy.deepcopy(FIGURE)
         self.half = copy.deepcopy(FIGURE)

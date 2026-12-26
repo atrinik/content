@@ -370,7 +370,7 @@ class ValidateWallKindsTest(unittest.TestCase):
         self.assertEqual(report["diagnostics"], [])
         self.assertEqual(report["scan"]["thing_floors"], 1)
         rows = {"way": "rows", "count": 6, "mix": {"tuft": 1}, "fewer": "few"}
-        few = {"way": "chance", "share": 0.5, "mix": {"tuft": 3}}
+        few = {"way": "rows", "count": 2, "mix": {"tuft": 3}}
         self.things({"field.101": {"kind": "rock", "turn": "y", "set": "rows"}}, {"rows": rows, "few": few})
         self.assertEqual(self.codes(), [])
         self.things({"statue.101": {"set": "grass"}, "field.101": {"kind": "rock"}})
@@ -404,12 +404,26 @@ class ValidateWallKindsTest(unittest.TestCase):
             ({"fewer": "grass"}, ["unknown-set"]),
             ({"fewer": "none"}, ["unknown-set"]),
             ({"count": 0}, ["thing-schema"]),
+            ({"way": "chance", "count": None, "share": 0.5}, []),
+            ({"way": "chance", "count": None, "share": 0}, ["thing-schema"]),
         ):
             look = {key: value for key, value in {**whole, **changes}.items() if value is not None}
             self.things(sets={"grass": look})
             self.assertEqual(self.codes(), codes, changes)
         self.things(sets={"grass": whole, "more": whole})
         self.assertEqual(self.codes(), ["unused"])
+        self.things(sets={"grass": whole, "more": {**whole, "fewer": "less"}, "less": {**whole, "fewer": "more"}})
+        self.assertEqual([item["name"] for item in self.report()["diagnostics"]], ["less", "more"])
+        self.things(sets={"grass": {**whole, "fewer": "less"}, "less": {**whole, "way": "rows"}})
+        self.assertEqual(self.codes(), ["fewer-of-another-way"])
+
+    def test_a_bad_table_of_ground_is_one_finding(self):
+        self.things()
+        for floors in (None, 5, []):
+            self.floors(floors)
+            self.assertEqual(self.codes(), ["ground-schema"], floors)
+        (self.root / "materials" / "ground-kinds.json").write_text("[", encoding="utf-8")
+        self.assertEqual(self.codes(), ["ground-schema"])
 
     def test_things_are_inside_their_sheet(self):
         for place in ([5, 1, 4, 5, 2, 2], [1, 4, 4, 5, 2, 2], [1, 1, 4, 5, 4.5, 2], [1, 1, 4, 5, 2, 6],

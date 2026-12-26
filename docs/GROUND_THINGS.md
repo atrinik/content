@@ -14,9 +14,9 @@ as `grass_thick1.101`. Each says
 - `kind` and `turn`: the ground below, as in `materials/ground-kinds.json`. Without `kind` the
   floor stands in that table, and its ground is said there. No floor has a ground in both.
 
-The old picture of a floor with a `kind` shows the plants too. So a client that draws nothing
-from this table keeps the old picture there, and one that does draws the ground and the set.
-All fields belong together, also the bare ones: change them all or none.
+The old picture of a floor with a `kind` shows its plants too, if it has any. So a client that
+draws nothing from this table keeps the old picture there, and one that does draws the ground
+and the set. All fields belong together, also the bare ones: change them all or none.
 
 A set says
 
@@ -24,10 +24,13 @@ A set says
   kind are equally likely.
 - `way`: how they stand on a tile
   - `spread`: `count` things anywhere on the tile
-  - `rows`: `count` plants on the ridges of the field, which run as `turn` says
+  - `rows`: `count` plants on the ridges of the field. With `turn` `x` each tile has three
+    ridges from west to east, at 0, 1/3 and 2/3 of the tile from its north edge; with `y` they run
+    from north to south, at the same distances from its west edge. Six plants are two on each ridge,
+    evenly spaced; two plants stand on two different ridges.
   - `chance`: one thing anywhere on the tile, but only on a `share` of all tiles
 - `fewer`: another set that looks nearly the same with fewer things to draw. A client may use it
-  instead. `tall-grass` and `tall-grass-wide` both show six tufts on a tile.
+  instead. Its `way` is the same. `tall-grass` and `tall-grass-wide` both show six tufts on a tile.
 
 Choose by the place of the tile on the map, so that a tile looks the same each time.
 
@@ -62,9 +65,11 @@ All 72 pictures of the 14 kinds are in one sheet, `ground-things.png`, with its 
 - Never mirror a picture: its light comes from the left and from the viewer's side.
 - A soft shadow at the foot is part of the picture.
 
-In the relief, red is the slope to the right, green the slope up and blue the shine; 128 is
-level. Read the numbers as they are, not as sRGB. The relief has no alpha, so take that from the
-colour. It has no height either, unlike the relief of ground.
+In the relief, red is the slope to the right and green the slope up, both level at 128. Blue is
+the shine, and 0 is none. Read the numbers as they are, not as sRGB. Their strength is final,
+because a part of the light is already in the colours. Things that stand have the relief as the
+viewer sees it; those that lie have the relief of a floor, like ground. The relief has no alpha, so
+take that from the colour. It has no height either, unlike the relief of ground.
 
 ## Credit and release
 
@@ -75,7 +80,8 @@ how to credit them. They are part of `atrinik-content-<version>-materials.tar.gz
 
 - the table names a floor that is not in the art, or a set, a thing or a ground that is not there
 - a floor has its ground in both tables or in neither, or has rows without a `turn`
-- a set has no `count` or `share`, has the wrong one of them, or is never used
+- a set has no `count` or `share`, has the wrong one of them, or is not used by any floor
+- the `fewer` of a set is the set itself or has another `way`
 - a picture lies outside its sheet, or its foot outside the picture
 - a sheet is missing or has another size, a colour sheet has no alpha, or a hash in
   `materials.provenance.json` does not fit

@@ -54,7 +54,7 @@
         "share": {
           "description": "The share of tiles with a thing, for chance.",
           "type": "number",
-          "minimum": 0,
+          "minimum": 0.001,
           "maximum": 1
         },
         "mix": {
@@ -67,7 +67,7 @@
           }
         },
         "fewer": {
-          "description": "A set that looks the same with fewer things to draw.",
+          "description": "A set that looks nearly the same with fewer things to draw. Its way is the same.",
           "type": "string",
           "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
         }

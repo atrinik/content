@@ -294,15 +294,18 @@ def _check_pictures(
 
 def _check_floors(
     root: Path, walls: Mapping[str, Any], schema: Mapping[str, Any], report: Report
-) -> int:
-    """Check the table of floors against the art, the kinds of ground and the other table."""
+) -> Optional[Mapping[str, Any]]:
+    """Check the table of floors against the art, the kinds of ground and the other table.
+
+    Return its floors, or None if the table does not have its form.
+    """
 
     try:
         table = load_json(root / GROUND_TABLE)
         validate_instance(table, schema)
     except ContractError as error:
         report.add("ground-schema", message=str(error))
-        return 0
+        return None
     pictures = {path.stem for path in (root / "arch").rglob("*.png")}
     named = {name for name, _ in looks(walls)}
     for floor, look in table["floors"].items():
@@ -312,19 +315,21 @@ def _check_floors(
             report.add("floor-in-both-tables", picture=floor)
         if not (root / TABLE.parent / GROUND / f"{look['kind']}.json").is_file():
             report.add("unknown-ground", picture=floor, kind=look["kind"])
-    return len(table["floors"])
+    return table["floors"]
 
 
 def _check_things(
-    root: Path, sheet: Mapping[str, Any], schema: Mapping[str, Any], report: Report
+    root: Path, sheet: Mapping[str, Any], grounds: Optional[Mapping[str, Any]], schema: Mapping[str, Any], report: Report
 ) -> int:
-    """Check the table of things on floors against the art, the ground and the pictures."""
+    """Check the table of things on floors against the art, the ground and the pictures.
+
+    `grounds` has the floors of the other table, or is None if that table is already a finding.
+    """
 
     try:
         table = load_json(root / THING_TABLE)
         validate_instance(table, schema)
-        grounds = load_json(root / GROUND_TABLE)["floors"]
-    except (ContractError, KeyError, TypeError) as error:
+    except ContractError as error:
         report.add("thing-schema", message=str(error))
         return 0
     sets, floors = table["sets"], table["floors"]
@@ -344,15 +349,17 @@ def _check_things(
             if kind not in sheet.get("kinds", {}):
                 report.add("unknown-thing", set=name, kind=kind)
         if "fewer" in look:
-            used.add(look["fewer"])
-            if look["fewer"] not in sets or look["fewer"] == name:
+            other_set = sets.get(look["fewer"])
+            if other_set is None or look["fewer"] == name:
                 report.add("unknown-set", name=look["fewer"], where=name)
+            elif other_set["way"] != look["way"]:
+                report.add("fewer-of-another-way", set=name, fewer=look["fewer"])
     pictures = {path.stem for path in (root / "arch").rglob("*.png")}
     for floor, look in floors.items():
         if floor not in pictures:
             report.add("no-such-floor", picture=floor)
         # The ground below stands in one of the two tables, never in both.
-        if ("kind" in look) == (floor in grounds):
+        if grounds is not None and ("kind" in look) == (floor in grounds):
             report.add("ground-not-in-one-table", picture=floor)
         if "turn" in look and "kind" not in look:
             report.add("turn-without-ground", picture=floor)
@@ -366,6 +373,12 @@ def _check_things(
                 report.add("rows-without-turn", picture=floor)
         elif "kind" not in look:
             report.add("floor-without-anything", picture=floor)
+    reached = list(used)
+    while reached:
+        fewer = sets.get(reached.pop(), {}).get("fewer")
+        if fewer is not None and fewer not in used:
+            used.add(fewer)
+            reached.append(fewer)
     for name in sorted(set(sets) - used):
         report.add("unused", kind="set", name=name)
     return len(floors)
@@ -576,9 +589,10 @@ def validate(root: Path, schema_root: Path = ROOT) -> dict[str, Any]:
                 report.add("sheet-schema", message=str(error))
         scan["materials_ready"], scan["ground"] = _check_files(root, table, sheet, material_schema, report)
         if (root / TABLE.parent / GROUND).is_dir():
-            scan["floors"] = _check_floors(root, table, ground_schema, report)
-        if sheet:
-            scan["thing_floors"] = _check_things(root, sheet, thing_schema, report)
+            grounds = _check_floors(root, table, ground_schema, report)
+            scan["floors"] = len(grounds or {})
+            if sheet:
+                scan["thing_floors"] = _check_things(root, sheet, grounds, thing_schema, report)
     return {"ok": not report.diagnostics, "diagnostics": report.diagnostics, "scan": scan}
 
 

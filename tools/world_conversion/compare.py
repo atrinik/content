@@ -476,7 +476,7 @@ def _new_items(items: dict[str, Mapping[str, Any]], dyes: Iterable[str]) -> None
         name: {**fields, **always, "price": 0} for name, fields in known["ingredients"].items()
     }
     for dye in dyes:
-        words = {key: known["pot"][key].replace("{dye}", dye) for key in ("name", "plural_name")}
+        words = {key: known["pot"][key].replace("{dye}", dye) for key in ("name", "plural_name", "image")}
         price = known["special_price"] if dye in known["special"] else known["price"]
         expected[f"dye_{dye}"] = {
             **known["pot"], **words, **always, "price": price, "dyes_with": dye

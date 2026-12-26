@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atrinik.org/schema/content/item-pictures-v1/items.schema.json",
+  "title": "The new pictures of items",
+  "description": "materials/items/items.json. docs/ITEM_PICTURES.md explains the fields.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "detail",
+    "pictures",
+    "undyed"
+  ],
+  "properties": {
+    "format": {
+      "const": 1
+    },
+    "detail": {
+      "description": "Pixels of the full size for one pixel of the world.",
+      "const": 2
+    },
+    "pictures": {
+      "description": "By the name that an item has as its image.",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/picture"
+      }
+    },
+    "undyed": {
+      "description": "What some of the pictures were coloured from. No item shows it.",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/undyed"
+      }
+    }
+  },
+  "$defs": {
+    "place": {
+      "description": "width, height, foot x, foot y",
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "number",
+        "minimum": 0
+      }
+    },
+    "picture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "full",
+        "half"
+      ],
+      "properties": {
+        "full": {
+          "$ref": "#/$defs/place"
+        },
+        "half": {
+          "$ref": "#/$defs/place"
+        }
+      }
+    },
+    "undyed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "full",
+        "half",
+        "material",
+        "level"
+      ],
+      "properties": {
+        "full": {
+          "$ref": "#/$defs/place"
+        },
+        "half": {
+          "$ref": "#/$defs/place"
+        },
+        "material": {
+          "description": "How the colour lies on it, as in a figure file.",
+          "enum": [
+            "cloth",
+            "leather",
+            "metal"
+          ]
+        },
+        "level": {
+          "description": "The grey, from 1 to 255, that gets the colour itself.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 255
+        }
+      }
+    }
+  }
+}

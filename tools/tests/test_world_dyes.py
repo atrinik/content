@@ -174,9 +174,9 @@ class WorldDyesTests(SmallWorld):
         documents = self.convert()
         pot = documents["defs/proto/dye_madder.jsonc"]["fields"]
         self.assertEqual(
-            {name: pot[name] for name in ("name", "dyes_with", "price", "group", "is_identified")},
-            {"name": "pot of madder dye", "dyes_with": "madder", "price": 20, "group": "materials",
-             "is_identified": True},
+            {name: pot[name] for name in ("name", "image", "dyes_with", "price", "group", "is_identified")},
+            {"name": "pot of madder dye", "image": "dye_pot_madder", "dyes_with": "madder",
+             "price": 20, "group": "materials", "is_identified": True},
         )
         self.assertEqual(documents["defs/proto/dye_raven.jsonc"]["fields"]["price"], 200)
         self.assertEqual(documents["defs/proto/chalk_piece.jsonc"]["fields"]["price"], 0)

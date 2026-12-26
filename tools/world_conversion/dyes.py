@@ -41,6 +41,12 @@ def pot_of(dye: str) -> str:
     return POT + dye
 
 
+def image_of(dye: str) -> str:
+    """Return the name of the picture of a pot, which is in materials/items/."""
+
+    return by_hand()["pot"]["image"].format(dye=dye)
+
+
 def numbers(parts: Parts) -> list[int]:
     """Return the number of each area. Equal colours share one, in the order they come."""
 
@@ -146,7 +152,7 @@ class Dyes:
         }
         for dye in (*self.ordinary, *self.special):
             fields = {**ITEM, **self.table["pot"], "dyes_with": dye}
-            for name in ("name", "plural_name"):
+            for name in ("name", "plural_name", "image"):
                 fields[name] = fields[name].format(dye=dye)
             fields["price"] = self.table["special_price" if dye in self.special else "price"]
             found[pot_of(dye)] = fields

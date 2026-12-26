@@ -2,7 +2,7 @@
   "pot": {
     "name": "pot of {dye} dye",
     "plural_name": "pots of {dye} dye",
-    "image": "potion_empty.101",
+    "image": "dye_pot_{dye}",
     "made_of": ["glass"],
     "weight_kg": 0.1
   },

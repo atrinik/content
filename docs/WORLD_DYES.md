@@ -49,7 +49,8 @@ These are definitions of the type `proto` that Classic does not have:
 | `madder_flower`, `weld_flower`, `woad_flower`, `walnut_husk`, `charcoal_lump`, `chalk_piece` | What pots are made from. Worth nothing |
 
 All are in the group `materials` and always identified, because [barter](WORLD_TRADE.md#barter)
-takes nothing else. Their pictures are those of other things until they have their own.
+takes nothing else. Each pot has a [picture of its own](ITEM_PICTURES.md), such as
+`dye_pot_madder`. Those of the others are of other things until they have their own.
 
 A dyer has two offers for each ordinary dye: `dye_madder`, the finished pot for 20 copper, and
 `make.dye_madder`, for money and plants. Mixing two dyes gives two pots, which the field

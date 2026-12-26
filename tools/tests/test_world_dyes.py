@@ -1,3 +1,4 @@
+from collections import Counter
 from fractions import Fraction
 import json
 from pathlib import Path
@@ -6,7 +7,7 @@ from unittest import mock
 
 from tools.tests.test_world_conversion import thing
 from tools.tests.test_world_dialogue import SmallWorld
-from tools.world_conversion import ConversionError, dyes, trade
+from tools.world_conversion import ConversionError, dye_world, dyes, trade
 from tools.world_conversion.dyes import DYE, METAL, Dyes, numbers, pot_of
 
 
@@ -221,6 +222,24 @@ class RealTableTests(unittest.TestCase):
         self.assertEqual(offers["dye_teal"]["price"], 20)
         self.assertEqual(found.takes["cloak_leather"], [DYE, DYE, METAL])
         self.assertEqual(found.takes["amulet_mithril"], [METAL])
+
+    def test_the_small_world_has_all_that_dyeing_needs(self):
+        documents = dye_world.build(ROOT).documents
+        offers = documents["defs/trade/dyer.jsonc"]["fields"]["offers"]
+        self.assertEqual(offers[-1]["service"]["kind"], "wash")
+        lies = Counter(
+            item["proto"]
+            for path, document in documents.items()
+            if "/layers/" in path
+            for item in document["objects"]
+        )
+        for offer in offers:
+            for cost in offer.get("costs", ()):
+                # Two pots are mixed, and pots are made.
+                self.assertTrue(cost["item"].startswith("dye_") or lies[cost["item"]] >= 2 * cost["count"])
+        for dye in dyes.by_hand()["special"]:
+            self.assertEqual(lies[pot_of(dye)], 1)
+        self.assertEqual(lies["cloak"], 3)
 
 
 if __name__ == "__main__":

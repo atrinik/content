@@ -64,6 +64,7 @@ def _source(root: Path) -> Source:
     things += [
         _placed("spawn_point", 12, 14, dyer),
         _placed(KETTLE, 14, 14),
+        _placed("silvercoin", 13, 18, nrof="50"),
         *(
             _placed(name, 5 + index, 21, **fields)
             for index, (name, fields) in enumerate(CLOTHES)
@@ -84,6 +85,7 @@ def build(root: Path) -> World:
     """Return the small world."""
 
     builder = Builder(_source(root))
+    builder.looks.is_whole_world = False
     world = builder.build()
     documents = dict(world.documents)
     dyes = builder.looks.dyes

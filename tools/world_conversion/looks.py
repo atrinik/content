@@ -70,6 +70,7 @@ class Looks:
     ):
         self.values = values
         self.names = names
+        self.is_whole_world = True  # Without it, some special looks are nowhere.
         self.colours = [
             {"name": name, "group": group, "colour": colour}
             for group, colours in looks["colours"].items()
@@ -187,7 +188,7 @@ class Looks:
                 )
         known = set(by_hand()["only_special"])
         new = {look: sorted(special[look]) for look in sorted(special.keys() - known)}
-        gone = sorted(known - special.keys())
+        gone = sorted(known - special.keys()) if self.is_whole_world else []
         if new or gone:
             raise ConversionError(
                 "the looks that only special items have are not those of only_special in"

@@ -103,6 +103,36 @@ class ValidateFiguresTest(unittest.TestCase):
         frames["dance"] = [None] * 8
         self.assertEqual(self.codes(), ["half-size-differs", "unknown-action-or-facings"])
 
+    def points(self, entry, frames: int = 2, facings: int = 8, action: str = "stand") -> None:
+        for figure in (self.whole, self.half):
+            tip = {action: [[entry] * frames, *[None] * (facings - 1)]}
+            figure["shapes"]["hat"]["art"]["person"]["points"] = {"tip": tip}
+
+    def test_points_have_a_place_for_each_frame(self):
+        for entry in ([2.5, 3, 1], [-4, 20.1, 0], None):
+            self.points(entry)
+            self.assertEqual(self.codes(), [], entry)
+        for entry in ([2, 3, 2], [2, 3, True], [2, "3", 1], [True, 3, 1]):
+            self.points(entry)
+            self.assertEqual(self.codes(), ["bad-point"], entry)
+        self.points([2, 3])
+        self.assertEqual(self.codes(), ["bad-figure-file"])
+        self.points([2, 3, 1], frames=3)
+        self.assertEqual(self.codes(), ["number-of-frames"])
+        for changes in ({"facings": 7}, {"action": "dance"}):
+            self.points([2, 3, 1], **changes)
+            self.assertEqual(self.codes(), ["unknown-action-or-facings"], changes)
+
+    def test_both_sizes_have_the_same_points(self):
+        self.points([2, 3, 1])
+        art = self.half["shapes"]["hat"]["art"]["person"]
+        art["points"]["tip"]["stand"] = [[[1, 1.5, 0]] * 2, *[None] * 7]
+        self.assertEqual(self.codes(), [])
+        art["points"]["tip"]["stand"] = [None] * 8
+        self.assertEqual(self.codes(), ["half-size-differs"])
+        art.pop("points")
+        self.assertEqual(self.codes(), ["half-size-differs"])
+
     def test_both_sizes_have_the_same_pieces(self):
         for change in (
             lambda figure: figure["shapes"].pop("hat"),

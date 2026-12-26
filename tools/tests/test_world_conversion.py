@@ -6,7 +6,7 @@ import unittest
 from unittest import mock
 
 from tools.validate_looks import FORCE, WORN
-from tools.world_conversion import ConversionError
+from tools.world_conversion import ConversionError, weather
 from tools.world_conversion.__main__ import convert
 from tools.world_conversion.compare import compare
 from tools.world_conversion.looks import by_hand, magic
@@ -871,6 +871,10 @@ class WorldConversionTests(unittest.TestCase):
     def test_only_an_earlier_conversion_is_replaced(self):
         self.add_map("a", thing("gem"))
         output = self.root.parent / "output"
+        # The areas of the weather are those of the real world.
+        no_weather = mock.patch.object(weather, "add", return_value=weather.Weather({}, {}))
+        no_weather.start()
+        self.addCleanup(no_weather.stop)
         convert(self.root, output, None)
         (output / "world" / "stale").touch()
         convert(self.root, output, None)

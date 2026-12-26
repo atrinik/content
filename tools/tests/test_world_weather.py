@@ -261,6 +261,33 @@ class ThingTests(unittest.TestCase):
         with self.assertRaisesRegex(ConversionError, "hero begins with clothes of 7"):
             self.world.add()
 
+    def test_a_fire_with_the_picture_of_water_warms_nobody(self):
+        documents = self.world.documents()
+        path = "planes/overworld/layers/0/1_0.jsonc"  # Its zone changes, too.
+        documents[path]["objects"] = [
+            {"at": [0, 0], "proto": "campfire", "fields": {"animation": "stream"}},
+            {"at": [1, 0], "proto": "campfire", "fields": {"name": "warm fire"}},
+            {"at": [2, 0], "proto": "vest", "fields": {"image": "stream"}},
+        ]
+        with mock.patch.object(self.world, "documents", lambda: documents):
+            result = self.world.add()
+        self.assertEqual(result.report["placed_without_fire"], 1)
+        self.assertEqual(
+            [item["fields"] for item in result.documents[path]["objects"]],
+            [{"animation": "stream", "is_fire": False}, {"name": "warm fire"}, {"image": "stream"}],
+        )
+        self.assertEqual(self.world.zone_at(result.documents, 47)["id"], "land.open.peak")
+
+    def test_a_placed_floor_with_another_picture_is_checked_as_well(self):
+        documents = self.world.documents()
+        floor = {"at": [0, 0], "proto": "road", "fields": {"image": "new"}}
+        documents["planes/overworld/layers/0/0_0.jsonc"]["objects"] = [floor]
+        with mock.patch.object(self.world, "documents", lambda: documents):
+            self.assertEqual(self.world.add().report["ground_of_pictures"]["new"], "hard")
+            floor["fields"]["image"] = "grass"
+            with self.assertRaisesRegex(ConversionError, "road in .* looks like grass"):
+                self.world.add()
+
     def test_fires_and_open_flames(self):
         self.assertTrue(self.field("campfire", "is_fire"))
         self.assertIsNone(self.field("lava_1", "is_fire"))

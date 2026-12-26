@@ -154,6 +154,7 @@
     "fireplace_leftb",
     "fireplace_right",
     "fireplace_rightb",
+    "forge_on",
     "wmask_fire_on_1"
   ],
   "not_fires": {

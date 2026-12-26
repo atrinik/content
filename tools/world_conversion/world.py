@@ -721,7 +721,7 @@ def _profile(table: Names, treasure_depth: int) -> dict[str, Any]:
             "layer_height": 50,
         },
         "profile/schema/proto.jsonc": schema({**own, **fields}),
-        "profile/schema/object.jsonc": schema(fields),
+        "profile/schema/object.jsonc": schema({**fields, **weather.object_schema()}),
         "profile/schema/material.jsonc": schema(
             {"name": text, "quality_percent": integer, "made_of": text}
         ),

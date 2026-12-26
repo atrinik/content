@@ -114,7 +114,9 @@ kind and material: wool is warm, leather a little, and metal not at all.
 
 ## Fires and open flames
 
-- `is_fire`: one gets warm within three tiles. Campfires, braziers, hearths and kettles.
+- `is_fire`: one gets warm within three tiles. Campfires, braziers, hearths, kettles and
+  lit forges. Classic's maps also make fountains and the wakes of ships from campfires with
+  other pictures. Those get `is_fire: false` where they are placed.
 - `is_open_flame`: rain puts it out in the hand. So far only the torch. Lanterns go on.
 
 ## Checks
@@ -124,8 +126,8 @@ The conversion stops
 - when a region under the open sky has neither an area nor a reason in `without_area`;
 - when more than eight areas are near each other, because a client is told of all of them;
 - when nobody has said what snow does on a floor, how warm clothes of a material are, whether
-  something that glows like fire warms, or whether rain puts out a lamp;
-- when two floors with the same picture have different values;
+  something with the light of a fire warms, or whether rain puts out a lamp;
+- when two floors, also placed ones, with the same picture have different values;
 - when all clothes together give more than 30, or those of a new character are too thin for
   the coldest night of the calendar with snowfall;
 - when a list names something that nothing has.

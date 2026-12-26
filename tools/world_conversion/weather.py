@@ -101,6 +101,12 @@ def proto_schema() -> dict[str, Any]:
     }
 
 
+def object_schema() -> dict[str, Any]:
+    """Return the new field that a placed thing can have as well."""
+
+    return {"is_fire": proto_schema()["is_fire"]}
+
+
 def zone_schema() -> dict[str, Any]:
     return {AREA: {"type": "reference", "target": AREA}}
 
@@ -131,6 +137,7 @@ def add(documents: Documents, *, is_whole_world: bool = True, effects: bool = Fa
     changed.update(zones.documents())
     things = _Things(documents, table, is_whole_world)
     changed.update(things.changed)
+    changed.update(things.placed({**documents, **changed}))
     of_calendar = ("day_minutes", "year_1_began", "seasons", "months")
     calendar = {name: table["calendar"][name] for name in of_calendar}
     _check_calendar(calendar)
@@ -161,6 +168,9 @@ def add(documents: Documents, *, is_whole_world: bool = True, effects: bool = Fa
                 for name, why in table["without_area"].items()
             },
             "most_areas_in_one_view": zones.most_in_view(),
+            "ground_of_pictures": {
+                picture: value for picture, (value, _) in sorted(things.pictures.items())
+            },
             **things.report,
         },
     )
@@ -341,7 +351,9 @@ class _Zones:
                     chunks[record["plane"], cx, cy].add(area)
         near = range(-VIEW, VIEW + 1)
         most = 0
-        for plane, cx, cy in chunks:
+        # Someone in a cellar or a closed room is told of the areas around as well.
+        around = {(plane, cx + x, cy + y) for plane, cx, cy in chunks for x in near for y in near}
+        for plane, cx, cy in around:
             seen = set().union(*(chunks.get((plane, cx + x, cy + y), ()) for x in near for y in near))
             if len(seen) > MOST_AREAS:
                 raise ConversionError(
@@ -373,9 +385,10 @@ class _Things:
         self.changed: dict[str, Any] = {}
         self.used: set[tuple[str, str]] = set()
         self.warmth: dict[str, int] = {}
-        self.grounds: dict[str, list[str]] = {name: [] for name in GROUNDS}
+        self.ground_of: dict[str, str] = {}
         self.pictures: dict[str, tuple[str, str]] = {}
-        fires, flames = [], []
+        self.fires: set[str] = set()
+        flames = []
         self.fields = {
             document["id"]: self._all_fields(document["fields"])
             for path, document in documents.items()
@@ -387,23 +400,54 @@ class _Things:
             if fields["kind"] in WORN:
                 self._warmth(name, fields)
             if self._is_fire(name, fields):
-                fires.append(name)
+                self.fires.add(name)
                 self._set(name, "is_fire", True)
             if fields["kind"] == "lamp" and not fields.get("cannot_be_picked_up"):
                 if self._is_open_flame(name):
                     flames.append(name)
                     self._set(name, "is_open_flame", True)
         self.report = {
-            "grounds": {name: sorted(found) for name, found in self.grounds.items()},
-            "ground_of_pictures": {
-                picture: value for picture, (value, _) in sorted(self.pictures.items())
+            "grounds": {
+                ground: sorted(name for name, value in self.ground_of.items() if value == ground)
+                for ground in GROUNDS
             },
             "warmth": dict(sorted(self.warmth.items())),
-            "fires": sorted(fires),
+            "fires": sorted(self.fires),
+            "placed_without_fire": 0,
             "open_flames": sorted(flames),
         }
         if is_whole_world:
             self._check_all_used()
+
+    def placed(self, documents: Documents) -> dict[str, Any]:
+        """Look at what is placed with a picture of its own.
+
+        Fountains and the wakes of ships are campfires with other pictures. They warm nobody.
+        """
+
+        result = {}
+        for path, document in documents.items():
+            if "/layers/" not in path:
+                continue
+            objects = list(document["objects"])
+            for index, thing in enumerate(objects):
+                own, name = thing.get("fields", {}), thing["proto"]
+                if name in self.fires and own.keys() & {"image", "animation"}:
+                    objects[index] = {**thing, "fields": {**own, "is_fire": False}}
+                    self.report["placed_without_fire"] += 1
+                if name in self.ground_of and own.get("image"):
+                    self._check_picture(own["image"], self.ground_of[name], f"{name} in {path}")
+            if objects != document["objects"]:
+                result[path] = {**document, "objects": objects}
+        return result
+
+    def _check_picture(self, picture: str, value: str, name: str) -> None:
+        other, same = self.pictures.setdefault(picture, (value, name))
+        if other != value:
+            # The browser knows how a ground looks under snow by its picture.
+            raise ConversionError(
+                f"{TABLE.name}: {name} is {value} but looks like {same}, which is {other}"
+            )
 
     def _all_fields(self, fields: Mapping[str, Any]) -> Mapping[str, Any]:
         base = fields.get("base")
@@ -437,14 +481,9 @@ class _Things:
             raise ConversionError(f"{TABLE.name}: nobody has said what snow does on {name}")
         if value not in GROUNDS:
             raise ConversionError(f"{TABLE.name}: there is no ground {value}")
-        picture = fields.get("image")
-        other, same = self.pictures.setdefault(picture, (value, name)) if picture else (value, name)
-        if other != value:
-            # The browser knows how a ground looks under snow by its picture.
-            raise ConversionError(
-                f"{TABLE.name}: {name} is {value} but looks like {same}, which is {other}"
-            )
-        self.grounds[value].append(name)
+        if fields.get("image"):
+            self._check_picture(fields["image"], value, name)
+        self.ground_of[name] = value
         return value
 
     def _warmth(self, name: str, fields: Mapping[str, Any]) -> None:

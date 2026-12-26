@@ -139,7 +139,6 @@ def convert(
     builder = Builder(source)
     world = builder.build()
     added = add(world.documents, builder.looks.dyes, source.maps)
-    sky = weather.add({**world.documents, **added.documents})
     _prepare(output)
     report: dict[str, Any] = {
         "format": REPORT_FORMATS[0],
@@ -160,7 +159,6 @@ def convert(
         "looks": world.looks,
         "rules_left_out": rules().left_out,
         "newcomers": added.report,
-        "weather": sky.report,
     }
     _write(output, report)  # It helps to have it if the comparison fails.
     write(world, output / "world")
@@ -175,7 +173,10 @@ def convert(
     if compared.talks:
         report["talks_compared"] = compared.talks._asdict()
         _write(output, report)
-    # Only now, because Classic has nothing to compare it with.
+    # Only now, because Classic has nothing to compare these two with.
+    sky = weather.add({**world.documents, **added.documents})
+    report["weather"] = sky.report
+    _write(output, report)
     write(world._replace(documents={**added.documents, **sky.documents}), output / "world")
     if tilewright:
         (output / "pack").mkdir()

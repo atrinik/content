@@ -97,9 +97,11 @@ This writes `build/dyes/world` and packs it into `build/dyes/pack`. It has all r
 and a meadow around the place where the server lets new players start, with:
 
 - the dyer beside a kettle, north of the start, with all offers and washing;
+- a chest with a pot of madder dye in it, west of the dyer;
 - twelve rows of what dyes are made from, further north;
 - one pot of each special dye, between the dyer and the start;
 - clothes, a shield and weapons south of the start: some can be dyed, some only in part, and
-  metal gauntlets and a ring not at all.
+  metal gauntlets and a ring not at all. Among them are a stack of three cloaks and one that
+  is not identified.
 
 The dyer, the words and the places are only for trying. It is not part of a release.

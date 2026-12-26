@@ -12,7 +12,7 @@ import argparse
 from pathlib import Path
 import subprocess
 import sys
-from typing import Iterator, Optional, Sequence
+from typing import Any, Iterator, Optional, Sequence
 
 from . import ConversionError
 from .dyes import Dyes, pot_of, refuse_special_pots
@@ -28,10 +28,24 @@ MAP, SIZE, LEFT, TOP = "shattered_islands/world_1_68", 24, 24, 1632
 GROUND, KETTLE = "grassd_1", "cauldron"
 DYER, SCRIPT = "dyer", "/interfaces/tests/dyer.xml"
 WORDS = "Pick what grows here and I make a dye of it. I also have finished ones."
+KNOWN = {"identified": "1"}
 # Cloth, leather, wood and painted metal, metal alone, and what shows nothing.
 CLOTHES = (
-    "cloak", "cloak", "robe", "leather_armour", "banded_mail", "pants_brown", "high_boots",
-    "hat_blue", "gauntlets_leather", "shield", "bow", "axe_battle", "gauntlets_plate", "ring_generic",
+    ("cloak", KNOWN),
+    ("cloak", {**KNOWN, "nrof": "3"}),  # Dyeing one of them splits the stack.
+    ("cloak", {}),  # Not identified.
+    ("robe", KNOWN),
+    ("leather_armour", KNOWN),
+    ("splint_mail", KNOWN),  # Its two pieces share a colour that takes dye.
+    ("pants_brown", KNOWN),
+    ("high_boots", KNOWN),
+    ("hat_blue", KNOWN),
+    ("gauntlets_leather", KNOWN),
+    ("shield", KNOWN),
+    ("bow", KNOWN),
+    ("axe_battle", KNOWN),
+    ("gauntlets_plate", KNOWN),
+    ("ring_generic", KNOWN),
 )
 EACH = 9  # Places with one of each thing to gather.
 
@@ -51,8 +65,8 @@ def _source(root: Path) -> Source:
         _placed("spawn_point", 12, 14, dyer),
         _placed(KETTLE, 14, 14),
         *(
-            _placed(name, 5 + index, 21, identified="1")
-            for index, name in enumerate(CLOTHES)
+            _placed(name, 5 + index, 21, **fields)
+            for index, (name, fields) in enumerate(CLOTHES)
         ),
     ]
     header = {
@@ -83,21 +97,22 @@ def build(root: Path) -> World:
     ]
     documents[f"defs/trade/{DYER}.jsonc"]["fields"]["offers"] = [*dyes.offers(), *services]
     # The special pots lie here only so that they can be tried.
-    for (x, y), name in _loose(dyes):
+    chest = {"proto": "chest", "inventory": [{"proto": pot_of("madder")}]}
+    for (x, y), thing in [*_loose(dyes), ((10, 14), chest)]:
         x, y = LEFT + x, TOP + y
         path = f"planes/overworld/layers/0/{x // CHUNK}_{y // CHUNK}.jsonc"
-        documents[path]["objects"].append({"at": [x % CHUNK, y % CHUNK], "proto": name})
+        documents[path]["objects"].append({"at": [x % CHUNK, y % CHUNK], **thing})
     refuse_special_pots(documents, dyes.special)
     return world._replace(documents=documents)
 
 
-def _loose(dyes: Dyes) -> Iterator[tuple[tuple[int, int], str]]:
+def _loose(dyes: Dyes) -> Iterator[tuple[tuple[int, int], dict[str, Any]]]:
     for row, name in enumerate(dyes.table["ingredients"]):
         for index in range(EACH):
-            yield (index, 1 + 2 * row), name
-            yield (SIZE - 1 - index, 1 + 2 * row), name
+            yield (index, 1 + 2 * row), {"proto": name}
+            yield (SIZE - 1 - index, 1 + 2 * row), {"proto": name}
     for index, dye in enumerate(dyes.special):
-        yield (8 + index, 17), pot_of(dye)
+        yield (8 + index, 17), {"proto": pot_of(dye)}
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:

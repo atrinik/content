@@ -116,6 +116,11 @@ jobs:
           python3 -m tools.world_conversion.dye_world --output build/dyes
           --tilewright "${TILEWRIGHT}"
 
+      - name: Write and pack the small world to try the weather in
+        run: >-
+          python3 -m tools.world_conversion.weather_world --output build/weather
+          --tilewright "${TILEWRIGHT}"
+
   release-safety:
     name: Release safety
     runs-on: ubuntu-24.04

@@ -116,7 +116,9 @@
   Something new on a map around Brynknot that stands where plants for dyes lie fails the
   conversion: move the plant in `tools/world_conversion/newcomers.json` (`docs/WORLD_DYES.md`).
   A new script needs an owner, and a changed script of a trigger the same change, in
-  `tools/world_conversion/triggers.json` (`docs/WORLD_TRIGGERS.md`). The
+  `tools/world_conversion/triggers.json` (`docs/WORLD_TRIGGERS.md`). A new region under the
+  open sky, floor, clothing material, fire or lamp needs a line in
+  `tools/world_conversion/weather.json` (`docs/WORLD_WEATHER.md`). The
   authored files stay the source; do not commit converted output.
 - Implementing agents must read the latest dependency review job summary for the
   current PR head even when a bot comment exists; comments may be stale. Fix

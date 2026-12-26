@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 from typing import Any, Mapping, NamedTuple, Optional
 
-from . import ConversionError
+from . import ConversionError, weather
 from .dialogue import Dialogues, Places, TalkFinding, find_uses, schemas
 from .dyes import refuse_special_pots
 from .exits import Exits, Place
@@ -691,6 +691,7 @@ def _profile(table: Names, treasure_depth: int) -> dict[str, Any]:
         "carries": {"type": "json"},
         "dyes_with": text,
     }
+    own.update(weather.proto_schema())
     if own.keys() & fields.keys() or from_rules.keys() & (own.keys() | fields.keys()):
         raise ConversionError("a field and a part of the definition share a name")
     fields.update(from_rules)
@@ -698,7 +699,7 @@ def _profile(table: Names, treasure_depth: int) -> dict[str, Any]:
         "profile/profile.jsonc": {
             "format": "tilewright.profile/1",
             "id": "atrinik",
-            "version": "0.9.0",
+            "version": "0.10.0",
             "projection": {"kind": "isometric", "tile_width": 48, "tile_height": 24},
             "render_layers": list(LAYERS),
             "ground_layers": ["floor", "mask"],
@@ -713,6 +714,7 @@ def _profile(table: Names, treasure_depth: int) -> dict[str, Any]:
                 "trigger": {"schema": "schema/trigger.jsonc"},
                 "level_table": {"schema": "schema/level_table.jsonc"},
                 ITEM_LOOKS: {"schema": f"schema/{ITEM_LOOKS}.jsonc"},
+                **{name: {"schema": f"schema/{name}.jsonc"} for name in weather.schemas()},
             },
             "object_fields": "schema/object.jsonc",
             "zone_properties": "schema/zone.jsonc",
@@ -731,7 +733,11 @@ def _profile(table: Names, treasure_depth: int) -> dict[str, Any]:
         "profile/schema/trade.jsonc": schema(trade_schema()),
         "profile/schema/level_table.jsonc": schema(level_schema()),
         f"profile/schema/{ITEM_LOOKS}.jsonc": schema(look_schema()),
-        "profile/schema/zone.jsonc": schema(table.zone_schema()),
+        **{
+            f"profile/schema/{name}.jsonc": schema(fields)
+            for name, fields in weather.schemas().items()
+        },
+        "profile/schema/zone.jsonc": schema({**table.zone_schema(), **weather.zone_schema()}),
     }
 
 

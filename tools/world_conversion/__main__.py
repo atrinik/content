@@ -11,7 +11,7 @@ import subprocess
 import sys
 from typing import Any, Mapping, Optional, Sequence
 
-from . import ConversionError
+from . import ConversionError, weather
 from .compare import compare
 from .changes import changes
 from .names import names
@@ -25,6 +25,7 @@ from .world import Builder, World, write
 
 REPORT = "report.json"
 REPORT_FORMATS = (  # The current one first.
+    "atrinik.world-conversion/11",
     "atrinik.world-conversion/10",
     "atrinik.world-conversion/9",
     "atrinik.world-conversion/8",
@@ -93,6 +94,12 @@ def _summary(world: World, compared: Optional[Outcome], added: Mapping[str, Any]
     dyed = Counter(item["kind"] for item in shown if "dye" in item.get("takes", ()))
     kinds = Counter(item["kind"] for item in shown)
     special = {look: len(found) for look, found in world.looks["only_special"].items()}
+    sky = added["weather"]
+    grounds = {name: len(found) for name, found in sky["grounds"].items()}
+    areas = {f"{name} ({area['climate']})": area["maps"] for name, area in sky["areas"].items()}
+    areas.update(
+        {f"{name} (none yet)": item["maps"] for name, item in sky["without_area"].items()}
+    )
     return "\n".join(
         [
             "## World conversion",
@@ -106,6 +113,8 @@ def _summary(world: World, compared: Optional[Outcome], added: Mapping[str, Any]
             *rows_of("Magic that others see on them", dict(magic.most_common())),
             *rows_of("Can be dyed, by kind", {f"{k} (of {kinds[k]})": dyed[k] for k in sorted(kinds)}),
             *rows_of("Plants and the like for dyes, which Classic does not have", added.get("plants", {})),
+            *rows_of("Maps in each weather area (climate)", areas),
+            *rows_of("Grounds by what snow and water do there", grounds),
             *rows_of("Looks that only special items have", special),
             *rows_of("To check by hand", dict(findings.most_common())),
             *rows_of("Talks and quests: what is left", dict(sorted(talks.items()))),
@@ -130,6 +139,7 @@ def convert(
     builder = Builder(source)
     world = builder.build()
     added = add(world.documents, builder.looks.dyes, source.maps)
+    sky = weather.add({**world.documents, **added.documents})
     _prepare(output)
     report: dict[str, Any] = {
         "format": REPORT_FORMATS[0],
@@ -150,6 +160,7 @@ def convert(
         "looks": world.looks,
         "rules_left_out": rules().left_out,
         "newcomers": added.report,
+        "weather": sky.report,
     }
     _write(output, report)  # It helps to have it if the comparison fails.
     write(world, output / "world")
@@ -165,7 +176,7 @@ def convert(
         report["talks_compared"] = compared.talks._asdict()
         _write(output, report)
     # Only now, because Classic has nothing to compare it with.
-    write(world._replace(documents=added.documents), output / "world")
+    write(world._replace(documents={**added.documents, **sky.documents}), output / "world")
     if tilewright:
         (output / "pack").mkdir()
         for command in (
@@ -173,7 +184,7 @@ def convert(
             ["compile", output / "world", output / "pack"],
         ):
             subprocess.run([tilewright, *command], check=True)
-    return world, compared.talks, added.report
+    return world, compared.talks, {**added.report, "weather": sky.report}
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:

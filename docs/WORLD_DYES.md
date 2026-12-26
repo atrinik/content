@@ -136,8 +136,9 @@ the first hour, and up to one in twelve takes more than 30.
 - **No trader has a special pot**, neither as an offer nor through a treasure list, one inside
   another, or something in a bag. Special pots belong in lists of their own.
 - **Nothing else names a special pot or one of these lists.** So no other talk hands one over,
-  no item turns into one, no artifact is made from one, and none lies in the world. Whoever adds another way to a
-  pot also adds it to `refuse_other_ways` in `tools/world_conversion/special_dyes.py`.
+  no item turns into one, no artifact is made from one, and none lies in the world. Whoever
+  adds another way to a pot also adds it to `refuse_other_ways` in
+  `tools/world_conversion/special_dyes.py`.
 - **The chests and the end of the quest are where the table says.**
 
 ## What must not change any more

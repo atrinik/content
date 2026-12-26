@@ -15,6 +15,6 @@ The pictures in `figures/` are not part of that inventory. `figures/COPYING` and
 `figures/credits.md` cover all of them.
 
 The pictures in `materials/` are not part of that inventory. `materials/COPYING`
-and `materials/credits.md` cover all of them, except those in `materials/ground/`
-and `materials/things/`, which have a `COPYING` and a `credits.md` of their own.
+and `materials/credits.md` cover all of them, except those in `materials/ground/`,
+`materials/things/` and `materials/items/`, which have a `COPYING` and a `credits.md` of their own.
 

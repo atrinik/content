@@ -2,19 +2,19 @@
   "pot": {
     "name": "pot of {dye} dye",
     "plural_name": "pots of {dye} dye",
-    "image": "potion_empty.101",
+    "image": "dye_pot_{dye}",
     "made_of": ["glass"],
     "weight_kg": 0.1
   },
   "price": 20,
   "special_price": 200,
   "ingredients": {
-    "madder_flower": {"name": "madder flower", "plural_name": "madder flowers", "image": "plant_flower15.101", "made_of": ["organic"], "weight_kg": 0.01},
-    "weld_flower": {"name": "weld flower", "plural_name": "weld flowers", "image": "plant_flower6.101", "made_of": ["organic"], "weight_kg": 0.01},
-    "woad_flower": {"name": "woad flower", "plural_name": "woad flowers", "image": "plant_flower13.101", "made_of": ["organic"], "weight_kg": 0.01},
-    "walnut_husk": {"name": "walnut husk", "plural_name": "walnut husks", "image": "plant_mushroom1.101", "made_of": ["organic"], "weight_kg": 0.02},
-    "charcoal_lump": {"name": "lump of charcoal", "plural_name": "lumps of charcoal", "image": "graphite.101", "made_of": ["organic"], "weight_kg": 0.05},
-    "chalk_piece": {"name": "piece of chalk", "plural_name": "pieces of chalk", "image": "gypsum.101", "made_of": ["stone"], "weight_kg": 0.05}
+    "madder_flower": {"name": "madder flower", "plural_name": "madder flowers", "image": "madder", "made_of": ["organic"], "weight_kg": 0.01},
+    "weld_flower": {"name": "weld flower", "plural_name": "weld flowers", "image": "weld", "made_of": ["organic"], "weight_kg": 0.01},
+    "woad_flower": {"name": "woad flower", "plural_name": "woad flowers", "image": "woad", "made_of": ["organic"], "weight_kg": 0.01},
+    "walnut_husk": {"name": "walnut husk", "plural_name": "walnut husks", "image": "husks", "made_of": ["organic"], "weight_kg": 0.02},
+    "charcoal_lump": {"name": "lump of charcoal", "plural_name": "lumps of charcoal", "image": "charcoal", "made_of": ["organic"], "weight_kg": 0.05},
+    "chalk_piece": {"name": "piece of chalk", "plural_name": "pieces of chalk", "image": "chalk", "made_of": ["stone"], "weight_kg": 0.05}
   },
   "ordinary": {
     "madder": {"price": 5, "costs": {"madder_flower": 3}},

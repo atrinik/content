@@ -9,7 +9,7 @@ from typing import Any, Callable
 import unittest
 from unittest import mock
 
-from tools.validate_dyes import KEPT, main, validate
+from tools.validate_dyes import KEPT, PICTURES, main, validate
 from tools.world_conversion import dyes
 
 
@@ -63,6 +63,10 @@ class ValidateDyesTests(unittest.TestCase):
         self.add("arch/all.arc", ARCHETYPES)
         self.add("maps/all", "")
         self.add("figures/man/man.figure.json", json.dumps(FIGURE))
+        self.pictures = {"pictures": {name: {} for name in (
+            *map(dyes.image_of, COLOURS), *(one["image"] for one in dyes.by_hand()["ingredients"].values())
+        )}}
+        self.add(str(PICTURES), json.dumps(self.pictures))
         self.write_looks()
         self.add(str(KEPT), '{"version": 1, "dyes": {}, "pictures": {}, "items": {}}')
         self.assertEqual(self.run_with("--add"), 0)
@@ -160,6 +164,15 @@ class ValidateDyesTests(unittest.TestCase):
         # Making it anew would forget all that was released.
         self.assertEqual(self.run_with("--add"), 1)
         self.assertFalse((self.root / KEPT).exists())
+
+    def test_every_pot_and_ingredient_has_a_picture(self) -> None:
+        for image in ("dye_pot_sky", "husks"):
+            del self.pictures["pictures"][image]
+        self.add(str(PICTURES), json.dumps(self.pictures))
+        self.assertEqual(
+            validate(self.root)["diagnostics"],
+            [{"code": "item-without-picture", "item": item} for item in ("dye_sky", "walnut_husk")],
+        )
 
     def test_an_exception_for_a_picture_that_is_gone(self) -> None:
         with mock.patch.dict(dyes.by_hand(), {"takes": {"gone": {"1": "metal"}}}):

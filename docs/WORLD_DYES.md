@@ -49,7 +49,8 @@ These are definitions of the type `proto` that Classic does not have:
 | `madder_flower`, `weld_flower`, `woad_flower`, `walnut_husk`, `charcoal_lump`, `chalk_piece` | What pots are made from. Worth nothing |
 
 All are in the group `materials` and always identified, because [barter](WORLD_TRADE.md#barter)
-takes nothing else. Their pictures are those of other things until they have their own.
+takes nothing else. They all have [pictures of their own](ITEM_PICTURES.md), such as
+`dye_pot_madder`. The plants have one more for the bag.
 
 A dyer has two offers for each ordinary dye: `dye_madder`, the finished pot for 20 copper, and
 `make.dye_madder`, for money and plants. Mixing two dyes gives two pots, which the field
@@ -73,7 +74,7 @@ An item that a player has dyed holds only the number of a colour and the name of
 
 | What | Rule |
 |---|---|
-| `dyes` | None may go, or get into another group. Its colour may change, for everybody |
+| `dyes` | None may go, or get into another group. Its colour may change, for everybody. Its [pot](ITEM_PICTURES.md) then needs new pictures |
 | `pictures`: the numbers of the areas of each look, such as 1, 2, 1 | They stay. A look can get other colours, if the same areas share one. A new area can come after all others |
 | `items`: the picture of each item that can be worn and has a look | An item can get another picture. It is then listed as `items_with_another_picture`, because its dyes stay with their numbers. Look whether they still fit |
 

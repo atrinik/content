@@ -453,6 +453,59 @@ class ValidateWallKindsTest(unittest.TestCase):
         self.things(sheet={"sheets": {"full": size, "half": size}})
         self.assertEqual(self.codes(), ["size-of-picture"])
 
+    def items(self, **changes) -> None:
+        """Write one item, what it was coloured from, and their record."""
+
+        folder = self.root / "materials" / "items"
+        folder.mkdir(exist_ok=True)
+        size = [8, 8, 4, 7.5]
+        about = {
+            "format": 1, "detail": 2, "pictures": {"pot_red": {"full": size, "half": size}},
+            "undyed": {"pot": {"full": size, "half": size, "material": "cloth", "level": 130}},
+            **changes,
+        }
+        (folder / "items.json").write_text(json.dumps(about), encoding="utf-8")
+        for name in ("pot", "pot-half", *(name + end for name in about["pictures"] for end in ("", "-half"))):
+            (folder / f"{name}.png").write_bytes(RELIEF)
+        for name in ("pot-guide", "pot-half-guide"):
+            (folder / f"{name}.png").write_bytes(ROCK)
+        for file in ("COPYING", "credits.md"):
+            (folder / file).write_text("Free.", encoding="utf-8")
+        outputs = {
+            path.name: hashlib.sha256(path.read_bytes()).hexdigest()
+            for path in folder.iterdir() if path.name not in ("COPYING", "materials.provenance.json")
+        }
+        (folder / "materials.provenance.json").write_text(json.dumps({"outputs": outputs}), encoding="utf-8")
+
+    def test_items_have_both_sizes_and_a_foot(self):
+        folder = self.root / "materials" / "items"
+        self.items()
+        self.assertEqual(self.codes(), [])
+        (folder / "pot_red-half.png").write_bytes(ROCK)
+        self.assertEqual(self.codes(), ["picture-without-alpha", "record-of-another-file"])
+        (folder / "pot_red-half.png").unlink()
+        self.assertEqual(self.codes(), ["missing-file", "record-of-another-file"])
+        self.items()
+        (folder / "pot_blue.png").write_bytes(RELIEF)
+        self.assertEqual(self.codes(), ["file-of-no-material"])
+        (folder / "pot_blue.png").unlink()
+        good = [8, 8, 4, 7.5]
+        self.items(pictures={"pot_red": {"full": [8, 9, 4, 7], "half": good}})
+        self.assertEqual(self.codes(), ["size-of-picture"])
+        self.items(pictures={"pot_red": {"full": good, "half": [8, 8, 9, 7]}})
+        self.assertEqual(self.codes(), ["foot-outside-the-picture"])
+        self.items(pictures={"pot_red": {"full": good}})
+        self.assertEqual(self.codes(), ["items-schema"])
+
+    def test_a_picture_for_bags_is_there_and_has_no_other_one(self):
+        whole = {"full": [8, 8, 4, 7.5], "half": [8, 8, 4, 7.5]}
+        for red, blue, found in (
+            ("pot_blue", {}, []), ("gone", {}, ["bad-picture-in-bag"]), ("pot_red", {}, ["bad-picture-in-bag"]),
+            ("pot_blue", {"in_bag": "pot_red"}, ["bad-picture-in-bag"]),
+        ):
+            self.items(pictures={"pot_red": {**whole, "in_bag": red}, "pot_blue": {**whole, **blue}})
+            self.assertEqual(self.codes(), found, (red, blue))
+
     def test_ground_needs_its_table(self):
         self.ground()
         (self.root / "materials" / "ground-kinds.json").unlink()

@@ -86,6 +86,8 @@
   `materials/ground/`; a floor that is not in it keeps its old picture.
   `docs/GROUND_MATERIALS.md` explains both. `materials/thing-kinds.json` says which plants,
   leaves and stones from `materials/things/` a floor gets; `docs/GROUND_THINGS.md` explains it.
+  `materials/items/` has the pictures of items that Classic does not have
+  (`docs/ITEM_PICTURES.md`); never put those into `arch/`.
 - The `Map checker` CI job builds the classic runtime and runs the Qt map
   checker from the `atrinik/tools` revision pinned in `check.yml`. It fails on
   any finding (`--fail-on-findings`). It skips `maps/celestial-fixtures/`

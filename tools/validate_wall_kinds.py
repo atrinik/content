@@ -6,6 +6,8 @@ docs/WALL_KINDS.md explains the table. `materials/ground-kinds.json` does the sa
 floors, with the pictures in `materials/ground/`; docs/GROUND_MATERIALS.md explains
 both, and they are checked here too. So are the plants, leaves and stones on some floors, in
 `materials/thing-kinds.json` and `materials/things/`; docs/GROUND_THINGS.md explains these.
+The new pictures of items in `materials/items/` are in no table, but their files are checked
+here as well; docs/ITEM_PICTURES.md explains them.
 """
 
 from __future__ import annotations
@@ -41,6 +43,7 @@ GROUND_SCHEMA = Path("schemas/ground-kinds-v1/ground-kinds.schema.json")
 THING_TABLE = Path("materials/thing-kinds.json")
 THING_SCHEMA = Path("schemas/thing-kinds-v1/thing-kinds.schema.json")
 SHEET_SCHEMA = Path("schemas/thing-kinds-v1/things.schema.json")
+ITEM_SCHEMA = Path("schemas/item-pictures-v1/items.schema.json")
 # Files beside the table that belong to all materials.
 CREDITS = "credits.md"
 RECORD = "materials.provenance.json"
@@ -50,6 +53,9 @@ GROUND = "ground"
 # The folder with the pictures of things on the ground, and the file that describes them.
 THINGS = "things"
 SHEET = "ground-things.json"
+# The folder with the new pictures of items, and the file that describes them.
+ITEMS = "items"
+ITEM_LIST = "items.json"
 # Folders below arch/ with walls, rocks and roofs. The table has to name every
 # picture in them that a map uses, also those that stay pictures.
 FOLDERS = (
@@ -414,8 +420,45 @@ def _check_sheets(folder: Path, sheet: Mapping[str, Any], report: Report) -> set
     return files
 
 
+def _check_items(folder: Path, schema: Mapping[str, Any], report: Report) -> set[str]:
+    """Check the new pictures of items, and return the names of the files."""
+
+    try:
+        described = load_json(folder / ITEM_LIST)
+        validate_instance(described, schema)
+    except ContractError as error:
+        report.add("items-schema", message=str(error))
+        # Which files belong to it is not known.
+        return {path.name for path in folder.iterdir()} - set(SHARED_FILES)
+    files = {ITEM_LIST}
+    for name, picture in described["pictures"].items():
+        in_bag = picture.get("in_bag")
+        if in_bag is not None and "in_bag" in described["pictures"].get(in_bag, {"in_bag": None}):
+            report.add("bad-picture-in-bag", picture=name, in_bag=in_bag)
+    for group, ends in (("pictures", ("",)), ("undyed", ("", "-guide"))):
+        for name, sizes in described[group].items():
+            for size, part in (("full", ""), ("half", "-half")):
+                width, height, foot_x, foot_y = sizes[size]
+                if foot_x > width or foot_y > height:
+                    report.add("foot-outside-the-picture", picture=name, size=size)
+                for end in ends:
+                    file = f"{name}{part}{end}.png"
+                    files.add(file)
+                    path = folder / file
+                    if path.is_symlink() or not path.is_file():
+                        report.add("missing-file", file=f"{ITEMS}/{file}")
+                        continue
+                    data = path.read_bytes()
+                    if _png_size(data) != (width, height):
+                        report.add("size-of-picture", file=f"{ITEMS}/{file}")
+                    elif not end and data[24:26] != RGBA:
+                        report.add("picture-without-alpha", file=f"{ITEMS}/{file}")
+    return files
+
+
 def _check_files(
-    root: Path, table: Mapping[str, Any], sheet: Mapping[str, Any], schema: Mapping[str, Any], report: Report
+    root: Path, table: Mapping[str, Any], sheet: Mapping[str, Any], schema: Mapping[str, Any],
+    item_schema: Mapping[str, Any], report: Report,
 ) -> tuple[int, int]:
     """Check that materials are there, or planned, and that all files are whole.
 
@@ -456,6 +499,12 @@ def _check_files(
             files = {path.name for path in things.iterdir()}
         expected |= {f"{THINGS}/{file}" for file in files | set(SHARED_FILES)}
         expected.add(THING_TABLE.name)
+
+    items = folder / ITEMS
+    if items.is_dir():
+        files = _check_items(items, item_schema, report)
+        _check_record(items, f"{ITEMS}/", files | {CREDITS}, report)
+        expected |= {f"{ITEMS}/{file}" for file in files | set(SHARED_FILES)}
 
     for path in sorted(folder.rglob("*")):
         file = path.relative_to(folder).as_posix()
@@ -563,9 +612,9 @@ def validate(root: Path, schema_root: Path = ROOT) -> dict[str, Any]:
     scan: dict[str, int] = {}
     try:
         schemas = [load_json(schema_root / path) for path in (
-            SCHEMA, MATERIAL_SCHEMA, GROUND_SCHEMA, THING_SCHEMA, SHEET_SCHEMA,
+            SCHEMA, MATERIAL_SCHEMA, GROUND_SCHEMA, THING_SCHEMA, SHEET_SCHEMA, ITEM_SCHEMA,
         )]
-        schema, material_schema, ground_schema, thing_schema, sheet_schema = schemas
+        schema, material_schema, ground_schema, thing_schema, sheet_schema, item_schema = schemas
         unsupported = set().union(*map(_unsupported, schemas))
         if unsupported:
             raise ContractError(f"unsupported schema keywords: {sorted(unsupported)}")
@@ -587,7 +636,9 @@ def validate(root: Path, schema_root: Path = ROOT) -> dict[str, Any]:
                 sheet = described
             except ContractError as error:
                 report.add("sheet-schema", message=str(error))
-        scan["materials_ready"], scan["ground"] = _check_files(root, table, sheet, material_schema, report)
+        scan["materials_ready"], scan["ground"] = _check_files(
+            root, table, sheet, material_schema, item_schema, report
+        )
         if (root / TABLE.parent / GROUND).is_dir():
             grounds = _check_floors(root, table, ground_schema, report)
             scan["floors"] = len(grounds or {})

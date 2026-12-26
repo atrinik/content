@@ -1,5 +1,7 @@
 """Check that what dyed items of players hold still means the same.
 
+Pots and what they are made of also need their pictures.
+
 Such an item holds only the number of a colour and the name of a dye.
 `figures/dyes_kept.json` has what was once released; docs/WORLD_DYES.md explains it.
 
@@ -23,12 +25,13 @@ if str(ROOT) not in sys.path:
 from tools.content_contracts.contracts import ContractError, load_json
 from tools.validate_looks import WORN, without_number
 from tools.world_conversion import ConversionError
-from tools.world_conversion.dyes import DYES, Dyes, by_hand, numbers, read_figures
+from tools.world_conversion.dyes import DYES, Dyes, by_hand, image_of, numbers, pot_of, read_figures
 from tools.world_conversion.source import Thing, Values, load_prototypes
 
 
 LOOKS = Path("figures/looks.json")
 KEPT = Path("figures/dyes_kept.json")
+PICTURES = Path("materials/items/items.json")
 VERSION = 1
 
 Finding = dict[str, Any]
@@ -105,6 +108,12 @@ def validate(root: Path) -> dict[str, Any]:
         # In small worlds the converter lets this pass.
         for picture in sorted(by_hand()["takes"].keys() - takes.keys()):
             diagnostics.append({"code": "exception-for-no-picture", "picture": picture})
+        drawn = load_json(root / PICTURES)["pictures"]
+        shown = {pot_of(dye): image_of(dye) for dye in looks["colours"][DYES]}
+        shown.update((name, fields["image"]) for name, fields in by_hand()["ingredients"].items())
+        for item, image in shown.items():
+            if image not in drawn:
+                diagnostics.append({"code": "item-without-picture", "item": item})
         kept, now = _read_kept(root), lines_now(root, looks)
         diagnostics += compare(kept, now, looks)
         others = other_pictures(kept, now)

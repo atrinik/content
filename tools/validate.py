@@ -188,8 +188,9 @@ def main() -> int:
     dyes_report = validate_dyes(ROOT)
     if not dyes_report["ok"]:
         raise ValueError(
-            "items that somebody has dyed would change, or new lines are missing"
-            " (python3 tools/validate_dyes.py --add): {}".format(
+            "items that somebody has dyed would change, new lines are missing"
+            " (python3 tools/validate_dyes.py --add), or an item for dyeing has no picture"
+            " (docs/ITEM_PICTURES.md): {}".format(
                 json.dumps(dyes_report["diagnostics"], sort_keys=True)
             )
         )

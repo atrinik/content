@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "detail": 2,
+  "pictures": {
+    "bunch_madder": {"full": [24, 29, 12, 27], "half": [14, 16, 7, 14.5]},
+    "bunch_weld": {"full": [24, 30, 12, 28], "half": [14, 16, 7, 14.5]},
+    "bunch_woad": {"full": [26, 31, 13, 29], "half": [14, 17, 7, 15.5]},
+    "chalk": {"full": [30, 20, 14, 13], "half": [17, 12, 8, 7.5]},
+    "charcoal": {"full": [32, 24, 15, 16], "half": [17, 13, 8, 8.5]},
+    "dye_pot_bone": {"full": [32, 27, 16, 21], "half": [18, 15, 9, 11.5]},
+    "dye_pot_charcoal": {"full": [32, 27, 16, 21], "half": [18, 15, 9, 11.5]},
+    "dye_pot_crimson": {"full": [32, 27, 16, 21], "half": [18, 15, 9, 11.5]},
+    "dye_pot_forest": {"full": [32, 27, 16, 21], "half": [18, 15, 9, 11.5]},
+    "dye_pot_jade": {"full": [32, 27, 16, 21], "half": [18, 15, 9, 11.5]},
+    "dye_pot_lilac": {"full": [32, 27, 16, 21], "half": [18, 15, 9, 11.5]},
+    "dye_pot_madder": {"full": [32, 27, 16, 21], "half": [18, 15, 9, 11.5]},
+    "dye_pot_midnight": {"full": [32, 27, 16, 21], "half": [18, 15, 9, 11.5]},
+    "dye_pot_moss": {"full": [32, 27, 16, 21], "half": [18, 15, 9, 11.5]},
+    "dye_pot_plum": {"full": [32, 27, 16, 21], "half": [18, 15, 9, 11.5]},
+    "dye_pot_raven": {"full": [32, 27, 16, 21], "half": [18, 15, 9, 11.5]},
+    "dye_pot_rose": {"full": [32, 27, 16, 21], "half": [18, 15, 9, 11.5]},
+    "dye_pot_rust": {"full": [32, 27, 16, 21], "half": [18, 15, 9, 11.5]},
+    "dye_pot_saffron": {"full": [32, 27, 16, 21], "half": [18, 15, 9, 11.5]},
+    "dye_pot_sand": {"full": [32, 27, 16, 21], "half": [18, 15, 9, 11.5]},
+    "dye_pot_sky": {"full": [32, 27, 16, 21], "half": [18, 15, 9, 11.5]},
+    "dye_pot_slate": {"full": [32, 27, 16, 21], "half": [18, 15, 9, 11.5]},
+    "dye_pot_snow": {"full": [32, 27, 16, 21], "half": [18, 15, 9, 11.5]},
+    "dye_pot_teal": {"full": [32, 27, 16, 21], "half": [18, 15, 9, 11.5]},
+    "dye_pot_walnut": {"full": [32, 27, 16, 21], "half": [18, 15, 9, 11.5]},
+    "dye_pot_weld": {"full": [32, 27, 16, 21], "half": [18, 15, 9, 11.5]},
+    "dye_pot_woad": {"full": [32, 27, 16, 21], "half": [18, 15, 9, 11.5]},
+    "husks": {"full": [29, 21, 15, 14], "half": [16, 12, 8, 7.5]},
+    "kettle": {"full": [52, 60, 26, 46], "half": [28, 31, 14, 23.5]},
+    "madder": {"full": [42, 40, 19, 31], "half": [23, 22, 11, 16.5], "in_bag": "bunch_madder"},
+    "weld": {"full": [34, 55, 16, 46], "half": [18, 28, 8, 23.5], "in_bag": "bunch_weld"},
+    "woad": {"full": [50, 50, 24, 44], "half": [27, 26, 13, 22.5], "in_bag": "bunch_woad"}
+  },
+  "undyed": {
+    "dye_pot": {"full": [30, 25, 15, 20], "half": [16, 13, 8, 10.5], "material": "cloth", "level": 130}
+  }
+}

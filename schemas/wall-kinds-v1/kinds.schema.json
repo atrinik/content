@@ -192,6 +192,7 @@
     "shape": {
       "enum": [
         "wall",
+        "upper-wall",
         "block",
         "cut",
         "round",
@@ -212,6 +213,12 @@
       "type": "integer",
       "minimum": 1,
       "maximum": 100
+    },
+    "bottom": {
+      "description": "Art pixels from the foot of an upper wall to where it begins. It ends at its height.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 99
     },
     "eave": {
       "description": "Art pixels of the low edge of a roof.",
@@ -259,6 +266,9 @@
         "height": {
           "$ref": "#/$defs/height"
         },
+        "bottom": {
+          "$ref": "#/$defs/bottom"
+        },
         "eave": {
           "$ref": "#/$defs/eave"
         },
@@ -302,6 +312,9 @@
         },
         "height": {
           "$ref": "#/$defs/height"
+        },
+        "bottom": {
+          "$ref": "#/$defs/bottom"
         },
         "eave": {
           "$ref": "#/$defs/eave"

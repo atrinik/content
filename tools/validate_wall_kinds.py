@@ -63,6 +63,7 @@ UNDYED = "00"
 # What each shape needs, and the kind of placement that its sides give.
 NEEDS: Mapping[str, tuple[str, ...]] = {
     "wall": ("material", "height", "sides", "thickness"),
+    "upper-wall": ("material", "height", "sides", "thickness", "bottom"),
     "block": ("material", "height"),
     "cut": ("material", "height", "sides"),
     "round": ("material", "height", "sides"),
@@ -71,8 +72,14 @@ NEEDS: Mapping[str, tuple[str, ...]] = {
     "roof": ("material", "height", "sides", "eave"),
     "picture": ("why",),
 }
-PLACEMENTS = {"wall": "edges", "cut": "without", "round": "without", "slope": "high", "roof": "fall"}
-ONLY_FOR = {"thickness": "wall", "opening": "wall", "top": "wall", "eave": "roof", "why": "picture"}
+PLACEMENTS = {
+    "wall": "edges", "upper-wall": "edges", "cut": "without", "round": "without", "slope": "high", "roof": "fall",
+}
+WALLS = ("wall", "upper-wall")
+ONLY_FOR: Mapping[str, tuple[str, ...]] = {
+    "thickness": WALLS, "top": WALLS, "opening": ("wall",), "bottom": ("upper-wall",), "eave": ("roof",),
+    "why": ("picture",),
+}
 CAPS = ("own", "none")
 # Bits and colour type of a PNG file with red, green, blue and alpha.
 RGBA = bytes((8, 6))
@@ -203,12 +210,17 @@ def _check_references(table: Mapping[str, Any], report: Report) -> None:
             if kind in look:
                 use(kind, look[kind], picture)
         if shape == "picture":
+            # What it inherits does not matter, but clients refuse a table with this.
+            if "bottom" in look:
+                report.add("field-of-another-shape", picture=picture, shape=shape, field="bottom")
             continue
-        for field, needed in ONLY_FOR.items():
-            if field in look and shape != needed:
+        for field, shapes in ONLY_FOR.items():
+            if field in look and shape not in shapes:
                 report.add("field-of-another-shape", picture=picture, shape=shape, field=field)
         if "eave" in look and look["eave"] > look.get("height", look["eave"]):
             report.add("eave-above-height", picture=picture)
+        if "bottom" in look and look["bottom"] >= look.get("height", look["bottom"] + 1):
+            report.add("bottom-not-below-height", picture=picture)
         placements = sides.get(look.get("sides"), {}).values()
         if any(PLACEMENTS.get(shape) not in placement for placement in placements):
             report.add("sides-of-another-shape", picture=picture, shape=shape, sides=look["sides"])

@@ -4,7 +4,7 @@
     "plural_name": "pots of {dye} dye",
     "text": "{text} It colours one part of something made of cloth, leather or wood.",
     "image": "dye_pot_{dye}",
-    "made_of": ["glass"],
+    "made_of": ["stone"],
     "weight_kg": 0.1
   },
   "texts": {

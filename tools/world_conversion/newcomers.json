@@ -2,7 +2,7 @@
   "why": "Dyes are new, so there is nobody in Classic who makes them. The owner chose name, place and words",
   "needs_map": "shattered_islands/world_1_69",
   "plane": "overworld",
-  "kettle": {"layer": "item2", "kind": "misc", "name": "dye kettle", "plural_name": "dye kettles", "image": "kettle", "blocks_movement": true, "cannot_be_picked_up": true},
+  "kettle": {"layer": "item2", "kind": "misc", "name": "dye kettle", "plural_name": "dye kettles", "image": "kettle", "light": {"strength": 3, "color": "ff6030"}, "blocks_movement": true, "cannot_be_picked_up": true},
   "dyer": {"trade": "tamsin_reed", "dialogue": "strakewood_island.brynknot.tamsin_reed"},
   "things": [
     {"at": [45, 1656], "proto": "spawn_point", "inventory": [{"proto": "female2", "fields": {"kind": "spawned_monster", "name": "Tamsin Reed", "level": 10, "faction": {"name": "brynknot_citizens"}}, "inventory": [{"proto": "event_obj", "fields": {"event": {"trigger": "say", "dialogue": "strakewood_island.brynknot.tamsin_reed", "trade": "tamsin_reed"}}}]}]},

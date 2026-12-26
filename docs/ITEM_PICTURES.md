@@ -40,7 +40,8 @@ On the ground, use the half size when the world is shown at 1 or smaller. The co
 multiplied by alpha. Never mirror a picture: its light comes from the left and from the viewer's
 side. A dark line around the thing is part of the picture. A soft shadow is not.
 
-The kettle fills one tile. Its foot is the middle of that tile.
+The kettle stands on one tile, with its foot in the middle. Its picture is about half as wide as
+the tile; do not stretch it.
 
 A new dye needs a pot here, in both sizes. So does a dye whose colour changes in
 `figures/looks.json`: no check notices that its pot still has the old one. Something
@@ -53,6 +54,6 @@ The pictures were drawn from models of our own, which are not in this repository
 `atrinik-content-<version>-materials.tar.gz`.
 
 `python3 tools/validate_wall_kinds.py --check`, part of `tools/validate.py`, fails if a file is
-missing, left over or of another size, if a picture has no alpha or its foot is outside, or if a hash
-in `materials.provenance.json` does not fit. `python3 tools/validate_dyes.py --check` fails if a pot
-or something it is made from has no picture here. An `in_bag` has to name a picture without one.
+missing, left over or of another size, if a picture has no alpha or its foot is outside, if an
+`in_bag` does not name a picture without one, or if a hash in `materials.provenance.json` does not fit. `python3 tools/validate_dyes.py --check` fails if a pot
+or something it is made from has no picture here.

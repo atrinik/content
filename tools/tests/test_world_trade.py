@@ -347,11 +347,10 @@ class WorldTradeTests(SmallWorld):
             with self.assertRaises(ConversionError):
                 self.compare()
 
-    def test_a_profit_is_reported(self):
+    def test_a_profit_is_refused(self):
         cheap = thing("bread", value=1, identified=1)
-        self.merchant(cheap, attributes='inherit="Tavern.Bartender"')
-        found = [f.reason for f in self.world.trade_findings if f.kind == trade.TOO_CHEAP]
-        self.assertEqual(found, ["bread: 1, not 1.2"])
+        with self.assertRaisesRegex(ConversionError, "bread comes to 1 .* somebody pays 1.2"):
+            self.merchant(cheap, attributes='inherit="Tavern.Bartender"')
 
     def test_two_traders_need_two_names(self):
         self.merchant(thing("bread"))
@@ -486,11 +485,10 @@ class WorldTradeTests(SmallWorld):
         numbers = [int(name.rpartition("/")[2]) for name in REPORT_FORMATS]
         self.assertEqual(numbers, list(range(len(numbers), 0, -1)))
 
-    def test_a_cheaper_item_that_gives_a_profit_is_reported(self):
+    def test_a_cheaper_item_that_gives_a_profit_is_refused(self):
         self.change(bread={"price": {"classic": 6, "here": 1}})
-        self.merchant(thing("bread", identified=1), attributes='inherit="Tavern.Bartender"')
-        found = [f.reason for f in self.world.trade_findings if f.kind == trade.TOO_CHEAP]
-        self.assertEqual(found, ["bread: 1, not 1.2"])
+        with self.assertRaisesRegex(ConversionError, "bread comes to 1 .* somebody pays 1.2"):
+            self.merchant(thing("bread", identified=1), attributes='inherit="Tavern.Bartender"')
 
     def test_worth(self):
         self.convert()

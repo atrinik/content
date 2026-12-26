@@ -4,7 +4,9 @@
     "dyes": {
       "madder": "#ae3029", "woad": "#3560b4", "weld": "#ddae33", "forest": "#3e7d3c", "plum": "#74408c",
       "walnut": "#70482c", "charcoal": "#3a3a44", "bone": "#e6decb", "teal": "#2a848a", "rose": "#cb7488",
-      "rust": "#b8622c", "slate": "#66768a", "moss": "#7f8443", "sand": "#c9ae82"
+      "rust": "#b8622c", "slate": "#66768a", "moss": "#7f8443", "sand": "#c9ae82",
+      "crimson": "#7a0f2b", "saffron": "#f0861c", "lilac": "#b79ae0", "sky": "#8cc4ec",
+      "jade": "#52b48c", "midnight": "#1b2350", "snow": "#f8f9fc", "raven": "#17171c"
     },
     "metals": {
       "steel": "#8996ac", "silver": "#b9c2d2", "gold": "#d19a35", "bronze": "#9c6838", "black": "#3e414f",

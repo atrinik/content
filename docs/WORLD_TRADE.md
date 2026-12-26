@@ -33,13 +33,14 @@ An offer has one of `item`, `spell` and `service`:
 | Field | Meaning |
 |---|---|
 | `id` | The name of the offer. **It stays the same from one conversion to the next**, and is unique within the trade. For an item it is the name of its definition |
-| `item`, `fields` | What the player gets, one piece, with the fields in which it differs from its definition |
+| `item`, `fields` | What the player gets, one piece unless `gives` says otherwise, with the fields in which it differs from its definition |
 | `spell` | The spell that the player learns. Its own `requires` says who can learn it |
 | `service` | What the character does, see below |
-| `price` | For one piece, in copper. 0 is free |
+| `price` | For one piece, or for all that `gives` says, in copper. 0 is free |
 | `price_per_player_level` | Comes on top for each level of the player |
 | `free_up_to_player_level` | Players of this level or lower pay no money: neither `price` nor `price_per_player_level`. Without it everybody pays |
-| `costs` | Items to give as well as the price. Nobody asks for any yet, see [Barter](#barter) |
+| `costs` | Items to give as well as the price. Nobody in the world asks for any yet, see [Barter](#barter) |
+| `gives` | How many pieces of `item` the player gets for `price` and `costs` together. 1 if it is not there. Only for making [dyes](WORLD_DYES.md) so far, which nobody in the world does yet |
 | `stock` | How many there are when the stock is new |
 | `stock_least`, `stock_most` | The same, picked at random |
 | `if` | The offer is there only for players for whom this holds, with the conditions of a talk |
@@ -64,6 +65,7 @@ the same, the server can put them together.
 | `identify` | Identifies the item the player picks, or everything they carry, also in bags (`items`: `one` or `all`) |
 | `end_weakness` | Casts `spell` with `level` on the player, which ends the weakness after a death |
 | `remove_curse`, `remove_damnation`, `cure_disease`, `cure_poison` | Casts `spell` with `level` on the player |
+| `wash` | Takes all [dyes](WORLD_DYES.md) out of the item the player picks. Nobody in the world offers it yet |
 | `feed` | Fills the player's food up to `feeds_up_to`. In Classic it does nothing for those who have more |
 
 `name` and `text` are the words of Classic. A smith asks for more the higher their own
@@ -85,8 +87,16 @@ players sell. **Everything bought here is identified.** An item that is not iden
 for a part of the price of its definition, whatever is special about it. In Classic an
 unknown potion counts as worth 50, and an unknown gem, jewel, nugget or pearl as worth 3.
 
-Nobody can buy something here and sell it at a profit elsewhere. If prices ever allow that,
-the report lists it as `costs less than another pays for it`.
+Nobody can buy or make something here and sell it at a profit elsewhere. If prices ever
+allow that, the conversion stops. For each offer of an item it adds the price and what the
+items in `costs` come to, divides that by `gives`, and compares it with what the best buyer
+pays for one piece:
+
+- An item in `costs` is free if it lies somewhere in the world, or if no offer gives it, like
+  what creatures leave. Otherwise it comes to as much as its cheapest offer, by the same rule.
+- Conditions count as met, and beginners' prices as what everybody pays.
+- Offers that make more and more out of each other stop the conversion too.
+- Only what is paid with can be free. Finding a lamp and selling it is no loop.
 
 ### Other prices than in Classic
 
@@ -107,8 +117,7 @@ opens no way to earn money.
 
 To change another offer, add it there with the value in Classic (`null` if Classic has no
 such field) and the one here. The conversion stops if Classic's value is another, if the
-offer is gone, or if any price differs without being in the list. If the offer is an item,
-also look for `costs less than another pays for it` in the report.
+offer is gone, or if any price differs without being in the list.
 
 ## New goods
 
@@ -184,7 +193,6 @@ things of Classic that have no place here, with the reason:
 | `a shop that nobody has` | `keeper` is `null` in `trade.json`, so its goods would be lost. Only possible for a shop without any |
 | `an empty room without a way in` | The room of a former walk-in shop |
 | `a shop that is not in the list` | Goods or shop floors on a map that `trade.json` does not name. They stay in the world as they are |
-| `costs less than another pays for it` | A way to make money out of nothing |
 | `waits for step 4: a service with a program of its own` | Banks, the post, auctions, houses and apartments, and posters. They keep the script in `event.script` |
 | `broken: ...` | A merchant without goods, a trade that no talk opens, words for goods that are not there, and the like |
 

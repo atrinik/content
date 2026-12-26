@@ -1,0 +1,128 @@
+"""Write a small world to try dyes in, which nobody can reach from the real one.
+
+    python3 -m tools.world_conversion.dye_world --output build/dyes --tilewright PATH
+
+It has every real definition, a meadow around the place where the server lets players
+start, a dyer, and whatever dyeing needs. `docs/WORLD_DYES.md` says what lies where.
+"""
+
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+import subprocess
+import sys
+from typing import Iterator, Optional, Sequence
+
+from . import ConversionError
+from .dyes import Dyes, pot_of, refuse_special_pots
+from .interfaces import simple_speaker, speaker_id
+from .names import names
+from .source import ClassicMap, Source, Thing, load
+from .trade import table
+from .world import CHUNK, Builder, World, write
+
+
+# Tile 24,1632 to 47,1655 of the overworld. Players start at 36,1651, which is 12,19 here.
+MAP, SIZE, LEFT, TOP = "shattered_islands/world_1_68", 24, 24, 1632
+GROUND, KETTLE = "grassd_1", "cauldron"
+DYER, SCRIPT = "dyer", "/interfaces/tests/dyer.xml"
+WORDS = "Pick what grows here and I make a dye of it. I also have finished ones."
+# Cloth, leather, wood and painted metal, metal alone, and what shows nothing.
+CLOTHES = (
+    "cloak", "cloak", "robe", "leather_armour", "banded_mail", "pants_brown", "high_boots",
+    "hat_blue", "gauntlets_leather", "shield", "bow", "axe_battle", "gauntlets_plate", "ring_generic",
+)
+EACH = 9  # Places with one of each thing to gather.
+
+
+def _placed(name: str, x: int, y: int, *inside: Thing, **fields: str) -> Thing:
+    return Thing(name, (("x", str(x)), ("y", str(y)), *fields.items()), None, inside)
+
+
+def _source(root: Path) -> Source:
+    speaker = speaker_id(SCRIPT, None)
+    assert speaker
+    event = Thing("event_obj", (("sub_type", "6"), ("race", SCRIPT)), None, ())
+    own = ("name", "Dyer"), ("level", "10"), ("type", "83")
+    dyer = Thing("woman_old", own, None, (event,))
+    things = [_placed(GROUND, x, y) for y in range(SIZE) for x in range(SIZE)]
+    things += [
+        _placed("spawn_point", 12, 14, dyer),
+        _placed(KETTLE, 14, 14),
+        *(
+            _placed(name, 5 + index, 21, identified="1")
+            for index, name in enumerate(CLOTHES)
+        ),
+    ]
+    header = {
+        "name": "Dyes", "width": str(SIZE), "height": str(SIZE), "difficulty": "1", "region": "brynknot"
+    }
+    source = load(
+        root, names().material_words(), {MAP: ClassicMap(MAP, header, None, tuple(things))}
+    )
+    # Nobody of the real world is here, so nobody else talks and there are no quests.
+    talk = simple_speaker(speaker, "a test", "Merchant.Seller", words=WORDS)
+    return source._replace(speakers={speaker: talk}, quests={})
+
+
+def build(root: Path) -> World:
+    """Return the small world."""
+
+    builder = Builder(_source(root))
+    world = builder.build()
+    documents = dict(world.documents)
+    dyes = builder.looks.dyes
+    services = [
+        {
+            "id": item["id"],
+            "service": {key: value for key, value in item.items() if key not in ("id", "price")},
+            "price": item["price"],
+        }
+        for item in table().services[DYER]
+    ]
+    documents[f"defs/trade/{DYER}.jsonc"]["fields"]["offers"] = [*dyes.offers(), *services]
+    # The special pots lie here only so that they can be tried.
+    for (x, y), name in _loose(dyes):
+        x, y = LEFT + x, TOP + y
+        path = f"planes/overworld/layers/0/{x // CHUNK}_{y // CHUNK}.jsonc"
+        documents[path]["objects"].append({"at": [x % CHUNK, y % CHUNK], "proto": name})
+    refuse_special_pots(documents, dyes.special)
+    return world._replace(documents=documents)
+
+
+def _loose(dyes: Dyes) -> Iterator[tuple[tuple[int, int], str]]:
+    for row, name in enumerate(dyes.table["ingredients"]):
+        for index in range(EACH):
+            yield (index, 1 + 2 * row), name
+            yield (SIZE - 1 - index, 1 + 2 * row), name
+    for index, dye in enumerate(dyes.special):
+        yield (8 + index, 17), pot_of(dye)
+
+
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    parser = argparse.ArgumentParser(prog="python3 -m tools.world_conversion.dye_world")
+    parser.add_argument("--root", type=Path, default=Path("."))
+    parser.add_argument("--output", type=Path, required=True, help="a folder that is not there")
+    parser.add_argument(
+        "--tilewright", type=Path, help="Tilewright tool that checks and packs the world"
+    )
+    arguments = parser.parse_args(argv)
+    output = arguments.output.resolve()
+    try:
+        if output.exists():
+            raise ConversionError(f"{output} is there already")
+        write(build(arguments.root.resolve(strict=True)), output / "world")
+        if arguments.tilewright:
+            tool = arguments.tilewright.resolve(strict=True)
+            (output / "pack").mkdir()
+            subprocess.run([tool, "validate", output / "world"], check=True)
+            subprocess.run([tool, "compile", output / "world", output / "pack"], check=True)
+    except (ConversionError, subprocess.CalledProcessError) as error:
+        print(f"world for dyes: {error}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

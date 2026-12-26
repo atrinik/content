@@ -99,7 +99,8 @@ with the converted world: see [What others see](WORLD_LOOKS.md).
 
 `figures/outfits.json` has skins with the hair that goes with them, and 16 outfits for
 each body: the pieces and a dye for each of their areas. `areas` says what the areas are.
-These names are pieces, never the roles of `looks.json`. The `colour` of the skin dyes the
+These names are pieces, never the roles of `looks.json`. Its `dyes` are those of `looks.json`
+without the special ones, which only players use. The `colour` of the skin dyes the
 body, and the colour of the hair dyes the piece `hair`.
 
 The name of a player picks from these lists, so everybody sees the same:

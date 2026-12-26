@@ -223,6 +223,7 @@ class ValidateLooksTest(unittest.TestCase):
             (lambda data: data["skins"].clear(), "other-bodies"),
             (lambda data: data["skins"][0]["hair"].append("green"), "unknown-hair"),
             (lambda data: data["skins"][0]["hair"].clear(), "unknown-hair"),
+            (lambda data: data["dyes"].update(green="#00aa00"), "dyes-differ"),
             (lambda data: data["dyes"].update(red="#ab0000"), "dyes-differ"),
             (lambda data: data["areas"]["man"].update(cloak_over=["cloth"]), "stand-in"),
             (lambda data: data["areas"]["man"].update(axe=["metal"], sword=["metal", "grip"]), "place-twice"),
@@ -230,6 +231,10 @@ class ValidateLooksTest(unittest.TestCase):
             self.outfits = copy.deepcopy(OUTFITS)
             change(self.outfits)
             self.assertIn(code, self.codes())
+
+    def test_outfits_do_not_need_every_dye(self) -> None:
+        self.looks["colours"]["dyes"]["raven"] = "#17171c"
+        self.assertEqual(self.codes(), [])
 
     def test_an_unknown_form_or_bad_file_is_a_finding_and_no_crash(self):
         for name in ("looks", "outfits"):

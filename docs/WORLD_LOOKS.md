@@ -13,7 +13,7 @@ The definition `item_looks`, of the type `item_looks`, holds `figures/looks.json
 | Field | Meaning |
 |---|---|
 | `colours` | Each has a `name`, its `group` (`dyes`, `metals` or `stones`) and a `colour` such as `#ae3029`. No two share a name |
-| `pictures` | Each has a `picture` and its `parts`: at most two, in their order. A part has a `name` and up to four `colours`, by name, one for each of its areas |
+| `pictures` | Each has a `picture` and its `parts`: at most two, in their order. A part has a `name` and up to four `colours`, by name, one for each of its areas. `takes` says for each number whether it takes `dye` or `metal`, see [Dyes](WORLD_DYES.md). It is missing if there is nothing to draw |
 
 `picture` is the `image` of an item without the number at its end: `sword.101` is `sword`.
 Several items share a picture, so the table goes by picture, and an item has no field of its
@@ -30,7 +30,8 @@ already has.
   quality, condition, curse, level or strength.
 - An item uses at most four different colours in all. Dyes will replace them by number, in
   the order in which they first come.
-- **Never rename or remove a dye** once items can be dyed: an item keeps the names of its dyes.
+- **Never rename or remove a dye**: an item keeps the names of its dyes. The check of
+  [dyes](WORLD_DYES.md#what-must-not-change-any-more) stops whoever does, or moves an area.
 
 ## Magic
 
@@ -48,8 +49,8 @@ the server, by an enchantment made at random. The rule:
 `looks` in the report lists:
 
 - `definitions`: each item that can be worn or held, with its `kind`, its `picture`, its `look`
-  in one line and its `magic`. The look is the one that it has once it is identified. If it is
-  empty, `why` gives the reason.
+  in one line, what each of its colours `takes`, and its `magic`. The look is the one that it
+  has once it is identified. If it is empty, `why` gives the reason.
 - `others`: the same for things in the maps, talks and shops that show something else than
   their definition, with their places.
 - `only_special`: the looks that only special items have, with those items. Special is an
@@ -69,7 +70,8 @@ the list.
 ## Adding items
 
 - **A new picture** of an item that can be worn needs a line in `figures/looks.json`, which may
-  be `[]`. Without one, both `tools/validate.py` and the conversion stop.
+  be `[]`. Without one, both `tools/validate.py` and the conversion stop. Then run
+  `python3 tools/validate_dyes.py --add`, also after adding an item with an old picture.
 - **A new kind** of item that can be worn goes into `worn` in
   `tools/world_conversion/looks.json`, or into `without_look` with the reason. A test finds
   one that is missing.

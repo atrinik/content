@@ -16,6 +16,7 @@ import posixpath
 from typing import Any, Iterable, Mapping, NamedTuple, Optional, Sequence
 
 from . import ConversionError, trade
+from .dyes import TABLE as DYES_TABLE
 from .dialogue import BROKEN, PYTHON, SERVICE, UNUSED, WINDOW
 from .interfaces import SERVICES_FILE, services, speaker_id
 from .layout import LOOP, OFFSETS, filename_coordinates
@@ -465,8 +466,52 @@ def _definitions(
                 raise ConversionError(f"definition {name}: {child.name} differs")
 
 
-def _looks(source: Mapping[str, Any], found: Mapping[str, Any]) -> None:
+def _new_items(items: dict[str, Mapping[str, Any]], dyes: Iterable[str]) -> None:
+    """Compare the pots of dye and what they are made from, and take them out of `items`."""
+
+    known = _read(DYES_TABLE)
+    always = {"layer": "item", "kind": "inorganic", "group": "materials", "is_identified": True}
+    always.update(condition_percent=100, quality_percent=100)
+    expected = {
+        name: {**fields, **always, "price": 0} for name, fields in known["ingredients"].items()
+    }
+    for dye in dyes:
+        words = {key: known["pot"][key].replace("{dye}", dye) for key in ("name", "plural_name")}
+        price = known["special_price"] if dye in known["special"] else known["price"]
+        expected[f"dye_{dye}"] = {
+            **known["pot"], **words, **always, "price": price, "dyes_with": dye
+        }
+    for name, fields in expected.items():
+        if items.pop(name, None) != fields:
+            raise ConversionError(f"the new item {name} differs from {DYES_TABLE.name}")
+
+
+def _takes(source: Source, picture: str) -> list[str]:
+    """Work out what each number of a look takes, one body, piece and area at a time."""
+
+    looks = source.looks
+    colours = dict.fromkeys(name for _, *named in looks["items"][picture] for name in named)
+    painted = {name for group in ("metals", "stones") for name in looks["colours"].get(group, ())}
+    of_metal = {
+        colour
+        for body, pieces in source.figures.items()
+        for part, *named in looks["items"][picture]
+        for piece, *places in looks["bodies"].get(body, {}).get(part, [[part, *range(len(named))]])
+        for place, material in zip(places, pieces[piece])
+        for colour in [named[place]]
+        if material == "metal" and colour in painted
+    }
+    by_hand = _read(DYES_TABLE)["takes"].get(picture, {})
+    return [
+        by_hand.get(str(number), "metal" if colour in of_metal else "dye")
+        for number, colour in enumerate(colours, 1)
+    ]
+
+
+def _looks(original: Source, found: Mapping[str, Any]) -> None:
     """Compare what worn items look like, with every colour written out."""
+
+    source = original.looks
 
     expected = [
         (name, group, colour)
@@ -482,6 +527,9 @@ def _looks(source: Mapping[str, Any], found: Mapping[str, Any]) -> None:
     }
     if len(pictures) != len(found["pictures"]) or pictures != source["items"]:
         raise ConversionError("the looks of worn items differ from figures/looks.json")
+    for row in found["pictures"]:
+        if row.get("takes", []) != _takes(original, row["picture"]):
+            raise ConversionError(f"{row['picture']}: a number takes something else")
 
 
 def _definitions_of(kind: str, source: Mapping[str, Any], root: Path) -> dict[str, Any]:
@@ -1211,14 +1259,16 @@ def compare(
         [_read(path) for path in root.glob("defs/material/*.jsonc")], source.materials
     )
     definitions = [_read(path) for path in root.glob("defs/proto/*.jsonc")]
-    _definitions(prototypes, fields, {item["id"]: item["fields"] for item in definitions})
+    items = {item["id"]: item["fields"] for item in definitions}
+    _new_items(items, source.looks["colours"]["dyes"])
+    _definitions(prototypes, fields, items)
     _treasures(source.treasures, fields, root)
     _factions(source.factions, fields, root)
     of_levels = _definitions_of("level_table", {LEVELS: None}, root)[LEVELS]
     levels = fields.rules["levels"]
     if of_levels != {"highest_level": len(levels), "levels": levels}:
         raise ConversionError("the table of levels differs from the rules")
-    _looks(source.looks, _definitions_of("item_looks", {"item_looks": None}, root)["item_looks"])
+    _looks(source, _definitions_of("item_looks", {"item_looks": None}, root)["item_looks"])
     # An exit into something solid has a portal all the same.
     listed = {tuple(finding[1:]) for finding in findings if finding[0] != INTO_SOLID}
 

@@ -15,6 +15,7 @@ import re
 from typing import Any, Mapping, Optional
 
 from . import ConversionError
+from .dyes import DYE, METAL, Dyes
 from .names import Names
 from .rules import rules
 from .source import Thing, Values
@@ -60,7 +61,13 @@ def in_words(parts: list[Mapping[str, Any]]) -> str:
 
 
 class Looks:
-    def __init__(self, looks: Mapping[str, Any], values: Values, names: Names):
+    def __init__(
+        self,
+        looks: Mapping[str, Any],
+        figures: Mapping[str, Any],
+        values: Values,
+        names: Names,
+    ):
         self.values = values
         self.names = names
         self.colours = [
@@ -73,6 +80,7 @@ class Looks:
             for picture, parts in looks["items"].items()
         }
         self._check()
+        self.dyes = Dyes(looks, figures)
         self._definitions: dict[str, dict[str, Any]] = {}
         self._others: dict[tuple[str, str], tuple[dict[str, Any], list[str]]] = {}
 
@@ -100,9 +108,12 @@ class Looks:
                 )
 
     def fields(self) -> dict[str, Any]:
-        pictures = [
-            {"picture": picture, "parts": parts} for picture, parts in sorted(self.parts.items())
-        ]
+        pictures = []
+        for picture, parts in sorted(self.parts.items()):
+            takes = self.dyes.takes[picture]
+            pictures.append(
+                {"picture": picture, "parts": parts, **({"takes": takes} if takes else {})}
+            )
         return {"colours": self.colours, "pictures": pictures}
 
     def note(self, thing: Thing, where: Optional[str] = None) -> None:
@@ -139,6 +150,7 @@ class Looks:
             )
         elif self.parts[picture]:
             found["look"] = in_words(self.parts[picture])
+            found["takes"] = self.dyes.takes[picture]
         else:
             found["why"] = ON_PURPOSE
         # The server only goes by the picture.
@@ -198,8 +210,9 @@ def look_schema() -> dict[str, Any]:
         return {"type": "list", "items": {"type": "object", "fields": fields}}
 
     colours = {"type": "list", "items": {"type": "string"}, "required": True}
+    takes = {"type": "list", "items": {"type": "string", "values": [DYE, METAL]}}
     parts = {**rows({"name": text, "colours": colours}), "required": True}
     return {
         "colours": rows({"name": text, "group": text, "colour": text}),
-        "pictures": rows({"picture": text, "parts": parts}),
+        "pictures": rows({"picture": text, "parts": parts, "takes": takes}),
     }

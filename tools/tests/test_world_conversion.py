@@ -132,9 +132,11 @@ type 2
 end
 """
 
+REAL_LOOKS = Path(__file__).resolve().parents[2] / "figures/looks.json"
 LOOKS = {
     "version": 1,
-    "colours": {"dyes": {"woad": "#3560b4"}, "metals": {"steel": "#8996ac", "gold": "#d19a35"}},
+    # Every dye has a pot, so they are the real ones, such as woad.
+    "colours": {"dyes": json.loads(REAL_LOOKS.read_text())["colours"]["dyes"], "metals": {"steel": "#8996ac", "gold": "#d19a35"}},
     "bodies": {},
     "items": {
         "sword": [["sword", "steel", "gold"]],
@@ -142,6 +144,14 @@ LOOKS = {
         "mail": [["shirt", "steel", "woad"], ["pauldrons", "steel"]],
         "ring": [],
     },
+}
+# The blade and the guard of a sword are metal, its grip is not.
+FIGURE = {
+    "shapes": {
+        "sword": {"place": "weapon", "areas": [{"material": "metal", "level": 9}, "leather"]},
+        "shirt": {"place": "shirt", "areas": ["cloth", "leather"]},
+        "pauldrons": {"place": "shoulders", "areas": ["metal"]},
+    }
 }
 
 TREASURES = """# Comment
@@ -223,6 +233,7 @@ def add_looks(test):
     """Give the small world of a test some looks, none of which gives away an item."""
 
     test.add("figures/looks.json", json.dumps(LOOKS))
+    test.add("figures/man/man.figure.json", json.dumps(FIGURE))
     nothing = mock.patch.dict(by_hand(), {"only_special": []})
     nothing.start()
     test.addCleanup(nothing.stop)
@@ -545,6 +556,7 @@ class WorldConversionTests(unittest.TestCase):
                     {"name": "shirt", "colours": ["steel", "woad"]},
                     {"name": "pauldrons", "colours": ["steel"]},
                 ],
+                "takes": ["metal", "dye"],
             },
             table["pictures"],
         )
@@ -576,11 +588,12 @@ class WorldConversionTests(unittest.TestCase):
         path = output / "defs/item_looks/item_looks.jsonc"
         good = path.read_text(encoding="utf-8")
         for old, new, message in (
-            ("#3560b4", "#3560b5", "colours"),
-            ('"shirt"', '"plate"', "looks"),
+            ("#3560b4", "#3560b5", "colours of worn items"),
+            ('"shirt"', '"plate"', "looks of worn items"),
+            ('"metal", "dye"', '"dye", "dye"', "takes something else"),
         ):
             path.write_text(good.replace(old, new, 1), encoding="utf-8")
-            with self.assertRaisesRegex(ConversionError, f"{message} of worn items"):
+            with self.assertRaisesRegex(ConversionError, message):
                 self.compare(output, world)
 
         twice = json.loads(good)

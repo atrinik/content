@@ -10,6 +10,7 @@ from typing import Any, Mapping, NamedTuple, Optional
 
 from . import ConversionError
 from .dialogue import Dialogues, Places, TalkFinding, find_uses, schemas
+from .dyes import refuse_special_pots
 from .exits import Exits, Place
 from .interfaces import speaker_id
 from .layout import Layout, arrange
@@ -158,9 +159,10 @@ class Builder:
         self.exit_kinds: Counter[str] = Counter()
         self.counts: Counter[str] = Counter()
         self.findings: list[Finding] = []
+        self.lies_in_world: set[str] = set()
         self.other_groups: dict[tuple[str, str], list[str]] = defaultdict(list)
         self.without_group: dict[str, dict[str, list[str]]] = {}
-        self.looks = Looks(source.looks, self.values, self.names)
+        self.looks = Looks(source.looks, source.figures, self.values, self.names)
         self.triggers = Triggers(source, self.values)
         self.talks = self._talks()
         self.traders = {
@@ -198,6 +200,10 @@ class Builder:
             documents[path] = chunk.document(plane, layer, cx, cy)
         for name in sorted(self.classic_names):
             documents[f"defs/proto/{name}.jsonc"] = self._definition(name)
+        for name, fields in sorted(self.looks.dyes.definitions().items()):
+            if name in self.classic_names:
+                raise ConversionError(f"{name} is new, but Classic has one as well")
+            documents[f"defs/proto/{name}.jsonc"] = _document("proto", name, fields)
         for key, name in sorted(self.translator.materials.items(), key=lambda i: i[1]):
             documents[f"defs/material/{name}.jsonc"] = _material(name, self.materials[key])
         for kind, items, change in (
@@ -231,12 +237,14 @@ class Builder:
                 documents[f"defs/{kind}/{name}.jsonc"] = _document(
                     kind, identifier(name), fields
                 )
+        refuse_special_pots(documents, self.looks.dyes.special)
+        trades.refuse_profit(self.looks.dyes, self.lies_in_world)
         self.counts.update(
             maps=len(self.maps),
             planes=len(planes),
             zones=sum(map(len, self.zones.values())),
             chunks=len(self.chunks),
-            definitions=len(self.classic_names),
+            definitions=len(self.classic_names) + len(self.looks.dyes.definitions()),
             materials=len(self.materials),
             factions=len(self.source.factions),
             dialogues=len(talks.definitions),
@@ -313,8 +321,10 @@ class Builder:
                     bags[name] = bag
                 else:
                     not_bags[name] = rules().not_bags.get(name, UNKNOWN)
+        for name, fields in self.looks.dyes.definitions().items():
+            groups[fields["group"]].append(name)
         return Items(
-            groups,
+            {group: sorted(found) for group, found in groups.items()},
             [
                 {"definition": name, "group": group, "places": sorted(places)}
                 for (name, group), places in sorted(self.other_groups.items())
@@ -482,6 +492,7 @@ class Builder:
         if trader:
             thing = without_goods(thing)
         result: dict[str, Any] = {"proto": self._prototype(thing.name)}
+        self.lies_in_world.add(result["proto"])
         layer = LAYERS[self.values.integer(thing, "layer")]
         if layer != self.layers[result["proto"]]:
             result["layer"] = layer
@@ -678,6 +689,7 @@ def _profile(table: Names, treasure_depth: int) -> dict[str, Any]:
         "elevation": integer,
         "artifact": {"type": "object", "fields": artifact},
         "carries": {"type": "json"},
+        "dyes_with": text,
     }
     if own.keys() & fields.keys() or from_rules.keys() & (own.keys() | fields.keys()):
         raise ConversionError("a field and a part of the definition share a name")
@@ -686,7 +698,7 @@ def _profile(table: Names, treasure_depth: int) -> dict[str, Any]:
         "profile/profile.jsonc": {
             "format": "tilewright.profile/1",
             "id": "atrinik",
-            "version": "0.8.0",
+            "version": "0.9.0",
             "projection": {"kind": "isometric", "tile_width": 48, "tile_height": 24},
             "render_layers": list(LAYERS),
             "ground_layers": ["floor", "mask"],

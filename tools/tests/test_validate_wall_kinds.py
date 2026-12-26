@@ -465,7 +465,7 @@ class ValidateWallKindsTest(unittest.TestCase):
             **changes,
         }
         (folder / "items.json").write_text(json.dumps(about), encoding="utf-8")
-        for name in ("pot_red", "pot_red-half", "pot", "pot-half"):
+        for name in ("pot", "pot-half", *(name + end for name in about["pictures"] for end in ("", "-half"))):
             (folder / f"{name}.png").write_bytes(RELIEF)
         for name in ("pot-guide", "pot-half-guide"):
             (folder / f"{name}.png").write_bytes(ROCK)
@@ -496,6 +496,15 @@ class ValidateWallKindsTest(unittest.TestCase):
         self.assertEqual(self.codes(), ["foot-outside-the-picture"])
         self.items(pictures={"pot_red": {"full": good}})
         self.assertEqual(self.codes(), ["items-schema"])
+
+    def test_a_picture_for_bags_is_there_and_has_no_other_one(self):
+        whole = {"full": [8, 8, 4, 7.5], "half": [8, 8, 4, 7.5]}
+        for red, blue, found in (
+            ("pot_blue", {}, []), ("gone", {}, ["bad-picture-in-bag"]), ("pot_red", {}, ["bad-picture-in-bag"]),
+            ("pot_blue", {"in_bag": "pot_red"}, ["bad-picture-in-bag"]),
+        ):
+            self.items(pictures={"pot_red": {**whole, "in_bag": red}, "pot_blue": {**whole, **blue}})
+            self.assertEqual(self.codes(), found, (red, blue))
 
     def test_ground_needs_its_table(self):
         self.ground()

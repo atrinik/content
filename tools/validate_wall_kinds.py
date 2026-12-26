@@ -431,6 +431,10 @@ def _check_items(folder: Path, schema: Mapping[str, Any], report: Report) -> set
         # Which files belong to it is not known.
         return {path.name for path in folder.iterdir()} - set(SHARED_FILES)
     files = {ITEM_LIST}
+    for name, picture in described["pictures"].items():
+        in_bag = picture.get("in_bag")
+        if in_bag is not None and "in_bag" in described["pictures"].get(in_bag, {"in_bag": None}):
+            report.add("bad-picture-in-bag", picture=name, in_bag=in_bag)
     for group, ends in (("pictures", ("",)), ("undyed", ("", "-guide"))):
         for name, sizes in described[group].items():
             for size, part in (("full", ""), ("half", "-half")):

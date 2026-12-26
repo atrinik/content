@@ -58,6 +58,11 @@
         },
         "half": {
           "$ref": "#/$defs/place"
+        },
+        "in_bag": {
+          "description": "The name of the picture for bags and lists, if it is another one.",
+          "type": "string",
+          "minLength": 1
         }
       }
     },

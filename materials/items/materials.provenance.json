@@ -1,11 +1,31 @@
 {
   "drawn": [
-    "dye_pot"
+    "dye_pot",
+    "bunch_madder",
+    "bunch_weld",
+    "bunch_woad",
+    "chalk",
+    "charcoal",
+    "husks",
+    "kettle",
+    "madder",
+    "weld",
+    "woad"
   ],
   "sources": [],
   "licenses": [],
   "outputs": {
-    "credits.md": "9b0f53a469c0ade2c25e8daf75f248f6101763bce1c424baf8c6f943a31d649e",
+    "bunch_madder-half.png": "39ed94e5bc7830b01866721b88c047a56d83d51ec1838ae1297c6399618ba268",
+    "bunch_madder.png": "2fbce9d1ced8ac9169d068429189b1fc3448a36248e1208f5c708e75f41a849d",
+    "bunch_weld-half.png": "6afaf07414638c20ce8f5a9b3f511bab9f429c83bd02f60383cc17d06e644aa2",
+    "bunch_weld.png": "2103c1b815a75f0203a47c4248438216e3bff69717db5e8700e4cdd464ce9ffc",
+    "bunch_woad-half.png": "cfae00bc884b70f55bffa5874c9cf828b0c2d9ed678bb08eba884808e5dcab08",
+    "bunch_woad.png": "1ff6fb58f9db87e3885fd9c8dacf278577af24291dac8ccb24a890fb99aa3b86",
+    "chalk-half.png": "4a92da804efa36408c1fdc097de06d3d8b5e5826d2149be509a1ead0c74c3d09",
+    "chalk.png": "e25bda569725d052bc0f585cbcaf2bb5012bfd51a3dc8075425312acd16119b5",
+    "charcoal-half.png": "fdb19a20415d50fcb4cd8f512f0fac49cc5abcfc8df15b1d41bd07b025eb7815",
+    "charcoal.png": "1ccaaed7a32a7452bafdc1700fc47bf37d0c2be520ef2e2adb1fa415f68b5337",
+    "credits.md": "ba8497ea0c52e87213468b69290ce43cac120e2f6235824ac54d60f5cbbf9282",
     "dye_pot-guide.png": "50a91ac7cb71b1f4d6534d5903bf5bbb6e8a314c672bcf05165b3cfa3fea265e",
     "dye_pot-half-guide.png": "590381d821f304d71902c4384e3375013f6a1dbd656e64168a5e152e033b14f8",
     "dye_pot-half.png": "e38a6825b8719f134461d9eb2fa4d9938431bd40655938ee00d06ecfb6301ea7",
@@ -54,6 +74,16 @@
     "dye_pot_weld.png": "3e96f5d9be83d86ad7407b9a13f68c570a6c2e44100822548165a7ae996d935c",
     "dye_pot_woad-half.png": "c199e9e862a2d05921b312e02c441d5a95d55356ec213fc7b76c5d5053a53058",
     "dye_pot_woad.png": "fb1ba44bc6f5f43cc9a5bff42383f45057818ed4e5f1cf7b52af6114a29a14f6",
-    "items.json": "b60bfe2b7baf28ab032bb9ef1d3078c45e1d9eaf0eb527270e678ee8e6680789"
+    "husks-half.png": "68b0d1f22c4a4ac8e41ce58deb94841b4c8b7c512c3d3bc05ba68552fb958db8",
+    "husks.png": "6ba1f21f5c3d2dac92dc459f933db6bbbd9944747b7ab9889e10445432ff3f7f",
+    "items.json": "38adc564b0ba4ee171a7fd83163a40a2caf5457e8ca09e1bb1ed60ca558ff981",
+    "kettle-half.png": "e328f00fe040d3bcf99ae4b217abd8e86409aba530ada69c16e5c8c807af0b41",
+    "kettle.png": "2af16960127971724f6812e49797d8a7ff9ff31e000eeca96c5795b1a1e10d7e",
+    "madder-half.png": "e3145f999387a608d81956a0ad90b07e191260a8ca92ccffb02a9e657afe0372",
+    "madder.png": "632c762195620e64632bc5eba0457c4f7304b8dbaefa71ed085182c0a2e43ea7",
+    "weld-half.png": "0e62255df0f361b96cc62b1489e3b0e5231a238a49a5d246317a60274bb4616d",
+    "weld.png": "9a92333d52aea1c69e5cd04d7e1a0892c7dfc4c3b205e04738a9c78e849e1de5",
+    "woad-half.png": "e6357654fd0546d77fa152bb1b20f792dab6eead22a251bbfc0ac676e9e001f1",
+    "woad.png": "5df6e894c1f822b137aec9fc74ed94a951064bad45f21f5d8621888ab8c87e12"
   }
 }

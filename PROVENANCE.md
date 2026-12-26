@@ -20,8 +20,8 @@ the tools and of the pictures. `materials/COPYING` has the licence.
 `materials/ground/` has the same files for the pictures of ground. Eleven of its 20
 kinds were drawn without a source; its `credits.md` names them. All pictures of plants, leaves
 and stones in `materials/things/` were drawn by code, without a source.
-The pictures of items in `materials/items/` were drawn from a model that Seraphina Studios made
-by code. The model is not in this repository.
+The pictures of items in `materials/items/` were drawn from models that Seraphina Studios made
+by code. The models are not in this repository.
 
 ## Clean-room M1 evidence
 

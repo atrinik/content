@@ -210,6 +210,9 @@ def _check_references(table: Mapping[str, Any], report: Report) -> None:
             if kind in look:
                 use(kind, look[kind], picture)
         if shape == "picture":
+            # What it inherits does not matter, but clients refuse a table with this.
+            if "bottom" in look:
+                report.add("field-of-another-shape", picture=picture, shape=shape, field="bottom")
             continue
         for field, shapes in ONLY_FOR.items():
             if field in look and shape not in shapes:

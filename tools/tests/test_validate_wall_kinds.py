@@ -181,6 +181,10 @@ class ValidateWallKindsTest(unittest.TestCase):
         for bottom in (0, 4.5):
             wall["bottom"] = bottom
             self.assertEqual(self.codes(), ["schema"])
+        wall["bottom"] = 6
+        wall["except"][0].update(shape="picture", why="Round.")
+        self.assertEqual(self.codes(), ["field-of-another-shape"])
+        wall["except"][0] = {"pictures": ["wall_marble.d"], "sides": "swapped"}
         wall.pop("bottom")
         self.assertEqual(self.codes(), ["missing-field"])
         wall.update(shape="wall", bottom=6)

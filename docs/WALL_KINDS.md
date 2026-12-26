@@ -18,8 +18,8 @@ Ground is not part of it; [`GROUND_MATERIALS.md`](GROUND_MATERIALS.md) explains 
    the material without any dye, so `131-c-00-05` is not dyed.
 
 A client draws the old picture if the name, the number or the two digits of a dye are not
-in the table, if it cannot draw the shape or does not know the value of `opening`, `edges`,
-`high`, `without` or `fall`, or if the material is `planned`, which means that it has no files
+in the table, if it cannot draw the shape or does not know the value of `opening`, `top`,
+`edges`, `high`, `without` or `fall`, or if the material is `planned`, which means that it has no files
 yet. It ignores fields that it does not know. A change of what a field means raises
 `version`; a new shape or a new value does not.
 
@@ -48,7 +48,8 @@ South and east are the two front edges of a tile: front left (higher y) and fron
   server sends as doubled is one storey high instead, which is 50. Upper walls, slopes and
   roofs are never doubled.
 - **`bottom`** is where an `upper-wall` begins, in art pixels above its foot. It still ends
-  at `height`: with 48 and 66 it is 18 high.
+  at `height`: with 48 and 66 it is 18 high. No other shape may have it, not even a
+  `picture` that gets it from its family.
 - **`opening`** is a hole in a wall: `window` (glass in a wooden frame), `framed` (glass
   in a stone frame), `grille` (bars) or `open`.
 - **`top`** is what stands on a wall: `battlements`. They are part of `height`.

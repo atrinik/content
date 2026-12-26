@@ -191,6 +191,16 @@ class AreaTests(unittest.TestCase):
         with self.assertRaisesRegex(ConversionError, "9 areas near"):
             lay(9, 24)
 
+    def test_a_chunk_without_an_area_sees_those_on_both_sides(self):
+        for index in range(9):  # Five on the left and four on the right, four chunks apart.
+            name = f"area{index}"
+            self.world.table["areas"][name] = {"name": name, "climate": "mild"}
+            self.world.table["regions"][name] = name
+            at = [index // 5 * 4 * CHUNK, index % 5 * CHUNK]
+            self.world.map(name, plane="many", at=at)
+        with self.assertRaisesRegex(ConversionError, "9 areas near chunk 2,2"):
+            self.world.add()
+
     def test_the_real_world_has_no_calendar_yet_and_no_effects(self):
         self.world.map("mist", plane="other")
         self.world.map("strange", plane="another")

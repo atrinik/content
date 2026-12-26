@@ -113,6 +113,8 @@
   character who gets its goods, in `tools/world_conversion/trade.json`, and new words of a
   merchant or priest in Python the same ones in `services.xml` or `characters.xml` beside
   it (`docs/WORLD_TRADE.md`).
+  Something new on a map around Brynknot that stands where plants for dyes lie fails the
+  conversion: move the plant in `tools/world_conversion/newcomers.json` (`docs/WORLD_DYES.md`).
   A new script needs an owner, and a changed script of a trigger the same change, in
   `tools/world_conversion/triggers.json` (`docs/WORLD_TRIGGERS.md`). The
   authored files stay the source; do not commit converted output.

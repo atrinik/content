@@ -10,7 +10,7 @@ import unittest
 from unittest import mock
 
 from tools.validate_dyes import KEPT, PICTURES, main, validate
-from tools.world_conversion import dyes
+from tools.world_conversion import dyes, newcomers
 
 
 COLOURS = [*dyes.by_hand()["ordinary"], *dyes.by_hand()["special"]]
@@ -64,7 +64,8 @@ class ValidateDyesTests(unittest.TestCase):
         self.add("maps/all", "")
         self.add("figures/man/man.figure.json", json.dumps(FIGURE))
         self.pictures = {"pictures": {name: {} for name in (
-            *map(dyes.image_of, COLOURS), *(one["image"] for one in dyes.by_hand()["ingredients"].values())
+            *map(dyes.image_of, COLOURS), *(one["image"] for one in dyes.by_hand()["ingredients"].values()),
+            newcomers.by_hand()["kettle"]["image"],
         )}}
         self.add(str(PICTURES), json.dumps(self.pictures))
         self.write_looks()

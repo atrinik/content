@@ -99,6 +99,8 @@ class Dyes:
                 f"{TABLE.name}: each colour in the group {DYES} has to be either ordinary or"
                 f" special, but not so: {sorted(dyes ^ set(named))}"
             )
+        if not dyes <= self.table["texts"].keys():
+            raise ConversionError(f"{TABLE.name}: not every dye has a text")
         payable = {*self.table["ingredients"], *map(pot_of, self.ordinary)}
         for dye, recipe in self.ordinary.items():
             if not recipe["costs"] or not recipe["costs"].keys() <= payable:
@@ -152,8 +154,8 @@ class Dyes:
         }
         for dye in (*self.ordinary, *self.special):
             fields = {**ITEM, **self.table["pot"], "dyes_with": dye}
-            for name in ("name", "plural_name", "image"):
-                fields[name] = fields[name].format(dye=dye)
+            for name in ("name", "plural_name", "image", "text"):
+                fields[name] = fields[name].format(dye=dye, text=self.table["texts"][dye])
             fields["price"] = self.table["special_price" if dye in self.special else "price"]
             found[pot_of(dye)] = fields
         return found

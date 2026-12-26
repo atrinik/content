@@ -572,7 +572,7 @@ class Trades:
     def refuse_profit(self, dyes: Dyes, lies_in_world: Collection[str]) -> None:
         """Stop if somebody could buy or make something here and sell it for more.
 
-        What dyers offer counts already, although none of them is in the world yet.
+        What the dyer offers counts, too, although `newcomers` only adds them later.
         """
 
         wanted: dict[str, int] = {}

@@ -18,8 +18,8 @@ from . import ConversionError
 from .dyes import Dyes, pot_of, refuse_special_pots
 from .interfaces import simple_speaker, speaker_id
 from .names import names
+from .newcomers import dyer_offers
 from .source import ClassicMap, Source, Thing, load
-from .trade import table
 from .world import CHUNK, Builder, World, write
 
 
@@ -112,15 +112,7 @@ def build(root: Path) -> World:
     world = builder.build()
     documents = dict(world.documents)
     dyes = builder.looks.dyes
-    services = [
-        {
-            "id": item["id"],
-            "service": {key: value for key, value in item.items() if key not in ("id", "price")},
-            "price": item["price"],
-        }
-        for item in table().services[DYER]
-    ]
-    documents[f"defs/trade/{DYER}.jsonc"]["fields"]["offers"] = [*dyes.offers(), *services]
+    documents[f"defs/trade/{DYER}.jsonc"]["fields"]["offers"] = dyer_offers(dyes)
     (talk,) = (item for path, item in documents.items() if path.startswith("defs/dialogue/"))
     talk["fields"]["topics"][0]["steps"].append({"do": "open_trade"})
     # The special pots lie here only so that they can be tried.

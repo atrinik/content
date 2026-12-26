@@ -3,8 +3,8 @@
 Players will gather plants, make dyes from them and colour what they wear. [Decision
 0009](https://github.com/atrinik/server/blob/main/decisions/0009-dyes.md) of the server
 says how. This page describes what the content has for it: what takes dye, the pots, how
-they are made, and the checks. Nothing of it lies in the real world yet, and nobody there
-sells it. [A small world](#a-world-to-try-it-in) has everything.
+they are made, the dyer of Brynknot, and the checks. Nobody finds a special pot yet, except in
+[a small world](#a-world-to-try-it-in) to try everything in.
 
 `tools/world_conversion/dyes.json` is kept by hand.
 
@@ -55,14 +55,37 @@ takes nothing else. They all have [pictures of their own](ITEM_PICTURES.md), suc
 A dyer has two offers for each ordinary dye: `dye_madder`, the finished pot for 20 copper, and
 `make.dye_madder`, for money and plants. Mixing two dyes gives two pots, which the field
 `gives` of the offer says. The service `wash` takes all dyes out of one item, for nothing.
-**A server that does not know `gives` hands over one pot for two**, so such offers must not get
-into the real world before the server that knows it is released.
+**A server older than 1.51.0 does not know `gives` and hands over one pot for two**, and it
+refuses to wash. This world needs a newer one.
+
+The `text` of each pot says its colour in plain words, because many players do not know madder
+or woad. `texts` in `dyes.json` has them.
+
+## The dyer of Brynknot
+
+Tamsin Reed stands between the square and the pond, with a kettle and a table. She offers
+everything above. What dyes are made from lies in 40 places each, as ordinary loose items that
+are back an hour after somebody took them:
+
+| What | Where |
+|---|---|
+| `madder_flower` | On the meadow by the southern shore |
+| `weld_flower` | Along the road north of the wall |
+| `woad_flower` | At the pond, and on the western shore |
+| `walnut_husk` | Under the trees in the west of the town |
+| `charcoal_lump` | Around the burnt trees in the northeast |
+| `chalk_piece` | At the foot of the rocks around the town |
+
+Classic has none of this. It is in `tools/world_conversion/newcomers.json`, in the form of the
+converted world, and is added after the comparison with Classic. **Her words name these places,**
+so whoever moves plants has to change them, too. The conversion stops if one of the places is
+taken twice, has no ground to walk on, or has something in the way.
 
 ## What the conversion checks
 
 - **Nobody can make money by it.** What an offer comes to is compared with what the best buyer
   pays, over as many steps as making it takes. See [Prices](WORLD_TRADE.md#prices). The offers
-  of a dyer count although nobody in the world has them yet.
+  of a dyer count, too.
 - **No trader has a special pot**, neither as an offer nor through a treasure list, one inside
   another, or something in a bag. Special pots belong in lists of their own. The check does
   not know what a talk hands over, what an item turns into, or what an artifact carries.
@@ -112,4 +135,4 @@ and a meadow around the place where the server lets new players start, with:
 It also has a room that nobody can get to, with a roof, a secret door and the like. The server
 refuses a world that has nothing of what it hides from players.
 
-The dyer, the words and the places are only for trying. It is not part of a release.
+This dyer, the words and the places are only for trying. It is not part of a release.

@@ -7,7 +7,7 @@ from unittest import mock
 
 from tools.tests.test_world_conversion import thing
 from tools.tests.test_world_dialogue import SmallWorld
-from tools.world_conversion import ConversionError, dye_world, dyes, trade
+from tools.world_conversion import ConversionError, dye_world, dyes, newcomers, trade
 from tools.world_conversion.dyes import DYE, METAL, Dyes, numbers, pot_of
 
 
@@ -79,6 +79,9 @@ class TakesTests(unittest.TestCase):
                 read()
         with mock.patch.dict(dyes.by_hand()["ordinary"], {"sand": {"price": 0, "costs": {"dye_raven": 1}}}):
             with self.assertRaisesRegex(ConversionError, "sand is made of"):
+                read()
+        with mock.patch.dict(dyes.by_hand(), {"texts": {"sand": "Light brown dye."}}):
+            with self.assertRaisesRegex(ConversionError, "not every dye has a text"):
                 read()
 
 
@@ -178,6 +181,9 @@ class WorldDyesTests(SmallWorld):
             {"name": "pot of madder dye", "image": "dye_pot_madder", "dyes_with": "madder",
              "price": 20, "group": "materials", "is_identified": True},
         )
+        self.assertEqual(
+            pot["text"], "Red dye. It colours one part of something made of cloth, leather or wood."
+        )
         self.assertEqual(documents["defs/proto/dye_raven.jsonc"]["fields"]["price"], 200)
         self.assertEqual(documents["defs/proto/chalk_piece.jsonc"]["fields"]["price"], 0)
         self.assertIn("dye_raven", self.world.items.groups["materials"])
@@ -242,6 +248,93 @@ class RealTableTests(unittest.TestCase):
         for dye in dyes.by_hand()["special"]:
             self.assertEqual(lies[pot_of(dye)], 1)
         self.assertEqual(lies["cloak"], 3)
+
+
+class NewcomersTests(unittest.TestCase):
+    """The dyer of Brynknot and the plants, on an empty meadow."""
+
+    def setUp(self):
+        looks = json.loads((ROOT / "figures/looks.json").read_text(encoding="utf-8"))
+        self.dyes = Dyes(looks, dyes.read_figures(ROOT))
+        self.known = newcomers.by_hand()
+        self.maps = [self.known["needs_map"]]
+        ground = {"palette": {"!": "grass"}, "rows": ["!" * 32] * 32}
+        places = [thing["at"] for thing in self.known["things"]]
+        places += [at for found in self.known["plants"].values() for at in found]
+        self.documents = {
+            "defs/proto/grass.jsonc": {"fields": {"terrain": ["ground"]}},
+            "defs/proto/sea.jsonc": {"fields": {"terrain": ["water"]}},
+            "defs/proto/tree.jsonc": {"fields": {"blocks_movement": True}},
+            "defs/proto/oak.jsonc": {"fields": {"base": "tree"}},
+        }
+        for x, y in places:
+            path = f"planes/overworld/layers/0/{x // 32}_{y // 32}.jsonc"
+            self.documents[path] = {"terrain": {"floor": ground}, "objects": []}
+
+    def add(self):
+        return newcomers.add(self.documents, self.dyes, self.maps)
+
+    def test_everything_lies_where_the_table_says(self):
+        before = json.dumps(self.documents)
+        added = self.add()
+        self.assertEqual(json.dumps(self.documents), before)
+        lies = [
+            (*(32 * chunk + tile for chunk, tile in zip(map(int, path[:-6].rpartition("/")[2].split("_")), item["at"])), item["proto"])
+            for path, document in added.documents.items()
+            if "/layers/" in path
+            for item in document["objects"]
+        ]
+        wanted = [(*thing["at"], thing["proto"]) for thing in self.known["things"]]
+        wanted += [(*at, name) for name, found in self.known["plants"].items() for at in found]
+        self.assertEqual(sorted(lies), sorted(wanted))
+        self.assertEqual(added.report["plants"], dict.fromkeys(self.dyes.table["ingredients"], 40))
+
+    def test_the_dyer_offers_everything_and_answers_lead_somewhere(self):
+        documents = self.add().documents
+        offers = documents["defs/trade/tamsin_reed.jsonc"]["fields"]["offers"]
+        self.assertEqual(len(offers), 2 * len(self.dyes.ordinary) + 1)
+        (person,) = (thing for thing in self.known["things"] if "inventory" in thing)
+        event = person["inventory"][0]["inventory"][0]["fields"]["event"]
+        self.assertIn(f"defs/trade/{event['trade']}.jsonc", documents)
+        topics = documents[f"defs/dialogue/{event['dialogue']}.jsonc"]["fields"]["topics"]
+        steps = {topic["id"]: topic["steps"] for topic in topics}
+        led_to = {step["leads_to"] for found in steps.values() for step in found if "answer" in step}
+        self.assertEqual({"hello", *led_to}, steps.keys())
+        self.assertEqual([name for name, found in steps.items() if {"do": "open_trade"} in found], ["dyes"])
+
+    def test_nothing_lies_where_nobody_gets_to_it(self):
+        x, y = self.known["plants"]["madder_flower"][0]
+        chunk = self.documents[f"planes/overworld/layers/0/{x // 32}_{y // 32}.jsonc"]
+        at = [x % 32, y % 32]
+        for name, thing in (("oak is in the way", {"proto": "oak"}), ("grass leads away", {"proto": "grass", "portal": {}})):
+            chunk["objects"] = [{"at": at, **thing}]
+            with self.subTest(name), self.assertRaisesRegex(ConversionError, f"{x},{y}: {name}"):
+                self.add()
+        chunk["objects"] = []
+        chunk["terrain"] = {"floor": {"palette": {"!": "sea"}, "rows": ["!" * 32] * 32}}
+        with self.assertRaisesRegex(ConversionError, "nobody can walk on sea"):
+            self.add()
+        chunk["terrain"] = {}
+        with self.assertRaisesRegex(ConversionError, "there is no ground"):
+            self.add()
+
+    def test_mistakes_in_the_table_are_refused(self):
+        plants = self.known["plants"]
+        first = plants["madder_flower"][0]
+        for changed, problem in (
+            ({**plants, "weld_flower": [first]}, "taken twice"),
+            ({**plants, "weld_flower": [[9999, 9999]]}, "nothing is at 9999,9999"),
+            ({"madder_flower": [first]}, "other plants than in dyes.json"),
+        ):
+            with self.subTest(problem), mock.patch.dict(self.known, plants=changed):
+                with self.assertRaisesRegex(ConversionError, problem):
+                    self.add()
+        self.documents["defs/trade/tamsin_reed.jsonc"] = {}
+        with self.assertRaisesRegex(ConversionError, "Classic has defs/trade/tamsin_reed.jsonc as well"):
+            self.add()
+
+    def test_a_world_without_brynknot_gets_nothing(self):
+        self.assertEqual(newcomers.add(self.documents, self.dyes, ["a"]), ({}, {}))
 
 
 if __name__ == "__main__":

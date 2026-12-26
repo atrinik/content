@@ -15,6 +15,7 @@ from . import ConversionError
 from .compare import compare
 from .changes import changes
 from .names import names
+from .newcomers import add
 from .play import Outcome
 from .rules import rules
 from .source import load
@@ -24,6 +25,7 @@ from .world import Builder, World, write
 
 REPORT = "report.json"
 REPORT_FORMATS = (  # The current one first.
+    "atrinik.world-conversion/10",
     "atrinik.world-conversion/9",
     "atrinik.world-conversion/8",
     "atrinik.world-conversion/7",
@@ -54,7 +56,7 @@ def _prepare(output: Path) -> None:
     output.mkdir(parents=True, exist_ok=True)
 
 
-def _summary(world: World, compared: Optional[Outcome]) -> str:
+def _summary(world: World, compared: Optional[Outcome], added: Mapping[str, Any]) -> str:
     def rows_of(title: str, rows: Mapping[str, int]) -> list[str]:
         lines = [f"| {title} | Count |", "|---|---:|"]
         return [*lines, *(f"| {name} | {count:,} |" for name, count in rows.items()), ""]
@@ -103,6 +105,7 @@ def _summary(world: World, compared: Optional[Outcome]) -> str:
             *rows_of("What others see of worn items", dict(looks.most_common())),
             *rows_of("Magic that others see on them", dict(magic.most_common())),
             *rows_of("Can be dyed, by kind", {f"{k} (of {kinds[k]})": dyed[k] for k in sorted(kinds)}),
+            *rows_of("Plants and the like for dyes, which Classic does not have", added.get("plants", {})),
             *rows_of("Looks that only special items have", special),
             *rows_of("To check by hand", dict(findings.most_common())),
             *rows_of("Talks and quests: what is left", dict(sorted(talks.items()))),
@@ -122,9 +125,11 @@ def _write(output: Path, report: dict[str, Any]) -> None:
 
 def convert(
     root: Path, output: Path, tilewright: Optional[Path]
-) -> tuple[World, Optional[Outcome]]:
+) -> tuple[World, Optional[Outcome], Mapping[str, Any]]:
     source = load(root, names().material_words())
-    world = Builder(source).build()
+    builder = Builder(source)
+    world = builder.build()
+    added = add(world.documents, builder.looks.dyes, source.maps)
     _prepare(output)
     report: dict[str, Any] = {
         "format": REPORT_FORMATS[0],
@@ -144,6 +149,7 @@ def convert(
         "items": world.items._asdict(),
         "looks": world.looks,
         "rules_left_out": rules().left_out,
+        "newcomers": added.report,
     }
     _write(output, report)  # It helps to have it if the comparison fails.
     write(world, output / "world")
@@ -158,6 +164,8 @@ def convert(
     if compared.talks:
         report["talks_compared"] = compared.talks._asdict()
         _write(output, report)
+    # Only now, because Classic has nothing to compare it with.
+    write(world._replace(documents=added.documents), output / "world")
     if tilewright:
         (output / "pack").mkdir()
         for command in (
@@ -165,7 +173,7 @@ def convert(
             ["compile", output / "world", output / "pack"],
         ):
             subprocess.run([tilewright, *command], check=True)
-    return world, compared.talks
+    return world, compared.talks, added.report
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
@@ -178,7 +186,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument("--summary", type=Path, help="append the summary to this file")
     arguments = parser.parse_args(argv)
     try:
-        world, compared = convert(
+        world, compared, added = convert(
             arguments.root.resolve(strict=True),
             arguments.output.resolve(),
             arguments.tilewright and arguments.tilewright.resolve(strict=True),
@@ -189,7 +197,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     except subprocess.CalledProcessError as error:
         print(f"world conversion: Tilewright refused it: {error}", file=sys.stderr)
         return 1
-    summary = _summary(world, compared)
+    summary = _summary(world, compared, added)
     print(summary)
     if arguments.summary:
         with arguments.summary.open("a", encoding="utf-8") as stream:

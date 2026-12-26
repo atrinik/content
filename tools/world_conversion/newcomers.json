@@ -1,0 +1,115 @@
+{
+  "why": "Dyes are new, so there is nobody in Classic who makes them. The owner chose name, place and words",
+  "needs_map": "shattered_islands/world_1_69",
+  "plane": "overworld",
+  "kettle": {"layer": "item2", "kind": "misc", "name": "dye kettle", "plural_name": "dye kettles", "image": "kettle", "blocks_movement": true, "cannot_be_picked_up": true},
+  "dyer": {"trade": "tamsin_reed", "dialogue": "strakewood_island.brynknot.tamsin_reed"},
+  "things": [
+    {"at": [45, 1656], "proto": "spawn_point", "inventory": [{"proto": "female2", "fields": {"kind": "spawned_monster", "name": "Tamsin Reed", "level": 10, "faction": {"name": "brynknot_citizens"}}, "inventory": [{"proto": "event_obj", "fields": {"event": {"trigger": "say", "dialogue": "strakewood_island.brynknot.tamsin_reed", "trade": "tamsin_reed"}}}]}]},
+    {"at": [44, 1657], "proto": "dye_kettle"},
+    {"at": [46, 1655], "proto": "table_wood1.111"}
+  ],
+  "talk": {
+    "openings": [
+      {
+        "talk": "usual"
+      }
+    ],
+    "topics": [
+      {
+        "talk": "usual",
+        "id": "hello",
+        "steps": [
+          {"say": "Hello there! I'm {speaker}, and I dye what people wear. Don't mind my blue hands, that's the woad."},
+          {"answer": "Show me your dyes.", "leads_to": "dyes"},
+          {"answer": "How are dyes made?", "leads_to": "making"},
+          {"answer": "Can you wash a dye out?", "leads_to": "washing"}
+        ]
+      },
+      {
+        "talk": "usual",
+        "id": "dyes",
+        "steps": [
+          {"do": "open_trade"}
+        ]
+      },
+      {
+        "talk": "usual",
+        "id": "making",
+        "steps": [
+          {"say": "Bring me three of a kind and five copper, and I'll boil you a pot. Madder makes red, weld yellow and woad blue. Walnut husks give brown, charcoal dark grey and chalk white."},
+          {"say": "All other colours I mix from two pots. Woad and weld make green, for example. You get two pots back, and I take nothing for it."},
+          {"say": "If you don't like picking flowers, I sell finished pots too."},
+          {"answer": "Where do I find all that?", "leads_to": "places"},
+          {"answer": "What can I dye?", "leads_to": "what"}
+        ]
+      },
+      {
+        "talk": "usual",
+        "id": "places",
+        "steps": [
+          {"say": "Woad grows here at the pond and on the western shore, and madder on the meadow by the southern shore. Look for weld along the road north of the wall. Walnut husks lie under the trees in the west of town, and chalk at the foot of the rocks. For charcoal, go to the burnt trees in the northeast."}
+        ]
+      },
+      {
+        "talk": "usual",
+        "id": "what",
+        "steps": [
+          {"say": "Cloth, leather and wood. Metal takes no dye. One pot colours one part of a thing, and you can look at it before you decide. You can do that anywhere, you don't need my kettle."}
+        ]
+      },
+      {
+        "talk": "usual",
+        "id": "washing",
+        "steps": [
+          {"say": "Of course, and it costs nothing. But the dye is gone then, I can't put it back into the pot."},
+          {"answer": "Please wash something for me.", "leads_to": "dyes"}
+        ]
+      }
+    ]
+  },
+  "plants": {
+    "madder_flower": [
+      [24, 1676], [24, 1678], [26, 1680], [26, 1684], [27, 1676], [28, 1680], [29, 1682], [30, 1677],
+      [30, 1680], [32, 1680], [34, 1681], [34, 1683], [35, 1676], [37, 1680], [38, 1676], [38, 1682],
+      [38, 1684], [40, 1683], [41, 1677], [42, 1680], [43, 1678], [43, 1684], [44, 1676], [44, 1682],
+      [46, 1682], [47, 1676], [47, 1679], [49, 1683], [50, 1679], [51, 1682], [53, 1677], [53, 1680],
+      [53, 1683], [56, 1676], [56, 1679], [56, 1682], [59, 1676], [60, 1681], [61, 1679], [62, 1676]
+    ],
+    "weld_flower": [
+      [-2, 1600], [-2, 1604], [0, 1610], [1, 1600], [1, 1603], [5, 1610], [6, 1598], [6, 1604],
+      [7, 1601], [8, 1610], [11, 1602], [13, 1609], [13, 1613], [16, 1608], [16, 1612], [25, 1607],
+      [25, 1611], [28, 1610], [29, 1607], [29, 1613], [32, 1608], [35, 1611], [36, 1608], [40, 1611],
+      [41, 1607], [43, 1611], [44, 1607], [46, 1604], [46, 1611], [48, 1607], [51, 1605], [53, 1610],
+      [54, 1607], [54, 1613], [57, 1606], [58, 1610], [59, 1613], [60, 1606], [61, 1610], [62, 1613]
+    ],
+    "woad_flower": [
+      [-34, 1676], [-34, 1684], [-33, 1681], [-30, 1682], [-27, 1683], [-25, 1676], [-24, 1683], [-23, 1686],
+      [-21, 1676], [-21, 1681], [-20, 1685], [-16, 1683], [-15, 1686], [-13, 1681], [-11, 1676], [-10, 1683],
+      [-10, 1686], [-7, 1676], [-7, 1682], [-6, 1686], [-3, 1685], [-2, 1680], [41, 1659], [41, 1665],
+      [42, 1658], [42, 1668], [43, 1661], [43, 1664], [45, 1664], [45, 1670], [46, 1668], [47, 1657],
+      [48, 1668], [49, 1656], [52, 1665], [53, 1660], [53, 1669], [54, 1655], [55, 1666], [56, 1661]
+    ],
+    "walnut_husk": [
+      [-26, 1673], [-25, 1662], [-24, 1659], [-23, 1674], [-20, 1657], [-10, 1634], [-10, 1658], [-10, 1674],
+      [-6, 1641], [-6, 1644], [-6, 1646], [-6, 1648], [-6, 1652], [-6, 1666], [-5, 1659], [-5, 1674],
+      [-4, 1641], [-4, 1650], [-4, 1652], [-4, 1663], [-3, 1661], [-3, 1665], [-2, 1640], [-2, 1647],
+      [-2, 1659], [-1, 1665], [0, 1635], [0, 1640], [0, 1650], [0, 1652], [1, 1638], [1, 1645],
+      [1, 1648], [2, 1640], [3, 1646], [4, 1644], [4, 1652], [5, 1647], [7, 1647], [7, 1650]
+    ],
+    "charcoal_lump": [
+      [31, 1607], [31, 1611], [32, 1609], [35, 1596], [36, 1600], [36, 1607], [37, 1609], [37, 1612],
+      [38, 1597], [39, 1607], [39, 1611], [40, 1601], [41, 1597], [41, 1599], [42, 1594], [42, 1609],
+      [42, 1612], [43, 1596], [44, 1588], [44, 1599], [44, 1608], [45, 1593], [45, 1596], [46, 1612],
+      [47, 1588], [47, 1593], [47, 1599], [47, 1608], [48, 1596], [48, 1606], [49, 1604], [49, 1611],
+      [50, 1607], [51, 1588], [51, 1604], [52, 1609], [53, 1606], [54, 1603], [54, 1609], [56, 1606]
+    ],
+    "chalk_piece": [
+      [-33, 1635], [-26, 1636], [-23, 1633], [-20, 1629], [-20, 1640], [-17, 1626], [-16, 1635], [-14, 1632],
+      [-9, 1630], [-8, 1618], [-6, 1626], [-3, 1622], [25, 1619], [31, 1619], [35, 1619], [38, 1619],
+      [43, 1619], [45, 1619], [47, 1619], [50, 1619], [53, 1619], [56, 1619], [59, 1619], [63, 1631],
+      [63, 1640], [63, 1649], [63, 1655], [63, 1678], [64, 1621], [64, 1626], [64, 1637], [64, 1645],
+      [64, 1661], [64, 1664], [64, 1667], [64, 1671], [65, 1614], [68, 1617], [68, 1620], [68, 1626]
+    ]
+  }
+}

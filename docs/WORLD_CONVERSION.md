@@ -47,7 +47,7 @@ the Tilewright release pinned in `.github/workflows/check.yml`.
 | Goods and services: in walk-in shops, in the events of merchants, and in Python | Definitions of the type `trade`. See [Trade and services](WORLD_TRADE.md) |
 | Tables in Classic's program: levels, colors, values of spells | A definition of the type `level_table`, and the group `spell` of each spell. See [Groups, bags, levels and spells](WORLD_RULES.md) |
 | `figures/looks.json`: what others see of worn items | A definition of the type `item_looks`. See [What others see](WORLD_LOOKS.md) |
-| Nothing: the pots of dye and what they are made from are new | Definitions of the type `proto`. See [Dyes](WORLD_DYES.md) |
+| Nothing: the pots of dye, what they are made from and the dyer of Brynknot are new | Definitions, and objects at the end of their chunks. See [Dyes](WORLD_DYES.md) |
 | Simple scripts, now those of the Deserted Island | Definitions of the type `trigger`. See [Triggers](WORLD_TRIGGERS.md) |
 | Fields | Fields with clear names and plain units |
 | Exits | Portals to an exact tile |
@@ -127,7 +127,7 @@ item that can be worn looks like, or why it shows nothing.
 
 ## Dyes
 
-What takes dye, the pots and how they are made are new in this world.
+What takes dye, the pots, how they are made and who makes them are new in this world.
 [Dyes](WORLD_DYES.md) describes them, and a small world to try them in.
 
 ## Treasure lists

@@ -39,8 +39,8 @@ An offer has one of `item`, `spell` and `service`:
 | `price` | For one piece, or for all that `gives` says, in copper. 0 is free |
 | `price_per_player_level` | Comes on top for each level of the player |
 | `free_up_to_player_level` | Players of this level or lower pay no money: neither `price` nor `price_per_player_level`. Without it everybody pays |
-| `costs` | Items to give as well as the price. Nobody in the world asks for any yet, see [Barter](#barter) |
-| `gives` | How many pieces of `item` the player gets for `price` and `costs` together. 1 if it is not there. Only for making [dyes](WORLD_DYES.md) so far, which nobody in the world does yet |
+| `costs` | Items to give as well as the price. So far only the [dyer](WORLD_DYES.md) asks for any, see [Barter](#barter) |
+| `gives` | How many pieces of `item` the player gets for `price` and `costs` together. 1 if it is not there. Only for making [dyes](WORLD_DYES.md) so far |
 | `stock` | How many there are when the stock is new |
 | `stock_least`, `stock_most` | The same, picked at random |
 | `if` | The offer is there only for players for whom this holds, with the conditions of a talk |
@@ -65,7 +65,7 @@ the same, the server can put them together.
 | `identify` | Identifies the item the player picks, or everything they carry, also in bags (`items`: `one` or `all`) |
 | `end_weakness` | Casts `spell` with `level` on the player, which ends the weakness after a death |
 | `remove_curse`, `remove_damnation`, `cure_disease`, `cure_poison` | Casts `spell` with `level` on the player |
-| `wash` | Takes all [dyes](WORLD_DYES.md) out of the item the player picks. Nobody in the world offers it yet |
+| `wash` | Takes all [dyes](WORLD_DYES.md) out of the item the player picks. Only the dyer offers it |
 | `feed` | Fills the player's food up to `feeds_up_to`. In Classic it does nothing for those who have more |
 
 `name` and `text` are the words of Classic. A smith asks for more the higher their own
@@ -173,9 +173,9 @@ A character who only had a text to say keeps it, as the talk `shops.<shop>`.
 
 Only items that are identified can be given in payment, and many ordinary items start out
 unidentified. No trade of Classic breaks by that: its merchants take only money, and what
-quests ask for is given in a talk, which does not look at that. `costs` is there for later.
-Whoever writes the first one should ask only for things that are identified when they are
-found, or bought.
+quests ask for is given in a talk, which does not look at that. Only the
+[dyer](WORLD_DYES.md) uses `costs`. Such an offer should ask only for things that are
+identified when they are found, or bought.
 
 ## What a player must not learn
 

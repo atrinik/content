@@ -24,7 +24,7 @@ if str(ROOT) not in sys.path:
 
 from tools.content_contracts.contracts import ContractError, load_json
 from tools.validate_looks import WORN, without_number
-from tools.world_conversion import ConversionError
+from tools.world_conversion import ConversionError, newcomers
 from tools.world_conversion.dyes import DYES, Dyes, by_hand, image_of, numbers, pot_of, read_figures
 from tools.world_conversion.source import Thing, Values, load_prototypes
 
@@ -111,6 +111,7 @@ def validate(root: Path) -> dict[str, Any]:
         drawn = load_json(root / PICTURES)["pictures"]
         shown = {pot_of(dye): image_of(dye) for dye in looks["colours"][DYES]}
         shown.update((name, fields["image"]) for name, fields in by_hand()["ingredients"].items())
+        shown["dye_kettle"] = newcomers.by_hand()["kettle"]["image"]
         for item, image in shown.items():
             if image not in drawn:
                 diagnostics.append({"code": "item-without-picture", "item": item})

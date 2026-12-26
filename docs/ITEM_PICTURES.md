@@ -9,7 +9,7 @@
 | `madder`, `weld`, `woad` | The plants, to pick |
 | `bunch_madder`, `bunch_weld`, `bunch_woad` | The same plants, picked |
 | `husks`, `charcoal`, `chalk` | What else dyes are made from |
-| `kettle` | The kettle of a dyer. Nothing in the world has it yet |
+| `kettle` | The kettle of a dyer |
 
 In the converted world, the `image` of an item is the name of its picture. If the name is in
 `pictures` of `materials/items/items.json`, the picture is here. All other names, such as

@@ -1,0 +1,28 @@
+{
+  "drawn": [
+    "tuft",
+    "tufts-2",
+    "tufts-3",
+    "flower-white",
+    "flower-yellow",
+    "flower-red",
+    "flower-violet",
+    "crop-purple",
+    "crop-yellow",
+    "crop-cabbage",
+    "crop-leek",
+    "crop-sprout",
+    "leaves",
+    "stones"
+  ],
+  "sources": [],
+  "licenses": [],
+  "outputs": {
+    "credits.md": "78e738905445f6fa22e3ae09aeb13a344c2239812a9fda67e3fec55ec4b9c85b",
+    "ground-things-half-relief.png": "feebde95815286c909a48741f23e50109b0925c4afc46e30fdf039c76efaeee8",
+    "ground-things-half.png": "8d23c03e5c1de0b895bd730e56edd96722ae60761e8ecb9e3032fa1e8a579801",
+    "ground-things-relief.png": "1b2d99c3c30cee7eed3a0d87bebea990daa6760cb163c8f29e651877df2e33ec",
+    "ground-things.json": "b621226ce95582cbf2d4728ba619a6c3399a5cc0b441291a4a3599955497e54c",
+    "ground-things.png": "d878d48afe1244a30c8f142765135847999fea02ecb81d32f0c0da4553ad2d3e"
+  }
+}

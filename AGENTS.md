@@ -84,7 +84,8 @@
   the reason why it stays a picture. Take its sides from the picture, not from its number.
   `materials/ground-kinds.json` says the same for floors, with the pictures in
   `materials/ground/`; a floor that is not in it keeps its old picture.
-  `docs/GROUND_MATERIALS.md` explains both.
+  `docs/GROUND_MATERIALS.md` explains both. `materials/thing-kinds.json` says which plants,
+  leaves and stones from `materials/things/` a floor gets; `docs/GROUND_THINGS.md` explains it.
 - The `Map checker` CI job builds the classic runtime and runs the Qt map
   checker from the `atrinik/tools` revision pinned in `check.yml`. It fails on
   any finding (`--fail-on-findings`). It skips `maps/celestial-fixtures/`

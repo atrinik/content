@@ -18,7 +18,8 @@ photographs and textures that `materials/credits.md` lists.
 the tools and of the pictures. `materials/COPYING` has the licence.
 
 `materials/ground/` has the same files for the pictures of ground. Eleven of its 20
-kinds were drawn without a source; its `credits.md` names them.
+kinds were drawn without a source; its `credits.md` names them. All pictures of plants, leaves
+and stones in `materials/things/` were drawn by code, without a source.
 
 ## Clean-room M1 evidence
 

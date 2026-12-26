@@ -151,6 +151,59 @@ class ValidateFiguresTest(unittest.TestCase):
             change(self.whole)
             self.assertEqual(self.codes(), ["half-size-differs"])
 
+    def breathe(self, millis: list[int], still: int, mode: str = "loop") -> list[str]:
+        """Let the half size show only the first frame, for `still` milliseconds."""
+
+        self.whole, self.half = copy.deepcopy(FIGURE), {**copy.deepcopy(FIGURE), "pixels": 1}
+        self.points([2, 3, 1])
+        for figure in (self.whole, self.half):
+            figure["actions"]["stand"] = {"millis": millis, "mode": mode}
+        self.half["actions"]["stand"]["millis"] = [still]
+        for piece in (self.half["bodies"]["man"]["art"], self.half["shapes"]["hat"]["art"]["person"]):
+            for facings in (piece["frames"], *piece.get("points", {}).values()):
+                facings["stand"][0] = facings["stand"][0][:1]
+        self.half["sheets"][0].update(color="man.body.half.png", guide="man.body.half.guide.png")
+        return self.codes()
+
+    def test_the_half_size_may_show_one_frame_of_a_loop(self):
+        self.assertEqual(self.breathe([100, 100], 200), [])
+        for changes in (([100, 100], 100), ([100, 100], 200, "once")):
+            self.assertEqual(self.breathe(*changes), ["half-size-differs"], changes)
+        self.breathe([100, 100], 200)
+        self.half["shapes"]["hat"]["art"]["person"]["points"]["tip"]["stand"][0] = [[2, 3, 0]]
+        self.assertEqual(self.codes(), ["half-size-differs"])
+
+    def sit(self, **changes) -> list[str]:
+        """Add a second set of actions, with pictures of its own."""
+
+        for end, figure in ((".sit", self.whole), (".sit.half", self.half)):
+            names = {"color": f"man.body{end}.png", "guide": f"man.body{end}.guide.png"}
+            for name in names.values():
+                (self.folder / name).write_bytes(png(8, 6))
+            figure = {**figure, "sheets": [{"size": [8, 6], **names}], **changes}
+            (self.folder / f"man{end}.figure.json").write_text(json.dumps(figure), encoding="utf-8")
+        return self.codes()
+
+    def test_a_body_can_have_more_sets_of_actions(self):
+        self.assertEqual(self.sit(), [])
+        self.assertEqual(validate(self.root)["scan"], {"bodies": 1, "pictures": 8})
+        self.assertEqual(self.sit(places=[{"name": "head", "lift": 2}]), ["other-pieces"])
+        self.assertEqual(self.sit(shapes={}), ["other-pieces"])
+        self.sit()
+        (self.folder / "man.sit.half.figure.json").unlink()
+        self.assertEqual(self.codes(), ["bad-figure-file"])
+        (self.folder / "man.sit.figure.json").unlink()
+        self.assertEqual(self.codes(), ["file-of-no-figure"])
+
+    def test_all_bodies_have_the_same_sets_of_actions(self):
+        self.sit()
+        woman = self.root / "figures" / "woman"
+        woman.mkdir()
+        for path in self.folder.iterdir():
+            if ".sit" not in path.name:
+                (woman / path.name.replace("man.f", "woman.f").replace("man.half.f", "woman.half.f")).write_bytes(path.read_bytes())
+        self.assertEqual(self.codes(), ["bodies-with-other-actions"])
+
     def test_a_bad_figure_file_is_a_finding_and_no_crash(self):
         self.report()
         for text in ("{", "[]", "{}", json.dumps({**FIGURE, "sheets": [1]}), json.dumps({**FIGURE, "bodies": []})):

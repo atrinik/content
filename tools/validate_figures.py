@@ -24,7 +24,7 @@ FOLDER = Path("figures")
 FORMAT = "tilewright.figure/1"
 FACINGS = 8
 SHARED_FILES = ("COPYING", "credits.md", "dyes_kept.json", "looks.json", "outfits.json")
-# The figure files of a body: the end of their name and their `pixels`.
+# The figure files of each set of actions: the end of their name and their `pixels`.
 SIZES = ((".figure.json", 2), (".half.figure.json", 1))
 # Besides the pieces, these have to be the same in both.
 SAME = ("actions", "rest", "places")
@@ -134,8 +134,29 @@ def _shared(figure: Mapping[str, Any]) -> dict[str, Any]:
     return {**{key: figure[key] for key in SAME}, **pieces, "shown": frames, "points": points}
 
 
+def _hold_still(whole: dict[str, Any], half: Mapping[str, Any]) -> None:
+    """Where the half size shows only the first frame of a loop, for as long, do so in the whole one."""
+
+    for name, action in whole["actions"].items():
+        millis = action["millis"]
+        still = {**action, "millis": [sum(millis)]}
+        if len(millis) == 1 or action.get("mode", "loop") != "loop" or half["actions"].get(name) != still:
+            continue
+        whole["actions"] = {**whole["actions"], name: still}
+        for frames in (*whole["shown"].values(), *(point for art in whole["points"].values() for point in art.values())):
+            if name in frames:
+                frames[name] = [facing and facing[:1] for facing in frames[name]]
+
+
+def _sets(folder: Path) -> list[str]:
+    """Return the sets of actions that a body has: "" is the first one, ".sit" that for sitting."""
+
+    names = (path.name[len(folder.name):].removesuffix(".figure.json") for path in folder.glob("*.figure.json"))
+    return sorted({"", *(name.removesuffix(".half") for name in names)})
+
+
 def _check_figure(folder: Path, path: Path, pixels: int) -> tuple[list[dict[str, Any]], set[str], Any]:
-    """Check one figure file. Return the findings, its pictures and what the other size shares."""
+    """Check one figure file. Return the findings, its pictures and what the other files share."""
 
     found: list[dict[str, Any]] = []
     files: set[str] = set()
@@ -168,22 +189,36 @@ def validate(root: Path) -> dict[str, Any]:
     bodies = sorted(path.name for path in folder.glob("*") if path.is_dir())
     if not bodies:
         diagnostics.append({"code": "no-figures"})
+    sets = {body: _sets(folder / body) for body in bodies}
     pictures = 0
     unread = set()
     for body in bodies:
-        both = []
-        for end, pixels in SIZES:
-            file = body + end
-            expected.add(f"{body}/{file}")
-            found, files, shared = _check_figure(folder / body, folder / body / file, pixels)
-            diagnostics += [{"file": f"{body}/{file}", **finding} for finding in found]
-            expected |= {f"{body}/{name}" for name in files}
-            pictures += len(files)
-            both.append(shared)
-        if None in both:
-            unread.add(body)
-        elif both[0] != both[1]:
-            diagnostics.append({"code": "half-size-differs", "file": f"{body}/{body}.half.figure.json"})
+        if sets[body] != sets[bodies[0]]:
+            diagnostics.append({"code": "bodies-with-other-actions", "file": body})
+        first = None
+        for actions in sets[body]:
+            both = []
+            for end, pixels in SIZES:
+                file = f"{body}{actions}{end}"
+                expected.add(f"{body}/{file}")
+                found, files, shared = _check_figure(folder / body, folder / body / file, pixels)
+                diagnostics += [{"file": f"{body}/{file}", **finding} for finding in found]
+                expected |= {f"{body}/{name}" for name in files}
+                pictures += len(files)
+                both.append(shared)
+            if None in both:
+                unread.add(body)
+                continue
+            whole, half = both
+            _hold_still(whole, half)
+            if whole != half:
+                diagnostics.append(
+                    {"code": "half-size-differs", "file": f"{body}/{body}{actions}.half.figure.json"}
+                )
+            pieces = {key: whole[key] for key in ("places", "bodies", "shapes")}
+            if first not in (None, pieces):
+                diagnostics.append({"code": "other-pieces", "file": f"{body}/{body}{actions}.figure.json"})
+            first = first or pieces
     for path in sorted(folder.rglob("*")):
         file = path.relative_to(folder).as_posix()
         # What belongs to a figure file that cannot be read is not known.

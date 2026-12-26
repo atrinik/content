@@ -2,12 +2,13 @@
 
 `figures/` has the finished pictures of a man and a woman, with hair, plain clothes,
 armour and weapons. `looks.json` says which pieces show an item, and `outfits.json` which
-skin, hair and clothes a player has. No client draws them yet.
+skin, hair and clothes a player has. The web client draws them.
 
 ## Files
 
-Each body has a folder with two figure files, `<body>.figure.json` and
-`<body>.half.figure.json`. A figure file says how the pieces go together: the actions and
+Each body has a folder with four figure files: `<body>.figure.json` and
+`<body>.half.figure.json`, and the same two for [sitting](#sitting) with `.sit` after the name
+of the body. A figure file says how the pieces go together: the actions and
 their timing, where each piece is worn, which parts of it can be dyed, and where each
 frame lies in the pictures. Its form is `tilewright.figure/1`, which the renderer
 describes in its own `docs/FIGURES.md`.
@@ -21,7 +22,8 @@ It names its pictures, which lie beside it. Take the names from there. Each shee
 
 `pixels` is how many pixels of the picture make one of the game: 2 in the whole size, so it is drawn at
 half its size, and 1 in the half size, for a view from far away. Both have the same
-actions and pieces.
+actions and pieces. Only a loop may show nothing but its first frame in the half size, for as
+long as the whole loop takes, because nobody sees somebody breathe from so far away.
 
 Three pieces are only in one of the bodies: the man has `forearms` and `hands`, the woman
 has `gloves`.
@@ -45,6 +47,34 @@ So choose the frame by the way somebody has come, not by the time. At the same p
 round the same foot is in front in both actions. Keep that part when changing from one to
 the other.
 
+## Sitting
+
+`<body>.sit.figure.json` and `<body>.sit.half.figure.json` have the actions of sitting. They are
+files of their own so that nobody loads them where nobody sits. Each is complete in itself, with
+all pieces of the other files at the same places and with the same areas for dyes. So the same
+list of what somebody wears fits both. What somebody held lies beside them on the ground.
+
+| Pose | What it looks like | Man | Woman |
+| --- | --- | --- | --- |
+| 1 | legs crossed | yes | |
+| 2 | kneeling, sitting on the heels | yes | yes |
+| 3 | one leg crossed, the other knee up | yes | |
+| 4 | both legs to the side | | yes |
+| 5 | both legs to the other side | | yes |
+| 6 | both knees up | | yes |
+
+| Action | What it shows | Man | Woman |
+| --- | --- | --- | --- |
+| `sit_<pose>` | sitting down into that pose, once | `sit_1`, `sit_2` | `sit_2` |
+| `sit_1_3` | the last three frames of sitting down into pose 3, after the first five of `sit_1` | yes | |
+| `turn_<from>_<to>` | changing the pose, once | `turn_1_3`, `turn_3_2` | `turn_2_4`, `turn_2_5`, `turn_4_6` |
+| `rest_<pose>` | sitting there and breathing, a loop | 1, 2, 3 | 2, 4, 5, 6 |
+| `sit`, `rest` | the same as those of the basic pose: 1 for the man, 2 for the woman | yes | yes |
+
+For the way back, and for standing up, show the frames in the opposite order. **The client
+chooses the pose** and when to change it. The server only says that somebody sits, and the pose
+means nothing in the game.
+
 ## Points of weapons
 
 Ten weapons say where they are held and where they end, for effects such as a burning blade:
@@ -63,7 +93,8 @@ the bow has a place of its own.
 Each entry is `[x, y, front]`, in pixels of the box of that file; the half size has numbers of its
 own. `front` is 0 where the body in plain clothes, with its hair, lies clearly before the point,
 and otherwise 1. The hand that closes around the handle does not count, and neither do armour, robe,
-cloak and shield. So a point with 1 can still be covered by them.
+cloak and shield. So a point with 1 can still be covered by them. When sitting, the points are
+those of the weapon on the ground.
 
 ## What items look like
 
@@ -144,8 +175,11 @@ release uses another version of tar or gzip.
 - a point without all eight directions, with too many or too few frames, or with other
   numbers than a place and a `front` of 0 or 1
 - `pixels` that is not 2 in the whole size and 1 in the half size
-- a whole and a half figure file that differ in more than their pictures, sizes and the
-  places of their frames and points; `front` is the same in both
+- a whole and a half figure file that differ in more than their pictures, sizes, the
+  places of their frames and points, and loops that stand still in the half size; `front` is
+  the same in both
+- a figure file for sitting with other pieces than the one for standing, or that only one of
+  the bodies has
 - a file that no figure file names
 
 It does not read the pictures beyond their size, and it does not check every rule of the

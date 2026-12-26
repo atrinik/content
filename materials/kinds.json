@@ -27,6 +27,9 @@
     "dark-earth": [0.61, 0.54, 0.42],
     "dark-rock": [0.62, 0.62, 0.66],
     "brown-clay": [0.62, 0.56, 0.52],
+    "brick-red": [0.94, 0.6, 0.58],
+    "deep-slate": [0.68, 0.67, 0.66],
+    "neutral-grey": [0.9, 0.92, 0.98],
     "sandstone": [1, 0.86, 0.76],
     "cream": [0.84, 0.76, 0.56],
     "dark-blue": [0.05, 0.37, 0.46],
@@ -132,7 +135,7 @@
         "wall_stone10.d", "wall_stone11.d", "wall_stone13.d", "wall_stone14.d", "wall_flagstone1.d",
         "wall_flagstone1b.d", "wall_flagstone2.d"
       ],
-      "shape": "wall", "sides": "usual", "thickness": 0.25, "height": 24, "material": "grey-blocks",
+      "shape": "wall", "sides": "usual", "thickness": 0.25, "height": 24, "material": "grey-blocks", "dye": "neutral-grey",
       "except": [
         {"pictures": ["wall_stone10_w", "wall_stone11_w", "wall_stone13_w", "wall_stone14_w", "wall_flagstone1_w2", "wall_flagstone1b_w", "wall_flagstone2_w"], "opening": "window", "height": 50},
         {"pictures": ["wall_stone10_w1", "wall_flagstone1_w"], "opening": "grille", "height": 50},
@@ -216,11 +219,12 @@
     {
       "family": "fortress-wall",
       "pictures": ["wall_fortified_high"],
-      "shape": "wall", "sides": "swapped", "thickness": 0.25, "height": 66, "material": "grey-blocks", "top": "battlements",
+      "shape": "wall", "sides": "swapped", "thickness": 0.25, "height": 66, "material": "grey-blocks", "dye": "neutral-grey", "top": "battlements",
       "except": [
         {"pictures": ["wall_fortified_low", "wall_fortified_low_b"], "height": 18},
         {"pictures": ["wall_fortified_high_1", "wall_fortified_high_2", "wall_fortified_high_3", "wall_fortified_high_4"], "shape": "picture", "why": "Follows a stair, step by step."},
-        {"pictures": ["wall_fortified_high_a", "wall_fortified_high_b", "wall_fortified_high_c"], "shape": "picture", "why": "Only the upper end of a wall, over something lower."}
+        {"pictures": ["wall_fortified_high_a", "wall_fortified_high_b"], "shape": "picture", "why": "Only the upper end of a wall, over something lower."},
+        {"pictures": ["wall_fortified_high_c"], "shape": "upper-wall", "bottom": 48}
       ]
     },
     {
@@ -231,7 +235,7 @@
     {
       "family": "fortress-block",
       "pictures": ["fwall_fstone2.d"],
-      "shape": "block", "height": 24, "material": "grey-blocks",
+      "shape": "block", "height": 24, "material": "grey-blocks", "dye": "neutral-grey",
       "except": [
         {"pictures": ["fwall_fstone2a.d"], "shape": "cut", "sides": "cut-right"},
         {"pictures": ["fwall_fstone2b.d"], "shape": "cut", "sides": "cut-left"},
@@ -319,10 +323,10 @@
     {
       "family": "tile-roof",
       "pictures": ["roof_brick"],
-      "shape": "roof", "sides": "roof", "height": 24, "eave": 3, "material": "clay",
+      "shape": "roof", "sides": "roof", "height": 24, "eave": 3, "material": "clay", "dye": "brick-red",
       "except": [
         {"pictures": ["roof_brick_brown"], "dye": "brown-clay"},
-        {"pictures": ["roof_brick_gray"], "material": "slate"}
+        {"pictures": ["roof_brick_gray"], "material": "slate", "dye": "deep-slate"}
       ]
     },
     {

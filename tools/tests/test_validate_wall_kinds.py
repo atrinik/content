@@ -170,6 +170,24 @@ class ValidateWallKindsTest(unittest.TestCase):
             self.codes(), ["field-of-another-shape", "missing-field", "sides-of-another-shape"]
         )
 
+    def test_an_upper_wall_begins_above_its_foot(self):
+        wall = self.table["families"][0]
+        wall.update(shape="upper-wall", bottom=6, top="battlements")
+        self.assertEqual(self.codes(), [])
+        wall["bottom"] = 23
+        self.assertEqual(self.codes(), [])
+        wall["bottom"] = 24
+        self.assertEqual(self.codes(), ["bottom-not-below-height"])
+        for bottom in (0, 4.5):
+            wall["bottom"] = bottom
+            self.assertEqual(self.codes(), ["schema"])
+        wall.pop("bottom")
+        self.assertEqual(self.codes(), ["missing-field"])
+        wall.update(shape="wall", bottom=6)
+        self.assertEqual(self.codes(), ["field-of-another-shape"])
+        wall.update(shape="upper-wall", opening="window")
+        self.assertEqual(self.codes(), ["field-of-another-shape"])
+
     def test_a_picture_needs_a_reason(self):
         self.table["families"][1]["except"] = [{"pictures": ["wall_new"], "shape": "picture"}]
         self.draw("walls/wall_new.111")

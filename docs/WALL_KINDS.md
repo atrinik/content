@@ -18,13 +18,14 @@ Ground is not part of it; [`GROUND_MATERIALS.md`](GROUND_MATERIALS.md) explains 
    the material without any dye, so `131-c-00-05` is not dyed.
 
 A client draws the old picture if the name, the number or the two digits of a dye are not
-in the table, if it cannot draw the shape, or if the material is `planned`, which means that it has no files
+in the table, if it cannot draw the shape or does not know the value of `opening`, `edges`,
+`high`, `without` or `fall`, or if the material is `planned`, which means that it has no files
 yet. It ignores fields that it does not know. A change of what a field means raises
-`version`.
+`version`; a new shape or a new value does not.
 
 Objects that are turned, scaled, see-through or moved sideways (`align`) also stay
 pictures. That depends on the object on the map, so the table does not say it. The height
-of an object above the ground (`z`) is no such move: `height` and `eave` start there.
+of an object above the ground (`z`) is no such move: `height`, `bottom` and `eave` start there.
 
 ## Shapes
 
@@ -34,6 +35,7 @@ South and east are the two front edges of a tile: front left (higher y) and fron
 | Shape | Form | `sides` says |
 |---|---|---|
 | `wall` | Stands inside its tile along edges, `thickness` tiles deep | the edges; none is a post in the front corner |
+| `upper-wall` | As `wall`, but it begins at `bottom` instead of at its foot | the edges, as for `wall` |
 | `block` | Fills its tile | |
 | `cut` | A block cut straight through, from one corner beside the missing one to the other, so that half the tile is left | the missing corner |
 | `round` | A block whose missing corner is a quarter circle with a radius of one tile, around the opposite corner | the rounded corner |
@@ -43,8 +45,10 @@ South and east are the two front edges of a tile: front left (higher y) and fron
 | `picture` | Stays a picture, for the reason in `why` | |
 
 - **`height`** is in art pixels. A `wall`, `block`, `cut`, `round` or `rock` that the
-  server sends as doubled is one storey high instead, which is 50. Slopes and roofs are
-  never doubled.
+  server sends as doubled is one storey high instead, which is 50. Upper walls, slopes and
+  roofs are never doubled.
+- **`bottom`** is where an `upper-wall` begins, in art pixels above its foot. It still ends
+  at `height`: with 48 and 66 it is 18 high.
 - **`opening`** is a hole in a wall: `window` (glass in a wooden frame), `framed` (glass
   in a stone frame), `grille` (bars) or `open`.
 - **`top`** is what stands on a wall: `battlements`. They are part of `height`.
@@ -109,7 +113,8 @@ Each release has the whole folder as `atrinik-content-<version>-materials.tar.gz
 nothing in it changes, the file has the same bytes in every release, unless the release
 uses another version of tar or gzip. `materials/COPYING` says how to credit the pictures.
 
-A dye multiplies the colour of a material, and the material's colour on the map too.
+A dye multiplies the colour of a material, and the material's colour on the map too. A
+`cap` of another material keeps its own colour.
 
 ## Changing it
 
@@ -121,6 +126,7 @@ A dye multiplies the colour of a material, and the material's colour on the map 
 - a number or dye of a piece in use that its family does not have
 - a name of a material, dye or `sides` that does not exist or is never used
 - a field that a shape needs and lacks, or `sides` that belong to another shape
+- an `eave` above the `height`, or a `bottom` that is not below it
 - a material without files that is not `planned`, a planned one with files, and files that
   are missing, changed, of another size, badly described or of no material
 - a hash in `materials/materials.provenance.json` that does not fit its file; it has those of

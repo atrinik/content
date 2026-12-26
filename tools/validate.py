@@ -191,7 +191,8 @@ def main() -> int:
         )
     print(
         "Wall kinds: {families} families name {names} pictures; {shapes} pieces on maps "
-        "have a shape and {pictures} stay pictures. {floors} floors have a kind of ground.".format(
+        "have a shape and {pictures} stay pictures. {floors} floors have a kind of ground; "
+        "{thing_floors} floors get plants, leaves, stones or a bare field.".format(
             **kinds_report["scan"]
         ),
         flush=True,

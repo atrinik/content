@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atrinik.org/schema/content/thing-kinds-v1/thing-kinds.schema.json",
+  "title": "What grows and lies on old floors",
+  "description": "materials/thing-kinds.json. docs/GROUND_THINGS.md explains the fields. tools/validate_wall_kinds.py checks what a schema cannot.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "sets",
+    "floors"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "sets": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/set"
+      }
+    },
+    "floors": {
+      "description": "By the whole name of the old picture.",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/floor"
+      }
+    }
+  },
+  "$defs": {
+    "set": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "way",
+        "mix"
+      ],
+      "properties": {
+        "way": {
+          "description": "spread: anywhere on the tile; rows: on the ridges of a field; chance: at most one thing, and only on some tiles.",
+          "enum": [
+            "spread",
+            "rows",
+            "chance"
+          ]
+        },
+        "count": {
+          "description": "Things on each tile, for spread and rows.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "share": {
+          "description": "The share of tiles with a thing, for chance.",
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 1
+        },
+        "mix": {
+          "description": "Kinds of things in materials/things/ground-things.json, with their weights against each other.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          }
+        },
+        "fewer": {
+          "description": "A set that looks nearly the same with fewer things to draw. Its way is the same.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+        }
+      }
+    },
+    "floor": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "description": "The ground below, a name in materials/ground; without it, as in materials/ground-kinds.json.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+        },
+        "turn": {
+          "description": "The direction of the lines, and of rows: x is from west to east, y from north to south.",
+          "enum": [
+            "x",
+            "y"
+          ]
+        },
+        "set": {
+          "description": "What grows or lies there; without it, nothing.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+        }
+      }
+    }
+  }
+}

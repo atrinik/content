@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atrinik.org/schema/content/thing-kinds-v1/things.schema.json",
+  "title": "Where the pictures of things on the ground are",
+  "description": "materials/things/ground-things.json. docs/GROUND_THINGS.md explains the fields.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "detail",
+    "sheets",
+    "kinds"
+  ],
+  "properties": {
+    "format": {
+      "const": 1
+    },
+    "detail": {
+      "description": "Pixels of the full size for one pixel of the world.",
+      "const": 2
+    },
+    "sheets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "full",
+        "half"
+      ],
+      "properties": {
+        "full": {
+          "$ref": "#/$defs/sheet"
+        },
+        "half": {
+          "$ref": "#/$defs/sheet"
+        }
+      }
+    },
+    "kinds": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/kind"
+      }
+    }
+  },
+  "$defs": {
+    "sheet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "size",
+        "color",
+        "relief"
+      ],
+      "properties": {
+        "size": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "color": {
+          "type": "string",
+          "minLength": 1
+        },
+        "relief": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "place": {
+      "description": "x, y, width, height, foot x, foot y",
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "number",
+        "minimum": 0
+      }
+    },
+    "kind": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lies",
+        "variants"
+      ],
+      "properties": {
+        "lies": {
+          "description": "Flat on the ground, below everybody's feet.",
+          "type": "boolean"
+        },
+        "variants": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "full",
+              "half"
+            ],
+            "properties": {
+              "full": {
+                "$ref": "#/$defs/place"
+              },
+              "half": {
+                "$ref": "#/$defs/place"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -332,6 +332,127 @@ class ValidateWallKindsTest(unittest.TestCase):
             self.floors({}, **changes)
             self.assertEqual(self.codes(), ["ground-schema"], changes)
 
+    def things(self, floors=None, sets=None, place=None, sheet=None, **changes) -> None:
+        """Write one thing, a table and their record, beside one kind of ground."""
+
+        self.ground()
+        self.draw("floors/field.101")
+        folder = self.root / "materials" / "things"
+        folder.mkdir(exist_ok=True)
+        size = {"size": [8, 8], "color": "sheet.png", "relief": "sheet-relief.png"}
+        whole = [1, 1, 4, 5, 2.5, 5]
+        about = {
+            "format": 1, "detail": 2, "sheets": {"full": size, "half": size},
+            "kinds": {"tuft": {"lies": False, "variants": [{"full": place or whole, "half": whole}]}},
+            **(sheet or {}),
+        }
+        (folder / "ground-things.json").write_text(json.dumps(about), encoding="utf-8")
+        (folder / "sheet.png").write_bytes(RELIEF)
+        (folder / "sheet-relief.png").write_bytes(ROCK)
+        for file in ("COPYING", "credits.md"):
+            (folder / file).write_text("Free.", encoding="utf-8")
+        outputs = {
+            path.name: hashlib.sha256(path.read_bytes()).hexdigest()
+            for path in folder.iterdir() if path.name not in ("COPYING", "materials.provenance.json")
+        }
+        (folder / "materials.provenance.json").write_text(json.dumps({"outputs": outputs}), encoding="utf-8")
+        table = {
+            "version": 1,
+            "sets": {"grass": {"way": "spread", "count": 2, "mix": {"tuft": 1}}} if sets is None else sets,
+            "floors": {"statue.101": {"set": "grass"}} if floors is None else floors,
+            **changes,
+        }
+        (self.root / "materials" / "thing-kinds.json").write_text(json.dumps(table), encoding="utf-8")
+
+    def test_things_grow_on_floors_of_both_tables(self):
+        self.things()
+        report = self.report()
+        self.assertEqual(report["diagnostics"], [])
+        self.assertEqual(report["scan"]["thing_floors"], 1)
+        rows = {"way": "rows", "count": 6, "mix": {"tuft": 1}, "fewer": "few"}
+        few = {"way": "rows", "count": 2, "mix": {"tuft": 3}}
+        self.things({"field.101": {"kind": "rock", "turn": "y", "set": "rows"}}, {"rows": rows, "few": few})
+        self.assertEqual(self.codes(), [])
+        self.things({"statue.101": {"set": "grass"}, "field.101": {"kind": "rock"}})
+        self.assertEqual(self.codes(), [])
+
+    def test_floors_with_things_name_what_is_there(self):
+        grass = {"statue.101": {"set": "grass"}}
+        for floor, look, codes in (
+            ("field.102", {"kind": "rock"}, ["no-such-floor"]),
+            ("field.101", {"kind": "stone"}, ["unknown-ground"]),
+            ("field.101", {"set": "grass"}, ["ground-not-in-one-table"]),
+            ("statue.101", {"kind": "rock", "set": "grass"}, ["ground-not-in-one-table"]),
+            ("statue.101", {"set": "grass", "turn": "x"}, ["turn-without-ground"]),
+            ("statue.101", {}, ["floor-without-anything", "unused"]),
+            ("field.101", {"kind": "rock", "set": "gras"}, ["unknown-set"]),
+            ("field.101", {"kind": "rock", "turn": "z"}, ["thing-schema"]),
+        ):
+            self.things({**grass, floor: look})
+            self.assertEqual(self.codes(), codes, look)
+
+    def test_sets_have_what_their_way_needs(self):
+        whole = {"way": "spread", "count": 2, "mix": {"tuft": 1}}
+        for changes, codes in (
+            ({"count": None}, ["missing-field"]),
+            ({"way": "chance"}, ["field-of-another-way", "missing-field"]),
+            ({"share": 0.5}, ["field-of-another-way"]),
+            ({"way": "rows"}, ["rows-without-turn"]),
+            ({"mix": {}}, ["empty-mix"]),
+            ({"mix": {"tuft": 1, "tree": 1}}, ["unknown-thing"]),
+            ({"mix": {"tuft": 0}}, ["thing-schema"]),
+            ({"fewer": "grass"}, ["unknown-set"]),
+            ({"fewer": "none"}, ["unknown-set"]),
+            ({"count": 0}, ["thing-schema"]),
+            ({"way": "chance", "count": None, "share": 0.5}, []),
+            ({"way": "chance", "count": None, "share": 0}, ["thing-schema"]),
+        ):
+            look = {key: value for key, value in {**whole, **changes}.items() if value is not None}
+            self.things(sets={"grass": look})
+            self.assertEqual(self.codes(), codes, changes)
+        self.things(sets={"grass": whole, "more": whole})
+        self.assertEqual(self.codes(), ["unused"])
+        self.things(sets={"grass": whole, "more": {**whole, "fewer": "less"}, "less": {**whole, "fewer": "more"}})
+        self.assertEqual([item["name"] for item in self.report()["diagnostics"]], ["less", "more"])
+        self.things(sets={"grass": {**whole, "fewer": "less"}, "less": {**whole, "way": "rows"}})
+        self.assertEqual(self.codes(), ["fewer-of-another-way"])
+
+    def test_a_bad_table_of_ground_is_one_finding(self):
+        self.things()
+        for floors in (None, 5, []):
+            self.floors(floors)
+            self.assertEqual(self.codes(), ["ground-schema"], floors)
+        (self.root / "materials" / "ground-kinds.json").write_text("[", encoding="utf-8")
+        self.assertEqual(self.codes(), ["ground-schema"])
+
+    def test_things_are_inside_their_sheet(self):
+        for place in ([5, 1, 4, 5, 2, 2], [1, 4, 4, 5, 2, 2], [1, 1, 4, 5, 4.5, 2], [1, 1, 4, 5, 2, 6],
+                      [1, 1, 0, 5, 0, 2], [1.5, 1, 4, 5, 2, 2]):
+            self.things(place=place)
+            self.assertEqual(self.codes(), ["place-of-thing"], place)
+        self.things(place=[1, 1, 4, 5, 2])
+        self.assertEqual(self.codes(), ["sheet-schema"])
+
+    def test_finds_sheets_that_are_missing_changed_or_left_over(self):
+        folder = self.root / "materials" / "things"
+        self.things()
+        (folder / "sheet.png").write_bytes(ROCK)
+        self.assertEqual(self.codes(), ["picture-without-alpha", "record-of-another-file"])
+        (folder / "sheet.png").unlink()
+        self.assertEqual(self.codes(), ["missing-file", "record-of-another-file"])
+        self.things()
+        (folder / "old.png").write_bytes(ROCK)
+        self.assertEqual(self.codes(), ["file-of-no-material"])
+        (folder / "old.png").unlink()
+        (folder / "COPYING").unlink()
+        self.assertEqual(self.codes(), ["missing-file"])
+        self.things()
+        (self.root / "materials" / "thing-kinds.json").unlink()
+        self.assertEqual(self.codes(), ["thing-schema"])
+        size = {"size": [8, 9], "color": "sheet.png", "relief": "sheet-relief.png"}
+        self.things(sheet={"sheets": {"full": size, "half": size}})
+        self.assertEqual(self.codes(), ["size-of-picture"])
+
     def test_ground_needs_its_table(self):
         self.ground()
         (self.root / "materials" / "ground-kinds.json").unlink()

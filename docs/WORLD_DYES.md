@@ -91,24 +91,29 @@ Classic, too.
 | Where | How often |
 |---|---|
 | What creatures from level 12 on leave | 1 in 500 has a pot |
-| Five chests that strong creatures guard | 1 in 20, each time the chest is filled anew |
+| Four chests and a locker that strong creatures guard | 1 in 20, each time it is filled anew |
 | Melanye's thanks for her walking stick | Always, a pot of saffron dye beside the ten silver coins |
 
 - **Creatures.** Each treasure list whose name begins with `mob_` gets one more entry, which
   leads to the list `special_dyes`. That one picks one of the eight pots, all alike, and gives
   nothing below level 12. The slimes deep in Brynknot's sewers reach level 11, and beginners
-  should not hunt for pots there. Four giant slugs have a list of armour that traders use as
+  should not hunt for pots there. A list that another `mob_` list leads to gets no entry, as
+  that would be a second chance. Four giant slugs have a list of armour that traders use as
   well, so they never have one.
-- **Chests.** One each in the Old Outpost, the Asteria Palace Dungeon, the Vielumin Ruins, the
-  Temple of Zechna and the vault of the drow king, which needs a key. They were empty before.
-  The server fills a chest anew an hour after somebody last changed what is in it.
+- **Chests.** One each in the Old Outpost (treasure of level 21), the orc barracks of the
+  Underground City (31), the Vielumin Ruins (45), the Temple of Zechna (75) and the vault of
+  the drow king (90), which needs a key. They were empty before. Now each always has a few
+  copper coins and Classic's treasure for chests, `chest_items`, as well.
+  **A chest must never be empty:** the server fills it anew an hour after somebody last took
+  something out or put something in, and out of an empty one nobody can take anything. The
+  coins are there because `chest_items` alone gives nothing about once in 120 times.
 - **The quest.** The `give` has `vanishes_when_dropped`, so nobody can hand the pot on, and a
   text that says so. Other pots of saffron dye are not like that.
 
 How long it takes to find one, measured with the treasure code of the server 1.54.0 in the
 converted world:
 
-| Level of the player | Only creatures | A new chest every four hours | A new chest every hour |
+| Level of the player | Only creatures | A refilled chest every four hours | A refilled chest every hour |
 |---|---|---|---|
 | 12 | 12.0 hours | 10.5 | 7.9 |
 | 15 | 11.5 hours | 10.5 | 7.3 |
@@ -130,10 +135,10 @@ the first hour, and up to one in twelve takes more than 30.
   of a dyer count, too.
 - **No trader has a special pot**, neither as an offer nor through a treasure list, one inside
   another, or something in a bag. Special pots belong in lists of their own.
-- **No other definition names a special pot or one of these lists.** So no other talk hands one
-  over, no item turns into one, and no artifact is made from one. Whoever adds another way to a
+- **Nothing else names a special pot or one of these lists.** So no other talk hands one over,
+  no item turns into one, no artifact is made from one, and none lies in the world. Whoever adds another way to a
   pot also adds it to `refuse_other_ways` in `tools/world_conversion/special_dyes.py`.
-- **The five chests and the end of the quest are where the table says.**
+- **The chests and the end of the quest are where the table says.**
 
 ## What must not change any more
 

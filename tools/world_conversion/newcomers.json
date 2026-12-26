@@ -73,13 +73,16 @@
     "least_level": 12,
     "creatures": {"chance_one_in": 500},
     "chests": {
+      "why": "Each has its plane, level of the plane, place, and the level of its treasure",
+      "coins": {"item": "coppercoin", "count_up_to": 10},
+      "treasure": "chest_items",
       "chance_one_in": 20,
       "at": [
-        ["strakewood_island.old_outpost.old_outpost_a_0201", 0, 1, 4],
-        ["overworld", -1, 149, 1069],
-        ["eld_woods_island.vielumin_ruins", 0, 63, 6],
-        ["strakewood_island.zechna_temple", -1, 1, 21],
-        ["strakewood_island.underground_city", -2, 34, -46]
+        ["strakewood_island.old_outpost.old_outpost_a_0201", 0, 1, 4, 21],
+        ["strakewood_island.underground_city", 0, 12, 49, 31],
+        ["eld_woods_island.vielumin_ruins", 0, 63, 6, 45],
+        ["strakewood_island.zechna_temple", -1, 1, 21, 75],
+        ["strakewood_island.underground_city", -2, 34, -46, 90]
       ]
     },
     "quest": {

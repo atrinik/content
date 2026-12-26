@@ -65,7 +65,13 @@ def _lists(dyes: Dyes, known: Mapping[str, Any]) -> dict[str, dict[str, Any]]:
             ],
         },
         IN_CHESTS: {
-            "entries": [{"list": POTS, "chance_one_in": known["chests"]["chance_one_in"]}]
+            "entries": [
+                # The server fills a chest anew only after somebody took something out of it,
+                # and one in 120 treasures is nothing at all. So there are always some coins.
+                {**known["chests"]["coins"], "chance_percent": 100},
+                {"list": known["chests"]["treasure"], "chance_percent": 100},
+                {"list": POTS, "chance_one_in": known["chests"]["chance_one_in"]},
+            ]
         },
     }
 
@@ -74,22 +80,43 @@ def _give_to_creatures(documents: Documents, found: dict[str, Any], one_in: int)
     changed = list(filter(_is_of_creatures, documents))
     if not changed:
         raise ConversionError(f"no treasure list starts with {OF_CREATURES}")
+    # What another list of creatures leads to would give a second chance.
+    inner = {
+        entry["list"]
+        for path in changed
+        for entry in _entries(documents[path]["fields"]["entries"])
+        if "list" in entry
+    }
     for path in changed:
+        if path.rpartition("/")[2].removesuffix(".jsonc") in inner:
+            continue
         document = found[path] = copy.deepcopy(documents[path])
         if document["fields"].get("picks_one"):
             raise ConversionError(f"{path} picks one thing, so a pot would be there instead of it")
         document["fields"]["entries"].append({"list": POTS, "chance_one_in": one_in})
 
 
+def _entries(entries: Any) -> Iterator[Mapping[str, Any]]:
+    for entry in entries:
+        yield entry
+        yield from _entries(entry.get("then", ()))
+        yield from _entries(entry.get("otherwise", ()))
+
+
 def _lay_into_chests(
     documents: Documents, found: dict[str, Any], known: Mapping[str, Any]
 ) -> None:
+    treasure = known["chests"]["treasure"]
+    if _path("treasure_list", treasure) not in documents:
+        raise ConversionError(f"newcomers.json: there is no treasure list {treasure}")
     taken = set()
-    for plane, layer, x, y in known["chests"]["at"]:
+    for plane, layer, x, y, level in known["chests"]["at"]:
         where = f"{plane}, level {layer}, {x},{y}"
         path = f"planes/{plane}/layers/{layer}/{x // CHUNK}_{y // CHUNK}.jsonc"
         if (plane, layer, x, y) in taken or path not in documents:
             raise ConversionError(f"newcomers.json: the chest at {where} is not there, or there twice")
+        if level < known["least_level"]:
+            raise ConversionError(f"newcomers.json: the chest at {where} would never have a pot")
         taken.add((plane, layer, x, y))
         chunk = found.setdefault(path, copy.deepcopy(documents[path]))
         chests = [
@@ -100,11 +127,10 @@ def _lay_into_chests(
         ]
         if len(chests) != 1:
             raise ConversionError(f"newcomers.json: {len(chests)} chests are at {where}, not one")
-        # The level is only for the list, which gives nothing below it.
         chests[0].setdefault("inventory", []).append(
             {
                 "proto": "random_treasure",
-                "fields": {"treasure": {"list": IN_CHESTS, "chest_level": known["least_level"]}},
+                "fields": {"treasure": {"list": IN_CHESTS, "chest_level": level}},
             }
         )
 
@@ -142,27 +168,41 @@ def _thank_for_quest(
     ]
 
 
-def refuse_other_ways(documents: Documents, dyes: Dyes, quest: Mapping[str, Any]) -> None:
-    """Stop if any other definition names a special pot or a list with them.
+def refuse_other_ways(
+    documents: Documents, found: Documents, dyes: Dyes, known: Mapping[str, Any]
+) -> None:
+    """Stop if anything else names a special pot or a list with them.
 
-    That covers what a talk hands over, what an item turns into and what an artifact is
-    made from, which `refuse_special_pots` does not look at.
+    That covers what a talk hands over, what an item turns into, what an artifact is made
+    from and what lies in the world, which `refuse_special_pots` does not look at. Of the
+    planes, only those in `found` can have any, because Classic knows neither pots nor lists.
     """
 
+    quest = known["quest"]
     pots = set(map(pot_of, dyes.special))
+    secret = pots | {POTS, IN_CHESTS}
     allowed = {
         _path("treasure_list", POTS): pots | {POTS},
         _path("treasure_list", IN_CHESTS): {POTS, IN_CHESTS},
         _path("dialogue", quest["dialogue"]): {pot_of(quest["dye"])},
         **{_path("proto", pot): {pot} for pot in pots},
     }
+    in_chests = 0
     for path, document in documents.items():
-        if not path.startswith("defs/"):
-            continue
-        named = {word for word in _words(document) if word in pots or word in (POTS, IN_CHESTS)}
-        may = {POTS} if _is_of_creatures(path) else allowed.get(path, set())
-        if not named <= may:
-            raise ConversionError(f"{path} leads to a special dye: {', '.join(sorted(named - may))}")
+        if path.startswith("planes/"):
+            if path not in found:
+                continue
+            may = {IN_CHESTS}
+        else:
+            may = {POTS} if _is_of_creatures(path) else allowed.get(path, set())
+        named = [word for word in _words(document) if word in secret]
+        if not set(named) <= may:
+            wrong = ", ".join(sorted(set(named) - may))
+            raise ConversionError(f"{path} leads to a special dye: {wrong}")
+        if path.startswith("planes/"):
+            in_chests += len(named)
+    if in_chests != len(known["chests"]["at"]):
+        raise ConversionError(f"{in_chests} places have the list {IN_CHESTS}, not only the chests")
 
 
 def _words(value: Any) -> Iterator[str]:

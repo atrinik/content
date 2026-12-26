@@ -288,6 +288,7 @@ class NewcomersTests(unittest.TestCase):
         self.documents |= {
             "defs/proto/chest.jsonc": {"fields": {"kind": "container"}},
             "defs/treasure_list/mob_rat.jsonc": {"fields": {"entries": [{"item": "tail"}]}},
+            "defs/treasure_list/chest_items.jsonc": {"fields": {"entries": [{"item": "sword"}]}},
             "defs/treasure_list/random_food.jsonc": {"fields": {"entries": [{"item": "bread"}]}},
             self.talk: {"fields": {"topics": [
                 {"id": "hello", "steps": [{"say": "Find it."}, {"do": "start_part", **part}]},
@@ -299,7 +300,7 @@ class NewcomersTests(unittest.TestCase):
             ]}},
         }
         self.chests = {}
-        for plane, layer, x, y in hidden["chests"]["at"]:
+        for plane, layer, x, y, _ in hidden["chests"]["at"]:
             path = f"planes/{plane}/layers/{layer}/{x // 32}_{y // 32}.jsonc"
             self.chests[path] = {"at": [x % 32, y % 32], "proto": "chest"}
             self.documents[path] = {"terrain": {}, "objects": [self.chests[path]]}
@@ -417,17 +418,35 @@ class NewcomersTests(unittest.TestCase):
         for entry in fields["entries"]:
             self.assertEqual((entry["minimum_level"], entry["artifact_chance_percent"], entry["weight"]), (12, 0, 1))
 
+    def test_a_list_inside_another_gives_no_second_chance(self):
+        self.documents |= {
+            "defs/treasure_list/mob_guard.jsonc": {"fields": {"entries": [
+                {"item": "sword", "chance_percent": 5, "otherwise": [{"list": "mob_guard_common"}]},
+            ]}},
+            "defs/treasure_list/mob_guard_common.jsonc": {"fields": {"entries": [{"item": "coin"}]}},
+        }
+        documents = self.add().documents
+        self.assertEqual(len(documents["defs/treasure_list/mob_guard.jsonc"]["fields"]["entries"]), 2)
+        self.assertNotIn("defs/treasure_list/mob_guard_common.jsonc", documents)
+
     def test_a_few_chests_have_special_pots(self):
         documents = self.add().documents
         self.assertEqual(len(self.chests), 5)
+        levels = []
         for path in self.chests:
             (chest,) = documents[path]["objects"]
             (treasure,) = chest["inventory"]
-            # Below the least level the list gives nothing, whatever the place is like.
-            self.assertEqual(treasure["fields"]["treasure"], {"list": "special_dyes_in_chests", "chest_level": 12})
+            levels.append(treasure["fields"]["treasure"]["chest_level"])
+            self.assertEqual(treasure["fields"]["treasure"]["list"], "special_dyes_in_chests")
+        self.assertEqual(levels, [21, 31, 45, 75, 90])
+        # There are always coins to take. An empty chest would never be filled again.
         self.assertEqual(
             documents["defs/treasure_list/special_dyes_in_chests.jsonc"]["fields"]["entries"],
-            [{"list": "special_dyes", "chance_one_in": 20}],
+            [
+                {"item": "coppercoin", "count_up_to": 10, "chance_percent": 100},
+                {"list": "chest_items", "chance_percent": 100},
+                {"list": "special_dyes", "chance_one_in": 20},
+            ],
         )
 
     def test_the_quest_gives_a_pot_that_nobody_can_hand_on(self):
@@ -454,6 +473,7 @@ class NewcomersTests(unittest.TestCase):
             (path, None, "is not there, or there twice"),
             (rat, None, "no treasure list starts with mob_"),
             (rat, {"fields": {"picks_one": True, "entries": []}}, "picks one thing"),
+            ("defs/treasure_list/chest_items.jsonc", None, "there is no treasure list chest_items"),
             (self.talk, None, "nobody has the talk"),
             (self.talk, {"fields": {"topics": []}}, "does not end in one place"),
             ("defs/treasure_list/special_dyes.jsonc", {}, "Classic has defs/treasure_list/special_dyes.jsonc as well"),
@@ -465,8 +485,10 @@ class NewcomersTests(unittest.TestCase):
                 newcomers.add(changed, self.dyes, self.maps)
         hidden = self.known["special_dyes"]
         chests = {**hidden["chests"], "at": hidden["chests"]["at"][:1] * 2}
+        weak = {**hidden["chests"], "at": [[*hidden["chests"]["at"][0][:4], 11]]}
         for changed, problem in (
             ({**hidden, "chests": chests}, "there twice"),
+            ({**hidden, "chests": weak}, "would never have a pot"),
             ({**hidden, "quest": {**self.quest, "dye": "madder"}}, "madder is not a special dye"),
         ):
             with self.subTest(problem), mock.patch.dict(self.known, special_dyes=changed):
@@ -487,6 +509,19 @@ class NewcomersTests(unittest.TestCase):
             changed = {**self.documents, f"defs/{name}.jsonc": {"fields": fields}}
             with self.subTest(name), self.assertRaisesRegex(ConversionError, f"{name}.jsonc leads to a special dye"):
                 newcomers.add(changed, self.dyes, self.maps)
+
+    def test_no_special_pot_lies_in_the_world(self):
+        things = self.known["things"]
+        table = things[-1]
+        for name, thing, problem in (
+            ("loose", {**table, "proto": "dye_raven"}, "leads to a special dye: dye_raven"),
+            ("in something", {**table, "inventory": [{"proto": "dye_raven"}]}, "leads to a special dye: dye_raven"),
+            ("a list", {**table, "fields": {"loot": "special_dyes"}}, "leads to a special dye: special_dyes"),
+            ("a sixth chest", {**table, "fields": {"loot": "special_dyes_in_chests"}}, "6 places have the list"),
+        ):
+            with self.subTest(name), mock.patch.dict(self.known, things=[*things[:-1], thing]):
+                with self.assertRaisesRegex(ConversionError, problem):
+                    self.add()
 
     def test_a_trader_who_uses_a_list_of_creatures_is_refused(self):
         self.documents["defs/trade/tom.jsonc"] = {"id": "tom", "fields": {"random_offers": [{"list": "mob_rat"}]}}

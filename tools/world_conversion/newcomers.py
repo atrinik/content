@@ -100,7 +100,7 @@ def add(documents: Documents, dyes: Dyes, maps: Collection[str]) -> Added:
     hidden = known["special_dyes"]
     found.update(special_dyes.add({**documents, **found}, dyes, hidden))
     refuse_special_pots({**documents, **found}, dyes.special)
-    special_dyes.refuse_other_ways({**documents, **found}, dyes, hidden["quest"])
+    special_dyes.refuse_other_ways({**documents, **found}, found, dyes, hidden)
     return Added(
         found,
         {

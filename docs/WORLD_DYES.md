@@ -108,4 +108,7 @@ and a meadow around the place where the server lets new players start, with:
   metal gauntlets and a ring not at all. Among them are a stack of three cloaks and one that
   is not identified.
 
+It also has a room that nobody can get to, with a roof, a secret door and the like. The server
+refuses a world that has nothing of what it hides from players.
+
 The dyer, the words and the places are only for trying. It is not part of a release.

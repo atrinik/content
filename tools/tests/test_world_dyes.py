@@ -227,6 +227,8 @@ class RealTableTests(unittest.TestCase):
         documents = dye_world.build(ROOT).documents
         offers = documents["defs/trade/dyer.jsonc"]["fields"]["offers"]
         self.assertEqual(offers[-1]["service"]["kind"], "wash")
+        (talk,) = (item for path, item in documents.items() if "/dialogue/" in path)
+        self.assertIn({"do": "open_trade"}, talk["fields"]["topics"][0]["steps"])
         lies = Counter(
             item["proto"]
             for path, document in documents.items()

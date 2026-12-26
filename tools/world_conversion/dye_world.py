@@ -12,7 +12,7 @@ import argparse
 from pathlib import Path
 import subprocess
 import sys
-from typing import Any, Iterator, Optional, Sequence
+from typing import Any, Iterator, Mapping, Optional, Sequence
 
 from . import ConversionError
 from .dyes import Dyes, pot_of, refuse_special_pots
@@ -48,6 +48,22 @@ CLOTHES = (
     ("ring_generic", KNOWN),
 )
 EACH = 9  # Places with one of each thing to gather.
+# The server refuses a world in which nothing has the fields that it hides from players,
+# because one could be misspelled. A room that nobody can get to has them all.
+ROOM, ROOM_SIZE = "tests/room", 8
+IN_ROOM: tuple[Mapping[str, Any], ...] = (
+    {"proto": "wall_flagstone2.141"},  # Blocks, and is drawn double.
+    {"proto": "roof_wood"},
+    {"proto": "lantern2_magic.131"},  # A light with a colour.
+    {"proto": "rune_fire"},  # Invisible.
+    {"proto": "dwarven_machine"},  # Secret.
+    {"proto": "lo_tree7_c"},  # One part of several.
+    {"proto": "flag_01"},  # Shows only from its side.
+    {"proto": "pearl_beauty_gold"},  # Has another definition as its base.
+    {"proto": "rock1", "fields": {"offset_x": 6}},
+    {"proto": "plant2_wall.151", "fields": {"rotation_degrees": 180}},
+    {"proto": "grain4.101", "fields": {"scale": 0.96}},
+)
 
 
 def _placed(name: str, x: int, y: int, *inside: Thing, **fields: str) -> Thing:
@@ -73,9 +89,16 @@ def _source(root: Path) -> Source:
     header = {
         "name": "Dyes", "width": str(SIZE), "height": str(SIZE), "difficulty": "1", "region": "brynknot"
     }
-    source = load(
-        root, names().material_words(), {MAP: ClassicMap(MAP, header, None, tuple(things))}
-    )
+    room = {
+        "name": "Room", "width": str(ROOM_SIZE), "height": str(ROOM_SIZE), "difficulty": "1",
+        "region": "brynknot", "light": "40", "sky_above": "sealed", "weather": "fog",
+    }
+    floor = [_placed(GROUND, x, y) for y in range(ROOM_SIZE) for x in range(ROOM_SIZE)]
+    maps = {
+        MAP: ClassicMap(MAP, header, None, tuple(things)),
+        ROOM: ClassicMap(ROOM, room, None, tuple(floor)),
+    }
+    source = load(root, names().material_words(), maps)
     # Nobody of the real world is here, so nobody else talks and there are no quests.
     talk = simple_speaker(speaker, "a test", "Merchant.Seller", words=WORDS)
     return source._replace(speakers={speaker: talk}, quests={})
@@ -98,12 +121,22 @@ def build(root: Path) -> World:
         for item in table().services[DYER]
     ]
     documents[f"defs/trade/{DYER}.jsonc"]["fields"]["offers"] = [*dyes.offers(), *services]
+    (talk,) = (item for path, item in documents.items() if path.startswith("defs/dialogue/"))
+    talk["fields"]["topics"][0]["steps"].append({"do": "open_trade"})
     # The special pots lie here only so that they can be tried.
     chest = {"proto": "chest", "inventory": [{"proto": pot_of("madder")}]}
     for (x, y), thing in [*_loose(dyes), ((10, 14), chest)]:
         x, y = LEFT + x, TOP + y
         path = f"planes/overworld/layers/0/{x // CHUNK}_{y // CHUNK}.jsonc"
         documents[path]["objects"].append({"at": [x % CHUNK, y % CHUNK], **thing})
+    (room,) = (
+        document
+        for path, document in documents.items()
+        if "/layers/" in path and document["plane"] != "overworld"
+    )
+    for index, thing in enumerate(IN_ROOM):
+        at = [index % ROOM_SIZE, index // ROOM_SIZE]
+        room["objects"].append({"at": at, **thing})
     refuse_special_pots(documents, dyes.special)
     return world._replace(documents=documents)
 

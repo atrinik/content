@@ -68,6 +68,27 @@
       }
     ]
   },
+  "special_dyes": {
+    "why": "The owner chose how rare they are, where they lie, and which quest gives the first one",
+    "least_level": 12,
+    "creatures": {"chance_one_in": 500},
+    "chests": {
+      "chance_one_in": 20,
+      "at": [
+        ["strakewood_island.old_outpost.old_outpost_a_0201", 0, 1, 4],
+        ["overworld", -1, 149, 1069],
+        ["eld_woods_island.vielumin_ruins", 0, 63, 6],
+        ["strakewood_island.zechna_temple", -1, 1, 21],
+        ["strakewood_island.underground_city", -2, 34, -46]
+      ]
+    },
+    "quest": {
+      "dialogue": "quests.melanye_lost_stick.melanye", "quest": "melanye_lost_stick", "part": "get_stick",
+      "say": "And take this pot of saffron dye, my dear. It is as orange as the glow of a lantern, and I am too old to wear such a colour.",
+      "dye": "saffron",
+      "text": "This pot is gone if you drop it."
+    }
+  },
   "plants": {
     "madder_flower": [
       [24, 1676], [24, 1678], [26, 1680], [26, 1684], [27, 1676], [28, 1680], [29, 1682], [30, 1677],

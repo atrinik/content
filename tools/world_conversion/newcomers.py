@@ -1,4 +1,5 @@
-"""Add what this world has and Classic does not: the dyer of Brynknot, and plants to pick.
+"""Add what this world has and Classic does not: the dyer of Brynknot, plants to pick, and
+pots of special dyes.
 
 All of it is in `newcomers.json`, which is kept by hand, in the form of the world itself.
 It comes after the comparison with Classic, which therefore stays as strict as it was.
@@ -13,7 +14,7 @@ import json
 from pathlib import Path
 from typing import Any, Collection, Mapping, NamedTuple
 
-from . import ConversionError
+from . import ConversionError, special_dyes
 from .dyes import Dyes, refuse_special_pots
 from .trade import table
 from .world import CHUNK
@@ -96,13 +97,17 @@ def add(documents: Documents, dyes: Dyes, maps: Collection[str]) -> Added:
         taken.add((x, y))
         chunk = found.setdefault(path, copy.deepcopy(documents[path]))
         chunk["objects"].append({**thing, "at": tile})
+    hidden = known["special_dyes"]
+    found.update(special_dyes.add({**documents, **found}, dyes, hidden))
     refuse_special_pots({**documents, **found}, dyes.special)
+    special_dyes.refuse_other_ways({**documents, **found}, dyes, hidden["quest"])
     return Added(
         found,
         {
             "why": known["why"],
             "dyer": dyer["trade"],
             "plants": {name: len(places) for name, places in known["plants"].items()},
+            "special_dyes": {name: value for name, value in hidden.items() if name != "why"},
         },
     )
 

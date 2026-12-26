@@ -272,6 +272,37 @@ class NewcomersTests(unittest.TestCase):
         for x, y in places:
             path = f"planes/overworld/layers/0/{x // 32}_{y // 32}.jsonc"
             self.documents[path] = {"terrain": {"floor": ground}, "objects": []}
+        self.hide_pots()
+
+    def hide_pots(self):
+        """Add what gets a special pot: a creature, the chests and the quest."""
+
+        hidden = self.known["special_dyes"]
+        self.quest = hidden["quest"]
+        self.talk = f"defs/dialogue/{self.quest['dialogue']}.jsonc"
+        part = {name: self.quest[name] for name in ("quest", "part")}
+        self.documents |= {
+            f"defs/proto/{name}.jsonc": {"fields": fields}
+            for name, fields in self.dyes.definitions().items()
+        }
+        self.documents |= {
+            "defs/proto/chest.jsonc": {"fields": {"kind": "container"}},
+            "defs/treasure_list/mob_rat.jsonc": {"fields": {"entries": [{"item": "tail"}]}},
+            "defs/treasure_list/random_food.jsonc": {"fields": {"entries": [{"item": "bread"}]}},
+            self.talk: {"fields": {"topics": [
+                {"id": "hello", "steps": [{"say": "Find it."}, {"do": "start_part", **part}]},
+                {"id": "hereis", "steps": [
+                    {"say": "Thank you."},
+                    {"do": "give", "item": "silvercoin", "count": 10},
+                    {"do": "complete_part", **part},
+                ]},
+            ]}},
+        }
+        self.chests = {}
+        for plane, layer, x, y in hidden["chests"]["at"]:
+            path = f"planes/{plane}/layers/{layer}/{x // 32}_{y // 32}.jsonc"
+            self.chests[path] = {"at": [x % 32, y % 32], "proto": "chest"}
+            self.documents[path] = {"terrain": {}, "objects": [self.chests[path]]}
 
     def add(self):
         return newcomers.add(self.documents, self.dyes, self.maps)
@@ -283,7 +314,7 @@ class NewcomersTests(unittest.TestCase):
         lies = [
             (*(32 * chunk + tile for chunk, tile in zip(map(int, path[:-6].rpartition("/")[2].split("_")), item["at"])), item["proto"])
             for path, document in added.documents.items()
-            if "/layers/" in path
+            if "/layers/" in path and path not in self.chests
             for item in document["objects"]
         ]
         wanted = [(*thing["at"], thing["proto"]) for thing in self.known["things"]]
@@ -372,6 +403,95 @@ class NewcomersTests(unittest.TestCase):
         self.assertEqual(newcomers.add(self.documents, self.dyes, ["a"]), ({}, {}))
         with self.assertRaisesRegex(ConversionError, "nothing is at"):
             newcomers.add({}, self.dyes, self.maps)
+
+    def test_creatures_from_a_level_on_have_special_pots(self):
+        documents = self.add().documents
+        self.assertEqual(
+            documents["defs/treasure_list/mob_rat.jsonc"]["fields"]["entries"],
+            [{"item": "tail"}, {"list": "special_dyes", "chance_one_in": 500}],
+        )
+        self.assertNotIn("defs/treasure_list/random_food.jsonc", documents)
+        fields = documents["defs/treasure_list/special_dyes.jsonc"]["fields"]
+        self.assertTrue(fields["picks_one"])
+        self.assertEqual([entry["item"] for entry in fields["entries"]], list(map(pot_of, self.dyes.special)))
+        for entry in fields["entries"]:
+            self.assertEqual((entry["minimum_level"], entry["artifact_chance_percent"], entry["weight"]), (12, 0, 1))
+
+    def test_a_few_chests_have_special_pots(self):
+        documents = self.add().documents
+        self.assertEqual(len(self.chests), 5)
+        for path in self.chests:
+            (chest,) = documents[path]["objects"]
+            (treasure,) = chest["inventory"]
+            # Below the least level the list gives nothing, whatever the place is like.
+            self.assertEqual(treasure["fields"]["treasure"], {"list": "special_dyes_in_chests", "chest_level": 12})
+        self.assertEqual(
+            documents["defs/treasure_list/special_dyes_in_chests.jsonc"]["fields"]["entries"],
+            [{"list": "special_dyes", "chance_one_in": 20}],
+        )
+
+    def test_the_quest_gives_a_pot_that_nobody_can_hand_on(self):
+        steps = self.add().documents[self.talk]["fields"]["topics"][1]["steps"]
+        self.assertEqual([step.get("do", "say") for step in steps], ["say", "give", "say", "give", "complete_part"])
+        pot = steps[3]
+        self.assertEqual((pot["item"], pot["count"]), ("dye_saffron", 1))
+        self.assertEqual(
+            pot["fields"],
+            {
+                "vanishes_when_dropped": True,
+                "text": "Orange dye. It colours one part of something made of cloth, leather or wood."
+                " This pot is gone if you drop it.",
+            },
+        )
+
+    def test_mistakes_about_special_pots_are_refused(self):
+        path, chest = next(iter(self.chests.items()))
+        rat = "defs/treasure_list/mob_rat.jsonc"
+        for name, document, problem in (
+            (path, {"objects": []}, "0 chests are at"),
+            (path, {"objects": [chest, chest]}, "2 chests are at"),
+            (path, {"objects": [{**chest, "proto": "oak"}]}, "0 chests are at"),
+            (path, None, "is not there, or there twice"),
+            (rat, None, "no treasure list starts with mob_"),
+            (rat, {"fields": {"picks_one": True, "entries": []}}, "picks one thing"),
+            (self.talk, None, "nobody has the talk"),
+            (self.talk, {"fields": {"topics": []}}, "does not end in one place"),
+            ("defs/treasure_list/special_dyes.jsonc", {}, "Classic has defs/treasure_list/special_dyes.jsonc as well"),
+        ):
+            changed = {**self.documents, name: document}
+            if document is None:
+                del changed[name]
+            with self.subTest(problem), self.assertRaisesRegex(ConversionError, problem):
+                newcomers.add(changed, self.dyes, self.maps)
+        hidden = self.known["special_dyes"]
+        chests = {**hidden["chests"], "at": hidden["chests"]["at"][:1] * 2}
+        for changed, problem in (
+            ({**hidden, "chests": chests}, "there twice"),
+            ({**hidden, "quest": {**self.quest, "dye": "madder"}}, "madder is not a special dye"),
+        ):
+            with self.subTest(problem), mock.patch.dict(self.known, special_dyes=changed):
+                with self.assertRaisesRegex(ConversionError, problem):
+                    self.add()
+
+    def test_there_is_no_other_way_to_a_special_pot(self):
+        for name, fields in (
+            ("dialogue/tom", {"topics": [{"steps": [{"do": "give", "item": "dye_raven"}]}]}),
+            ("trigger/lake", {"steps": [{"do": "give", "item": "dye_raven"}]}),
+            ("proto/seed", {"turns_into": "dye_raven"}),
+            ("proto/seed", {"turns_into": {"dye_raven": 1}}),
+            ("proto/fine_pot", {"base": "dye_raven", "artifact": {"weight": 1}}),
+            ("treasure_list/random_food", {"entries": [{"list": "special_dyes"}]}),
+            ("treasure_list/random_food", {"entries": [{"list": "special_dyes_in_chests"}]}),
+            ("treasure_list/mob_rat", {"entries": [{"item": "dye_raven"}]}),
+        ):
+            changed = {**self.documents, f"defs/{name}.jsonc": {"fields": fields}}
+            with self.subTest(name), self.assertRaisesRegex(ConversionError, f"{name}.jsonc leads to a special dye"):
+                newcomers.add(changed, self.dyes, self.maps)
+
+    def test_a_trader_who_uses_a_list_of_creatures_is_refused(self):
+        self.documents["defs/trade/tom.jsonc"] = {"id": "tom", "fields": {"random_offers": [{"list": "mob_rat"}]}}
+        with self.assertRaisesRegex(ConversionError, "tom, mob_rat, special_dyes, dye_crimson"):
+            self.add()
 
 
 if __name__ == "__main__":

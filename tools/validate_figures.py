@@ -10,7 +10,7 @@ import argparse
 import json
 from pathlib import Path
 import sys
-from typing import Any, Iterator, Mapping, Optional
+from typing import Any, Callable, Iterator, Mapping, Optional
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -42,13 +42,13 @@ def _png_size(path: Path) -> Optional[list[int]]:
 
 
 def _arts(figure: Mapping[str, Any]) -> Iterator[tuple[str, Mapping[str, Any]]]:
-    """Yield the frames of every body, and of every shape for each build."""
+    """Yield the art of every body, and of every shape for each build."""
 
     for name, body in figure["bodies"].items():
-        yield name, body["art"]["frames"]
+        yield name, body["art"]
     for name, shape in figure["shapes"].items():
         for build, art in shape["art"].items():
-            yield f"{name} of {build}", art["frames"]
+            yield f"{name} of {build}", art
 
 
 def _check_frames(figure: Mapping[str, Any]) -> Iterator[dict[str, Any]]:
@@ -56,8 +56,8 @@ def _check_frames(figure: Mapping[str, Any]) -> Iterator[dict[str, Any]]:
 
     sheets = [sheet["size"] for sheet in figure["sheets"]]
     counts = {name: len(action["millis"]) for name, action in figure["actions"].items()}
-    for art, actions in _arts(figure):
-        for action, facings in actions.items():
+    for art, parts in _arts(figure):
+        for action, facings in parts["frames"].items():
             where = {"art": art, "action": action}
             if action not in counts or len(facings) != FACINGS:
                 yield {"code": "unknown-action-or-facings", **where}
@@ -83,6 +83,32 @@ def _check_frames(figure: Mapping[str, Any]) -> Iterator[dict[str, Any]]:
                         yield {"code": "frame-outside", "facing": facing, "frame": frame, **where}
 
 
+def _check_points(figure: Mapping[str, Any]) -> Iterator[dict[str, Any]]:
+    """Check that every point has a place for each frame. It may lie outside the box."""
+
+    counts = {name: len(action["millis"]) for name, action in figure["actions"].items()}
+    for art, parts in _arts(figure):
+        for point, actions in parts.get("points", {}).items():
+            for action, facings in actions.items():
+                where = {"art": art, "point": point, "action": action}
+                if action not in counts or len(facings) != FACINGS:
+                    yield {"code": "unknown-action-or-facings", **where}
+                    continue
+                for facing, frames in enumerate(facings):
+                    if frames is None:
+                        continue
+                    if len(frames) != counts[action]:
+                        yield {"code": "number-of-frames", "facing": facing, **where}
+                    for entry in frames:
+                        if entry is None:
+                            continue
+                        x, y, front = entry
+                        if not all(type(value) in (int, float) for value in (x, y)) or (
+                            type(front) is not int or front not in (0, 1)
+                        ):
+                            yield {"code": "bad-point", "facing": facing, "entry": entry, **where}
+
+
 def _shared(figure: Mapping[str, Any]) -> dict[str, Any]:
     """Return what a whole and a half figure file have to share."""
 
@@ -93,14 +119,19 @@ def _shared(figure: Mapping[str, Any]) -> dict[str, Any]:
         }
         for kind in ("bodies", "shapes")
     }
-    shown = {
-        art: {
-            action: [frames and [frame is not None for frame in frames] for frames in facings]
+
+    def entries(actions: Mapping[str, Any], read: Callable[[Any], Any]) -> dict[str, Any]:
+        return {
+            action: [frames and [None if entry is None else read(entry) for entry in frames] for frames in facings]
             for action, facings in actions.items()
         }
-        for art, actions in _arts(figure)
+
+    frames = {art: entries(parts["frames"], lambda frame: True) for art, parts in _arts(figure)}
+    points = {
+        art: {point: entries(actions, lambda entry: entry[2]) for point, actions in parts.get("points", {}).items()}
+        for art, parts in _arts(figure)
     }
-    return {**{key: figure[key] for key in SAME}, **pieces, "shown": shown}
+    return {**{key: figure[key] for key in SAME}, **pieces, "shown": frames, "points": points}
 
 
 def _check_figure(folder: Path, path: Path, pixels: int) -> tuple[list[dict[str, Any]], set[str], Any]:
@@ -121,6 +152,7 @@ def _check_figure(folder: Path, path: Path, pixels: int) -> tuple[list[dict[str,
                 if Path(name).name != name or _png_size(folder / name) != sheet["size"]:
                     found.append({"code": "sheet-missing-or-of-another-size", "picture": name})
         found.extend(_check_frames(figure))
+        found.extend(_check_points(figure))
         return found, files, _shared(figure)
     except (ContractError, KeyError, TypeError, ValueError, AttributeError, IndexError) as error:
         return [*found, {"code": "bad-figure-file", "message": f"{type(error).__name__}: {error}"}], files, None

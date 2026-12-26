@@ -45,6 +45,26 @@ So choose the frame by the way somebody has come, not by the time. At the same p
 round the same foot is in front in both actions. Keep that part when changing from one to
 the other.
 
+## Points of weapons
+
+Ten weapons say where they are held and where they end, for effects such as a burning blade:
+`points` in their art has `grip` and `tip` for every action, facing and frame. The renderer gives
+them as `weapon.grip` and `weapon.tip`, and those of the bow as `bow.grip` and `bow.tip`, because
+the bow has a place of its own.
+
+| Shape | `grip` | `tip` |
+| --- | --- | --- |
+| `sword`, `sword_great`, `dagger` | middle of the handle | point of the blade |
+| `axe`, `mace`, `hammer` | middle of the handle | top of the head, in line with the handle |
+| `staff` | middle of the handle | top end, not the foot |
+| `spear`, `halberd` | middle of the handle | the point |
+| `bow` | middle of the handle, in the left hand | end of the limb that is the upper one when standing |
+
+Each entry is `[x, y, front]`, in pixels of the box of that file; the half size has numbers of its
+own. `front` is 0 where the body in plain clothes, with its hair, lies clearly before the point,
+and otherwise 1. The hand that closes around the handle does not count, and neither do armour, robe,
+cloak and shield. So a point with 1 can still be covered by them.
+
 ## What items look like
 
 `figures/looks.json` has a line for the picture of every item that can be worn or held,
@@ -120,9 +140,11 @@ release uses another version of tar or gzip.
 - a picture that is missing or has another size than its figure file says
 - a frame that is not inside its picture or not inside the box of the figure
 - an action without all eight directions, or with too many or too few frames
+- a point without all eight directions, with too many or too few frames, or with other
+  numbers than a place and a `front` of 0 or 1
 - `pixels` that is not 2 in the whole size and 1 in the half size
 - a whole and a half figure file that differ in more than their pictures, sizes and the
-  places of their frames
+  places of their frames and points; `front` is the same in both
 - a file that no figure file names
 
 It does not read the pictures beyond their size, and it does not check every rule of the

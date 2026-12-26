@@ -108,7 +108,8 @@ others with their places and what they wait for.
 Every character who sells, buys or does something for money has a `trade` with all their
 offers. The walk-in shops are taken apart: their goods belong to a character nearby.
 [Trade and services](WORLD_TRADE.md) describes the data. `trade` in the report lists what to
-look at.
+look at. A few prices differ from Classic on purpose, and `trade_changed_on_purpose` in the
+report lists them.
 
 ## Groups, bags, levels and spells
 

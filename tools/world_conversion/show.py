@@ -174,6 +174,8 @@ def _offer(root: Path, offer: Fields) -> Iterator[str]:
     price = f"{offer['price']:,} copper" if offer["price"] else "nothing"
     if "price_per_player_level" in offer:
         price += f" and {offer['price_per_player_level']} for each level of the player"
+    if "free_up_to_player_level" in offer:
+        price += f", free up to level {offer['free_up_to_player_level']}"
     costs = "".join(f" and {one['count']} {one['item']}" for one in offer.get("costs", ()))
     when = f", if {_conditions(offer)}" if "if" in offer else ""
     yield f"    [{offer['id']}] {name}: {price}{costs}{_stock(offer)}{when}"

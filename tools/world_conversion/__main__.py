@@ -24,6 +24,7 @@ from .world import Builder, World, write
 
 REPORT = "report.json"
 REPORT_FORMATS = (  # The current one first.
+    "atrinik.world-conversion/8",
     "atrinik.world-conversion/7",
     "atrinik.world-conversion/6",
     "atrinik.world-conversion/5",
@@ -134,6 +135,7 @@ def convert(
         "trade": [finding._asdict() for finding in world.trade_findings],
         "changed_on_purpose": changes(),
         "scripts": [script._asdict() for script in world.scripts],
+        "trade_changed_on_purpose": table().changed,
         "trade_left_out": table().left_out,
         "items": world.items._asdict(),
         "looks": world.looks,

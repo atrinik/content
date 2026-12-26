@@ -125,8 +125,9 @@ converted world:
 Each number is the average of 1,500 simulated hunts, by somebody alone with ordinary gear, who
 only fights what costs less than 60% of their health and rests afterwards. That comes to 40 to
 47 creatures an hour. **It assumes a minute between two fights**, for looking around and
-walking, which nobody has measured with real players. About one hunt in twelve has a pot within
-the first hour, and up to one in twelve takes more than 30.
+walking, which nobody has measured with real players. The easiest chest has stone giants of
+level 20 around it, so below that only the first column counts. About one hunt in twelve has a
+pot within the first hour, and up to one in twelve takes more than 30.
 
 ## What the conversion checks
 

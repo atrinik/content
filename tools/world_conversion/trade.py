@@ -39,6 +39,8 @@ WAND, SPELL_BOOK = 109, 85
 UNKNOWN_IS_CHEAPER = (5, 59, 60, 116, 117)  # Potions, pearls, gems, jewels and nuggets.
 SPELL_TOOLS = (WAND, 3, 5, 111, SPELL_BOOK)  # Also rods, potions and scrolls.
 SHOPS = "/interfaces/shops/"
+# What `changed_on_purpose` may change in an offer.
+CHANGEABLE = ("price", "price_per_player_level", "free_up_to_player_level")
 
 NO_KEEPER = "a shop that nobody has"
 NO_WAY_IN = "an empty room without a way in"
@@ -69,6 +71,7 @@ class Table:
         self.shopkeepers_buy: Mapping[str, Any] = table["shopkeepers_buy"]
         self.bartenders_buy: Mapping[str, Any] = table["bartenders_buy"]
         self.services: Mapping[str, list[Mapping[str, Any]]] = table["services"]
+        self.changed: Mapping[str, Mapping[str, Any]] = table["changed_on_purpose"]
         self.waits: Mapping[str, str] = table["waits"]
         self.left_out: Mapping[str, str] = table["left_out"]
 
@@ -370,6 +373,10 @@ class Trades:
         self.talks, self.fields = talks, fields
         self.findings = shops.findings
         self.traders = {trader.id: trader for trader in found}
+        for name, change in self.known.changed.items():
+            # The small worlds of the tests do not have every map.
+            if name not in self.traders and change["map"][1:] in shops.source.maps:
+                raise ConversionError(f"{TABLE.name}: no trade {name} to change")
         self.definitions = {name: self._trade(item) for name, item in self.traders.items()}
         self._resale()
 
@@ -416,6 +423,7 @@ class Trades:
             if kind in kinds:
                 for item in self.known.services[services_of]:
                     offer(item["id"], self._service(trader, item))
+        self._change(trader, offers)
         result: dict[str, Any] = {}
         if offers:
             result["offers"] = list(offers.values())
@@ -444,6 +452,24 @@ class Trades:
         ):
             self._find(NEVER, trader, f"no topic of {trader.speaker} opens it")
         return result
+
+    def _change(self, trader: Trader, offers: Mapping[str, dict[str, Any]]) -> None:
+        """Make the offers differ from Classic where `changed_on_purpose` says so."""
+
+        for name, fields in self.known.changed.get(trader.id, {}).get("offers", {}).items():
+            where = f"{TABLE.name}: {name} of {trader.id}"
+            if name not in offers:
+                raise ConversionError(f"{where} is not there to change")
+            for field, value in fields.items():
+                if field not in CHANGEABLE:
+                    raise ConversionError(f"{where}: {field} cannot change")
+                least = 1 if field == "free_up_to_player_level" else 0
+                if type(value["here"]) is not int or value["here"] < least:
+                    raise ConversionError(f"{where}: {field} cannot be {value['here']}")
+                old = offers[name].get(field)
+                if old != value["classic"]:
+                    raise ConversionError(f"{where}: {field} is {old} in Classic")
+                offers[name][field] = value["here"]
 
     def _all_is_used(self, trader: Trader, kinds: Iterable[str]) -> None:
         """Refuse what an event has for a trade, if its script does not look at that."""
@@ -589,6 +615,7 @@ def trade_schema() -> dict[str, Any]:
                 "service": {"type": "object", "fields": service},
                 "price": {**integer, **needed},
                 "price_per_player_level": integer,
+                "free_up_to_player_level": integer,
                 "costs": several(
                     {"item": {**proto, **needed}, "named": text, "count": {**integer, **needed}}
                 ),

@@ -820,6 +820,25 @@ def _shop(original: Source, values: Values, shop) -> tuple[dict[str, Thing], Cou
     return goods, lists
 
 
+def _as_classic(found: Mapping[str, Any], change: Mapping[str, Any], where: str) -> dict[str, Any]:
+    """Return a trade without what is changed on purpose, so that all the rest is compared."""
+
+    offers = {offer["id"]: dict(offer) for offer in found.get("offers", ())}
+    if len(offers) != len(found.get("offers", ())) or change["offers"].keys() - offers.keys():
+        raise ConversionError(f"{where}: other goods than in Classic")
+    for name, fields in change["offers"].items():
+        for field, value in fields.items():
+            if offers[name].get(field) != value["here"]:
+                raise ConversionError(f"{where}: {name} is not changed as {trade.TABLE.name} says")
+            if value["classic"] is None:
+                del offers[name][field]
+            else:
+                offers[name][field] = value["classic"]
+    if any("free_up_to_player_level" in offer for offer in offers.values()):
+        raise ConversionError(f"{where}: nothing is free for low levels in Classic")
+    return {**found, "offers": list(offers.values())} if offers else dict(found)
+
+
 def _trades(
     original: Source, source: Source, fields: _Fields, root: Path
 ) -> dict[int, Mapping[str, Any]]:
@@ -843,8 +862,9 @@ def _trades(
     result = {}
     keepers = set()
     for trader in fields.traders:
-        found_trade = found[trader.trade]
         where = f"{trader.trade} on {trader.place}"
+        change = known["changed_on_purpose"].get(trader.trade, {"offers": {}})
+        found_trade = _as_classic(found[trader.trade], change, where)
         name = values.get(trader.character, "name")
         speaker = speaker_id(values.get(trader.event, "race") or "", name)
         kinds = bases(speaker or "")

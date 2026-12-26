@@ -214,6 +214,24 @@
       }
     ]
   },
+  "changed_on_purpose": {
+    "feldain_goodwin": {
+      "why": "A new player should be able to pay for a first spell after about an hour of hunting",
+      "map": "/shattered_islands/world_1_69",
+      "offers": {
+        "spell_magic_bullet": {"price": {"classic": 6000, "here": 600}},
+        "spell_minor_healing": {"price": {"classic": 5000, "here": 500}},
+        "spell_cause_light_wounds": {"price": {"classic": 4000, "here": 400}}
+      }
+    },
+    "conuld_burch": {
+      "why": "New players should learn what the priest is for without paying",
+      "map": "/shattered_islands/world_2_68",
+      "offers": {
+        "remove_depletion": {"free_up_to_player_level": {"classic": null, "here": 5}}
+      }
+    }
+  },
   "waits": {
     "/python/generic/bank.py": "a bank",
     "/python/generic/postoffice_clerk.py": "a clerk of the post",

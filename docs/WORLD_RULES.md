@@ -102,6 +102,11 @@ spells, or the level of the wand, rod, scroll or potion. Growth by levels rounds
 | `works_in_safe_places` | It can be cast where harm is forbidden |
 | `is_unfinished` | It does nothing in Classic, and costs nothing: confuse, summon golem, town portal, poison fog and create bomb |
 
+**What a teacher asks.** `price` is what the spell is worth, also inside a book. A trader who
+teaches it has a price of its own in the offer, which can be lower for beginners. An offer
+can also be free for low levels, with `free_up_to_player_level`. The page about
+[trades](WORLD_TRADE.md#other-prices-than-in-classic) lists both.
+
 **Cones and bursts.** They spread out by one tile with each action, and a tile stays hit for
 some actions. At a distance of *d* tiles that makes (`tiles` − *d*) / 2 + 1 hits, rounded down,
 if somebody stands still. For a burst take `blast_tiles`. So firestorm hits 3, 3, 2, 2 and 1

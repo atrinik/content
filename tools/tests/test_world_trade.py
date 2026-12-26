@@ -87,7 +87,7 @@ class WorldTradeTests(SmallWorld):
         super().setUp()
         self.table = json.loads(trade.TABLE.read_text(encoding="utf-8"))
         spells = "".join(
-            f"Object {one['spell']}\nname {one['id']}\ntype 29\nend\n"
+            f"Object {one['spell']}\nname {one['id'].replace('_', ' ')}\ntype 29\nvalue 4000\nend\n"
             for one in self.table["services"]["temple"]
             if "spell" in one
         )
@@ -98,7 +98,7 @@ class WorldTradeTests(SmallWorld):
         self.add("arch/random.trs", TREASURE)
         generic = "maps/python/generic/merchant.py"
         self.add(generic, (ROOT / generic).read_text(encoding="utf-8"))
-        self.table.update(shops={}, names={})
+        self.table.update(shops={}, names={}, changed_on_purpose={})
         path = Path(self.root).parent / "trade.json"
 
         def known():
@@ -406,6 +406,83 @@ class WorldTradeTests(SmallWorld):
         self.merchant(attributes='inherit="Smith.Smith"')
         self.broken("defs/dialogue/isle.mel.jsonc", text, "bought identify")
         self.broken("defs/trade/old_mel.jsonc", price, "bought identify")
+
+    def change(self, place="/a", **offers):
+        self.table["changed_on_purpose"] = {"old_mel": {"why": "", "map": place, "offers": offers}}
+
+    def test_prices_that_differ_on_purpose(self):
+        spell = {"attributes": 'inherit="Merchant.SpellSeller"', "slaying": "cure poison"}
+        self.change(spell_cure_poison={"price": {"classic": 4000, "here": 400}})
+        self.merchant(**spell)
+        name = "spell_cure_poison"
+        self.assertEqual(self.trade()["offers"], [{"id": name, "spell": name, "price": 400}])
+        self.compare()
+
+        def classic(fields):
+            fields["offers"][0]["price"] = 4000
+
+        def free(fields):
+            fields["offers"][0]["free_up_to_player_level"] = 5
+
+        path = "defs/trade/old_mel.jsonc"
+        self.broken(path, classic, "not changed as")
+        self.broken(path, free, "nothing is free")
+
+    def test_a_service_can_be_free_for_low_levels(self):
+        free = {"free_up_to_player_level": {"classic": None, "here": 5}}
+        self.change(remove_depletion=free)
+        self.merchant(attributes='inherit="Temple.TempleElathiel"')
+        first, *others = self.trade()["offers"]
+        prices = {key: value for key, value in first.items() if key not in ("id", "service")}
+        self.assertEqual(
+            prices, {"price": 525, "price_per_player_level": 65, "free_up_to_player_level": 5}
+        )
+        self.assertNotIn("free_up_to_player_level", repr(others))
+        self.assertIn("free up to level 5", "\n".join(show.find(self.output, "old mel")))
+        self.compare()
+
+        def lost(fields):
+            del fields["offers"][0]["free_up_to_player_level"]
+
+        def dearer(fields):
+            fields["offers"][0]["price"] = 526
+
+        self.broken("defs/trade/old_mel.jsonc", lost, "not changed as")
+        self.broken("defs/trade/old_mel.jsonc", dearer, "bought remove_depletion")
+
+    def test_a_change_on_purpose_has_to_fit(self):
+        price = {"classic": 200 + 50 * 20, "here": 1}
+        for place, name, fields, reason in (
+            ("/a", "identify_none", {"price": price}, "not there to change"),
+            ("/a", "identify_all", {"stock": price}, "stock cannot change"),
+            ("/a", "identify_all", {"price": {**price, "classic": 5}}, "price is 1200 in Classic"),
+            ("/a", "identify_all", {"price": {**price, "here": -1}}, "price cannot be -1"),
+            (
+                "/a",
+                "identify_all",
+                {"free_up_to_player_level": {"classic": None, "here": 0}},
+                "cannot be 0",
+            ),
+        ):
+            with self.subTest(reason), self.assertRaisesRegex(ConversionError, reason):
+                self.change(place, **{name: fields})
+                self.merchant(attributes='inherit="Smith.Smith"')
+        self.table["changed_on_purpose"] = {"nobody": {"why": "", "map": "/a", "offers": {}}}
+        with self.assertRaisesRegex(ConversionError, "no trade nobody"):
+            self.merchant(attributes='inherit="Smith.Smith"')
+
+    def test_the_maps_of_all_changes_are_there(self):
+        real = json.loads((ROOT / "tools/world_conversion/trade.json").read_text(encoding="utf-8"))
+        for name, change in real["changed_on_purpose"].items():
+            with self.subTest(name):
+                self.assertTrue((ROOT / "maps" / change["map"][1:]).is_file())
+                self.assertTrue(change["why"])
+
+    def test_a_cheaper_item_that_gives_a_profit_is_reported(self):
+        self.change(bread={"price": {"classic": 6, "here": 1}})
+        self.merchant(thing("bread", identified=1), attributes='inherit="Tavern.Bartender"')
+        found = [f.reason for f in self.world.trade_findings if f.kind == trade.TOO_CHEAP]
+        self.assertEqual(found, ["bread: 1, not 1.2"])
 
     def test_worth(self):
         self.convert()

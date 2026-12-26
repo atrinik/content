@@ -38,6 +38,7 @@ An offer has one of `item`, `spell` and `service`:
 | `service` | What the character does, see below |
 | `price` | For one piece, in copper. 0 is free |
 | `price_per_player_level` | Comes on top for each level of the player |
+| `free_up_to_player_level` | Players of this level or lower pay no money: neither `price` nor `price_per_player_level`. Without it everybody pays |
 | `costs` | Items to give as well as the price. Nobody asks for any yet, see [Barter](#barter) |
 | `stock` | How many there are when the stock is new |
 | `stock_least`, `stock_most` | The same, picked at random |
@@ -86,6 +87,28 @@ unknown potion counts as worth 50, and an unknown gem, jewel, nugget or pearl as
 
 Nobody can buy something here and sell it at a profit elsewhere. If prices ever allow that,
 the report lists it as `costs less than another pays for it`.
+
+### Other prices than in Classic
+
+`changed_on_purpose` in `tools/world_conversion/trade.json` lists every offer that costs
+something else here than in Classic, with the reason. Classic's own maps and prices stay as
+they are.
+
+| Who | What | Classic | Here |
+|---|---|---|---|
+| Feldain Goodwin | Magic bullet | 6000 | 600 |
+| Feldain Goodwin | Minor healing | 5000 | 500 |
+| Feldain Goodwin | Cause light wounds | 4000 | 400 |
+| Conuld Burch | Removal of depletion | 525, and 65 for each level | Free up to level 5, then as in Classic |
+
+Only the offer changes. The `price` of the spell itself stays, because the value of a book
+with this spell contains it. A spell that somebody has learned cannot be sold, so its price
+opens no way to earn money.
+
+To change another offer, add it there with the value in Classic (`null` if Classic has no
+such field) and the one here. The conversion stops if Classic's value is another, if the
+offer is gone, or if any price differs without being in the list. If the offer is an item,
+also look for `costs less than another pays for it` in the report.
 
 ## New goods
 
@@ -152,7 +175,8 @@ does not hold and the reason for it, `random_offers` with their lists and levels
 
 ## What is left
 
-`trade` in `report.json` lists what a person should look at, and `trade_left_out` the few
+`trade` in `report.json` lists what a person should look at, `trade_changed_on_purpose` the
+offers with [other prices](#other-prices-than-in-classic), and `trade_left_out` the few
 things of Classic that have no place here, with the reason:
 
 | Kind | Meaning |
@@ -173,5 +197,6 @@ files, with code of its own: which goods lie in which room or event, their price
 treasure lists and services. It also makes sure that nothing else is gone from the maps.
 Then `play.py` buys what a character offers once in Classic's own scripts: with enough
 money, without any, and as somebody who cannot carry more. The price, every word and what a
-service does must be the same here. Goods from the floor of a shop have no script, so only
+service does must be the same here. For both checks, the prices that are changed on purpose
+count as they are in Classic. Goods from the floor of a shop have no script, so only
 `compare.py` looks at them.

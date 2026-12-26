@@ -91,6 +91,7 @@ def main() -> int:
             "tools.tests.test_world_conversion",
             "tools.tests.test_world_dialogue",
             "tools.tests.test_world_trade",
+            "tools.tests.test_world_triggers",
         ],
         cwd=ROOT,
         check=True,

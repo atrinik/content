@@ -1,6 +1,6 @@
 {
   "why": "Dyes are new, so there is nobody in Classic who makes them. The owner chose name, place and words",
-  "needs_map": "shattered_islands/world_1_69",
+  "maps": "shattered_islands/world_",
   "plane": "overworld",
   "kettle": {"layer": "item2", "kind": "misc", "name": "dye kettle", "plural_name": "dye kettles", "image": "kettle", "light": {"strength": 3, "color": "ff6030"}, "blocks_movement": true, "cannot_be_picked_up": true},
   "dyer": {"trade": "tamsin_reed", "dialogue": "strakewood_island.brynknot.tamsin_reed"},
@@ -48,7 +48,7 @@
         "talk": "usual",
         "id": "places",
         "steps": [
-          {"say": "Woad grows here at the pond and on the western shore, and madder on the meadow by the southern shore. Look for weld along the road north of the wall. Walnut husks lie under the trees in the west of town, and chalk at the foot of the rocks. For charcoal, go to the burnt trees in the northeast."}
+          {"say": "Woad grows here at the pond and on the southwestern shore, and madder on the meadow by the southern shore. Look for weld along the road north of the wall. Walnut husks lie under the trees in the west of town, and chalk at the foot of the rocks. For charcoal, go to the burnt trees in the northeast."}
         ]
       },
       {

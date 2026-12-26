@@ -257,7 +257,7 @@ class NewcomersTests(unittest.TestCase):
         looks = json.loads((ROOT / "figures/looks.json").read_text(encoding="utf-8"))
         self.dyes = Dyes(looks, dyes.read_figures(ROOT))
         self.known = newcomers.by_hand()
-        self.maps = [self.known["needs_map"]]
+        self.maps = ["shattered_islands/world_0_0"]
         ground = {"palette": {"!": "grass"}, "rows": ["!" * 32] * 32}
         places = [thing["at"] for thing in self.known["things"]]
         places += [at for found in self.known["plants"].values() for at in found]
@@ -266,6 +266,8 @@ class NewcomersTests(unittest.TestCase):
             "defs/proto/sea.jsonc": {"fields": {"terrain": ["water"]}},
             "defs/proto/tree.jsonc": {"fields": {"blocks_movement": True}},
             "defs/proto/oak.jsonc": {"fields": {"base": "tree"}},
+            "defs/proto/door.jsonc": {"fields": {"kind": "door"}},
+            "defs/proto/spawn_point.jsonc": {"fields": {"kind": "spawn_point"}},
         }
         for x, y in places:
             path = f"planes/overworld/layers/0/{x // 32}_{y // 32}.jsonc"
@@ -306,7 +308,12 @@ class NewcomersTests(unittest.TestCase):
         x, y = self.known["plants"]["madder_flower"][0]
         chunk = self.documents[f"planes/overworld/layers/0/{x // 32}_{y // 32}.jsonc"]
         at = [x % 32, y % 32]
-        for name, thing in (("oak is in the way", {"proto": "oak"}), ("grass leads away", {"proto": "grass", "portal": {}})):
+        for name, thing in (
+            ("oak is in the way", {"proto": "oak"}),
+            ("door is in the way", {"proto": "door"}),
+            ("spawn_point is in the way", {"proto": "spawn_point"}),
+            ("grass leads away", {"proto": "grass", "portal": {}}),
+        ):
             chunk["objects"] = [{"at": at, **thing}]
             with self.subTest(name), self.assertRaisesRegex(ConversionError, f"{x},{y}: {name}"):
                 self.add()
@@ -316,6 +323,34 @@ class NewcomersTests(unittest.TestCase):
             self.add()
         chunk["terrain"] = {}
         with self.assertRaisesRegex(ConversionError, "there is no ground"):
+            self.add()
+
+    def test_the_ground_is_looked_up_at_the_right_tile(self):
+        x, y = next(at for at in self.known["plants"]["madder_flower"] if at[0] % 32 != at[1] % 32)
+        chunk = self.documents[f"planes/overworld/layers/0/{x // 32}_{y // 32}.jsonc"]
+        rows = [["!"] * 32 for _ in range(32)]
+        rows[y % 32][x % 32] = "#"
+        chunk["terrain"] = {"floor": {"palette": {"!": "grass", "#": "sea"}, "rows": ["".join(row) for row in rows]}}
+        with self.assertRaisesRegex(ConversionError, f"{x},{y}: nobody can walk on sea"):
+            self.add()
+
+    def test_nothing_lies_under_a_roof(self):
+        x, y = self.known["plants"]["madder_flower"][0]
+        above = f"planes/overworld/layers/1/{x // 32}_{y // 32}.jsonc"
+        roof = {"at": [x % 32, y % 32], "proto": "tree"}
+        self.documents[above] = {"terrain": {}, "objects": [{**roof, "at": [x % 32, (y + 1) % 32]}]}
+        self.add()  # One beside it does no harm.
+        for upper in (
+            {"terrain": {}, "objects": [roof]},
+            {"terrain": {"floor": {"palette": {"!": "grass"}, "rows": ["!" * 32] * 32}}, "objects": []},
+        ):
+            self.documents[above] = upper
+            with self.assertRaisesRegex(ConversionError, "is under a roof or a floor"):
+                self.add()
+
+    def test_the_dyer_has_no_special_pot(self):
+        offers = [{"id": "x", "item": dyes.pot_of(self.dyes.special[0]), "price": 1}]
+        with mock.patch.object(newcomers, "dyer_offers", return_value=offers), self.assertRaisesRegex(ConversionError, "nobody may sell"):
             self.add()
 
     def test_mistakes_in_the_table_are_refused(self):
@@ -333,8 +368,10 @@ class NewcomersTests(unittest.TestCase):
         with self.assertRaisesRegex(ConversionError, "Classic has defs/trade/tamsin_reed.jsonc as well"):
             self.add()
 
-    def test_a_world_without_brynknot_gets_nothing(self):
+    def test_only_a_small_world_gets_nothing(self):
         self.assertEqual(newcomers.add(self.documents, self.dyes, ["a"]), ({}, {}))
+        with self.assertRaisesRegex(ConversionError, "nothing is at"):
+            newcomers.add({}, self.dyes, self.maps)
 
 
 if __name__ == "__main__":

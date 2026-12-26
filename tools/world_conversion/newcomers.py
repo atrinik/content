@@ -21,6 +21,8 @@ from .world import CHUNK
 
 TABLE = Path(__file__).with_name("newcomers.json")
 KETTLE = "dye_kettle"
+# Somebody stands there, or it opens and closes.
+OCCUPIED = ("spawn_point", "door", "gate")
 
 Documents = Mapping[str, Any]
 
@@ -53,7 +55,7 @@ def add(documents: Documents, dyes: Dyes, maps: Collection[str]) -> Added:
     """Return the documents of the world that change, and what is in them."""
 
     known = by_hand()
-    if known["needs_map"] not in maps:
+    if not any(name.startswith(known["maps"]) for name in maps):
         return Added({}, {})  # A small world of the tests.
     if known["plants"].keys() != dyes.table["ingredients"].keys():
         raise ConversionError(f"{TABLE.name}: other plants than in dyes.json")
@@ -77,11 +79,16 @@ def add(documents: Documents, dyes: Dyes, maps: Collection[str]) -> Added:
     ]
     for thing in (*known["things"], *plants):
         x, y = thing["at"]
-        path = f"planes/{known['plane']}/layers/0/{x // CHUNK}_{y // CHUNK}.jsonc"
+        path, above = (
+            f"planes/{known['plane']}/layers/{layer}/{x // CHUNK}_{y // CHUNK}.jsonc"
+            for layer in (0, 1)
+        )
         if path not in documents:
             raise ConversionError(f"{TABLE.name}: nothing is at {x},{y}")
         tile = [x % CHUNK, y % CHUNK]
         problem = _problem(documents, documents[path], tile)
+        if above in documents and _has_something(documents[above], tile):
+            problem = "it is under a roof or a floor"
         if (x, y) in taken:
             problem = "it is taken twice"
         if problem:
@@ -101,23 +108,32 @@ def add(documents: Documents, dyes: Dyes, maps: Collection[str]) -> Added:
 
 
 def _problem(documents: Documents, chunk: Mapping[str, Any], tile: list[int]) -> str:
-    """Say why nothing can lie on a tile: players have to get there, and see it."""
+    """Say why nothing can lie on a tile. Whether there is a way to it is not checked."""
 
-    x, y = tile
-    floor = chunk["terrain"].get("floor")
-    width = floor.get("cell_width", 1) if floor else 1
-    ground = floor and floor["palette"].get(floor["rows"][y][x * width : (x + 1) * width])
+    ground = _floor(chunk, tile)
     if not ground:
         return "there is no ground"
     if "ground" not in _fields(documents, {"proto": ground}).get("terrain", ()):
         return f"nobody can walk on {ground}"
     for thing in chunk["objects"]:
         if thing["at"] == tile:
-            if _fields(documents, thing).get("blocks_movement"):
+            fields = _fields(documents, thing)
+            if fields.get("blocks_movement") or fields.get("kind") in OCCUPIED:
                 return f"{thing['proto']} is in the way"
             if "portal" in thing:
                 return f"{thing['proto']} leads away"
     return ""
+
+
+def _floor(chunk: Mapping[str, Any], tile: list[int]) -> Any:
+    x, y = tile
+    floor = chunk["terrain"].get("floor")
+    width = floor.get("cell_width", 1) if floor else 1
+    return floor and floor["palette"].get(floor["rows"][y][x * width : (x + 1) * width])
+
+
+def _has_something(chunk: Mapping[str, Any], tile: list[int]) -> bool:
+    return bool(_floor(chunk, tile)) or any(thing["at"] == tile for thing in chunk["objects"])
 
 
 def _fields(documents: Documents, thing: Mapping[str, Any]) -> Mapping[str, Any]:

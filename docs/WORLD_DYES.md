@@ -71,7 +71,7 @@ are back an hour after somebody took them:
 |---|---|
 | `madder_flower` | On the meadow by the southern shore |
 | `weld_flower` | Along the road north of the wall |
-| `woad_flower` | At the pond, and on the western shore |
+| `woad_flower` | At the pond, and on the southwestern shore |
 | `walnut_husk` | Under the trees in the west of the town |
 | `charcoal_lump` | Around the burnt trees in the northeast |
 | `chalk_piece` | At the foot of the rocks around the town |
@@ -79,7 +79,9 @@ are back an hour after somebody took them:
 Classic has none of this. It is in `tools/world_conversion/newcomers.json`, in the form of the
 converted world, and is added after the comparison with Classic. **Her words name these places,**
 so whoever moves plants has to change them, too. The conversion stops if one of the places is
-taken twice, has no ground to walk on, or has something in the way.
+taken twice, has no ground to walk on, has something in the way, or is under a roof or an upper
+floor. It does not check that there is a way to it. The report counts the plants on their own;
+its other numbers are only about what comes from Classic.
 
 ## What the conversion checks
 

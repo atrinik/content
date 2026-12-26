@@ -894,8 +894,7 @@ def _trades(
                 goods[key] = thing._replace(fields=plain), _worth(values, thing), stock
         offers = {offer["id"]: offer for offer in found_trade.get("offers", ())}
         others = {key: offer for key, offer in offers.items() if "item" not in offer}
-        is_unique = len(offers) == len(found_trade.get("offers", ()))
-        if not is_unique or offers.keys() - others.keys() != set(goods):
+        if offers.keys() - others.keys() != set(goods):
             raise ConversionError(f"{where}: other goods than in Classic")
         for key, (thing, price, stock) in goods.items():
             offer = offers[key]

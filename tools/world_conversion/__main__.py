@@ -25,6 +25,7 @@ from .world import Builder, World, write
 REPORT = "report.json"
 REPORT_FORMATS = (  # The current one first.
     "atrinik.world-conversion/8",
+    "atrinik.world-conversion/7",
     "atrinik.world-conversion/6",
     "atrinik.world-conversion/5",
     "atrinik.world-conversion/4",

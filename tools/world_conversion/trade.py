@@ -374,8 +374,11 @@ class Trades:
         self.findings = shops.findings
         self.traders = {trader.id: trader for trader in found}
         for name, change in self.known.changed.items():
+            trader, path = self.traders.get(name), change["map"]
+            if trader and trader.place.rpartition(" ")[0] != path:
+                raise ConversionError(f"{TABLE.name}: {name} is on {trader.place}, not {path}")
             # The small worlds of the tests do not have every map.
-            if name not in self.traders and change["map"][1:] in shops.source.maps:
+            if not trader and path[1:] in shops.source.maps:
                 raise ConversionError(f"{TABLE.name}: no trade {name} to change")
         self.definitions = {name: self._trade(item) for name, item in self.traders.items()}
         self._resale()

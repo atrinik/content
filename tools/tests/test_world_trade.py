@@ -10,6 +10,7 @@ from tools.tests.test_world_dialogue import (
     interfaces,
 )
 from tools.world_conversion import ConversionError, show, trade
+from tools.world_conversion.__main__ import REPORT_FORMATS
 
 
 ARCHETYPES = """Object shop_floor
@@ -467,6 +468,9 @@ class WorldTradeTests(SmallWorld):
             with self.subTest(reason), self.assertRaisesRegex(ConversionError, reason):
                 self.change(place, **{name: fields})
                 self.merchant(attributes='inherit="Smith.Smith"')
+        with self.assertRaisesRegex(ConversionError, "old_mel is on /a 0,0, not /b"):
+            self.change("/b")
+            self.merchant(attributes='inherit="Smith.Smith"')
         self.table["changed_on_purpose"] = {"nobody": {"why": "", "map": "/a", "offers": {}}}
         with self.assertRaisesRegex(ConversionError, "no trade nobody"):
             self.merchant(attributes='inherit="Smith.Smith"')
@@ -477,6 +481,10 @@ class WorldTradeTests(SmallWorld):
             with self.subTest(name):
                 self.assertTrue((ROOT / "maps" / change["map"][1:]).is_file())
                 self.assertTrue(change["why"])
+
+    def test_an_earlier_conversion_can_be_replaced(self):
+        numbers = [int(name.rpartition("/")[2]) for name in REPORT_FORMATS]
+        self.assertEqual(numbers, list(range(len(numbers), 0, -1)))
 
     def test_a_cheaper_item_that_gives_a_profit_is_reported(self):
         self.change(bread={"price": {"classic": 6, "here": 1}})

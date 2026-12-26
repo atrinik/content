@@ -202,7 +202,7 @@ class ValidateFiguresTest(unittest.TestCase):
         for path in self.folder.iterdir():
             if ".sit" not in path.name:
                 (woman / path.name.replace("man.f", "woman.f").replace("man.half.f", "woman.half.f")).write_bytes(path.read_bytes())
-        self.assertEqual(self.codes(), ["bodies-with-other-actions"])
+        self.assertEqual(self.codes(), ["bodies-with-other-sets-of-actions"])
 
     def test_a_bad_figure_file_is_a_finding_and_no_crash(self):
         self.report()
@@ -210,6 +210,10 @@ class ValidateFiguresTest(unittest.TestCase):
             (self.folder / "man.figure.json").write_text(text, encoding="utf-8")
             codes = {item["code"] for item in validate(self.root)["diagnostics"]}
             self.assertEqual(codes, {"bad-figure-file"}, text)
+        for millis in (["a", "b"], [None, 1], "ab", [[1], [2]], {"a": 1, "b": 2}, 2):
+            self.whole["actions"]["stand"]["millis"] = millis
+            self.assertEqual(self.codes(), ["bad-figure-file"], millis)
+        self.whole["actions"]["stand"]["millis"] = [100, 100]
         self.whole["format"] = "tilewright.figure/2"
         self.assertEqual(self.codes(), ["unknown-format"])
 
@@ -226,9 +230,10 @@ class ValidateFiguresTest(unittest.TestCase):
         codes = sorted({item["code"] for item in validate(self.root)["diagnostics"]})
         self.assertEqual(codes, ["bad-figure-file"])
         self.report()
-        (self.folder / "man.json").write_text("{}", encoding="utf-8")
-        self.assertEqual(self.codes(), ["file-of-no-figure"])
-        (self.folder / "man.json").unlink()
+        for name in ("man.json", "woman.sit.figure.json", "a.figure.json"):
+            (self.folder / name).write_text("{}", encoding="utf-8")
+            self.assertEqual(self.codes(), ["file-of-no-figure"], name)
+            (self.folder / name).unlink()
         (self.root / "figures" / "COPYING").unlink()
         self.assertEqual(self.codes(), ["missing-file"])
 

@@ -151,7 +151,11 @@ def _hold_still(whole: dict[str, Any], half: Mapping[str, Any]) -> None:
 def _sets(folder: Path) -> list[str]:
     """Return the sets of actions that a body has: "" is the first one, ".sit" that for sitting."""
 
-    names = (path.name[len(folder.name):].removesuffix(".figure.json") for path in folder.glob("*.figure.json"))
+    names = (
+        path.name[len(folder.name):].removesuffix(".figure.json")
+        for path in folder.glob("*.figure.json")
+        if path.name.startswith(folder.name + ".")
+    )
     return sorted({"", *(name.removesuffix(".half") for name in names)})
 
 
@@ -166,6 +170,9 @@ def _check_figure(folder: Path, path: Path, pixels: int) -> tuple[list[dict[str,
             return [{"code": "unknown-format"}], files, None
         if figure["pixels"] != pixels:
             found.append({"code": "wrong-pixels", "pixels": figure["pixels"], "expected": pixels})
+        for name, action in figure["actions"].items():
+            if not all(type(millis) is int for millis in action["millis"]):
+                raise ValueError(f"millis of {name}")
         for sheet in figure["sheets"]:
             for use in ("color", "guide"):
                 name = sheet[use]
@@ -190,11 +197,11 @@ def validate(root: Path) -> dict[str, Any]:
     if not bodies:
         diagnostics.append({"code": "no-figures"})
     sets = {body: _sets(folder / body) for body in bodies}
+    if any(found != sets[bodies[0]] for found in sets.values()):
+        diagnostics.append({"code": "bodies-with-other-sets-of-actions", "sets": sets})
     pictures = 0
     unread = set()
     for body in bodies:
-        if sets[body] != sets[bodies[0]]:
-            diagnostics.append({"code": "bodies-with-other-actions", "file": body})
         first = None
         for actions in sets[body]:
             both = []

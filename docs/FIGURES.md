@@ -52,7 +52,8 @@ the other.
 `<body>.sit.figure.json` and `<body>.sit.half.figure.json` have the actions of sitting. They are
 files of their own so that nobody loads them where nobody sits. Each is complete in itself, with
 all pieces of the other files at the same places and with the same areas for dyes. So the same
-list of what somebody wears fits both. What somebody held lies beside them on the ground.
+list of what somebody wears fits both. What somebody holds goes down with them and then lies
+beside them on the ground.
 
 | Pose | What it looks like | Man | Woman |
 | --- | --- | --- | --- |
@@ -70,6 +71,22 @@ list of what somebody wears fits both. What somebody held lies beside them on th
 | `turn_<from>_<to>` | changing the pose, once | `turn_1_3`, `turn_3_2` | `turn_2_4`, `turn_2_5`, `turn_4_6` |
 | `rest_<pose>` | sitting there and breathing, a loop | 1, 2, 3 | 2, 4, 5, 6 |
 | `sit`, `rest` | the same as those of the basic pose: 1 for the man, 2 for the woman | yes | yes |
+
+Some poses need two or three actions, one after the other. These frames, counted from 0, are
+the way down:
+
+| Body, pose | Sitting down |
+| --- | --- |
+| man 1 | `sit_1` 0-7 |
+| man 2 | `sit_2` 0-7 |
+| man 3 | `sit_1` 0-4, `sit_1_3` 0-2 |
+| woman 2 | `sit_2` 0-7 |
+| woman 4 | `sit_2` 0-6, `turn_2_4` 1-3 |
+| woman 5 | `sit_2` 0-6, `turn_2_5` 1-3 |
+| woman 6 | `sit_2` 0-6, `turn_2_4` 1-2, `turn_4_6` 0-3 |
+
+The server says how long sitting down takes. So spread all frames of the way evenly over that
+time, instead of using their own lengths.
 
 For the way back, and for standing up, show the frames in the opposite order. **The client
 chooses the pose** and when to change it. The server only says that somebody sits, and the pose
@@ -93,8 +110,8 @@ the bow has a place of its own.
 Each entry is `[x, y, front]`, in pixels of the box of that file; the half size has numbers of its
 own. `front` is 0 where the body in plain clothes, with its hair, lies clearly before the point,
 and otherwise 1. The hand that closes around the handle does not count, and neither do armour, robe,
-cloak and shield. So a point with 1 can still be covered by them. When sitting, the points are
-those of the weapon on the ground.
+cloak and shield. So a point with 1 can still be covered by them. When somebody sits
+down, the points go to the ground with the weapon.
 
 ## What items look like
 

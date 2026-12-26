@@ -118,8 +118,18 @@ class ProfitTests(unittest.TestCase):
         with self.assertRaisesRegex(ConversionError, "more and more"):
             self.check((offer("a", 9), 0), (offer("b", 0, gives=2, a=1), 0), (offer("a", 0, b=1), 0))
         self.check((offer("a", 9), 9), (offer("b", 0, a=1), 9), (offer("a", 0, b=1), 9))
-        # Nobody can ever have the first of these.
+
+    def test_offers_that_only_need_a_first_one(self):
+        # It could come from a chest. One for one is fine, and two for one is not.
         self.check((offer("a", 0, b=1), 9), (offer("b", 0, a=1), 9))
+        for rows in (
+            [(offer("a", 0, gives=2, a=1), 9)],
+            [(offer("a", 0, b=1), 9), (offer("b", 0, gives=2, a=1), 9)],
+            # Nobody buys the first, but what is made of it.
+            [(offer("a", 0, gives=2, a=1), 0), (offer("b", 1, a=1), 9)],
+        ):
+            with self.subTest(rows), self.assertRaisesRegex(ConversionError, "more and more|b comes to 1 "):
+                self.check(*rows)
 
 
 class SpecialPotTests(unittest.TestCase):

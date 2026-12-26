@@ -298,6 +298,11 @@ class WorldTradeTests(SmallWorld):
         self.merchant(thing("bread"), attributes='inherit="Merchant.Buyer"')
         self.assertEqual(self.trade(), {"buys_items": [{"item": "bread", "price": 6}]})
 
+    def test_goods_of_a_shop_are_worth_their_own_value(self):
+        # Others pay a fifth of 1 for it, not of the 6 that bread is usually worth.
+        self.shop(thing("bread", 3, 0, unpaid=1, no_pick=1, identified=1, value=1))
+        self.assertIn(("bread", 1), [(o["id"], o["price"]) for o in self.trade()["offers"]])
+
     def test_what_a_script_does_not_look_at_is_refused(self):
         torch, smith = thing("torch", nrof=2), 'inherit="Smith.Smith"'
         for goods, fields, reason in (

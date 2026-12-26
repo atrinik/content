@@ -63,7 +63,8 @@ into the real world before the server that knows it is released.
   pays, over as many steps as making it takes. See [Prices](WORLD_TRADE.md#prices). The offers
   of a dyer count although nobody in the world has them yet.
 - **No trader has a special pot**, neither as an offer nor through a treasure list, one inside
-  another, or something in a bag. Special pots belong in lists of their own.
+  another, or something in a bag. Special pots belong in lists of their own. The check does
+  not know what a talk hands over, what an item turns into, or what an artifact carries.
 
 ## What must not change any more
 
@@ -78,6 +79,9 @@ An item that a player has dyed holds only the number of a colour and the name of
 
 What a number takes may change: an item that is dyed there stays so.
 
+The file has the numbers, not what the areas are. If another piece, or another order of the
+areas in a figure file, has the same numbers, the check cannot tell. Look at dyed items then.
+
 After a new dye, look or item, run:
 
 ```sh
@@ -85,7 +89,7 @@ python3 tools/validate_dyes.py --add
 ```
 
 It adds what is missing and never changes or removes an old line. **Do not edit the file by
-hand** to get past the check: items of players would change without anybody noticing.
+hand, or delete it,** to get past the check: items of players would change without anybody noticing.
 
 ## A world to try it in
 

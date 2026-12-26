@@ -589,10 +589,13 @@ class Trades:
 
         rows = []
         for name, trade in self.definitions.items():
+            trader = self.traders[name]
             goods = {
-                thing.name.lower(): without(thing, ("value",))
-                for thing in self.traders[name].event.children
+                thing.name.lower(): without(thing, ("value",)) for thing in trader.event.children
             }
+            for shop in trader.shops:
+                # There an item can have a value of its own.
+                goods.update((g.name.lower(), g) for _, g in self.shops.stock[shop].goods)
             for one in trade.get("offers", ()):
                 if "item" in one:
                     thing = goods.get(one["id"], Thing(one["item"], (), None, ()))
@@ -613,7 +616,9 @@ def refuse_profit(
 
     Each row is a trader, an offer and what the best buyer pays for one piece. An item
     that has to be given for it is free if one can find it, and otherwise comes to as
-    much as the cheapest offer of it, over as many steps as it takes.
+    much as the cheapest offer of it, over as many steps as it takes. If all offers of an
+    item need it already, somebody may still get one from a chest: then it comes to what
+    one would get for it, and making more of it must not be cheaper than that.
     """
 
     least: dict[str, Fraction] = {}
@@ -630,18 +635,23 @@ def refuse_profit(
                 total += least[item] * cost["count"]
         return total / offer.get("gives", 1)
 
-    # An amount that still falls after so many rounds needs itself.
-    for _ in range(len(offered) + 1):
-        lower = []
-        for trader, offer, _ in rows:
-            amount = comes_to(offer)
-            if amount is not None and amount < least.get(offer["item"], amount + 1):
-                least[offer["item"]] = amount
-                lower.append(f"{offer['id']} of {trader}")
-        if not lower:
-            break
-    else:
+    def search() -> None:
+        # An amount that still falls after so many rounds needs itself.
+        for _ in range(len(offered) + 1):
+            lower = []
+            for trader, offer, _ in rows:
+                amount = comes_to(offer)
+                if amount is not None and amount < least.get(offer["item"], amount + 1):
+                    least[offer["item"]] = amount
+                    lower.append(f"{offer['id']} of {trader}")
+            if not lower:
+                return
         raise ConversionError(f"offers that make more and more out of each other: {lower}")
+
+    search()
+    for item in offered - least.keys():
+        least[item] = max(pays for _, offer, pays in rows if offer["item"] == item)
+    search()
     for trader, offer, pays in rows:
         amount = comes_to(offer)
         if amount is not None and amount < pays:

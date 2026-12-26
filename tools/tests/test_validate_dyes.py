@@ -64,7 +64,8 @@ class ValidateDyesTests(unittest.TestCase):
         self.add("maps/all", "")
         self.add("figures/man/man.figure.json", json.dumps(FIGURE))
         self.write_looks()
-        self.run_with("--add")
+        self.add(str(KEPT), '{"version": 1, "dyes": {}, "pictures": {}, "items": {}}')
+        self.assertEqual(self.run_with("--add"), 0)
 
     def add(self, path: str, text: str) -> None:
         target = self.root / path
@@ -153,8 +154,12 @@ class ValidateDyesTests(unittest.TestCase):
         for text in ("{}", "no", '{"version": 2, "dyes": {}, "pictures": {}, "items": {}}'):
             self.add(str(KEPT), text)
             self.assertEqual(self.codes(), ["bad-file"])
+            self.assertEqual(self.run_with("--add"), 1)
         (self.root / KEPT).unlink()
         self.assertEqual(self.codes(), ["bad-file"])
+        # Making it anew would forget all that was released.
+        self.assertEqual(self.run_with("--add"), 1)
+        self.assertFalse((self.root / KEPT).exists())
 
     def test_an_exception_for_a_picture_that_is_gone(self) -> None:
         with mock.patch.dict(dyes.by_hand(), {"takes": {"gone": {"1": "metal"}}}):

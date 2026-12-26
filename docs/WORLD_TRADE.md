@@ -94,6 +94,8 @@ pays for one piece:
 
 - An item in `costs` is free if it lies somewhere in the world, or if no offer gives it, like
   what creatures leave. Otherwise it comes to as much as its cheapest offer, by the same rule.
+- If every offer of an item needs one already, the first may come from a chest. It comes to
+  what somebody pays for it, and making more out of it must not come to less.
 - Conditions count as met, and beginners' prices as what everybody pays.
 - Offers that make more and more out of each other stop the conversion too.
 - Only what is paid with can be free. Finding a lamp and selling it is no loop.

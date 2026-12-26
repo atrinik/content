@@ -125,11 +125,8 @@ def add(root: Path) -> int:
 
     looks = load_json(root / LOOKS)
     now = lines_now(root, looks)
-    kept = (
-        _read_kept(root)
-        if (root / KEPT).exists()
-        else {"version": VERSION, "dyes": {}, "pictures": {}, "items": {}}
-    )
+    # Without the file nobody knows what was released, so it is never made anew.
+    kept = _read_kept(root)
     wrong = [one for one in compare(kept, now, looks) if one["code"] != "not-kept"]
     if wrong:
         raise ValueError(f"nothing was added, because old lines do not fit: {wrong}")

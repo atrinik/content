@@ -57,6 +57,10 @@ def schema() -> dict[str, Any]:
                 "kind": text,
                 "free_colours": {"type": "boolean"},
                 "coloured_by": {"type": "integer"},
+                "layers": {
+                    "type": "list",
+                    "items": {"type": "object", "fields": {"ending": text, "coloured_by": number}},
+                },
                 "values": rows(
                     {
                         **named,

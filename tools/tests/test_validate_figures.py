@@ -116,6 +116,23 @@ class ValidateFiguresTest(unittest.TestCase):
             frames.clear()
         self.assertEqual(self.codes(), ["nothing-to-see"])
 
+    def test_a_soft_layer_shows_from_one_side_at_least(self):
+        choices = self.root / "figures" / "choices.json"
+        choices.write_text(json.dumps({"options": [{"layers": [{"ending": "_tips"}]}, {}]}), encoding="utf-8")
+        for name in ("hat_tips", "hat_tips_low", "hat_tip"):
+            for figure in (self.whole, self.half):
+                figure["shapes"] = {"hat": figure["shapes"]["hat"], name: copy.deepcopy(FIGURE["shapes"]["hat"])}
+            frames = self.half["shapes"][name]["art"]["person"]["frames"]
+            frames["stand"][1:] = [None] * 7
+            soft = name != "hat_tip"
+            self.assertEqual(self.codes(), [] if soft else ["half-size-differs", "nothing-to-see"], name)
+            frames["stand"][0] = [None, None]
+            self.assertEqual(self.codes(), ["nothing-to-see"] if soft else ["half-size-differs", "nothing-to-see"], name)
+            self.half["shapes"][name]["areas"] = []
+            self.assertIn("half-size-differs", self.codes())
+        choices.write_text("[]", encoding="utf-8")
+        self.assertIn("nothing-to-see", self.codes())
+
     def points(self, entry, frames: int = 2, facings: int = 8, action: str = "stand") -> None:
         for figure in (self.whole, self.half):
             tip = {action: [[entry] * frames, *[None] * (facings - 1)]}

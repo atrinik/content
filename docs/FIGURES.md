@@ -1,9 +1,9 @@
 # Pictures of people
 
-`figures/` has the finished pictures of a man and a woman, with ten hair styles, plain clothes,
-armour and weapons. `looks.json` says which pieces show an item, and `outfits.json` which
-skin, hair and clothes a player has. The web client draws them. `choices.json` says what players
-can choose instead, and `bodies.json` how each body sits.
+`figures/` has the finished pictures of a man and a woman, with ten hair styles, their streaks,
+tips and shadows, plain clothes, armour and weapons. `looks.json` says which pieces show an item,
+and `outfits.json` which skin, hair and clothes a player has. The web client draws them.
+`choices.json` says what players can choose instead, and `bodies.json` how each body sits.
 
 ## Files
 
@@ -31,7 +31,8 @@ has `gloves`.
 
 Some pieces are stand-ins that the `instead` of another piece names. Most show the same
 pictures at another depth: `cloak_over` is a cloak that lies over a robe. `hair_low` has
-pictures of its own, hair that fits under a helmet, and so has the one of each hair style. The
+pictures of its own, hair that fits under a helmet, and so has the one of each hair style and of
+what lies over it. The
 renderer chooses stand-ins by itself, so a list of what somebody wears never names them.
 
 ## Walking and running
@@ -189,7 +190,8 @@ In both files, a change of what a field means raises `version`.
 ## What players can choose
 
 `figures/choices.json` says which body, skin colour, hair colour and hair style a character can
-have. [Decision 0011](https://github.com/atrinik/server/blob/main/decisions/0011-look-choices.md)
+have, and which streaks, tips and shadows in the hair.
+[Decision 0011](https://github.com/atrinik/server/blob/main/decisions/0011-look-choices.md)
 of the server says why it is made this way. The server offers what the list says since version
 1.63.0. Its form is `schemas/look-choices-v1/choices.schema.json`.
 
@@ -211,11 +213,12 @@ The kinds of options:
 | --- | --- | --- |
 | `body` | nothing more | `coloured_by`: the option with the colour of the body |
 | `colour` | `colour` | `free_colours`: whether any other colour can be taken as well. Only then it may have no values |
-| `shape` | `shape`: the name of the piece in the figure files | `coloured_by`: the option with its colour |
+| `shape` | `shape`: the name of the piece in the figure files | `coloured_by`: the option with its colour. It can have `layers`: see [below](#streaks-tips-and-shadows) |
 
 More kinds may come. A reader skips an option of a kind that it does not know.
 
-- **0 is none, and chosen**: a bald head. It is no value of the list, but an offer can have it.
+- **0 is none, and chosen**: a bald head, or no streaks. It is no value of the list, but an
+  offer can have it.
 - **A number belongs to its option.** 2 is `porcelain` as a skin and `black` as a hair colour. A
   name is also there only once in its option, but `brown` and `honey` are skins and hair colours.
 - **The names are also for the screen**: `ice_blue` is "Ice blue".
@@ -225,12 +228,38 @@ More kinds may come. A reader skips an option of a kind that it does not know.
   only that hers lies a little better over a cloak. Whoever has chosen nothing still wears `hair`.
 - **Dwarves and thelra** have their numbers and are offered nothing until they have bodies.
 
+### Streaks, tips and shadows
+
+They are pictures of their own that lie over the hair, each with one colour area. They are soft: how
+much of the colour is there differs from pixel to pixel. The `layers` of the option `hair_style` say
+which there are:
+
+| Field | What it says |
+| --- | --- |
+| `ending` | What follows the shape of the style in the name of the layer: `hair_braid` has `hair_braid_streaks` |
+| `coloured_by` | The option with its colour. If that has no value or 0, the layer is not drawn |
+
+- **The order of `layers` is that of drawing**, right after the hair. In another order the hair
+  covers them.
+- **Never name a layer that the figure file does not have for this body.** The renderer looks up a name
+  that it does not know again without its last word. So it would take `hair_shaved_tips` for
+  `hair_shaved` and give all of the hair the colour of the tips.
+- **A style can lack a layer**: `hair_shaved` has no tips. The figure files say so, and no list repeats
+  it. They also say what shows under a hat: a layer without `instead` vanishes there.
+- **Take the colour as it is in the list.** The pictures of the shadows are darker by themselves.
+- **They belong to a style that was chosen.** `hair`, which a body has of its own, has none, and neither
+  has a bald head. So whoever has not chosen a style has no streaks either, whatever they have
+  chosen for them. That stays with the character and shows again with the next style. Offer the
+  colours only while there is a style that has the layer.
+- **They have the same colours as the hair**, with the same numbers. Each has its own copy of them, since
+  the server and older clients look for the values in the option itself. The check keeps them equal.
+
 ### Numbers are for ever
 
 `figures/choices_kept.json` has every people, option and value that was once released: peoples
-with their race, options with their kind and what they colour, values as `option.value`, with
-their shape. A number that is gone or means something else would change characters, so
-the check stops. After adding something, run
+with their race, options with their kind and what they colour, layers as `option.colour` with
+their ending, and values as `option.value` with their shape. A number that is gone or means something else would change
+characters, so the check stops. After adding something, run
 
 ```sh
 python3 tools/validate_choices.py --add
@@ -254,13 +283,15 @@ release uses another version of tar or gzip.
 - a picture that is missing or has another size than its figure file says
 - a frame that is not inside its picture or not inside the box of the figure
 - an action without all eight directions, or with too many or too few frames
-- a piece that cannot be seen in one of the actions, or from one of the sides
+- a piece that cannot be seen in one of the actions, or from one of the sides. What only colours
+  something else, as the `layers` of `choices.json` do, has to be seen from one side at least in each
+  action
 - a point without all eight directions, with too many or too few frames, or with other
   numbers than a place and a `front` of 0 or 1
 - `pixels` that is not 2 in the whole size and 1 in the half size
 - a whole and a half figure file that differ in more than their pictures, sizes, the
   places of their frames and points, and loops that stand still in the half size; `front` is
-  the same in both
+  the same in both. Where such a layer shows may differ, too
 - a figure file for sitting with other pieces than the one for standing, or that only one of
   the bodies has
 - a file that no figure file names
@@ -297,7 +328,10 @@ A test keeps the lists for the players as they are.
 - a style that is offered although one of the bodies lacks its picture, the one for under a
   helmet included, that names another one for it, or that has more than one colour area
 - a colour that is offered although nothing shows it
-- a bald head that is offered without any hair style
+- a bald head that is offered without any hair style, or streaks, tips or shadows without none
+- a layer that no offered style has, that only one of the bodies has, or that does not lie at the
+  place of its style
+- streaks, tips or shadows with other colours than the hair
 - a skin or hair colour of `outfits.json` that is missing, has another tone or is not offered
 - a look of a new character without a people, or with the body of the other gender, and an
   animation that does not exist

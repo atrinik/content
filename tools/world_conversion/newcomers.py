@@ -1,9 +1,9 @@
-"""Add what this world has and Classic does not: the dyer, the tailor and the fisherman of
-Brynknot, plants to pick, pots of special dyes, and scrolls that call the weather.
+"""Add what this world has and Classic does not: the dyer, the tailor, the fisherman and the
+barber of Brynknot, plants to pick, pots of special dyes, and scrolls that call the weather.
 
 All of it is in `newcomers.json`, which is kept by hand, in the form of the world itself.
 It comes after the comparison with Classic, which therefore stays as strict as it was.
-`docs/WORLD_DYES.md` and `docs/WORLD_WEATHER.md` say who and what this is.
+`docs/WORLD_DYES.md`, `docs/WORLD_WEATHER.md` and `docs/WORLD_LOOKS.md` say who and what this is.
 """
 
 from __future__ import annotations
@@ -42,15 +42,22 @@ def by_hand() -> Mapping[str, Any]:
 def dyer_offers(dyes: Dyes) -> list[dict[str, Any]]:
     """Return everything that a dyer offers: pots, making them, and washing."""
 
-    services = [
+    return [*dyes.offers(), *service_offers("dyer")]
+
+
+def service_offers(who: str) -> list[dict[str, Any]]:
+    """Return the services of `trade.json` that somebody new has."""
+
+    of_offer = ("id", "price", "if")
+    return [
         {
             "id": item["id"],
-            "service": {key: value for key, value in item.items() if key not in ("id", "price")},
+            "service": {key: value for key, value in item.items() if key not in of_offer},
             "price": item["price"],
+            **({"if": item["if"]} if "if" in item else {}),
         }
-        for item in table().services["dyer"]
+        for item in table().services[who]
     ]
-    return [*dyes.offers(), *services]
 
 
 def tailor_offers() -> list[dict[str, Any]]:
@@ -69,6 +76,7 @@ def add(documents: Documents, dyes: Dyes, maps: Collection[str]) -> Added:
     if known["plants"].keys() != dyes.table["ingredients"].keys():
         raise ConversionError(f"{TABLE.name}: other plants than in dyes.json")
     dyer, tailor, fisherman = known["dyer"], known["tailor"], known["fisherman"]
+    barber = known["barber"]
     found = {
         f"defs/{kind}/{name}.jsonc": {
             "format": "tilewright.def/1", "type": kind, "id": name, "fields": fields
@@ -81,6 +89,9 @@ def add(documents: Documents, dyes: Dyes, maps: Collection[str]) -> Added:
             ("dialogue", tailor["dialogue"], tailor["talk"]),
             ("trade", tailor["trade"], {"offers": tailor_offers()}),
             ("dialogue", fisherman["dialogue"], fisherman["talk"]),
+            ("dialogue", barber["dialogue"], barber["talk"]),
+            ("trade", barber["trade"], {"offers": service_offers("barber")}),
+            ("trigger", barber["mirror"]["trigger"], barber["mirror"]["does"]),
         )
     }
     for path in found:
@@ -131,6 +142,7 @@ def add(documents: Documents, dyes: Dyes, maps: Collection[str]) -> Added:
             "plants": {name: len(places) for name, places in known["plants"].items()},
             "special_dyes": {name: value for name, value in hidden.items() if name != "why"},
             "fisherman": fisherman["dialogue"],
+            "barber": barber["trade"],
             "weather_scrolls": {
                 **{name: scrolls[name] for name in ("least_level", "creatures", "chests", "quest")},
                 "scrolls": list(scrolls["scrolls"]),

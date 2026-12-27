@@ -47,6 +47,26 @@ follows from the race. A race without a people stops the converter.
 
 The server reads the definition since version 1.63.0. Older ones ignore it.
 
+### The barber of Brynknot
+
+Rosalind Combe stands with her mirror in the house of
+[Hilda Woolcott](WORLD_WEATHER.md#the-tailor-of-brynknot). She offers one service, `change_look`: a
+new look for 50 copper, whatever changes, and the first one for nothing. That is two offers with
+the condition `has_chosen_look`, so everybody sees one. Whoever cannot choose anything, which is
+every dwarf and thelra so far, hears why (`can_choose_look`) and gets no window. Servers before
+v1.63.0 know neither, so **they do not start with this world**.
+
+Whoever steps up to the mirror from the east gets a line about it. That is a
+[trigger](WORLD_TRIGGERS.md) on the tile before it. The mirror does nothing else.
+
+The room is small, and no check sees whether a curtain can still be reached. The mirror blocks
+its tile; people do not, as everybody walks through each other. The bedroom's curtain, at
+-4,1668, can only be reached from -3,1668. So nothing that blocks movement may be on that tile.
+
+The owner chose her name, place and words, and the price. She is in `barber` and `things` of
+`tools/world_conversion/newcomers.json`, and her service in `trade.json`. If the price or what
+can be chosen changes, check her words; a test holds the price.
+
 ## Magic
 
 The world has no field for the magic that others see, because an item can become magical in

@@ -87,6 +87,9 @@ CHECKS = {
     "event_option": ("option",),
     "has_offers": (),
     "speaker_uses_bow": (),
+    # Only what `newcomers.json` adds.
+    "can_choose_look": (),
+    "has_chosen_look": (),
     # Only in triggers.
     "faces": ("direction",),
     "used_on": ("layer", "named", "tiles"),

@@ -133,7 +133,7 @@ def coldest(calendar: Mapping[str, Any], warmer: int = 0) -> int:
     return min(lowest) + min(HOURS) + warmer
 
 
-def add(documents: Documents, *, is_whole_world: bool = True, effects: bool = False) -> Weather:
+def add(documents: Documents, *, is_whole_world: bool = True) -> Weather:
     """Return the documents that change. A small world has only the calendar of the world."""
 
     table = by_hand()
@@ -154,7 +154,7 @@ def add(documents: Documents, *, is_whole_world: bool = True, effects: bool = Fa
     calendar = calendars[table["calendar"]["id"]]
     things.check_clothes(coldest(calendar), table["warmth"]["most"])
     definitions = [
-        (CLIMATE, name, {**climate, "effects": dict.fromkeys(EFFECTS, effects)})
+        (CLIMATE, name, {**climate, "effects": dict.fromkeys(EFFECTS, True)})
         for name, climate in table["climates"].items()
     ]
     definitions += [(AREA, name, fields) for name, fields in areas.items()]

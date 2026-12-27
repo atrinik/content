@@ -3,7 +3,7 @@ from pathlib import Path
 import unittest
 from unittest import mock
 
-from tools.world_conversion import ConversionError, weather, weather_world
+from tools.world_conversion import ConversionError, newcomers, weather, weather_world
 from tools.world_conversion.world import CHUNK, MAPS_FILE, _grid
 
 
@@ -240,14 +240,14 @@ class AreaTests(unittest.TestCase):
         with self.assertRaisesRegex(ConversionError, "9 areas near chunk 2,2"):
             self.world.add()
 
-    def test_all_effects_are_off_and_only_the_real_world_has_strange_calendars(self):
+    def test_all_effects_are_on_and_only_the_real_world_has_strange_calendars(self):
         self.world.complete()
         for whole in (True, False):
             result = self.world.add(whole)
             self.assertEqual(result.report["calendars"], ["dusk", "world"] if whole else ["world"])
             self.assertTrue(result.documents["defs/calendar/world.jsonc"]["fields"]["is_of_the_world"])
             effects = result.documents["defs/climate/cold.jsonc"]["fields"]["effects"]
-            self.assertEqual(effects, dict.fromkeys(weather.EFFECTS, False))
+            self.assertEqual(effects, dict.fromkeys(weather.EFFECTS, True))
 
     def test_a_strange_calendar_counts_the_same_days(self):
         self.world.complete()
@@ -482,6 +482,21 @@ class RealTableTests(unittest.TestCase):
         # -7 is what decision 0010 of the server says.
         self.assertEqual(weather.coldest(weather.by_hand()["calendar"]), -7)
         self.assertEqual(weather.coldest(weather.by_hand()["calendar"], -22), -29)
+
+    def test_whom_the_effects_leave_alone(self):
+        areas = weather.by_hand()["areas"]
+        self.assertTrue(areas["deserted_island"]["is_gentle"])  # Where everybody begins.
+        self.assertEqual([name for name, area in areas.items() if area.get("is_gentle")], ["deserted_island"])
+
+    def test_clothes_of_the_tailor_are_enough_for_a_night_in_the_mountains(self):
+        table, clothes = weather.by_hand(), newcomers.by_hand()["tailor"]["clothes"]
+        warmth = sum(table["warmth"]["definitions"][name] for name in clothes)
+        trousers = table["warmth"]["kinds"]["pants"]["soft_leather"]
+        self.assertEqual(warmth + trousers, table["warmth"]["most"])
+        # Falling snow takes 5 degrees more. From a cold of 50, 10 for each degree, it does harm.
+        night = weather.coldest(table["calendar"], table["climates"]["cold"]["warmer"])
+        self.assertLess(-10 * (night + table["warmth"]["most"] - 5), 50)
+        self.assertLess(-10 * (weather.coldest(table["calendar"]) + 8 - 5), 50)  # A new character in Brynknot.
 
     def test_everlink_is_always_a_dry_summer_evening(self):
         table = weather.by_hand()

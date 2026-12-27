@@ -8,6 +8,7 @@ tools/package-release.sh export-ignore
 /figures/** text eol=lf
 /maps/** text eol=lf
 /materials/** text eol=lf
+/models3d/** text eol=lf
 /prototypes/authored-syntax-v1/** text eol=lf
 /schemas/authored-content-v1/** text eol=lf
 /schemas/content-core-v1/** text eol=lf
@@ -28,6 +29,7 @@ tools/package-release.sh export-ignore
 *.woff filter=lfs diff=lfs merge=lfs -text
 *.woff2 filter=lfs diff=lfs merge=lfs -text
 *.zip filter=lfs diff=lfs merge=lfs -text
+*.twmodel filter=lfs diff=lfs merge=lfs -text
 *.png filter=lfs diff=lfs merge=lfs -text
 *.webp filter=lfs diff=lfs merge=lfs -text
 *.jpg filter=lfs diff=lfs merge=lfs -text

@@ -6,8 +6,8 @@ See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the ownership boundaries
 and source-to-runtime validation flow.
 
 The content has heterogeneous licensing. `arch/COPYING`, `figures/COPYING`,
-`maps/COPYING`, `materials/COPYING`, and the nearest `LICENSE` file for an asset are
-authoritative; the repository does not apply one blanket license to every file.
+`maps/COPYING`, `materials/COPYING`, `models3d/COPYING`, and the nearest `LICENSE` file for an
+asset are authoritative; the repository does not apply one blanket license to every file.
 Releases preserve those notices and include a machine-readable digest manifest.
 
 The clean-room replacement boundary is recorded under

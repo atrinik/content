@@ -44,3 +44,9 @@ other mixed content.
 The pictures in `figures/` were made for this repository. The gear and the movements of
 sitting are Atrinik's own; the bodies, hair, plain clothes and other movements come from the
 CC0 1.0 packs that `figures/credits.md` lists. `figures/COPYING` has the licence.
+
+## 3D models of things
+
+The models in `models3d/` were made for the game by Seraphina Studios. All but one were made from
+models that are CC0 1.0, with parts of two photographs that are CC0 1.0, too; `bench_padded` is our
+own work. `models3d/CREDITS.md` lists the sources of each. `models3d/COPYING` has the licence.

@@ -1,0 +1,230 @@
+picture	archetypes	model	dye	turn	east	south	up	pose	line	use	note
+bed_1a.111	bed_1a.111	bed	-	90	0.50	0.00	0.00	-	yes	-	two squares; this line draws both halves
+bed_1a.171	bed_1a.111	bed	-	180	0.00	0.50	0.00	-	yes	-	two squares; this line draws both halves
+bed_1b.111	bed_1b.111	-	-	-	-	-	-	-	-	-	second half: drawn by the model of bed_1a.111
+bed_1b.171	bed_1b.111	-	-	-	-	-	-	-	-	-	second half: drawn by the model of bed_1a.171
+bed_2a.111	bed_2a.111	bed	38 104 104	90	0.50	0.00	0.00	-	yes	-	two squares; this line draws both halves
+bed_2a.171	bed_2a.111	bed	38 104 104	180	0.00	0.50	0.00	-	yes	-	two squares; this line draws both halves
+bed_2b.111	bed_2b.111	-	-	-	-	-	-	-	-	-	second half: drawn by the model of bed_2a.111
+bed_2b.171	bed_2b.111	-	-	-	-	-	-	-	-	-	second half: drawn by the model of bed_2a.171
+bed_4a.111	bed_4a	bed	52 54 128	90	0.50	0.00	0.00	-	yes	-	two squares; this line draws both halves
+bed_4a.171	bed_4a	bed	52 54 128	180	0.00	0.50	0.00	-	yes	-	two squares; this line draws both halves
+bed_4b.111	bed_4b	-	-	-	-	-	-	-	-	-	second half: drawn by the model of bed_4a.111
+bed_4b.171	bed_4b	-	-	-	-	-	-	-	-	-	second half: drawn by the model of bed_4a.171
+bed_7a.111	bed_7a	bed	150 108 46	90	0.50	0.00	0.00	-	yes	-	two squares; this line draws both halves
+bed_7a.171	bed_7a	bed	150 108 46	180	0.00	0.50	0.00	-	yes	-	two squares; this line draws both halves
+bed_7b.111	bed_7b	-	-	-	-	-	-	-	-	-	second half: drawn by the model of bed_7a.111
+bed_7b.171	bed_7b	-	-	-	-	-	-	-	-	-	second half: drawn by the model of bed_7a.171
+bench1a.111	bench1a.111	bench_back_long	-	180	-0.50	0.00	0.00	-	yes	-	two squares; this line draws both halves
+bench1a.171	bench1a.111	bench_back_long	-	90	0.00	-0.50	0.00	-	yes	-	two squares; this line draws both halves
+bench1b.111	bench1b.111	-	-	-	-	-	-	-	-	-	second half: drawn by the model of bench1a.111
+bench1b.171	bench1b.111	-	-	-	-	-	-	-	-	-	second half: drawn by the model of bench1a.171
+bench2.111	bench2.111	bench_padded	-	180	0.00	0.00	0.00	-	yes	-	red leather: the model as it is, no dye
+bench2.131	bench2.111	bench_padded	-	270	0.00	0.00	0.00	-	yes	-	red leather: the model as it is, no dye
+bench2.151	bench2.111	bench_padded	-	0	0.00	0.00	0.00	-	yes	-	red leather: the model as it is, no dye
+bench2.171	bench2.111	bench_padded	-	90	0.00	0.00	0.00	-	yes	-	red leather: the model as it is, no dye
+bench3.111	bench3	bench_padded	84 50 28	180	0.00	0.00	0.00	-	yes	-	brown leather: the same model as bench2, told apart only by this dye
+bench3.131	bench3	bench_padded	84 50 28	270	0.00	0.00	0.00	-	yes	-	brown leather: the same model as bench2, told apart only by this dye
+bench3.151	bench3	bench_padded	84 50 28	0	0.00	0.00	0.00	-	yes	-	brown leather: the same model as bench2, told apart only by this dye
+bench3.171	bench3	bench_padded	84 50 28	90	0.00	0.00	0.00	-	yes	-	brown leather: the same model as bench2, told apart only by this dye
+chair1.111	chair1_111	chair	-	180	0.00	0.00	0.00	-	yes	-	-
+chair1.131	chair1_111	chair	-	270	0.00	0.00	0.00	-	yes	-	-
+chair1.151	chair1_111	chair	-	0	0.00	0.00	0.00	-	yes	-	-
+chair1.171	chair1_111	chair	-	90	0.00	0.00	0.00	-	yes	-	-
+chair2.111	chair2_111	chair	-	180	0.00	0.00	0.00	-	yes	-	-
+chair2.131	chair2_111	chair	-	270	0.00	0.00	0.00	-	yes	-	-
+chair2.151	chair2_111	chair	-	0	0.00	0.00	0.00	-	yes	-	-
+chair2.171	chair2_111	chair	-	90	0.00	0.00	0.00	-	yes	-	-
+table_wood1.111	table_wood1.111	table_small	-	180	0.00	0.00	0.00	-	yes	-	-
+table_wood1.171	table_wood1.111	table_small	-	90	0.00	0.00	0.00	-	yes	-	-
+table_wood5.111	table_wood5	table_small	-	180	0.00	0.00	0.00	-	yes	-	crystals and a cup stand on it today; the model is bare
+table_wood5.171	table_wood5	table_small	-	90	0.00	0.00	0.00	-	yes	-	crystals and a cup stand on it today; the model is bare
+table_wood6.111	table_wood6	table_small	-	180	0.00	0.00	0.00	-	yes	-	a flask stands on it today; the model is bare
+table_wood6.171	table_wood6	table_small	-	90	0.00	0.00	0.00	-	yes	-	a flask stands on it today; the model is bare
+table_small1.101	table_small1	stool	-	0	0.00	0.00	0.00	-	yes	-	-
+table_small1b.101	table_small1b	stool	-	0	0.00	0.00	0.00	-	yes	-	lies on its side today; the model stands
+chair_small.101	chair_small	stool	-	0	0.00	0.00	0.00	-	yes	-	-
+shelf3a.111	constr_bookshelf shelf3a.111	bookcase	-	180	0.00	-0.36	0.00	-	yes	-	back against the edge of the square
+shelf3a.131	shelf3.111 shelf3a.111 shelf3b.111 shelf3c.111	bookcase	-	270	0.36	0.00	0.00	-	yes	-	back against the edge of the square
+shelf3a.151	shelf3.111 shelf3a.111 shelf3b.111 shelf3c.111	bookcase	-	0	0.00	0.36	0.00	-	yes	-	back against the edge of the square
+shelf3a.171	shelf3a.111	bookcase	-	90	-0.36	0.00	0.00	-	yes	-	back against the edge of the square
+shelf3b.111	shelf3b.111	bookcase	-	180	0.00	-0.36	0.00	-	yes	-	back against the edge of the square
+shelf3b.171	shelf3b.111	bookcase	-	90	-0.36	0.00	0.00	-	yes	-	back against the edge of the square
+shelf3c.111	shelf3c.111	bookcase	-	180	0.00	-0.36	0.00	-	yes	-	back against the edge of the square
+shelf3c.171	shelf3c.111	bookcase	-	90	-0.36	0.00	0.00	-	yes	-	back against the edge of the square
+shelf1.111	shelf1.111	bookcase_bottles	-	180	0.00	-0.36	0.00	-	yes	-	back against the edge of the square
+shelf1.171	shelf1.111	bookcase_bottles	-	90	-0.36	0.00	0.00	-	yes	-	back against the edge of the square
+shelf2.111	shelf2.111	bookcase_bottles	-	180	0.00	-0.36	0.00	-	yes	-	back against the edge of the square
+shelf2.171	shelf2.111	bookcase_bottles	-	90	-0.36	0.00	0.00	-	yes	-	back against the edge of the square
+shelf3.111	shelf3.111	bookcase_empty	-	180	0.00	-0.36	0.00	-	yes	-	back against the edge of the square
+shelf3.171	shelf3.111	bookcase_empty	-	90	-0.36	0.00	0.00	-	yes	-	back against the edge of the square
+shelf_wall.111	shelf_wall.111	shelf_wall	-	180	0.00	-0.50	0.43	-	yes	-	on the wall behind it
+shelf_wall.171	shelf_wall.111	shelf_wall	-	90	-0.50	0.00	0.43	-	yes	-	on the wall behind it
+shelf1_wall.111	shelf1_wall.111	shelf_books	-	180	0.00	-0.50	0.43	-	yes	-	on the wall behind it
+shelf1_wall.171	shelf1_wall.111	shelf_books	-	90	-0.50	0.00	0.43	-	yes	-	on the wall behind it
+shelf2_wall.111	shelf2_wall.111	shelf_books	-	180	0.00	-0.50	0.43	-	yes	-	on the wall behind it
+shelf2_wall.171	shelf2_wall.111	shelf_books	-	90	-0.50	0.00	0.43	-	yes	-	on the wall behind it
+shelf5_wall.111	shelf5_wall.111	shelf_books	-	180	0.00	-0.50	0.43	-	yes	-	on the wall behind it
+shelf5_wall.171	shelf5_wall.111	shelf_books	-	90	-0.50	0.00	0.43	-	yes	-	on the wall behind it
+shelf3_wall.111	shelf3_wall.111	shelf_bottles	-	180	0.00	-0.50	0.43	-	yes	-	on the wall behind it
+shelf3_wall.171	shelf3_wall.111	shelf_bottles	-	90	-0.50	0.00	0.43	-	yes	-	on the wall behind it
+shelf4_wall.111	shelf4_wall.111	shelf_bottles	-	180	0.00	-0.50	0.43	-	yes	-	on the wall behind it
+shelf4_wall.171	shelf4_wall.111	shelf_bottles	-	90	-0.50	0.00	0.43	-	yes	-	on the wall behind it
+shelf6_wall.111	shelf6_wall.111	shelf_bottles	-	180	0.00	-0.50	0.43	-	yes	-	on the wall behind it
+shelf6_wall.171	shelf6_wall.111	shelf_bottles	-	90	-0.50	0.00	0.43	-	yes	-	on the wall behind it
+box_big.101	box_big.101	crate	-	0	0.00	0.00	0.00	-	yes	-	-
+barrel.101	barrel.101	barrel	-	0	0.00	0.00	0.00	-	yes	-	-
+barrel2.101	barrel2.101	barrel_lying	-	0	0.00	0.00	0.00	-	yes	-	-
+chest_lw_closed.111	chest_w1	chest_large	-	180	0.00	0.00	0.00	0	yes	-	-
+chest_lw_closed.171	chest_w1	chest_large	-	90	0.00	0.00	0.00	0	yes	-	-
+chest_lw_open.111	close_chest_w1_1	chest_large	-	180	0.00	0.00	0.00	6	yes	-	open: last pose of the movement "open"; "close" is there too
+chest_lw_open.171	close_chest_w1_1	chest_large	-	90	0.00	0.00	0.00	6	yes	-	open: last pose of the movement "open"; "close" is there too
+chest_mw_closed.111	chest_4.111	chest_medium	-	180	0.00	0.00	0.00	0	yes	-	-
+chest_mw_closed.171	chest_4.111	chest_medium	-	90	0.00	0.00	0.00	0	yes	-	-
+chest_mw_open.111	close_chest_4.111	chest_medium	-	180	0.00	0.00	0.00	6	yes	-	open: last pose of the movement "open"; "close" is there too
+chest_mw_open.171	close_chest_4.111	chest_medium	-	90	0.00	0.00	0.00	6	yes	-	open: last pose of the movement "open"; "close" is there too
+chest_sw_closed.111	chest_sw_1	chest_small	-	180	0.00	0.00	0.00	0	yes	-	-
+chest_sw_closed.171	chest_sw_1	chest_small	-	90	0.00	0.00	0.00	0	yes	-	-
+chest_sw_open.111	close_chest_sw_1	chest_small	-	180	0.00	0.00	0.00	6	yes	-	open: last pose of the movement "open"; "close" is there too
+chest_sw_open.171	close_chest_sw_1	chest_small	-	90	0.00	0.00	0.00	6	yes	-	open: last pose of the movement "open"; "close" is there too
+chest_wood_s.111	random_chest_wood	chest_small	-	180	0.00	0.00	0.00	0	yes	-	-
+chest_wood_s.171	random_chest_wood	chest_small	-	90	0.00	0.00	0.00	0	yes	-	-
+chest_mm2_closed.111	chest7_111	chest_iron	-	180	0.00	0.00	0.00	0	yes	-	-
+chest_mm2_closed.171	chest7_111	chest_iron	-	90	0.00	0.00	0.00	0	yes	-	-
+chest_mm2_open.111	close_chest7_111	chest_iron	-	180	0.00	0.00	0.00	6	yes	-	open: last pose of the movement "open"; "close" is there too
+chest_mm2_open.171	close_chest7_111	chest_iron	-	90	0.00	0.00	0.00	6	yes	-	open: last pose of the movement "open"; "close" is there too
+chest_lm_closed.111	chest_m constr_chest	chest_iron	-	180	0.00	0.00	0.00	0	yes	-	larger today: one size for all iron chests
+chest_lm_closed.171	chest_m	chest_iron	-	90	0.00	0.00	0.00	0	yes	-	larger today: one size for all iron chests
+chest_lm_open.111	close_chest_m1_1	chest_iron	-	180	0.00	0.00	0.00	6	yes	-	larger today: one size for all iron chests; open: last pose of the movement "open"; "close" is there too
+chest_lm_open.171	close_chest_m1_1	chest_iron	-	90	0.00	0.00	0.00	6	yes	-	larger today: one size for all iron chests; open: last pose of the movement "open"; "close" is there too
+chest_mm_closed.111	chest	chest_iron	-	180	0.00	0.00	0.00	0	yes	-	-
+chest_mm_closed.171	chest	chest_iron	-	90	0.00	0.00	0.00	0	yes	-	-
+chest_mm_open.111	close_chest1_111	chest_iron	-	180	0.00	0.00	0.00	6	yes	-	open: last pose of the movement "open"; "close" is there too
+chest_mm_open.171	close_chest1_111	chest_iron	-	90	0.00	0.00	0.00	6	yes	-	open: last pose of the movement "open"; "close" is there too
+chest_sm_closed.111	chest_sm_1	chest_iron	-	180	0.00	0.00	0.00	0	yes	-	smaller today: one size for all iron chests
+chest_sm_closed.171	chest_sm_1	chest_iron	-	90	0.00	0.00	0.00	0	yes	-	smaller today: one size for all iron chests
+chest_sm_open.111	close_chest_sm_1	chest_iron	-	180	0.00	0.00	0.00	6	yes	-	smaller today: one size for all iron chests; open: last pose of the movement "open"; "close" is there too
+chest_sm_open.171	close_chest_sm_1	chest_iron	-	90	0.00	0.00	0.00	6	yes	-	smaller today: one size for all iron chests; open: last pose of the movement "open"; "close" is there too
+torch_wall.110	torch_wall_1 torch_wall_1_unlit	torch_wall	-	180	0.00	-0.50	0.68	-	yes	-	on the wall behind it; not burning
+torch_wall.111	torch_wall_1	torch_wall	-	180	0.00	-0.50	0.68	-	yes	-	on the wall behind it; burning: flame and light are not in the model
+torch_wall.112	torch_wall_1	torch_wall	-	180	0.00	-0.50	0.68	-	yes	-	on the wall behind it; burning: flame and light are not in the model
+torch_wall.113	torch_wall_1	torch_wall	-	180	0.00	-0.50	0.68	-	yes	-	on the wall behind it; burning: flame and light are not in the model
+torch_wall.114	torch_wall_1	torch_wall	-	180	0.00	-0.50	0.68	-	yes	-	on the wall behind it; burning: flame and light are not in the model
+torch_wall.170	torch_wall_1_unlit	torch_wall	-	90	-0.50	0.00	0.68	-	yes	-	on the wall behind it; not burning
+torch_wall.171	torch_wall_1	torch_wall	-	90	-0.50	0.00	0.68	-	yes	-	on the wall behind it; burning: flame and light are not in the model
+torch_wall.172	torch_wall_1	torch_wall	-	90	-0.50	0.00	0.68	-	yes	-	on the wall behind it; burning: flame and light are not in the model
+torch_wall.173	torch_wall_1	torch_wall	-	90	-0.50	0.00	0.68	-	yes	-	on the wall behind it; burning: flame and light are not in the model
+torch_wall.174	torch_wall_1	torch_wall	-	90	-0.50	0.00	0.68	-	yes	-	on the wall behind it; burning: flame and light are not in the model
+candlelight3.101	candlelight3.101	candlestick	-	0	0.00	0.00	0.00	-	yes	one of	no flame in the model; when it stands on a table
+candlelight3.101	candlelight3.101	candlestick_tall	-	0	0.00	0.00	0.00	-	yes	one of	no flame in the model; when it stands on the floor
+candlelight1.101	candlelight1.101	candlestick	-	0	0.00	0.00	0.00	-	yes	one of	green candles today; the model has no dye area. No flame in the model; when it stands on a table
+candlelight1.101	candlelight1.101	candlestick_tall	-	0	0.00	0.00	0.00	-	yes	one of	green candles today; the model has no dye area. No flame in the model; when it stands on the floor
+table_lab1.111	table_lab1.111	table_lab_brew	-	0	0.00	0.00	0.00	-	yes	-	turned so that the cauldron stands where it stands today
+table_lab1.171	table_lab1.111	table_lab_brew	-	90	0.00	0.00	0.00	-	yes	-	turned so that the cauldron stands where it stands today
+table_lab2.111	table_lab2.111	table_lab_brew	-	0	0.00	0.00	0.00	-	yes	-	book and glass tubes today; the model has a cauldron
+table_lab2.171	table_lab2.111	table_lab_brew	-	90	0.00	0.00	0.00	-	yes	-	book and glass tubes today; the model has a cauldron
+table_lab3.111	table_lab3.111	table_lab_write	-	180	0.00	0.00	0.00	-	yes	-	-
+table_lab3.171	table_lab3.111	table_lab_write	-	90	0.00	0.00	0.00	-	yes	-	-
+door_wood1.111	celestial_door_wood1 door_wood1	door_wood	-	180	0.00	0.43	0.00	-	yes	-	closed
+door_wood1.112	celestial_door_wood1 door_wood1	door_wood	-	90	-0.43	0.00	0.00	-	yes	-	open: the same model, swung about its hinge
+door_wood1.131	celestial_door_wood1 door_wood1	door_wood	-	270	0.43	0.00	0.00	-	yes	-	closed
+door_wood1.132	celestial_door_wood1 door_wood1	door_wood	-	0	0.00	-0.43	0.00	-	yes	-	open: the same model, swung about its hinge
+door_wood1.151	celestial_door_wood1 door_wood1	door_wood	-	90	0.43	0.00	0.00	-	yes	-	closed
+door_wood1.152	celestial_door_wood1 door_wood1	door_wood	-	0	0.00	0.43	0.00	-	yes	-	open: the same model, swung about its hinge
+door_wood1.171	celestial_door_wood1 door_wood1	door_wood	-	0	0.00	0.43	0.00	-	yes	-	closed
+door_wood1.172	celestial_door_wood1 door_wood1	door_wood	-	90	0.43	0.00	0.00	-	yes	-	open: the same model, swung about its hinge
+door_wood2.111	celestial_door_wood2 door_wood2	door_wood	-	180	0.00	0.43	0.00	-	yes	-	closed; no frame in the model
+door_wood2.112	celestial_door_wood2 door_wood2	door_wood	-	90	-0.43	0.00	0.00	-	yes	-	open: the same model, swung about its hinge; no frame in the model
+door_wood2.131	celestial_door_wood2 door_wood2	door_wood	-	270	0.43	0.00	0.00	-	yes	-	closed; no frame in the model
+door_wood2.132	celestial_door_wood2 door_wood2	door_wood	-	0	0.00	-0.43	0.00	-	yes	-	open: the same model, swung about its hinge; no frame in the model
+door_lock1.111	celestial_door1_locked door1_locked	door_iron	-	180	0.00	0.43	0.00	-	yes	-	closed
+door_lock1.112	celestial_door1_locked door1_locked	door_iron	-	90	-0.43	0.00	0.00	-	yes	-	open: the same model, swung about its hinge
+door_lock1.131	celestial_door1_locked door1_locked	door_iron	-	270	0.43	0.00	0.00	-	yes	-	closed
+door_lock1.132	celestial_door1_locked door1_locked	door_iron	-	0	0.00	-0.43	0.00	-	yes	-	open: the same model, swung about its hinge
+door_lock1.151	celestial_door1_locked door1_locked	door_iron	-	90	0.43	0.00	0.00	-	yes	-	closed
+door_lock1.152	celestial_door1_locked door1_locked	door_iron	-	0	0.00	0.43	0.00	-	yes	-	open: the same model, swung about its hinge
+door_lock1.171	celestial_door1_locked door1_locked	door_iron	-	0	0.00	0.43	0.00	-	yes	-	closed
+door_lock1.172	celestial_door1_locked door1_locked	door_iron	-	90	0.43	0.00	0.00	-	yes	-	open: the same model, swung about its hinge
+fence_metal.111	fence_metal.111	fence_iron	-	180	0.00	0.47	0.00	-	yes	-	-
+fence_metal.121	fence_metal.121	fence_iron	-	0	0.00	-0.47	0.00	-	yes	both	corner: two models
+fence_metal.121	fence_metal.121	fence_iron	-	90	0.47	0.00	0.00	-	yes	both	corner: two models
+fence_metal.131	fence_metal.131	fence_iron	-	90	0.47	0.00	0.00	-	yes	-	-
+fence_metal.141	fence_metal.141	fence_iron	-	180	0.00	0.47	0.00	-	yes	both	corner: two models
+fence_metal.141	fence_metal.141	fence_iron	-	90	0.47	0.00	0.00	-	yes	both	corner: two models
+fence_metal.161	fence_metal.161	fence_iron	-	270	-0.47	0.00	0.00	-	yes	both	corner: two models
+fence_metal.161	fence_metal.161	fence_iron	-	180	0.00	0.47	0.00	-	yes	both	corner: two models
+grate1.111	celestial_grate_fixture grate1_1	grate_iron	-	180	0.00	0.47	0.00	-	yes	-	-
+grate1.131	grate1_3	grate_iron	-	90	0.47	0.00	0.00	-	yes	-	-
+grate1.141	grate1_4	grate_iron	-	180	0.00	0.47	0.00	-	yes	both	corner: two models; the stone post beside it has no model
+grate1.141	grate1_4	grate_iron	-	90	0.47	0.00	0.00	-	yes	both	corner: two models; the stone post beside it has no model
+grate1_end.111	grate1_1e	grate_iron	-	180	0.00	0.47	0.00	-	yes	-	the stone post beside it has no model
+grate1_end.131	grate1_3e	grate_iron	-	90	0.47	0.00	0.00	-	yes	-	the stone post beside it has no model
+plant8.101	plant8	bush_1	-	0	0.00	0.00	0.00	-	yes	-	-
+plant7.101	plant7	bush_2	-	0	0.00	0.00	0.00	-	yes	-	-
+plant6.101	plant6	bush_3	-	0	0.00	0.00	0.00	-	yes	-	-
+plant1.101	plant1	tuft_wispy	-	0	0.00	0.00	0.00	-	no	-	-
+plant9.101	plant9	tuft_wispy	-	0	0.00	0.00	0.00	-	no	-	-
+plant13.101	plant13	tuft_wispy	-	0	0.00	0.00	0.00	-	no	-	-
+plant5.101	plant5	tuft_wispy_small	-	0	0.00	0.00	0.00	-	no	-	-
+plant10.101	plant10	tuft_wispy_small	-	0	0.00	0.00	0.00	-	no	-	-
+plant2.101	plant2	tuft_broad	-	0	0.00	0.00	0.00	-	no	-	-
+plant3.101	plant3	tuft_broad	-	0	0.00	0.00	0.00	-	no	-	-
+plant17.101	plant17	tuft_tall	-	0	0.00	0.00	0.00	-	no	-	-
+plant11.101	plant11	fern	-	0	0.00	0.00	0.00	-	yes	-	-
+plant14.101	plant14	fern	-	0	0.00	0.00	0.00	-	yes	-	twice as tall today
+plant15.101	plant15	fern	-	0	0.00	0.00	0.00	-	yes	-	-
+plant16.101	plant16	fern	-	0	0.00	0.00	0.00	-	yes	-	-
+plant_flower1.101	plant_flower1	flower_open	190 112 48	0	0.00	0.00	0.00	-	no	-	-
+plant_flower3.101	plant_flower3	flower_open	190 112 48	0	0.00	0.00	0.00	-	no	-	taller today
+plant_flower4.101	plant_flower4	flower_open	120 66 152	0	0.00	0.00	0.00	-	no	-	taller today
+plant_flower5.101	plant_flower5	flower_open	200 160 66	0	0.00	0.00	0.00	-	no	-	-
+plant_flower7.101	plant_flower7	flower_open	120 66 152	0	0.00	0.00	0.00	-	no	-	-
+plant_flower8.101	plant_flower8	flower_spike	124 50 122	0	0.00	0.00	0.00	-	no	-	-
+plant_flower9.101	plant_flower9	flower_spike	52 92 140	0	0.00	0.00	0.00	-	no	-	this blue is our proposal; nobody has approved it yet
+plant_flower10.101	plant_flower10	flower_spike	84 56 136	0	0.00	0.00	0.00	-	no	-	-
+tree_big.101	seethrough_tree_big tree_big	tree_1	-	0	0.00	0.00	0.00	-	yes	-	-
+tree_big3.101	seethrough_tree_big3 tree_big3	tree_2	-	0	0.00	0.00	0.00	-	yes	-	-
+tree_a_01.101	tree_a_01	tree_3	-	0	0.00	0.00	0.00	-	yes	-	-
+tree_a_01.102	tree_a_01	tree_3	-	0	0.00	0.00	0.00	-	yes	-	-
+tree_a_01.103	tree_a_01	tree_3	-	0	0.00	0.00	0.00	-	yes	-	-
+tree_a_01.104	tree_a_01	tree_3	-	0	0.00	0.00	0.00	-	yes	-	-
+tree_a_02.101	tree_a_02	tree_3	-	0	0.00	0.00	0.00	-	yes	-	pointed crown today; the model is round
+tree_a_02.102	tree_a_02	tree_3	-	0	0.00	0.00	0.00	-	yes	-	pointed crown today; the model is round
+tree_a_02.103	tree_a_02	tree_3	-	0	0.00	0.00	0.00	-	yes	-	pointed crown today; the model is round
+tree_a_02.104	tree_a_02	tree_3	-	0	0.00	0.00	0.00	-	yes	-	pointed crown today; the model is round
+tree_a_05.101	tree_a_05	tree_3	-	0	0.00	0.00	0.00	-	yes	-	yellow leaves today; the model is green and has no dye area
+tree_a_05.102	tree_a_05	tree_3	-	0	0.00	0.00	0.00	-	yes	-	yellow leaves today; the model is green and has no dye area
+tree_a_05.103	tree_a_05	tree_3	-	0	0.00	0.00	0.00	-	yes	-	yellow leaves today; the model is green and has no dye area
+tree_a_05.104	tree_a_05	tree_3	-	0	0.00	0.00	0.00	-	yes	-	yellow leaves today; the model is green and has no dye area
+tree_a_06.101	tree_a_06	tree_3	-	0	0.00	0.00	0.00	-	yes	-	pointed crown, yellow leaves today; the model is round, green and has no dye area
+tree_a_06.102	tree_a_06	tree_3	-	0	0.00	0.00	0.00	-	yes	-	pointed crown, yellow leaves today; the model is round, green and has no dye area
+tree_a_06.103	tree_a_06	tree_3	-	0	0.00	0.00	0.00	-	yes	-	pointed crown, yellow leaves today; the model is round, green and has no dye area
+tree_a_06.104	tree_a_06	tree_3	-	0	0.00	0.00	0.00	-	yes	-	pointed crown, yellow leaves today; the model is round, green and has no dye area
+rock_big2.101	rock_big2	rock_1	-	0	0.00	0.00	0.00	-	yes	one of	choose by the place, so that neighbours differ
+rock_big2.101	rock_big2	rock_2	-	0	0.00	0.00	0.00	-	yes	one of	choose by the place, so that neighbours differ
+rock_big2.101	rock_big2	rock_3	-	0	0.00	0.00	0.00	-	yes	one of	choose by the place, so that neighbours differ
+rock5.101	opaque_rock5 rock5	rock_heap_1	-	0	0.00	0.00	0.00	-	yes	-	-
+rock6.101	opaque_rock6 rock6	rock_heap_2	-	0	0.00	0.00	0.00	-	yes	-	-
+stone1.101	stone1	pebble_1	-	0	0.00	0.00	0.00	-	yes	-	-
+stone4.101	stone4	pebble_1	-	0	0.00	0.00	0.00	-	yes	-	-
+stone3.101	stone3	pebble_2	-	0	0.00	0.00	0.00	-	yes	-	-
+stone5.101	stone5	pebble_2	-	0	0.00	0.00	0.00	-	yes	-	-
+stone6.101	stone6	pebble_3	-	0	0.00	0.00	0.00	-	yes	-	-
+small_stones.101	small_stones	stones_strewn	-	0	0.00	0.00	0.00	-	yes	-	-
+stone2.101	stone2	stones_strewn	-	0	0.00	0.00	0.00	-	yes	-	-
+plant_mushroom1.101	plant_mushroom1	mushrooms_small	176 100 46	0	0.00	0.00	0.00	-	no	-	-
+plant_mushroom2.101	plant_mushroom2	mushrooms_small	176 100 46	0	0.00	0.00	0.00	-	no	-	-
+plant_mushroom3.101	plant_mushroom3	mushrooms_small	176 100 46	0	0.00	0.00	0.00	-	no	-	-
+plant_mushroom4.101	plant_mushroom4	mushrooms_small	100 60 42	0	0.00	0.00	0.00	-	no	-	-
+plant_mushroom5.101	plant_mushroom5	mushrooms_small	-	0	0.00	0.00	0.00	-	no	-	-
+mushroom_spot1.101	mushroom_spot1	mushrooms_patch	150 44 40	0	0.00	0.00	0.00	-	no	-	more mushrooms today
+mushroom_spot2.101	mushroom_spot2	mushrooms_patch	84 104 158	0	0.00	0.00	0.00	-	no	-	more mushrooms today
+mushroom_medium.101	mushroom_medium	mushroom_large	104 40 30	0	0.00	0.00	0.00	-	yes	-	-
+mushroom_medium.102	mushroom_medium	mushroom_large	104 40 30	0	0.00	0.00	0.00	-	yes	-	-
+mushroom_medium.103	mushroom_medium	mushroom_large	104 40 30	0	0.00	0.00	0.00	-	yes	-	-
+plant2_wall.131	plant2_wall.151	vine_1	-	90	0.50	0.00	0.00	-	no	one of	on the outer face of the wall in the same square; choose by the place, so that neighbours differ
+plant2_wall.131	plant2_wall.151	vine_2	-	90	0.50	0.00	0.00	-	no	one of	on the outer face of the wall in the same square; choose by the place, so that neighbours differ
+plant2_wall.131	plant2_wall.151	vine_3	-	90	0.50	0.00	0.00	-	no	one of	on the outer face of the wall in the same square; choose by the place, so that neighbours differ
+plant2_wall.151	plant2_wall.151	vine_1	-	180	0.00	0.50	0.00	-	no	one of	on the outer face of the wall in the same square; choose by the place, so that neighbours differ
+plant2_wall.151	plant2_wall.151	vine_2	-	180	0.00	0.50	0.00	-	no	one of	on the outer face of the wall in the same square; choose by the place, so that neighbours differ
+plant2_wall.151	plant2_wall.151	vine_3	-	180	0.00	0.50	0.00	-	no	one of	on the outer face of the wall in the same square; choose by the place, so that neighbours differ

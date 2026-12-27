@@ -88,6 +88,11 @@
   leaves and stones from `materials/things/` a floor gets; `docs/GROUND_THINGS.md` explains it.
   `materials/items/` has the pictures of items that Classic does not have
   (`docs/ITEM_PICTURES.md`); never put those into `arch/`.
+- `models3d/` has 3D models of things and `models3d/models.tsv`, which says which pictures
+  they stand for; `docs/MODELS.md` explains them. `tools/validate_models.py`, part of the
+  aggregate validator, checks them. They come here finished: never edit the models, the
+  table or `tools/check_models.py` here. Renaming a picture or an archetype that is in the
+  table needs a new table.
 - The `Map checker` CI job builds the classic runtime and runs the Qt map
   checker from the `atrinik/tools` revision pinned in `check.yml`. It fails on
   any finding (`--fail-on-findings`). It skips `maps/celestial-fixtures/`

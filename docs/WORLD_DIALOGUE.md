@@ -128,6 +128,8 @@ converter refuses a topic for which that would make a difference.
 | `event_option` | The event that started the talk has this `event.option` |
 | `has_offers` | The trade of the character has something for this player now |
 | `speaker_uses_bow` | The character can use a bow |
+| `can_choose_look` | There is something in the [list of looks](WORLD_LOOKS.md#what-players-can-choose) for the player's people. Classic has nothing like it |
+| `has_chosen_look` | The player has chosen a look, when the character was made or later. Classic has nothing like it |
 
 ## Effects
 

@@ -65,6 +65,51 @@
       ]
     }
   },
+  "barber": {
+    "why": "Players of Classic cannot choose their looks. The owner chose name, place, words and price",
+    "trade": "rosalind_combe",
+    "dialogue": "strakewood_island.brynknot.rosalind_combe",
+    "talk": {
+      "openings": [{"if": [{"check": "can_choose_look"}], "talk": "usual"}, {"talk": "others"}],
+      "topics": [
+        {"talk": "usual", "id": "hello", "steps": [
+          {"choose": [
+            {"if": [{"check": "has_chosen_look"}], "steps": [{"say": "There you are again! Still happy with what you see in the mirror?"}]},
+            {"steps": [{"say": "Sit down, sit down! I'm {speaker}. Hilda next door dresses people, and I see to the rest. Your first new look is free."}]}
+          ]},
+          {"answer": "I'd like a new look.", "leads_to": "look"},
+          {"answer": "What can you change?", "leads_to": "what"},
+          {"answer": "How do you do that?", "leads_to": "how"}
+        ]},
+        {"talk": "usual", "id": "look", "steps": [{"do": "open_trade"}]},
+        {"talk": "usual", "id": "what", "steps": [
+          {"say": "Hair, skin, the whole figure. Look in the mirror for as long as you like, that costs nothing. You pay 50 copper when you like what you see, however much we change."},
+          {"answer": "I'd like a new look.", "leads_to": "look"},
+          {"answer": "How do you do that?", "leads_to": "how"}
+        ]},
+        {"talk": "usual", "id": "how", "steps": [
+          {"say": "Good scissors, good powders, and a mirror that was my grandmother's. Don't ask me about the mirror. I never got an answer either."},
+          {"answer": "I'd like a new look.", "leads_to": "look"},
+          {"answer": "What can you change?", "leads_to": "what"}
+        ]},
+        {"talk": "usual", "id": "same", "said_when": "not_needed", "steps": [
+          {"say": "But that's how you look already! I can't take money for that."}
+        ]},
+        {"talk": "others", "id": "hello", "steps": [
+          {"say": "I'm {speaker}. I'd gladly help, but I haven't learned to do justice to a head like yours yet. Come back another time."}
+        ]}
+      ]
+    },
+    "mirror": {
+      "trigger": "strakewood_island.brynknot.mirror",
+      "does": {
+        "when": "reach",
+        "cases": [{"if": [{"check": "faces", "direction": "north"}], "steps": [
+          {"tell": "A tall standing mirror. You look like yourself, for now.", "color": "yellow"}
+        ]}]
+      }
+    }
+  },
   "weather_scrolls": {
     "why": "The owner chose names, words, worth, how rare they are, and which quest gives the first one. The chests are those of the special dyes",
     "scrolls": {
@@ -98,7 +143,16 @@
         {"proto": "event_obj", "fields": {"event": {"trigger": "say", "dialogue": "strakewood_island.brynknot.wendell_pike"}}}
       ]}
     ]},
-    {"at": [5, 1682], "proto": "metal_bucket.101"}
+    {"at": [5, 1682], "proto": "metal_bucket.101"},
+    {"at": [3, 1673], "proto": "spawn_point", "inventory": [
+      {"proto": "female1", "fields": {"kind": "spawned_monster", "name": "Rosalind Combe", "level": 10, "faction": {"name": "brynknot_citizens"}}, "inventory": [
+        {"proto": "event_obj", "fields": {"event": {"trigger": "say", "dialogue": "strakewood_island.brynknot.rosalind_combe", "trade": "rosalind_combe"}}}
+      ]}
+    ]},
+    {"at": [1, 1673], "proto": "mirror_big.111", "fields": {"blocks_movement": true}},
+    {"at": [1, 1674], "proto": "magic_mouth", "inventory": [
+      {"proto": "event_obj", "fields": {"event": {"trigger": "trigger", "does": "strakewood_island.brynknot.mirror"}}}
+    ]}
   ],
   "talk": {
     "openings": [

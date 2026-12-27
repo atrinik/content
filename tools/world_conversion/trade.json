@@ -222,6 +222,24 @@
         "items": "one",
         "price": 0
       }
+    ],
+    "barber": [
+      {
+        "id": "first_look",
+        "kind": "change_look",
+        "name": "A new look",
+        "text": "Try whatever you like. You pay only if you keep it.",
+        "price": 0,
+        "if": [{"check": "has_chosen_look", "not": true}]
+      },
+      {
+        "id": "new_look",
+        "kind": "change_look",
+        "name": "A new look",
+        "text": "Try whatever you like. You pay only if you keep it.",
+        "price": 50,
+        "if": [{"check": "has_chosen_look"}]
+      }
     ]
   },
   "changed_on_purpose": {

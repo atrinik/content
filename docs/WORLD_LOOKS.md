@@ -45,7 +45,23 @@ missing, only the values of the list can be chosen.
 the kind `player`, it has the definition as `look` and the number of its `people`. The people
 follows from the race. A race without a people stops the converter.
 
-No server reads the definition yet. Server 1.61.0 ignores it.
+Servers from v1.63.0 on read the definition. Older ones ignore it.
+
+### The barber of Brynknot
+
+Rosalind Combe stands with her mirror in front of Hilda Woolcott's house, between its two
+lanterns. She offers one service, `change_look`: a new look for 50 copper, whatever changes, and
+the first one for nothing. That is two offers with the condition `has_chosen_look`, so everybody
+sees one. Whoever cannot choose anything, which is every dwarf and thelra so far, hears why
+(`can_choose_look`) and gets no window. Servers before v1.63.0 know neither, so **they do not start
+with this world**.
+
+Whoever steps up to the mirror from the south gets a line about it. That is a
+[trigger](WORLD_TRIGGERS.md) on the tile before it. The mirror does nothing else.
+
+The owner chose her name, place and words, and the price. She is in `barber` and `things` of
+`tools/world_conversion/newcomers.json`, and her service in `trade.json`. If the price or what
+can be chosen changes, check her words; a test holds the price.
 
 ## Magic
 

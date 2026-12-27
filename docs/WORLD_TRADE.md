@@ -66,6 +66,7 @@ the same, the server can put them together.
 | `end_weakness` | Casts `spell` with `level` on the player, which ends the weakness after a death |
 | `remove_curse`, `remove_damnation`, `cure_disease`, `cure_poison` | Casts `spell` with `level` on the player |
 | `wash` | Takes all [dyes](WORLD_DYES.md) out of the item the player picks. Only the dyer offers it |
+| `change_look` | Gives the player another look, chosen in the window. Only the [barber](WORLD_LOOKS.md#the-barber-of-brynknot) offers it |
 | `feed` | Fills the player's food up to `feeds_up_to`. In Classic it does nothing for those who have more |
 
 `name` and `text` are the words of Classic. A smith asks for more the higher their own

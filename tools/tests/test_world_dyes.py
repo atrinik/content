@@ -318,6 +318,16 @@ class NewcomersTests(unittest.TestCase):
             self.chests[path] = {"at": [x % 32, y % 32], "proto": "chest"}
             self.documents[path] = {"terrain": {}, "objects": [self.chests[path]]}
 
+    def event_of(self, name):
+        """Return what starts the talk of somebody new."""
+
+        (person,) = (
+            thing["inventory"][0]
+            for thing in self.known["things"]
+            if thing["proto"] == "spawn_point" and thing["inventory"][0]["fields"]["name"] == name
+        )
+        return person["inventory"][0]["fields"]["event"]
+
     def add(self):
         return newcomers.add(self.documents, self.dyes, self.maps)
 
@@ -340,8 +350,7 @@ class NewcomersTests(unittest.TestCase):
         documents = self.add().documents
         offers = documents["defs/trade/tamsin_reed.jsonc"]["fields"]["offers"]
         self.assertEqual(len(offers), 2 * len(self.dyes.ordinary) + 1)
-        person, *_ = (thing for thing in self.known["things"] if "inventory" in thing)
-        event = person["inventory"][0]["inventory"][0]["fields"]["event"]
+        event = self.event_of("Tamsin Reed")
         self.assertIn(f"defs/trade/{event['trade']}.jsonc", documents)
         topics = documents[f"defs/dialogue/{event['dialogue']}.jsonc"]["fields"]["topics"]
         steps = {topic["id"]: topic["steps"] for topic in topics}
@@ -357,8 +366,7 @@ class NewcomersTests(unittest.TestCase):
         self.assertEqual(sum(offer["price"] for offer in offers), 150)  # As the owner chose.
         for name, item in clothes.items():
             self.assertEqual(documents[f"defs/proto/{name}.jsonc"]["fields"], item)
-        _, person, _ = (thing for thing in self.known["things"] if "inventory" in thing)
-        event = person["inventory"][0]["inventory"][0]["fields"]["event"]
+        event = self.event_of("Hilda Woolcott")
         self.assertIn(f"defs/trade/{event['trade']}.jsonc", documents)
         self.assertIn(f"defs/dialogue/{event['dialogue']}.jsonc", documents)
         self.assertNotIn("is_inside", json.dumps(documents))
@@ -621,8 +629,7 @@ class NewcomersTests(unittest.TestCase):
             self.add()
 
     def test_the_fisherman_has_a_text_for_all_weather(self):
-        *_, person = (thing for thing in self.known["things"] if "inventory" in thing)
-        event = person["inventory"][0]["inventory"][0]["fields"]["event"]
+        event = self.event_of("Wendell Pike")
         talk = self.add().documents[f"defs/dialogue/{event['dialogue']}.jsonc"]["fields"]
         self.assertEqual(talk, self.known["fisherman"]["talk"])
         topics = {topic["id"] for topic in talk["topics"]}
@@ -631,6 +638,38 @@ class NewcomersTests(unittest.TestCase):
         (step,) = (step for step in steps if step.get("do") == "tell_weather")
         self.assertEqual(list(step["forecast"]), dialogue.FORECAST)
         self.assertTrue(all(step["forecast"].values()))
+
+    def test_the_barber_changes_looks_and_the_first_is_free(self):
+        documents = self.add().documents
+        event = self.event_of("Rosalind Combe")
+        offers = documents[f"defs/trade/{event['trade']}.jsonc"]["fields"]["offers"]
+        self.assertEqual({offer["service"]["kind"] for offer in offers}, {"change_look"})
+        chosen = {"check": "has_chosen_look"}
+        # Everybody has one of the two, and nobody both.
+        self.assertEqual([(offer["price"], offer["if"]) for offer in offers], [(0, [{**chosen, "not": True}]), (50, [chosen])])
+        talk = documents[f"defs/dialogue/{event['dialogue']}.jsonc"]["fields"]
+        self.assertEqual(talk["openings"], [{"if": [{"check": "can_choose_look"}], "talk": "usual"}, {"talk": "others"}])
+        steps = {(topic["talk"], topic["id"]): topic["steps"] for topic in talk["topics"]}
+        led_to = {(who, step["leads_to"]) for (who, _), found in steps.items() for step in found if "answer" in step}
+        self.assertEqual({("usual", "hello"), ("others", "hello"), ("usual", "same"), *led_to}, steps.keys())
+        # Who cannot choose never gets to her window, and nobody is told the wrong price.
+        self.assertEqual([key for key, found in steps.items() if {"do": "open_trade"} in found], [("usual", "look")])
+        (again, first) = steps["usual", "hello"][0]["choose"]
+        self.assertEqual(again["if"], [chosen])
+        self.assertIn("is free", first["steps"][0]["say"])
+        self.assertIn(f"{offers[1]['price']} copper", steps["usual", "what"][0]["say"])
+
+    def test_the_mirror_speaks_to_whoever_steps_up_to_it(self):
+        things = {thing["proto"]: thing for thing in self.known["things"]}
+        mirror, before = things["mirror_big.111"], things["magic_mouth"]
+        self.assertTrue(mirror["fields"]["blocks_movement"])
+        x, y = mirror["at"]
+        self.assertEqual(before["at"], [x, y + 1])  # North is towards a lower y.
+        name = before["inventory"][0]["fields"]["event"]["does"]
+        does = self.add().documents[f"defs/trigger/{name}.jsonc"]["fields"]
+        self.assertEqual(does["when"], "reach")
+        (case,) = does["cases"]
+        self.assertEqual(case["if"], [{"check": "faces", "direction": "north"}])
 
 
 if __name__ == "__main__":

@@ -38,7 +38,8 @@ already has.
 The definition `look_choices`, of the type `look_choices`, holds `figures/choices.json` with all
 its fields: see [Pictures of people](FIGURES.md#what-players-can-choose).
 [Decision 0011](https://github.com/atrinik/server/blob/main/decisions/0011-look-choices.md) of the
-server says what it does with them. It needs only the numbers and `free_colours`.
+server says what it does with them. It needs only the numbers and `free_colours`; where that is missing, only the values
+of the list can be chosen.
 
 `looks` is new in the world. For each look that a new character can have, which is a definition of
 the kind `player`, it has the definition as `look` and the number of its `people`. The people

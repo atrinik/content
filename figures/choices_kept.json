@@ -10,7 +10,8 @@
     "1": ["body", "body"],
     "2": ["skin", "colour"],
     "3": ["hair_colour", "colour"],
-    "4": ["hair_style", "shape"]
+    "4": ["hair_style", "shape"],
+    "5": ["highlight_colour", "colour"]
   },
   "values": {
     "1.1": "man",
@@ -54,6 +55,26 @@
     "4.7": "ponytail",
     "4.8": "braid",
     "4.9": "long",
-    "4.10": "mohawk"
+    "4.10": "mohawk",
+    "5.1": "raven",
+    "5.2": "black",
+    "5.3": "dark_brown",
+    "5.4": "brown",
+    "5.5": "chestnut",
+    "5.6": "auburn",
+    "5.7": "red",
+    "5.8": "honey",
+    "5.9": "blond",
+    "5.10": "platinum",
+    "5.11": "grey",
+    "5.12": "white",
+    "5.13": "crimson",
+    "5.14": "orange",
+    "5.15": "pink",
+    "5.16": "violet",
+    "5.17": "blue",
+    "5.18": "ice_blue",
+    "5.19": "teal",
+    "5.20": "green"
   }
 }

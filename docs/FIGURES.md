@@ -178,8 +178,8 @@ In both files, a change of what a field means raises `version`.
 
 ## What players can choose
 
-`figures/choices.json` says which body, skin colour, hair colour and hair style a character can
-have. [Decision 0011](https://github.com/atrinik/server/blob/main/decisions/0011-look-choices.md)
+`figures/choices.json` says which body, skin colour, hair colour, hair style and highlights a
+character can have. [Decision 0011](https://github.com/atrinik/server/blob/main/decisions/0011-look-choices.md)
 of the server says why it is made this way. **The game does not use the list yet.** Its form is
 `schemas/look-choices-v1/choices.schema.json`.
 
@@ -188,19 +188,34 @@ nobody has chosen is missing, and then the look follows from gender and name as 
 
 | Part | What it has |
 | --- | --- |
-| `options` | What can be chosen: `number`, `name`, `kind` (`body`, `colour` or `shape`), whether any colour can be taken (`free_colours`), and all `values`, also those that nobody offers |
-| `values` | `number` and `name`, and with it the `colour`, or the `shape`: the name of the piece in the figure files |
+| `options` | What can be chosen: `number`, `name`, `kind`, and all `values`, also those that nobody is offered |
+| `values` | `number`, `name`, and what the kind needs |
 | `peoples` | `number`, `name`, and the `race` of the characters that belong to it |
 | `bodies` of a people | For each value of the option `body` the folder with its `figure`, and its `own` shapes, which it has where nothing was chosen |
 | `animations` of a people | The body that goes with an animation where none was chosen |
 | `offers` of a people | For each option the values that it can choose, in the order on the screen |
 
+The kinds of options:
+
+| `kind` | What a value has | What the option has |
+| --- | --- | --- |
+| `body` | nothing more | `coloured_by`: the option with the colour of the body |
+| `colour` | `colour` | `free_colours`: whether any other colour can be taken as well. Only then it may have no values |
+| `shape` | `shape`: the name of the piece in the figure files | `coloured_by`: the option with the colour of all its areas. `areas`: what the areas of each shape in the list are, in their order; the first is number 1 |
+| `areas` | `areas`: the numbers of areas that take another colour | `on`: the option with these shapes. `coloured_by`: the option with the other colour |
+
 - **0 is none, and chosen**: a bald head. It is no value of the list, but an offer can have it.
 - **A number belongs to its option.** 2 is `porcelain` as a skin and `black` as a hair colour. A
   name is also there only once in its option, but `brown` and `honey` are skins and hair colours.
 - **The names are also for the screen**: `ice_blue` is "Ice blue".
-- **A hair style** replaces `hair` at the same place, and has one area for the hair colour. The one
-  for under a helmet has a name that ends in `_low`. It is the `instead` of the style and no value.
+- **A hair style** replaces `hair` at the same place. It has four areas, and so has the one for
+  under a helmet, whose name ends in `_low`: that is the `instead` of the style and no value.
+  Today's `hair` and `hair_low` keep their single area.
+- **Highlights** need two options: `highlight_colour`, and the way they lie in the hair, such as
+  streaks or tips. The way comes later, as an option of the kind `areas`: streaks would be the
+  areas 2 and 4. All areas have the hair colour unless a way and a highlight colour are
+  chosen. The highlight colour is not offered before the way is, and shows only on the hair styles
+  of the list.
 - **Ten hair styles have their numbers, but nobody is offered one yet**, because their pictures are
   not here. A bald head is not offered before they are, or nobody could get hair again.
 - **Dwarves and thelra** have their numbers and are offered nothing until they have bodies.
@@ -263,8 +278,9 @@ A test keeps the lists for the players as they are.
 - a number, name, race or shape that is there twice, or a value that does not fit its kind
 - a people that is offered something without having every body
 - a style that is offered although one of the bodies lacks its picture, the one for under a
-  helmet included, or that has another number of areas than one
-- a bald head that is offered without any hair style
+  helmet included, or that has another number of areas than the list says
+- a colour or a way that is offered although nothing shows it
+- a bald head, or no way, that is offered without anything else
 - a skin or hair colour of `outfits.json` that is missing, has another tone or is not offered
 - a look of a new character without a people, or with the body of the other gender
 

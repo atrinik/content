@@ -14,7 +14,7 @@ from tools.world_conversion.source import Values, load_prototypes
 
 
 ROOT = Path(__file__).resolve().parents[2]
-BODY, SKIN, HAIR_COLOUR, HAIR_STYLE = 1, 2, 3, 4
+BODY, SKIN, HAIR_COLOUR, HAIR_STYLE, HIGHLIGHT = 1, 2, 3, 4, 5
 
 
 class ValidateChoicesTest(unittest.TestCase):
@@ -39,9 +39,9 @@ class ValidateChoicesTest(unittest.TestCase):
 
     def draw(self, shape: str, *bodies: str) -> None:
         for body in bodies:
-            low = f"{shape}_low"
-            self.figures[body][shape] = {**self.figures[body]["hair"], "instead": low}
-            self.figures[body][low] = self.figures[body]["hair_low"]
+            low, areas = f"{shape}_low", ["cloth"] * 4
+            self.figures[body][shape] = {**self.figures[body]["hair"], "instead": low, "areas": areas}
+            self.figures[body][low] = {**self.figures[body]["hair_low"], "areas": areas}
 
     def codes(self) -> set[str]:
         return {found["code"] for found in check(self.choices, self.figures, self.outfits, self.players)}
@@ -74,13 +74,14 @@ class ValidateChoicesTest(unittest.TestCase):
         # The half-elves have the same bodies, but nobody has said that they can choose it.
         self.assertEqual(not_offered(self.choices, self.figures), [{"people": "half_elf", "shape": "hair_parted"}])
 
-    def test_a_style_has_one_colour_and_a_version_for_under_a_hat(self):
+    def test_a_style_has_all_areas_and_a_version_for_under_a_hat(self):
         self.offer(self.human, HAIR_STYLE, [1])
         for wrong in (
             lambda pieces: pieces.pop("hair_parted_low"),
             lambda pieces: pieces["hair_parted"].pop("instead"),
             lambda pieces: pieces["hair_parted"].update(place="head"),
-            lambda pieces: pieces["hair_parted"].update(areas=["cloth", "cloth"]),
+            lambda pieces: pieces["hair_parted"].update(areas=["cloth"]),
+            lambda pieces: pieces["hair_parted_low"].update(areas=["cloth"]),
         ):
             self.draw("hair_parted", "man", "woman")
             self.assertEqual(self.codes(), set())
@@ -139,10 +140,53 @@ class ValidateChoicesTest(unittest.TestCase):
         self.assertEqual(self.codes(), {"shape-with-another-name"})
         self.choices = copy.deepcopy(self.real)
         self.option(HAIR_STYLE)["free_colours"] = True
-        self.assertEqual(self.codes(), {"free-colours-for-no-colour"})
+        self.assertEqual(self.codes(), {"option-of-another-kind"})
+        self.choices = copy.deepcopy(self.real)
+        self.option(HAIR_STYLE)["coloured_by"] = BODY
+        self.assertEqual(self.codes(), {"coloured-by-no-colour"})
         self.choices = copy.deepcopy(self.real)
         self.option(BODY)["kind"] = "shape"
         self.assertIn("not-one-option-for-the-body", self.codes())
+
+    def test_only_free_colours_need_no_values(self):
+        self.option(HIGHLIGHT)["values"] = []
+        self.assertEqual(self.codes(), {"option-without-values"})
+        self.option(HIGHLIGHT)["free_colours"] = True
+        self.assertEqual(self.codes(), set())
+        self.offer(self.human, SKIN, [])
+        self.assertIn("nothing-offered", self.codes())
+
+    def add_way(self, **changes) -> dict:
+        streaks = {"number": 1, "name": "streaks", "areas": [2, 4]}
+        way = {"number": 6, "name": "highlight_way", "kind": "areas", "on": HAIR_STYLE, "coloured_by": HIGHLIGHT}
+        self.choices["options"].append({**way, "values": [streaks], **changes})
+        return streaks
+
+    def test_highlights_have_the_colours_of_hair(self):
+        self.assertEqual(self.option(HIGHLIGHT)["values"], self.option(HAIR_COLOUR)["values"])
+        self.assertEqual(len(self.option(HAIR_STYLE)["areas"]), 4)
+
+    def test_highlights_are_offered_only_where_they_show(self):
+        self.offer(self.human, HIGHLIGHT, [1, 2])
+        self.assertEqual(self.codes(), {"offered-but-nothing-shows-it"})
+        self.add_way()
+        self.offer(self.human, 6, [0, 1])
+        self.assertEqual(self.codes(), {"offered-but-nothing-shows-it"})
+        self.draw("hair_parted", "man", "woman")
+        self.offer(self.human, HAIR_STYLE, [1])
+        self.assertEqual(self.codes(), set())
+        self.offer(self.human, 6, [0])
+        self.assertEqual(self.codes(), {"none-does-not-fit"})
+
+    def test_a_way_names_areas_that_the_shapes_have(self):
+        streaks = self.add_way()
+        self.assertEqual(self.codes(), set())
+        for areas in ([2, 2], [5]):
+            streaks["areas"] = areas
+            self.assertEqual(self.codes(), {"unknown-areas"})
+        self.choices["options"].pop()
+        self.add_way(on=SKIN)
+        self.assertEqual(self.codes(), {"areas-of-no-shape"})
 
     def test_everybody_can_go_back_to_the_colours_of_the_name(self):
         self.option(HAIR_COLOUR)["values"][1]["colour"] = "#000000"
@@ -177,7 +221,7 @@ class ValidateChoicesTest(unittest.TestCase):
             lambda: self.option(SKIN)["values"][0].update(number=0),
             lambda: self.option(SKIN)["values"][0].update(number=1 << 24),
             lambda: self.option(SKIN)["values"][0].update(colour="red"),
-            lambda: self.option(SKIN).pop("free_colours"),
+            lambda: self.option(SKIN).pop("values"),
             lambda: self.choices["peoples"][0].update(words="Humans"),
         ):
             self.choices = copy.deepcopy(self.real)
@@ -206,7 +250,7 @@ class KeptNumbersTest(unittest.TestCase):
         self.choices["options"][1]["values"][0]["name"] = "chalk"
         self.assertEqual(self.codes(), ["number-means-something-else"])
         self.choices = load_json(ROOT / CHOICES)
-        self.choices["options"][3]["kind"] = "colour"
+        self.choices["options"][3]["kind"] = "areas"
         self.assertEqual(self.codes(), ["number-means-something-else"])
         self.choices = load_json(ROOT / CHOICES)
         dwarf, thelra = self.choices["peoples"][2:]

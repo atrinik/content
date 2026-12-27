@@ -1,7 +1,7 @@
 {
   "version": 1,
   "options": [
-    {"number": 1, "name": "body", "kind": "body", "free_colours": false, "values": [
+    {"number": 1, "name": "body", "kind": "body", "coloured_by": 2, "values": [
       {"number": 1, "name": "man"},
       {"number": 2, "name": "woman"}
     ]},
@@ -39,7 +39,8 @@
       {"number": 19, "name": "teal", "colour": "#1fa79c"},
       {"number": 20, "name": "green", "colour": "#4f9f3a"}
     ]},
-    {"number": 4, "name": "hair_style", "kind": "shape", "free_colours": false, "values": [
+    {"number": 4, "name": "hair_style", "kind": "shape", "coloured_by": 3,
+     "areas": ["hair", "streaks", "tips", "tips_of_streaks"], "values": [
       {"number": 1, "name": "parted", "shape": "hair_parted"},
       {"number": 2, "name": "shoulder", "shape": "hair_shoulder"},
       {"number": 3, "name": "shaved", "shape": "hair_shaved"},
@@ -50,6 +51,28 @@
       {"number": 8, "name": "braid", "shape": "hair_braid"},
       {"number": 9, "name": "long", "shape": "hair_long"},
       {"number": 10, "name": "mohawk", "shape": "hair_mohawk"}
+    ]},
+    {"number": 5, "name": "highlight_colour", "kind": "colour", "free_colours": false, "values": [
+      {"number": 1, "name": "raven", "colour": "#1c1f2b"},
+      {"number": 2, "name": "black", "colour": "#33302f"},
+      {"number": 3, "name": "dark_brown", "colour": "#4a3020"},
+      {"number": 4, "name": "brown", "colour": "#6b452e"},
+      {"number": 5, "name": "chestnut", "colour": "#8a4a2a"},
+      {"number": 6, "name": "auburn", "colour": "#7b2f21"},
+      {"number": 7, "name": "red", "colour": "#bc5527"},
+      {"number": 8, "name": "honey", "colour": "#a97b42"},
+      {"number": 9, "name": "blond", "colour": "#d9b368"},
+      {"number": 10, "name": "platinum", "colour": "#f0dfb4"},
+      {"number": 11, "name": "grey", "colour": "#a9a8a6"},
+      {"number": 12, "name": "white", "colour": "#e4e1da"},
+      {"number": 13, "name": "crimson", "colour": "#c4203a"},
+      {"number": 14, "name": "orange", "colour": "#ec7a22"},
+      {"number": 15, "name": "pink", "colour": "#ec7fb4"},
+      {"number": 16, "name": "violet", "colour": "#8a4cc8"},
+      {"number": 17, "name": "blue", "colour": "#3163d2"},
+      {"number": 18, "name": "ice_blue", "colour": "#9ed3ee"},
+      {"number": 19, "name": "teal", "colour": "#1fa79c"},
+      {"number": 20, "name": "green", "colour": "#4f9f3a"}
     ]}
   ],
   "peoples": [

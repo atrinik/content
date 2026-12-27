@@ -35,8 +35,14 @@ SCHEMA = Path("schemas/look-choices-v1/choices.schema.json")
 VERSION = 1
 KINDS = ("peoples", "options", "values")
 NONE = 0
-# What a value of each kind has besides number and name.
-HOLDS = {"body": set(), "colour": {"colour"}, "shape": {"shape"}}
+# What an option of each kind has besides number, name, kind and values, and what its values have.
+OPTION_HOLDS = {
+    "body": {"coloured_by"},
+    "colour": {"free_colours"},
+    "shape": {"coloured_by", "areas"},
+    "areas": {"coloured_by", "on"},
+}
+HOLDS = {"body": set(), "colour": {"colour"}, "shape": {"shape"}, "areas": {"areas"}}
 # Which options outfits.json gives by the name of a character, and where its colours are.
 SKIN, HAIR = "skin", "hair_colour"
 # The server and the page refuse more, see decision 0011 of the server.
@@ -66,8 +72,13 @@ def _check_names(choices: Mapping[str, Any]) -> Iterator[Finding]:
             for value in _twice(row[key] for row in rows if key in row):
                 yield {"code": "there-twice", "in": where, key: value}
     for option in choices["options"]:
-        if option["free_colours"] and option["kind"] != "colour":
-            yield {"code": "free-colours-for-no-colour", "option": option["name"]}
+        here = {"option": option["name"]}
+        if option.keys() - {"number", "name", "kind", "values"} != OPTION_HOLDS[option["kind"]]:
+            yield {"code": "option-of-another-kind", **here}
+        elif not option["values"] and not option.get("free_colours"):
+            yield {"code": "option-without-values", **here}
+        for area in _twice(option.get("areas", ())):
+            yield {"code": "there-twice", "in": option["name"], "area": area}
         for value in option["values"]:
             if value.keys() - {"number", "name"} != HOLDS[option["kind"]]:
                 yield {"code": "value-of-another-kind", "option": option["name"], "value": value["name"]}
@@ -75,21 +86,52 @@ def _check_names(choices: Mapping[str, Any]) -> Iterator[Finding]:
                 yield {"code": "shape-with-another-name", "option": option["name"], "value": value["name"]}
     if sum(option["kind"] == "body" for option in choices["options"]) != 1:
         yield {"code": "not-one-option-for-the-body"}
+    options = {option["number"]: option for option in choices["options"]}
+    for option in choices["options"]:
+        here = {"option": option["name"]}
+        if "coloured_by" in option and options.get(option["coloured_by"], {}).get("kind") != "colour":
+            yield {"code": "coloured-by-no-colour", **here}
+        if "on" not in option:
+            continue
+        shapes = options.get(option["on"], {})
+        if shapes.get("kind") != "shape":
+            yield {"code": "areas-of-no-shape", **here}
+            continue
+        for value in option["values"]:
+            areas = value.get("areas", ())
+            if _twice(areas) or max(areas, default=0) > len(shapes.get("areas", ())):
+                yield {"code": "unknown-areas", **here, "value": value["name"]}
     animations = [row["animation"] for people in choices["peoples"] for row in people["animations"]]
     for animation in _twice(animations):
         yield {"code": "there-twice", "in": "peoples", "animation": animation}
 
 
-def _is_drawn(shape: str, own: Optional[str], pieces: Shapes) -> bool:
+def _is_drawn(shape: str, areas: int, own: Optional[str], pieces: Shapes) -> bool:
     """Say whether a body has a piece that can be worn instead of its own, also under a hat."""
 
     piece = pieces.get(shape)
-    if piece is None or len(piece["areas"]) != 1:
+    if piece is None or len(piece["areas"]) != areas:
         return False
-    if own is None:
+    if own is None or "instead" not in pieces[own]:
+        return own is None or piece["place"] == pieces[own]["place"]
+    low = pieces.get(piece.get("instead", ""))
+    return piece["place"] == pieces[own]["place"] and low is not None and len(low["areas"]) == areas
+
+
+def _is_shown(option: Mapping[str, Any], people: Mapping[str, Any], options: Mapping[int, Mapping[str, Any]]) -> bool:
+    """Say whether somebody of the people can see a difference when this option is chosen."""
+
+    offered = {row["option"] for row in people["offers"]}
+    if option["kind"] == "areas":
+        return option["on"] in offered
+    if option["kind"] != "colour":
         return True
-    has_low = "instead" not in pieces[own] or piece.get("instead") in pieces
-    return piece["place"] == pieces[own]["place"] and has_low
+    has = {mine["option"] for row in people["bodies"] for mine in row["own"]}
+    return any(
+        other["kind"] == "body" or number in offered or number in has
+        for number, other in options.items()
+        if other.get("coloured_by") == option["number"]
+    )
 
 
 def _check_people(
@@ -131,10 +173,14 @@ def _check_people(
         option = options[number]
         named = {value["number"]: value for value in option["values"]}
         here = {**where, "option": option["name"]}
+        if not values and not option.get("free_colours"):
+            yield {"code": "nothing-offered", **here}
+        if not _is_shown(option, people, options):
+            yield {"code": "offered-but-nothing-shows-it", **here}
         if _twice(values):
             yield {"code": "value-offered-twice", **here, "values": _twice(values)}
         # Whoever is bald needs a way back to some hair.
-        if NONE in values and (option["kind"] != "shape" or len(values) == 1):
+        if NONE in values and (option["kind"] not in ("shape", "areas") or len(values) == 1):
             yield {"code": "none-does-not-fit", **here}
         for value in values:
             if value == NONE:
@@ -144,7 +190,8 @@ def _check_people(
             elif option["kind"] == "shape":
                 for row in people["bodies"]:
                     shape = named[value]["shape"]
-                    if not _is_drawn(shape, own.get((row["body"], number)), figures[row["figure"]]):
+                    areas = len(option["areas"])
+                    if not _is_drawn(shape, areas, own.get((row["body"], number)), figures[row["figure"]]):
                         yield {"code": "offered-without-picture", **here, "shape": shape, "figure": row["figure"]}
 
 

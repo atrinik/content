@@ -17,7 +17,7 @@ def png(width: int, height: int) -> bytes:
     return b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR" + width.to_bytes(4, "big") + height.to_bytes(4, "big")
 
 
-STAND = [[[0, 0, 0, 4, 6, 2, 1], None], *[None] * 7]
+STAND = [[[0, 0, 0, 4, 6, 2, 1], None] for _ in range(8)]
 FIGURE = {
     "format": "tilewright.figure/1",
     "pixels": 2,
@@ -31,7 +31,7 @@ FIGURE = {
     "shapes": {
         "hat": {
             "place": "head", "areas": ["cloth"],
-            "art": {"person": {"frames": {"stand": [[[0, 4, 0, 4, 6, 6, 6], None], *[None] * 7]}}},
+            "art": {"person": {"frames": {"stand": [[[0, 4, 0, 4, 6, 6, 6], None] for _ in range(8)]}}},
         }
     },
 }
@@ -97,11 +97,24 @@ class ValidateFiguresTest(unittest.TestCase):
         frames = self.whole["bodies"]["man"]["art"]["frames"]
         frames["stand"][0].append(None)
         self.assertEqual(self.codes(), ["half-size-differs", "number-of-frames"])
-        frames["stand"] = [None] * 7
+        frames["stand"] = [STAND[0]] * 7
         self.assertEqual(self.codes(), ["half-size-differs", "unknown-action-or-facings"])
         frames.clear()
-        frames["dance"] = [None] * 8
-        self.assertEqual(self.codes(), ["half-size-differs", "unknown-action-or-facings"])
+        frames["dance"] = [STAND[0]] * 8
+        self.assertEqual(self.codes(), ["half-size-differs", "nothing-to-see", "unknown-action-or-facings"])
+
+    def test_every_piece_can_be_seen_from_all_sides_in_all_actions(self):
+        hats = [figure["shapes"]["hat"]["art"]["person"]["frames"] for figure in (self.whole, self.half)]
+        for nothing in (None, [None, None]):
+            for frames in hats:
+                frames["stand"][3] = nothing
+            self.assertEqual(self.codes(), ["nothing-to-see"])
+        for frames in hats:
+            frames["stand"][3] = STAND[0]
+        self.assertEqual(self.codes(), [])
+        for frames in hats:
+            frames.clear()
+        self.assertEqual(self.codes(), ["nothing-to-see"])
 
     def points(self, entry, frames: int = 2, facings: int = 8, action: str = "stand") -> None:
         for figure in (self.whole, self.half):
@@ -140,8 +153,8 @@ class ValidateFiguresTest(unittest.TestCase):
             lambda figure: figure["shapes"].pop("hat"),
             lambda figure: figure["shapes"]["hat"]["areas"].append("cloth"),
             lambda figure: figure["shapes"]["hat"].update(takes=["hair"]),
-            lambda figure: figure["shapes"]["hat"]["art"]["person"]["frames"]["stand"].__setitem__(0, None),
-            lambda figure: figure["shapes"]["hat"]["art"]["person"]["frames"]["stand"][0].__setitem__(0, None),
+            lambda figure: figure["shapes"]["hat"]["art"]["person"]["frames"]["stand"].__setitem__(1, STAND[0][:1] * 2),
+            lambda figure: figure["shapes"]["hat"]["art"]["person"]["frames"]["stand"][0].__setitem__(1, STAND[0][0]),
             lambda figure: figure["bodies"]["man"].update(areas=["leather"]),
             lambda figure: figure["places"][0].update(lift=2),
             lambda figure: figure.update(rest="walk"),
@@ -161,7 +174,7 @@ class ValidateFiguresTest(unittest.TestCase):
         self.half["actions"]["stand"]["millis"] = [still]
         for piece in (self.half["bodies"]["man"]["art"], self.half["shapes"]["hat"]["art"]["person"]):
             for facings in (piece["frames"], *piece.get("points", {}).values()):
-                facings["stand"][0] = facings["stand"][0][:1]
+                facings["stand"] = [frames and frames[:1] for frames in facings["stand"]]
         self.half["sheets"][0].update(color="man.body.half.png", guide="man.body.half.guide.png")
         return self.codes()
 

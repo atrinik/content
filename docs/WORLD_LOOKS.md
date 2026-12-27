@@ -45,7 +45,7 @@ missing, only the values of the list can be chosen.
 the kind `player`, it has the definition as `look` and the number of its `people`. The people
 follows from the race. A race without a people stops the converter.
 
-No server reads the definition yet. Server 1.61.0 ignores it.
+The server reads the definition since version 1.63.0. Older ones ignore it.
 
 ## Magic
 

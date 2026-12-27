@@ -25,6 +25,7 @@ from tools.validate_exits import validate as validate_exits
 from tools.validate_figures import validate as validate_figures
 from tools.validate_models import validate as validate_models
 from tools.validate_floors import validate as validate_floors
+from tools.validate_choices import validate as validate_choices
 from tools.validate_dyes import validate as validate_dyes
 from tools.validate_looks import validate as validate_looks
 from tools.validate_tiling import validate as validate_tiling
@@ -85,6 +86,7 @@ def main() -> int:
             "tools.tests.test_python_commands",
             "tools.tests.test_python_scripts",
             "tools.tests.test_status_icons",
+            "tools.tests.test_validate_choices",
             "tools.tests.test_validate_dyes",
             "tools.tests.test_validate_exits",
             "tools.tests.test_validate_figures",
@@ -203,6 +205,19 @@ def main() -> int:
         "are as before. {others} items have another picture than before.".format(
             others=len(dyes_report["items_with_another_picture"]), **dyes_report["scan"]
         ),
+        flush=True,
+    )
+    choices_report = validate_choices(ROOT)
+    if not choices_report["ok"]:
+        raise ValueError(
+            "what players can choose does not fit the figure files, characters would change, or new"
+            " numbers are missing (python3 tools/validate_choices.py --add): {}".format(
+                json.dumps(choices_report["diagnostics"], sort_keys=True)
+            )
+        )
+    print(
+        "Choices: {values} values for looks keep their numbers; {offers} of {peoples} peoples "
+        "can choose.".format(**choices_report["scan"]),
         flush=True,
     )
     models_report = validate_models(ROOT)

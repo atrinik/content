@@ -76,7 +76,9 @@
   `tools/validate_looks.py`, both part of the aggregate validator, check them.
   A new picture of an item that can be worn needs a line in `figures/looks.json`. Never
   change the order or length of the lists in `figures/outfits.json`: players would look
-  like somebody else.
+  like somebody else. `figures/choices.json` says what players can choose for their look.
+  Characters hold its numbers, so never change or reuse one; `tools/validate_choices.py`
+  checks it, and `--add` puts new numbers into `figures/choices_kept.json`.
 - `materials/kinds.json` says for each old wall, rock and roof picture which shape and
   material clients draw instead; `docs/WALL_KINDS.md` explains it and
   `tools/validate_wall_kinds.py`, part of the aggregate validator, checks it. A map that

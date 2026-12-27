@@ -133,6 +133,7 @@ end
 """
 
 REAL_LOOKS = Path(__file__).resolve().parents[2] / "figures/looks.json"
+REAL_CHOICES = REAL_LOOKS.with_name("choices.json")
 LOOKS = {
     "version": 1,
     # Every dye has a pot, so they are the real ones, such as woad.
@@ -233,6 +234,7 @@ def add_looks(test):
     """Give the small world of a test some looks, none of which gives away an item."""
 
     test.add("figures/looks.json", json.dumps(LOOKS))
+    test.add("figures/choices.json", REAL_CHOICES.read_text(encoding="utf-8"))
     test.add("figures/man/man.figure.json", json.dumps(FIGURE))
     nothing = mock.patch.dict(by_hand(), {"only_special": []})
     nothing.start()
@@ -610,6 +612,36 @@ class WorldConversionTests(unittest.TestCase):
             self.add("arch/new.arc", f"Object axe\n{item}\nend\n")
             with self.assertRaisesRegex(ConversionError, message):
                 self.convert()
+
+    def test_the_world_says_what_players_can_choose(self):
+        player = "Object {}\ntype 1\nlayer 6\nrace {}\nend\n"
+        self.add("arch/players.arc", player.format("Dwarf_male", "dwarf") + player.format("half_elf", "half-elf"))
+        self.add_map("a", lawn())
+        world = self.convert()
+        output = self.check_written(world)
+        fields = world.documents["defs/look_choices/look_choices.jsonc"]["fields"]
+        self.assertEqual(
+            fields["looks"], [{"look": "dwarf_male", "people": 3}, {"look": "half_elf", "people": 2}]
+        )
+        real = json.loads(REAL_CHOICES.read_text(encoding="utf-8"))
+        self.assertEqual([fields["options"], fields["peoples"]], [real["options"], real["peoples"]])
+
+        path = output / "defs/look_choices/look_choices.jsonc"
+        good = path.read_text(encoding="utf-8")
+        for old, new, message in (
+            ("#f8dfd0", "#f8dfd1", "what players can choose"),
+            ('"values": [1, 2]', '"values": [1]', "what players can choose"),
+            ('"look": "dwarf_male", "people": 3', '"look": "dwarf_male", "people": 4', "another people"),
+            ('{"look": "dwarf_male", "people": 3},\n', "", "another people"),
+        ):
+            self.assertIn(old, good)
+            path.write_text(good.replace(old, new, 1), encoding="utf-8")
+            with self.assertRaisesRegex(ConversionError, message):
+                self.compare(output, world)
+
+        self.add("arch/players.arc", player.format("ogre_male", "ogre"))
+        with self.assertRaisesRegex(ConversionError, "no people for the race 'ogre'"):
+            self.convert()
 
     def test_things_at_places_can_have_a_special_look(self):
         self.add(

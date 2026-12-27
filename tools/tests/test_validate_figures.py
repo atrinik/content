@@ -8,7 +8,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from tools.validate_figures import main, validate
+from tools.validate_figures import SHARED_FILES, main, validate
 
 
 def png(width: int, height: int) -> bytes:
@@ -44,7 +44,7 @@ class ValidateFiguresTest(unittest.TestCase):
         self.root = Path(temporary_directory.name)
         self.folder = self.root / "figures" / "man"
         self.folder.mkdir(parents=True)
-        for name in ("COPYING", "credits.md", "dyes_kept.json", "looks.json", "outfits.json"):
+        for name in SHARED_FILES:
             (self.root / "figures" / name).write_text("Ann", encoding="utf-8")
         self.whole = copy.deepcopy(FIGURE)
         self.half = copy.deepcopy(FIGURE)

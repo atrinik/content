@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atrinik.org/schema/content/look-choices-v1/choices.schema.json",
+  "title": "What players can choose for the look of a character",
+  "description": "figures/choices.json. docs/FIGURES.md explains the fields.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "options",
+    "peoples"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/option"
+      },
+      "minItems": 1,
+      "maxItems": 64
+    },
+    "peoples": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/people"
+      },
+      "minItems": 1,
+      "maxItems": 16
+    }
+  },
+  "$defs": {
+    "option": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "number",
+        "name",
+        "kind",
+        "free_colours",
+        "values"
+      ],
+      "properties": {
+        "number": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16777215
+        },
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,39}$"
+        },
+        "kind": {
+          "enum": [
+            "body",
+            "colour",
+            "shape"
+          ]
+        },
+        "free_colours": {
+          "description": "Whether any colour can be chosen, and not only those of the list.",
+          "type": "boolean"
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/value"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "value": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "number",
+        "name"
+      ],
+      "properties": {
+        "number": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16777215
+        },
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,39}$"
+        },
+        "colour": {
+          "description": "Only for the kind colour.",
+          "type": "string",
+          "pattern": "^#[0-9a-f]{6}$"
+        },
+        "shape": {
+          "description": "Only for the kind shape: the name of the piece in the figure files.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,39}$"
+        }
+      }
+    },
+    "people": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "number",
+        "name",
+        "race",
+        "bodies",
+        "animations",
+        "offers"
+      ],
+      "properties": {
+        "number": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16777215
+        },
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,39}$"
+        },
+        "race": {
+          "description": "The race of the characters, as in the archetypes of players.",
+          "type": "string",
+          "minLength": 1
+        },
+        "bodies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/body"
+          }
+        },
+        "animations": {
+          "description": "The body that goes with an animation if none was chosen.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "animation",
+              "body"
+            ],
+            "properties": {
+              "animation": {
+                "type": "string",
+                "minLength": 1
+              },
+              "body": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 16777215
+              }
+            }
+          }
+        },
+        "offers": {
+          "description": "In the order on the screen. 0 is none, such as a bald head.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "option",
+              "values"
+            ],
+            "properties": {
+              "option": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 16777215
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 16777215
+                },
+                "minItems": 1,
+                "maxItems": 1024
+              }
+            }
+          },
+          "maxItems": 64
+        }
+      }
+    },
+    "body": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "body",
+        "figure",
+        "own"
+      ],
+      "properties": {
+        "body": {
+          "description": "A value of the option of the kind body.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16777215
+        },
+        "figure": {
+          "description": "The folder with its figure files.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,39}$"
+        },
+        "own": {
+          "description": "What the body has where nothing was chosen, such as its hair.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "option",
+              "shape"
+            ],
+            "properties": {
+              "option": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 16777215
+              },
+              "shape": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,39}$"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

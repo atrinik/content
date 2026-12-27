@@ -8,7 +8,8 @@ from pathlib import Path
 import re
 from typing import Any, Mapping, NamedTuple, Optional
 
-from . import ConversionError, weather
+from . import ConversionError, choices, weather
+from .choices import LOOK_CHOICES
 from .dialogue import Dialogues, Places, TalkFinding, find_uses, schemas
 from .dyes import refuse_special_pots
 from .exits import Exits, Place
@@ -223,6 +224,9 @@ class Builder:
         )
         documents[f"defs/{ITEM_LOOKS}/{ITEM_LOOKS}.jsonc"] = _document(
             ITEM_LOOKS, ITEM_LOOKS, self.looks.fields()
+        )
+        documents[f"defs/{LOOK_CHOICES}/{LOOK_CHOICES}.jsonc"] = _document(
+            LOOK_CHOICES, LOOK_CHOICES, choices.fields_of(self.source.choices, self.values)
         )
         talks = self.talks
         trades = Trades(self.shops, self.traders.values(), talks, self._told)
@@ -699,7 +703,7 @@ def _profile(table: Names, treasure_depth: int) -> dict[str, Any]:
         "profile/profile.jsonc": {
             "format": "tilewright.profile/1",
             "id": "atrinik",
-            "version": "0.11.0",
+            "version": "0.12.0",
             "projection": {"kind": "isometric", "tile_width": 48, "tile_height": 24},
             "render_layers": list(LAYERS),
             "ground_layers": ["floor", "mask"],
@@ -714,6 +718,7 @@ def _profile(table: Names, treasure_depth: int) -> dict[str, Any]:
                 "trigger": {"schema": "schema/trigger.jsonc"},
                 "level_table": {"schema": "schema/level_table.jsonc"},
                 ITEM_LOOKS: {"schema": f"schema/{ITEM_LOOKS}.jsonc"},
+                LOOK_CHOICES: {"schema": f"schema/{LOOK_CHOICES}.jsonc"},
                 **{name: {"schema": f"schema/{name}.jsonc"} for name in weather.schemas()},
             },
             "object_fields": "schema/object.jsonc",
@@ -733,6 +738,7 @@ def _profile(table: Names, treasure_depth: int) -> dict[str, Any]:
         "profile/schema/trade.jsonc": schema(trade_schema()),
         "profile/schema/level_table.jsonc": schema(level_schema()),
         f"profile/schema/{ITEM_LOOKS}.jsonc": schema(look_schema()),
+        f"profile/schema/{LOOK_CHOICES}.jsonc": schema(choices.schema()),
         **{
             f"profile/schema/{name}.jsonc": schema(fields)
             for name, fields in weather.schemas().items()
@@ -778,6 +784,6 @@ def _text(document: Mapping[str, Any]) -> str:
         depth = 5
     elif "terrain" in document:
         depth = 4
-    elif document.get("fields", {}).keys() & {"entries", "levels", "pictures"}:
+    elif document.get("fields", {}).keys() & {"entries", "levels", "pictures", "peoples"}:
         depth = 3
     return lines(document, "", depth) + "\n"

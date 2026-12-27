@@ -33,6 +33,19 @@ already has.
 - **Never rename or remove a dye**: an item keeps the names of its dyes. The check of
   [dyes](WORLD_DYES.md#what-must-not-change-any-more) stops whoever does, or moves an area.
 
+## What players can choose
+
+The definition `look_choices`, of the type `look_choices`, holds `figures/choices.json` with all
+its fields: see [Pictures of people](FIGURES.md#what-players-can-choose).
+[Decision 0011](https://github.com/atrinik/server/blob/main/decisions/0011-look-choices.md) of the
+server says what it does with them. It needs only the numbers and `free_colours`.
+
+`looks` is new in the world. For each look that a new character can have, which is a definition of
+the kind `player`, it has the definition as `look` and the number of its `people`. The people
+follows from the race. A race without a people stops the converter.
+
+No server reads the definition yet. Server 1.61.0 ignores it.
+
 ## Magic
 
 The world has no field for the magic that others see, because an item can become magical in

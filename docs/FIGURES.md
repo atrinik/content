@@ -2,7 +2,8 @@
 
 `figures/` has the finished pictures of a man and a woman, with hair, plain clothes,
 armour and weapons. `looks.json` says which pieces show an item, and `outfits.json` which
-skin, hair and clothes a player has. The web client draws them.
+skin, hair and clothes a player has. The web client draws them. `choices.json` says what players
+can choose instead.
 
 ## Files
 
@@ -175,6 +176,49 @@ else. A colour may change; it changes for everybody who has it.
 
 In both files, a change of what a field means raises `version`.
 
+## What players can choose
+
+`figures/choices.json` says which body, skin colour, hair colour and hair style a character can
+have. [Decision 0011](https://github.com/atrinik/server/blob/main/decisions/0011-look-choices.md)
+of the server says why it is made this way. **The game does not use the list yet.** Its form is
+`schemas/look-choices-v1/choices.schema.json`.
+
+Characters hold only numbers: that of an option, and that of the value chosen there. What
+nobody has chosen is missing, and then the look follows from gender and name as above.
+
+| Part | What it has |
+| --- | --- |
+| `options` | What can be chosen: `number`, `name`, `kind` (`body`, `colour` or `shape`), whether any colour can be taken (`free_colours`), and all `values`, also those that nobody offers |
+| `values` | `number` and `name`, and with it the `colour`, or the `shape`: the name of the piece in the figure files |
+| `peoples` | `number`, `name`, and the `race` of the characters that belong to it |
+| `bodies` of a people | For each value of the option `body` the folder with its `figure`, and its `own` shapes, which it has where nothing was chosen |
+| `animations` of a people | The body that goes with an animation where none was chosen |
+| `offers` of a people | For each option the values that it can choose, in the order on the screen |
+
+- **0 is none, and chosen**: a bald head. It is no value of the list, but an offer can have it.
+- **A number belongs to its option.** 2 is `porcelain` as a skin and `black` as a hair colour. A
+  name is also there only once in its option, but `brown` and `honey` are skins and hair colours.
+- **The names are also for the screen**: `ice_blue` is "Ice blue".
+- **A hair style** replaces `hair` at the same place, and has one area for the hair colour. The one
+  for under a helmet has a name that ends in `_low`. It is the `instead` of the style and no value.
+- **Ten hair styles have their numbers, but nobody is offered one yet**, because their pictures are
+  not here. A bald head is not offered before they are, or nobody could get hair again.
+- **Dwarves and thelra** have their numbers and are offered nothing until they have bodies.
+
+### Numbers are for ever
+
+`figures/choices_kept.json` has every people, option and value that was once released: peoples
+with their race, options with their kind, values as `option.value`. A number that is gone or means
+something else would change characters, so the check stops. After adding something, run
+
+```sh
+python3 tools/validate_choices.py --add
+```
+
+It only adds, and it adds nothing if an old line does not fit. Never edit an old line by hand.
+What is offered, the order, and the tone of a colour may change. A new tone changes everybody who
+has it. What shall not be chosen any more leaves the offers and stays in `values`.
+
 ## Credit and release
 
 `figures/COPYING` says how to credit the pictures, and `figures/credits.md` lists the
@@ -211,3 +255,17 @@ form. The renderer refuses a figure file that breaks the others.
 - an outfit that does not have exactly the pieces and areas that `areas` names
 
 A test keeps the lists for the players as they are.
+
+`python3 tools/validate_choices.py --check` is part of it too. It fails on
+
+- a number of `choices_kept.json` that is gone or means something else, or a new one that is not
+  in there
+- a number, name, race or shape that is there twice, or a value that does not fit its kind
+- a people that is offered something without having every body
+- a style that is offered although one of the bodies lacks its picture, the one for under a
+  helmet included, or that has another number of areas than one
+- a bald head that is offered without any hair style
+- a skin or hair colour of `outfits.json` that is missing, has another tone or is not offered
+- a look of a new character without a people, or with the body of the other gender
+
+`drawn_but_not_offered` in its report names the styles that could be offered now.

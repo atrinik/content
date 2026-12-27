@@ -10,7 +10,7 @@ import argparse
 import json
 from pathlib import Path
 import sys
-from typing import Any, Callable, Iterator, Mapping, Optional
+from typing import Any, Callable, Collection, Iterator, Mapping, Optional
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -41,6 +41,17 @@ def _png_size(path: Path) -> Optional[list[int]]:
     if len(data) < 24 or data[:8] != b"\x89PNG\r\n\x1a\n" or data[12:16] != b"IHDR":
         return None
     return [int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")]
+
+
+def _soft_endings(folder: Path) -> tuple[str, ...]:
+    """Return how the names of soft layers end, such as `_streaks` for those over some hair."""
+
+    try:
+        options = load_json(folder / "choices.json")["options"]
+        endings = [layer["ending"] for option in options for layer in option.get("layers", ())]
+        return tuple(end + low for end in endings for low in ("", "_low"))
+    except (ContractError, KeyError, TypeError, AttributeError):
+        return ()  # validate_choices.py says what is wrong with the list.
 
 
 def _arts(figure: Mapping[str, Any]) -> Iterator[tuple[str, Mapping[str, Any]]]:
@@ -85,12 +96,31 @@ def _check_frames(figure: Mapping[str, Any]) -> Iterator[dict[str, Any]]:
                         yield {"code": "frame-outside", "facing": facing, "frame": frame, **where}
 
 
-def _check_shown(figure: Mapping[str, Any]) -> Iterator[dict[str, Any]]:
-    """Check that every piece can be seen from every side in every action, or it would vanish there."""
+def _soft_arts(figure: Mapping[str, Any], endings: tuple[str, ...]) -> set[str]:
+    """Return which art is only colour on something else. Where it is missing, there is no hole."""
+
+    return {
+        f"{name} of {build}"
+        for name, shape in figure["shapes"].items()
+        if name.endswith(endings)
+        for build in shape["art"]
+    }
+
+
+def _check_shown(figure: Mapping[str, Any], soft: Collection[str]) -> Iterator[dict[str, Any]]:
+    """Check that every piece can be seen from every side in every action, or it would vanish there.
+
+    A soft layer has to show from one side at least: nobody sees the tips of a fringe from behind.
+    """
 
     for art, parts in _arts(figure):
         for action in figure["actions"]:
-            for facing, frames in enumerate(parts["frames"].get(action, [None])):
+            facings = parts["frames"].get(action, [None])
+            if art in soft:
+                if not any(any(frames or ()) for frames in facings):
+                    yield {"code": "nothing-to-see", "art": art, "action": action}
+                continue
+            for facing, frames in enumerate(facings):
                 if not any(frames or ()):
                     yield {"code": "nothing-to-see", "art": art, "action": action, "facing": facing}
 
@@ -121,7 +151,7 @@ def _check_points(figure: Mapping[str, Any]) -> Iterator[dict[str, Any]]:
                             yield {"code": "bad-point", "facing": facing, "entry": entry, **where}
 
 
-def _shared(figure: Mapping[str, Any]) -> dict[str, Any]:
+def _shared(figure: Mapping[str, Any], soft: Collection[str]) -> dict[str, Any]:
     """Return what a whole and a half figure file have to share."""
 
     pieces = {
@@ -138,7 +168,7 @@ def _shared(figure: Mapping[str, Any]) -> dict[str, Any]:
             for action, facings in actions.items()
         }
 
-    frames = {art: entries(parts["frames"], lambda frame: True) for art, parts in _arts(figure)}
+    frames = {art: entries(parts["frames"], lambda frame: True) for art, parts in _arts(figure) if art not in soft}
     points = {
         art: {point: entries(actions, lambda entry: entry[2]) for point, actions in parts.get("points", {}).items()}
         for art, parts in _arts(figure)
@@ -171,7 +201,9 @@ def _sets(folder: Path) -> list[str]:
     return sorted({"", *(name.removesuffix(".half") for name in names)})
 
 
-def _check_figure(folder: Path, path: Path, pixels: int) -> tuple[list[dict[str, Any]], set[str], Any]:
+def _check_figure(
+    folder: Path, path: Path, pixels: int, endings: tuple[str, ...]
+) -> tuple[list[dict[str, Any]], set[str], Any]:
     """Check one figure file. Return the findings, its pictures and what the other files share."""
 
     found: list[dict[str, Any]] = []
@@ -192,9 +224,10 @@ def _check_figure(folder: Path, path: Path, pixels: int) -> tuple[list[dict[str,
                 if Path(name).name != name or _png_size(folder / name) != sheet["size"]:
                     found.append({"code": "sheet-missing-or-of-another-size", "picture": name})
         found.extend(_check_frames(figure))
-        found.extend(_check_shown(figure))
+        soft = _soft_arts(figure, endings)
+        found.extend(_check_shown(figure, soft))
         found.extend(_check_points(figure))
-        return found, files, _shared(figure)
+        return found, files, _shared(figure, soft)
     except (ContractError, KeyError, TypeError, ValueError, AttributeError, IndexError) as error:
         return [*found, {"code": "bad-figure-file", "message": f"{type(error).__name__}: {error}"}], files, None
 
@@ -212,6 +245,7 @@ def validate(root: Path) -> dict[str, Any]:
     sets = {body: _sets(folder / body) for body in bodies}
     if any(found != sets[bodies[0]] for found in sets.values()):
         diagnostics.append({"code": "bodies-with-other-sets-of-actions", "sets": sets})
+    endings = _soft_endings(folder)
     pictures = 0
     unread = set()
     for body in bodies:
@@ -221,7 +255,7 @@ def validate(root: Path) -> dict[str, Any]:
             for end, pixels in SIZES:
                 file = f"{body}{actions}{end}"
                 expected.add(f"{body}/{file}")
-                found, files, shared = _check_figure(folder / body, folder / body / file, pixels)
+                found, files, shared = _check_figure(folder / body, folder / body / file, pixels, endings)
                 diagnostics += [{"file": f"{body}/{file}", **finding} for finding in found]
                 expected |= {f"{body}/{name}" for name in files}
                 pictures += len(files)

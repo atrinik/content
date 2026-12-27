@@ -25,6 +25,7 @@ from tools.validate_exits import validate as validate_exits
 from tools.validate_figures import validate as validate_figures
 from tools.validate_models import validate as validate_models
 from tools.validate_floors import validate as validate_floors
+from tools.validate_bodies import validate as validate_bodies
 from tools.validate_choices import validate as validate_choices
 from tools.validate_dyes import validate as validate_dyes
 from tools.validate_looks import validate as validate_looks
@@ -86,6 +87,7 @@ def main() -> int:
             "tools.tests.test_python_commands",
             "tools.tests.test_python_scripts",
             "tools.tests.test_status_icons",
+            "tools.tests.test_validate_bodies",
             "tools.tests.test_validate_choices",
             "tools.tests.test_validate_dyes",
             "tools.tests.test_validate_exits",
@@ -207,6 +209,14 @@ def main() -> int:
         ),
         flush=True,
     )
+    bodies_report = validate_bodies(ROOT)
+    if not bodies_report["ok"]:
+        raise ValueError(
+            "figures/bodies.json does not fit the figure files: {}".format(
+                json.dumps(bodies_report["diagnostics"], sort_keys=True)
+            )
+        )
+    print("Bodies: {poses} poses of {bodies} bodies can be drawn.".format(**bodies_report["scan"]), flush=True)
     choices_report = validate_choices(ROOT)
     if not choices_report["ok"]:
         raise ValueError(

@@ -24,7 +24,8 @@ FOLDER = Path("figures")
 FORMAT = "tilewright.figure/1"
 FACINGS = 8
 SHARED_FILES = (
-    "COPYING", "choices.json", "choices_kept.json", "credits.md", "dyes_kept.json", "looks.json", "outfits.json",
+    "COPYING", "bodies.json", "choices.json", "choices_kept.json", "credits.md", "dyes_kept.json", "looks.json",
+    "outfits.json",
 )
 # The figure files of each set of actions: the end of their name and their `pixels`.
 SIZES = ((".figure.json", 2), (".half.figure.json", 1))

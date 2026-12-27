@@ -41,9 +41,10 @@ other mixed content.
 
 ## Pictures of people
 
-The pictures in `figures/` were made for this repository. The gear and the movements of
-sitting are Atrinik's own; the bodies, hair, plain clothes and other movements come from the
-CC0 1.0 packs that `figures/credits.md` lists. `figures/COPYING` has the licence.
+The pictures in `figures/` were made for this repository. The gear, the movements of
+sitting and all but two of the hair styles are Atrinik's own; the bodies, those two styles,
+plain clothes and other movements come from the CC0 1.0 packs that `figures/credits.md`
+lists. `figures/COPYING` has the licence.
 
 ## 3D models of things
 

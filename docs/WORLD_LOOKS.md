@@ -45,7 +45,7 @@ missing, only the values of the list can be chosen.
 the kind `player`, it has the definition as `look` and the number of its `people`. The people
 follows from the race. A race without a people stops the converter.
 
-Servers from v1.63.0 on read the definition. Older ones ignore it.
+The server reads the definition since version 1.63.0. Older ones ignore it.
 
 ### The barber of Brynknot
 

@@ -9,9 +9,9 @@ fires, and the checks. There is also [a small world](#a-world-to-try-it-in) to t
 `tools/world_conversion/weather.json` holds all of it and is kept by hand. Classic has none
 of this, so it is added after the comparison with Classic.
 
-**The real world has no calendar yet.** Without one the server shows no weather, and no
-creature keeps its hours. It comes when the web client can show all that. The effects on
-players are off in every climate as well, and are switched on later, by themselves.
+**In the real world the weather is only to look at.** It has the calendar, so there are day
+and night, rain, snow and fog, and creatures keep their hours. The effects on players are
+off in every climate, and are switched on later, by themselves.
 
 ## Calendar
 
@@ -23,7 +23,10 @@ The definition `world`, of the type `calendar`:
 | `year_1_began` | The moment in UTC at which the first day of the first year began |
 | `seasons` | The name of each of the four |
 | `months` | All months of a year in their order, with `name`, `season` and `temperature`. Each has 28 days |
-| `is_of_the_world` | It holds for every plane that does not name another one |
+| `is_of_the_world` | It holds for every plane that has no calendar of its own |
+| `planes` | The planes with this calendar, if it is not that of the world |
+| `fixed_hour` | Light and temperature are always those of this hour, 0 to 23 |
+| `fixed_month` | The same for a month, by its number in the year |
 
 `temperature` is that in the middle of the month, in degrees Celsius, between noon and
 midnight. The specification of the
@@ -39,6 +42,17 @@ temperature of an hour follows from it.
 
 The owner has chosen these names. "Season of the Blizzard" is what a talk about a cave on
 Morliana already says.
+
+### Strange planes
+
+`strange_calendars` in `weather.json` has planes with a sky of their own. What they do not
+say is as in the calendar of the world, and the date is the same everywhere.
+
+| Plane | Sky |
+|---|---|
+| Everlink | A golden summer evening that never ends. It is always 17 o'clock in Highsun, and dry |
+
+The Bone Cairn has the days of the world, but a fog that never lifts.
 
 ## Climates
 
@@ -61,6 +75,7 @@ Definitions of the type `climate`:
 | `cold` | -22 | 83% | The Giant Mountains, Mount Winter, Morliana, Lyondale and the sea around them |
 | `dry` | 12 | 4% | Berri Lur and Dragons Island |
 | `always_fog` | 0 | 0% | The Bone Cairn, with fog of strength 40 |
+| `clear` | 0 | 0% | Everlink. No fog either |
 
 A spell takes 20 minutes on average, so 50% means rain or snow for a fifth of the time.
 
@@ -83,8 +98,26 @@ one: `from` and `to` count in maps, as in the names of the maps, so `world_3_57`
 the others get a zone of their own, such as `strakewood_island.foothills`.
 
 - Zones without open sky, and those below the ground, have no area.
-- Everlink has none yet. Its sky is to look strange, and the owner sees it first.
+- Rooms without a roof have none either, see below.
 - **The property `weather` of a zone is Classic's** and stays until no client reads it.
+
+## Rooms without a roof
+
+In many houses of Classic's maps the roof is missing, because no weather falls there. The new
+server goes by roofs, so it would rain on the beds. The conversion finds such rooms: walls and
+doors close them in, and the whole floor is one of those in `floors`, such as wood, marble or
+something like it. They get a zone of their own without `weather_area`, `clearhaven.without_weather`.
+Daylight still comes in, as in Classic.
+
+- This only looks at the ground level. Higher up such a floor is often a terrace or a roof.
+- `maps` are rooms as a whole: the homes in the trees of Clearhaven, which have grass for a
+  floor.
+- `rooms` are closed places that the rule does not find, such as those with a floor of stone,
+  which courtyards and battlements have as well. `world_0_43 1,10` is tile 1, 10 of that map.
+- `not_rooms` are places that the rule takes for a room by mistake. There is none now.
+
+Some places with such a floor keep their weather, because they are open: a ruined house in the
+foothills with a gap in its wall, and the edges of the courtyard of Fort Sether.
 
 ## Grounds
 
@@ -119,6 +152,15 @@ kind and material: wool is warm, leather a little, and metal not at all.
   other pictures. Those get `is_fire: false` where they are placed.
 - `is_open_flame`: rain puts it out in the hand. So far only the torch. Lanterns go on.
 
+## At home in snow
+
+`is_at_home_in_snow` marks creatures that deep snow does not slow. It does nothing while the
+effects are off, and the server does not read it yet.
+
+- `always`: snowmen, ice giants, ice golems, ice elementals, polar bears and winter wolves.
+- `where_it_is_cold`: giants, ogres, grey bears and wolves, but only those that are placed in
+  an area with one of the `climates`. The same creatures elsewhere are slowed.
+
 ## Checks
 
 The conversion stops
@@ -130,10 +172,13 @@ The conversion stops
 - when two floors, also placed ones, with the same picture have different values;
 - when all clothes together give more than 30, or those of a new character are too thin for
   the coldest night of the calendar with snowfall;
+- when a room that is named by hand is outside of its map, is not closed in, or has no weather
+  anyway;
+- when a creature of `where_it_is_cold` is placed nowhere in the cold;
 - when a list names something that nothing has.
 
-`weather` in the report has all areas with their maps, the climates, grounds, clothes and
-fires.
+`weather` in the report has all areas with their maps, the climates, rooms, grounds, clothes,
+fires and creatures.
 
 ## A world to try it in
 
@@ -141,7 +186,7 @@ fires.
 python3 -m tools.world_conversion.weather_world --output build/weather --tilewright PATH
 ```
 
-It has the calendar, and all effects are on. Nobody can reach it from the real world.
+All effects are on in it. Nobody can reach it from the real world.
 
 | Tiles of the overworld | What |
 |---|---|

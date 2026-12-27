@@ -11,6 +11,7 @@ from fnmatch import fnmatchcase
 from functools import lru_cache
 import json
 from pathlib import Path
+import re
 from typing import Any, Iterable, Iterator, Mapping, NamedTuple, Optional
 
 from . import ConversionError
@@ -20,6 +21,7 @@ from .layout import MAIN_PLANE
 TABLE = Path(__file__).with_name("weather.json")
 CALENDAR, CLIMATE, AREA = "calendar", "climate", "weather_area"
 GROUND = "weather_ground"
+AT_HOME = "is_at_home_in_snow"
 GROUNDS = ("soil", "hard", "path", "snow", "water", "none")
 KINDS = ("rain", "snow", "fog")
 EFFECTS = ("snow_slows", "limits_sight", "chills", "changes_harm")
@@ -71,6 +73,9 @@ def schemas() -> dict[str, dict[str, Any]]:
             "seasons": every(group(every(text), seasons)),
             "months": every({"type": "list", "items": {"type": "object", "fields": month}}),
             "is_of_the_world": flag,
+            "planes": {"type": "list", "items": text},
+            "fixed_hour": integer,
+            "fixed_month": integer,
         },
         CLIMATE: {
             "warmer": every(integer),
@@ -98,13 +103,14 @@ def proto_schema() -> dict[str, Any]:
         "warmth": {"type": "integer"},
         "is_fire": {"type": "boolean"},
         "is_open_flame": {"type": "boolean"},
+        AT_HOME: {"type": "boolean"},
     }
 
 
 def object_schema() -> dict[str, Any]:
-    """Return the new field that a placed thing can have as well."""
+    """Return the new fields that a placed thing can have as well."""
 
-    return {"is_fire": proto_schema()["is_fire"]}
+    return {name: proto_schema()[name] for name in ("is_fire", AT_HOME)}
 
 
 def zone_schema() -> dict[str, Any]:
@@ -128,29 +134,31 @@ def coldest(calendar: Mapping[str, Any], warmer: int = 0) -> int:
 
 
 def add(documents: Documents, *, is_whole_world: bool = True, effects: bool = False) -> Weather:
-    """Return the documents that change. A small world has the calendar, the real one not yet."""
+    """Return the documents that change. A small world has only the calendar of the world."""
 
     table = by_hand()
     changed: dict[str, Any] = {}
     areas = _areas(table)
     zones = _Zones(documents, table, areas, is_whole_world)
     changed.update(zones.documents())
+    rooms = _Rooms({**documents, **changed}, table["rooms"], is_whole_world)
+    changed.update(rooms.documents())
     things = _Things(documents, table, is_whole_world)
     changed.update(things.changed)
-    changed.update(things.placed({**documents, **changed}))
-    of_calendar = ("day_minutes", "year_1_began", "seasons", "months")
-    calendar = {name: table["calendar"][name] for name in of_calendar}
-    _check_calendar(calendar)
+    unknown = set(table["at_home_in_snow"]["climates"]) - table["climates"].keys()
+    if unknown:
+        raise ConversionError(f"{TABLE.name}: at home in climates that are not there: {sorted(unknown)}")
+    cold = {name for name, fields in areas.items() if fields["climate"] in table["at_home_in_snow"]["climates"]}
+    changed.update(things.placed({**documents, **changed}, cold))
+    calendars = _calendars(table, documents if is_whole_world else None)
+    calendar = calendars[table["calendar"]["id"]]
     things.check_clothes(coldest(calendar), table["warmth"]["most"])
     definitions = [
         (CLIMATE, name, {**climate, "effects": dict.fromkeys(EFFECTS, effects)})
         for name, climate in table["climates"].items()
     ]
     definitions += [(AREA, name, fields) for name, fields in areas.items()]
-    if not is_whole_world:
-        definitions.append(
-            (CALENDAR, table["calendar"]["id"], {**calendar, "is_of_the_world": True})
-        )
+    definitions += [(CALENDAR, name, fields) for name, fields in calendars.items()]
     for kind, name, fields in definitions:
         changed[f"defs/{kind}/{name}.jsonc"] = {
             "format": "tilewright.def/1", "type": kind, "id": name, "fields": fields
@@ -158,7 +166,7 @@ def add(documents: Documents, *, is_whole_world: bool = True, effects: bool = Fa
     return Weather(
         changed,
         {
-            "has_calendar": not is_whole_world,
+            "calendars": sorted(calendars),
             "climates": table["climates"],
             "areas": {
                 name: {**fields, "maps": zones.maps[name]} for name, fields in areas.items()
@@ -167,6 +175,7 @@ def add(documents: Documents, *, is_whole_world: bool = True, effects: bool = Fa
                 name: {"why": why, "maps": zones.without[name]}
                 for name, why in table["without_area"].items()
             },
+            "rooms": {**dict(sorted(zones.rooms.items())), **rooms.found},
             "most_areas_in_one_view": zones.most_in_view(),
             "ground_of_pictures": {
                 picture: value for picture, (value, _) in sorted(things.pictures.items())
@@ -174,6 +183,23 @@ def add(documents: Documents, *, is_whole_world: bool = True, effects: bool = Fa
             **things.report,
         },
     )
+
+
+def _calendars(table: Mapping[str, Any], documents: Optional[Documents]) -> dict[str, dict[str, Any]]:
+    """Return the calendar of the world and, in the real one, those of strange planes."""
+
+    of_calendar = ("day_minutes", "year_1_began", "seasons", "months")
+    calendar = {name: table["calendar"][name] for name in of_calendar}
+    _check_calendar(calendar)
+    result = {table["calendar"]["id"]: {**calendar, "is_of_the_world": True}}
+    if documents is None:
+        return result
+    for name, own in table["strange_calendars"].items():
+        for plane in own["planes"]:
+            if f"planes/{plane}/zones.jsonc" not in documents:
+                raise ConversionError(f"{TABLE.name}: calendar {name} is for {plane}, which is no plane")
+        result[name] = {**calendar, **{key: own[key] for key in own if key != "why"}}
+    return result
 
 
 def _check_calendar(calendar: Mapping[str, Any]) -> None:
@@ -226,6 +252,7 @@ class _Zones:
         self.maps: Counter[str] = Counter()
         self.without: Counter[str] = Counter()
         self.used_places: set[int] = set()
+        self.rooms: dict[str, int] = {}  # Whole maps, with their tiles.
         self.known = {
             document_plane(path): {zone["id"]: zone for zone in document["zones"]}
             for path, document in documents.items()
@@ -258,6 +285,10 @@ class _Zones:
 
     def _area(self, record: Mapping[str, Any], zone: Mapping[str, Any]) -> Optional[str]:
         region = zone.get("region", "")
+        if record["path"].strip("/") in self.table["rooms"]["maps"]:
+            width, height = record["size"]
+            self.rooms[record["path"].strip("/")] = width * height
+            return None
         area = self.table["regions"].get(region)
         if zone.get("sky_above") == "sealed" or record["layer"] < 0:
             # Nothing falls there, but some fog is everywhere.
@@ -315,6 +346,7 @@ class _Zones:
             ("regions", self.table["regions"].keys() - regions),
             ("areas", self.areas.keys() - self.maps.keys()),
             ("regions without area", self.table["without_area"].keys() - self.without.keys()),
+            ("maps of rooms", set(self.table["rooms"]["maps"]) - self.rooms.keys()),
             ("places", set(range(len(self.table["places"]))) - self.used_places),
         ):
             if unused:
@@ -377,18 +409,239 @@ def _cells(grid: Mapping[str, Any]) -> dict[tuple[int, int], str]:
     }
 
 
+class _Rooms:
+    """Finds rooms without a roof, and takes them out of the weather.
+
+    Many houses in Classic's maps have no roof, because Classic has no weather that falls on
+    a tile. A place is a room if walls and doors close it in and its floor is one of those
+    that are only laid inside. The rest is by hand, by map and a tile of it.
+    """
+
+    NAME = "without_weather"
+
+    def __init__(self, documents: Documents, table: Mapping[str, Any], is_whole_world: bool):
+        from .world import CHUNK, MAPS_FILE
+
+        self.old, self.table, self.chunk = documents, table, CHUNK
+        self.known: dict[str, Mapping[str, Any]] = {}
+        self.used_floors: set[str] = set()
+        self.chunks: dict[tuple, Optional[tuple]] = {}
+        self.found: dict[str, int] = {}
+        self.cells: dict[tuple, dict[tuple[int, int], str]] = defaultdict(dict)
+        self.new_zones: dict[str, dict[str, str]] = defaultdict(dict)
+        self.zones = {
+            document_plane(path): {zone["id"]: zone for zone in document["zones"]}
+            for path, document in documents.items()
+            if path.endswith("/zones.jsonc")
+        }
+        self.maps = {record["path"].strip("/"): record for record in documents[MAPS_FILE]["maps"]}
+        self.is_whole_world = is_whole_world
+        self.top = max(record["layer"] for record in self.maps.values())
+        self.outside: set[tuple] = set()
+        for name in table["not_rooms"]:
+            self.outside |= self._named(name)
+        self.done: set[tuple] = set()
+        for name in table["rooms"]:
+            self._take(name, self._named(name))
+        for path in documents:
+            if "/layers/0/" in path:
+                self._search(path)
+        unused = [name for name in table["floors"] if name not in self.used_floors]
+        if is_whole_world and unused:
+            raise ConversionError(f"{TABLE.name}: floors of rooms that nothing has: {unused}")
+
+    def _named(self, name: str) -> set[tuple]:
+        """Return the tiles of a place that is named by hand."""
+
+        tiles = self._closed(self._by_hand(name))
+        if self.is_whole_world and not tiles:
+            raise ConversionError(f"{TABLE.name}: walls do not close in the room {name}")
+        return tiles
+
+    def _map(self, path: str) -> Optional[Mapping[str, Any]]:
+        if path not in self.maps and self.is_whole_world:
+            raise ConversionError(f"{TABLE.name}: there is no map {path} for its rooms")
+        return self.maps.get(path)
+
+    def _by_hand(self, name: str) -> Optional[tuple]:
+        """Return the tile that `path x,y` names, counted in the map."""
+
+        found = re.fullmatch(r"(\S+) (\d+),(\d+)", name)
+        if not found:
+            raise ConversionError(f"{TABLE.name}: {name} is no map and tile of a room")
+        record = self._map(found[1])
+        if not record:
+            return None
+        x, y = int(found[2]), int(found[3])
+        if x >= record["size"][0] or y >= record["size"][1]:
+            raise ConversionError(f"{TABLE.name}: {name} is outside of its map")
+        return record["plane"], record["layer"], record["at"][0] + x, record["at"][1] + y
+
+    def _look(self, plane: str, layer: int, x: int, y: int) -> Optional[tuple]:
+        """Return floor and zone of a tile, and whether it has a wall or door, and a roof."""
+
+        size = self.chunk
+        place = plane, layer, x // size, y // size
+        if place not in self.chunks:
+            path = f"planes/{plane}/layers/{layer}/{x // size}_{y // size}.jsonc"
+            document = self.old.get(path)
+            if document is None:
+                self.chunks[place] = None
+            else:
+                terrain = document["terrain"]
+                walls = {
+                    (thing["at"][0], thing["at"][1])
+                    for thing in document["objects"]
+                    if self._closes(thing)
+                }
+                roofs = {
+                    (thing["at"][0], thing["at"][1])
+                    for thing in document["objects"]
+                    if self._fields(thing["proto"]).get("is_roof")
+                }
+                placed = {
+                    (thing["at"][0], thing["at"][1]): thing["proto"]
+                    for thing in document["objects"]
+                    if self._fields(thing["proto"])["layer"] == "floor"
+                }
+                self.chunks[place] = (
+                    # A floor with a field of its own is a thing, and lies on top.
+                    {**(_cells(terrain["floor"]) if "floor" in terrain else {}), **placed},
+                    _cells(terrain["zone"]) if "zone" in terrain else {},
+                    walls,
+                    roofs,
+                )
+        found = self.chunks[place]
+        cell = x % size, y % size
+        if found is None or cell not in found[0]:
+            return None
+        return found[0][cell], found[1].get(cell), cell in found[2], cell in found[3]
+
+    def _fields(self, name: str) -> Mapping[str, Any]:
+        """Return all fields of a definition, with those of its base."""
+
+        if name not in self.known:
+            own = self.old[f"defs/proto/{name}.jsonc"]["fields"]
+            base = own.get("base")
+            self.known[name] = {**(self._fields(base) if base else {}), **own}
+        return self.known[name]
+
+    def _closes(self, thing: Mapping[str, Any]) -> bool:
+        fields = {**self._fields(thing["proto"]), **thing.get("fields", {})}
+        is_wall = fields["layer"] == "wall" and bool(fields.get("blocks_movement"))
+        return is_wall or fields["kind"] in ("door", "gate")
+
+    def _closed(self, start: Optional[tuple]) -> set[tuple]:
+        """Return all tiles up to the walls around, or none if there is a way out."""
+
+        if start is None:
+            return set()
+        at = self._look(*start)
+        if not at or at[2]:
+            return set()
+        tiles, todo = {start}, [start]
+        while todo:
+            plane, layer, x, y = todo.pop()
+            for near in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                tile = plane, layer, *near
+                found = self._look(*tile)
+                if tile in tiles or not found or found[2]:
+                    continue
+                tiles.add(tile)
+                todo.append(tile)
+            if len(tiles) > self.table["most_tiles"]:
+                return set()
+        return tiles
+
+    def _is_covered(self, plane: str, layer: int, x: int, y: int) -> bool:
+        """Say whether a roof or a higher floor is above this tile."""
+
+        if self._look(plane, layer, x, y)[3]:
+            return True
+        return any(self._look(plane, higher, x, y) for higher in range(layer + 1, self.top + 1))
+
+    def _is_inside(self, floor: str) -> bool:
+        for pattern in self.table["floors"]:
+            if fnmatchcase(floor, pattern):
+                self.used_floors.add(pattern)
+                return True
+        return False
+
+    def _search(self, path: str) -> None:
+        plane, (cx, cy) = self.old[path]["plane"], self.old[path]["chunk"]
+        left, top = cx * self.chunk, cy * self.chunk
+        self._look(plane, 0, left, top)
+        for (x, y), floor in self.chunks[plane, 0, cx, cy][0].items():
+            tile = plane, 0, left + x, top + y
+            if tile in self.done or tile in self.outside or not self._is_inside(floor):
+                continue
+            tiles = self._closed(tile)
+            self.done |= tiles or {tile}
+            if (
+                tiles
+                and all(self._is_inside(self._look(*one)[0]) for one in tiles)
+                and not all(self._is_covered(*one) for one in tiles)
+            ):
+                self._take("", tiles)
+
+    def _take(self, name: str, tiles: set[tuple]) -> None:
+        """Give these tiles a zone without weather."""
+
+        self.done |= tiles
+        count = 0
+        for plane, layer, x, y in sorted(tiles):
+            found = self._look(plane, layer, x, y)
+            zone = found and found[1]
+            if not zone or AREA not in self.zones[plane][zone]["properties"]:
+                continue
+            new = f"{zone}.{self.NAME}"
+            self.new_zones[plane][new] = zone
+            place = plane, layer, x // self.chunk, y // self.chunk
+            self.cells[place][x % self.chunk, y % self.chunk] = new
+            count += 1
+            if not name:
+                region = self.zones[plane][zone]["properties"].get("region", "")
+                self.found[region] = self.found.get(region, 0) + 1
+        if name:
+            self.found[name] = count
+            if not count and self.is_whole_world:
+                raise ConversionError(f"{TABLE.name}: there is no weather in {name} anyway")
+
+    def documents(self) -> dict[str, Any]:
+        from .world import _grid
+
+        result: dict[str, Any] = {}
+        for plane, new in self.new_zones.items():
+            path = f"planes/{plane}/zones.jsonc"
+            added = []
+            for name, old in sorted(new.items()):
+                if name in self.zones[plane]:
+                    raise ConversionError(f"{TABLE.name}: two zones of {plane} are called {name}")
+                zone = self.zones[plane][old]
+                properties = {key: value for key, value in zone["properties"].items() if key != AREA}
+                added.append({**zone, "id": name, "properties": properties})
+            result[path] = {**self.old[path], "zones": [*self.old[path]["zones"], *added]}
+        for (plane, layer, cx, cy), cells in self.cells.items():
+            path = f"planes/{plane}/layers/{layer}/{cx}_{cy}.jsonc"
+            chunk = self.old[path]
+            grid = _grid({**_cells(chunk["terrain"]["zone"]), **cells})
+            result[path] = {**chunk, "terrain": {**chunk["terrain"], "zone": grid}}
+        return result
+
+
 class _Things:
     """Says what each ground does with snow and water, what warms, and what burns."""
 
     def __init__(self, documents: Documents, table: Mapping[str, Any], is_whole_world: bool):
-        self.table, self.old = table, documents
+        self.table, self.old, self.is_whole_world = table, documents, is_whole_world
         self.changed: dict[str, Any] = {}
         self.used: set[tuple[str, str]] = set()
         self.warmth: dict[str, int] = {}
         self.ground_of: dict[str, str] = {}
         self.pictures: dict[str, tuple[str, str]] = {}
         self.fires: set[str] = set()
-        flames = []
+        self.settled: Counter[str] = Counter()
+        flames, at_home = [], []
         self.fields = {
             document["id"]: self._all_fields(document["fields"])
             for path, document in documents.items()
@@ -402,6 +655,11 @@ class _Things:
             if self._is_fire(name, fields):
                 self.fires.add(name)
                 self._set(name, "is_fire", True)
+            if fields["kind"] == "monster" and self._match(
+                "at home", table["at_home_in_snow"]["always"], name
+            ):
+                at_home.append(name)
+                self._set(name, AT_HOME, True)
             if fields["kind"] == "lamp" and not fields.get("cannot_be_picked_up"):
                 if self._is_open_flame(name):
                     flames.append(name)
@@ -415,21 +673,36 @@ class _Things:
             "fires": sorted(self.fires),
             "placed_without_fire": 0,
             "open_flames": sorted(flames),
+            "at_home_in_snow": sorted(at_home),
+            "at_home_where_it_is_cold": {},
         }
+        for name in table["at_home_in_snow"]["where_it_is_cold"]:
+            if is_whole_world and self.fields.get(name, {}).get("kind") != "monster":
+                raise ConversionError(f"{TABLE.name}: {name} is no creature")
         if is_whole_world:
             self._check_all_used()
 
-    def placed(self, documents: Documents) -> dict[str, Any]:
-        """Look at what is placed with a picture of its own.
+    def placed(self, documents: Documents, cold: set[str]) -> dict[str, Any]:
+        """Look at what is placed with a picture of its own, and at creatures of cold areas.
 
         Fountains and the wakes of ships are campfires with other pictures. They warm nobody.
         """
+
+        zones = {
+            document_plane(path): {
+                zone["id"] for zone in document["zones"] if zone["properties"].get(AREA) in cold
+            }
+            for path, document in documents.items()
+            if path.endswith("/zones.jsonc")
+        }
 
         result = {}
         for path, document in documents.items():
             if "/layers/" not in path:
                 continue
             objects = list(document["objects"])
+            if zones[document_plane(path)]:
+                self._settle(document, objects, zones[document_plane(path)])
             for index, thing in enumerate(objects):
                 own, name = thing.get("fields", {}), thing["proto"]
                 if name in self.fires and own.keys() & {"image", "animation"}:
@@ -439,7 +712,35 @@ class _Things:
                     self._check_picture(own["image"], self.ground_of[name], f"{name} in {path}")
             if objects != document["objects"]:
                 result[path] = {**document, "objects": objects}
+        self.report["at_home_where_it_is_cold"] = dict(sorted(self.settled.items()))
+        unused = self.table["at_home_in_snow"]["where_it_is_cold"].keys() - self.settled.keys()
+        if self.is_whole_world and unused:
+            raise ConversionError(f"{TABLE.name}: nowhere in the cold are {sorted(unused)}")
         return result
+
+    def _settle(self, document: Mapping[str, Any], objects: list, zones: set[str]) -> None:
+        """Mark creatures that are at home in snow only where it is cold."""
+
+        table = self.table["at_home_in_snow"]["where_it_is_cold"]
+        cells: Optional[Mapping[tuple[int, int], str]] = None
+        for index, thing in enumerate(objects):
+            found = {item["proto"] for item in (thing, *thing.get("inventory", ()))} & table.keys()
+            if not found:
+                continue
+            cells = _cells(document["terrain"]["zone"]) if cells is None else cells
+            if cells.get((thing["at"][0], thing["at"][1])) not in zones:
+                continue
+
+            def settled(item: Mapping[str, Any]) -> Mapping[str, Any]:
+                if item["proto"] not in table:
+                    return item
+                self.settled[item["proto"]] += 1
+                return {**item, "fields": {**item.get("fields", {}), AT_HOME: True}}
+
+            thing = dict(settled(thing))
+            if "inventory" in thing:
+                thing["inventory"] = [settled(item) for item in thing["inventory"]]
+            objects[index] = thing
 
     def _check_picture(self, picture: str, value: str, name: str) -> None:
         other, same = self.pictures.setdefault(picture, (value, name))
@@ -529,6 +830,7 @@ class _Things:
             ("fires", table["fires"]),
             ("not_fires", table["not_fires"]),
             ("open_flames", table["open_flames"]),
+            ("at home", table["at_home_in_snow"]["always"]),
         ):
             unused = [name for name in names if (group, name) not in self.used]
             if unused:

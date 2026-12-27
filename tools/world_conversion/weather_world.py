@@ -2,10 +2,9 @@
 
     python3 -m tools.world_conversion.weather_world --output build/weather --tilewright PATH
 
-It has every real definition, and the calendar, which the real world does not have yet.
+It has every real definition, and unlike in the real world all effects of the weather are on.
 Players start on a mild meadow. West of it is the edge of the cold mountains. There are a
-house, a cave, a strip of each ground, warm clothes, a fire and torches. All effects of the
-weather are on. `docs/WORLD_WEATHER.md` says what lies where.
+house, a cave, a strip of each ground, warm clothes, a fire and torches. `docs/WORLD_WEATHER.md` says what lies where.
 """
 
 from __future__ import annotations

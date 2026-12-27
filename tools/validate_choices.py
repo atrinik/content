@@ -90,7 +90,8 @@ def _check_names(choices: Mapping[str, Any]) -> Iterator[Finding]:
         if "coloured_by" in option and options.get(option["coloured_by"], {}).get("kind") != "colour":
             yield {"code": "coloured-by-no-colour", **here}
             continue
-        layers = option.get("layers", ()) if option["kind"] == "shape" else ()
+        # Whatever is wrong with the option itself was found above.
+        layers = option.get("layers", ()) if option["kind"] == "shape" and "coloured_by" in option else ()
         for key in ("ending", "coloured_by"):
             for value in _twice(layer[key] for layer in layers):
                 yield {"code": "there-twice", "in": option["name"], key: value}
@@ -118,7 +119,7 @@ def _is_drawn(shape: str, own: Optional[str], pieces: Shapes) -> bool:
 
 
 def _check_layers(
-    option: Mapping[str, Any], shapes: Sequence[str], pieces: Mapping[str, Shapes]
+    option: Mapping[str, Any], shapes: Sequence[str], pieces: Mapping[str, Shapes], offered: Collection[int]
 ) -> Iterator[Finding]:
     """Check the pictures that lie over the offered shapes. A shape may lack some of them."""
 
@@ -144,14 +145,14 @@ def _check_layers(
                     and (len(known[low]["areas"]) != 1 or known[low]["place"] != known[f"{shape}_low"]["place"])
                 ):
                     yield {"code": "layer-does-not-fit", **here}
-        if not drawn:
+        if not drawn and layer["coloured_by"] in offered:
             yield {"code": "layer-is-not-drawn", "shape": f"*{layer['ending']}"}
 
 
 def _is_for_layers(option: Mapping[str, Any], options: Mapping[int, Mapping[str, Any]]) -> bool:
-    """Say whether this is the colour of something that one can do without."""
+    """Say whether this colours only what one can do without."""
 
-    return any(
+    return all(other.get("coloured_by") != option["number"] for other in options.values()) and any(
         layer["coloured_by"] == option["number"] for other in options.values() for layer in other.get("layers", ())
     )
 
@@ -241,7 +242,7 @@ def _check_people(
                 else:
                     shapes.append(named[value]["shape"])
         pieces = {row["figure"]: figures[row["figure"]] for row in people["bodies"]}
-        for finding in _check_layers(option, shapes, pieces) if shapes else ():
+        for finding in _check_layers(option, shapes, pieces, offers) if shapes else ():
             yield {**finding, **here}
 
 

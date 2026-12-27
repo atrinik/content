@@ -271,6 +271,23 @@ class ValidateChoicesTest(unittest.TestCase):
         self.choices = copy.deepcopy(self.real)
         self.option(SKIN)["layers"] = layers
         self.assertEqual(self.codes(), {"option-of-another-kind"})
+        self.choices = copy.deepcopy(self.real)
+        self.option(HAIR_STYLE).pop("coloured_by")
+        self.assertEqual(self.codes(), {"option-of-another-kind"})
+
+    def test_only_what_colours_nothing_else_can_be_none(self):
+        self.option(HAIR_STYLE)["layers"][0]["coloured_by"] = HAIR_COLOUR
+        for people in (self.human, self.half_elf):
+            people["offers"] = [row for row in people["offers"] if row["option"] != SHADOWS]
+        self.assertEqual(self.codes(), set())
+        self.offer(self.human, HAIR_COLOUR, [*range(1, 29), 0])
+        self.assertEqual(self.codes(), {"none-does-not-fit"})
+
+    def test_a_people_may_have_only_styles_without_a_layer(self):
+        self.offer(self.half_elf, HAIR_STYLE, [3, 0])
+        self.assertEqual(self.codes(), {"layer-is-not-drawn"})
+        self.half_elf["offers"] = [row for row in self.half_elf["offers"] if row["option"] != TIPS]
+        self.assertEqual(self.codes(), set())
 
     def test_everybody_can_go_back_to_the_colours_of_the_name(self):
         for number in (HAIR_COLOUR, *LAYERS):

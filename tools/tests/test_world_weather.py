@@ -413,8 +413,8 @@ class ThingTests(unittest.TestCase):
 
     def test_clothes_are_neither_too_warm_nor_too_thin_to_begin_with(self):
         self.assertEqual(self.world.add().report["warmth_of_new_characters"], {"start": 8})
-        self.world.table["warmth"]["most"] = 17
-        with self.assertRaisesRegex(ConversionError, "warmest clothes give 18"):
+        self.world.table["warmth"]["most"] = 9
+        with self.assertRaisesRegex(ConversionError, "warmer than 9: .*cloak"):
             self.world.add()
         self.world.table["warmth"].update(most=30, definitions={"shirt": 7})
         with self.assertRaisesRegex(ConversionError, "hero begins with clothes of 7"):

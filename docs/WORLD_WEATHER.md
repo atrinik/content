@@ -144,7 +144,7 @@ in the report lists them, so that a client can compare its table.
 `warmth` of a piece of clothing adds to what a character feels, in degrees. It follows from
 kind and material: wool is warm, leather a little, and metal not at all.
 
-- The warmest of everything together is 30.
+- All together count as 30 at most, whatever the clothes add up to. The server sees to that.
 - **What a new character wears gives 8.** With that, a night of snow in Brynknot does no harm.
 
 ### The tailor of Brynknot

@@ -1,13 +1,14 @@
 """Hide the pots of special dyes: in creatures, in chests, and as the thanks for a quest.
 
 Where and how often is in `special_dyes` of `newcomers.json`, which is kept by hand.
-`docs/WORLD_DYES.md` says why, and how long it takes to find one.
+`docs/WORLD_DYES.md` says why, and how long it takes to find one. `weather_scrolls.py` hides
+its scrolls in the same way.
 """
 
 from __future__ import annotations
 
 import copy
-from typing import Any, Iterator, Mapping
+from typing import Any, Iterator, Mapping, Set
 
 from . import ConversionError
 from .dyes import Dyes, pot_of
@@ -19,6 +20,7 @@ POTS = "special_dyes"
 IN_CHESTS = "special_dyes_in_chests"
 # What makes a treasure list one of a creature.
 OF_CREATURES = "mob_"
+PLANES = "planes/"
 
 Documents = Mapping[str, Any]
 
@@ -35,9 +37,11 @@ def add(documents: Documents, dyes: Dyes, known: Mapping[str, Any]) -> dict[str,
     for path in found:
         if path in documents:
             raise ConversionError(f"newcomers.json: Classic has {path} as well")
-    _give_to_creatures(documents, found, known["creatures"]["chance_one_in"])
+    give_to_creatures(documents, found, POTS, known["creatures"]["chance_one_in"])
     _lay_into_chests(documents, found, known)
-    _thank_for_quest(documents, found, dyes, known["quest"])
+    if known["quest"]["dye"] not in dyes.special:
+        raise ConversionError(f"newcomers.json: {known['quest']['dye']} is not a special dye")
+    thank_for_quest(documents, found, pot_of(known["quest"]["dye"]), known["quest"])
     return found
 
 
@@ -76,7 +80,11 @@ def _lists(dyes: Dyes, known: Mapping[str, Any]) -> dict[str, dict[str, Any]]:
     }
 
 
-def _give_to_creatures(documents: Documents, found: dict[str, Any], one_in: int) -> None:
+def give_to_creatures(
+    documents: Documents, found: dict[str, Any], rare: str, one_in: int
+) -> None:
+    """Add the list `rare` to what each creature leaves."""
+
     changed = list(filter(_is_of_creatures, documents))
     if not changed:
         raise ConversionError(f"no treasure list starts with {OF_CREATURES}")
@@ -92,8 +100,8 @@ def _give_to_creatures(documents: Documents, found: dict[str, Any], one_in: int)
             continue
         document = found[path] = copy.deepcopy(documents[path])
         if document["fields"].get("picks_one"):
-            raise ConversionError(f"{path} picks one thing, so a pot would be there instead of it")
-        document["fields"]["entries"].append({"list": POTS, "chance_one_in": one_in})
+            raise ConversionError(f"{path} picks one thing, so {rare} would be there instead of it")
+        document["fields"]["entries"].append({"list": rare, "chance_one_in": one_in})
 
 
 def _entries(entries: Any) -> Iterator[Mapping[str, Any]]:
@@ -135,11 +143,11 @@ def _lay_into_chests(
         )
 
 
-def _thank_for_quest(
-    documents: Documents, found: dict[str, Any], dyes: Dyes, quest: Mapping[str, Any]
+def thank_for_quest(
+    documents: Documents, found: dict[str, Any], item: str, quest: Mapping[str, Any]
 ) -> None:
-    if quest["dye"] not in dyes.special:
-        raise ConversionError(f"newcomers.json: {quest['dye']} is not a special dye")
+    """Give one more thing where a quest ends."""
+
     path = _path("dialogue", quest["dialogue"])
     if path not in documents:
         raise ConversionError(f"newcomers.json: nobody has the talk {quest['dialogue']}")
@@ -154,13 +162,12 @@ def _thank_for_quest(
     if len(ends) != 1:
         raise ConversionError(f"newcomers.json: {quest['quest']} does not end in one place")
     (steps, place), = ends
-    pot = pot_of(quest["dye"])
-    text = documents[_path("proto", pot)]["fields"]["text"]
+    text = documents[_path("proto", item)]["fields"]["text"]
     steps[place:place] = [
         {"say": quest["say"]},
         {
             "do": "give",
-            "item": pot,
+            "item": item,
             "count": 1,
             # Nobody can hand it on. The page is not told, so the text says it.
             "fields": {"vanishes_when_dropped": True, "text": f"{text} {quest['text']}"},
@@ -171,38 +178,62 @@ def _thank_for_quest(
 def refuse_other_ways(
     documents: Documents, found: Documents, dyes: Dyes, known: Mapping[str, Any]
 ) -> None:
-    """Stop if anything else names a special pot or a list with them.
-
-    That covers what a talk hands over, what an item turns into, what an artifact is made
-    from and what lies in the world, which `refuse_special_pots` does not look at. Of the
-    planes, only those in `found` can have any, because Classic knows neither pots nor lists.
-    """
+    """Stop if anything else names a special pot or a list with them."""
 
     quest = known["quest"]
-    pots = set(map(pot_of, dyes.special))
-    secret = pots | {POTS, IN_CHESTS}
+    in_chests = refuse_other_places(
+        documents,
+        found,
+        "a special dye",
+        POTS,
+        set(map(pot_of, dyes.special)),
+        {
+            _path("treasure_list", IN_CHESTS): {POTS, IN_CHESTS},
+            _path("dialogue", quest["dialogue"]): {pot_of(quest["dye"])},
+            PLANES: {IN_CHESTS},
+        },
+    )
+    if in_chests != len(known["chests"]["at"]):
+        raise ConversionError(f"{in_chests} places have the list {IN_CHESTS}, not only the chests")
+
+
+def refuse_other_places(
+    documents: Documents,
+    found: Documents,
+    what: str,
+    rare: str,
+    items: Set[str],
+    allowed: Mapping[str, Set[str]],
+) -> int:
+    """Stop if anything but the lists of creatures and what is `allowed` names a rare item.
+
+    `rare` is the list of the items. That covers what a talk hands over, what an item turns
+    into, what an artifact is made from and what lies in the world, which `refuse_sale` does
+    not look at. Of the planes, only those in `found` can have any, because Classic knows
+    neither the items nor the lists. It returns how often the planes name one.
+    """
+
     allowed = {
-        _path("treasure_list", POTS): pots | {POTS},
-        _path("treasure_list", IN_CHESTS): {POTS, IN_CHESTS},
-        _path("dialogue", quest["dialogue"]): {pot_of(quest["dye"])},
-        **{_path("proto", pot): {pot} for pot in pots},
+        **allowed,
+        _path("treasure_list", rare): items | {rare},
+        **{_path("proto", item): {item} for item in items},
     }
-    in_chests = 0
+    secret = items | {rare}.union(*allowed.values())
+    in_planes = 0
     for path, document in documents.items():
-        if path.startswith("planes/"):
+        if path.startswith(PLANES):
             if path not in found:
                 continue
-            may = {IN_CHESTS}
+            may = allowed.get(PLANES, set())
         else:
-            may = {POTS} if _is_of_creatures(path) else allowed.get(path, set())
+            may = {rare} if _is_of_creatures(path) else allowed.get(path, set())
         named = [word for word in _words(document) if word in secret]
         if not set(named) <= may:
             wrong = ", ".join(sorted(set(named) - may))
-            raise ConversionError(f"{path} leads to a special dye: {wrong}")
-        if path.startswith("planes/"):
-            in_chests += len(named)
-    if in_chests != len(known["chests"]["at"]):
-        raise ConversionError(f"{in_chests} places have the list {IN_CHESTS}, not only the chests")
+            raise ConversionError(f"{path} leads to {what}: {wrong}")
+        if path.startswith(PLANES):
+            in_planes += len(named)
+    return in_planes
 
 
 def _words(value: Any) -> Iterator[str]:

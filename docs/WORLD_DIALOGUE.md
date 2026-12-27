@@ -146,6 +146,7 @@ converter refuses a topic for which that would make a difference.
 | `say_aloud` | The character says the `text` for all to hear |
 | `say_aloud_one_of` | The same with one of the `texts`, picked at random |
 | `hint` | Shows the `text` with a link to the page `help` for some `seconds` |
+| `tell_weather` | The character says one of the texts in `forecast`: `nothing`, `rain`, `snow`, `storm` or `fog`, for what comes where they are within three game hours. The server chooses. Classic has nothing like it |
 | `open_trade` | Opens the trade window of the character, beside the talk. See [Trade](WORLD_TRADE.md) |
 | `close` | Closes the window. What follows still happens |
 
@@ -160,7 +161,7 @@ them and why, quests they have not begun, and what an answer will do. The rule g
 field, so that the server does not have to judge a text:
 
 - **May be sent**, once the server has worked through the topic: the text of `say`,
-  `say_one_of` and `say_aloud_one_of` (only the one picked), `tell`, `show`, `give`, `teach`,
+  `say_one_of`, `say_aloud_one_of` and `tell_weather` (only the one picked), `tell`, `show`, `give`, `teach`,
   `say_aloud` and `hint` steps that were reached, their `color`, the looks and `count` of the item, the
   `help` and `seconds` of a hint, the text of `answer` steps that were reached, `title` and
   `shows_player`.

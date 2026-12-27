@@ -176,15 +176,19 @@ class Dyes:
 
 
 def refuse_special_pots(documents: Mapping[str, Any], special: Iterable[str]) -> None:
-    """Stop if any trader can get a special pot, also by way of other lists and items."""
+    refuse_sale(documents, map(pot_of, special), "a special dye")
 
-    pots = {f"proto/{pot_of(dye)}" for dye in special}
+
+def refuse_sale(documents: Mapping[str, Any], items: Iterable[str], what: str) -> None:
+    """Stop if any trader can get one of the items, also by way of other lists and items."""
+
+    wanted = {f"proto/{item}" for item in items}
     for path, document in documents.items():
         if path.startswith("defs/trade/"):
-            way = _way(documents, f"trade/{document['id']}", pots)
+            way = _way(documents, f"trade/{document['id']}", wanted)
             if way:
                 raise ConversionError(
-                    "nobody may sell a special dye, but this leads to one: " + ", ".join(way)
+                    f"nobody may sell {what}, but this leads to one: " + ", ".join(way)
                 )
 
 

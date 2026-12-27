@@ -23,6 +23,7 @@ from tools.release_line_parity import load_and_validate as validate_release_line
 from tools.validate_status_icons import validate as validate_status_icons
 from tools.validate_exits import validate as validate_exits
 from tools.validate_figures import validate as validate_figures
+from tools.validate_models import validate as validate_models
 from tools.validate_floors import validate as validate_floors
 from tools.validate_dyes import validate as validate_dyes
 from tools.validate_looks import validate as validate_looks
@@ -40,13 +41,14 @@ def main() -> int:
         ROOT / "maps" / "COPYING",
         ROOT / "materials" / "COPYING",
         ROOT / "materials" / "ground" / "COPYING",
+        ROOT / "models3d" / "COPYING",
         ROOT / "tools" / "COPYING",
     )
     for path in required:
         if not path.is_file() or path.stat().st_size == 0:
             raise ValueError(f"missing required license file: {path.relative_to(ROOT)}")
 
-    for root_name in ("arch", "contracts", "figures", "maps", "materials", "editor", "schemas", "tools"):
+    for root_name in ("arch", "contracts", "figures", "maps", "materials", "models3d", "editor", "schemas", "tools"):
         for path in (ROOT / root_name).rglob("*"):
             if path.is_symlink():
                 raise ValueError(f"symbolic links are not allowed: {path.relative_to(ROOT)}")
@@ -88,6 +90,7 @@ def main() -> int:
             "tools.tests.test_validate_figures",
             "tools.tests.test_validate_floors",
             "tools.tests.test_validate_looks",
+            "tools.tests.test_validate_models",
             "tools.tests.test_validate_tiling",
             "tools.tests.test_validate_wall_kinds",
             "tools.tests.test_world_conversion",
@@ -199,6 +202,19 @@ def main() -> int:
         "Dyes: {can_be_dyed} items take one of {dyes} dyes; the areas of {pictures} pictures "
         "are as before. {others} items have another picture than before.".format(
             others=len(dyes_report["items_with_another_picture"]), **dyes_report["scan"]
+        ),
+        flush=True,
+    )
+    models_report = validate_models(ROOT)
+    if not models_report["ok"]:
+        raise ValueError(
+            "the 3D models or their table do not fit: {}".format(
+                json.dumps(models_report["diagnostics"], sort_keys=True)
+            )
+        )
+    print(
+        "3D models: {models} models are whole, and {pictures} pictures have a line in their table.".format(
+            **models_report["scan"]
         ),
         flush=True,
     )

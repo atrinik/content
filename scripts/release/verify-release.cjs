@@ -15,6 +15,7 @@ const RELEASE_ASSETS = Object.freeze([
   "atrinik-content-${version}-classic-runtime.tar.gz",
   "atrinik-content-${version}-figures.tar.gz",
   "atrinik-content-${version}-materials.tar.gz",
+  "atrinik-content-${version}-models3d.tar.gz",
 ]);
 
 function fail(message) {

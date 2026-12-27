@@ -1,0 +1,92 @@
+from __future__ import annotations
+
+from pathlib import Path
+import shutil
+import tempfile
+import unittest
+
+from tools.validate_models import FOLDER, check_files, check_names, read_table
+from tools.world_conversion.source import Prototype
+
+
+REAL = Path(__file__).resolve().parents[2] / FOLDER
+
+
+def archetype(name: str, **fields: str) -> Prototype:
+    return Prototype(name, fields, None, (), None, None)
+
+
+class ValidateModelsTest(unittest.TestCase):
+    def setUp(self):
+        temporary_directory = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary_directory.cleanup)
+        self.folder = Path(temporary_directory.name) / FOLDER
+        shutil.copytree(REAL, self.folder)
+
+    def messages(self) -> list[str]:
+        return [found.get("message") or f"{found['code']} {found['file']}" for found in check_files(self.folder)]
+
+    def test_the_real_models_are_whole(self):
+        self.assertEqual(self.messages(), [])
+
+    def test_finds_changed_missing_and_unknown_files(self):
+        model = self.folder / "models" / "bed.twmodel"
+        data = model.read_bytes()
+        model.write_bytes(data[:-1] + bytes([data[-1] ^ 1]))
+        self.assertIn("models/bed.twmodel: changed", self.messages())
+        # What a checkout without Git LFS has.
+        model.write_text("version https://git-lfs.github.com/spec/v1\n", encoding="utf-8")
+        self.assertIn("models/bed.twmodel: not a model", self.messages())
+        model.unlink()
+        self.assertIn("models/bed.twmodel: missing", self.messages())
+        model.write_bytes(data)
+        (self.folder / "models" / "note.txt").write_text("Ann", encoding="utf-8")
+        self.assertIn("models/note.txt: not in SHA256SUMS", self.messages())
+        (self.folder / "models" / "note.txt").unlink()
+        (self.folder / "note.txt").write_text("Ann", encoding="utf-8")
+        self.assertEqual(self.messages(), ["unknown-file note.txt"])
+        (self.folder / "note.txt").unlink()
+        (self.folder / "COPYING").unlink()
+        self.assertEqual(self.messages(), ["missing-file COPYING"])
+
+    def test_a_tool_that_stops_is_a_finding(self):
+        (self.folder / "SHA256SUMS").write_text("Ann\n", encoding="utf-8")
+        (message,) = self.messages()
+        self.assertIn("ValueError", message)
+
+    def test_finds_a_line_without_its_model(self):
+        table = self.folder / "models.tsv"
+        text = table.read_text(encoding="utf-8")
+        table.write_text(text.replace("\tbed\t", "\tcradle\t", 1), encoding="utf-8")
+        self.assertEqual(self.messages(), ["models.tsv, line 2 (bed_1a.111): no such model"])
+
+    def test_the_names_are_those_of_the_repository(self):
+        lines = [
+            {"picture": "chair.111", "archetypes": "chair"},
+            {"picture": "torch.112", "archetypes": "torch torch_old"},
+        ]
+        prototypes = {
+            "chair": archetype("chair", face="chair.111"),
+            "torch": archetype("torch", face="torch.111", animation="torch"),
+            "torch_old": archetype("torch_old", face="torch.112"),
+        }
+        animations = {"torch": (1, ["torch.111", "torch.112"])}
+
+        def codes(pictures=("chair.111", "torch.112")) -> list[tuple[str, int]]:
+            return [(found["code"], found["line"]) for found in check_names(lines, pictures, prototypes, animations)]
+
+        self.assertEqual(codes(), [])
+        self.assertEqual(codes(["chair.111"]), [("unknown-picture", 3)])
+        animations["torch"] = (1, ["torch.111"])
+        self.assertEqual(codes(), [("archetype-without-the-picture", 3)])
+        del prototypes["chair"], prototypes["torch"]
+        self.assertEqual(codes(), [("unknown-archetype", 2), ("unknown-archetype", 3)])
+
+    def test_reads_the_real_table(self):
+        lines = read_table(REAL)
+        self.assertEqual(lines[0]["picture"], "bed_1a.111")
+        self.assertTrue(all(line["archetypes"] and None not in line for line in lines))
+
+
+if __name__ == "__main__":
+    unittest.main()

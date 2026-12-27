@@ -83,7 +83,7 @@
         ]},
         {"talk": "usual", "id": "look", "steps": [{"do": "open_trade"}]},
         {"talk": "usual", "id": "what", "steps": [
-          {"say": "Hair, skin, the whole figure. Look in the mirror for as long as you like, that costs nothing. You pay 50 copper when you like what you see, however much we change."},
+          {"say": "Hair, beard, skin, the whole figure. Look in the mirror for as long as you like, that costs nothing. You pay 50 copper when you like what you see, however much we change."},
           {"answer": "I'd like a new look.", "leads_to": "look"},
           {"answer": "How do you do that?", "leads_to": "how"}
         ]},

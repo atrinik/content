@@ -111,6 +111,12 @@ class ValidateChoicesTest(unittest.TestCase):
             self.assertEqual(self.codes(), set())
             wrong(self.figures["woman"])
             self.assertEqual(self.codes(), {"offered-without-picture"})
+        # Other than a beard, hair may not vanish, not even on all bodies.
+        self.draw("hair_parted", "man", "woman")
+        for pieces in self.figures.values():
+            pieces["hair_parted"].pop("instead")
+            pieces.pop("hair_parted_low")
+        self.assertEqual(self.codes(), {"offered-without-picture"})
 
     def test_a_body_without_own_hair_needs_the_same_pictures(self):
         for body in self.human["bodies"]:
@@ -249,6 +255,10 @@ class ValidateChoicesTest(unittest.TestCase):
             self.choices = copy.deepcopy(self.real)
             self.option(BEARD_COLOUR)["follows"] = number
             self.assertEqual(self.codes(), {"follows-no-colour"})
+        for number, followed in ((BEARD_COLOUR, STREAKS), (STREAKS, HAIR_COLOUR)):
+            self.choices = copy.deepcopy(self.real)
+            self.option(number)["follows"] = followed
+            self.assertEqual(self.codes(), {"layer-follows"})
         self.choices = copy.deepcopy(self.real)
         self.option(HAIR_COLOUR)["follows"] = SKIN
         self.assertIn("follows-no-colour", self.codes())
@@ -265,6 +275,8 @@ class ValidateChoicesTest(unittest.TestCase):
             lambda pieces: pieces["beard_short"].update(areas=[]),
             lambda pieces: pieces["beard_long"].pop("instead"),
             lambda pieces: pieces.pop("beard_long_low"),
+            # It would show under a helmet on one body only.
+            lambda pieces: (pieces["beard_long"].pop("instead"), pieces.pop("beard_long_low")),
         ):
             self.figures = copy.deepcopy(self.shapes)
             wrong(self.figures["woman"])
@@ -282,10 +294,17 @@ class ValidateChoicesTest(unittest.TestCase):
             lambda pieces: pieces["hair_braid_tips"].update(areas=[]),
             lambda pieces: pieces["hair_braid_tips_low"].update(areas=[]),
             lambda pieces: pieces["hair_braid_tips_low"].update(place="hair"),
+            lambda pieces: (pieces["hair_braid_tips"].pop("instead"), pieces.pop("hair_braid_tips_low")),
         ):
             self.figures = copy.deepcopy(self.shapes)
             wrong(self.figures["woman"])
             self.assertEqual(self.codes(), {"layer-does-not-fit"})
+        self.figures = copy.deepcopy(self.shapes)
+        self.option(BEARD)["layers"] = [{"ending": "_tips", "coloured_by": TIPS}]
+        for pieces in self.figures.values():
+            pieces["beard_short_tips"] = {**pieces["beard_short"], "instead": "beard_short_tips_low"}
+            pieces["beard_short_tips_low"] = dict(pieces["beard_long_low"])
+        self.assertEqual(self.codes(), {"layer-does-not-fit"})
 
     def test_a_style_may_lack_a_layer_but_on_all_bodies(self):
         self.assertNotIn("hair_shaved_tips", self.figures["man"])

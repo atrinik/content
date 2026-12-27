@@ -347,7 +347,9 @@ A test keeps the lists for the players as they are.
   helmet included, that names another one for it, or that has more than one colour area. A beard
   needs none for under a helmet
 - shapes of one option that belong to different places
-- a colour that follows something else than a colour, or has other values than that
+- a colour that follows something else than a colour, or has other values than that,
+  and streaks, tips or shadows that follow or are followed: there 0 is none
+- a piece for under a hat that only one of the bodies has
 - a colour that is offered although nothing shows it
 - a bald head that is offered without any hair style, or streaks, tips, shadows or a
   colour for the beard without none

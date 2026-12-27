@@ -94,8 +94,11 @@ def _check_names(choices: Mapping[str, Any]) -> Iterator[Finding]:
             continue
         if option["kind"] == "colour" and "follows" in option:
             followed = options.get(option["follows"], {})
-            if followed.get("kind") != "colour" or "follows" in followed or followed is option:
+            if followed.get("kind") != "colour" or "follows" in followed:
                 yield {"code": "follows-no-colour", **here}
+            # There 0 is a layer that is not drawn, so it could not say to follow, and gives no colour.
+            elif _is_for_layers(option, options) or _is_for_layers(followed, options):
+                yield {"code": "layer-follows", **here}
             elif followed["values"] != option["values"]:
                 yield {"code": "other-colours-than-it-follows", **here}
         # Whatever is wrong with the option itself was found above.
@@ -115,13 +118,13 @@ def _check_names(choices: Mapping[str, Any]) -> Iterator[Finding]:
         yield {"code": "there-twice", "in": "peoples", "animation": animation}
 
 
-def _is_drawn(shape: str, own: Optional[str], pieces: Shapes) -> bool:
-    """Say whether a body has the shape instead of its own, and the one for under a hat if there is one."""
+def _is_drawn(shape: str, own: Optional[str], pieces: Shapes, bodies: Collection[Shapes]) -> bool:
+    """Say whether a body has the shape instead of its own, and the one for under a hat if any body has it."""
 
     piece, low = pieces.get(shape), f"{shape}_low"
     if piece is None:
         return False
-    has_low = low in pieces or piece["place"] in NEEDS_LOW
+    has_low = any(low in body for body in bodies) or piece["place"] in NEEDS_LOW
     # One colour area: whatever else colours the hair is a shape of its own.
     if any(name not in pieces or len(pieces[name]["areas"]) != 1 for name in (shape, *([low] if has_low else ()))):
         return False
@@ -138,6 +141,7 @@ def _check_layers(
         for shape in shapes:
             name = shape + layer["ending"]
             low = f"{name}_low"
+            has_low = any(low in known for known in pieces.values())
             for figure, known in pieces.items():
                 here = {"shape": name, "figure": figure}
                 if name not in known:
@@ -150,9 +154,13 @@ def _check_layers(
                 if (
                     len(piece["areas"]) != 1
                     or piece["place"] != known[shape]["place"]
-                    or piece.get("instead") != (low if low in known else None)
-                    or low in known
-                    and (len(known[low]["areas"]) != 1 or known[low]["place"] != known[f"{shape}_low"]["place"])
+                    or piece.get("instead") != (low if has_low else None)
+                    or has_low
+                    and (
+                        low not in known
+                        or len(known[low]["areas"]) != 1
+                        or known[low]["place"] != known.get(f"{shape}_low", {}).get("place")
+                    )
                 ):
                     yield {"code": "layer-does-not-fit", **here}
         if not drawn and layer["coloured_by"] in offered:
@@ -210,6 +218,7 @@ def _check_people(
                 yield {"code": "own-shape-is-not-drawn", **where, "shape": mine["shape"]}
                 return
             own[row["body"], mine["option"]] = mine["shape"]
+    pieces = {row["figure"]: figures[row["figure"]] for row in people["bodies"]}
     offers = {row["option"]: row["values"] for row in people["offers"]}
     if len(offers) != len(people["offers"]):
         yield {"code": "option-offered-twice", **where}
@@ -248,7 +257,8 @@ def _check_people(
             elif option["kind"] == "shape":
                 for row in people["bodies"]:
                     shape = named[value]["shape"]
-                    if not _is_drawn(shape, own.get((row["body"], number)), figures[row["figure"]]):
+                    mine = own.get((row["body"], number))
+                    if not _is_drawn(shape, mine, figures[row["figure"]], pieces.values()):
                         yield {"code": "offered-without-picture", **here, "shape": shape, "figure": row["figure"]}
                         break
                 else:
@@ -256,7 +266,6 @@ def _check_people(
         # Two pieces at different places could be worn at once, and hide behind different things.
         if len({figures[row["figure"]][shape]["place"] for row in people["bodies"] for shape in shapes}) > 1:
             yield {"code": "shapes-at-other-places", **here}
-        pieces = {row["figure"]: figures[row["figure"]] for row in people["bodies"]}
         for finding in _check_layers(option, shapes, pieces, offers) if shapes else ():
             yield {**finding, **here}
 

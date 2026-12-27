@@ -96,6 +96,14 @@ class Small:
             {"path": path, "plane": plane, "layer": layer, "at": at, "size": [24, 24], "zone": zone}
         )
 
+    def complete(self):
+        """Add something for every line of the lists, as the whole world must have it."""
+
+        self.map("mist", plane="other")
+        self.map("strange", plane="another")
+        self.floors["overworld", 0, 30, 5] = "wood"
+        self.objects["overworld", 0, 31, 5] = {"proto": "bear"}
+
     def documents(self):
         def definition(kind, name, fields):
             return {"type": kind, "id": name, "fields": fields}
@@ -233,8 +241,7 @@ class AreaTests(unittest.TestCase):
             self.world.add()
 
     def test_all_effects_are_off_and_only_the_real_world_has_strange_calendars(self):
-        self.world.map("mist", plane="other")
-        self.world.map("strange", plane="another")
+        self.world.complete()
         for whole in (True, False):
             result = self.world.add(whole)
             self.assertEqual(result.report["calendars"], ["dusk", "world"] if whole else ["world"])
@@ -243,8 +250,7 @@ class AreaTests(unittest.TestCase):
             self.assertEqual(effects, dict.fromkeys(weather.EFFECTS, False))
 
     def test_a_strange_calendar_counts_the_same_days(self):
-        self.world.map("mist", plane="other")
-        self.world.map("strange", plane="another")
+        self.world.complete()
         documents = self.world.add(whole=True).documents
         usual, own = (documents[f"defs/calendar/{name}.jsonc"]["fields"] for name in ("world", "dusk"))
         del usual["is_of_the_world"]
@@ -254,8 +260,7 @@ class AreaTests(unittest.TestCase):
             self.world.add(whole=True)
 
     def test_the_lists_name_nothing_that_is_not_there(self):
-        self.world.map("mist", plane="other")
-        self.world.map("strange", plane="another")
+        self.world.complete()
         self.world.add(whole=True)
         elsewhere = {**SMALL["places"][0], "from": [9, 9], "to": [9, 9]}
         for change, what in (
@@ -268,6 +273,12 @@ class AreaTests(unittest.TestCase):
             (lambda table: table["rooms"]["maps"].append("gone"), "maps of rooms"),
             (lambda table: table["rooms"]["rooms"].append("gone 1,1"), "no map gone"),
             (lambda table: table["rooms"]["rooms"].append("land_0 1,1"), "do not close in the room"),
+            (lambda table: table["rooms"]["not_rooms"].append("land_0 1,1"), "do not close in the room"),
+            (lambda table: table["rooms"]["rooms"].append("land_0"), "land_0 is no map and tile"),
+            (lambda table: table["rooms"]["rooms"].append("land_0 24,1"), "land_0 24,1 is outside of its map"),
+            (lambda table: table["rooms"]["floors"].append("gone*"), "floors of rooms"),
+            (lambda table: table["at_home_in_snow"]["climates"].append("gone"), "climates that are not there"),
+            (lambda table: table["at_home_in_snow"]["where_it_is_cold"].update(bear_polar="why"), "nowhere in the cold"),
             (lambda table: table["at_home_in_snow"]["always"].append("gone"), "at home that"),
             (lambda table: table["at_home_in_snow"]["where_it_is_cold"].update(lamp="why"), "lamp is no creature"),
             (lambda table: table["grounds"]["names"].update(gone="soil"), "ground names"),
@@ -349,6 +360,21 @@ class RoomTests(unittest.TestCase):
         self.assertEqual(self.inside(layer=1), set())
         self.world.table["rooms"]["rooms"] = ["land_3 8,4"]
         self.assertEqual(self.inside(layer=1), self.ROOM)
+
+    def test_a_floor_that_is_a_thing_belongs_to_the_room(self):
+        self.world.things["tiles"] = {**self.world.things["wood"], "base": "wood"}
+        del self.world.things["tiles"]["layer"]
+        for x in (31, 32):
+            del self.world.floors["overworld", 0, x, 4]
+            self.world.objects["overworld", 0, x, 4] = {"proto": "tiles"}
+        self.world.table["rooms"]["floors"].append("tiles")
+        self.assertEqual(self.inside(), self.ROOM)
+        self.world.objects["overworld", 0, 31, 4] = {"proto": "grass"}  # And so does a wrong one.
+        self.assertEqual(self.inside(), set())
+
+    def test_a_wall_that_blocks_nobody_closes_nothing(self):
+        self.world.objects["overworld", 0, 29, 3] = {"proto": "wall_old", "fields": {"blocks_movement": False}}
+        self.assertEqual(self.inside(), set())
 
     def test_a_whole_map_can_be_a_room(self):
         self.world.table["rooms"]["maps"] = ["land_1"]

@@ -103,7 +103,7 @@
   ],
   "rooms": {
     "most_tiles": 600,
-    "floors": ["floor_wood*", "floor_marble*", "carpet*", "shop_floor*", "floor_rhomb*"],
+    "floors": ["floor_wood*", "floor_marble*", "shop_floor*", "floor_rhomb*"],
     "maps": [
       "shattered_islands/eld_woods_island/apartments/apartment_cheap",
       "shattered_islands/eld_woods_island/apartments/apartment_normal",
@@ -114,9 +114,12 @@
       "shattered_islands/eld_woods_island/clearhaven/treehome_4"
     ],
     "rooms": [
+      "shattered_islands/world_0_42 17,1",
       "shattered_islands/world_0_43 1,10",
       "shattered_islands/world_13_64 8,13",
       "shattered_islands/world_17_2_5 2,16",
+      "shattered_islands/world_4_42 15,19",
+      "shattered_islands/world_4_84 5,1",
       "shattered_islands/world_6_44_1 9,20"
     ],
     "not_rooms": []

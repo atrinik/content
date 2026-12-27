@@ -11,6 +11,7 @@ from fnmatch import fnmatchcase
 from functools import lru_cache
 import json
 from pathlib import Path
+import re
 from typing import Any, Iterable, Iterator, Mapping, NamedTuple, Optional
 
 from . import ConversionError
@@ -144,6 +145,9 @@ def add(documents: Documents, *, is_whole_world: bool = True, effects: bool = Fa
     changed.update(rooms.documents())
     things = _Things(documents, table, is_whole_world)
     changed.update(things.changed)
+    unknown = set(table["at_home_in_snow"]["climates"]) - table["climates"].keys()
+    if unknown:
+        raise ConversionError(f"{TABLE.name}: at home in climates that are not there: {sorted(unknown)}")
     cold = {name for name, fields in areas.items() if fields["climate"] in table["at_home_in_snow"]["climates"]}
     changed.update(things.placed({**documents, **changed}, cold))
     calendars = _calendars(table, documents if is_whole_world else None)
@@ -418,7 +422,8 @@ class _Rooms:
         from .world import CHUNK, MAPS_FILE
 
         self.old, self.table, self.chunk = documents, table, CHUNK
-        self.closing: dict[str, bool] = {}
+        self.known: dict[str, Mapping[str, Any]] = {}
+        self.used_floors: set[str] = set()
         self.chunks: dict[tuple, Optional[tuple]] = {}
         self.found: dict[str, int] = {}
         self.cells: dict[tuple, dict[tuple[int, int], str]] = defaultdict(dict)
@@ -433,16 +438,24 @@ class _Rooms:
         self.top = max(record["layer"] for record in self.maps.values())
         self.outside: set[tuple] = set()
         for name in table["not_rooms"]:
-            self.outside |= self._closed(self._by_hand(name))
+            self.outside |= self._named(name)
         self.done: set[tuple] = set()
         for name in table["rooms"]:
-            tiles = self._closed(self._by_hand(name))
-            if is_whole_world and not tiles:
-                raise ConversionError(f"{TABLE.name}: walls do not close in the room {name}")
-            self._take(name, tiles)
+            self._take(name, self._named(name))
         for path in documents:
             if "/layers/0/" in path:
                 self._search(path)
+        unused = [name for name in table["floors"] if name not in self.used_floors]
+        if is_whole_world and unused:
+            raise ConversionError(f"{TABLE.name}: floors of rooms that nothing has: {unused}")
+
+    def _named(self, name: str) -> set[tuple]:
+        """Return the tiles of a place that is named by hand."""
+
+        tiles = self._closed(self._by_hand(name))
+        if self.is_whole_world and not tiles:
+            raise ConversionError(f"{TABLE.name}: walls do not close in the room {name}")
+        return tiles
 
     def _map(self, path: str) -> Optional[Mapping[str, Any]]:
         if path not in self.maps and self.is_whole_world:
@@ -452,11 +465,15 @@ class _Rooms:
     def _by_hand(self, name: str) -> Optional[tuple]:
         """Return the tile that `path x,y` names, counted in the map."""
 
-        path, _, at = name.partition(" ")
-        record = self._map(path)
+        found = re.fullmatch(r"(\S+) (\d+),(\d+)", name)
+        if not found:
+            raise ConversionError(f"{TABLE.name}: {name} is no map and tile of a room")
+        record = self._map(found[1])
         if not record:
             return None
-        x, y = map(int, at.split(","))
+        x, y = int(found[2]), int(found[3])
+        if x >= record["size"][0] or y >= record["size"][1]:
+            raise ConversionError(f"{TABLE.name}: {name} is outside of its map")
         return record["plane"], record["layer"], record["at"][0] + x, record["at"][1] + y
 
     def _look(self, plane: str, layer: int, x: int, y: int) -> Optional[tuple]:
@@ -474,15 +491,21 @@ class _Rooms:
                 walls = {
                     (thing["at"][0], thing["at"][1])
                     for thing in document["objects"]
-                    if self._closes(thing["proto"])
+                    if self._closes(thing)
                 }
                 roofs = {
                     (thing["at"][0], thing["at"][1])
                     for thing in document["objects"]
-                    if self.old[f"defs/proto/{thing['proto']}.jsonc"]["fields"].get("is_roof")
+                    if self._fields(thing["proto"]).get("is_roof")
+                }
+                placed = {
+                    (thing["at"][0], thing["at"][1]): thing["proto"]
+                    for thing in document["objects"]
+                    if self._fields(thing["proto"])["layer"] == "floor"
                 }
                 self.chunks[place] = (
-                    _cells(terrain["floor"]) if "floor" in terrain else {},
+                    # A floor with a field of its own is a thing, and lies on top.
+                    {**(_cells(terrain["floor"]) if "floor" in terrain else {}), **placed},
                     _cells(terrain["zone"]) if "zone" in terrain else {},
                     walls,
                     roofs,
@@ -493,16 +516,19 @@ class _Rooms:
             return None
         return found[0][cell], found[1].get(cell), cell in found[2], cell in found[3]
 
-    def _closes(self, name: str) -> bool:
-        if name not in self.closing:
-            fields: dict[str, Any] = {}
-            own: Optional[str] = name
-            while own:
-                more = self.old[f"defs/proto/{own}.jsonc"]["fields"]
-                fields, own = {**more, **fields}, more.get("base")
-            is_wall = fields["layer"] == "wall" and bool(fields.get("blocks_movement"))
-            self.closing[name] = is_wall or fields["kind"] in ("door", "gate")
-        return self.closing[name]
+    def _fields(self, name: str) -> Mapping[str, Any]:
+        """Return all fields of a definition, with those of its base."""
+
+        if name not in self.known:
+            own = self.old[f"defs/proto/{name}.jsonc"]["fields"]
+            base = own.get("base")
+            self.known[name] = {**(self._fields(base) if base else {}), **own}
+        return self.known[name]
+
+    def _closes(self, thing: Mapping[str, Any]) -> bool:
+        fields = {**self._fields(thing["proto"]), **thing.get("fields", {})}
+        is_wall = fields["layer"] == "wall" and bool(fields.get("blocks_movement"))
+        return is_wall or fields["kind"] in ("door", "gate")
 
     def _closed(self, start: Optional[tuple]) -> set[tuple]:
         """Return all tiles up to the walls around, or none if there is a way out."""
@@ -534,20 +560,19 @@ class _Rooms:
         return any(self._look(plane, higher, x, y) for higher in range(layer + 1, self.top + 1))
 
     def _is_inside(self, floor: str) -> bool:
-        return any(fnmatchcase(floor, pattern) for pattern in self.table["floors"])
+        for pattern in self.table["floors"]:
+            if fnmatchcase(floor, pattern):
+                self.used_floors.add(pattern)
+                return True
+        return False
 
     def _search(self, path: str) -> None:
-        document = self.old[path]
-        floors = document["terrain"].get("floor")
-        if not floors:
-            return
-        inside = {name for name in floors["palette"].values() if self._is_inside(name)}
-        if not inside:
-            return
-        plane, (cx, cy) = document["plane"], document["chunk"]
-        for (x, y), floor in _cells(floors).items():
-            tile = plane, 0, cx * self.chunk + x, cy * self.chunk + y
-            if floor not in inside or tile in self.done or tile in self.outside:
+        plane, (cx, cy) = self.old[path]["plane"], self.old[path]["chunk"]
+        left, top = cx * self.chunk, cy * self.chunk
+        self._look(plane, 0, left, top)
+        for (x, y), floor in self.chunks[plane, 0, cx, cy][0].items():
+            tile = plane, 0, left + x, top + y
+            if tile in self.done or tile in self.outside or not self._is_inside(floor):
                 continue
             tiles = self._closed(tile)
             self.done |= tiles or {tile}
@@ -563,7 +588,7 @@ class _Rooms:
 
         self.done |= tiles
         count = 0
-        for plane, layer, x, y in tiles:
+        for plane, layer, x, y in sorted(tiles):
             found = self._look(plane, layer, x, y)
             zone = found and found[1]
             if not zone or AREA not in self.zones[plane][zone]["properties"]:
@@ -607,7 +632,7 @@ class _Things:
     """Says what each ground does with snow and water, what warms, and what burns."""
 
     def __init__(self, documents: Documents, table: Mapping[str, Any], is_whole_world: bool):
-        self.table, self.old = table, documents
+        self.table, self.old, self.is_whole_world = table, documents, is_whole_world
         self.changed: dict[str, Any] = {}
         self.used: set[tuple[str, str]] = set()
         self.warmth: dict[str, int] = {}
@@ -686,6 +711,10 @@ class _Things:
                     self._check_picture(own["image"], self.ground_of[name], f"{name} in {path}")
             if objects != document["objects"]:
                 result[path] = {**document, "objects": objects}
+        self.report["at_home_where_it_is_cold"] = dict(sorted(self.settled.items()))
+        unused = self.table["at_home_in_snow"]["where_it_is_cold"].keys() - self.settled.keys()
+        if self.is_whole_world and unused:
+            raise ConversionError(f"{TABLE.name}: nowhere in the cold are {sorted(unused)}")
         return result
 
     def _settle(self, document: Mapping[str, Any], objects: list, zones: set[str]) -> None:
@@ -704,7 +733,6 @@ class _Things:
             def settled(item: Mapping[str, Any]) -> Mapping[str, Any]:
                 if item["proto"] not in table:
                     return item
-                self.used.add(("where_it_is_cold", item["proto"]))
                 self.settled[item["proto"]] += 1
                 return {**item, "fields": {**item.get("fields", {}), AT_HOME: True}}
 
@@ -712,7 +740,6 @@ class _Things:
             if "inventory" in thing:
                 thing["inventory"] = [settled(item) for item in thing["inventory"]]
             objects[index] = thing
-        self.report["at_home_where_it_is_cold"] = dict(sorted(self.settled.items()))
 
     def _check_picture(self, picture: str, value: str, name: str) -> None:
         other, same = self.pictures.setdefault(picture, (value, name))

@@ -106,7 +106,7 @@ the others get a zone of their own, such as `strakewood_island.foothills`.
 In many houses of Classic's maps the roof is missing, because no weather falls there. The new
 server goes by roofs, so it would rain on the beds. The conversion finds such rooms: walls and
 doors close them in, and the whole floor is one of those in `floors`, such as wood, marble or
-carpet. They get a zone of their own without `weather_area`, `clearhaven.without_weather`.
+something like it. They get a zone of their own without `weather_area`, `clearhaven.without_weather`.
 Daylight still comes in, as in Classic.
 
 - This only looks at the ground level. Higher up such a floor is often a terrace or a roof.
@@ -115,6 +115,9 @@ Daylight still comes in, as in Classic.
 - `rooms` are closed places that the rule does not find, such as those with a floor of stone,
   which courtyards and battlements have as well. `world_0_43 1,10` is tile 1, 10 of that map.
 - `not_rooms` are places that the rule takes for a room by mistake. There is none now.
+
+Some places with such a floor keep their weather, because they are open: a ruined house in the
+foothills with a gap in its wall, and the edges of the courtyard of Fort Sether.
 
 ## Grounds
 
@@ -169,7 +172,9 @@ The conversion stops
 - when two floors, also placed ones, with the same picture have different values;
 - when all clothes together give more than 30, or those of a new character are too thin for
   the coldest night of the calendar with snowfall;
-- when a room that is named by hand is not closed in, or has no weather anyway;
+- when a room that is named by hand is outside of its map, is not closed in, or has no weather
+  anyway;
+- when a creature of `where_it_is_cold` is placed nowhere in the cold;
 - when a list names something that nothing has.
 
 `weather` in the report has all areas with their maps, the climates, rooms, grounds, clothes,

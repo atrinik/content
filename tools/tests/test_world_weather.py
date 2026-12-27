@@ -379,7 +379,7 @@ class RoomTests(unittest.TestCase):
     def test_a_whole_map_can_be_a_room(self):
         self.world.table["rooms"]["maps"] = ["land_1"]
         self.assertEqual(self.inside(), {(x, y) for x in range(24, 48) for y in range(10)})
-        self.assertEqual(self.world.add().report["rooms"], {"land_1": "all"})
+        self.assertEqual(self.world.add().report["rooms"], {"land_1": 24 * 24})
 
 
 class ThingTests(unittest.TestCase):

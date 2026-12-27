@@ -175,7 +175,7 @@ def add(documents: Documents, *, is_whole_world: bool = True, effects: bool = Fa
                 name: {"why": why, "maps": zones.without[name]}
                 for name, why in table["without_area"].items()
             },
-            "rooms": {**dict.fromkeys(sorted(zones.rooms), "all"), **rooms.found},
+            "rooms": {**dict(sorted(zones.rooms.items())), **rooms.found},
             "most_areas_in_one_view": zones.most_in_view(),
             "ground_of_pictures": {
                 picture: value for picture, (value, _) in sorted(things.pictures.items())
@@ -252,7 +252,7 @@ class _Zones:
         self.maps: Counter[str] = Counter()
         self.without: Counter[str] = Counter()
         self.used_places: set[int] = set()
-        self.rooms: set[str] = set()
+        self.rooms: dict[str, int] = {}  # Whole maps, with their tiles.
         self.known = {
             document_plane(path): {zone["id"]: zone for zone in document["zones"]}
             for path, document in documents.items()
@@ -286,7 +286,8 @@ class _Zones:
     def _area(self, record: Mapping[str, Any], zone: Mapping[str, Any]) -> Optional[str]:
         region = zone.get("region", "")
         if record["path"].strip("/") in self.table["rooms"]["maps"]:
-            self.rooms.add(record["path"].strip("/"))
+            width, height = record["size"]
+            self.rooms[record["path"].strip("/")] = width * height
             return None
         area = self.table["regions"].get(region)
         if zone.get("sky_above") == "sealed" or record["layer"] < 0:
@@ -345,7 +346,7 @@ class _Zones:
             ("regions", self.table["regions"].keys() - regions),
             ("areas", self.areas.keys() - self.maps.keys()),
             ("regions without area", self.table["without_area"].keys() - self.without.keys()),
-            ("maps of rooms", set(self.table["rooms"]["maps"]) - self.rooms),
+            ("maps of rooms", set(self.table["rooms"]["maps"]) - self.rooms.keys()),
             ("places", set(range(len(self.table["places"]))) - self.used_places),
         ):
             if unused:

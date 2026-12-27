@@ -158,8 +158,9 @@ class ValidateFiguresTest(unittest.TestCase):
         art = self.half["shapes"]["hat"]["art"]["person"]
         art["points"]["tip"]["stand"] = [[[1, 1.5, 1]] * 2, *[None] * 7]
         self.assertEqual(self.codes(), [])
+        # At the edge of the body, a pixel decides what lies in front, and each size has its own.
         art["points"]["tip"]["stand"] = [[[1, 1.5, 0]] * 2, *[None] * 7]
-        self.assertEqual(self.codes(), ["half-size-differs"])
+        self.assertEqual(self.codes(), [])
         art["points"]["tip"]["stand"] = [None] * 8
         self.assertEqual(self.codes(), ["half-size-differs"])
         art.pop("points")
@@ -200,7 +201,7 @@ class ValidateFiguresTest(unittest.TestCase):
         for changes in (([100, 100], 100), ([100, 100], 200, "once")):
             self.assertEqual(self.breathe(*changes), ["half-size-differs"], changes)
         self.breathe([100, 100], 200)
-        self.half["shapes"]["hat"]["art"]["person"]["points"]["tip"]["stand"][0] = [[2, 3, 0]]
+        self.half["shapes"]["hat"]["art"]["person"]["points"]["tip"]["stand"][0] = [None]
         self.assertEqual(self.codes(), ["half-size-differs"])
 
     def sit(self, **changes) -> list[str]:

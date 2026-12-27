@@ -14,7 +14,7 @@ from tools.world_conversion.source import Values, load_prototypes
 
 
 ROOT = Path(__file__).resolve().parents[2]
-BODY, SKIN, HAIR_COLOUR, HAIR_STYLE, STREAKS, TIPS, SHADOWS = range(1, 8)
+BODY, SKIN, HAIR_COLOUR, HAIR_STYLE, STREAKS, TIPS, SHADOWS, BEARD, BEARD_COLOUR = range(1, 10)
 LAYERS = {STREAKS: "_streaks", TIPS: "_tips", SHADOWS: "_shade"}
 
 
@@ -143,7 +143,7 @@ class ValidateChoicesTest(unittest.TestCase):
         self.offer(self.human, SKIN, [*range(1, 12)])
         self.assertEqual(self.codes(), {"unknown-value"})
         self.offer(self.human, SKIN, [*range(1, 11)])
-        self.offer(self.human, 9, [1])
+        self.offer(self.human, 99, [1])
         self.assertEqual(self.codes(), {"unknown-option"})
         self.human["offers"].pop()
         self.offer(self.human, SKIN, [*range(1, 11), 1])
@@ -231,6 +231,48 @@ class ValidateChoicesTest(unittest.TestCase):
                 change(self.option(number)["values"])
                 self.assertIn("layer-with-other-colours", self.codes())
 
+    def test_a_beard_has_the_colour_of_the_hair_until_one_is_chosen(self):
+        self.assertEqual(self.option(BEARD)["coloured_by"], BEARD_COLOUR)
+        self.assertEqual(self.option(BEARD_COLOUR)["follows"], HAIR_COLOUR)
+        for people in (self.human, self.half_elf):
+            offers = {row["option"]: row["values"] for row in people["offers"]}
+            self.assertEqual([offers[BEARD], offers[BEARD_COLOUR]], [[*range(1, 8), 0], [*range(29)]])
+        # None is the way back to the colour of the hair.
+        self.offer(self.human, BEARD_COLOUR, [*range(1, 29)])
+        self.assertEqual(self.codes(), {"none-is-missing"})
+        self.offer(self.human, BEARD_COLOUR, [0])
+        self.assertEqual(self.codes(), {"none-does-not-fit"})
+        self.choices = copy.deepcopy(self.real)
+        self.option(BEARD_COLOUR)["values"][0]["name"] = "coal"
+        self.assertEqual(self.codes(), {"other-colours-than-it-follows"})
+        for number in (BEARD, BEARD_COLOUR, 99):
+            self.choices = copy.deepcopy(self.real)
+            self.option(BEARD_COLOUR)["follows"] = number
+            self.assertEqual(self.codes(), {"follows-no-colour"})
+        self.choices = copy.deepcopy(self.real)
+        self.option(HAIR_COLOUR)["follows"] = SKIN
+        self.assertIn("follows-no-colour", self.codes())
+        self.choices = copy.deepcopy(self.real)
+        self.option(BEARD)["follows"] = HAIR_COLOUR
+        self.assertEqual(self.codes(), {"option-of-another-kind"})
+
+    def test_a_beard_may_vanish_under_a_helmet(self):
+        self.assertNotIn("instead", self.figures["man"]["beard_short"])
+        self.assertEqual(self.figures["man"]["beard_long"]["instead"], "beard_long_low")
+        for wrong in (
+            lambda pieces: pieces.pop("beard_short"),
+            lambda pieces: pieces["beard_short"].update(instead="beard_long_low"),
+            lambda pieces: pieces["beard_short"].update(areas=[]),
+            lambda pieces: pieces["beard_long"].pop("instead"),
+            lambda pieces: pieces.pop("beard_long_low"),
+        ):
+            self.figures = copy.deepcopy(self.shapes)
+            wrong(self.figures["woman"])
+            self.assertEqual(self.codes(), {"offered-without-picture"})
+        self.figures = copy.deepcopy(self.shapes)
+        self.figures["woman"]["beard_short"]["place"] = "neck"
+        self.assertEqual(self.codes(), {"shapes-at-other-places"})
+
     def test_a_layer_fits_its_style(self):
         for wrong in (
             lambda pieces: pieces["hair_braid_tips"].pop("instead"),
@@ -290,7 +332,7 @@ class ValidateChoicesTest(unittest.TestCase):
         self.assertEqual(self.codes(), set())
 
     def test_everybody_can_go_back_to_the_colours_of_the_name(self):
-        for number in (HAIR_COLOUR, *LAYERS):
+        for number in (HAIR_COLOUR, *LAYERS, BEARD_COLOUR):
             self.option(number)["values"][1]["colour"] = "#000000"
         self.assertEqual(self.codes(), {"colour-of-outfits-differs"})
         self.choices = copy.deepcopy(self.real)
@@ -332,6 +374,7 @@ class ValidateChoicesTest(unittest.TestCase):
             lambda: self.option(SKIN).pop("values"),
             lambda: self.option(HAIR_STYLE)["layers"][0].update(ending="tips"),
             lambda: self.option(HAIR_STYLE)["layers"][0].pop("coloured_by"),
+            lambda: self.option(BEARD_COLOUR).update(follows="hair_colour"),
             lambda: self.choices["peoples"][0].update(words="Humans"),
         ):
             self.choices = copy.deepcopy(self.real)
@@ -384,6 +427,9 @@ class KeptNumbersTest(unittest.TestCase):
         self.assertEqual(self.codes(), ["number-means-something-else"] * 2)
         layers.pop()
         self.assertIn("number-is-gone", self.codes())
+        self.choices = load_json(ROOT / CHOICES)
+        self.choices["options"][8].pop("follows")
+        self.assertEqual(self.codes(), ["number-means-something-else"])
 
     def test_a_kept_file_of_another_form_is_a_finding(self):
         for text in ("[]", '{"version": 1, "peoples": {}, "options": {}, "layers": {}, "values": null}'):

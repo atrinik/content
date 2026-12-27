@@ -116,6 +116,23 @@ class ValidateFiguresTest(unittest.TestCase):
             frames.clear()
         self.assertEqual(self.codes(), ["nothing-to-see"])
 
+    def test_a_soft_layer_shows_from_one_side_at_least(self):
+        choices = self.root / "figures" / "choices.json"
+        choices.write_text(json.dumps({"options": [{"layers": [{"ending": "_tips"}]}, {}]}), encoding="utf-8")
+        for name in ("hat_tips", "hat_tips_low", "hat_tip"):
+            for figure in (self.whole, self.half):
+                figure["shapes"] = {"hat": figure["shapes"]["hat"], name: copy.deepcopy(FIGURE["shapes"]["hat"])}
+            frames = self.half["shapes"][name]["art"]["person"]["frames"]
+            frames["stand"][1:] = [None] * 7
+            soft = name != "hat_tip"
+            self.assertEqual(self.codes(), [] if soft else ["half-size-differs", "nothing-to-see"], name)
+            frames["stand"][0] = [None, None]
+            self.assertEqual(self.codes(), ["nothing-to-see"] if soft else ["half-size-differs", "nothing-to-see"], name)
+            self.half["shapes"][name]["areas"] = []
+            self.assertIn("half-size-differs", self.codes())
+        choices.write_text("[]", encoding="utf-8")
+        self.assertIn("nothing-to-see", self.codes())
+
     def points(self, entry, frames: int = 2, facings: int = 8, action: str = "stand") -> None:
         for figure in (self.whole, self.half):
             tip = {action: [[entry] * frames, *[None] * (facings - 1)]}
@@ -141,8 +158,9 @@ class ValidateFiguresTest(unittest.TestCase):
         art = self.half["shapes"]["hat"]["art"]["person"]
         art["points"]["tip"]["stand"] = [[[1, 1.5, 1]] * 2, *[None] * 7]
         self.assertEqual(self.codes(), [])
+        # At the edge of the body, a pixel decides what lies in front, and each size has its own.
         art["points"]["tip"]["stand"] = [[[1, 1.5, 0]] * 2, *[None] * 7]
-        self.assertEqual(self.codes(), ["half-size-differs"])
+        self.assertEqual(self.codes(), [])
         art["points"]["tip"]["stand"] = [None] * 8
         self.assertEqual(self.codes(), ["half-size-differs"])
         art.pop("points")
@@ -183,7 +201,7 @@ class ValidateFiguresTest(unittest.TestCase):
         for changes in (([100, 100], 100), ([100, 100], 200, "once")):
             self.assertEqual(self.breathe(*changes), ["half-size-differs"], changes)
         self.breathe([100, 100], 200)
-        self.half["shapes"]["hat"]["art"]["person"]["points"]["tip"]["stand"][0] = [[2, 3, 0]]
+        self.half["shapes"]["hat"]["art"]["person"]["points"]["tip"]["stand"][0] = [None]
         self.assertEqual(self.codes(), ["half-size-differs"])
 
     def sit(self, **changes) -> list[str]:

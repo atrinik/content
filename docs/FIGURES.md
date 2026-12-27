@@ -1,9 +1,9 @@
 # Pictures of people
 
-`figures/` has the finished pictures of a man and a woman, with ten hair styles, plain clothes,
-armour and weapons. `looks.json` says which pieces show an item, and `outfits.json` which
-skin, hair and clothes a player has. The web client draws them. `choices.json` says what players
-can choose instead.
+`figures/` has the finished pictures of a man and a woman, with ten hair styles, their streaks,
+tips and shadows, seven beards, plain clothes, armour and weapons. `looks.json` says which pieces
+show an item, and `outfits.json` which skin, hair and clothes a player has. The web client draws
+them. `choices.json` says what players can choose instead, and `bodies.json` how each body sits.
 
 ## Files
 
@@ -31,7 +31,8 @@ has `gloves`.
 
 Some pieces are stand-ins that the `instead` of another piece names. Most show the same
 pictures at another depth: `cloak_over` is a cloak that lies over a robe. `hair_low` has
-pictures of its own, hair that fits under a helmet, and so has the one of each hair style. The
+pictures of its own, hair that fits under a helmet, and so has the one of each hair style and of
+what lies over it. The
 renderer chooses stand-ins by itself, so a list of what somebody wears never names them.
 
 ## Walking and running
@@ -73,25 +74,35 @@ beside them on the ground.
 | `rest_<pose>` | sitting there and breathing, a loop | 1, 2, 3 | 2, 4, 5, 6 |
 | `sit`, `rest` | the same as those of the basic pose: 1 for the man, 2 for the woman | yes | yes |
 
-Some poses need two or three actions, one after the other. These frames, counted from 0, are
-the way down:
+`bodies.json` says how somebody of each body sits: see [What else a body has](#what-else-a-body-has).
 
-| Body, pose | Sitting down |
+**The client chooses the pose** and when to change it. The server only says that somebody sits,
+and the pose means nothing in the game.
+
+## What else a body has
+
+`figures/bodies.json` has what a client needs to know about each body besides its pictures, by the
+name of the folder. So a new body needs no change of the client. Its form is
+`schemas/figure-bodies-v1/bodies.schema.json`.
+
+| Field | What it says |
 | --- | --- |
-| man 1 | `sit_1` 0-7 |
-| man 2 | `sit_2` 0-7 |
-| man 3 | `sit_1` 0-4, `sit_1_3` 0-2 |
-| woman 2 | `sit_2` 0-7 |
-| woman 4 | `sit_2` 0-6, `turn_2_4` 1-3 |
-| woman 5 | `sit_2` 0-6, `turn_2_5` 1-3 |
-| woman 6 | `sit_2` 0-6, `turn_2_4` 1-2, `turn_4_6` 0-3 |
+| `head` | How high the head is above the feet when standing, in art pixels: those of the half size |
+| `sits.lower` | How much lower the head is when sitting. It is the same for all poses, that of the highest one |
+| `sits.first` | The poses that somebody may sit down in |
+| `sits.next` | For each pose those that it can change to |
+| `sits.ways` | For each pose the pictures on the way down to it |
 
-The server says how long sitting down takes. So spread all frames of the way evenly over that
-time, instead of using their own lengths.
-
-For the way back, and for standing up, show the frames in the opposite order. **The client
-chooses the pose** and when to change it. The server only says that somebody sits, and the pose
-means nothing in the game.
+- **The order of `first` and `next` counts.** Clients draw lots from these lists, and with another
+  order somebody would sit differently on each of them.
+- **A way** has one or more parts, one after the other: an action, its first picture, and the one
+  after the last. The first picture of an action is 0. `["sit_1", 0, 5], ["sit_1_3", 0, 3]` are the
+  pictures 0 to 4 of `sit_1` and then 0 to 2 of `sit_1_3`.
+- **The server says how long sitting down takes.** So spread all pictures of the way evenly over
+  that time, instead of using their own lengths. For standing up, show them in the opposite order.
+- **A change** from 1 to 3 is `turn_1_3`. Where only `turn_3_1` is there, it is shown backwards. It
+  takes 6 ticks of the server (0.3 seconds) for each of its pictures, in both directions, and not
+  their own lengths.
 
 ## Points of weapons
 
@@ -110,9 +121,10 @@ the bow has a place of its own.
 
 Each entry is `[x, y, front]`, in pixels of the box of that file; the half size has numbers of its
 own. `front` is 0 where the body in plain clothes, with its hair, lies clearly before the point,
-and otherwise 1. The hand that closes around the handle does not count, and neither do armour, robe,
-cloak and shield. So a point with 1 can still be covered by them. When somebody sits
-down, the points go to the ground with the weapon.
+and otherwise 1. While somebody sits, the hair does not count, because each style lies elsewhere. The
+hand that closes around the handle never counts, and neither do armour, robe, cloak and shield. So
+a point with 1 can still be covered by them. At the edge of the body `front` can differ between the
+two sizes. When somebody sits down, the points go to the ground with the weapon.
 
 ## What items look like
 
@@ -179,7 +191,8 @@ In both files, a change of what a field means raises `version`.
 ## What players can choose
 
 `figures/choices.json` says which body, skin colour, hair colour and hair style a character can
-have. [Decision 0011](https://github.com/atrinik/server/blob/main/decisions/0011-look-choices.md)
+have, which streaks, tips and shadows in the hair, and which beard.
+[Decision 0011](https://github.com/atrinik/server/blob/main/decisions/0011-look-choices.md)
 of the server says why it is made this way. The server offers what the list says since version
 1.63.0. Its form is `schemas/look-choices-v1/choices.schema.json`.
 
@@ -200,12 +213,13 @@ The kinds of options:
 | `kind` | What a value has | What the option has |
 | --- | --- | --- |
 | `body` | nothing more | `coloured_by`: the option with the colour of the body |
-| `colour` | `colour` | `free_colours`: whether any other colour can be taken as well. Only then it may have no values |
-| `shape` | `shape`: the name of the piece in the figure files | `coloured_by`: the option with its colour |
+| `colour` | `colour` | `free_colours`: whether any other colour can be taken as well. Only then it may have no values. It can have `follows`: see [below](#beards) |
+| `shape` | `shape`: the name of the piece in the figure files | `coloured_by`: the option with its colour. It can have `layers`: see [below](#streaks-tips-and-shadows) |
 
 More kinds may come. A reader skips an option of a kind that it does not know.
 
-- **0 is none, and chosen**: a bald head. It is no value of the list, but an offer can have it.
+- **0 is none, and chosen**: a bald head, a shaven face, or no streaks. It is no
+  value of the list, but an offer can have it.
 - **A number belongs to its option.** 2 is `porcelain` as a skin and `black` as a hair colour. A
   name is also there only once in its option, but `brown` and `honey` are skins and hair colours.
 - **The names are also for the screen**: `ice_blue` is "Ice blue".
@@ -215,12 +229,55 @@ More kinds may come. A reader skips an option of a kind that it does not know.
   only that hers lies a little better over a cloak. Whoever has chosen nothing still wears `hair`.
 - **Dwarves and thelra** have their numbers and are offered nothing until they have bodies.
 
+### Streaks, tips and shadows
+
+They are pictures of their own that lie over the hair, each with one colour area. They are soft: how
+much of the colour is there differs from pixel to pixel. The `layers` of the option `hair_style` say
+which there are:
+
+| Field | What it says |
+| --- | --- |
+| `ending` | What follows the shape of the style in the name of the layer: `hair_braid` has `hair_braid_streaks` |
+| `coloured_by` | The option with its colour. If that has no value or 0, the layer is not drawn |
+
+- **The order of `layers` is that of drawing**, right after the hair. In another order the hair
+  covers them.
+- **Never name a layer that the figure file does not have for this body.** The renderer looks up a name
+  that it does not know again without its last word. So it would take `hair_shaved_tips` for
+  `hair_shaved` and give all of the hair the colour of the tips.
+- **A style can lack a layer**: `hair_shaved` has no tips. The figure files say so, and no list repeats
+  it. They also say what shows under a hat: a layer without `instead` vanishes there.
+- **The hat covers five styles and their colours**: `hair_parted`, `hair_shaved`, `hair_coils`,
+  `hair_rows` and `hair_mohawk`. Apart from a few pixels, mostly while somebody falls, nothing of
+  them can be seen. The other five show below the brim. So let players choose their hair without
+  the hat.
+- **Take the colour as it is in the list.** The pictures of the shadows are darker by themselves.
+- **They belong to a style that was chosen.** `hair`, which a body has of its own, has none, and neither
+  has a bald head. So whoever has not chosen a style has no streaks either, whatever they have
+  chosen for them. That stays with the character and shows again with the next style. Offer the
+  colours only while there is a style that has the layer.
+- **They have the same colours as the hair**, with the same numbers. Each has its own copy of them, since
+  the server and older clients look for the values in the option itself. The check keeps them equal.
+
+### Beards
+
+- **Every body can have each of them.** No body has one of its own yet, so whoever has chosen
+  nothing has none.
+- **`follows` names the option whose colour this one has while nothing is chosen here.**
+  `beard_colour` follows `hair_colour`. So a beard has the colour that was chosen for the hair, or
+  else the one that the name gives the hair, also on a bald head. Once a colour is chosen for the
+  beard, it stays when the hair gets another one. For an option with `follows`, 0 means the same as
+  no value: it follows. That is the way back to a beard like the hair, and it stands first in the
+  offers.
+- **Under a closed helmet** only the two long ones show: `beard_long` and `beard_plaits` have an
+  `instead`. The renderer does this by itself. Hats, crowns and open helmets change nothing.
+
 ### Numbers are for ever
 
 `figures/choices_kept.json` has every people, option and value that was once released: peoples
-with their race, options with their kind and what they colour, values as `option.value`, with
-their shape. A number that is gone or means something else would change characters, so
-the check stops. After adding something, run
+with their race, options with their kind and what colours them or what they follow, layers as
+`option.colour` with their ending, and values as `option.value` with their shape. A number that is gone or means something else would change
+characters, so the check stops. After adding something, run
 
 ```sh
 python3 tools/validate_choices.py --add
@@ -244,19 +301,31 @@ release uses another version of tar or gzip.
 - a picture that is missing or has another size than its figure file says
 - a frame that is not inside its picture or not inside the box of the figure
 - an action without all eight directions, or with too many or too few frames
-- a piece that cannot be seen in one of the actions, or from one of the sides
+- a piece that cannot be seen in one of the actions, or from one of the sides. What only colours
+  something else, as the `layers` of `choices.json` do, has to be seen from one side at least in each
+  action
 - a point without all eight directions, with too many or too few frames, or with other
   numbers than a place and a `front` of 0 or 1
 - `pixels` that is not 2 in the whole size and 1 in the half size
 - a whole and a half figure file that differ in more than their pictures, sizes, the
-  places of their frames and points, and loops that stand still in the half size; `front` is
-  the same in both
+  places of their frames and points, the `front` of points, and loops that stand still in the
+  half size. Where such a layer shows may differ, too
 - a figure file for sitting with other pieces than the one for standing, or that only one of
   the bodies has
 - a file that no figure file names
 
 It does not read the pictures beyond their size, and it does not check every rule of the
 form. The renderer refuses a figure file that breaks the others.
+
+`python3 tools/validate_bodies.py --check` is part of it too. It fails on
+
+- a folder with a body that `bodies.json` does not have, or the other way round
+- a pose without a way or a next pose, or one that nobody can get to
+- an action that one of the two sizes does not have, or pictures outside it
+- a way that does not end with the last picture of an action into its pose
+- a change without pictures in either direction
+
+A test keeps the man and the woman as they are.
 
 `python3 tools/validate_looks.py --check` is part of it too. It fails on
 
@@ -275,9 +344,18 @@ A test keeps the lists for the players as they are.
 - a number, name, race or shape that is there twice, or a value that does not fit its kind
 - a people that is offered something without having every body
 - a style that is offered although one of the bodies lacks its picture, the one for under a
-  helmet included, that names another one for it, or that has more than one colour area
+  helmet included, that names another one for it, or that has more than one colour area. A beard
+  needs none for under a helmet
+- shapes of one option that belong to different places
+- a colour that follows something else than a colour, or has other values than that,
+  and streaks, tips or shadows that follow or are followed: there 0 is none
+- a piece for under a hat that only one of the bodies has
 - a colour that is offered although nothing shows it
-- a bald head that is offered without any hair style
+- a bald head that is offered without any hair style, or streaks, tips, shadows or a
+  colour for the beard without none
+- a layer that no offered style has, that only one of the bodies has, or that does not lie at the
+  place of its style
+- streaks, tips or shadows with other colours than the hair
 - a skin or hair colour of `outfits.json` that is missing, has another tone or is not offered
 - a look of a new character without a people, or with the body of the other gender, and an
   animation that does not exist

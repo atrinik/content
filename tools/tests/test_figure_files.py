@@ -58,6 +58,14 @@ def whole(size: str = "") -> dict:
     }
 
 
+def with_a_gap(size: str = "") -> dict:
+    """Return the figure file with tips that show only in the first of two pictures of a side."""
+
+    figure = whole(size)
+    figure["shapes"]["hair_braid"]["art"]["person"]["frames"]["stand"][3][1] = [2, 4, 0, 4, 6, 2, 1]
+    return figure
+
+
 class FigureFilesTest(unittest.TestCase):
     def setUp(self):
         temporary_directory = tempfile.TemporaryDirectory()
@@ -130,12 +138,20 @@ class FigureFilesTest(unittest.TestCase):
                 added_places(whole(), other)
 
     def test_a_layer_may_show_less_than_what_it_lies_on(self):
-        figure = whole()
-        figure["shapes"]["hair_braid_tips"]["art"]["person"]["frames"]["stand"][3] = None
+        figure = with_a_gap()
         small, parts = split(figure, "man")
         self.files = {"man.figure.json": small, **parts}
         self.write()
-        self.assertEqual(added_places(figure, read_figure(self.path)[0]), [("braid_tips.png", [0, 0, 4, 6, 2, 1])])
+        self.assertEqual(added_places(figure, read_figure(self.path)[0]), [("braid_tips.png", [4, 0, 4, 6, 2, 1])])
+
+    def test_a_side_without_a_picture_stays_visible_to_the_check(self):
+        for size in ("", ".half"):
+            figure = whole(size)
+            figure["shapes"]["hair_braid_tips"]["art"]["person"]["frames"]["stand"][3] = None
+            small, parts = split(figure, f"man{size}")
+            self.files |= {f"man{size}.figure.json": small, **parts}
+        self.write()
+        self.assertEqual({(item["code"], item["facing"]) for item in self.found()}, {("nothing-to-see", 3)})
 
     def test_all_checks_see_the_pieces_of_parts(self):
         self.assertEqual(self.found(), [])
@@ -184,6 +200,7 @@ class FigureFilesTest(unittest.TestCase):
             "beside the figure file": lambda f, p: f["parts"]["robe"].update(file="../man.robe.json"),
             "wears a shape of a part": lambda f, p: f["bodies"]["man"].update(wears=["robe"]),
             "the instead of one": lambda f, p: f["shapes"]["hair"].update(instead="robe"),
+            "other fields": lambda f, p: f["parts"]["cloak"].update(size=1),
             "loaded twice": lambda f, p: p["sheets"].append(f["sheets"][0]),
             "KeyError": lambda f, p: p["shapes"]["robe"].pop("art"),
         }.items():
@@ -203,6 +220,7 @@ class FigureFilesTest(unittest.TestCase):
             "no art of its own in": lambda tips, part: tips.update(like="hair_braid_tips"),
             "of its own in this": lambda tips, part: tips.update(points={}),
             "other sheets": lambda tips, part: tips.update(sheets={}),
+            "other sheets than": lambda tips, part: tips.update(sheets={"00": 1}),
             "no sheet 2": lambda tips, part: tips.update(sheets={"0": 2}),
             "another size": lambda tips, part: part["sheets"][1].update(size=[8, 7]),
         }.items():
@@ -245,17 +263,33 @@ class FigureFilesTest(unittest.TestCase):
         )
 
     def test_writes_nothing_where_a_layer_would_show_more(self):
-        figure = whole()
-        figure["shapes"]["hair_braid_tips"]["art"]["person"]["frames"]["stand"][3] = None
         for path in self.folder.glob("*.json"):
             path.unlink()
-        self.files = {"man.figure.json": figure}
+        self.files = {"man.figure.json": with_a_gap()}
         self.write()
         with mock.patch.object(figure_files, "_hidden", return_value=False) as hidden:
             with self.assertRaisesRegex(ContractError, "not clear"):
                 main([str(self.path)])
-        hidden.assert_called_once_with(self.folder / "braid_tips.png", [[0, 0, 4, 6, 2, 1]])
+        hidden.assert_called_once_with(self.folder / "braid_tips.png", [[4, 0, 4, 6, 2, 1]])
         self.assertEqual([path.name for path in self.folder.glob("*.json")], ["man.figure.json"])
+
+    def test_a_full_disk_loses_nothing(self):
+        for path in self.folder.glob("*.json"):
+            path.unlink()
+        self.files = {"man.figure.json": whole()}
+        self.write()
+        write, count = Path.write_text, []
+
+        def full(path: Path, *text, **more) -> int:
+            count.append(path)
+            if len(count) == 7:  # The first four are read back to compare them.
+                raise OSError("No space left on device")
+            return write(path, *text, **more)
+
+        with mock.patch.object(Path, "write_text", full), self.assertRaises(OSError):
+            main([str(self.path)])
+        self.assertEqual(json.loads(self.path.read_text(encoding="utf-8")), whole())
+        self.assertEqual([path.name for path in self.folder.iterdir() if path.suffix != ".png"], ["man.figure.json"])
 
     @unittest.skipUnless(importlib.util.find_spec("PIL"), "only splitting needs Pillow")
     def test_sees_whether_a_picture_is_clear(self):

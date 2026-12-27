@@ -52,7 +52,8 @@ What goes where:
 - `forearms`, `hands`, `sleeves`, `shirt`, `trousers`, `boots`, `hair`, `hair_low` and what a body
   `wears` stay in the figure file.
 - A hair style is one part with all that belongs to it: `hair_braid` has its streaks, tips and
-  shadows, and those for under a helmet.
+  shadows, and those for under a helmet. The man's `hair_parted` itself is in the figure file,
+  because it uses the sheets of his plain hair.
 - Every other piece is a part of its own, together with the piece that its `instead` names.
 - Pieces on the same sheet stay together, or it would be loaded twice.
 
@@ -70,8 +71,13 @@ pages may have the old figure file.
 these rules, which are at its top. It needs Pillow. It first reads the result back and compares
 every value with the file as it was, and writes nothing if one differs. `like` can only give a
 layer more places than it had. The tool looks into the picture and refuses that unless it is
-completely clear there. It can run again on files that are split already, and then changes nothing.
-So a new piece can be added to a figure file as if it had no parts, and the tool moves it.
+completely clear there. A piece that lacks a whole side keeps its own numbers, so that the check
+still finds that. Run `python3 tools/validate_figures.py --check` before splitting as well.
+
+The tool can run again on files that are split already, and then changes nothing. A new piece with
+sheets of its own can be added to a figure file as if that had no parts, and the tool moves it. If
+it shares a sheet with a piece in a part, or its `instead` is there, add it to that part and to the
+list in the figure file.
 
 ## Walking and running
 

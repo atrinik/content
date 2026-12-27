@@ -81,7 +81,7 @@ def _own_arts(shapes: Mapping[str, Any], sheets: list[Json]) -> Json:
             if set(art) != {"like", "sheets"} or other is None or "like" in other:
                 _fail(f"{name}: like {art['like']}, which has no art of its own in this file")
             numbers = {int(key): value for key, value in art["sheets"].items()}
-            if set(numbers) != {frame[0] for frame in _rows(other)}:
+            if {str(number) for number in numbers} != set(art["sheets"]) or set(numbers) != {frame[0] for frame in _rows(other)}:
                 _fail(f"{name}: other sheets than those of {art['like']}")
             for old, new in numbers.items():
                 if not (type(new) is int and 0 <= new < len(sheets)):
@@ -135,6 +135,8 @@ def _read(path: Path) -> tuple[Json, list[str]]:
         if "shapes" in figure:
             figure["shapes"] = _own_arts(figure["shapes"], figure.get("sheets", []))
         return figure, []
+    if any(set(part) != {"file", "shapes"} for part in parts.values()):
+        _fail("a part is listed with other fields than file and shapes")
     files = [part["file"] for part in parts.values()]
     if len(set(files)) != len(files) or any(Path(file).name != file for file in files):
         _fail("each part needs a file of its own beside the figure file")
@@ -177,7 +179,8 @@ def _likeness(art: Json, other: Json, sheets: list[Json]) -> Optional[dict[int, 
     """Return the sheets for `like`, if an art lies on the same places as another one.
 
     Where the other one shows something and this one nothing, `like` gives it a place. That
-    changes nothing if its sheet is clear there, which `added_places` lists to be checked.
+    changes nothing if its sheet is clear there, which `added_places` lists to be checked. But
+    both have to show from the same sides, or `like` would hide that a side was never drawn.
     """
 
     if art.get("points", {}) != other.get("points", {}) or set(art["frames"]) - set(other["frames"]):
@@ -186,8 +189,9 @@ def _likeness(art: Json, other: Json, sheets: list[Json]) -> Optional[dict[int, 
     for action, facings in other["frames"].items():
         ours = art["frames"].get(action) or [None] * len(facings)
         for mine, theirs in zip(ours, facings, strict=True):
-            theirs = theirs or [None] * len(mine or ())
-            for frame, model in zip(mine or [None] * len(theirs), theirs, strict=True):
+            if any(mine or ()) != any(theirs or ()):
+                return None
+            for frame, model in zip(mine or (), theirs or (), strict=bool(mine and theirs)):
                 if frame is None:
                     continue
                 if model is None or frame[1:] != model[1:]:
@@ -386,10 +390,14 @@ def split_file(path: Path) -> tuple[int, int]:
     for picture, these in places.items():
         if not _hidden(path.with_name(picture), these):
             _fail(f"{picture} is not clear where `like` would show it")
+    # All are on the disk before the first one is replaced, so that a full disk loses nothing.
+    with tempfile.TemporaryDirectory(dir=path.parent) as folder:
+        for file, text in texts.items():
+            (Path(folder) / file).write_text(text, encoding="utf-8")
+        for file in (*parts, path.name):
+            (Path(folder) / file).replace(path.with_name(file))
     for file in set(old) - set(parts):
         path.with_name(file).unlink()
-    for file, text in texts.items():
-        path.with_name(file).write_text(text, encoding="utf-8")
     return len(parts), len(added)
 
 

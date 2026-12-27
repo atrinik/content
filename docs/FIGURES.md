@@ -178,8 +178,8 @@ In both files, a change of what a field means raises `version`.
 
 ## What players can choose
 
-`figures/choices.json` says which body, skin colour, hair colour, hair style and highlights a
-character can have. [Decision 0011](https://github.com/atrinik/server/blob/main/decisions/0011-look-choices.md)
+`figures/choices.json` says which body, skin colour, hair colour and hair style a character can
+have. [Decision 0011](https://github.com/atrinik/server/blob/main/decisions/0011-look-choices.md)
 of the server says why it is made this way. **The game does not use the list yet.** Its form is
 `schemas/look-choices-v1/choices.schema.json`.
 
@@ -211,9 +211,6 @@ More kinds may come. A reader skips an option of a kind that it does not know.
 - **The names are also for the screen**: `ice_blue` is "Ice blue".
 - **A hair style** replaces `hair` at the same place, and has the hair colour. The one for under a
   helmet has the name with `_low`: that is the `instead` of the style and no value.
-- **Highlights** have only their colour here, `highlight_colour`, with the numbers and tones of the
-  hair. It is not offered yet. How highlights lie in the hair comes later as another option, and
-  that has to offer 0: what a character has once chosen stays until something else is chosen.
 - **Ten hair styles have their numbers, but nobody is offered one yet**, because their pictures are
   not here. A bald head is not offered before they are, or nobody could get hair again.
 - **Dwarves and thelra** have their numbers and are offered nothing until they have bodies.
@@ -280,7 +277,6 @@ A test keeps the lists for the players as they are.
   helmet included, or that names another one for it
 - a colour that is offered although nothing shows it
 - a bald head that is offered without any hair style
-- highlights with other colours or numbers than the hair
 - a skin or hair colour of `outfits.json` that is missing, has another tone or is not offered
 - a look of a new character without a people, or with the body of the other gender, and an
   animation that does not exist

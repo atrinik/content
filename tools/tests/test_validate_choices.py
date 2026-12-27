@@ -14,7 +14,7 @@ from tools.world_conversion.source import Values, load_prototypes
 
 
 ROOT = Path(__file__).resolve().parents[2]
-BODY, SKIN, HAIR_COLOUR, HAIR_STYLE, HIGHLIGHT = 1, 2, 3, 4, 5
+BODY, SKIN, HAIR_COLOUR, HAIR_STYLE = 1, 2, 3, 4
 
 
 class ValidateChoicesTest(unittest.TestCase):
@@ -102,7 +102,7 @@ class ValidateChoicesTest(unittest.TestCase):
         self.offer(self.human, HAIR_STYLE, [0, 1])
         self.draw("hair_parted", "man", "woman")
         self.assertEqual(self.codes(), set())
-        self.offer(self.human, HAIR_COLOUR, [0, *range(1, 21)])
+        self.offer(self.human, HAIR_COLOUR, [0, *range(1, 29)])
         self.assertEqual(self.codes(), {"none-does-not-fit"})
 
     def test_a_people_without_bodies_is_offered_nothing(self):
@@ -153,25 +153,22 @@ class ValidateChoicesTest(unittest.TestCase):
         self.assertIn("not-one-option-for-the-body", self.codes())
 
     def test_only_free_colours_need_no_values(self):
-        self.option(HIGHLIGHT)["values"] = []
-        self.assertIn("option-without-values", self.codes())
-        self.option(HIGHLIGHT)["free_colours"] = True
-        self.assertNotIn("option-without-values", self.codes())
+        colour = {"number": 5, "name": "another_colour", "kind": "colour", "free_colours": False, "values": []}
+        self.choices["options"].append(colour)
+        self.assertEqual(self.codes(), {"option-without-values"})
+        colour["free_colours"] = True
+        self.assertEqual(self.codes(), set())
         self.offer(self.human, SKIN, [])
         self.assertIn("nothing-offered", self.codes())
 
-    def test_highlights_have_the_colours_of_hair(self):
-        self.assertEqual(self.option(HIGHLIGHT)["values"], self.option(HAIR_COLOUR)["values"])
-        self.option(HIGHLIGHT)["values"][0]["colour"] = "#010203"
-        self.assertEqual(self.codes(), {"highlights-with-other-colours"})
-
-    def test_highlights_are_offered_only_where_they_show(self):
-        self.offer(self.human, HIGHLIGHT, [1, 2])
+    def test_a_colour_is_offered_only_where_it_shows(self):
+        for body in self.human["bodies"]:
+            body["own"] = []
         self.assertEqual(self.codes(), {"offered-but-nothing-shows-it"})
 
     def test_everybody_can_go_back_to_the_colours_of_the_name(self):
         self.option(HAIR_COLOUR)["values"][1]["colour"] = "#000000"
-        self.assertEqual(self.codes(), {"colour-of-outfits-differs", "highlights-with-other-colours"})
+        self.assertEqual(self.codes(), {"colour-of-outfits-differs"})
         self.choices = copy.deepcopy(self.real)
         self.offer(self.choices["peoples"][1], SKIN, [1])
         self.assertEqual(self.codes(), {"colour-of-outfits-not-offered"})
@@ -195,9 +192,10 @@ class ValidateChoicesTest(unittest.TestCase):
     def test_there_are_not_more_offers_than_the_server_can_send(self):
         values = self.option(SKIN)["values"]
         values += [{"number": n, "name": f"skin_{n}", "colour": "#000000"} for n in range(11, 1100)]
-        self.offer(self.human, SKIN, [*range(1, 1003)])
+        others = sum(len(row["values"]) for row in self.human["offers"] if row["option"] != SKIN)
+        self.offer(self.human, SKIN, [*range(1, 1025 - others)])
         self.assertEqual(self.codes(), set())
-        self.offer(self.human, SKIN, [*range(1, 1004)])
+        self.offer(self.human, SKIN, [*range(1, 1026 - others)])
         self.assertEqual(self.codes(), {"too-many-offers"})
 
     def test_the_form(self):
@@ -274,7 +272,7 @@ class KeptNumbersTest(unittest.TestCase):
         self.assertEqual(add(self.root), 1)
         self.assertEqual(self.codes(), [])
         after = (self.root / KEPT).read_text(encoding="utf-8")
-        self.assertEqual(after.replace('    "4.11": ["fringe", "hair_fringe"],\n', "").encode(), before)
+        self.assertEqual(after.replace(',\n    "4.11": ["fringe", "hair_fringe"]', "").encode(), before)
 
         self.choices["options"][3]["values"][0].update(name="curls", shape="hair_curls")
         self.choices["options"][3]["values"].append({"number": 12, "name": "knot", "shape": "hair_knot"})

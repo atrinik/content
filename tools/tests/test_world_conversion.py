@@ -640,8 +640,8 @@ class WorldConversionTests(unittest.TestCase):
                 self.compare(output, world)
 
         # A kind of option that comes later needs no other form of the world.
-        later = {"number": 6, "name": "way", "kind": "not_known_yet", "coloured_by": 5}
-        real["options"].append({**later, "values": [{"number": 1, "name": "streaks"}]})
+        later = {"number": 5, "name": "later", "kind": "not_known_yet", "coloured_by": 3}
+        real["options"].append({**later, "values": [{"number": 1, "name": "one"}]})
         self.add("figures/choices.json", json.dumps(real))
         world = self.convert()
         self.check_written(world)

@@ -10,8 +10,7 @@
     "1": ["body", "body", {"coloured_by": 2}],
     "2": ["skin", "colour"],
     "3": ["hair_colour", "colour"],
-    "4": ["hair_style", "shape", {"coloured_by": 3}],
-    "5": ["highlight_colour", "colour"]
+    "4": ["hair_style", "shape", {"coloured_by": 3}]
   },
   "values": {
     "1.1": "man",
@@ -46,6 +45,14 @@
     "3.18": "ice_blue",
     "3.19": "teal",
     "3.20": "green",
+    "3.21": "burgundy",
+    "3.22": "copper",
+    "3.23": "dusty_rose",
+    "3.24": "plum",
+    "3.25": "slate_blue",
+    "3.26": "ash_blue",
+    "3.27": "deep_teal",
+    "3.28": "moss",
     "4.1": ["parted", "hair_parted"],
     "4.2": ["shoulder", "hair_shoulder"],
     "4.3": ["shaved", "hair_shaved"],
@@ -55,26 +62,6 @@
     "4.7": ["ponytail", "hair_ponytail"],
     "4.8": ["braid", "hair_braid"],
     "4.9": ["long", "hair_long"],
-    "4.10": ["mohawk", "hair_mohawk"],
-    "5.1": "raven",
-    "5.2": "black",
-    "5.3": "dark_brown",
-    "5.4": "brown",
-    "5.5": "chestnut",
-    "5.6": "auburn",
-    "5.7": "red",
-    "5.8": "honey",
-    "5.9": "blond",
-    "5.10": "platinum",
-    "5.11": "grey",
-    "5.12": "white",
-    "5.13": "crimson",
-    "5.14": "orange",
-    "5.15": "pink",
-    "5.16": "violet",
-    "5.17": "blue",
-    "5.18": "ice_blue",
-    "5.19": "teal",
-    "5.20": "green"
+    "4.10": ["mohawk", "hair_mohawk"]
   }
 }

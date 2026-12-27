@@ -36,8 +36,6 @@ SCHEMA = Path("schemas/look-choices-v1/choices.schema.json")
 VERSION = 1
 KINDS = ("peoples", "options", "values")
 NONE = 0
-# These options have the same colours with the same numbers.
-HAIR_COLOURS = ("hair_colour", "highlight_colour")
 # What an option of each kind has besides number, name, kind and values, and what its values have.
 OPTION_HOLDS = {
     "body": {"coloured_by"},
@@ -62,15 +60,6 @@ def _twice(names: Iterable[Any]) -> list[Any]:
 def _body_option(choices: Mapping[str, Any]) -> Mapping[str, Any]:
     (option,) = (one for one in choices["options"] if one["kind"] == "body")
     return option
-
-
-def _check_tones(choices: Mapping[str, Any]) -> Iterator[Finding]:
-    """Check that a number means the same colour in the hair and in its highlights."""
-
-    lists = [option["values"] for option in choices["options"] if option["name"] in HAIR_COLOURS]
-    for values in lists[1:]:
-        if values != lists[0]:
-            yield {"code": "highlights-with-other-colours"}
 
 
 def _check_names(choices: Mapping[str, Any]) -> Iterator[Finding]:
@@ -343,7 +332,6 @@ def check(
     return [
         *found,
         *_check_limits(choices),
-        *_check_tones(choices),
         *_check_outfits(choices, outfits),
         *_check_players(choices, players),
     ]

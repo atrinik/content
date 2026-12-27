@@ -4,7 +4,7 @@ import unittest
 from unittest import mock
 
 from tools.world_conversion import ConversionError, weather, weather_world
-from tools.world_conversion.world import CHUNK, MAPS_FILE
+from tools.world_conversion.world import CHUNK, MAPS_FILE, _grid
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -21,6 +21,13 @@ SMALL = {
     },
     "regions": {"land": "land", "town": "town", "mist": "mist"},
     "without_area": {"strange": "its sky comes later"},
+    "strange_calendars": {"dusk": {"why": "strange", "planes": ["other"], "fixed_hour": 18}},
+    "rooms": {
+        "most_tiles": 40, "floors": ["wood"], "maps": [], "rooms": [], "not_rooms": []
+    },
+    "at_home_in_snow": {
+        "always": ["bear_polar"], "climates": ["cold"], "where_it_is_cold": {"bear": "a reason"}
+    },
     "places": [{"regions": ["land"], "from": [1, 0], "to": [1, 0], "area": "peak"}],
     "grounds": {"names": {"grass": "soil", "floor": "hard"}, "definitions": {"earth*": "soil"}},
     "warmth": {
@@ -43,6 +50,15 @@ THINGS = {
     "grass": thing("floor", "floor", name="grass", image="grass"),
     "earth1": thing("floor", "floor", name="floor", image="earth"),
     "road": thing("floor", "floor", name="floor", image="road"),
+    "wood": thing("floor", "floor", name="floor", image="wood"),
+    "wall": thing("wall", "wall", blocks_movement=True),
+    "wall_low": thing("wall", "wall"),
+    "wall_old": thing("wall", "wall", base="wall"),
+    "door": thing(kind="door"),
+    "roof": thing("effect", is_roof=True),
+    "bear": thing("living", "monster"),
+    "bear_polar": thing("living", "monster"),
+    "spawn_point": thing("sys", "spawn_point"),
     "pond": thing("floor", "floor", name="floor", image="pond", terrain=["water"]),
     "cloak": thing(kind="cloak", material="wool"),
     "cloak_iron": thing(kind="cloak", base="cloak", material="iron"),
@@ -65,6 +81,7 @@ class Small:
         self.table, self.things = copy.deepcopy(SMALL), copy.deepcopy(THINGS)
         self.start = [{"list": "more", "chance_percent": 100}, {"item": "cloak", "chance_percent": 5}]
         self.maps, self.zones = [], {}
+        self.floors, self.objects = {}, {}  # Both by plane, layer, x and y.
         for region in ("land", "land", "town"):
             self.map(region)
 
@@ -108,7 +125,21 @@ class Small:
                 for y in range(CHUNK)
             ]
             grid = {"palette": {str(index): name for index, name in enumerate(names)}, "rows": rows}
-            result[path] = {"terrain": {"zone": grid, "height": "kept"}, "objects": []}
+            _, plane, _, layer, name = path.split("/")
+            chunk = [int(number) for number in name.removesuffix(".jsonc").split("_")]
+            result[path] = {
+                "plane": plane, "layer": int(layer), "chunk": chunk,
+                "terrain": {"zone": grid, "height": "kept"}, "objects": [],
+            }
+        floors = {}
+        for (plane, layer, x, y), name in self.floors.items():
+            path = f"planes/{plane}/layers/{layer}/{x // CHUNK}_{y // CHUNK}.jsonc"
+            floors.setdefault(path, {})[x % CHUNK, y % CHUNK] = name
+        for path, found in floors.items():
+            result[path]["terrain"]["floor"] = _grid(found)
+        for (plane, layer, x, y), item in self.objects.items():
+            path = f"planes/{plane}/layers/{layer}/{x // CHUNK}_{y // CHUNK}.jsonc"
+            result[path]["objects"].append({"at": [x % CHUNK, y % CHUNK], **item})
         return result
 
     def add(self, whole=False):
@@ -201,15 +232,26 @@ class AreaTests(unittest.TestCase):
         with self.assertRaisesRegex(ConversionError, "9 areas near chunk 2,2"):
             self.world.add()
 
-    def test_the_real_world_has_no_calendar_yet_and_no_effects(self):
+    def test_all_effects_are_off_and_only_the_real_world_has_strange_calendars(self):
         self.world.map("mist", plane="other")
         self.world.map("strange", plane="another")
         for whole in (True, False):
             result = self.world.add(whole)
-            self.assertEqual("defs/calendar/world.jsonc" in result.documents, not whole)
-            self.assertEqual(result.report["has_calendar"], not whole)
+            self.assertEqual(result.report["calendars"], ["dusk", "world"] if whole else ["world"])
+            self.assertTrue(result.documents["defs/calendar/world.jsonc"]["fields"]["is_of_the_world"])
             effects = result.documents["defs/climate/cold.jsonc"]["fields"]["effects"]
             self.assertEqual(effects, dict.fromkeys(weather.EFFECTS, False))
+
+    def test_a_strange_calendar_counts_the_same_days(self):
+        self.world.map("mist", plane="other")
+        self.world.map("strange", plane="another")
+        documents = self.world.add(whole=True).documents
+        usual, own = (documents[f"defs/calendar/{name}.jsonc"]["fields"] for name in ("world", "dusk"))
+        del usual["is_of_the_world"]
+        self.assertEqual(own, {**usual, "planes": ["other"], "fixed_hour": 18})
+        self.world.table["strange_calendars"]["dusk"]["planes"] = ["gone"]
+        with self.assertRaisesRegex(ConversionError, "dusk is for gone, which is no plane"):
+            self.world.add(whole=True)
 
     def test_the_lists_name_nothing_that_is_not_there(self):
         self.world.map("mist", plane="other")
@@ -223,6 +265,11 @@ class AreaTests(unittest.TestCase):
             (lambda table: table["areas"].update(gone={"name": "Gone", "climate": "mild"}), "areas that"),
             (lambda table: table["climates"].update(gone=table["climates"]["mild"]), "climates without area"),
             (lambda table: table["fires"].append("gone"), "fires that"),
+            (lambda table: table["rooms"]["maps"].append("gone"), "maps of rooms"),
+            (lambda table: table["rooms"]["rooms"].append("gone 1,1"), "no map gone"),
+            (lambda table: table["rooms"]["rooms"].append("land_0 1,1"), "do not close in the room"),
+            (lambda table: table["at_home_in_snow"]["always"].append("gone"), "at home that"),
+            (lambda table: table["at_home_in_snow"]["where_it_is_cold"].update(lamp="why"), "lamp is no creature"),
             (lambda table: table["grounds"]["names"].update(gone="soil"), "ground names"),
             (lambda table: table["warmth"]["definitions"].update(gone=1), "warmth that"),
         ):
@@ -231,6 +278,82 @@ class AreaTests(unittest.TestCase):
                 change(self.world.table)
                 with self.assertRaisesRegex(ConversionError, what):
                     self.world.add(whole=True)
+
+
+class RoomTests(unittest.TestCase):
+    """A room of 4 by 3 tiles with its walls, over the border of two chunks and two zones."""
+
+    def setUp(self):
+        self.world = Small()
+        self.world.table["places"][0]["from"] = self.world.table["places"][0]["to"] = [9, 9]
+        self.build(29, 2)
+
+    def build(self, left, top, floor="wood", plane="overworld", layer=0):
+        for x in range(left, left + 6):
+            for y in range(top, top + 5):
+                self.world.floors[plane, layer, x, y] = floor
+                if x in (left, left + 5) or y in (top, top + 4):
+                    self.world.objects[plane, layer, x, y] = {"proto": "wall_old"}
+        self.world.objects[plane, layer, left, top + 1] = {"proto": "door"}
+        for x in range(left - 3, left):
+            self.world.floors[plane, layer, x, top + 1] = "road"
+
+    def inside(self, **where):
+        result = self.world.add().documents
+        return {
+            (x, y)
+            for x in range(24, 48)
+            for y in range(10)
+            if "weather_area" not in self.world.zone_at(result, x, y, **where)["properties"]
+        }
+
+    ROOM = {(x, y) for x in range(30, 34) for y in range(3, 6)}
+
+    def test_no_weather_falls_into_a_room_without_a_roof(self):
+        self.assertEqual(self.inside(), self.ROOM)
+        result = self.world.add()
+        self.assertEqual(result.report["rooms"], {"land": 12})
+        zone = self.world.zone_at(result.documents, 31, 4)
+        self.assertEqual(zone["id"], "land.open.without_weather")
+        self.assertEqual(zone["properties"], {"region": "land", "sky_above": "open"})
+
+    def test_a_room_with_a_roof_or_an_upper_floor_is_left_alone(self):
+        for x, y in self.ROOM - {(30, 3)}:
+            self.world.objects["overworld", 0, x, y] = {"proto": "roof"}
+        self.assertEqual(self.inside(), self.ROOM)  # One hole is enough.
+        self.world.map("land", layer=1, at=[24, 0])
+        self.world.floors["overworld", 1, 30, 3] = "road"
+        self.assertEqual(self.inside(), set())
+
+    def test_a_gap_or_a_low_wall_lets_the_weather_in(self):
+        for change in (None, {"proto": "wall_low"}):
+            self.world.objects["overworld", 0, 29, 3] = change or {"proto": "torch"}
+            self.assertEqual(self.inside(), set())
+
+    def test_a_courtyard_is_no_room(self):
+        self.world.floors["overworld", 0, 31, 4] = "grass"
+        self.assertEqual(self.inside(), set())
+        self.world.table["rooms"]["rooms"] = ["land_1 8,4"]  # By hand it is one.
+        self.assertEqual(self.inside(), self.ROOM)
+        self.assertEqual(self.world.add().report["rooms"], {"land_1 8,4": 12})
+
+    def test_what_is_no_room_by_hand_or_too_large_keeps_its_weather(self):
+        self.world.table["rooms"]["not_rooms"] = ["land_1 8,4"]
+        self.assertEqual(self.inside(), set())
+        self.world.table["rooms"].update(not_rooms=[], most_tiles=11)
+        self.assertEqual(self.inside(), set())
+
+    def test_upper_floors_are_only_rooms_by_hand(self):
+        self.world.map("land", layer=1, at=[24, 0])
+        self.build(29, 2, layer=1)
+        self.assertEqual(self.inside(layer=1), set())
+        self.world.table["rooms"]["rooms"] = ["land_3 8,4"]
+        self.assertEqual(self.inside(layer=1), self.ROOM)
+
+    def test_a_whole_map_can_be_a_room(self):
+        self.world.table["rooms"]["maps"] = ["land_1"]
+        self.assertEqual(self.inside(), {(x, y) for x in range(24, 48) for y in range(10)})
+        self.assertEqual(self.world.add().report["rooms"], {"land_1": "all"})
 
 
 class ThingTests(unittest.TestCase):
@@ -298,6 +421,22 @@ class ThingTests(unittest.TestCase):
             with self.assertRaisesRegex(ConversionError, "road in .* looks like grass"):
                 self.world.add()
 
+    def test_creatures_that_are_at_home_in_snow(self):
+        self.assertTrue(self.field("bear_polar", "is_at_home_in_snow"))
+        self.assertIsNone(self.field("bear", "is_at_home_in_snow"))
+        spawn = {"proto": "spawn_point", "inventory": [{"proto": "bear", "fields": {"level": 3}}, {"proto": "lamp"}]}
+        for x in (1, 25):  # Where it is mild, and in the cold.
+            self.world.objects["overworld", 0, x, 0] = spawn
+        self.world.objects["overworld", 0, 26, 0] = {"proto": "bear"}
+        result = self.world.add()
+        self.assertEqual(result.report["at_home_where_it_is_cold"], {"bear": 2})
+        found = {**self.world.documents(), **result.documents}
+        mild, cold, bear = found["planes/overworld/layers/0/0_0.jsonc"]["objects"]
+        self.assertEqual(mild["inventory"], spawn["inventory"])
+        self.assertEqual(cold["inventory"][0]["fields"], {"level": 3, "is_at_home_in_snow": True})
+        self.assertEqual(cold["inventory"][1], {"proto": "lamp"})
+        self.assertEqual(bear["fields"], {"is_at_home_in_snow": True})
+
     def test_fires_and_open_flames(self):
         self.assertTrue(self.field("campfire", "is_fire"))
         self.assertIsNone(self.field("lava_1", "is_fire"))
@@ -317,6 +456,14 @@ class RealTableTests(unittest.TestCase):
         # -7 is what decision 0010 of the server says.
         self.assertEqual(weather.coldest(weather.by_hand()["calendar"]), -7)
         self.assertEqual(weather.coldest(weather.by_hand()["calendar"], -22), -29)
+
+    def test_everlink_is_always_a_dry_summer_evening(self):
+        table = weather.by_hand()
+        sky, climate = table["strange_calendars"]["everlink"], table["climates"]["clear"]
+        self.assertEqual(table["areas"]["everlink"]["climate"], "clear")
+        self.assertEqual(table["calendar"]["months"][sky["fixed_month"] - 1]["name"], "Highsun")
+        self.assertEqual(sky["fixed_hour"], 17)
+        self.assertFalse(any([*climate["spell_percent"].values(), *climate["fog_percent"].values()]))
 
     def test_the_small_world_has_all_that_the_weather_needs(self):
         world = weather_world.build(ROOT).documents

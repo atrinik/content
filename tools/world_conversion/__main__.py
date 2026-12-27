@@ -25,6 +25,7 @@ from .world import Builder, World, write
 
 REPORT = "report.json"
 REPORT_FORMATS = (  # The current one first.
+    "atrinik.world-conversion/12",
     "atrinik.world-conversion/11",
     "atrinik.world-conversion/10",
     "atrinik.world-conversion/9",
@@ -114,6 +115,8 @@ def _summary(world: World, compared: Optional[Outcome], added: Mapping[str, Any]
             *rows_of("Can be dyed, by kind", {f"{k} (of {kinds[k]})": dyed[k] for k in sorted(kinds)}),
             *rows_of("Plants and the like for dyes, which Classic does not have", added.get("plants", {})),
             *rows_of("Maps in each weather area (climate)", areas),
+            *rows_of("Rooms without a roof that get no weather: tiles", sky["rooms"]),
+            *rows_of("At home in snow only where it is cold", sky["at_home_where_it_is_cold"]),
             *rows_of("Grounds by what snow and water do there", grounds),
             *rows_of("Looks that only special items have", special),
             *rows_of("To check by hand", dict(findings.most_common())),

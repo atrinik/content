@@ -3,7 +3,7 @@
 `figures/` has the finished pictures of a man and a woman, with ten hair styles, plain clothes,
 armour and weapons. `looks.json` says which pieces show an item, and `outfits.json` which
 skin, hair and clothes a player has. The web client draws them. `choices.json` says what players
-can choose instead.
+can choose instead, and `bodies.json` how each body sits.
 
 ## Files
 
@@ -73,25 +73,35 @@ beside them on the ground.
 | `rest_<pose>` | sitting there and breathing, a loop | 1, 2, 3 | 2, 4, 5, 6 |
 | `sit`, `rest` | the same as those of the basic pose: 1 for the man, 2 for the woman | yes | yes |
 
-Some poses need two or three actions, one after the other. These frames, counted from 0, are
-the way down:
+`bodies.json` says how somebody of each body sits: see [What else a body has](#what-else-a-body-has).
 
-| Body, pose | Sitting down |
+**The client chooses the pose** and when to change it. The server only says that somebody sits,
+and the pose means nothing in the game.
+
+## What else a body has
+
+`figures/bodies.json` has what a client needs to know about each body besides its pictures, by the
+name of the folder. So a new body needs no change of the client. Its form is
+`schemas/figure-bodies-v1/bodies.schema.json`.
+
+| Field | What it says |
 | --- | --- |
-| man 1 | `sit_1` 0-7 |
-| man 2 | `sit_2` 0-7 |
-| man 3 | `sit_1` 0-4, `sit_1_3` 0-2 |
-| woman 2 | `sit_2` 0-7 |
-| woman 4 | `sit_2` 0-6, `turn_2_4` 1-3 |
-| woman 5 | `sit_2` 0-6, `turn_2_5` 1-3 |
-| woman 6 | `sit_2` 0-6, `turn_2_4` 1-2, `turn_4_6` 0-3 |
+| `head` | How high the head is above the feet when standing, in art pixels: those of the half size |
+| `sits.lower` | How much lower the head is when sitting. It is the same for all poses, that of the highest one |
+| `sits.first` | The poses that somebody may sit down in |
+| `sits.next` | For each pose those that it can change to |
+| `sits.ways` | For each pose the pictures on the way down to it |
 
-The server says how long sitting down takes. So spread all frames of the way evenly over that
-time, instead of using their own lengths.
-
-For the way back, and for standing up, show the frames in the opposite order. **The client
-chooses the pose** and when to change it. The server only says that somebody sits, and the pose
-means nothing in the game.
+- **The order of `first` and `next` counts.** Clients draw lots from these lists, and with another
+  order somebody would sit differently on each of them.
+- **A way** has one or more parts, one after the other: an action, its first picture, and the one
+  after the last. The first picture of an action is 0. `["sit_1", 0, 5], ["sit_1_3", 0, 3]` are the
+  pictures 0 to 4 of `sit_1` and then 0 to 2 of `sit_1_3`.
+- **The server says how long sitting down takes.** So spread all pictures of the way evenly over
+  that time, instead of using their own lengths. For standing up, show them in the opposite order.
+- **A change** from 1 to 3 is `turn_1_3`. Where only `turn_3_1` is there, it is shown backwards. It
+  takes 6 ticks of the server (0.3 seconds) for each of its pictures, in both directions, and not
+  their own lengths.
 
 ## Points of weapons
 
@@ -257,6 +267,16 @@ release uses another version of tar or gzip.
 
 It does not read the pictures beyond their size, and it does not check every rule of the
 form. The renderer refuses a figure file that breaks the others.
+
+`python3 tools/validate_bodies.py --check` is part of it too. It fails on
+
+- a folder with a body that `bodies.json` does not have, or the other way round
+- a pose without a way or a next pose, or one that nobody can get to
+- an action that one of the two sizes does not have, or pictures outside it
+- a way that does not end with the last picture of an action into its pose
+- a change without pictures in either direction
+
+A test keeps the man and the woman as they are.
 
 `python3 tools/validate_looks.py --check` is part of it too. It fails on
 

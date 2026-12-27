@@ -1,0 +1,137 @@
+from __future__ import annotations
+
+import copy
+import json
+import shutil
+import tempfile
+import unittest
+from pathlib import Path
+
+from tools.content_contracts.contracts import load_json
+from tools.validate_bodies import BODIES, FIGURES, ROOT, SCHEMA, _read_counts, check, main, validate
+
+
+class ValidateBodiesTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.real = load_json(ROOT / BODIES)["bodies"]
+        cls.counts = _read_counts(ROOT)
+
+    def setUp(self):
+        self.bodies = copy.deepcopy(self.real)
+        self.figures = copy.deepcopy(self.counts)
+        self.man = self.bodies["man"]["sits"]
+
+    def codes(self) -> set[str]:
+        return {found["code"] for found in check(self.bodies, self.figures)}
+
+    def test_the_real_file_fits(self):
+        self.assertEqual(validate(ROOT), {"ok": True, "diagnostics": [], "scan": {"bodies": 2, "poses": 7}})
+
+    def test_the_man_and_the_woman_sit_as_before(self):
+        # Every client draws lots from `first` and `next`, so another order would show other poses.
+        man, woman = self.real["man"], self.real["woman"]
+        self.assertEqual([man["head"], man["sits"]["lower"], woman["head"], woman["sits"]["lower"]], [33, 11, 32, 10])
+        self.assertEqual(man["sits"]["first"], [1, 2, 3])
+        self.assertEqual(man["sits"]["next"], {"1": [3], "2": [3], "3": [1, 2]})
+        self.assertEqual(
+            man["sits"]["ways"],
+            {"1": [["sit_1", 0, 8]], "2": [["sit_2", 0, 8]], "3": [["sit_1", 0, 5], ["sit_1_3", 0, 3]]},
+        )
+        self.assertEqual(woman["sits"]["first"], [2, 4, 5, 6])
+        self.assertEqual(woman["sits"]["next"], {"2": [4, 5], "4": [2, 6], "5": [2], "6": [4]})
+        self.assertEqual(
+            woman["sits"]["ways"],
+            {
+                "2": [["sit_2", 0, 8]],
+                "4": [["sit_2", 0, 7], ["turn_2_4", 1, 4]],
+                "5": [["sit_2", 0, 7], ["turn_2_5", 1, 4]],
+                "6": [["sit_2", 0, 7], ["turn_2_4", 1, 3], ["turn_4_6", 0, 4]],
+            },
+        )
+
+    def test_every_folder_has_an_entry_and_no_other(self):
+        self.bodies["dwarf"] = self.bodies.pop("man")
+        self.assertEqual(self.codes(), {"body-without-entry", "entry-without-body"})
+
+    def test_a_head_is_above_the_ground(self):
+        self.man["lower"] = 33
+        self.assertEqual(self.codes(), {"head-below-the-feet"})
+
+    def test_a_way_has_pictures_that_are_there(self):
+        for stretch, code in (
+            (["sit_1", 0, 9], "pictures-outside-the-action"),
+            (["sit_1", 3, 3], "pictures-outside-the-action"),
+            (["sit_1", -1, 3], "pictures-outside-the-action"),
+            (["sit_7", 0, 8], "unknown-action"),
+            (["sit_2", 0, 8], "ends-in-another-pose"),
+            (["sit_1", 0, 7], "ends-in-another-pose"),
+            (["sit_1", 0], "bad-stretch"),
+            (["sit_1", 0, True], "bad-stretch"),
+            ([0, "sit_1", 8], "bad-stretch"),
+        ):
+            self.man["ways"]["1"] = [stretch]
+            self.assertEqual(self.codes(), {code}, stretch)
+
+    def test_both_sizes_have_the_actions(self):
+        for action, code in (("rest_2", "unknown-action"), ("turn_3_2", "change-without-pictures")):
+            for file in self.figures["man"]:
+                self.figures = copy.deepcopy(self.counts)
+                self.figures["man"][file].pop(action)
+                self.assertEqual([(one["code"], one["file"]) for one in check(self.bodies, self.figures)][0], (code, file))
+
+    def test_a_change_needs_pictures_in_one_direction(self):
+        self.man["next"]["1"] = [3, 2]
+        self.assertEqual(self.codes(), {"change-without-pictures"})
+        for counts in self.figures["man"].values():
+            counts["turn_2_1"] = 4
+        self.assertEqual(self.codes(), set())
+
+    def test_every_pose_can_be_reached_and_left(self):
+        self.man["first"] = [1]
+        self.assertEqual(self.codes(), set())
+        self.man["next"]["3"] = [1]
+        self.assertEqual(self.codes(), {"never-reached"})
+        for change in (
+            lambda sits: sits["next"].pop("3"),
+            lambda sits: sits["ways"].pop("3"),
+            lambda sits: sits["first"].append(4),
+            lambda sits: sits["next"]["1"].append(4),
+        ):
+            self.bodies = copy.deepcopy(self.real)
+            change(self.bodies["man"]["sits"])
+            self.assertEqual(self.codes(), {"poses-differ"})
+
+    def test_a_pose_is_a_number_and_there_once(self):
+        self.man["first"].append(1)
+        self.assertEqual(self.codes(), {"pose-there-twice"})
+        self.man["ways"]["01"] = self.man["ways"].pop("1")
+        self.assertEqual(self.codes(), {"bad-pose"})
+
+    def test_the_command_finds_a_bad_file(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / SCHEMA).parent.mkdir(parents=True)
+            shutil.copy(ROOT / SCHEMA, root / SCHEMA)
+            for body in self.counts:
+                (root / FIGURES / body).mkdir(parents=True)
+                for file in self.counts[body]:
+                    shutil.copy(ROOT / FIGURES / body / file, root / FIGURES / body / file)
+            good = {"version": 1, "bodies": self.real}
+            (root / BODIES).write_text(json.dumps(good), encoding="utf-8")
+            self.assertEqual(main(["--root", folder, "--check"]), 0)
+            for bad in (
+                {**good, "version": 2},
+                {**good, "more": 1},
+                {**good, "bodies": {**self.real, "man": {"head": 33}}},
+                {**good, "bodies": {**self.real, "man": {**self.real["man"], "head": 33.5}}},
+                [],
+            ):
+                (root / BODIES).write_text(json.dumps(bad), encoding="utf-8")
+                self.assertEqual([one["code"] for one in validate(root)["diagnostics"]], ["bad-file"], bad)
+            self.assertEqual(main(["--root", folder, "--check"]), 1)
+            self.assertEqual(main(["--root", folder]), 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

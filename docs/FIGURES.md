@@ -214,8 +214,8 @@ The kinds of options:
 - **Highlights** need two options: `highlight_colour`, and the way they lie in the hair, such as
   streaks or tips. The way comes later, as an option of the kind `areas`: streaks would be the
   areas 2 and 4. All areas have the hair colour unless a way and a highlight colour are
-  chosen. The highlight colour is not offered before the way is, and shows only on the hair styles
-  of the list.
+  chosen. 0 as the way is no highlights, for whoever wants to be rid of them. The highlight
+  colour is not offered before the way is, and shows only on the hair styles of the list.
 - **Ten hair styles have their numbers, but nobody is offered one yet**, because their pictures are
   not here. A bald head is not offered before they are, or nobody could get hair again.
 - **Dwarves and thelra** have their numbers and are offered nothing until they have bodies.
@@ -223,7 +223,8 @@ The kinds of options:
 ### Numbers are for ever
 
 `figures/choices_kept.json` has every people, option and value that was once released: peoples
-with their race, options with their kind, values as `option.value`. A number that is gone or means
+with their race, options with their kind and areas, values as `option.value`, with their shape
+or areas. A number that is gone or means
 something else would change characters, so the check stops. After adding something, run
 
 ```sh
@@ -282,6 +283,7 @@ A test keeps the lists for the players as they are.
 - a colour or a way that is offered although nothing shows it
 - a bald head, or no way, that is offered without anything else
 - a skin or hair colour of `outfits.json` that is missing, has another tone or is not offered
-- a look of a new character without a people, or with the body of the other gender
+- a look of a new character without a people, or with the body of the other gender, and an
+  animation that does not exist
 
 `drawn_but_not_offered` in its report names the styles that could be offered now.

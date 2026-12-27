@@ -14,7 +14,7 @@ from collections import Counter
 import json
 from pathlib import Path
 import sys
-from typing import Any, Iterable, Iterator, Mapping, Optional, Sequence
+from typing import Any, Collection, Iterable, Iterator, Mapping, Optional, Sequence
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,6 +22,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from tools.content_contracts.contracts import ContractError, load_json, validate_instance
+from tools.validate_wall_kinds import load_animations
 from tools.world_conversion import ConversionError
 from tools.world_conversion.choices import FILE, player_looks
 from tools.world_conversion.source import Values, load_prototypes
@@ -82,8 +83,6 @@ def _check_names(choices: Mapping[str, Any]) -> Iterator[Finding]:
         for value in option["values"]:
             if value.keys() - {"number", "name"} != HOLDS[option["kind"]]:
                 yield {"code": "value-of-another-kind", "option": option["name"], "value": value["name"]}
-            elif "shape" in value and not value["shape"].endswith("_" + value["name"]):
-                yield {"code": "shape-with-another-name", "option": option["name"], "value": value["name"]}
     if sum(option["kind"] == "body" for option in choices["options"]) != 1:
         yield {"code": "not-one-option-for-the-body"}
     options = {option["number"]: option for option in choices["options"]}
@@ -107,15 +106,13 @@ def _check_names(choices: Mapping[str, Any]) -> Iterator[Finding]:
 
 
 def _is_drawn(shape: str, areas: int, own: Optional[str], pieces: Shapes) -> bool:
-    """Say whether a body has a piece that can be worn instead of its own, also under a hat."""
+    """Say whether a body has the shape instead of its own, and the one for under a hat."""
 
-    piece = pieces.get(shape)
-    if piece is None or len(piece["areas"]) != areas:
+    low = f"{shape}_low"
+    if any(name not in pieces or len(pieces[name]["areas"]) != areas for name in (shape, low)):
         return False
-    if own is None or "instead" not in pieces[own]:
-        return own is None or piece["place"] == pieces[own]["place"]
-    low = pieces.get(piece.get("instead", ""))
-    return piece["place"] == pieces[own]["place"] and low is not None and len(low["areas"]) == areas
+    piece = pieces[shape]
+    return piece.get("instead") == low and (own is None or piece["place"] == pieces[own]["place"])
 
 
 def _is_shown(option: Mapping[str, Any], people: Mapping[str, Any], options: Mapping[int, Mapping[str, Any]]) -> bool:
@@ -123,7 +120,7 @@ def _is_shown(option: Mapping[str, Any], people: Mapping[str, Any], options: Map
 
     offered = {row["option"] for row in people["offers"]}
     if option["kind"] == "areas":
-        return option["on"] in offered
+        return {option["on"], option["coloured_by"]} <= offered
     if option["kind"] != "colour":
         return True
     has = {mine["option"] for row in people["bodies"] for mine in row["own"]}
@@ -224,9 +221,19 @@ def _check_outfits(choices: Mapping[str, Any], outfits: Mapping[str, Any]) -> It
                 yield {"code": "colour-of-outfits-differs", "option": name, "colour": colour}
                 continue
             for people in choices["peoples"]:
+                # Other bodies get their colours by name from somewhere else.
+                if not all(row["figure"] in outfits["outfits"] for row in people["bodies"]):
+                    continue
                 offers = {row["option"]: row["values"] for row in people["offers"]}
                 if offers and values[colour]["number"] not in offers.get(option["number"], ()):
                     yield {"code": "colour-of-outfits-not-offered", "people": people["name"], "option": name, "colour": colour}
+
+
+def _check_animations(choices: Mapping[str, Any], known: Collection[str]) -> Iterator[Finding]:
+    for people in choices["peoples"]:
+        for row in people["animations"]:
+            if row["animation"] not in known:
+                yield {"code": "unknown-animation", "people": people["name"], "animation": row["animation"]}
 
 
 def _check_players(choices: Mapping[str, Any], players: Mapping[str, Mapping[str, str]]) -> Iterator[Finding]:
@@ -247,11 +254,19 @@ def _check_players(choices: Mapping[str, Any], players: Mapping[str, Mapping[str
 def lines_now(choices: Mapping[str, Any]) -> dict[str, dict[str, Any]]:
     """Return what the kept file would hold if it was new."""
 
+    def meaning(value: Mapping[str, Any]) -> Any:
+        # A colour is missing here, because its tone may change.
+        more = [value[key] for key in ("shape", "areas") if key in value]
+        return [value["name"], *more] if more else value["name"]
+
     return {
         "peoples": {str(people["number"]): [people["name"], people["race"]] for people in choices["peoples"]},
-        "options": {str(option["number"]): [option["name"], option["kind"]] for option in choices["options"]},
+        "options": {
+            str(option["number"]): [option["name"], option["kind"], *option.get("areas", ())]
+            for option in choices["options"]
+        },
         "values": {
-            f"{option['number']}.{value['number']}": value["name"]
+            f"{option['number']}.{value['number']}": meaning(value)
             for option in choices["options"]
             for value in option["values"]
         },
@@ -273,7 +288,8 @@ def compare(kept: Lines, now: Lines) -> Iterator[Finding]:
 
 def _read_kept(root: Path) -> Lines:
     kept = load_json(root / KEPT)
-    if kept.keys() != {"version", *KINDS} or kept["version"] != VERSION:
+    good = isinstance(kept, dict) and kept.keys() == {"version", *KINDS} and kept["version"] == VERSION
+    if not good or not all(isinstance(kept[kind], dict) for kind in KINDS):
         raise ValueError(f"{KEPT} has an unknown form")
     return kept
 
@@ -337,6 +353,7 @@ def validate(root: Path) -> dict[str, Any]:
         choices, figures = _read_choices(root), read_shapes(root)
         players = player_looks(Values(load_prototypes(root)))
         diagnostics += check(choices, figures, load_json(root / OUTFITS), players)
+        diagnostics += _check_animations(choices, load_animations(root))
         diagnostics += compare(_read_kept(root), lines_now(choices))
         if not diagnostics:
             waiting = not_offered(choices, figures)

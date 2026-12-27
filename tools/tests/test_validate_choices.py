@@ -79,6 +79,7 @@ class ValidateChoicesTest(unittest.TestCase):
         for wrong in (
             lambda pieces: pieces.pop("hair_parted_low"),
             lambda pieces: pieces["hair_parted"].pop("instead"),
+            lambda pieces: pieces["hair_parted"].update(instead="hair_low"),
             lambda pieces: pieces["hair_parted"].update(place="head"),
             lambda pieces: pieces["hair_parted"].update(areas=["cloth"]),
             lambda pieces: pieces["hair_parted_low"].update(areas=["cloth"]),
@@ -87,6 +88,15 @@ class ValidateChoicesTest(unittest.TestCase):
             self.assertEqual(self.codes(), set())
             wrong(self.figures["woman"])
             self.assertEqual(self.codes(), {"offered-without-picture"})
+
+    def test_a_body_without_own_hair_needs_the_same_pictures(self):
+        for body in self.human["bodies"]:
+            body["own"] = []
+        self.offer(self.human, HAIR_STYLE, [1])
+        self.draw("hair_parted", "man", "woman")
+        self.assertEqual(self.codes(), set())
+        self.figures["man"].pop("hair_parted_low")
+        self.assertEqual(self.codes(), {"offered-without-picture"})
 
     def test_whoever_is_bald_can_get_hair_again(self):
         self.offer(self.human, HAIR_STYLE, [0])
@@ -135,10 +145,6 @@ class ValidateChoicesTest(unittest.TestCase):
         self.option(SKIN)["values"][0]["shape"] = "ivory"
         self.assertEqual(self.codes(), {"value-of-another-kind"})
         self.choices = copy.deepcopy(self.real)
-        styles = self.option(HAIR_STYLE)["values"]
-        styles[0]["shape"], styles[1]["shape"] = styles[1]["shape"], styles[0]["shape"]
-        self.assertEqual(self.codes(), {"shape-with-another-name"})
-        self.choices = copy.deepcopy(self.real)
         self.option(HAIR_STYLE)["free_colours"] = True
         self.assertEqual(self.codes(), {"option-of-another-kind"})
         self.choices = copy.deepcopy(self.real)
@@ -175,6 +181,9 @@ class ValidateChoicesTest(unittest.TestCase):
         self.draw("hair_parted", "man", "woman")
         self.offer(self.human, HAIR_STYLE, [1])
         self.assertEqual(self.codes(), set())
+        self.human["offers"] = [row for row in self.human["offers"] if row["option"] != HIGHLIGHT]
+        self.assertEqual(self.codes(), {"offered-but-nothing-shows-it"})
+        self.offer(self.human, HIGHLIGHT, [1, 2])
         self.offer(self.human, 6, [0])
         self.assertEqual(self.codes(), {"none-does-not-fit"})
 
@@ -194,6 +203,11 @@ class ValidateChoicesTest(unittest.TestCase):
         self.choices = copy.deepcopy(self.real)
         self.offer(self.choices["peoples"][1], SKIN, [1])
         self.assertEqual(self.codes(), {"colour-of-outfits-not-offered"})
+        # Bodies that outfits.json does not have can have skins of their own.
+        for row, name in zip(self.choices["peoples"][1]["bodies"], ("man", "woman")):
+            row["figure"] = f"new_{name}"
+            self.figures[row["figure"]] = self.figures[name]
+        self.assertEqual(self.codes(), set())
 
     def test_new_characters_have_a_people_and_the_body_of_their_gender(self):
         self.assertEqual(len(self.players), 8)
@@ -257,6 +271,28 @@ class KeptNumbersTest(unittest.TestCase):
         dwarf["race"], thelra["race"] = thelra["race"], dwarf["race"]
         self.assertEqual(self.codes(), ["number-means-something-else"] * 2)
 
+    def test_shapes_and_areas_keep_their_meaning(self):
+        styles = self.choices["options"][3]
+        styles["values"][0]["shape"] = "hair_corn_parted"
+        self.assertEqual(self.codes(), ["number-means-something-else"])
+        self.choices = load_json(ROOT / CHOICES)
+        self.choices["options"][3]["areas"].reverse()
+        self.assertEqual(self.codes(), ["number-means-something-else"])
+        self.choices = load_json(ROOT / CHOICES)
+        way = {"number": 6, "name": "way", "kind": "areas", "on": 4, "coloured_by": 5}
+        self.choices["options"].append({**way, "values": [{"number": 1, "name": "tips", "areas": [3, 4]}]})
+        (self.root / CHOICES).write_text(json.dumps(self.choices), encoding="utf-8")
+        self.assertEqual(add(self.root), 2)
+        self.assertEqual(self.codes(), [])
+        self.choices["options"][5]["values"][0]["areas"] = [2, 4]
+        self.assertEqual(self.codes(), ["number-means-something-else"])
+
+    def test_a_kept_file_of_another_form_is_a_finding(self):
+        for text in ("[]", '{"version": 1, "peoples": {}, "options": {}, "values": null}'):
+            (self.root / KEPT).write_text(text, encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "unknown form"):
+                add(self.root)
+
     def test_offers_order_and_tones_may_change(self):
         self.choices["peoples"][0]["offers"].pop()
         self.choices["options"][1]["values"].reverse()
@@ -273,7 +309,7 @@ class KeptNumbersTest(unittest.TestCase):
         self.assertEqual(add(self.root), 1)
         self.assertEqual(self.codes(), [])
         after = (self.root / KEPT).read_text(encoding="utf-8")
-        self.assertEqual(after.replace(',\n    "4.11": "fringe"', "").encode(), before)
+        self.assertEqual(after.replace('    "4.11": ["fringe", "hair_fringe"],\n', "").encode(), before)
 
         self.choices["options"][3]["values"][0].update(name="curls", shape="hair_curls")
         self.choices["options"][3]["values"].append({"number": 12, "name": "knot", "shape": "hair_knot"})

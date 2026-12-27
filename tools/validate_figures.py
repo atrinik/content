@@ -171,7 +171,7 @@ def _shared(figure: Mapping[str, Any], soft: Collection[str]) -> dict[str, Any]:
 
     frames = {art: entries(parts["frames"], lambda frame: True) for art, parts in _arts(figure) if art not in soft}
     points = {
-        art: {point: entries(actions, lambda entry: entry[2]) for point, actions in parts.get("points", {}).items()}
+        art: {point: entries(actions, lambda entry: True) for point, actions in parts.get("points", {}).items()}
         for art, parts in _arts(figure)
     }
     return {**{key: figure[key] for key in SAME}, **pieces, "shown": frames, "points": points}

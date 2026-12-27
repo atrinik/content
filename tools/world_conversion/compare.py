@@ -38,6 +38,7 @@ from .source import (
 
 
 EXIT_TYPE, EVENT_TYPE, SHOP_FLOOR = 66, 118, 68
+PLAYER_TYPE = 1
 UP, DOWN = 9, 10
 # Directions 1 to 8, clockwise from north.
 STEPS = ([0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1])
@@ -531,6 +532,22 @@ def _looks(original: Source, found: Mapping[str, Any]) -> None:
     for row in found["pictures"]:
         if row.get("takes", []) != _takes(original, row["picture"]):
             raise ConversionError(f"{row['picture']}: a number takes something else")
+
+
+def _look_choices(source: Source, values: Values, found: Mapping[str, Any]) -> None:
+    """Compare what players can choose, and the people of each look of a new character."""
+
+    if any(found[key] != source.choices[key] for key in ("options", "peoples")):
+        raise ConversionError("what players can choose differs from figures/choices.json")
+    races = {people["number"]: people["race"] for people in source.choices["peoples"]}
+    written = {row["look"]: races.get(row["people"]) for row in found["looks"]}
+    expected = {}
+    for name in source.prototypes:
+        thing = Thing(name, (), None, ())
+        if values.integer(thing, "type") == PLAYER_TYPE:
+            expected[name.lower()] = values.get(thing, "race")
+    if len(written) != len(found["looks"]) or written != expected:
+        raise ConversionError("a look of new characters has another people than its race")
 
 
 def _definitions_of(kind: str, source: Mapping[str, Any], root: Path) -> dict[str, Any]:
@@ -1270,6 +1287,8 @@ def compare(
     if of_levels != {"highest_level": len(levels), "levels": levels}:
         raise ConversionError("the table of levels differs from the rules")
     _looks(source, _definitions_of("item_looks", {"item_looks": None}, root)["item_looks"])
+    of_choices = _definitions_of("look_choices", {"look_choices": None}, root)["look_choices"]
+    _look_choices(source, values, of_choices)
     # An exit into something solid has a portal all the same.
     listed = {tuple(finding[1:]) for finding in findings if finding[0] != INTO_SOLID}
 

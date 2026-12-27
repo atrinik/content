@@ -288,6 +288,7 @@ class Source(NamedTuple):
     regions: frozenset[str]
     help_topics: frozenset[str]
     looks: Mapping[str, Any]  # The whole of figures/looks.json.
+    choices: Mapping[str, Any]  # The whole of figures/choices.json.
     figures: Mapping[str, Any]  # What the areas of each piece are made of, by body.
 
 
@@ -425,6 +426,7 @@ def load(
         _named(root / "maps/regions.reg", "region"),
         _named(root / "arch/hfiles", "help"),
         json.loads((root / "figures/looks.json").read_text(encoding="utf-8")),
+        json.loads((root / "figures/choices.json").read_text(encoding="utf-8")),
         read_figures(root),
     )
 

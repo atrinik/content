@@ -156,9 +156,9 @@ class ValidateChoicesTest(unittest.TestCase):
 
     def test_only_free_colours_need_no_values(self):
         self.option(HIGHLIGHT)["values"] = []
-        self.assertEqual(self.codes(), {"option-without-values"})
+        self.assertIn("option-without-values", self.codes())
         self.option(HIGHLIGHT)["free_colours"] = True
-        self.assertEqual(self.codes(), set())
+        self.assertNotIn("option-without-values", self.codes())
         self.offer(self.human, SKIN, [])
         self.assertIn("nothing-offered", self.codes())
 
@@ -171,6 +171,8 @@ class ValidateChoicesTest(unittest.TestCase):
     def test_highlights_have_the_colours_of_hair(self):
         self.assertEqual(self.option(HIGHLIGHT)["values"], self.option(HAIR_COLOUR)["values"])
         self.assertEqual(len(self.option(HAIR_STYLE)["areas"]), 4)
+        self.option(HIGHLIGHT)["values"][0]["colour"] = "#010203"
+        self.assertEqual(self.codes(), {"highlights-with-other-colours"})
 
     def test_highlights_are_offered_only_where_they_show(self):
         self.offer(self.human, HIGHLIGHT, [1, 2])
@@ -186,6 +188,8 @@ class ValidateChoicesTest(unittest.TestCase):
         self.offer(self.human, HIGHLIGHT, [1, 2])
         self.offer(self.human, 6, [0])
         self.assertEqual(self.codes(), {"none-does-not-fit"})
+        self.offer(self.human, 6, [1])
+        self.assertEqual(self.codes(), {"none-is-missing"})
 
     def test_a_way_names_areas_that_the_shapes_have(self):
         streaks = self.add_way()
@@ -199,7 +203,7 @@ class ValidateChoicesTest(unittest.TestCase):
 
     def test_everybody_can_go_back_to_the_colours_of_the_name(self):
         self.option(HAIR_COLOUR)["values"][1]["colour"] = "#000000"
-        self.assertEqual(self.codes(), {"colour-of-outfits-differs"})
+        self.assertEqual(self.codes(), {"colour-of-outfits-differs", "highlights-with-other-colours"})
         self.choices = copy.deepcopy(self.real)
         self.offer(self.choices["peoples"][1], SKIN, [1])
         self.assertEqual(self.codes(), {"colour-of-outfits-not-offered"})
@@ -284,8 +288,16 @@ class KeptNumbersTest(unittest.TestCase):
         (self.root / CHOICES).write_text(json.dumps(self.choices), encoding="utf-8")
         self.assertEqual(add(self.root), 2)
         self.assertEqual(self.codes(), [])
-        self.choices["options"][5]["values"][0]["areas"] = [2, 4]
+        way = self.choices["options"][5]
+        way["values"][0]["areas"] = [2, 4]
         self.assertEqual(self.codes(), ["number-means-something-else"])
+        way["values"][0]["areas"] = [3, 4]
+        way["on"] = 7
+        self.assertEqual(self.codes(), ["number-means-something-else"])
+        way["on"] = 4
+        body, style = self.choices["options"][0], self.choices["options"][3]
+        body["coloured_by"], style["coloured_by"] = style["coloured_by"], body["coloured_by"]
+        self.assertEqual(self.codes(), ["number-means-something-else"] * 2)
 
     def test_a_kept_file_of_another_form_is_a_finding(self):
         for text in ("[]", '{"version": 1, "peoples": {}, "options": {}, "values": null}'):

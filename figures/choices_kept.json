@@ -7,10 +7,10 @@
     "4": ["thelra", "thelra"]
   },
   "options": {
-    "1": ["body", "body"],
+    "1": ["body", "body", {"coloured_by": 2}],
     "2": ["skin", "colour"],
     "3": ["hair_colour", "colour"],
-    "4": ["hair_style", "shape", "hair", "streaks", "tips", "tips_of_streaks"],
+    "4": ["hair_style", "shape", {"coloured_by": 3}, {"areas": ["hair", "streaks", "tips", "tips_of_streaks"]}],
     "5": ["highlight_colour", "colour"]
   },
   "values": {

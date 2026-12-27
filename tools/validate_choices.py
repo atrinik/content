@@ -36,6 +36,8 @@ SCHEMA = Path("schemas/look-choices-v1/choices.schema.json")
 VERSION = 1
 KINDS = ("peoples", "options", "values")
 NONE = 0
+# These options have the same colours with the same numbers.
+HAIR_COLOURS = ("hair_colour", "highlight_colour")
 # What an option of each kind has besides number, name, kind and values, and what its values have.
 OPTION_HOLDS = {
     "body": {"coloured_by"},
@@ -61,6 +63,15 @@ def _twice(names: Iterable[Any]) -> list[Any]:
 def _body_option(choices: Mapping[str, Any]) -> Mapping[str, Any]:
     (option,) = (one for one in choices["options"] if one["kind"] == "body")
     return option
+
+
+def _check_tones(choices: Mapping[str, Any]) -> Iterator[Finding]:
+    """Check that a number means the same colour in the hair and in its highlights."""
+
+    lists = [option["values"] for option in choices["options"] if option["name"] in HAIR_COLOURS]
+    for values in lists[1:]:
+        if values != lists[0]:
+            yield {"code": "highlights-with-other-colours"}
 
 
 def _check_names(choices: Mapping[str, Any]) -> Iterator[Finding]:
@@ -179,6 +190,9 @@ def _check_people(
         # Whoever is bald needs a way back to some hair.
         if NONE in values and (option["kind"] not in ("shape", "areas") or len(values) == 1):
             yield {"code": "none-does-not-fit", **here}
+        # What is left out of a request stays, so only 0 takes highlights away again.
+        if option["kind"] == "areas" and NONE not in values:
+            yield {"code": "none-is-missing", **here}
         for value in values:
             if value == NONE:
                 continue
@@ -262,7 +276,11 @@ def lines_now(choices: Mapping[str, Any]) -> dict[str, dict[str, Any]]:
     return {
         "peoples": {str(people["number"]): [people["name"], people["race"]] for people in choices["peoples"]},
         "options": {
-            str(option["number"]): [option["name"], option["kind"], *option.get("areas", ())]
+            str(option["number"]): [
+                option["name"],
+                option["kind"],
+                *({key: option[key]} for key in ("coloured_by", "on", "areas") if key in option),
+            ]
             for option in choices["options"]
         },
         "values": {
@@ -342,7 +360,13 @@ def check(
     options = {option["number"]: option for option in choices["options"]}
     for people in choices["peoples"]:
         found += _check_people(people, options, _body_option(choices)["number"], figures)
-    return [*found, *_check_limits(choices), *_check_outfits(choices, outfits), *_check_players(choices, players)]
+    return [
+        *found,
+        *_check_limits(choices),
+        *_check_tones(choices),
+        *_check_outfits(choices, outfits),
+        *_check_players(choices, players),
+    ]
 
 
 def validate(root: Path) -> dict[str, Any]:

@@ -639,6 +639,15 @@ class WorldConversionTests(unittest.TestCase):
             with self.assertRaisesRegex(ConversionError, message):
                 self.compare(output, world)
 
+        # A kind of option that comes later needs no other form of the world.
+        later = {"number": 6, "name": "way", "kind": "areas", "on": 4, "coloured_by": 5}
+        real["options"].append({**later, "values": [{"number": 1, "name": "streaks", "areas": [2, 4]}]})
+        self.add("figures/choices.json", json.dumps(real))
+        world = self.convert()
+        self.check_written(world)
+        fields = world.documents["defs/look_choices/look_choices.jsonc"]["fields"]
+        self.assertEqual(fields["options"], real["options"])
+
         self.add("arch/players.arc", player.format("ogre_male", "ogre"))
         with self.assertRaisesRegex(ConversionError, "no people for the race 'ogre'"):
             self.convert()

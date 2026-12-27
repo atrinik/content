@@ -5,7 +5,7 @@ import shutil
 import tempfile
 import unittest
 
-from tools.validate_models import FOLDER, check_files, check_names, read_table
+from tools.validate_models import FOLDER, check_files, check_names, check_values, read_table
 from tools.world_conversion.source import Prototype
 
 
@@ -82,10 +82,25 @@ class ValidateModelsTest(unittest.TestCase):
         del prototypes["chair"], prototypes["torch"]
         self.assertEqual(codes(), [("unknown-archetype", 2), ("unknown-archetype", 3)])
 
+    def test_finds_values_that_no_client_can_read(self):
+        lines = read_table(REAL)
+        bed, half = lines[0], next(line for line in lines if line["model"] == "-")
+        self.assertEqual(list(check_values([bed, half])), [])
+
+        def codes(line: dict) -> list[tuple]:
+            return [(found["code"], found.get("column")) for found in check_values([line])]
+
+        self.assertEqual(codes({**bed, "east": "abc"}), [("bad-value", "east")])
+        self.assertEqual(codes({**bed, "up": "-"}), [("bad-value", "up")])
+        self.assertEqual(codes({**bed, "line": "maybe", "use": "all"}), [("bad-value", "line"), ("bad-value", "use")])
+        self.assertEqual(codes({**bed, "note": None}), [("other-columns", None)])
+        renamed = {("archetype" if key == "archetypes" else key): value for key, value in bed.items()}
+        self.assertEqual(codes(renamed), [("other-columns", None)])
+
     def test_reads_the_real_table(self):
         lines = read_table(REAL)
         self.assertEqual(lines[0]["picture"], "bed_1a.111")
-        self.assertTrue(all(line["archetypes"] and None not in line for line in lines))
+        self.assertEqual(list(check_values(lines)), [])
 
 
 if __name__ == "__main__":

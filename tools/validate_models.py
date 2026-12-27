@@ -11,6 +11,7 @@ import argparse
 import csv
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 from typing import Any, Collection, Iterable, Iterator, Mapping, Optional
@@ -26,6 +27,11 @@ from tools.world_conversion.source import Prototype, load_prototypes
 
 FOLDER = Path("models3d")
 TOOL = Path(__file__).with_name("check_models.py")
+COLUMNS = (
+    "picture", "archetypes", "model", "dye", "turn", "east", "south", "up", "pose", "line", "use", "note",
+)
+CHOICES: Mapping[str, tuple[str, ...]] = {"line": ("yes", "no", "-"), "use": ("both", "one of", "-")}
+NUMBER = re.compile(r"-?\d+(\.\d+)?")
 FILES = {"COPYING", "CREDITS.md", "SHA256SUMS", "models", "models.tsv", "pictures"}
 
 
@@ -47,6 +53,22 @@ def check_files(folder: Path) -> list[dict[str, Any]]:
 def read_table(folder: Path) -> list[dict[str, str]]:
     with (folder / "models.tsv").open(encoding="utf-8", newline="") as file:
         return list(csv.DictReader(file, delimiter="\t", quoting=csv.QUOTE_NONE))
+
+
+def check_values(lines: Iterable[Mapping[str, str]]) -> Iterator[dict[str, Any]]:
+    """Check the columns that the tool of the models does not look at."""
+
+    for number, line in enumerate(lines, 2):
+        if tuple(line) != COLUMNS or None in line.values():
+            yield {"code": "other-columns", "line": number}
+            continue
+        placed = line["model"] != "-"
+        for column in ("east", "south", "up"):
+            if not (NUMBER.fullmatch(line[column]) or (not placed and line[column] == "-")):
+                yield {"code": "bad-value", "column": column, "line": number, "value": line[column]}
+        for column, choices in CHOICES.items():
+            if line[column] not in choices:
+                yield {"code": "bad-value", "column": column, "line": number, "value": line[column]}
 
 
 def check_names(
@@ -77,6 +99,8 @@ def validate(root: Path) -> dict[str, Any]:
     lines: list[dict[str, str]] = []
     if not diagnostics:
         lines = read_table(folder)
+        diagnostics += check_values(lines)
+    if not diagnostics:
         pictures = {path.stem for path in (root / "arch").rglob("*.png")}
         diagnostics += check_names(lines, pictures, load_prototypes(root), load_animations(root))
     return {

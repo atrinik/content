@@ -2,7 +2,8 @@
 
 `models3d/` has 60 models of furniture, doors, chests, lights, plants and stones, and a table that
 says which of today's pictures each one stands for. **Nothing in the game draws them yet.** They
-are for the web client. Tilewright 1.88.0 or later reads all of them; older versions refuse 16.
+are for the web client. Tilewright's renderer (`tilewright-renderer`) reads all of them from 1.88.0
+on; older versions refuse 16.
 
 ## Files
 
@@ -33,7 +34,7 @@ in the table has no model yet and stays as it is.
 | `turn` | Which way its front looks, in degrees clockwise: 0 north, 90 east, 180 south, 270 west |
 | `east`, `south`, `up` | Where the foot of the model stands, counted from the middle of the thing's square on the floor. 1 is one side of a square |
 | `pose` | Only for chests: 0 is shut, 6 is open |
-| `line` | Whether it gets the thin dark outline. Grass, flowers and climbers get none |
+| `line` | Whether it gets the thin dark outline. Grass, flowers, small mushrooms and climbers get none |
 | `use` | `both`: draw all lines of this picture. `one of`: choose one of them. `-`: it has only this one |
 | `note` | What else to know |
 
@@ -67,13 +68,15 @@ The models and the table are made elsewhere and come here finished, together wit
 `python3 tools/validate_models.py --check` is part of `tools/validate.py`. It runs that tool, and
 fails on
 
-- a file that is missing, changed or not known
+- a file that is missing or not known, or a model, a picture or `CREDITS.md` that is changed
 - a model that is not whole, or whose picture is missing
 - a model with another licence, author or source than `CREDITS.md` says
 - a picture that holds more than a picture
-- a line of the table whose model does not exist, or whose dye, turn or pose does not fit it
+- a line of the table whose model does not exist, whose dye, turn or pose does not fit it, or that
+  has a place, `line` or `use` that cannot be read
 - a picture or an archetype in the table that `arch/` does not have, or an archetype that cannot
   show the picture
 
-So whoever renames one of these pictures or archetypes needs a new table, too. The check does not
-look at bones and movements. The renderer refuses a model where these are wrong.
+So whoever renames one of these pictures or archetypes needs a new table, too. The table itself has
+no checksum: the check does not notice a wrong place or a line that is gone. It also does not look
+at bones and movements. The renderer refuses a model where these are wrong.

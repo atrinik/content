@@ -29,7 +29,7 @@ Finding = dict[str, Any]
 Counts = Mapping[str, int]
 
 
-def _check_way(way: Sequence[Any], counts: Counts) -> Iterator[Finding]:
+def _check_way(pose: str, way: Sequence[Any], counts: Counts) -> Iterator[Finding]:
     for stretch in way:
         kinds = [type(part) for part in stretch]
         if kinds != [str, int, int]:
@@ -40,6 +40,8 @@ def _check_way(way: Sequence[Any], counts: Counts) -> Iterator[Finding]:
             yield {"code": "unknown-action", "action": action}
         elif not 0 <= start < end <= counts[action]:
             yield {"code": "pictures-outside-the-action", "stretch": stretch, "pictures": counts[action]}
+        elif stretch is way[-1] and not (action.endswith(f"_{pose}") and end == counts[action]):
+            yield {"code": "ends-in-another-pose", "stretch": stretch}
 
 
 def _check_sits(sits: Mapping[str, Any], counts: Counts) -> Iterator[Finding]:
@@ -69,7 +71,7 @@ def _check_sits(sits: Mapping[str, Any], counts: Counts) -> Iterator[Finding]:
     for pose, way in ways.items():
         if f"rest_{pose}" not in counts:
             yield {"code": "unknown-action", "action": f"rest_{pose}"}
-        for found in _check_way(way, counts):
+        for found in _check_way(pose, way, counts):
             yield {**found, "pose": int(pose)}
     for pose, after in leads.items():
         for other in after:

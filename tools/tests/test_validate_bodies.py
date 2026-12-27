@@ -28,14 +28,25 @@ class ValidateBodiesTest(unittest.TestCase):
     def test_the_real_file_fits(self):
         self.assertEqual(validate(ROOT), {"ok": True, "diagnostics": [], "scan": {"bodies": 2, "poses": 7}})
 
-    def test_the_order_of_the_poses_stays(self):
-        # Every client draws lots from these lists, so another order would show other poses.
-        lists = {body: (about["sits"]["first"], about["sits"]["next"]) for body, about in self.real.items()}
+    def test_the_man_and_the_woman_sit_as_before(self):
+        # Every client draws lots from `first` and `next`, so another order would show other poses.
+        man, woman = self.real["man"], self.real["woman"]
+        self.assertEqual([man["head"], man["sits"]["lower"], woman["head"], woman["sits"]["lower"]], [33, 11, 32, 10])
+        self.assertEqual(man["sits"]["first"], [1, 2, 3])
+        self.assertEqual(man["sits"]["next"], {"1": [3], "2": [3], "3": [1, 2]})
         self.assertEqual(
-            {body: lists[body] for body in ("man", "woman")},
+            man["sits"]["ways"],
+            {"1": [["sit_1", 0, 8]], "2": [["sit_2", 0, 8]], "3": [["sit_1", 0, 5], ["sit_1_3", 0, 3]]},
+        )
+        self.assertEqual(woman["sits"]["first"], [2, 4, 5, 6])
+        self.assertEqual(woman["sits"]["next"], {"2": [4, 5], "4": [2, 6], "5": [2], "6": [4]})
+        self.assertEqual(
+            woman["sits"]["ways"],
             {
-                "man": ([1, 2, 3], {"1": [3], "2": [3], "3": [1, 2]}),
-                "woman": ([2, 4, 5, 6], {"2": [4, 5], "4": [2, 6], "5": [2], "6": [4]}),
+                "2": [["sit_2", 0, 8]],
+                "4": [["sit_2", 0, 7], ["turn_2_4", 1, 4]],
+                "5": [["sit_2", 0, 7], ["turn_2_5", 1, 4]],
+                "6": [["sit_2", 0, 7], ["turn_2_4", 1, 3], ["turn_4_6", 0, 4]],
             },
         )
 
@@ -53,6 +64,8 @@ class ValidateBodiesTest(unittest.TestCase):
             (["sit_1", 3, 3], "pictures-outside-the-action"),
             (["sit_1", -1, 3], "pictures-outside-the-action"),
             (["sit_7", 0, 8], "unknown-action"),
+            (["sit_2", 0, 8], "ends-in-another-pose"),
+            (["sit_1", 0, 7], "ends-in-another-pose"),
             (["sit_1", 0], "bad-stretch"),
             (["sit_1", 0, True], "bad-stretch"),
             ([0, "sit_1", 8], "bad-stretch"),

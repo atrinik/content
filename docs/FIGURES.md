@@ -100,7 +100,8 @@ name of the folder. So a new body needs no change of the client. Its form is
 - **The server says how long sitting down takes.** So spread all pictures of the way evenly over
   that time, instead of using their own lengths. For standing up, show them in the opposite order.
 - **A change** from 1 to 3 is `turn_1_3`. Where only `turn_3_1` is there, it is shown backwards. It
-  takes 6 ticks of the server for each of its pictures, in both directions.
+  takes 6 ticks of the server (0.3 seconds) for each of its pictures, in both directions, and not
+  their own lengths.
 
 ## Points of weapons
 
@@ -272,9 +273,10 @@ form. The renderer refuses a figure file that breaks the others.
 - a folder with a body that `bodies.json` does not have, or the other way round
 - a pose without a way or a next pose, or one that nobody can get to
 - an action that one of the two sizes does not have, or pictures outside it
+- a way that does not end with the last picture of an action into its pose
 - a change without pictures in either direction
 
-A test keeps the order of the poses.
+A test keeps the man and the woman as they are.
 
 `python3 tools/validate_looks.py --check` is part of it too. It fails on
 

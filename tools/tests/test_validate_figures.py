@@ -97,11 +97,17 @@ class ValidateFiguresTest(unittest.TestCase):
         frames = self.whole["bodies"]["man"]["art"]["frames"]
         frames["stand"][0].append(None)
         self.assertEqual(self.codes(), ["half-size-differs", "number-of-frames"])
-        frames["stand"] = [None] * 7
+        frames["stand"] = [STAND[0]] * 7
         self.assertEqual(self.codes(), ["half-size-differs", "unknown-action-or-facings"])
         frames.clear()
-        frames["dance"] = [None] * 8
+        frames["dance"] = [STAND[0]] * 8
         self.assertEqual(self.codes(), ["half-size-differs", "unknown-action-or-facings"])
+
+    def test_every_piece_can_be_seen(self):
+        for nothing in ([None] * 8, [[None, None], *[None] * 7]):
+            for figure in (self.whole, self.half):
+                figure["shapes"]["hat"]["art"]["person"]["frames"]["stand"] = nothing
+            self.assertEqual(self.codes(), ["nothing-to-see"])
 
     def points(self, entry, frames: int = 2, facings: int = 8, action: str = "stand") -> None:
         for figure in (self.whole, self.half):
@@ -140,8 +146,8 @@ class ValidateFiguresTest(unittest.TestCase):
             lambda figure: figure["shapes"].pop("hat"),
             lambda figure: figure["shapes"]["hat"]["areas"].append("cloth"),
             lambda figure: figure["shapes"]["hat"].update(takes=["hair"]),
-            lambda figure: figure["shapes"]["hat"]["art"]["person"]["frames"]["stand"].__setitem__(0, None),
-            lambda figure: figure["shapes"]["hat"]["art"]["person"]["frames"]["stand"][0].__setitem__(0, None),
+            lambda figure: figure["shapes"]["hat"]["art"]["person"]["frames"]["stand"].__setitem__(1, STAND[0]),
+            lambda figure: figure["shapes"]["hat"]["art"]["person"]["frames"]["stand"][0].__setitem__(1, STAND[0][0]),
             lambda figure: figure["bodies"]["man"].update(areas=["leather"]),
             lambda figure: figure["places"][0].update(lift=2),
             lambda figure: figure.update(rest="walk"),

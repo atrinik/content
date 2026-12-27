@@ -96,7 +96,8 @@ def _is_drawn(shape: str, own: Optional[str], pieces: Shapes) -> bool:
     """Say whether a body has the shape instead of its own, and the one for under a hat."""
 
     low = f"{shape}_low"
-    if shape not in pieces or low not in pieces:
+    # One colour area: whatever else colours the hair is a shape of its own.
+    if any(name not in pieces or len(pieces[name]["areas"]) != 1 for name in (shape, low)):
         return False
     piece = pieces[shape]
     return piece.get("instead") == low and (own is None or piece["place"] == pieces[own]["place"])

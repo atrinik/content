@@ -41,7 +41,7 @@ class ValidateChoicesTest(unittest.TestCase):
         for body in bodies:
             low = f"{shape}_low"
             self.figures[body][shape] = {**self.figures[body]["hair"], "instead": low}
-            self.figures[body][low] = self.figures[body]["hair_low"]
+            self.figures[body][low] = dict(self.figures[body]["hair_low"])
 
     def codes(self) -> set[str]:
         return {found["code"] for found in check(self.choices, self.figures, self.outfits, self.players)}
@@ -63,7 +63,21 @@ class ValidateChoicesTest(unittest.TestCase):
         for body in bodies.values():
             self.assertEqual(body["own"], [{"option": HAIR_STYLE, "shape": "hair"}])
 
+    def test_all_styles_and_a_bald_head_are_offered(self):
+        styles = [value["number"] for value in self.option(HAIR_STYLE)["values"]]
+        for people in (self.human, self.half_elf):
+            offered = next(row["values"] for row in people["offers"] if row["option"] == HAIR_STYLE)
+            self.assertEqual(offered, [*styles, 0])
+        self.assertEqual(not_offered(self.choices, self.figures), [])
+
     def test_a_style_is_offered_only_if_every_body_has_it(self):
+        self.half_elf["offers"] = [row for row in self.half_elf["offers"] if row["option"] != HAIR_STYLE]
+        for body in ("man", "woman"):
+            self.figures[body] = {
+                name: piece
+                for name, piece in self.figures[body].items()
+                if not name.startswith("hair_") or name == "hair_low"
+            }
         self.offer(self.human, HAIR_STYLE, [0, 1])
         self.assertEqual(self.codes(), {"offered-without-picture"})
         self.draw("hair_parted", "man")
@@ -81,6 +95,8 @@ class ValidateChoicesTest(unittest.TestCase):
             lambda pieces: pieces["hair_parted"].pop("instead"),
             lambda pieces: pieces["hair_parted"].update(instead="hair_low"),
             lambda pieces: pieces["hair_parted"].update(place="head"),
+            lambda pieces: pieces["hair_parted"].update(areas=["cloth", "cloth"]),
+            lambda pieces: pieces["hair_parted_low"].update(areas=[]),
         ):
             self.draw("hair_parted", "man", "woman")
             self.assertEqual(self.codes(), set())
@@ -164,6 +180,7 @@ class ValidateChoicesTest(unittest.TestCase):
     def test_a_colour_is_offered_only_where_it_shows(self):
         for body in self.human["bodies"]:
             body["own"] = []
+        self.human["offers"] = [row for row in self.human["offers"] if row["option"] != HAIR_STYLE]
         self.assertEqual(self.codes(), {"offered-but-nothing-shows-it"})
 
     def test_everybody_can_go_back_to_the_colours_of_the_name(self):

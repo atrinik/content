@@ -1,6 +1,6 @@
 # Pictures of people
 
-`figures/` has the finished pictures of a man and a woman, with hair, plain clothes,
+`figures/` has the finished pictures of a man and a woman, with ten hair styles, plain clothes,
 armour and weapons. `looks.json` says which pieces show an item, and `outfits.json` which
 skin, hair and clothes a player has. The web client draws them. `choices.json` says what players
 can choose instead.
@@ -31,8 +31,8 @@ has `gloves`.
 
 Some pieces are stand-ins that the `instead` of another piece names. Most show the same
 pictures at another depth: `cloak_over` is a cloak that lies over a robe. `hair_low` has
-pictures of its own, hair that fits under a helmet. The renderer chooses stand-ins by
-itself, so a list of what somebody wears never names them.
+pictures of its own, hair that fits under a helmet, and so has the one of each hair style. The
+renderer chooses stand-ins by itself, so a list of what somebody wears never names them.
 
 ## Walking and running
 
@@ -180,8 +180,8 @@ In both files, a change of what a field means raises `version`.
 
 `figures/choices.json` says which body, skin colour, hair colour and hair style a character can
 have. [Decision 0011](https://github.com/atrinik/server/blob/main/decisions/0011-look-choices.md)
-of the server says why it is made this way. **The game does not use the list yet.** Its form is
-`schemas/look-choices-v1/choices.schema.json`.
+of the server says why it is made this way. The server offers what the list says since version
+1.63.0. Its form is `schemas/look-choices-v1/choices.schema.json`.
 
 Characters hold only numbers: that of an option, and that of the value chosen there. What
 nobody has chosen is missing, and then the look follows from gender and name as above.
@@ -209,10 +209,10 @@ More kinds may come. A reader skips an option of a kind that it does not know.
 - **A number belongs to its option.** 2 is `porcelain` as a skin and `black` as a hair colour. A
   name is also there only once in its option, but `brown` and `honey` are skins and hair colours.
 - **The names are also for the screen**: `ice_blue` is "Ice blue".
-- **A hair style** replaces `hair` at the same place, and has the hair colour. The one for under a
-  helmet has the name with `_low`: that is the `instead` of the style and no value.
-- **Ten hair styles have their numbers, but nobody is offered one yet**, because their pictures are
-  not here. A bald head is not offered before they are, or nobody could get hair again.
+- **A hair style** replaces `hair` at the same place, and has one area, for the hair colour. The one
+  for under a helmet has the name with `_low`: that is the `instead` of the style and no value.
+  `hair_parted` is what the man has worn from the start, and `hair_shoulder` what the woman has.
+  Whoever has chosen nothing still wears `hair`.
 - **Dwarves and thelra** have their numbers and are offered nothing until they have bodies.
 
 ### Numbers are for ever
@@ -244,6 +244,7 @@ release uses another version of tar or gzip.
 - a picture that is missing or has another size than its figure file says
 - a frame that is not inside its picture or not inside the box of the figure
 - an action without all eight directions, or with too many or too few frames
+- a piece without any picture
 - a point without all eight directions, with too many or too few frames, or with other
   numbers than a place and a `front` of 0 or 1
 - `pixels` that is not 2 in the whole size and 1 in the half size
@@ -274,7 +275,7 @@ A test keeps the lists for the players as they are.
 - a number, name, race or shape that is there twice, or a value that does not fit its kind
 - a people that is offered something without having every body
 - a style that is offered although one of the bodies lacks its picture, the one for under a
-  helmet included, or that names another one for it
+  helmet included, that names another one for it, or that has more than one colour area
 - a colour that is offered although nothing shows it
 - a bald head that is offered without any hair style
 - a skin or hair colour of `outfits.json` that is missing, has another tone or is not offered

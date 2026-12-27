@@ -85,6 +85,14 @@ def _check_frames(figure: Mapping[str, Any]) -> Iterator[dict[str, Any]]:
                         yield {"code": "frame-outside", "facing": facing, "frame": frame, **where}
 
 
+def _check_shown(figure: Mapping[str, Any]) -> Iterator[dict[str, Any]]:
+    """Check that every piece has a picture. Whoever wears one without would seem to wear nothing."""
+
+    for art, parts in _arts(figure):
+        if not any(frame for facings in parts["frames"].values() for frames in facings for frame in frames or ()):
+            yield {"code": "nothing-to-see", "art": art}
+
+
 def _check_points(figure: Mapping[str, Any]) -> Iterator[dict[str, Any]]:
     """Check that every point has a place for each frame. It may lie outside the box."""
 
@@ -182,6 +190,7 @@ def _check_figure(folder: Path, path: Path, pixels: int) -> tuple[list[dict[str,
                 if Path(name).name != name or _png_size(folder / name) != sheet["size"]:
                     found.append({"code": "sheet-missing-or-of-another-size", "picture": name})
         found.extend(_check_frames(figure))
+        found.extend(_check_shown(figure))
         found.extend(_check_points(figure))
         return found, files, _shared(figure)
     except (ContractError, KeyError, TypeError, ValueError, AttributeError, IndexError) as error:

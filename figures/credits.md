@@ -1,6 +1,6 @@
 # Figures
 
-Two bodies, a man and a woman: 3148 pictures and 8 figure files.
+Two bodies, a man and a woman: 3128 pictures and 8 figure files.
 
 | Part | Source | Author | Licence | Address |
 | --- | --- | --- | --- | --- |

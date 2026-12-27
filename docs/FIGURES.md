@@ -247,6 +247,10 @@ which there are:
   `hair_shaved` and give all of the hair the colour of the tips.
 - **A style can lack a layer**: `hair_shaved` has no tips. The figure files say so, and no list repeats
   it. They also say what shows under a hat: a layer without `instead` vanishes there.
+- **The hat covers five styles and their colours**: `hair_parted`, `hair_shaved`, `hair_coils`,
+  `hair_rows` and `hair_mohawk`. Apart from a few pixels, mostly while somebody falls, nothing of
+  them can be seen. The other five show below the brim. So let players choose their hair without
+  the hat.
 - **Take the colour as it is in the list.** The pictures of the shadows are darker by themselves.
 - **They belong to a style that was chosen.** `hair`, which a body has of its own, has none, and neither
   has a bald head. So whoever has not chosen a style has no streaks either, whatever they have

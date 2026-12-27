@@ -107,7 +107,10 @@ and what it waits for. Nothing is dropped silently.
 `tools/world_conversion/triggers.json` holds the triggers and says what each other script
 waits for. A name that ends in `/` stands for a folder.
 
-To turn a script into a trigger, write it there. The converter checks that every quest, item
+What Classic does not have is in `newcomers.json` instead, and is compared with nothing: so far
+the line at the [barber's mirror](WORLD_LOOKS.md#the-barber-of-brynknot).
+
+To turn a script into a trigger, write it in `triggers.json`. The converter checks that every quest, item
 and help page exists, and that the trigger fits every place where the script was.
 
 ## How it is checked

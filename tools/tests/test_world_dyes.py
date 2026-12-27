@@ -272,11 +272,12 @@ class NewcomersTests(unittest.TestCase):
         for x, y in places:
             path = f"planes/overworld/layers/0/{x // 32}_{y // 32}.jsonc"
             self.documents[path] = {"terrain": {"floor": ground}, "objects": []}
-        (tailor,) = (thing for thing in self.known["things"] if thing.get("is_inside"))
-        x, y = tailor["at"]
-        self.house = f"planes/overworld/layers/1/{x // 32}_{y // 32}.jsonc"
+        inside = [thing["at"] for thing in self.known["things"] if thing.get("is_inside")]
+        # All of it is in one house.
+        ((x, y),) = {(x // 32, y // 32) for x, y in inside}
+        self.house = f"planes/overworld/layers/1/{x}_{y}.jsonc"
         self.documents[self.house] = {
-            "terrain": {}, "objects": [{"at": [x % 32, y % 32], "proto": "tree"}]
+            "terrain": {}, "objects": [{"at": [x % 32, y % 32], "proto": "tree"} for x, y in inside]
         }
         self.hide_pots()
 
@@ -652,6 +653,7 @@ class NewcomersTests(unittest.TestCase):
         steps = {(topic["talk"], topic["id"]): topic["steps"] for topic in talk["topics"]}
         led_to = {(who, step["leads_to"]) for (who, _), found in steps.items() for step in found if "answer" in step}
         self.assertEqual({("usual", "hello"), ("others", "hello"), ("usual", "same"), *led_to}, steps.keys())
+        self.assertEqual([topic["id"] for topic in talk["topics"] if topic.get("said_when") == "not_needed"], ["same"])
         # Who cannot choose never gets to her window, and nobody is told the wrong price.
         self.assertEqual([key for key, found in steps.items() if {"do": "open_trade"} in found], [("usual", "look")])
         (again, first) = steps["usual", "hello"][0]["choose"]
@@ -664,12 +666,12 @@ class NewcomersTests(unittest.TestCase):
         mirror, before = things["mirror_big.111"], things["magic_mouth"]
         self.assertTrue(mirror["fields"]["blocks_movement"])
         x, y = mirror["at"]
-        self.assertEqual(before["at"], [x, y + 1])  # North is towards a lower y.
+        self.assertEqual(before["at"], [x + 1, y])  # West is towards a lower x.
         name = before["inventory"][0]["fields"]["event"]["does"]
         does = self.add().documents[f"defs/trigger/{name}.jsonc"]["fields"]
         self.assertEqual(does["when"], "reach")
         (case,) = does["cases"]
-        self.assertEqual(case["if"], [{"check": "faces", "direction": "north"}])
+        self.assertEqual(case["if"], [{"check": "faces", "direction": "west"}])
 
 
 if __name__ == "__main__":

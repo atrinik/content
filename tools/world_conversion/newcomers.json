@@ -75,7 +75,7 @@
         {"talk": "usual", "id": "hello", "steps": [
           {"choose": [
             {"if": [{"check": "has_chosen_look"}], "steps": [{"say": "There you are again! Still happy with what you see in the mirror?"}]},
-            {"steps": [{"say": "Sit down, sit down! I'm {speaker}. Hilda next door dresses people, and I see to the rest. Your first new look is free."}]}
+            {"steps": [{"say": "Sit down, sit down! I'm {speaker}. Hilda here dresses people, and I see to the rest. Your first new look is free."}]}
           ]},
           {"answer": "I'd like a new look.", "leads_to": "look"},
           {"answer": "What can you change?", "leads_to": "what"},
@@ -104,7 +104,7 @@
       "trigger": "strakewood_island.brynknot.mirror",
       "does": {
         "when": "reach",
-        "cases": [{"if": [{"check": "faces", "direction": "north"}], "steps": [
+        "cases": [{"if": [{"check": "faces", "direction": "west"}], "steps": [
           {"tell": "A tall standing mirror. You look like yourself, for now.", "color": "yellow"}
         ]}]
       }
@@ -144,13 +144,13 @@
       ]}
     ]},
     {"at": [5, 1682], "proto": "metal_bucket.101"},
-    {"at": [3, 1673], "proto": "spawn_point", "inventory": [
+    {"at": [-3, 1669], "is_inside": true, "proto": "spawn_point", "inventory": [
       {"proto": "female1", "fields": {"kind": "spawned_monster", "name": "Rosalind Combe", "level": 10, "faction": {"name": "brynknot_citizens"}}, "inventory": [
         {"proto": "event_obj", "fields": {"event": {"trigger": "say", "dialogue": "strakewood_island.brynknot.rosalind_combe", "trade": "rosalind_combe"}}}
       ]}
     ]},
-    {"at": [1, 1673], "proto": "mirror_big.111", "fields": {"blocks_movement": true}},
-    {"at": [1, 1674], "proto": "magic_mouth", "inventory": [
+    {"at": [-3, 1670], "is_inside": true, "proto": "mirror_big.111", "fields": {"direction": "west", "blocks_movement": true}},
+    {"at": [-2, 1670], "is_inside": true, "proto": "magic_mouth", "inventory": [
       {"proto": "event_obj", "fields": {"event": {"trigger": "trigger", "does": "strakewood_island.brynknot.mirror"}}}
     ]}
   ],

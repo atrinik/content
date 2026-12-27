@@ -5,7 +5,7 @@ import shutil
 import tempfile
 import unittest
 
-from tools.validate_models import FOLDER, check_files, check_names, check_values, read_table
+from tools.validate_models import FOLDER, check_files, check_names, check_values, read_table, validate
 from tools.world_conversion.source import Prototype
 
 
@@ -93,9 +93,18 @@ class ValidateModelsTest(unittest.TestCase):
         self.assertEqual(codes({**bed, "east": "abc"}), [("bad-value", "east")])
         self.assertEqual(codes({**bed, "up": "-"}), [("bad-value", "up")])
         self.assertEqual(codes({**bed, "line": "maybe", "use": "all"}), [("bad-value", "line"), ("bad-value", "use")])
+        self.assertEqual(codes({**bed, "line": "-"}), [("bad-value", "line")])
+        self.assertEqual(codes({**bed, "archetypes": ""}), [("bad-value", "archetypes")])
         self.assertEqual(codes({**bed, "note": None}), [("other-columns", None)])
-        renamed = {("archetype" if key == "archetypes" else key): value for key, value in bed.items()}
-        self.assertEqual(codes(renamed), [("other-columns", None)])
+
+    def test_a_renamed_column_is_a_finding(self):
+        table = self.folder / "models.tsv"
+        text = table.read_text(encoding="utf-8")
+        for column in ("picture", "archetypes", "use"):
+            table.write_text(text.replace(column, "name", 1), encoding="utf-8")
+            report = validate(self.folder.parent)
+            self.assertFalse(report["ok"])
+            self.assertEqual({found["code"] for found in report["diagnostics"]}, {"other-columns"})
 
     def test_reads_the_real_table(self):
         lines = read_table(REAL)

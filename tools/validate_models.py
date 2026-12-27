@@ -30,7 +30,6 @@ TOOL = Path(__file__).with_name("check_models.py")
 COLUMNS = (
     "picture", "archetypes", "model", "dye", "turn", "east", "south", "up", "pose", "line", "use", "note",
 )
-CHOICES: Mapping[str, tuple[str, ...]] = {"line": ("yes", "no", "-"), "use": ("both", "one of", "-")}
 NUMBER = re.compile(r"-?\d+(\.\d+)?")
 FILES = {"COPYING", "CREDITS.md", "SHA256SUMS", "models", "models.tsv", "pictures"}
 
@@ -62,12 +61,16 @@ def check_values(lines: Iterable[Mapping[str, str]]) -> Iterator[dict[str, Any]]
         if tuple(line) != COLUMNS or None in line.values():
             yield {"code": "other-columns", "line": number}
             continue
-        placed = line["model"] != "-"
+        nothing = line["model"] == "-"
+        fits = {
+            "archetypes": bool(line["archetypes"].strip()),
+            "line": line["line"] in (("-",) if nothing else ("yes", "no")),
+            "use": line["use"] in ("both", "one of", "-"),
+        }
         for column in ("east", "south", "up"):
-            if not (NUMBER.fullmatch(line[column]) or (not placed and line[column] == "-")):
-                yield {"code": "bad-value", "column": column, "line": number, "value": line[column]}
-        for column, choices in CHOICES.items():
-            if line[column] not in choices:
+            fits[column] = bool(NUMBER.fullmatch(line[column])) or (nothing and line[column] == "-")
+        for column, fit in fits.items():
+            if not fit:
                 yield {"code": "bad-value", "column": column, "line": number, "value": line[column]}
 
 
@@ -108,7 +111,7 @@ def validate(root: Path) -> dict[str, Any]:
         "diagnostics": diagnostics,
         "scan": {
             "models": len(list((folder / "models").glob("*.twmodel"))),
-            "pictures": len({line["picture"] for line in lines}),
+            "pictures": len({line.get("picture") for line in lines}),
         },
     }
 

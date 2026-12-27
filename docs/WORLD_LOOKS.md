@@ -59,9 +59,9 @@ v1.63.0 know neither, so **they do not start with this world**.
 Whoever steps up to the mirror from the east gets a line about it. That is a
 [trigger](WORLD_TRIGGERS.md) on the tile before it. The mirror does nothing else.
 
-The room is small. The mirror and both women are in the way of whoever walks there, and no check
-sees whether a curtain can still be reached. The bedroom's is reached round Hilda, past her desk,
-and through the tile at the north end of the west wall. So nothing may stand on that tile.
+The room is small, and no check sees whether a curtain can still be reached. The mirror blocks
+its tile; people do not, as everybody walks through each other. The bedroom's curtain, at
+-4,1668, can only be reached from -3,1668. So nothing that blocks movement may be on that tile.
 
 The owner chose her name, place and words, and the price. She is in `barber` and `things` of
 `tools/world_conversion/newcomers.json`, and her service in `trade.json`. If the price or what

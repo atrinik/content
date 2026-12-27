@@ -1738,6 +1738,10 @@ kettle.101	All else	old	0	0
 key2.111	All else	old	0	0
 key_blue.111	All else	old	0	0
 key_brown.111	All else	old	0	0
+key_gold_blue.111	All else	old	0	0
+key_gold_red.111	All else	old	0	0
+key_gray.111	All else	old	0	0
+key_green.111	All else	old	0	0
 key_ring.101	All else	old	1	0
 key_skull.111	All else	old	0	0
 key_yervas.111	All else	old	0	0
@@ -3015,6 +3019,7 @@ tome_blue.101	All else	old	0	0
 tome_cloth.101	All else	old	0	0
 tome_copper.101	All else	old	0	0
 tome_cyan.101	All else	old	0	0
+tome_glitter.101	All else	old	0	0
 tome_gold.101	All else	old	1	0
 tome_indigo.101	All else	old	1	0
 tome_metal_cyan.101	All else	old	0	0

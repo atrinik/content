@@ -153,7 +153,8 @@ def _drawn_as(shape: str, fields: Mapping[str, Any], layer: str) -> bool:
 
     part = fields.get("part") or {}
     if (
-        fields.get("is_animated") or part.get("shape") or fields.get("light")
+        fields.get("animation_step_seconds") or part.get("shape")
+        or (fields.get("light") or {}).get("strength")
         or fields.get("rotation_degrees") or fields.get("scale", 1) != 1
         or fields.get("scale_x") or fields.get("scale_y")
         or fields.get("kind") in ("door", "gate")
@@ -265,13 +266,20 @@ class World:
             where, name = region(*thing["at"]), thing["proto"]
             layer = thing.get("layer") or self.fields(name)["layer"]
             yield name, thing.get("fields", {}), layer, where, 1
-            if self.fields(name).get("kind") != "spawn_point":
-                continue
-            for creature in thing.get("inventory", ()):
-                layer = self.fields(creature["proto"])["layer"]
-                if layer == "living":
-                    number = creature.get("count", 1)
-                    yield creature["proto"], creature.get("fields", {}), layer, where, number
+            comes = self.fields(name).get("kind") == "spawn_point"
+            for inner in thing.get("inventory", ()):
+                living = comes and self.fields(inner["proto"])["layer"] == "living"
+                yield from self._carried(inner, where, inner.get("count", 1) if living else 0)
+
+    def _carried(
+        self, thing: Mapping[str, Any], where: Optional[str], number: int
+    ) -> Iterator[tuple[str, dict[str, Any], str, Optional[str], int]]:
+        """Yield something inside another thing, and what is in it, which nobody sees there."""
+
+        name = thing["proto"]
+        yield name, thing.get("fields", {}), self.fields(name)["layer"], where, number
+        for inner in thing.get("inventory", ()):
+            yield from self._carried(inner, where, 0)
 
 
 class Row(NamedTuple):
@@ -421,6 +429,8 @@ def main(argv: Optional[list[str]] = None) -> int:
     parser.add_argument("--write", action="store_true", help="write the list anew")
     parser.add_argument("--summary", type=Path, help="append the numbers to this file")
     options = parser.parse_args(argv)
+    if not (options.world / "world" / "planes").is_dir():
+        parser.error(f"{options.world} has no converted world; tools.world_conversion writes one")
     count = Count(World(options.world / "world"), Pictures(options.root))
     if options.summary:
         with options.summary.open("a", encoding="utf-8") as file:

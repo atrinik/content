@@ -25,9 +25,12 @@ animation, whatever its number of pictures. Every picture is in one of three sta
 | `old` | There is no replacement |
 
 - **The same picture can be in two states.** The web client keeps the old picture of a wall that
-  shines, is turned or has another size. A material that is still `planned` replaces nothing.
+  shines, is turned or has another size. A material that is still `planned`
+  replaces nothing, except for slopes and two walls that the web client draws by itself.
 - **Players do not see everything.** Invisible, hidden and secret things are left out. What
   somebody carries counts as on no map.
+- **Only the first picture of an animation counts**, or the last one of a gate. A new picture
+  further on in it goes unnoticed.
 - **The first area** is the region of Brynknot and the island where new characters begin.
 - **Icons in windows are not told apart** from the same picture in the world. The pictures of
   things that are on no map, such as loot and spells, are in the list with the number 0, but

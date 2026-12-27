@@ -89,6 +89,18 @@ class OldPicturesTests(unittest.TestCase):
         self.objects.append(thing("wall", 1, 1, fields={"light": {"strength": 3}}))
         self.assertEqual(self.states("wall_stone1.d.111"), {"wall_stone1.d.111": {NEW, OLD}})
 
+    def test_a_colour_without_light_and_a_walls_steps(self) -> None:
+        self.objects = [thing("wall", 1, 1, fields={"light": {"color": "a060ff"}})]
+        self.assertEqual(self.states("wall_stone1.d.111"), {"wall_stone1.d.111": {NEW}})
+        self.objects = [thing("wall", 1, 1, fields={"animation_step_seconds": 0.5})]
+        self.assertIn(OLD, self.states("wall_stone1.d.111")["wall_stone1.d.111"])
+
+    def test_carried_things_are_listed_as_on_no_map(self) -> None:
+        key = {"proto": "loot", "fields": {"image": "key_green.111"}}
+        bag = {"proto": "loot", "inventory": [key]}
+        self.objects.append(thing("statue", 0, 0, inventory=[bag]))
+        self.assertEqual(self.count().kept["key_green.111", OLD][1], Row(0, 0))
+
     def test_creatures_count_where_they_come_from(self) -> None:
         self.objects.append(thing("spawn_point", 0, 0, inventory=[
             {"proto": "kobold", "count": 3}, {"proto": "somebody"}, {"proto": "loot"},
@@ -145,6 +157,11 @@ class OldPicturesTests(unittest.TestCase):
             path.write_text(text, encoding="utf-8")
             with self.assertRaises(ValueError):
                 read(path)
+
+    def test_a_folder_without_a_world_is_refused(self) -> None:
+        with contextlib.redirect_stderr(io.StringIO()) as err, self.assertRaises(SystemExit):
+            main([str(self.root), "--root", str(ROOT)])
+        self.assertIn("no converted world", err.getvalue())
 
     def test_the_command_says_what_to_change(self) -> None:
         self.count()

@@ -1,14 +1,15 @@
-"""Add what this world has and Classic does not: the dyer of Brynknot, plants to pick, and
-pots of special dyes.
+"""Add what this world has and Classic does not: the dyer and the tailor of Brynknot, plants
+to pick, and pots of special dyes.
 
 All of it is in `newcomers.json`, which is kept by hand, in the form of the world itself.
 It comes after the comparison with Classic, which therefore stays as strict as it was.
-`docs/WORLD_DYES.md` says who and what this is.
+`docs/WORLD_DYES.md` and `docs/WORLD_WEATHER.md` say who and what this is.
 """
 
 from __future__ import annotations
 
 import copy
+from fractions import Fraction
 from functools import lru_cache
 import json
 from pathlib import Path
@@ -16,7 +17,7 @@ from typing import Any, Collection, Mapping, NamedTuple
 
 from . import ConversionError, special_dyes
 from .dyes import Dyes, refuse_special_pots
-from .trade import table
+from .trade import refuse_profit, table
 from .world import CHUNK
 
 
@@ -52,6 +53,13 @@ def dyer_offers(dyes: Dyes) -> list[dict[str, Any]]:
     return [*dyes.offers(), *services]
 
 
+def tailor_offers() -> list[dict[str, Any]]:
+    """Return what a tailor sells: every piece of warm clothing, for what it is worth."""
+
+    clothes = by_hand()["tailor"]["clothes"]
+    return [{"id": name, "item": name, "price": item["price"]} for name, item in clothes.items()]
+
+
 def add(documents: Documents, dyes: Dyes, maps: Collection[str]) -> Added:
     """Return the documents of the world that change, and what is in them."""
 
@@ -60,7 +68,7 @@ def add(documents: Documents, dyes: Dyes, maps: Collection[str]) -> Added:
         return Added({}, {})  # A small world of the tests.
     if known["plants"].keys() != dyes.table["ingredients"].keys():
         raise ConversionError(f"{TABLE.name}: other plants than in dyes.json")
-    dyer = known["dyer"]
+    dyer, tailor = known["dyer"], known["tailor"]
     found = {
         f"defs/{kind}/{name}.jsonc": {
             "format": "tilewright.def/1", "type": kind, "id": name, "fields": fields
@@ -69,6 +77,9 @@ def add(documents: Documents, dyes: Dyes, maps: Collection[str]) -> Added:
             ("proto", KETTLE, known["kettle"]),
             ("dialogue", dyer["dialogue"], known["talk"]),
             ("trade", dyer["trade"], {"offers": dyer_offers(dyes)}),
+            *(("proto", name, fields) for name, fields in tailor["clothes"].items()),
+            ("dialogue", tailor["dialogue"], tailor["talk"]),
+            ("trade", tailor["trade"], {"offers": tailor_offers()}),
         )
     }
     for path in found:
@@ -88,15 +99,20 @@ def add(documents: Documents, dyes: Dyes, maps: Collection[str]) -> Added:
             raise ConversionError(f"{TABLE.name}: nothing is at {x},{y}")
         tile = [x % CHUNK, y % CHUNK]
         problem = _problem(documents, documents[path], tile)
-        if above in documents and _has_something(documents[above], tile):
+        is_covered = above in documents and _has_something(documents[above], tile)
+        if is_covered and not thing.get("is_inside"):
             problem = "it is under a roof or a floor"
+        if thing.get("is_inside") and not is_covered:
+            problem = "it has no roof"
         if (x, y) in taken:
             problem = "it is taken twice"
         if problem:
             raise ConversionError(f"{TABLE.name}: {thing['proto']} cannot be at {x},{y}: {problem}")
         taken.add((x, y))
         chunk = found.setdefault(path, copy.deepcopy(documents[path]))
-        chunk["objects"].append({**thing, "at": tile})
+        own = {key: value for key, value in thing.items() if key != "is_inside"}
+        chunk["objects"].append({**own, "at": tile})
+    _refuse_profit(documents, tailor["clothes"])
     hidden = known["special_dyes"]
     found.update(special_dyes.add({**documents, **found}, dyes, hidden))
     refuse_special_pots({**documents, **found}, dyes.special)
@@ -106,10 +122,32 @@ def add(documents: Documents, dyes: Dyes, maps: Collection[str]) -> Added:
         {
             "why": known["why"],
             "dyer": dyer["trade"],
+            "tailor": tailor["trade"],
             "plants": {name: len(places) for name, places in known["plants"].items()},
             "special_dyes": {name: value for name, value in hidden.items() if name != "why"},
         },
     )
+
+
+def _refuse_profit(documents: Documents, clothes: Mapping[str, Any]) -> None:
+    """Stop if somebody pays more for clothes than the tailor asks. Nobody else has them."""
+
+    trades = [item["fields"] for path, item in documents.items() if path.startswith("defs/trade/")]
+    rows = []
+    for offer in tailor_offers():
+        item = clothes[offer["item"]]
+        pays = [Fraction(0)]
+        for trade in trades:
+            buys = trade.get("buys", {})
+            if item["group"] in buys.get("groups", ()):
+                pays.append(Fraction(item["price"] * buys["percent"], 100))
+            pays += [
+                Fraction(one["price"])
+                for one in trade.get("buys_items", ())
+                if one["item"] == offer["item"]
+            ]
+        rows.append(("a tailor", offer, max(pays)))
+    refuse_profit(rows, ())
 
 
 def _problem(documents: Documents, chunk: Mapping[str, Any], tile: list[int]) -> str:

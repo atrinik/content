@@ -272,6 +272,12 @@ class NewcomersTests(unittest.TestCase):
         for x, y in places:
             path = f"planes/overworld/layers/0/{x // 32}_{y // 32}.jsonc"
             self.documents[path] = {"terrain": {"floor": ground}, "objects": []}
+        (tailor,) = (thing for thing in self.known["things"] if thing.get("is_inside"))
+        x, y = tailor["at"]
+        self.house = f"planes/overworld/layers/1/{x // 32}_{y // 32}.jsonc"
+        self.documents[self.house] = {
+            "terrain": {}, "objects": [{"at": [x % 32, y % 32], "proto": "tree"}]
+        }
         self.hide_pots()
 
     def hide_pots(self):
@@ -327,7 +333,7 @@ class NewcomersTests(unittest.TestCase):
         documents = self.add().documents
         offers = documents["defs/trade/tamsin_reed.jsonc"]["fields"]["offers"]
         self.assertEqual(len(offers), 2 * len(self.dyes.ordinary) + 1)
-        (person,) = (thing for thing in self.known["things"] if "inventory" in thing)
+        person, _ = (thing for thing in self.known["things"] if "inventory" in thing)
         event = person["inventory"][0]["inventory"][0]["fields"]["event"]
         self.assertIn(f"defs/trade/{event['trade']}.jsonc", documents)
         topics = documents[f"defs/dialogue/{event['dialogue']}.jsonc"]["fields"]["topics"]
@@ -335,6 +341,31 @@ class NewcomersTests(unittest.TestCase):
         led_to = {step["leads_to"] for found in steps.values() for step in found if "answer" in step}
         self.assertEqual({"hello", *led_to}, steps.keys())
         self.assertEqual([name for name, found in steps.items() if {"do": "open_trade"} in found], ["dyes"])
+
+    def test_the_tailor_sells_warm_clothes_in_a_house(self):
+        documents = self.add().documents
+        clothes = self.known["tailor"]["clothes"]
+        offers = documents["defs/trade/hilda_woolcott.jsonc"]["fields"]["offers"]
+        self.assertEqual({offer["item"]: offer["price"] for offer in offers}, {name: item["price"] for name, item in clothes.items()})
+        self.assertEqual(sum(offer["price"] for offer in offers), 150)  # As the owner chose.
+        for name, item in clothes.items():
+            self.assertEqual(documents[f"defs/proto/{name}.jsonc"]["fields"], item)
+        _, person = (thing for thing in self.known["things"] if "inventory" in thing)
+        event = person["inventory"][0]["inventory"][0]["fields"]["event"]
+        self.assertIn(f"defs/trade/{event['trade']}.jsonc", documents)
+        self.assertIn(f"defs/dialogue/{event['dialogue']}.jsonc", documents)
+        self.assertNotIn("is_inside", json.dumps(documents))
+        self.documents[self.house]["objects"] = []
+        with self.assertRaisesRegex(ConversionError, "it has no roof"):
+            self.add()
+
+    def test_nobody_pays_more_for_warm_clothes_than_they_cost(self):
+        for fields in ({"buys": {"groups": ["clothing"], "percent": 101}}, {"buys_items": [{"item": "hat_wool", "price": 21}]}):
+            self.documents["defs/trade/somebody.jsonc"] = {"type": "trade", "id": "somebody", "fields": fields}
+            with self.subTest(fields), self.assertRaisesRegex(ConversionError, "a tailor: .* but somebody pays"):
+                self.add()
+        self.documents["defs/trade/somebody.jsonc"] = {"type": "trade", "id": "somebody", "fields": {"buys": {"groups": ["clothing"], "percent": 100}}}
+        self.add()
 
     def test_nothing_lies_where_nobody_gets_to_it(self):
         x, y = self.known["plants"]["madder_flower"][0]

@@ -9,9 +9,11 @@ fires, and the checks. There is also [a small world](#a-world-to-try-it-in) to t
 `tools/world_conversion/weather.json` holds all of it and is kept by hand. Classic has none
 of this, so it is added after the comparison with Classic.
 
-**In the real world the weather is only to look at.** It has the calendar, so there are day
-and night, rain, snow and fog, and creatures keep their hours. The effects on players are
-off in every climate, and are switched on later, by themselves.
+**The weather has effects.** Deep snow makes slower, fog hides, cold wears out, and rain and
+snow change what fire and frost do. All four are on in every climate. Only the Deserted
+Island, where everybody begins, has weather that is just to look at (`is_gentle`). This
+world needs a server from v1.59.0 on: older ones know neither the effects nor who is at home
+in snow.
 
 ## Calendar
 
@@ -142,8 +144,28 @@ in the report lists them, so that a client can compare its table.
 `warmth` of a piece of clothing adds to what a character feels, in degrees. It follows from
 kind and material: wool is warm, leather a little, and metal not at all.
 
-- The warmest of everything together is 30.
+- All together count as 30 at most, whatever the clothes add up to. The server sees to that.
 - **What a new character wears gives 8.** With that, a night of snow in Brynknot does no harm.
+
+### The tailor of Brynknot
+
+Hilda Woolcott lives in the house in the southwest of the town that is empty in Classic, and
+sells what is warm enough for the mountains. The owner chose her name and words, the clothes
+and the prices. She and her clothes are in `tailor` of `tools/world_conversion/newcomers.json`,
+as Classic has none of this.
+
+| Definition | Name | Price | Warmth |
+|---|---|---:|---:|
+| `cloak_wool` | thick woollen cloak | 60 | 15 |
+| `boots_lined` | lined boots | 50 | 4 |
+| `hat_wool` | woollen hat | 20 | 4 |
+| `mittens_wool` | woollen mittens | 20 | 4 |
+
+With leather trousers that is 30, the most that counts. So nobody gets too cold in the Giant
+Mountains at night, as Hilda says, unless there is a snow storm. The leather clothes of the
+smith come to 23, or 26 with leather trousers. They protect better in a fight, and with the
+trousers they are enough by day. If the climates or
+the clothes change, check her words; a test holds the most important ones.
 
 ## Fires and open flames
 
@@ -154,8 +176,8 @@ kind and material: wool is warm, leather a little, and metal not at all.
 
 ## At home in snow
 
-`is_at_home_in_snow` marks creatures that deep snow does not slow. It does nothing while the
-effects are off, and the server does not read it yet.
+`is_at_home_in_snow` marks creatures that deep snow does not slow. Whatever flies needs no
+mark.
 
 - `always`: snowmen, ice giants, ice golems, ice elementals, polar bears and winter wolves.
 - `where_it_is_cold`: giants, ogres, grey bears and wolves, but only those that are placed in
@@ -170,7 +192,7 @@ The conversion stops
 - when nobody has said what snow does on a floor, how warm clothes of a material are, whether
   something with the light of a fire warms, or whether rain puts out a lamp;
 - when two floors, also placed ones, with the same picture have different values;
-- when all clothes together give more than 30, or those of a new character are too thin for
+- when one piece of clothing gives more than 30, or those of a new character are too thin for
   the coldest night of the calendar with snowfall;
 - when a room that is named by hand is outside of its map, is not closed in, or has no weather
   anyway;
@@ -186,7 +208,7 @@ fires and creatures.
 python3 -m tools.world_conversion.weather_world --output build/weather --tilewright PATH
 ```
 
-All effects are on in it. Nobody can reach it from the real world.
+Nobody can reach it from the real world.
 
 | Tiles of the overworld | What |
 |---|---|

@@ -133,7 +133,7 @@ def coldest(calendar: Mapping[str, Any], warmer: int = 0) -> int:
     return min(lowest) + min(HOURS) + warmer
 
 
-def add(documents: Documents, *, is_whole_world: bool = True, effects: bool = False) -> Weather:
+def add(documents: Documents, *, is_whole_world: bool = True) -> Weather:
     """Return the documents that change. A small world has only the calendar of the world."""
 
     table = by_hand()
@@ -154,7 +154,7 @@ def add(documents: Documents, *, is_whole_world: bool = True, effects: bool = Fa
     calendar = calendars[table["calendar"]["id"]]
     things.check_clothes(coldest(calendar), table["warmth"]["most"])
     definitions = [
-        (CLIMATE, name, {**climate, "effects": dict.fromkeys(EFFECTS, effects)})
+        (CLIMATE, name, {**climate, "effects": dict.fromkeys(EFFECTS, True)})
         for name, climate in table["climates"].items()
     ]
     definitions += [(AREA, name, fields) for name, fields in areas.items()]
@@ -837,14 +837,11 @@ class _Things:
                 raise ConversionError(f"{TABLE.name}: {group} that nothing has: {unused}")
 
     def check_clothes(self, temperature: int, most: int) -> None:
-        """Refuse clothes that are too warm, and new characters that would get too cold."""
+        """Refuse a piece that is warmer than all may be, and starts that are too cold."""
 
-        warmest: Counter[str] = Counter()
-        for name, warm in self.warmth.items():
-            kind = self.fields[name]["kind"]
-            warmest[kind] = max(warmest[kind], warm)
-        if sum(warmest.values()) > most:
-            raise ConversionError(f"{TABLE.name}: the warmest clothes give {sum(warmest.values())}")
+        too_warm = [name for name, warm in self.warmth.items() if warm > most]
+        if too_warm:
+            raise ConversionError(f"{TABLE.name}: warmer than {most}: {too_warm}")
         starts = {
             fields["starting_items"]: name
             for name, fields in self.fields.items()

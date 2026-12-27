@@ -80,7 +80,8 @@ Classic has none of this. It is in `tools/world_conversion/newcomers.json`, in t
 converted world, and is added after the comparison with Classic. **Her words name these places,**
 so whoever moves plants has to change them, too. The conversion stops if one of the places is
 taken twice, has no ground to walk on, has something in the way, or is under a roof or an upper
-floor. It does not check that there is a way to it. The report counts the plants on their own;
+floor. Only what has `is_inside`, like the [tailor](WORLD_WEATHER.md#the-tailor-of-brynknot), has to
+be under one. It does not check that there is a way to it. The report counts the plants on their own;
 its other numbers are only about what comes from Classic.
 
 ## Where special pots are

@@ -172,7 +172,7 @@
       "pants": {"soft_leather": 3, "hardened_leather": 3},
       "girdle": {"soft_leather": 1, "hardened_leather": 1}
     },
-    "definitions": {"coat": 6, "boots_cold_north": 4, "cloak_rhun": 8, "light_sandals": 1, "padded_armour": 4, "sandals": 1, "shorts_brown": 1, "miniskirt_magenta": 1, "miniskirt_red": 1, "miniskirt_yellow": 1},
+    "definitions": {"coat": 6, "boots_cold_north": 4, "cloak_rhun": 8, "cloak_wool": 15, "hat_wool": 4, "mittens_wool": 4, "boots_lined": 4, "light_sandals": 1, "padded_armour": 4, "sandals": 1, "shorts_brown": 1, "miniskirt_magenta": 1, "miniskirt_red": 1, "miniskirt_yellow": 1},
     "cold_materials": ["adamant", "bone", "bronze", "chitin", "copper", "darksteel", "iron", "mithril", "none", "scale", "spruce"]
   },
   "fires": [

@@ -4,10 +4,42 @@
   "plane": "overworld",
   "kettle": {"layer": "item2", "kind": "misc", "name": "dye kettle", "plural_name": "dye kettles", "image": "kettle", "light": {"strength": 3, "color": "ff6030"}, "blocks_movement": true, "cannot_be_picked_up": true},
   "dyer": {"trade": "tamsin_reed", "dialogue": "strakewood_island.brynknot.tamsin_reed"},
+  "tailor": {
+    "why": "The effects of the weather are new, so nobody in Classic sells what is warm enough for them. The owner chose name, words, clothes and prices",
+    "trade": "hilda_woolcott",
+    "dialogue": "strakewood_island.brynknot.hilda_woolcott",
+    "clothes": {
+      "cloak_wool": {"layer": "item", "kind": "cloak", "name": "thick woollen cloak", "plural_name": "thick woollen cloaks", "image": "cape.101", "group": "clothing", "material": "wool", "made_of": ["cloth"], "weight_kg": 1.5, "price": 60, "protection": {"impact": 3, "slash": 3, "pierce": 3, "cleave": 3}},
+      "hat_wool": {"layer": "item", "kind": "helmet", "name": "woollen hat", "plural_name": "woollen hats", "image": "helm_leather.101", "group": "clothing", "material": "wool", "made_of": ["cloth"], "weight_kg": 0.2, "price": 20, "protection": {"impact": 2, "slash": 2, "pierce": 2, "cleave": 2}},
+      "mittens_wool": {"layer": "item", "kind": "gloves", "name": "woollen mittens", "plural_name": "woollen mittens", "image": "gloves.101", "group": "clothing", "material": "wool", "made_of": ["cloth"], "weight_kg": 0.2, "price": 20, "protection": {"impact": 2, "slash": 2, "pierce": 2, "cleave": 2}},
+      "boots_lined": {"layer": "item", "kind": "boots", "name": "lined boots", "plural_name": "lined boots", "image": "high_boots.101", "group": "clothing", "material": "wool", "made_of": ["cloth"], "weight_kg": 1.0, "price": 50, "protection": {"impact": 4, "slash": 4, "pierce": 4, "cleave": 4}}
+    },
+    "talk": {
+      "openings": [{"talk": "usual"}],
+      "topics": [
+        {"talk": "usual", "id": "hello", "steps": [
+          {"say": "Come in out of the wind! I'm {speaker}, and I sew what keeps the cold out."},
+          {"answer": "Show me your clothes.", "leads_to": "clothes"},
+          {"answer": "What do I need for the mountains?", "leads_to": "mountains"}
+        ]},
+        {"talk": "usual", "id": "clothes", "steps": [{"do": "open_trade"}]},
+        {"talk": "usual", "id": "mountains", "steps": [
+          {"say": "In town, what you have on will do, even when it snows. Up in the Giant Mountains it won't. Wear the cloak, the hat, the mittens and the boots together, and you can walk there all night."},
+          {"say": "But in a snow storm nothing helps except a roof or a good fire."},
+          {"answer": "Show me your clothes.", "leads_to": "clothes"}
+        ]}
+      ]
+    }
+  },
   "things": [
     {"at": [45, 1656], "proto": "spawn_point", "inventory": [{"proto": "female2", "fields": {"kind": "spawned_monster", "name": "Tamsin Reed", "level": 10, "faction": {"name": "brynknot_citizens"}}, "inventory": [{"proto": "event_obj", "fields": {"event": {"trigger": "say", "dialogue": "strakewood_island.brynknot.tamsin_reed", "trade": "tamsin_reed"}}}]}]},
     {"at": [44, 1657], "proto": "dye_kettle"},
-    {"at": [46, 1655], "proto": "table_wood1.111"}
+    {"at": [46, 1655], "proto": "table_wood1.111"},
+    {"at": [-2, 1669], "is_inside": true, "proto": "spawn_point", "inventory": [
+      {"proto": "woman_old", "fields": {"kind": "spawned_monster", "name": "Hilda Woolcott", "level": 10, "faction": {"name": "brynknot_citizens"}}, "inventory": [
+        {"proto": "event_obj", "fields": {"event": {"trigger": "say", "dialogue": "strakewood_island.brynknot.hilda_woolcott", "trade": "hilda_woolcott"}}}
+      ]}
+    ]}
   ],
   "talk": {
     "openings": [

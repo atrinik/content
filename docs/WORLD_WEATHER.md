@@ -163,7 +163,8 @@ as Classic has none of this.
 
 With leather trousers that is 30, the most that counts. So nobody gets too cold in the Giant
 Mountains at night, as Hilda says, unless there is a snow storm. The leather clothes of the
-smith come to 23. They protect better in a fight, and are enough by day. If the climates or
+smith come to 23, or 26 with leather trousers. They protect better in a fight, and with the
+trousers they are enough by day. If the climates or
 the clothes change, check her words; a test holds the most important ones.
 
 ## Fires and open flames
@@ -191,7 +192,7 @@ The conversion stops
 - when nobody has said what snow does on a floor, how warm clothes of a material are, whether
   something with the light of a fire warms, or whether rain puts out a lamp;
 - when two floors, also placed ones, with the same picture have different values;
-- when all clothes together give more than 30, or those of a new character are too thin for
+- when one piece of clothing gives more than 30, or those of a new character are too thin for
   the coldest night of the calendar with snowfall;
 - when a room that is named by hand is outside of its map, is not closed in, or has no weather
   anyway;

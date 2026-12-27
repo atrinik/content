@@ -116,7 +116,8 @@ def add(documents: Documents, dyes: Dyes, maps: Collection[str]) -> Added:
     _refuse_profit(documents, tailor["clothes"])
     hidden, scrolls = known["special_dyes"], known["weather_scrolls"]
     found.update(special_dyes.add({**documents, **found}, dyes, hidden))
-    found.update(weather_scrolls.add({**documents, **found}, scrolls))
+    levels = [chest[-1] for chest in hidden["chests"]["at"]]
+    found.update(weather_scrolls.add({**documents, **found}, scrolls, levels))
     everything = {**documents, **found}
     refuse_special_pots(everything, dyes.special)
     special_dyes.refuse_other_ways(everything, found, dyes, hidden)

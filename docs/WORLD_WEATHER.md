@@ -186,7 +186,7 @@ mark.
 
 ## The fisherman of Brynknot
 
-Wendell Pike stands with his bucket at the small bay in the southwest of the town, across the
+Wendell Pike stands with his bucket at the small bay in the south of the town, across the
 path from Hilda's house. Whoever asks him hears what comes within the next three game hours: rain,
 snow, a storm, fog, or nothing new. The server chooses, with the step `tell_weather` of his
 [talk](WORLD_DIALOGUE.md), and he knows nothing of what a player calls. The owner chose his
@@ -201,6 +201,8 @@ name, place and words. They are in `fisherman` of `newcomers.json`.
 | `scroll_clear_sky` | scroll of clear sky | `clear` |
 
 They work outside of towns under the open sky, once an hour for each area and each character.
+They do nothing where the climate has `cannot_be_called` or `is_inside_too`, nor on the
+Deserted Island. Whoever tries keeps the scroll.
 What is called comes within two minutes and stays for ten. Everybody can read them, and knows
 them at once. Each is worth 200, so a trader who buys magic gives 40.
 

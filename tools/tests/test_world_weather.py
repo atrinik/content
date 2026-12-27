@@ -249,6 +249,15 @@ class AreaTests(unittest.TestCase):
             effects = result.documents["defs/climate/cold.jsonc"]["fields"]["effects"]
             self.assertEqual(effects, dict.fromkeys(weather.EFFECTS, True))
 
+    def test_nobody_calls_the_weather_of_the_desert_or_of_everlink(self):
+        areas = {
+            name: fields["climate"]
+            for name, fields in weather._areas(weather.by_hand()).items()
+            if weather.by_hand()["climates"][fields["climate"]].get("cannot_be_called")
+        }
+        self.assertEqual(set(areas.values()), {"dry", "clear"})
+        self.assertEqual(areas["everlink"], "clear")
+
     def test_a_strange_calendar_counts_the_same_days(self):
         self.world.complete()
         documents = self.world.add(whole=True).documents

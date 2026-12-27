@@ -8,7 +8,7 @@ by hand. `docs/WORLD_WEATHER.md` says more.
 from __future__ import annotations
 
 import copy
-from typing import Any, Mapping
+from typing import Any, Iterable, Mapping
 
 from . import ConversionError
 from .dyes import refuse_sale
@@ -25,8 +25,8 @@ SCROLLS = "weather_scrolls"
 WHAT = "a scroll that calls the weather"
 
 
-def add(documents: Documents, known: Mapping[str, Any]) -> dict[str, Any]:
-    """Return the documents that change. The special dyes are hidden already."""
+def add(documents: Documents, known: Mapping[str, Any], levels: Iterable[int]) -> dict[str, Any]:
+    """Return the documents that change. The special dyes are hidden already, in chests of these levels."""
 
     found = {
         f"defs/{kind}/{name}.jsonc": {
@@ -41,6 +41,8 @@ def add(documents: Documents, known: Mapping[str, Any]) -> dict[str, Any]:
         if path in documents:
             raise ConversionError(f"newcomers.json: Classic has {path} as well")
     give_to_creatures(documents, found, SCROLLS, known["creatures"]["chance_one_in"])
+    if min(levels) < known["least_level"]:
+        raise ConversionError("newcomers.json: a chest would never have a scroll")
     chests = _path(IN_CHESTS)
     found[chests] = copy.deepcopy(documents[chests])
     found[chests]["fields"]["entries"].append(

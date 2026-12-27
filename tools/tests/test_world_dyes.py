@@ -613,12 +613,21 @@ class NewcomersTests(unittest.TestCase):
             with self.subTest(problem), mock.patch.dict(self.known, weather_scrolls=changed):
                 with self.assertRaisesRegex(ConversionError, problem):
                     self.add()
+        with mock.patch.dict(self.known, weather_scrolls={**known, "least_level": 22}):
+            with self.assertRaisesRegex(ConversionError, "a chest would never have a scroll"):
+                self.add()
         self.documents["defs/proto/scroll_rain.jsonc"] = {"fields": {}}
         with self.assertRaisesRegex(ConversionError, "Classic has defs/proto/scroll_rain.jsonc as well"):
             self.add()
 
     def test_the_fisherman_has_a_text_for_all_weather(self):
-        steps = [step for topic in self.known["fisherman"]["talk"]["topics"] for step in topic["steps"]]
+        *_, person = (thing for thing in self.known["things"] if "inventory" in thing)
+        event = person["inventory"][0]["inventory"][0]["fields"]["event"]
+        talk = self.add().documents[f"defs/dialogue/{event['dialogue']}.jsonc"]["fields"]
+        self.assertEqual(talk, self.known["fisherman"]["talk"])
+        topics = {topic["id"] for topic in talk["topics"]}
+        steps = [step for topic in talk["topics"] for step in topic["steps"]]
+        self.assertEqual({step["leads_to"] for step in steps if "answer" in step} | {"hello"}, topics)
         (step,) = (step for step in steps if step.get("do") == "tell_weather")
         self.assertEqual(list(step["forecast"]), dialogue.FORECAST)
         self.assertTrue(all(step["forecast"].values()))

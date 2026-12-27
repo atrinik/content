@@ -201,8 +201,7 @@ The kinds of options:
 | --- | --- | --- |
 | `body` | nothing more | `coloured_by`: the option with the colour of the body |
 | `colour` | `colour` | `free_colours`: whether any other colour can be taken as well. Only then it may have no values |
-| `shape` | `shape`: the name of the piece in the figure files | `coloured_by`: the option with the colour of all its areas. `areas`: what the areas of each shape in the list are, in their order; the first is number 1 |
-| `areas` | `areas`: the numbers of areas that take another colour | `on`: the option with these shapes. `coloured_by`: the option with the other colour |
+| `shape` | `shape`: the name of the piece in the figure files | `coloured_by`: the option with its colour |
 
 More kinds may come. A reader skips an option of a kind that it does not know.
 
@@ -210,14 +209,11 @@ More kinds may come. A reader skips an option of a kind that it does not know.
 - **A number belongs to its option.** 2 is `porcelain` as a skin and `black` as a hair colour. A
   name is also there only once in its option, but `brown` and `honey` are skins and hair colours.
 - **The names are also for the screen**: `ice_blue` is "Ice blue".
-- **A hair style** replaces `hair` at the same place. It has four areas, and so has the one for
-  under a helmet, whose name ends in `_low`: that is the `instead` of the style and no value.
-  Today's `hair` and `hair_low` keep their single area.
-- **Highlights** need two options: `highlight_colour`, and the way they lie in the hair, such as
-  streaks or tips. The way comes later, as an option of the kind `areas`: streaks would be the
-  areas 2 and 4. All areas have the hair colour unless a way and a highlight colour are
-  chosen. 0 as the way is no highlights, for whoever wants to be rid of them. The highlight
-  colour is not offered before the way is, and shows only on the hair styles of the list.
+- **A hair style** replaces `hair` at the same place, and has the hair colour. The one for under a
+  helmet has the name with `_low`: that is the `instead` of the style and no value.
+- **Highlights** have only their colour here, `highlight_colour`, with the numbers and tones of the
+  hair. It is not offered yet. How highlights lie in the hair comes later as another option, and
+  that has to offer 0: what a character has once chosen stays until something else is chosen.
 - **Ten hair styles have their numbers, but nobody is offered one yet**, because their pictures are
   not here. A bald head is not offered before they are, or nobody could get hair again.
 - **Dwarves and thelra** have their numbers and are offered nothing until they have bodies.
@@ -226,7 +222,7 @@ More kinds may come. A reader skips an option of a kind that it does not know.
 
 `figures/choices_kept.json` has every people, option and value that was once released: peoples
 with their race, options with their kind and what they colour, values as `option.value`, with
-their shape or areas. A number that is gone or means something else would change characters, so
+their shape. A number that is gone or means something else would change characters, so
 the check stops. After adding something, run
 
 ```sh
@@ -281,9 +277,9 @@ A test keeps the lists for the players as they are.
 - a number, name, race or shape that is there twice, or a value that does not fit its kind
 - a people that is offered something without having every body
 - a style that is offered although one of the bodies lacks its picture, the one for under a
-  helmet included, or that has another number of areas than the list says
-- a colour or a way that is offered although nothing shows it
-- a bald head, or no way, that is offered without anything else, and a way without 0
+  helmet included, or that names another one for it
+- a colour that is offered although nothing shows it
+- a bald head that is offered without any hair style
 - highlights with other colours or numbers than the hair
 - a skin or hair colour of `outfits.json` that is missing, has another tone or is not offered
 - a look of a new character without a people, or with the body of the other gender, and an

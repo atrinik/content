@@ -55,8 +55,7 @@
           "enum": [
             "body",
             "colour",
-            "shape",
-            "areas"
+            "shape"
           ]
         },
         "free_colours": {
@@ -64,26 +63,10 @@
           "type": "boolean"
         },
         "coloured_by": {
-          "description": "The option with the colour of the body, of all areas of the shapes, or of those areas that a value of the kind areas names.",
+          "description": "Only for the kinds body and shape: the option with their colour.",
           "type": "integer",
           "minimum": 1,
           "maximum": 16777215
-        },
-        "on": {
-          "description": "Only for the kind areas: the option with the shapes that have the areas.",
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 16777215
-        },
-        "areas": {
-          "description": "Only for the kind shape: what the areas of each shape in the list are, in their order. The first is area 1.",
-          "type": "array",
-          "minItems": 1,
-          "maxItems": 4,
-          "items": {
-            "type": "string",
-            "pattern": "^[a-z][a-z0-9_]{0,39}$"
-          }
         },
         "values": {
           "type": "array",
@@ -119,17 +102,6 @@
           "description": "Only for the kind shape: the name of the piece in the figure files.",
           "type": "string",
           "pattern": "^[a-z][a-z0-9_]{0,39}$"
-        },
-        "areas": {
-          "description": "Only for the kind areas: the numbers of the areas that take the colour.",
-          "type": "array",
-          "minItems": 1,
-          "maxItems": 4,
-          "items": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 4
-          }
         }
       }
     },

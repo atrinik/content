@@ -39,9 +39,9 @@ class ValidateChoicesTest(unittest.TestCase):
 
     def draw(self, shape: str, *bodies: str) -> None:
         for body in bodies:
-            low, areas = f"{shape}_low", ["cloth"] * 4
-            self.figures[body][shape] = {**self.figures[body]["hair"], "instead": low, "areas": areas}
-            self.figures[body][low] = {**self.figures[body]["hair_low"], "areas": areas}
+            low = f"{shape}_low"
+            self.figures[body][shape] = {**self.figures[body]["hair"], "instead": low}
+            self.figures[body][low] = self.figures[body]["hair_low"]
 
     def codes(self) -> set[str]:
         return {found["code"] for found in check(self.choices, self.figures, self.outfits, self.players)}
@@ -74,15 +74,13 @@ class ValidateChoicesTest(unittest.TestCase):
         # The half-elves have the same bodies, but nobody has said that they can choose it.
         self.assertEqual(not_offered(self.choices, self.figures), [{"people": "half_elf", "shape": "hair_parted"}])
 
-    def test_a_style_has_all_areas_and_a_version_for_under_a_hat(self):
+    def test_a_style_has_a_version_for_under_a_hat(self):
         self.offer(self.human, HAIR_STYLE, [1])
         for wrong in (
             lambda pieces: pieces.pop("hair_parted_low"),
             lambda pieces: pieces["hair_parted"].pop("instead"),
             lambda pieces: pieces["hair_parted"].update(instead="hair_low"),
             lambda pieces: pieces["hair_parted"].update(place="head"),
-            lambda pieces: pieces["hair_parted"].update(areas=["cloth"]),
-            lambda pieces: pieces["hair_parted_low"].update(areas=["cloth"]),
         ):
             self.draw("hair_parted", "man", "woman")
             self.assertEqual(self.codes(), set())
@@ -162,44 +160,14 @@ class ValidateChoicesTest(unittest.TestCase):
         self.offer(self.human, SKIN, [])
         self.assertIn("nothing-offered", self.codes())
 
-    def add_way(self, **changes) -> dict:
-        streaks = {"number": 1, "name": "streaks", "areas": [2, 4]}
-        way = {"number": 6, "name": "highlight_way", "kind": "areas", "on": HAIR_STYLE, "coloured_by": HIGHLIGHT}
-        self.choices["options"].append({**way, "values": [streaks], **changes})
-        return streaks
-
     def test_highlights_have_the_colours_of_hair(self):
         self.assertEqual(self.option(HIGHLIGHT)["values"], self.option(HAIR_COLOUR)["values"])
-        self.assertEqual(len(self.option(HAIR_STYLE)["areas"]), 4)
         self.option(HIGHLIGHT)["values"][0]["colour"] = "#010203"
         self.assertEqual(self.codes(), {"highlights-with-other-colours"})
 
     def test_highlights_are_offered_only_where_they_show(self):
         self.offer(self.human, HIGHLIGHT, [1, 2])
         self.assertEqual(self.codes(), {"offered-but-nothing-shows-it"})
-        self.add_way()
-        self.offer(self.human, 6, [0, 1])
-        self.assertEqual(self.codes(), {"offered-but-nothing-shows-it"})
-        self.draw("hair_parted", "man", "woman")
-        self.offer(self.human, HAIR_STYLE, [1])
-        self.assertEqual(self.codes(), set())
-        self.human["offers"] = [row for row in self.human["offers"] if row["option"] != HIGHLIGHT]
-        self.assertEqual(self.codes(), {"offered-but-nothing-shows-it"})
-        self.offer(self.human, HIGHLIGHT, [1, 2])
-        self.offer(self.human, 6, [0])
-        self.assertEqual(self.codes(), {"none-does-not-fit"})
-        self.offer(self.human, 6, [1])
-        self.assertEqual(self.codes(), {"none-is-missing"})
-
-    def test_a_way_names_areas_that_the_shapes_have(self):
-        streaks = self.add_way()
-        self.assertEqual(self.codes(), set())
-        for areas in ([2, 2], [5]):
-            streaks["areas"] = areas
-            self.assertEqual(self.codes(), {"unknown-areas"})
-        self.choices["options"].pop()
-        self.add_way(on=SKIN)
-        self.assertEqual(self.codes(), {"areas-of-no-shape"})
 
     def test_everybody_can_go_back_to_the_colours_of_the_name(self):
         self.option(HAIR_COLOUR)["values"][1]["colour"] = "#000000"
@@ -268,33 +236,18 @@ class KeptNumbersTest(unittest.TestCase):
         self.choices["options"][1]["values"][0]["name"] = "chalk"
         self.assertEqual(self.codes(), ["number-means-something-else"])
         self.choices = load_json(ROOT / CHOICES)
-        self.choices["options"][3]["kind"] = "areas"
+        self.choices["options"][3]["kind"] = "body"
         self.assertEqual(self.codes(), ["number-means-something-else"])
         self.choices = load_json(ROOT / CHOICES)
         dwarf, thelra = self.choices["peoples"][2:]
         dwarf["race"], thelra["race"] = thelra["race"], dwarf["race"]
         self.assertEqual(self.codes(), ["number-means-something-else"] * 2)
 
-    def test_shapes_and_areas_keep_their_meaning(self):
+    def test_shapes_and_what_is_coloured_keep_their_meaning(self):
         styles = self.choices["options"][3]
         styles["values"][0]["shape"] = "hair_corn_parted"
         self.assertEqual(self.codes(), ["number-means-something-else"])
         self.choices = load_json(ROOT / CHOICES)
-        self.choices["options"][3]["areas"].reverse()
-        self.assertEqual(self.codes(), ["number-means-something-else"])
-        self.choices = load_json(ROOT / CHOICES)
-        way = {"number": 6, "name": "way", "kind": "areas", "on": 4, "coloured_by": 5}
-        self.choices["options"].append({**way, "values": [{"number": 1, "name": "tips", "areas": [3, 4]}]})
-        (self.root / CHOICES).write_text(json.dumps(self.choices), encoding="utf-8")
-        self.assertEqual(add(self.root), 2)
-        self.assertEqual(self.codes(), [])
-        way = self.choices["options"][5]
-        way["values"][0]["areas"] = [2, 4]
-        self.assertEqual(self.codes(), ["number-means-something-else"])
-        way["values"][0]["areas"] = [3, 4]
-        way["on"] = 7
-        self.assertEqual(self.codes(), ["number-means-something-else"])
-        way["on"] = 4
         body, style = self.choices["options"][0], self.choices["options"][3]
         body["coloured_by"], style["coloured_by"] = style["coloured_by"], body["coloured_by"]
         self.assertEqual(self.codes(), ["number-means-something-else"] * 2)

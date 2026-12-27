@@ -42,10 +42,9 @@ HAIR_COLOURS = ("hair_colour", "highlight_colour")
 OPTION_HOLDS = {
     "body": {"coloured_by"},
     "colour": {"free_colours"},
-    "shape": {"coloured_by", "areas"},
-    "areas": {"coloured_by", "on"},
+    "shape": {"coloured_by"},
 }
-HOLDS = {"body": set(), "colour": {"colour"}, "shape": {"shape"}, "areas": {"areas"}}
+HOLDS = {"body": set(), "colour": {"colour"}, "shape": {"shape"}}
 # Which options outfits.json gives by the name of a character, and where its colours are.
 SKIN, HAIR = "skin", "hair_colour"
 # The server and the page refuse more, see decision 0011 of the server.
@@ -89,8 +88,6 @@ def _check_names(choices: Mapping[str, Any]) -> Iterator[Finding]:
             yield {"code": "option-of-another-kind", **here}
         elif not option["values"] and not option.get("free_colours"):
             yield {"code": "option-without-values", **here}
-        for area in _twice(option.get("areas", ())):
-            yield {"code": "there-twice", "in": option["name"], "area": area}
         for value in option["values"]:
             if value.keys() - {"number", "name"} != HOLDS[option["kind"]]:
                 yield {"code": "value-of-another-kind", "option": option["name"], "value": value["name"]}
@@ -101,26 +98,16 @@ def _check_names(choices: Mapping[str, Any]) -> Iterator[Finding]:
         here = {"option": option["name"]}
         if "coloured_by" in option and options.get(option["coloured_by"], {}).get("kind") != "colour":
             yield {"code": "coloured-by-no-colour", **here}
-        if "on" not in option:
-            continue
-        shapes = options.get(option["on"], {})
-        if shapes.get("kind") != "shape":
-            yield {"code": "areas-of-no-shape", **here}
-            continue
-        for value in option["values"]:
-            areas = value.get("areas", ())
-            if _twice(areas) or max(areas, default=0) > len(shapes.get("areas", ())):
-                yield {"code": "unknown-areas", **here, "value": value["name"]}
     animations = [row["animation"] for people in choices["peoples"] for row in people["animations"]]
     for animation in _twice(animations):
         yield {"code": "there-twice", "in": "peoples", "animation": animation}
 
 
-def _is_drawn(shape: str, areas: int, own: Optional[str], pieces: Shapes) -> bool:
+def _is_drawn(shape: str, own: Optional[str], pieces: Shapes) -> bool:
     """Say whether a body has the shape instead of its own, and the one for under a hat."""
 
     low = f"{shape}_low"
-    if any(name not in pieces or len(pieces[name]["areas"]) != areas for name in (shape, low)):
+    if shape not in pieces or low not in pieces:
         return False
     piece = pieces[shape]
     return piece.get("instead") == low and (own is None or piece["place"] == pieces[own]["place"])
@@ -130,8 +117,6 @@ def _is_shown(option: Mapping[str, Any], people: Mapping[str, Any], options: Map
     """Say whether somebody of the people can see a difference when this option is chosen."""
 
     offered = {row["option"] for row in people["offers"]}
-    if option["kind"] == "areas":
-        return {option["on"], option["coloured_by"]} <= offered
     if option["kind"] != "colour":
         return True
     has = {mine["option"] for row in people["bodies"] for mine in row["own"]}
@@ -188,11 +173,8 @@ def _check_people(
         if _twice(values):
             yield {"code": "value-offered-twice", **here, "values": _twice(values)}
         # Whoever is bald needs a way back to some hair.
-        if NONE in values and (option["kind"] not in ("shape", "areas") or len(values) == 1):
+        if NONE in values and (option["kind"] != "shape" or len(values) == 1):
             yield {"code": "none-does-not-fit", **here}
-        # What is left out of a request stays, so only 0 takes highlights away again.
-        if option["kind"] == "areas" and NONE not in values:
-            yield {"code": "none-is-missing", **here}
         for value in values:
             if value == NONE:
                 continue
@@ -201,8 +183,7 @@ def _check_people(
             elif option["kind"] == "shape":
                 for row in people["bodies"]:
                     shape = named[value]["shape"]
-                    areas = len(option["areas"])
-                    if not _is_drawn(shape, areas, own.get((row["body"], number)), figures[row["figure"]]):
+                    if not _is_drawn(shape, own.get((row["body"], number)), figures[row["figure"]]):
                         yield {"code": "offered-without-picture", **here, "shape": shape, "figure": row["figure"]}
 
 
@@ -270,8 +251,7 @@ def lines_now(choices: Mapping[str, Any]) -> dict[str, dict[str, Any]]:
 
     def meaning(value: Mapping[str, Any]) -> Any:
         # A colour is missing here, because its tone may change.
-        more = [value[key] for key in ("shape", "areas") if key in value]
-        return [value["name"], *more] if more else value["name"]
+        return [value["name"], value["shape"]] if "shape" in value else value["name"]
 
     return {
         "peoples": {str(people["number"]): [people["name"], people["race"]] for people in choices["peoples"]},
@@ -279,7 +259,7 @@ def lines_now(choices: Mapping[str, Any]) -> dict[str, dict[str, Any]]:
             str(option["number"]): [
                 option["name"],
                 option["kind"],
-                *({key: option[key]} for key in ("coloured_by", "on", "areas") if key in option),
+                *([{"coloured_by": option["coloured_by"]}] if "coloured_by" in option else ()),
             ]
             for option in choices["options"]
         },

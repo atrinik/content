@@ -39,8 +39,7 @@
       {"number": 19, "name": "teal", "colour": "#1fa79c"},
       {"number": 20, "name": "green", "colour": "#4f9f3a"}
     ]},
-    {"number": 4, "name": "hair_style", "kind": "shape", "coloured_by": 3,
-     "areas": ["hair", "streaks", "tips", "tips_of_streaks"], "values": [
+    {"number": 4, "name": "hair_style", "kind": "shape", "coloured_by": 3, "values": [
       {"number": 1, "name": "parted", "shape": "hair_parted"},
       {"number": 2, "name": "shoulder", "shape": "hair_shoulder"},
       {"number": 3, "name": "shaved", "shape": "hair_shaved"},

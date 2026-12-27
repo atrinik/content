@@ -57,14 +57,11 @@ def schema() -> dict[str, Any]:
                 "kind": text,
                 "free_colours": {"type": "boolean"},
                 "coloured_by": {"type": "integer"},
-                "on": {"type": "integer"},
-                "areas": {"type": "list", "items": {"type": "string"}},
                 "values": rows(
                     {
                         **named,
                         "colour": {"type": "string"},
                         "shape": {"type": "string"},
-                        "areas": {"type": "list", "items": {"type": "integer"}},
                     }
                 ),
             }

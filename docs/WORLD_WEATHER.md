@@ -187,9 +187,10 @@ mark.
 ## The fisherman of Brynknot
 
 Wendell Pike stands with his bucket at the small bay in the south of the town, across the
-path from Hilda's house. Whoever asks him hears what comes within the next three game hours: rain,
-snow, a storm, fog, or nothing new. The server chooses, with the step `tell_weather` of his
-[talk](WORLD_DIALOGUE.md), and he knows nothing of what a player calls. The owner chose his
+path from Hilda's house. Whoever asks him hears what weather there is, and what comes within the
+next three game hours: rain, snow, a storm, fog, nothing new, or the end of what there is. The
+server chooses, with the step `tell_weather` of his [talk](WORLD_DIALOGUE.md), and he does not
+know beforehand what a player calls. The owner chose his
 name, place and words. They are in `fisherman` of `newcomers.json`.
 
 ## Scrolls that call the weather

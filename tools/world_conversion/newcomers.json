@@ -48,7 +48,13 @@
             "rain": "Rain is on its way. It'll be here within a few hours. Good for the fish, bad for your boots.",
             "snow": "I can smell snow. It'll fall within a few hours.",
             "storm": "A storm is coming, within a few hours. Stay near a roof, and keep out of the mountains.",
-            "fog": "Fog will come up from the water within a few hours. Keep to the roads."
+            "fog": "Fog will come up from the water within a few hours. Keep to the roads.",
+            "now_rain": "It's raining, and the fish love it. My boots don't.",
+            "now_snow": "It's snowing, and the fish have gone deep.",
+            "now_storm": "That's a storm, and a bad one. Get under a roof!",
+            "now_fog": "I can't even see my own bucket in this fog.",
+            "ends": "But it'll clear up within a few hours.",
+            "stays": "It won't stop for the next few hours."
           }},
           {"answer": "How do you know?", "leads_to": "how"}
         ]},

@@ -120,8 +120,8 @@ HARMLESS = (None, "close", "hint", "say_aloud", "say_aloud_one_of", "open_trade"
 WHEN = {"reach": "10", "use_item": "1", "pick_up": "5"}
 DIRECTIONS = "north northeast east southeast south southwest west northwest".split()
 
-# What the step `tell_weather` has one text for each.
-FORECAST = "nothing rain snow storm fog".split()
+# What the step `tell_weather` has one text for each: what comes, what there is, and its end.
+FORECAST = "nothing rain snow storm fog now_rain now_snow now_storm now_fog ends stays".split()
 
 PYTHON = "waits for step 4: Python code"
 TYPED = "waits for step 4: a typed word"

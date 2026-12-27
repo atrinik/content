@@ -20,6 +20,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from tools.content_contracts.contracts import ContractError, load_json
+from tools.figure_files import read_figure
 from tools.validate_wall_kinds import load_animations
 from tools.world_conversion.source import Thing, Values, load_maps, load_prototypes
 
@@ -233,7 +234,7 @@ def validate(root: Path) -> dict[str, Any]:
     try:
         # The half size has the same pieces; tools/validate_figures.py checks that.
         bodies = {
-            path.name: Body(load_json(path / f"{path.name}.figure.json"))
+            path.name: Body(read_figure(path / f"{path.name}.figure.json")[0])
             for path in sorted(folder.glob("*"))
             if path.is_dir()
         }

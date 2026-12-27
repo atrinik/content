@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atrinik.org/schema/content/figure-bodies-v1/bodies.schema.json",
+  "title": "What a client has to know about each body besides its pictures",
+  "description": "figures/bodies.json. docs/FIGURES.md explains the fields.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "bodies"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "bodies": {
+      "description": "By the name of the folder with the pictures.",
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/body"
+      }
+    }
+  },
+  "$defs": {
+    "pose": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "body": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "head",
+        "sits"
+      ],
+      "properties": {
+        "head": {
+          "description": "How high the head is above the feet when standing, in art pixels.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "sits": {
+          "$ref": "#/$defs/sits"
+        }
+      }
+    },
+    "sits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lower",
+        "first",
+        "next",
+        "ways"
+      ],
+      "properties": {
+        "lower": {
+          "description": "How much lower the head is when sitting, in art pixels.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "first": {
+          "description": "The poses that somebody may sit down in. The order counts.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/pose"
+          }
+        },
+        "next": {
+          "description": "For each pose those that it can change to. The order counts.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "pattern": "^[1-9][0-9]*$"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/pose"
+            }
+          }
+        },
+        "ways": {
+          "description": "For each pose the pictures on the way down to it.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "pattern": "^[1-9][0-9]*$"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/stretch"
+            }
+          }
+        }
+      }
+    },
+    "stretch": {
+      "description": "An action, its first picture, and the one after the last. The first picture of an action is 0.",
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "prefixItems": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "integer",
+          "minimum": 1
+        }
+      ]
+    }
+  }
+}

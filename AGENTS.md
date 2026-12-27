@@ -79,6 +79,7 @@
   like somebody else. `figures/choices.json` says what players can choose for their look.
   Characters hold its numbers, so never change or reuse one; `tools/validate_choices.py`
   checks it, and `--add` puts new numbers into `figures/choices_kept.json`.
+  `figures/bodies.json` says how each body sits; `tools/validate_bodies.py` checks it.
 - `materials/kinds.json` says for each old wall, rock and roof picture which shape and
   material clients draw instead; `docs/WALL_KINDS.md` explains it and
   `tools/validate_wall_kinds.py`, part of the aggregate validator, checks it. A map that

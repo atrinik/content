@@ -211,8 +211,8 @@ More kinds may come. A reader skips an option of a kind that it does not know.
 - **The names are also for the screen**: `ice_blue` is "Ice blue".
 - **A hair style** replaces `hair` at the same place, and has one area, for the hair colour. The one
   for under a helmet has the name with `_low`: that is the `instead` of the style and no value.
-  `hair_parted` is what the man has worn from the start, and `hair_shoulder` what the woman has.
-  Whoever has chosen nothing still wears `hair`.
+  `hair_parted` is what the man has worn from the start, and `hair_shoulder` what the woman has,
+  only that hers lies a little better over a cloak. Whoever has chosen nothing still wears `hair`.
 - **Dwarves and thelra** have their numbers and are offered nothing until they have bodies.
 
 ### Numbers are for ever
@@ -244,7 +244,7 @@ release uses another version of tar or gzip.
 - a picture that is missing or has another size than its figure file says
 - a frame that is not inside its picture or not inside the box of the figure
 - an action without all eight directions, or with too many or too few frames
-- a piece without any picture
+- a piece that cannot be seen in one of the actions, or from one of the sides
 - a point without all eight directions, with too many or too few frames, or with other
   numbers than a place and a `front` of 0 or 1
 - `pixels` that is not 2 in the whole size and 1 in the half size

@@ -86,11 +86,13 @@ def _check_frames(figure: Mapping[str, Any]) -> Iterator[dict[str, Any]]:
 
 
 def _check_shown(figure: Mapping[str, Any]) -> Iterator[dict[str, Any]]:
-    """Check that every piece has a picture. Whoever wears one without would seem to wear nothing."""
+    """Check that every piece can be seen from every side in every action, or it would vanish there."""
 
     for art, parts in _arts(figure):
-        if not any(frame for facings in parts["frames"].values() for frames in facings for frame in frames or ()):
-            yield {"code": "nothing-to-see", "art": art}
+        for action in figure["actions"]:
+            for facing, frames in enumerate(parts["frames"].get(action, [None])):
+                if not any(frames or ()):
+                    yield {"code": "nothing-to-see", "art": art, "action": action, "facing": facing}
 
 
 def _check_points(figure: Mapping[str, Any]) -> Iterator[dict[str, Any]]:

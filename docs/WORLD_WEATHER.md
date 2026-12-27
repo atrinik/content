@@ -12,7 +12,7 @@ of this, so it is added after the comparison with Classic.
 **The weather has effects.** Deep snow makes slower, fog hides, cold wears out, and rain and
 snow change what fire and frost do. All four are on in every climate. Only the Deserted
 Island, where everybody begins, has weather that is just to look at (`is_gentle`). This
-world needs a server from v1.60.0 on: older ones know neither the step `tell_weather` nor the
+world needs a server from v1.61.0 on: older ones know neither the step `tell_weather` nor the
 scrolls that call the weather.
 
 ## Calendar

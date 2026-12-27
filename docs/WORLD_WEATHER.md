@@ -12,8 +12,8 @@ of this, so it is added after the comparison with Classic.
 **The weather has effects.** Deep snow makes slower, fog hides, cold wears out, and rain and
 snow change what fire and frost do. All four are on in every climate. Only the Deserted
 Island, where everybody begins, has weather that is just to look at (`is_gentle`). This
-world needs a server from v1.59.0 on: older ones know neither the effects nor who is at home
-in snow.
+world needs a server from v1.61.0 on: older ones know neither the step `tell_weather` nor the
+scrolls that call the weather.
 
 ## Calendar
 
@@ -67,6 +67,7 @@ Definitions of the type `climate`:
 | `fog_percent` | By season: how likely a day is to begin with fog |
 | `always` | Strengths of `rain`, `snow` or `fog` that never end |
 | `is_inside_too` | The weather is also under roofs and in caves |
+| `cannot_be_called` | No scroll changes the weather. `dry` and `clear` have it: the desert stays dry, and the evening of Everlink golden |
 | `effects` | Switches: `snow_slows`, `limits_sight`, `chills`, and `changes_harm` for rain on fire and snow on frost |
 
 | Climate | Warmer | Spells | Where |
@@ -183,6 +184,39 @@ mark.
 - `where_it_is_cold`: giants, ogres, grey bears and wolves, but only those that are placed in
   an area with one of the `climates`. The same creatures elsewhere are slowed.
 
+## The fisherman of Brynknot
+
+Wendell Pike stands with his bucket at the small bay in the south of the town, across the
+path from Hilda's house. Whoever asks him hears what weather there is, and what comes within the
+next three game hours: rain, snow, a storm, fog, nothing new, or the end of what there is. The
+server chooses, with the step `tell_weather` of his [talk](WORLD_DIALOGUE.md), and he does not
+know beforehand what a player calls. The owner chose his
+name, place and words. They are in `fisherman` of `newcomers.json`.
+
+## Scrolls that call the weather
+
+| Definition | Name | `calls_weather` |
+|---|---|---|
+| `scroll_rain` | scroll of rain | `rain` |
+| `scroll_snow` | scroll of snow | `snow` |
+| `scroll_clear_sky` | scroll of clear sky | `clear` |
+
+They work outside of towns under the open sky, once an hour for each area and each character.
+They do nothing where the climate has `cannot_be_called` or `is_inside_too`, nor on the
+Deserted Island. Whoever tries keeps the scroll.
+What is called comes within two minutes and stays for ten. Everybody can read them, and knows
+them at once. Each is worth 200, so a trader who buys magic gives 40.
+
+| Where | How often |
+|---|---|
+| What creatures from level 12 on leave | 1 in 1000 has a scroll |
+| The five [chests with special dyes](WORLD_DYES.md#where-special-pots-are) | 1 in 40, each time one is filled anew |
+| Albar's thanks in Morliana for the wood of his telescope | Always, a scroll of clear sky. It is gone if it is dropped |
+
+The owner chose names, words, worth and how rare they are. All of it is in `weather_scrolls` of
+`newcomers.json`, and hidden like special dyes: in a list of its own, `weather_scrolls`, which
+only creatures and those chests lead to.
+
 ## Checks
 
 The conversion stops
@@ -197,6 +231,7 @@ The conversion stops
 - when a room that is named by hand is outside of its map, is not closed in, or has no weather
   anyway;
 - when a creature of `where_it_is_cold` is placed nowhere in the cold;
+- when a trader has a scroll that calls the weather, or anything but the places above names one;
 - when a list names something that nothing has.
 
 `weather` in the report has all areas with their maps, the climates, rooms, grounds, clothes,

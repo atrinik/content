@@ -7,7 +7,7 @@ from unittest import mock
 
 from tools.tests.test_world_conversion import thing
 from tools.tests.test_world_dialogue import SmallWorld
-from tools.world_conversion import ConversionError, dye_world, dyes, newcomers, trade
+from tools.world_conversion import ConversionError, dialogue, dye_world, dyes, newcomers, trade
 from tools.world_conversion.dyes import DYE, METAL, Dyes, numbers, pot_of
 
 
@@ -305,6 +305,13 @@ class NewcomersTests(unittest.TestCase):
                 ]},
             ]}},
         }
+        albar = self.known["weather_scrolls"]["quest"]
+        self.documents[f"defs/dialogue/{albar['dialogue']}.jsonc"] = {"fields": {"topics": [
+            {"id": "herego", "steps": [
+                {"do": "give", "item": "silvercoin", "count": 70},
+                {"do": "complete_part", "quest": albar["quest"], "part": albar["part"]},
+            ]},
+        ]}}
         self.chests = {}
         for plane, layer, x, y, _ in hidden["chests"]["at"]:
             path = f"planes/{plane}/layers/{layer}/{x // 32}_{y // 32}.jsonc"
@@ -333,7 +340,7 @@ class NewcomersTests(unittest.TestCase):
         documents = self.add().documents
         offers = documents["defs/trade/tamsin_reed.jsonc"]["fields"]["offers"]
         self.assertEqual(len(offers), 2 * len(self.dyes.ordinary) + 1)
-        person, _ = (thing for thing in self.known["things"] if "inventory" in thing)
+        person, *_ = (thing for thing in self.known["things"] if "inventory" in thing)
         event = person["inventory"][0]["inventory"][0]["fields"]["event"]
         self.assertIn(f"defs/trade/{event['trade']}.jsonc", documents)
         topics = documents[f"defs/dialogue/{event['dialogue']}.jsonc"]["fields"]["topics"]
@@ -350,7 +357,7 @@ class NewcomersTests(unittest.TestCase):
         self.assertEqual(sum(offer["price"] for offer in offers), 150)  # As the owner chose.
         for name, item in clothes.items():
             self.assertEqual(documents[f"defs/proto/{name}.jsonc"]["fields"], item)
-        _, person = (thing for thing in self.known["things"] if "inventory" in thing)
+        _, person, _ = (thing for thing in self.known["things"] if "inventory" in thing)
         event = person["inventory"][0]["inventory"][0]["fields"]["event"]
         self.assertIn(f"defs/trade/{event['trade']}.jsonc", documents)
         self.assertIn(f"defs/dialogue/{event['dialogue']}.jsonc", documents)
@@ -440,7 +447,11 @@ class NewcomersTests(unittest.TestCase):
         documents = self.add().documents
         self.assertEqual(
             documents["defs/treasure_list/mob_rat.jsonc"]["fields"]["entries"],
-            [{"item": "tail"}, {"list": "special_dyes", "chance_one_in": 500}],
+            [
+                {"item": "tail"},
+                {"list": "special_dyes", "chance_one_in": 500},
+                {"list": "weather_scrolls", "chance_one_in": 1000},
+            ],
         )
         self.assertNotIn("defs/treasure_list/random_food.jsonc", documents)
         fields = documents["defs/treasure_list/special_dyes.jsonc"]["fields"]
@@ -457,7 +468,7 @@ class NewcomersTests(unittest.TestCase):
             "defs/treasure_list/mob_guard_common.jsonc": {"fields": {"entries": [{"item": "coin"}]}},
         }
         documents = self.add().documents
-        self.assertEqual(len(documents["defs/treasure_list/mob_guard.jsonc"]["fields"]["entries"]), 2)
+        self.assertEqual(len(documents["defs/treasure_list/mob_guard.jsonc"]["fields"]["entries"]), 3)
         self.assertNotIn("defs/treasure_list/mob_guard_common.jsonc", documents)
 
     def test_a_few_chests_have_special_pots(self):
@@ -477,6 +488,7 @@ class NewcomersTests(unittest.TestCase):
                 {"item": "coppercoin", "count_up_to": 10, "chance_percent": 100},
                 {"list": "chest_items", "chance_percent": 100},
                 {"list": "special_dyes", "chance_one_in": 20},
+                {"list": "weather_scrolls", "chance_one_in": 40},
             ],
         )
 
@@ -558,6 +570,67 @@ class NewcomersTests(unittest.TestCase):
         self.documents["defs/trade/tom.jsonc"] = {"id": "tom", "fields": {"random_offers": [{"list": "mob_rat"}]}}
         with self.assertRaisesRegex(ConversionError, "tom, mob_rat, special_dyes, dye_crimson"):
             self.add()
+
+    def test_scrolls_that_call_the_weather(self):
+        known = self.known["weather_scrolls"]
+        documents = self.add().documents
+        calls = {name: documents[f"defs/proto/{name}.jsonc"]["fields"]["calls_weather"] for name in known["scrolls"]}
+        self.assertEqual(calls, {"scroll_rain": "rain", "scroll_snow": "snow", "scroll_clear_sky": "clear"})
+        fields = documents["defs/treasure_list/weather_scrolls.jsonc"]["fields"]
+        self.assertTrue(fields["picks_one"])
+        self.assertEqual([entry["item"] for entry in fields["entries"]], list(known["scrolls"]))
+        self.assertEqual({(entry["minimum_level"], entry["artifact_chance_percent"], entry["weight"]) for entry in fields["entries"]}, {(12, 0, 1)})
+        steps = documents[f"defs/dialogue/{known['quest']['dialogue']}.jsonc"]["fields"]["topics"][0]["steps"]
+        self.assertEqual([step.get("do", "say") for step in steps], ["give", "say", "give", "complete_part"])
+        self.assertEqual((steps[2]["item"], steps[2]["count"], steps[2]["fields"]["vanishes_when_dropped"]), ("scroll_clear_sky", 1, True))
+        self.assertTrue(steps[2]["fields"]["text"].endswith("about ten. This scroll is gone if you drop it."))
+
+    def test_there_is_no_other_way_to_a_scroll_that_calls_the_weather(self):
+        what = "leads to a scroll that calls the weather"
+        for name, fields, problem in (
+            ("dialogue/tom", {"topics": [{"steps": [{"do": "give", "item": "scroll_rain"}]}]}, what),
+            ("proto/egg", {"becomes": "scroll_snow"}, what),
+            ("treasure_list/random_food", {"entries": [{"list": "weather_scrolls"}]}, what),
+            ("treasure_list/mob_rat", {"entries": [{"item": "scroll_clear_sky"}]}, what),
+            ("trade/tom", {"random_offers": [{"list": "weather_scrolls"}]}, "nobody may sell a scroll that calls the weather"),
+        ):
+            changed = {**self.documents, f"defs/{name}.jsonc": {"id": "tom", "fields": fields}}
+            with self.subTest(name), self.assertRaisesRegex(ConversionError, problem):
+                newcomers.add(changed, self.dyes, self.maps)
+        *_, thing = self.known["things"]
+        table = {**thing, "fields": {"loot": "weather_scrolls"}}
+        with mock.patch.dict(self.known, things=[*self.known["things"][:-1], table]), self.assertRaisesRegex(ConversionError, what):
+            self.add()
+
+    def test_mistakes_in_the_table_of_scrolls(self):
+        known = self.known["weather_scrolls"]
+        for quest, problem in (
+            ({"scroll": "scroll_fog"}, "scroll_fog does not call the weather"),
+            ({"part": "get_shard"}, "does not end in one place"),
+            ({"dialogue": "nobody"}, "nobody has the talk nobody"),
+        ):
+            changed = {**known, "quest": {**known["quest"], **quest}}
+            with self.subTest(problem), mock.patch.dict(self.known, weather_scrolls=changed):
+                with self.assertRaisesRegex(ConversionError, problem):
+                    self.add()
+        with mock.patch.dict(self.known, weather_scrolls={**known, "least_level": 22}):
+            with self.assertRaisesRegex(ConversionError, "a chest would never have a scroll"):
+                self.add()
+        self.documents["defs/proto/scroll_rain.jsonc"] = {"fields": {}}
+        with self.assertRaisesRegex(ConversionError, "Classic has defs/proto/scroll_rain.jsonc as well"):
+            self.add()
+
+    def test_the_fisherman_has_a_text_for_all_weather(self):
+        *_, person = (thing for thing in self.known["things"] if "inventory" in thing)
+        event = person["inventory"][0]["inventory"][0]["fields"]["event"]
+        talk = self.add().documents[f"defs/dialogue/{event['dialogue']}.jsonc"]["fields"]
+        self.assertEqual(talk, self.known["fisherman"]["talk"])
+        topics = {topic["id"] for topic in talk["topics"]}
+        steps = [step for topic in talk["topics"] for step in topic["steps"]]
+        self.assertEqual({step["leads_to"] for step in steps if "answer" in step} | {"hello"}, topics)
+        (step,) = (step for step in steps if step.get("do") == "tell_weather")
+        self.assertEqual(list(step["forecast"]), dialogue.FORECAST)
+        self.assertTrue(all(step["forecast"].values()))
 
 
 if __name__ == "__main__":

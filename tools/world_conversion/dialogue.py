@@ -108,6 +108,8 @@ EFFECTS = {
     "hint": ("text", "help", "seconds"),
     "close": (),
     "open_trade": (),
+    # Only what `newcomers.json` adds.
+    "tell_weather": ("forecast",),
     # Only in triggers.
     "change_item": ("fields",),
 }
@@ -117,6 +119,9 @@ HARMLESS = (None, "close", "hint", "say_aloud", "say_aloud_one_of", "open_trade"
 # What starts a trigger, with the kind of event that Classic has for it.
 WHEN = {"reach": "10", "use_item": "1", "pick_up": "5"}
 DIRECTIONS = "north northeast east southeast south southwest west northwest".split()
+
+# What the step `tell_weather` has one text for each: what comes, what there is, and its end.
+FORECAST = "nothing rain snow storm fog now_rain now_snow now_storm now_fog ends stays".split()
 
 PYTHON = "waits for step 4: Python code"
 TYPED = "waits for step 4: a typed word"
@@ -1537,6 +1542,7 @@ def schemas() -> dict[str, dict[str, Any]]:
                         **step,
                         "say_one_of": several(text),
                         "texts": several(text),
+                        "forecast": record({name: needed(text) for name in FORECAST}),
                         "choose": several(record(case)),
                     }
                 )

@@ -31,6 +31,59 @@
       ]
     }
   },
+  "fisherman": {
+    "why": "The weather is new, so nobody in Classic foretells it. The owner chose name, place and words",
+    "dialogue": "strakewood_island.brynknot.wendell_pike",
+    "talk": {
+      "openings": [{"talk": "usual"}],
+      "topics": [
+        {"talk": "usual", "id": "hello", "steps": [
+          {"say": "Mind the wet stones. I'm {speaker}. The fish and I both keep an eye on the sky."},
+          {"answer": "What will the weather be?", "leads_to": "weather"},
+          {"answer": "How do you know?", "leads_to": "how"}
+        ]},
+        {"talk": "usual", "id": "weather", "steps": [
+          {"do": "tell_weather", "forecast": {
+            "nothing": "I see nothing new on its way, not for the next few hours.",
+            "rain": "Rain is on its way. It'll be here within a few hours. Good for the fish, bad for your boots.",
+            "snow": "I can smell snow. It'll fall within a few hours.",
+            "storm": "A storm is coming, within a few hours. Stay near a roof, and keep out of the mountains.",
+            "fog": "Fog will come up from the water within a few hours. Keep to the roads.",
+            "now_rain": "It's raining, and the fish love it. My boots don't.",
+            "now_snow": "It's snowing, and the fish have gone deep.",
+            "now_storm": "That's a storm, and a bad one. Get under a roof!",
+            "now_fog": "I can't even see my own bucket in this fog.",
+            "ends": "But it'll clear up within a few hours.",
+            "stays": "It won't stop for the next few hours."
+          }},
+          {"answer": "How do you know?", "leads_to": "how"}
+        ]},
+        {"talk": "usual", "id": "how", "steps": [
+          {"say": "Forty years by the water. The gulls fly low, my knee aches, and the fish stop biting. I'm wrong only when somebody meddles with the sky."},
+          {"answer": "What will the weather be?", "leads_to": "weather"}
+        ]}
+      ]
+    }
+  },
+  "weather_scrolls": {
+    "why": "The owner chose names, words, worth, how rare they are, and which quest gives the first one. The chests are those of the special dyes",
+    "scrolls": {
+      "scroll_rain": {"layer": "item", "base": "scroll_generic", "is_identified": true, "name": "scroll of rain", "plural_name": "scrolls of rain", "text": "Read it under the open sky, outside of towns. Rain comes within two minutes and stays for about ten.", "price": 200, "is_magical": true, "calls_weather": "rain"},
+      "scroll_snow": {"layer": "item", "base": "scroll_generic", "is_identified": true, "name": "scroll of snow", "plural_name": "scrolls of snow", "text": "Read it under the open sky, outside of towns. Snow comes within two minutes and stays for about ten, even in summer.", "inventory_picture": "scroll_ice.101", "price": 200, "is_magical": true, "calls_weather": "snow"},
+      "scroll_clear_sky": {"layer": "item", "base": "scroll_generic", "is_identified": true, "name": "scroll of clear sky", "plural_name": "scrolls of clear sky", "text": "Read it under the open sky, outside of towns. Rain, snow and fog go within two minutes and stay away for about ten.", "inventory_picture": "scroll_fire.101", "price": 200, "is_magical": true, "calls_weather": "clear"}
+    },
+    "least_level": 12,
+    "creatures": {"chance_one_in": 1000},
+    "chests": {"chance_one_in": 40},
+    "quest": {
+      "dialogue": "quests.construction_of_telescope.albar",
+      "quest": "construction_of_telescope",
+      "part": "get_wood",
+      "say": "And take this scroll of clear sky. I wrote it for cloudy nights, but one is enough for me.",
+      "scroll": "scroll_clear_sky",
+      "text": "This scroll is gone if you drop it."
+    }
+  },
   "things": [
     {"at": [45, 1656], "proto": "spawn_point", "inventory": [{"proto": "female2", "fields": {"kind": "spawned_monster", "name": "Tamsin Reed", "level": 10, "faction": {"name": "brynknot_citizens"}}, "inventory": [{"proto": "event_obj", "fields": {"event": {"trigger": "say", "dialogue": "strakewood_island.brynknot.tamsin_reed", "trade": "tamsin_reed"}}}]}]},
     {"at": [44, 1657], "proto": "dye_kettle"},
@@ -39,7 +92,13 @@
       {"proto": "woman_old", "fields": {"kind": "spawned_monster", "name": "Hilda Woolcott", "level": 10, "faction": {"name": "brynknot_citizens"}}, "inventory": [
         {"proto": "event_obj", "fields": {"event": {"trigger": "say", "dialogue": "strakewood_island.brynknot.hilda_woolcott", "trade": "hilda_woolcott"}}}
       ]}
-    ]}
+    ]},
+    {"at": [5, 1681], "proto": "spawn_point", "inventory": [
+      {"proto": "peasant", "fields": {"kind": "spawned_monster", "name": "Wendell Pike", "direction": "west", "level": 10, "faction": {"name": "brynknot_citizens"}}, "inventory": [
+        {"proto": "event_obj", "fields": {"event": {"trigger": "say", "dialogue": "strakewood_island.brynknot.wendell_pike"}}}
+      ]}
+    ]},
+    {"at": [5, 1682], "proto": "metal_bucket.101"}
   ],
   "talk": {
     "openings": [

@@ -1,5 +1,5 @@
-"""Add what this world has and Classic does not: the dyer and the tailor of Brynknot, plants
-to pick, and pots of special dyes.
+"""Add what this world has and Classic does not: the dyer, the tailor and the fisherman of
+Brynknot, plants to pick, pots of special dyes, and scrolls that call the weather.
 
 All of it is in `newcomers.json`, which is kept by hand, in the form of the world itself.
 It comes after the comparison with Classic, which therefore stays as strict as it was.
@@ -15,7 +15,7 @@ import json
 from pathlib import Path
 from typing import Any, Collection, Mapping, NamedTuple
 
-from . import ConversionError, special_dyes
+from . import ConversionError, special_dyes, weather_scrolls
 from .dyes import Dyes, refuse_special_pots
 from .trade import refuse_profit, table
 from .world import CHUNK
@@ -68,7 +68,7 @@ def add(documents: Documents, dyes: Dyes, maps: Collection[str]) -> Added:
         return Added({}, {})  # A small world of the tests.
     if known["plants"].keys() != dyes.table["ingredients"].keys():
         raise ConversionError(f"{TABLE.name}: other plants than in dyes.json")
-    dyer, tailor = known["dyer"], known["tailor"]
+    dyer, tailor, fisherman = known["dyer"], known["tailor"], known["fisherman"]
     found = {
         f"defs/{kind}/{name}.jsonc": {
             "format": "tilewright.def/1", "type": kind, "id": name, "fields": fields
@@ -80,6 +80,7 @@ def add(documents: Documents, dyes: Dyes, maps: Collection[str]) -> Added:
             *(("proto", name, fields) for name, fields in tailor["clothes"].items()),
             ("dialogue", tailor["dialogue"], tailor["talk"]),
             ("trade", tailor["trade"], {"offers": tailor_offers()}),
+            ("dialogue", fisherman["dialogue"], fisherman["talk"]),
         )
     }
     for path in found:
@@ -113,10 +114,14 @@ def add(documents: Documents, dyes: Dyes, maps: Collection[str]) -> Added:
         own = {key: value for key, value in thing.items() if key != "is_inside"}
         chunk["objects"].append({**own, "at": tile})
     _refuse_profit(documents, tailor["clothes"])
-    hidden = known["special_dyes"]
+    hidden, scrolls = known["special_dyes"], known["weather_scrolls"]
     found.update(special_dyes.add({**documents, **found}, dyes, hidden))
-    refuse_special_pots({**documents, **found}, dyes.special)
-    special_dyes.refuse_other_ways({**documents, **found}, found, dyes, hidden)
+    levels = [chest[-1] for chest in hidden["chests"]["at"]]
+    found.update(weather_scrolls.add({**documents, **found}, scrolls, levels))
+    everything = {**documents, **found}
+    refuse_special_pots(everything, dyes.special)
+    special_dyes.refuse_other_ways(everything, found, dyes, hidden)
+    weather_scrolls.refuse_other_ways(everything, found, scrolls)
     return Added(
         found,
         {
@@ -125,6 +130,11 @@ def add(documents: Documents, dyes: Dyes, maps: Collection[str]) -> Added:
             "tailor": tailor["trade"],
             "plants": {name: len(places) for name, places in known["plants"].items()},
             "special_dyes": {name: value for name, value in hidden.items() if name != "why"},
+            "fisherman": fisherman["dialogue"],
+            "weather_scrolls": {
+                **{name: scrolls[name] for name in ("least_level", "creatures", "chests", "quest")},
+                "scrolls": list(scrolls["scrolls"]),
+            },
         },
     )
 

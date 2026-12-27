@@ -135,6 +135,8 @@ pot within the first hour, and up to one in twelve takes more than 30.
 - **Nobody can make money by it.** What an offer comes to is compared with what the best buyer
   pays, over as many steps as making it takes. See [Prices](WORLD_TRADE.md#prices). The offers
   of a dyer count, too.
+- **Scrolls that call the weather** are hidden in the same creatures and chests, with the same
+  checks. See [their page](WORLD_WEATHER.md#scrolls-that-call-the-weather).
 - **No trader has a special pot**, neither as an offer nor through a treasure list, one inside
   another, or something in a bag. Special pots belong in lists of their own.
 - **Nothing else names a special pot or one of these lists.** So no other talk hands one over,

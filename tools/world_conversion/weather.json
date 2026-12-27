@@ -32,9 +32,9 @@
     "warm": {"warmer": 8, "spell_percent": {"winter": 50, "spring": 50, "summer": 50, "autumn": 50}, "fog_percent": {"winter": 12, "spring": 12, "summer": 12, "autumn": 40}},
     "foothills": {"warmer": -10, "spell_percent": {"winter": 50, "spring": 50, "summer": 50, "autumn": 50}, "fog_percent": {"winter": 12, "spring": 12, "summer": 12, "autumn": 40}},
     "cold": {"warmer": -22, "spell_percent": {"winter": 83, "spring": 83, "summer": 83, "autumn": 83}, "fog_percent": {"winter": 12, "spring": 12, "summer": 12, "autumn": 40}},
-    "dry": {"warmer": 12, "spell_percent": {"winter": 4, "spring": 4, "summer": 4, "autumn": 4}, "fog_percent": {"winter": 0, "spring": 0, "summer": 0, "autumn": 0}},
+    "dry": {"warmer": 12, "spell_percent": {"winter": 4, "spring": 4, "summer": 4, "autumn": 4}, "fog_percent": {"winter": 0, "spring": 0, "summer": 0, "autumn": 0}, "cannot_be_called": true},
     "always_fog": {"warmer": 0, "spell_percent": {"winter": 0, "spring": 0, "summer": 0, "autumn": 0}, "fog_percent": {"winter": 0, "spring": 0, "summer": 0, "autumn": 0}, "always": {"fog": 40}, "is_inside_too": true},
-    "clear": {"warmer": 0, "spell_percent": {"winter": 0, "spring": 0, "summer": 0, "autumn": 0}, "fog_percent": {"winter": 0, "spring": 0, "summer": 0, "autumn": 0}}
+    "clear": {"warmer": 0, "spell_percent": {"winter": 0, "spring": 0, "summer": 0, "autumn": 0}, "fog_percent": {"winter": 0, "spring": 0, "summer": 0, "autumn": 0}, "cannot_be_called": true}
   },
   "areas": {
     "strakewood": {"name": "Strakewood Island", "climate": "mild"},

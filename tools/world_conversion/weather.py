@@ -83,6 +83,7 @@ def schemas() -> dict[str, dict[str, Any]]:
             "fog_percent": every(group(every(integer), seasons)),
             "always": group(integer, KINDS),
             "is_inside_too": flag,
+            "cannot_be_called": flag,
             "effects": group(flag, EFFECTS),
         },
         AREA: {
@@ -101,6 +102,7 @@ def proto_schema() -> dict[str, Any]:
     return {
         GROUND: {"type": "string", "values": list(GROUNDS)},
         "warmth": {"type": "integer"},
+        "calls_weather": {"type": "string", "values": ["rain", "snow", "clear"]},
         "is_fire": {"type": "boolean"},
         "is_open_flame": {"type": "boolean"},
         AT_HOME: {"type": "boolean"},

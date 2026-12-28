@@ -91,6 +91,8 @@
   `materials/ground/`; a floor that is not in it keeps its old picture.
   `docs/GROUND_MATERIALS.md` explains both. `materials/thing-kinds.json` says which plants,
   leaves and stones from `materials/things/` a floor gets; `docs/GROUND_THINGS.md` explains it.
+  `materials/object-kinds.json` says which picture from `materials/objects/` stands for an old one
+  of furniture, a door, a plant, a tree or a rock (`docs/OBJECT_PICTURES.md`).
   `materials/items/` has the pictures of items that Classic does not have
   (`docs/ITEM_PICTURES.md`); never put those into `arch/`.
 - `models3d/` has 3D models of things and `models3d/models.tsv`, which says which pictures

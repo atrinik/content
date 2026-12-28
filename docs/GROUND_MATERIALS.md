@@ -1,6 +1,6 @@
 # Pictures of ground
 
-`materials/ground/` has 20 kinds of ground, such as grass, sand and paving, as finished
+`materials/ground/` has 53 kinds of ground, such as grass, sand and coloured floors, as finished
 pictures, and `materials/ground-kinds.json` says which old floor gets which. No client
 draws them yet. [`WALL_KINDS.md`](WALL_KINDS.md) explains the materials of walls, rocks and
 roofs. `marble`, `planks` and `slate` are names in both folders, for different pictures.
@@ -18,7 +18,7 @@ as `floor_grit1.101`. Each says
   `y` from north to south; see [below](#files). Without it, use the picture as it is.
 
 Draw the old picture for every floor that is not in the table. That is on purpose for
-water, lava, and most patterned and coloured floors. Fields and the grass with tall blades,
+water, lava, burning floors and a few floors that lie on no map. Fields and the grass with tall blades,
 flowers, leaves or stones are in `materials/thing-kinds.json` instead, together with what
 grows there; see [`GROUND_THINGS.md`](GROUND_THINGS.md). Only that table uses `field`. `mud`
 is not used yet.
@@ -29,6 +29,18 @@ some of them moved sideways (`align`); draw those as before. A client ignores fi
 that it does not know. A change of what a field means raises `version`.
 
 The form of the table is `schemas/ground-kinds-v1/ground-kinds.schema.json`.
+
+## Coloured and patterned floors
+
+Most of them have a kind of their own for one old picture, such as `ostone1`, `blue1` and `fur2`. Two
+groups belong together:
+
+- **Triangles:** `triangles-b` is `triangles` with light and dark changed over. The maps lay both, one
+  beside the other.
+- **White marble:** `white3a` to `white3d` are a corner that points up, two straight pieces and a corner that
+  points down. On the maps they are the steps round a small pool, so never put one for another.
+
+All of these floors end hard and straight along the tile. They need no soft edge to other ground.
 
 ## Files
 

@@ -220,6 +220,7 @@ class ValidateFiguresTest(unittest.TestCase):
         self.assertEqual(validate(self.root)["scan"], {"bodies": 1, "pictures": 8})
         self.assertEqual(self.sit(places=[{"name": "head", "lift": 2}]), ["other-pieces"])
         self.assertEqual(self.sit(shapes={}), ["other-pieces"])
+        self.assertEqual(self.sit(shapes={"hat": {**self.whole["shapes"]["hat"], "art": {}}}), ["other-pieces"])
         self.sit()
         (self.folder / "man.sit.half.figure.json").unlink()
         self.assertEqual(self.codes(), ["bad-figure-file"])
@@ -245,20 +246,25 @@ class ValidateFiguresTest(unittest.TestCase):
         self.assertEqual(self.codes(), [])
         self.assertEqual(self.sit(".seat"), [])
         self.assertEqual(self.sit(".seat", shapes={}), [])
+        self.assertEqual(
+            self.sit(".seat", shapes={"hat": {**self.whole["shapes"]["hat"], "art": {}}}), ["other-pieces"]
+        )
         self.assertEqual(self.sit(".seat", shapes={}, places=[]), ["other-pieces"])
-        bodies = copy.deepcopy(self.whole["bodies"])
-        for figure in (self.whole, self.half):
-            figure["bodies"]["man"]["wears"] = ["hat"]
-        self.assertIn("names-a-missing-piece", self.sit(".seat", shapes={}))
-        for figure in (self.whole, self.half):
-            figure["bodies"] = copy.deepcopy(bodies)
-            figure["shapes"]["hat"]["instead"] = "cap"
-        self.assertIn("names-a-missing-piece", self.sit(".seat"))
-        for figure in (self.whole, self.half):
-            del figure["shapes"]["hat"]["instead"]
         self.assertEqual(self.sit(".seat", places=[{"name": "head", "lift": 2}]), ["other-pieces"])
         self.sit(".seat")
         self.assertEqual(self.sit(".kneel"), ["bodies-with-other-sets-of-actions"])
+
+    def test_a_smaller_set_names_only_pieces_that_it_has(self):
+        body = copy.deepcopy(self.whole["bodies"]["man"])
+        for figure in (self.whole, self.half):
+            figure["bodies"]["man"]["wears"] = ["hat"]
+        self.assertEqual(self.sit(".seat"), [])
+        self.assertIn("names-a-missing-piece", self.sit(".seat", shapes={}))
+        self.assertEqual(self.sit(".seat", shapes={}, bodies={"man": {**body, "wears": []}}), [])
+        self.assertEqual(self.sit(".seat", bodies={"man": {**body, "wears": []}}), ["other-pieces"])
+        for figure in (self.whole, self.half):
+            figure["shapes"]["hat"]["instead"] = "cap"
+        self.assertEqual(self.sit(".seat"), ["names-a-missing-piece"])
 
     def with_bow(self, **changes) -> list[str]:
         """Add a set with a bow, which has no hat."""
@@ -285,7 +291,7 @@ class ValidateFiguresTest(unittest.TestCase):
             (lambda bow: bow["shapes"]["bow"].update(areas=["metal"]), ["half-size-differs", "other-pieces"]),
             (lambda bow: bow["shapes"].update(cap=bow["shapes"]["bow"]), ["half-size-differs", "other-pieces"]),
             (lambda bow: bow["shapes"].pop("bow"), ["half-size-differs", "no-bow"]),
-            (lambda bow: bow["shapes"]["bow"].update(art={}), ["half-size-differs", "no-bow"]),
+            (lambda bow: bow["shapes"]["bow"].update(art={}), ["half-size-differs", "no-bow", "other-pieces"]),
             (lambda bow: bow["bodies"]["man"].update(playable=False), ["bow-of-the-young", "half-size-differs", "other-pieces"]),
             (lambda bow: bow["actions"].pop("lower"), None),
         ):

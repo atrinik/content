@@ -11,7 +11,7 @@ each body sits.
 
 Each body of a person has a folder with four figure files: `<body>.figure.json` and
 `<body>.half.figure.json`, and the same two for [sitting](#sitting) with `.sit` after the name
-of the body. A figure file says how the pieces go together: the actions and
+of the body. Some have [smaller sets](#smaller-sets) too. A figure file says how the pieces go together: the actions and
 their timing, where each piece is worn, which parts of it can be dyed, and where each
 frame lies in the pictures. Its form is `tilewright.figure/1`, which the renderer
 describes in its own `docs/FIGURES.md`.
@@ -86,18 +86,34 @@ list in the figure file.
 
 ## Smaller sets
 
-Two more sets of actions can stand beside those for standing and [sitting](#sitting). Nobody has them yet.
+Two more sets of actions stand beside those for standing and [sitting](#sitting), as files of their own:
+`<body>.shoot.figure.json`, `<body>.seat.figure.json` and the same with `.half`.
 
-| End of the name | What it shows | Actions |
+| Set | What it shows | Who has it |
 | --- | --- | --- |
-| `.shoot` | somebody with a bow ready. Never a child or teen | `idle`, `walk`, `draw`, `shoot`, `lower` |
-| `.seat` | somebody on a chair or bench | those that the file names |
+| `.shoot` | somebody with a bow ready. Never a child or teen | man, woman |
+| `.seat` | somebody on a chair or bench | man, woman, child, teen |
+
+| Action | What it shows |
+| --- | --- |
+| `idle`, `walk` of `.shoot` | the bow ready, the arrow on the string. The legs of `walk` move as in the figure file for standing |
+| `draw` | the bow comes up and is drawn, once. The last picture stays |
+| `shoot` | the arrow leaves, once, and `idle` follows. It can start without `draw` |
+| `lower` | from the drawn bow back to `idle` without a shot, once |
+| `seat_1` | upright, the hands on the thighs |
+| `seat_2` | leaning back a little, the hands in the lap. Only man and woman |
+
+For running, striking, casting, being hurt and falling, take the figure file for standing, with the bow too. A
+seat is 0.50 m high, and the foot point of the person lies on that of the chair. Which chairs somebody can
+sit on is written nowhere yet.
 
 - **They may lack pieces.** `shapes` and `parts` of the figure file name all that it has. If somebody wears one
   thing that is not there, take the whole person from the figure file for standing, and never mix the two.
   With a bow, the weapon and the shield don't count: the bow takes the place of the one and hides the other.
-- **What they have is the same** as in the figure file for standing: areas for dyes and rules. All places are
-  there, even those that no piece of the set uses. Only `plain` is missing where the set lacks that piece.
+  `.shoot` lacks only the other weapons, the shields and the pickaxe, and `.seat` lacks nothing.
+- **What they have is the same** as in the figure file for standing: areas for dyes and rules, but not `points`. All places are
+  there, even those that no piece of the set uses. Only `plain` is missing where the set lacks that piece, and
+  `wears` of a body names only pieces that the set has.
 - **The box and `feet` are their own,** since a drawn bow is wide.
 - **The arrow flies off** at the point `arrow` of `bow`, in the first picture of `shoot`. In the other
   pictures of `shoot` the point is `null`, and the other actions don't have it.
@@ -180,7 +196,8 @@ name of the folder. So a new body needs no change of the client. Its form is
 ## Points of weapons
 
 Eleven weapons say where they are held and where they end, for effects such as a burning blade:
-`points` in their art has `grip` and `tip` for every action, facing and frame. The renderer gives
+`points` in their art has `grip` and `tip` for every action, facing and frame. Only on a seat (`.seat`) they
+have none yet, so show no such effect there. The renderer gives
 them as `weapon.grip` and `weapon.tip`, and those of the bow as `bow.grip` and `bow.tip`, because
 the bow has a place of its own.
 

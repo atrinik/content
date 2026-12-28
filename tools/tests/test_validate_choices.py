@@ -48,7 +48,7 @@ class ValidateChoicesTest(unittest.TestCase):
     def without_layers(self) -> None:
         self.option(HAIR_STYLE).pop("layers")
         self.choices["options"] = [one for one in self.choices["options"] if one["number"] not in LAYERS]
-        for people in (self.human, self.half_elf):
+        for people in (self.human, self.half_elf, self.thelra):
             people["offers"] = [row for row in people["offers"] if row["option"] not in LAYERS]
 
     def codes(self) -> set[str]:
@@ -68,10 +68,19 @@ class ValidateChoicesTest(unittest.TestCase):
             {animation: body["figure"] for animation, body in bodies.items()},
             {
                 "human_male": "man", "half_elf_male": "man", "human_female": "woman", "half_elf_female": "woman",
+                "thelra_male": "thelra_man", "thelra_female": "thelra_woman",
             },
         )
-        for body in bodies.values():
-            self.assertEqual(body["own"], [{"option": HAIR_STYLE, "shape": "hair"}])
+        own = {body["figure"]: {row["option"]: row["shape"] for row in body["own"]} for body in bodies.values()}
+        self.assertEqual(
+            own,
+            {
+                "man": {HAIR_STYLE: "hair"},
+                "woman": {HAIR_STYLE: "hair"},
+                "thelra_man": {HAIR_STYLE: "hair_parted", EARS: "ears_upright_l"},
+                "thelra_woman": {HAIR_STYLE: "hair_shoulder", EARS: "ears_upright_l"},
+            },
+        )
         self.assertEqual(
             {row["option"]: row["shape"] for row in self.dwarf["bodies"][0]["own"]},
             {HAIR_STYLE: "hair_parted", BEARD: "beard_long", EARS: "ears_round_l"},
@@ -146,7 +155,6 @@ class ValidateChoicesTest(unittest.TestCase):
         # Nobody is offered a colour for fur without ears that have some.
         self.choices = copy.deepcopy(self.real)
         self.thelra = self.choices["peoples"][3]
-        self.offer_the_thelra_everything()
         self.thelra["offers"] = [row for row in self.thelra["offers"] if row["option"] == BODY]
         for row in self.thelra["bodies"]:
             row["own"] = [{"option": EARS, "shape": "ears_broad_l"}]
@@ -161,29 +169,21 @@ class ValidateChoicesTest(unittest.TestCase):
         self.figures["dwarf_man"]["ears_round_m"]["areas"].append({})
         self.assertEqual(self.codes(), {"number-of-areas"})
 
-    def offer_the_thelra_everything(self) -> None:
-        """Do what comes with the release that shows them."""
-
-        self.thelra["bodies"] = [
-            {"body": body, "figure": f"thelra_{name}", "own": [
-                {"option": HAIR_STYLE, "shape": hair}, {"option": EARS, "shape": "ears_upright_l"},
-            ]}
-            for body, name, hair in ((1, "man", "hair_parted"), (2, "woman", "hair_shoulder"))
-        ]
-        self.thelra["animations"] = [{"animation": "thelra_male", "body": 1}, {"animation": "thelra_female", "body": 2}]
-        self.thelra["offers"] = copy.deepcopy(self.human["offers"])
-        for number, values in (
-            (SKIN, [*range(1, 19)]), (HAIR_STYLE, [*range(1, 12), 0]), (EARS, [8, 7, 6, 5]),
-            (HORNS, [*range(5)]), (HORN_COLOUR, [*range(1, 5)]), (TAIL, [0, 1]),
-            (TAIL_COLOUR, [*range(29)]), (TAIL_TIP, [12, *range(1, 12), *range(13, 29)]),
-        ):
-            self.offer(self.thelra, number, values)
-
-    def test_the_thelra_are_not_shown_yet(self):
-        self.assertEqual([self.thelra[key] for key in ("bodies", "animations", "offers")], [[], [], []])
-        self.offer_the_thelra_everything()
-        self.assertEqual(self.codes(), set())
-        self.assertEqual(not_offered(self.choices, self.figures), [])
+    def test_only_the_thelra_are_offered_what_is_theirs(self):
+        offers = {
+            people["name"]: {row["option"]: set(row["values"]) for row in people["offers"]}
+            for people in self.choices["peoples"]
+        }
+        self.assertEqual(offers["dwarf"], {})
+        self.assertEqual(offers["human"], offers["half_elf"])
+        more = {number: values - offers["human"].get(number, set()) for number, values in offers["thelra"].items()}
+        self.assertEqual(
+            {number: values for number, values in more.items() if values},
+            {
+                SKIN: set(range(11, 19)), HAIR_STYLE: {11}, EARS: {5, 6, 7, 8}, HORNS: set(range(5)),
+                HORN_COLOUR: {1, 2, 3, 4}, TAIL: {0, 1}, TAIL_COLOUR: set(range(29)), TAIL_TIP: set(range(1, 29)),
+            },
+        )
 
     def test_a_piece_has_a_colour_for_each_area(self):
         self.assertEqual(
@@ -191,7 +191,6 @@ class ValidateChoicesTest(unittest.TestCase):
             {EARS: [HAIR_COLOUR], TAIL: [TAIL_TIP]},
         )
         self.assertEqual({len(self.figures["thelra_man"][name]["areas"]) for name in ("ears_upright_l", "tail")}, {2})
-        self.offer_the_thelra_everything()
         self.option(TAIL).pop("also_coloured_by")
         self.assertEqual(self.codes(), {"offered-without-picture", "offered-but-nothing-shows-it"})
         for wrong, code in (([TAIL], "coloured-by-no-colour"), ([99], "coloured-by-no-colour"),
@@ -210,7 +209,6 @@ class ValidateChoicesTest(unittest.TestCase):
         usual = {number: self.option(number).get("usual") for number in (HORN_COLOUR, TAIL_COLOUR, TAIL_TIP)}
         self.assertEqual(usual, {HORN_COLOUR: 1, TAIL_COLOUR: None, TAIL_TIP: 12})
         self.assertEqual(self.option(TAIL_COLOUR)["follows"], HAIR_COLOUR)
-        self.offer_the_thelra_everything()
         # It is the way back, so it is offered, and none would say nothing.
         self.offer(self.thelra, HORN_COLOUR, [2, 3, 4])
         self.assertEqual(self.codes(), {"usual-is-not-offered"})
@@ -499,7 +497,7 @@ class ValidateChoicesTest(unittest.TestCase):
 
     def test_only_what_colours_nothing_else_can_be_none(self):
         self.option(HAIR_STYLE)["layers"][0]["coloured_by"] = HAIR_COLOUR
-        for people in (self.human, self.half_elf):
+        for people in (self.human, self.half_elf, self.thelra):
             people["offers"] = [row for row in people["offers"] if row["option"] != SHADOWS]
         self.assertEqual(self.codes(), set())
         self.offer(self.human, HAIR_COLOUR, [*range(1, 29), 0])

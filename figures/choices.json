@@ -327,6 +327,28 @@
         {"option": 4, "shape": "hair_parted"}, {"option": 8, "shape": "beard_long"}, {"option": 10, "shape": "ears_round_l"}
       ]}
     ], "animations": [], "offers": []},
-    {"number": 4, "name": "thelra", "race": "thelra", "bodies": [], "animations": [], "offers": []}
+    {"number": 4, "name": "thelra", "race": "thelra", "bodies": [
+      {"body": 1, "figure": "thelra_man", "own": [{"option": 4, "shape": "hair_parted"}, {"option": 10, "shape": "ears_upright_l"}]},
+      {"body": 2, "figure": "thelra_woman", "own": [{"option": 4, "shape": "hair_shoulder"}, {"option": 10, "shape": "ears_upright_l"}]}
+    ], "animations": [
+      {"animation": "thelra_male", "body": 1},
+      {"animation": "thelra_female", "body": 2}
+    ], "offers": [
+      {"option": 1, "values": [1, 2]},
+      {"option": 2, "values": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]},
+      {"option": 3, "values": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]},
+      {"option": 4, "values": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0]},
+      {"option": 5, "values": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 0]},
+      {"option": 6, "values": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 0]},
+      {"option": 7, "values": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 0]},
+      {"option": 8, "values": [1, 2, 3, 4, 5, 6, 7, 0]},
+      {"option": 9, "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]},
+      {"option": 10, "values": [8, 7, 6, 5]},
+      {"option": 11, "values": [0, 1, 2, 3, 4]},
+      {"option": 12, "values": [1, 2, 3, 4]},
+      {"option": 13, "values": [0, 1]},
+      {"option": 14, "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]},
+      {"option": 15, "values": [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]}
+    ]}
   ]
 }

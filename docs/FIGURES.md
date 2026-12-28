@@ -367,10 +367,8 @@ More kinds may come. A reader skips an option of a kind that it does not know.
 - **The dwarf man is there but not shown.** Men and women of a people get their new look together,
   so its `animations` stay empty until both bodies are there. `dwarf_male` and `dwarf_female` keep
   their old pictures until then.
-- **The thelra have bodies but are not shown either.** All that they can choose is in `options`, with its
-  numbers. Their `bodies`, `animations` and `offers` stay empty until the web client can draw pieces with
-  two colours. Until then, do not split their figure files again: the tool would move their own ears,
-  `ears_upright_l`, and the hair they wear into parts.
+- **The thelra** have everything that the others have, and more. They wear `hair_parted` or
+  `hair_shoulder` and `ears_upright_l` until they choose something else.
 - **What only thelra get:** the skins from 11 on, `hair_mane`, horns and a tail.
 
 ### More than one colour
@@ -385,7 +383,7 @@ third and so on:
 
 - **A piece with fewer areas needs only the first ones.** Most ears have one, for the skin.
 - **`areas` on a value says how many it has,** but only where that is fewer than the option has colours. So ears
-  without fur have `"areas": 1`, and nobody with them is offered a colour for fur. A client can read this
+  without fur have `"areas": 1`, and a client need not offer a colour for fur with them. It can read this
   before it has loaded the [part](#parts) with the piece.
 - The renderer needs a colour for each area that the figure file has for a piece.
 - A client that does not know the field must not draw pieces with more than one area.

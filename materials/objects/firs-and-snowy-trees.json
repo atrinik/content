@@ -1,0 +1,315 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [1111, 1112],
+   "color": "firs-and-snowy-trees.png",
+   "relief": "firs-and-snowy-trees-relief.png"
+  },
+  "half": {
+   "size": [575, 575],
+   "color": "firs-and-snowy-trees-half.png",
+   "relief": "firs-and-snowy-trees-half-relief.png"
+  }
+ },
+ "kinds": {
+  "autumn-fir-boughs": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [169, 492, 165, 217, 74, 175],
+     "half": [2, 254, 84, 111, 38, 89]
+    }
+   ]
+  },
+  "autumn-fir-dense": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [152, 712, 146, 200, 66, 169],
+     "half": [79, 367, 75, 103, 33, 86]
+    }
+   ]
+  },
+  "autumn-fir-needles": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [493, 492, 152, 210, 64, 172],
+     "half": [256, 254, 78, 107, 33, 87]
+    }
+   ]
+  },
+  "blue-fir-boughs-dark": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 187, 254, 86, 208],
+     "half": [2, 2, 95, 129, 44, 105]
+    }
+   ]
+  },
+  "blue-fir-boughs-green": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [191, 2, 175, 253, 78, 207],
+     "half": [99, 2, 89, 129, 40, 105]
+    }
+   ]
+  },
+  "blue-fir-boughs-small": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [709, 712, 140, 195, 63, 164],
+     "half": [372, 367, 73, 100, 33, 83]
+    }
+   ]
+  },
+  "blue-fir-dense-dark": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [161, 258, 156, 228, 68, 196],
+     "half": [170, 133, 80, 116, 35, 99]
+    }
+   ]
+  },
+  "blue-fir-dense-green": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [876, 2, 152, 233, 72, 196],
+     "half": [2, 133, 78, 119, 37, 99]
+    }
+   ]
+  },
+  "blue-fir-needles-dark": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [552, 2, 169, 243, 79, 203],
+     "half": [286, 2, 86, 123, 40, 102]
+    }
+   ]
+  },
+  "blue-fir-needles-green": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [368, 2, 182, 245, 85, 203],
+     "half": [190, 2, 94, 124, 44, 102]
+    }
+   ]
+  },
+  "blue-fir-needles-small": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 916, 139, 194, 62, 164],
+     "half": [66, 473, 72, 99, 32, 83]
+    }
+   ]
+  },
+  "snowy-blue-fir-boughs-small": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [300, 712, 140, 198, 63, 166],
+     "half": [156, 367, 73, 101, 33, 84]
+    }
+   ]
+  },
+  "snowy-blue-fir-needles-small": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [442, 712, 142, 196, 65, 165],
+     "half": [296, 367, 74, 100, 34, 83]
+    }
+   ]
+  },
+  "snowy-fir-boughs": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 492, 165, 218, 74, 176],
+     "half": [88, 254, 84, 111, 38, 89]
+    }
+   ]
+  },
+  "snowy-fir-boughs-narrow": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [851, 712, 121, 195, 58, 165],
+     "half": [447, 367, 63, 100, 30, 84]
+    }
+   ]
+  },
+  "snowy-fir-boughs-narrow-white": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [586, 712, 121, 196, 58, 165],
+     "half": [231, 367, 63, 101, 30, 84]
+    }
+   ]
+  },
+  "snowy-fir-boughs-white": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [659, 258, 167, 219, 75, 177],
+     "half": [429, 133, 85, 111, 38, 89]
+    }
+   ]
+  },
+  "snowy-fir-dense": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [484, 916, 102, 191, 43, 168],
+     "half": [256, 473, 53, 98, 22, 85]
+    }
+   ]
+  },
+  "snowy-fir-dense-white": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [378, 916, 104, 192, 44, 168],
+     "half": [200, 473, 54, 98, 23, 85]
+    }
+   ]
+  },
+  "snowy-fir-dense-wide": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [944, 492, 145, 203, 65, 172],
+     "half": [2, 367, 75, 104, 33, 87]
+    }
+   ]
+  },
+  "snowy-fir-dense-wide-white": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 712, 148, 202, 67, 171],
+     "half": [491, 254, 76, 104, 34, 87]
+    }
+   ]
+  },
+  "snowy-fir-needles": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [336, 492, 155, 211, 67, 172],
+     "half": [174, 254, 80, 108, 35, 87]
+    }
+   ]
+  },
+  "snowy-fir-needles-narrow": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [264, 916, 112, 192, 50, 163],
+     "half": [140, 473, 58, 99, 26, 83]
+    }
+   ]
+  },
+  "snowy-fir-needles-narrow-white": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [143, 916, 119, 194, 53, 163],
+     "half": [2, 473, 62, 100, 28, 83]
+    }
+   ]
+  },
+  "snowy-fir-needles-white": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [828, 258, 169, 218, 73, 175],
+     "half": [340, 133, 87, 112, 38, 89]
+    }
+   ]
+  },
+  "tree-ball-snow": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [797, 492, 145, 205, 66, 184],
+     "half": [414, 254, 75, 105, 34, 93]
+    }
+   ]
+  },
+  "tree-ball-snow-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [647, 492, 148, 208, 74, 188],
+     "half": [336, 254, 76, 106, 38, 95]
+    }
+   ]
+  },
+  "tree-leafy-snow": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [319, 258, 169, 227, 85, 206],
+     "half": [82, 133, 86, 116, 43, 104]
+    }
+   ]
+  },
+  "tree-leafy-snow-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 258, 157, 232, 78, 209],
+     "half": [453, 2, 80, 119, 40, 106]
+    }
+   ]
+  },
+  "tree-leafy-snow-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [723, 2, 151, 235, 81, 213],
+     "half": [374, 2, 77, 120, 41, 108]
+    }
+   ]
+  },
+  "tree-leafy-snow-4": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [490, 258, 167, 223, 83, 202],
+     "half": [252, 133, 86, 114, 43, 102]
+    }
+   ]
+  },
+  "tree-tall-snow": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [588, 916, 128, 176, 58, 155],
+     "half": [311, 473, 66, 91, 30, 79]
+    }
+   ]
+  },
+  "tree-tall-snow-full": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [718, 916, 128, 176, 58, 155],
+     "half": [379, 473, 66, 91, 30, 79]
+    }
+   ]
+  }
+ }
+}

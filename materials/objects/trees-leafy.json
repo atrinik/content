@@ -1,0 +1,486 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [1340, 1736],
+   "color": "trees-leafy.png",
+   "relief": "trees-leafy-relief.png"
+  },
+  "half": {
+   "size": [782, 781],
+   "color": "trees-leafy-half.png",
+   "relief": "trees-leafy-half-relief.png"
+  }
+ },
+ "kinds": {
+  "poplar": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [1262, 2, 75, 278, 34, 263],
+     "half": [2, 193, 40, 141, 18, 132]
+    }
+   ]
+  },
+  "poplar-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [1186, 2, 74, 280, 37, 266],
+     "half": [610, 2, 39, 142, 19, 134]
+    }
+   ]
+  },
+  "poplar-b": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [274, 379, 88, 271, 45, 256],
+     "half": [87, 193, 45, 138, 23, 129]
+    }
+   ]
+  },
+  "poplar-b-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [195, 379, 77, 273, 40, 257],
+     "half": [44, 193, 41, 139, 21, 130]
+    }
+   ]
+  },
+  "tree-airy": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [302, 1539, 134, 194, 64, 170],
+     "half": [386, 677, 69, 99, 33, 86]
+    }
+   ]
+  },
+  "tree-airy-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [925, 1334, 144, 199, 73, 173],
+     "half": [83, 677, 74, 102, 38, 88]
+    }
+   ]
+  },
+  "tree-airy-b": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [438, 1539, 136, 178, 64, 156],
+     "half": [457, 677, 70, 91, 33, 79]
+    }
+   ]
+  },
+  "tree-airy-big": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [364, 379, 179, 269, 85, 240],
+     "half": [134, 193, 91, 137, 43, 121]
+    }
+   ]
+  },
+  "tree-airy-big-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 379, 191, 277, 97, 245],
+     "half": [651, 2, 98, 141, 50, 124]
+    }
+   ]
+  },
+  "tree-airy-big-b": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [711, 379, 182, 247, 84, 220],
+     "half": [313, 193, 93, 126, 43, 111]
+    }
+   ]
+  },
+  "tree-ball": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [1159, 1118, 146, 203, 67, 181],
+     "half": [228, 570, 74, 104, 34, 92]
+    }
+   ]
+  },
+  "tree-ball-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [579, 1118, 144, 207, 72, 187],
+     "half": [536, 455, 74, 106, 37, 95]
+    }
+   ]
+  },
+  "tree-ball-b": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [1071, 1334, 134, 197, 56, 176],
+     "half": [159, 677, 69, 101, 29, 89]
+    }
+   ]
+  },
+  "tree-bigleaf-brown": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [148, 1334, 156, 202, 74, 179],
+     "half": [380, 570, 80, 103, 38, 90]
+    }
+   ]
+  },
+  "tree-bigleaf-green": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [140, 1539, 160, 194, 74, 173],
+     "half": [302, 677, 82, 99, 38, 88]
+    }
+   ]
+  },
+  "tree-bigleaf-yellow": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [1058, 892, 157, 214, 78, 191],
+     "half": [382, 455, 80, 109, 40, 96]
+    }
+   ]
+  },
+  "tree-huge": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [531, 2, 243, 364, 114, 327],
+     "half": [273, 2, 124, 184, 58, 164]
+    }
+   ]
+  },
+  "tree-huge-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [268, 2, 261, 369, 132, 329],
+     "half": [138, 2, 133, 186, 67, 165]
+    }
+   ]
+  },
+  "tree-huge-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 264, 375, 132, 335],
+     "half": [2, 2, 134, 189, 67, 168]
+    }
+   ]
+  },
+  "tree-huge-4": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [776, 2, 250, 358, 126, 321],
+     "half": [399, 2, 127, 181, 64, 161]
+    }
+   ]
+  },
+  "tree-leafy-b-gold": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [895, 379, 161, 241, 83, 217],
+     "half": [408, 193, 82, 123, 43, 110]
+    }
+   ]
+  },
+  "tree-leafy-b-green": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [329, 892, 158, 221, 72, 199],
+     "half": [681, 336, 81, 113, 37, 101]
+    }
+   ]
+  },
+  "tree-leafy-b-lime": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [1058, 379, 154, 235, 78, 211],
+     "half": [492, 193, 79, 119, 40, 106]
+    }
+   ]
+  },
+  "tree-leafy-gold": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 658, 151, 232, 80, 210],
+     "half": [573, 193, 78, 118, 41, 106]
+    }
+   ]
+  },
+  "tree-leafy-gold-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [156, 892, 171, 223, 85, 202],
+     "half": [513, 336, 87, 114, 43, 102]
+    }
+   ]
+  },
+  "tree-leafy-green": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [655, 658, 172, 229, 87, 208],
+     "half": [2, 336, 88, 117, 44, 105]
+    }
+   ]
+  },
+  "tree-leafy-green-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [496, 658, 157, 230, 79, 207],
+     "half": [261, 336, 81, 117, 41, 104]
+    }
+   ]
+  },
+  "tree-leafy-lime": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [337, 658, 157, 230, 79, 207],
+     "half": [178, 336, 81, 117, 41, 104]
+    }
+   ]
+  },
+  "tree-leafy-lime-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [765, 892, 159, 218, 76, 198],
+     "half": [146, 455, 81, 111, 39, 100]
+    }
+   ]
+  },
+  "tree-leafy-thin": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [139, 1118, 157, 211, 79, 191],
+     "half": [299, 455, 81, 109, 41, 97]
+    }
+   ]
+  },
+  "tree-leafy-thin-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [298, 1118, 141, 209, 73, 187],
+     "half": [612, 455, 73, 106, 38, 94]
+    }
+   ]
+  },
+  "tree-loose-b-copper": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [770, 1334, 153, 199, 77, 178],
+     "half": [2, 677, 79, 102, 40, 90]
+    }
+   ]
+  },
+  "tree-loose-b-gold": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 1539, 136, 195, 66, 174],
+     "half": [230, 677, 70, 100, 34, 88]
+    }
+   ]
+  },
+  "tree-loose-b-green": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [460, 1334, 141, 201, 68, 178],
+     "half": [542, 570, 73, 103, 35, 90]
+    }
+   ]
+  },
+  "tree-loose-b-lime": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [1019, 1118, 138, 204, 73, 181],
+     "half": [154, 570, 72, 105, 38, 92]
+    }
+   ]
+  },
+  "tree-loose-b-orange": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 1334, 144, 203, 68, 182],
+     "half": [304, 570, 74, 104, 35, 92]
+    }
+   ]
+  },
+  "tree-loose-b-yellow": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [306, 1334, 152, 201, 76, 181],
+     "half": [462, 570, 78, 103, 39, 92]
+    }
+   ]
+  },
+  "tree-loose-copper": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [926, 892, 130, 217, 69, 194],
+     "half": [229, 455, 68, 111, 36, 98]
+    }
+   ]
+  },
+  "tree-loose-gold": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [873, 1118, 144, 206, 73, 182],
+     "half": [79, 570, 73, 105, 37, 92]
+    }
+   ]
+  },
+  "tree-loose-green": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [489, 892, 137, 220, 69, 195],
+     "half": [2, 455, 71, 113, 36, 99]
+    }
+   ]
+  },
+  "tree-loose-lime": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 1118, 135, 214, 64, 189],
+     "half": [464, 455, 70, 109, 33, 95]
+    }
+   ]
+  },
+  "tree-loose-orange": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [628, 892, 135, 220, 67, 196],
+     "half": [75, 455, 69, 112, 34, 99]
+    }
+   ]
+  },
+  "tree-loose-yellow": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [441, 1118, 136, 209, 66, 187],
+     "half": [687, 455, 70, 106, 34, 94]
+    }
+   ]
+  },
+  "tree-old-bent": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [725, 1118, 146, 206, 60, 189],
+     "half": [2, 570, 75, 105, 31, 95]
+    }
+   ]
+  },
+  "tree-old-bent-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [603, 1334, 165, 200, 77, 181],
+     "half": [617, 570, 85, 102, 40, 92]
+    }
+   ]
+  },
+  "tree-old-round": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 892, 152, 224, 63, 206],
+     "half": [602, 336, 77, 114, 32, 104]
+    }
+   ]
+  },
+  "tree-old-round-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [998, 658, 165, 229, 80, 208],
+     "half": [92, 336, 84, 117, 41, 105]
+    }
+   ]
+  },
+  "tree-old-slim": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [1028, 2, 156, 283, 79, 266],
+     "half": [528, 2, 80, 144, 40, 134]
+    }
+   ]
+  },
+  "tree-old-slim-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [545, 379, 164, 258, 84, 239],
+     "half": [227, 193, 84, 131, 43, 120]
+    }
+   ]
+  },
+  "tree-red": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [155, 658, 180, 230, 79, 213],
+     "half": [653, 193, 93, 117, 41, 107]
+    }
+   ]
+  },
+  "tree-red-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [829, 658, 167, 229, 80, 211],
+     "half": [344, 336, 85, 116, 41, 106]
+    }
+   ]
+  },
+  "willow": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [1165, 658, 155, 225, 68, 205],
+     "half": [431, 336, 80, 115, 35, 104]
+    }
+   ]
+  }
+ }
+}

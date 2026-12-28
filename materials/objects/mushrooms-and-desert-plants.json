@@ -1,0 +1,279 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [716, 673],
+   "color": "mushrooms-and-desert-plants.png",
+   "relief": "mushrooms-and-desert-plants-relief.png"
+  },
+  "half": {
+   "size": [372, 361],
+   "color": "mushrooms-and-desert-plants-half.png",
+   "relief": "mushrooms-and-desert-plants-half-relief.png"
+  }
+ },
+ "kinds": {
+  "cactus-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 417, 70, 127, 35, 114],
+     "half": [46, 217, 38, 65, 19, 58]
+    }
+   ]
+  },
+  "cactus-2-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [613, 234, 77, 127, 35, 114],
+     "half": [2, 217, 42, 66, 19, 58]
+    }
+   ]
+  },
+  "cactus-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [541, 234, 70, 138, 36, 125],
+     "half": [291, 122, 37, 71, 19, 64]
+    }
+   ]
+  },
+  "cactus-slim": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [74, 417, 55, 126, 20, 114],
+     "half": [124, 217, 31, 65, 11, 58]
+    }
+   ]
+  },
+  "cactus-small": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [514, 417, 71, 94, 26, 82],
+     "half": [324, 217, 39, 49, 14, 42]
+    }
+   ]
+  },
+  "fern-high": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [432, 234, 107, 141, 46, 121],
+     "half": [234, 122, 55, 74, 24, 62]
+    }
+   ]
+  },
+  "mushroom-bells": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 234, 88, 181, 44, 160],
+     "half": [2, 122, 46, 93, 23, 81]
+    }
+   ]
+  },
+  "mushroom-egg": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [131, 417, 69, 125, 28, 113],
+     "half": [86, 217, 36, 65, 15, 58]
+    }
+   ]
+  },
+  "mushroom-egg-small": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [67, 546, 61, 73, 20, 62],
+     "half": [92, 285, 33, 39, 11, 32]
+    }
+   ]
+  },
+  "mushroom-egg-small-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 546, 63, 73, 20, 62],
+     "half": [56, 285, 34, 39, 11, 32]
+    }
+   ]
+  },
+  "mushroom-low": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [587, 417, 99, 81, 40, 62],
+     "half": [2, 285, 52, 43, 21, 32]
+    }
+   ]
+  },
+  "mushroom-mid": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [202, 417, 84, 107, 42, 95],
+     "half": [157, 217, 44, 56, 22, 49]
+    }
+   ]
+  },
+  "mushroom-morel": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [438, 417, 74, 97, 28, 84],
+     "half": [282, 217, 40, 50, 15, 43]
+    }
+   ]
+  },
+  "mushroom-table": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [535, 546, 78, 54, 29, 38],
+     "half": [2, 330, 41, 29, 15, 20]
+    }
+   ]
+  },
+  "mushroom-table-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [615, 546, 78, 54, 29, 38],
+     "half": [45, 330, 40, 29, 15, 20]
+    }
+   ]
+  },
+  "mushroom-tall-blue": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [92, 234, 84, 154, 42, 142],
+     "half": [96, 122, 44, 79, 22, 72]
+    }
+   ]
+  },
+  "mushroom-tall-blue-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [264, 234, 82, 154, 41, 142],
+     "half": [188, 122, 44, 79, 22, 72]
+    }
+   ]
+  },
+  "mushroom-tall-green": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [178, 234, 84, 154, 42, 142],
+     "half": [142, 122, 44, 79, 22, 72]
+    }
+   ]
+  },
+  "mushroom-tall-lumpy": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [348, 234, 82, 154, 41, 141],
+     "half": [50, 122, 44, 80, 22, 72]
+    }
+   ]
+  },
+  "palm": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [540, 2, 174, 211, 97, 198],
+     "half": [280, 2, 90, 108, 50, 100]
+    }
+   ]
+  },
+  "palm-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [174, 2, 188, 217, 98, 204],
+     "half": [91, 2, 96, 111, 50, 103]
+    }
+   ]
+  },
+  "palm-left": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [364, 2, 174, 213, 68, 200],
+     "half": [189, 2, 89, 109, 35, 101]
+    }
+   ]
+  },
+  "palm-right": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 170, 230, 96, 217],
+     "half": [2, 2, 87, 118, 49, 110]
+    }
+   ]
+  },
+  "rosette-agave": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [130, 546, 106, 68, 42, 52],
+     "half": [127, 285, 55, 36, 22, 27]
+    }
+   ]
+  },
+  "rosette-big": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [288, 417, 148, 98, 90, 51],
+     "half": [203, 217, 77, 52, 46, 27]
+    }
+   ]
+  },
+  "rosette-high-green": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [338, 546, 96, 62, 39, 49],
+     "half": [237, 285, 49, 34, 20, 26]
+    }
+   ]
+  },
+  "rosette-high-red": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [238, 546, 98, 67, 41, 52],
+     "half": [184, 285, 51, 36, 22, 27]
+    }
+   ]
+  },
+  "rosette-low": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 621, 83, 50, 37, 29],
+     "half": [87, 330, 43, 27, 19, 15]
+    }
+   ]
+  },
+  "rosette-star": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [436, 546, 97, 57, 39, 40],
+     "half": [288, 285, 51, 31, 20, 21]
+    }
+   ]
+  }
+ }
+}

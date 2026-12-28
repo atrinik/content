@@ -47,7 +47,7 @@ and all rules there hold here too, such as never to mirror a picture.
 - **Small tables are 8 pixels lower than the old ones.** In the maps, more than 100 things on such
   tables have a `z` that fits the old height, so with the new tables they would float. A client that
   draws the tables has to draw these things lower, by `lowers`, whatever their `sub_layer`. What hangs
-  on a wall in the same square stays where it is. None of these tables is in the area where new
+  on a wall in the same square stays where it is. None of these things is in the area where new
   characters begin. The maps stay as they are, because Classic uses them too.
 
 ## Credit and release

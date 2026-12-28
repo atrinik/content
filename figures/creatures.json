@@ -1,12 +1,17 @@
 {
   "version": 1,
   "figures": {
+    "ant": {"head": 20, "walk": 0.281},
+    "ant_queen": {"head": 33, "walk": 0.359},
     "bat": {"head": 51, "walk": 0.699},
     "blob": {"head": 14, "walk": 0.238},
     "blob_veined": {"head": 14, "walk": 0.238},
     "cube": {"head": 16, "walk": 0.219},
     "deer": {"head": 28, "walk": 0.449},
     "dog": {"head": 21, "walk": 0.473},
+    "dragon_fire": {"head": 72, "walk": 0.75},
+    "dragon_green": {"head": 72, "walk": 0.75},
+    "dragon_horned": {"head": 72, "walk": 0.75},
     "frog": {"head": 23, "walk": 0.359},
     "horse": {"head": 51, "walk": 0.816},
     "jelly": {"head": 22, "walk": 0.34},
@@ -22,9 +27,13 @@
     "snowman_giant": {"head": 95, "walk": 0.422},
     "spider": {"head": 17, "walk": 0.547},
     "wasp": {"head": 33, "walk": 0.699},
-    "wolf": {"head": 29, "walk": 0.66}
+    "wolf": {"head": 29, "walk": 0.66},
+    "wraith": {"head": 38, "walk": 0.621}
   },
   "creatures": {
+    "ant_queen": {"figure": "ant_queen", "colours": [[192, 21, 17], [227, 34, 25], [67, 85, 235], [153, 166, 206]]},
+    "ant_red": {"figure": "ant", "colours": [[194, 22, 18], [249, 98, 25], [35, 120, 111], [188, 17, 15]]},
+    "ant_soldier": {"figure": "ant", "colours": [[47, 47, 51], [68, 68, 73], [46, 217, 46], [39, 39, 44]]},
     "bat_brown": {"figure": "bat", "colours": []},
     "bee_killer": {"figure": "wasp", "colours": [[193, 136, 0], [68, 46, 10]]},
     "blob_acid": {"figure": "blob", "colours": [[0, 129, 254]]},
@@ -33,6 +42,10 @@
     "cube_gel": {"figure": "cube", "colours": [[157, 157, 160]]},
     "deer": {"figure": "deer", "colours": [[148, 88, 44], [187, 153, 115]]},
     "dog_brown": {"figure": "dog", "colours": [[199, 130, 61], [214, 169, 109]]},
+    "dragon_black": {"figure": "dragon_horned", "colours": [[40, 40, 48], [139, 139, 149], [53, 44, 88], [50, 50, 59]]},
+    "dragon_blue": {"figure": "dragon_horned", "colours": [[38, 66, 198], [197, 185, 149], [40, 112, 47], [220, 165, 23]]},
+    "dragon_fire": {"figure": "dragon_fire", "colours": [[174, 27, 19], [197, 186, 149], [170, 127, 25], [240, 180, 27]]},
+    "dragon_green": {"figure": "dragon_green", "colours": [[29, 126, 67], [14, 72, 41], [148, 143, 118], [57, 157, 78]]},
     "frog": {"figure": "frog", "colours": []},
     "gray_ooze": {"figure": "slime", "colours": [[113, 113, 113]]},
     "horse_white": {"figure": "horse", "colours": [[192, 192, 190], [105, 105, 110]]},
@@ -63,6 +76,7 @@
     "spider_widow": {"figure": "spider", "colours": [[71, 68, 69], [206, 48, 6], [255, 60, 14]]},
     "wasp_giant": {"figure": "wasp", "colours": [[252, 191, 0], [36, 34, 32]]},
     "wolf": {"figure": "wolf", "colours": [[102, 102, 102], [161, 161, 157], [204, 166, 60]]},
-    "wolf_winter": {"figure": "wolf", "colours": [[167, 167, 171], [203, 203, 203], [203, 22, 22]]}
+    "wolf_winter": {"figure": "wolf", "colours": [[167, 167, 171], [203, 203, 203], [203, 22, 22]]},
+    "wraith": {"figure": "wraith", "colours": [[72, 72, 80]]}
   }
 }

@@ -48,6 +48,24 @@
         },
         "sits": {
           "$ref": "#/$defs/sits"
+        },
+        "pieces": {
+          "description": "What a client has to know about some of the pieces of clothing, by name.",
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "whole"
+            ],
+            "properties": {
+              "whole": {
+                "description": "Where the piece shows, the body has no plain clothes on.",
+                "const": true
+              }
+            }
+          }
         }
       }
     },
@@ -102,6 +120,19 @@
             "minItems": 1,
             "items": {
               "$ref": "#/$defs/stretch"
+            }
+          }
+        },
+        "barefoot": {
+          "description": "How much lower somebody without shoes is drawn, by action and for each of its pictures, in pixels of the whole size.",
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "integer",
+              "minimum": 0
             }
           }
         }

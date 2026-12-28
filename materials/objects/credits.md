@@ -1,6 +1,6 @@
-# Furniture, doors, plants, trees, rocks, ice, crystals, columns, altars, graves, fountains, lamps, bones, ships, carts and stairs
+# Furniture, goods, pots, doors, plants, trees, rocks, ice, crystals, columns, altars, graves, fountains, lamps, bones, ships, carts and stairs
 
-829 pictures, drawn by Seraphina Studios from its own 3D models.
+962 pictures, drawn by Seraphina Studios from its own 3D models.
 
 Author: Seraphina Studios. Licence: CC-BY-4.0.
 
@@ -42,12 +42,20 @@ No old picture of the game was used as a source.
 | altar-tylowyn-south | own work | - | Rock Face 03 |
 | altar-zechna-east | own work | - | Rock Face 03 |
 | altar-zechna-south | own work | - | Rock Face 03 |
+| amphora | own work | - | - |
+| amphora-brown | own work | - | - |
+| amphora-brown-full | own work | - | - |
+| amphora-full | own work | - | - |
 | apple-tree | Stylized Nature MegaKit | CommonTree_1 | - |
 | autumn-fir-boughs | own work | - | - |
 | autumn-fir-dense | own work | - | - |
 | autumn-fir-needles | own work | - | - |
 | barrel | Fantasy Props MegaKit | Barrel | Planks 037 A |
 | barrel-lying | Fantasy Props MegaKit | Barrel | Planks 037 A |
+| basin | own work | - | - |
+| basin-full | own work | - | - |
+| basket-grain | own work | - | Rock Face 03 |
+| basket-grain-large | own work | - | Rock Face 03 |
 | bed-east | Fantasy Props MegaKit | Bed_Twin2 | Planks 037 A |
 | bed-east-blue | Fantasy Props MegaKit | Bed_Twin2 | Planks 037 A |
 | bed-east-blue-part-2 | Fantasy Props MegaKit | Bed_Twin2 | Planks 037 A |
@@ -64,6 +72,7 @@ No old picture of the game was used as a source.
 | bed-south-part-2 | Fantasy Props MegaKit | Bed_Twin2 | Planks 037 A |
 | bed-south-teal | Fantasy Props MegaKit | Bed_Twin2 | Planks 037 A |
 | bed-south-teal-part-2 | Fantasy Props MegaKit | Bed_Twin2 | Planks 037 A |
+| beer-barrel-on-legs | Fantasy Props MegaKit | Barrel | Planks 037 A |
 | bench-back-long-east | Fantasy Props MegaKit | Bench, Chair_1 | Planks 037 A |
 | bench-back-long-east-part-2 | Fantasy Props MegaKit | Bench, Chair_1 | Planks 037 A |
 | bench-back-long-south | Fantasy Props MegaKit | Bench, Chair_1 | Planks 037 A |
@@ -126,9 +135,15 @@ No old picture of the game was used as a source.
 | boulder-2-snow-little | Stylized Nature MegaKit | Rock_Medium_1, Rock_Medium_2 | Rock Face 03 |
 | boulder-3 | Stylized Nature MegaKit | Rock_Medium_1, Rock_Medium_2, Rock_Medium_3 | Rock Face 03 |
 | boulder-3-2 | Stylized Nature MegaKit | Rock_Medium_1, Rock_Medium_2, Rock_Medium_3 | Rock Face 03 |
+| bowl | own work | - | - |
+| bowl-full | own work | - | - |
+| bowl-lid | own work | - | - |
 | branch-1 | own work | - | - |
 | branch-2 | own work | - | - |
 | branch-3 | own work | - | - |
+| branch-in-snow-1 | own work | - | - |
+| branch-in-snow-2 | own work | - | - |
+| branch-in-snow-3 | own work | - | - |
 | bridge-bit-with-post | own work | - | Planks 037 A |
 | bridge-corner-a | own work | - | Planks 037 A |
 | bridge-corner-b | own work | - | Planks 037 A |
@@ -156,9 +171,35 @@ No old picture of the game was used as a source.
 | bridge-ns-rail-north | own work | - | Planks 037 A |
 | bridge-ns-rail-west | own work | - | Planks 037 A |
 | bridge-post | own work | - | Planks 037 A |
+| broken-boards | own work | - | - |
+| broken-boards-2 | own work | - | - |
+| broken-boards-few | own work | - | - |
+| broken-boards-few-2 | own work | - | - |
+| broom-at-wall-east | own work | - | - |
+| broom-at-wall-south | own work | - | - |
+| bucket | Fantasy Props MegaKit | Bucket_Metal | - |
+| bucket-of-water | Fantasy Props MegaKit | Bucket_Metal | - |
+| bucket-on-a-rope | Fantasy Props MegaKit | Bucket_Metal | - |
+| burnt-stump-in-snow | own work | - | - |
+| burnt-stump-low | own work | - | - |
+| burnt-stump-with-roots | own work | - | - |
+| burnt-tree-1 | own work | - | - |
+| burnt-tree-2 | own work | - | - |
+| burnt-tree-3 | own work | - | - |
+| burnt-tree-snow-1 | own work | - | - |
+| burnt-tree-snow-2 | own work | - | - |
+| burnt-tree-snow-3 | own work | - | - |
+| burnt-tree-white-1 | own work | - | - |
+| burnt-tree-white-2 | own work | - | - |
+| burnt-tree-white-3 | own work | - | - |
+| burnt-trunk-ivy | own work | - | - |
 | bush-1 | Stylized Nature MegaKit | Bush_Common_Flowers | - |
 | bush-2 | Stylized Nature MegaKit | Bush_Common_Flowers | - |
 | bush-3 | Stylized Nature MegaKit | Bush_Common_Flowers | - |
+| bush-low-1 | Stylized Nature MegaKit | Bush_Common_Flowers | - |
+| bush-low-2 | Stylized Nature MegaKit | Bush_Common_Flowers | - |
+| bush-low-3 | Stylized Nature MegaKit | Bush_Common_Flowers | - |
+| bush-with-red-flowers | Stylized Nature MegaKit | Bush_Common_Flowers | - |
 | cactus-2 | own work | - | - |
 | cactus-2-2 | own work | - | - |
 | cactus-3 | own work | - | - |
@@ -168,6 +209,11 @@ No old picture of the game was used as a source.
 | candlestick-tall-lit | Fantasy Props MegaKit | CandleStick_Triple | - |
 | cart-east | Medieval Village MegaKit | Prop_Wagon | Planks 037 A |
 | cart-south | Medieval Village MegaKit | Prop_Wagon | Planks 037 A |
+| cauldron | Fantasy Props MegaKit | Cauldron | - |
+| cauldron-brew | Fantasy Props MegaKit | Cauldron | - |
+| cauldron-over-fire-east | Fantasy Props MegaKit | Cauldron | - |
+| cauldron-over-fire-north | Fantasy Props MegaKit | Cauldron | - |
+| cauldron-spilled | Fantasy Props MegaKit | Cauldron | - |
 | cave-dripstones-1 | own work | - | Rock Face 03 |
 | cave-dripstones-2 | own work | - | Rock Face 03 |
 | cave-dripstones-3 | own work | - | Rock Face 03 |
@@ -204,8 +250,12 @@ No old picture of the game was used as a source.
 | chest-medium-east-open | Fantasy Props MegaKit | Chest_Wood | Planks 037 A |
 | chest-medium-south | Fantasy Props MegaKit | Chest_Wood | Planks 037 A |
 | chest-medium-south-open | Fantasy Props MegaKit | Chest_Wood | Planks 037 A |
+| chest-small-black | Fantasy Props MegaKit | Chest_Wood | - |
+| chest-small-black-2 | Fantasy Props MegaKit | Chest_Wood | - |
 | chest-small-east | Fantasy Props MegaKit | Chest_Wood | Planks 037 A |
 | chest-small-east-open | Fantasy Props MegaKit | Chest_Wood | Planks 037 A |
+| chest-small-metal | Fantasy Props MegaKit | Chest_Wood | - |
+| chest-small-metal-2 | Fantasy Props MegaKit | Chest_Wood | - |
 | chest-small-south | Fantasy Props MegaKit | Chest_Wood | Planks 037 A |
 | chest-small-south-open | Fantasy Props MegaKit | Chest_Wood | Planks 037 A |
 | climber-east | Medieval Village MegaKit | Prop_Vine1, Prop_Vine2 | - |
@@ -263,10 +313,15 @@ No old picture of the game was used as a source.
 | crystals-small-yellow | own work | - | - |
 | crystals-white | own work | - | - |
 | crystals-yellow | own work | - | - |
+| cut-trunk | own work | - | - |
 | cypress-b-green | own work | - | - |
 | cypress-b-olive | own work | - | - |
 | cypress-green | own work | - | - |
 | cypress-olive | own work | - | - |
+| daffodil-magenta | own work | - | - |
+| daffodil-red | own work | - | - |
+| daffodil-white | own work | - | - |
+| daffodil-yellow | own work | - | - |
 | door-iron-east-edge-looks-east | Medieval Village MegaKit | Door_2_Round | - |
 | door-iron-east-edge-looks-west | Medieval Village MegaKit | Door_2_Round | - |
 | door-iron-north-edge-looks-north | Medieval Village MegaKit | Door_2_Round | - |
@@ -353,6 +408,7 @@ No old picture of the game was used as a source.
 | grave-open-north | own work | - | Rock Face 03 |
 | grave-with-cross-east | own work | - | Rock Face 03 |
 | grave-with-cross-north | own work | - | Rock Face 03 |
+| grey-mushrooms | Stylized Nature MegaKit | Mushroom_Common | - |
 | hand-cart-east | Medieval Village MegaKit | Prop_Wagon | Planks 037 A |
 | hand-cart-south | Medieval Village MegaKit | Prop_Wagon | Planks 037 A |
 | hole-large | own work | - | Rock Face 03 |
@@ -451,6 +507,13 @@ No old picture of the game was used as a source.
 | ice-tall | own work | - | - |
 | ice-twin | own work | - | - |
 | ice-waist | own work | - | - |
+| jars-colours | own work | - | - |
+| jars-four | own work | - | - |
+| jars-teal | own work | - | - |
+| jars-three | own work | - | - |
+| jars-two | own work | - | - |
+| jars-wide-three | own work | - | - |
+| keg-with-tap | Fantasy Props MegaKit | Barrel | Planks 037 A |
 | ladder-north | own work | - | Planks 037 A |
 | ladder-tall-north | own work | - | Planks 037 A |
 | ladder-tall-west | own work | - | Planks 037 A |
@@ -519,6 +582,13 @@ No old picture of the game was used as a source.
 | poplar-2 | Stylized Nature MegaKit | CommonTree_1 | - |
 | poplar-b | Stylized Nature MegaKit | CommonTree_2 | - |
 | poplar-b-2 | Stylized Nature MegaKit | CommonTree_2 | - |
+| potted-palm | Stylized Nature MegaKit | Fern_1 | Rock Face 03 |
+| potted-plant-1 | Stylized Nature MegaKit | Plant_1 | Rock Face 03 |
+| potted-plant-2 | Stylized Nature MegaKit | Fern_1 | Rock Face 03 |
+| potted-plant-3 | Stylized Nature MegaKit | Fern_1, Plant_1 | Rock Face 03 |
+| potted-plant-large | Stylized Nature MegaKit | Plant_1 | Rock Face 03 |
+| pumpkin | own work | - | - |
+| pumpkin-vine | own work | - | - |
 | rail-dip-east | own work | - | Planks 037 A |
 | rail-dip-north | own work | - | Planks 037 A |
 | rail-dip-south | own work | - | Planks 037 A |
@@ -527,6 +597,40 @@ No old picture of the game was used as a source.
 | rail-rise-left-south | own work | - | Planks 037 A |
 | rail-rise-left-west | own work | - | Planks 037 A |
 | rail-rise-north | own work | - | Planks 037 A |
+| reeds-1 | own work | - | - |
+| reeds-2 | own work | - | - |
+| reeds-3 | own work | - | - |
+| reeds-4 | own work | - | - |
+| reeds-5 | own work | - | - |
+| reeds-6 | own work | - | - |
+| reeds-corner-1 | own work | - | - |
+| reeds-corner-1-2 | own work | - | - |
+| reeds-corner-1-3 | own work | - | - |
+| reeds-corner-1-4 | own work | - | - |
+| reeds-corner-2 | own work | - | - |
+| reeds-corner-2-2 | own work | - | - |
+| reeds-corner-2-3 | own work | - | - |
+| reeds-corner-2-4 | own work | - | - |
+| reeds-corner-3 | own work | - | - |
+| reeds-corner-3-2 | own work | - | - |
+| reeds-corner-3-3 | own work | - | - |
+| reeds-corner-3-4 | own work | - | - |
+| reeds-few-1 | own work | - | - |
+| reeds-few-1-2 | own work | - | - |
+| reeds-few-2 | own work | - | - |
+| reeds-few-2-2 | own work | - | - |
+| reeds-side-1 | own work | - | - |
+| reeds-side-1-2 | own work | - | - |
+| reeds-side-1-3 | own work | - | - |
+| reeds-side-1-4 | own work | - | - |
+| reeds-side-2 | own work | - | - |
+| reeds-side-2-2 | own work | - | - |
+| reeds-side-2-3 | own work | - | - |
+| reeds-side-2-4 | own work | - | - |
+| reeds-side-3 | own work | - | - |
+| reeds-side-3-2 | own work | - | - |
+| reeds-side-3-3 | own work | - | - |
+| reeds-side-3-4 | own work | - | - |
 | ribs-big-east | own work | - | - |
 | ribs-big-north | own work | - | - |
 | rigging-high-e | own work | - | Planks 037 A |
@@ -576,6 +680,11 @@ No old picture of the game was used as a source.
 | rune-low | own work | - | Rock Face 03 |
 | rune-mid | own work | - | Rock Face 03 |
 | rune-tall | own work | - | Rock Face 03 |
+| sack | own work | - | - |
+| sack-and-barrel | Fantasy Props MegaKit | Barrel | Planks 037 A |
+| sack-lying | own work | - | - |
+| sacks-and-barrel | Fantasy Props MegaKit | Barrel | Planks 037 A |
+| sacks-and-bucket | Fantasy Props MegaKit | Bucket_Metal | - |
 | sapling | Stylized Nature MegaKit | CommonTree_5 | - |
 | sapling-2 | Stylized Nature MegaKit | CommonTree_5 | - |
 | sapling-flat | Stylized Nature MegaKit | CommonTree_4 | - |
@@ -605,6 +714,9 @@ No old picture of the game was used as a source.
 | shelf-bottles-south | Fantasy Props MegaKit | Bottle_1, Mug, Potion_1, Potion_2, Shelf_Simple, Table_Plate | Planks 037 A |
 | shelf-wall-east | Fantasy Props MegaKit | Shelf_Simple | Planks 037 A |
 | shelf-wall-south | Fantasy Props MegaKit | Shelf_Simple | Planks 037 A |
+| shell-fan | own work | - | - |
+| shell-pair | own work | - | - |
+| shell-spiral | own work | - | - |
 | ship-bollard-tied-east | own work | - | - |
 | ship-bollard-tied-north | own work | - | - |
 | ship-bollard-tied-south | own work | - | - |
@@ -694,6 +806,8 @@ No old picture of the game was used as a source.
 | snowy-fir-needles-narrow | own work | - | - |
 | snowy-fir-needles-narrow-white | own work | - | - |
 | snowy-fir-needles-white | own work | - | - |
+| spider-web | own work | - | - |
+| spider-web-2 | own work | - | - |
 | spire-blue | own work | - | Rock Face 03 |
 | spire-blue-2 | own work | - | Rock Face 03 |
 | spire-blue-3 | own work | - | Rock Face 03 |
@@ -744,12 +858,16 @@ No old picture of the game was used as a source.
 | stairs-wood-upper-south | own work | - | Planks 037 A |
 | stairs-wood-upper-west | own work | - | Planks 037 A |
 | stairs-wood-west | own work | - | Planks 037 A |
+| starfish | own work | - | Rock Face 03 |
 | stone-ball | own work | - | Rock Face 03 |
 | stone-drum | own work | - | Rock Face 03 |
 | stone-egg | own work | - | Rock Face 03 |
 | stone-egg-2 | own work | - | Rock Face 03 |
 | stones-strewn | Stylized Nature MegaKit | Pebble_Round_2, Pebble_Round_5, Pebble_Square_1, Pebble_Square_5 | Rock Face 03 |
 | stool | Fantasy Props MegaKit | Stool | Planks 037 A |
+| straw-bale-east | own work | - | Rock Face 03 |
+| straw-bale-long | own work | - | Rock Face 03 |
+| straw-bale-north | own work | - | Rock Face 03 |
 | table-lab-brew-east | Fantasy Props MegaKit | Book_5, Cauldron, Potion_1, Potion_2, SmallBottles_1, Table_Large | Planks 037 A |
 | table-lab-brew-north | Fantasy Props MegaKit | Book_5, Cauldron, Potion_1, Potion_2, SmallBottles_1, Table_Large | Planks 037 A |
 | table-lab-write-east | Fantasy Props MegaKit | Candle_2, Potion_4, Scroll_1, Table_Large | Planks 037 A |
@@ -760,6 +878,7 @@ No old picture of the game was used as a source.
 | table-small-south | Fantasy Props MegaKit | Workbench | Planks 037 A |
 | table-small-south-cup | Fantasy Props MegaKit | Workbench | Planks 037 A |
 | table-small-south-flask | Fantasy Props MegaKit | Workbench | Planks 037 A |
+| thorns | own work | - | - |
 | torch-wall-east | Fantasy Props MegaKit | Torch_Metal | - |
 | torch-wall-east-burning-1 | Fantasy Props MegaKit | Torch_Metal | - |
 | torch-wall-east-burning-2 | Fantasy Props MegaKit | Torch_Metal | - |
@@ -768,6 +887,7 @@ No old picture of the game was used as a source.
 | torch-wall-south-burning-1 | Fantasy Props MegaKit | Torch_Metal | - |
 | torch-wall-south-burning-2 | Fantasy Props MegaKit | Torch_Metal | - |
 | torch-wall-south-burning-3 | Fantasy Props MegaKit | Torch_Metal | - |
+| travel-case | own work | - | Planks 037 A |
 | tree-1 | Stylized Nature MegaKit | CommonTree_1 | - |
 | tree-2 | Stylized Nature MegaKit | CommonTree_3 | - |
 | tree-airy | Stylized Nature MegaKit | CommonTree_4 | - |
@@ -842,6 +962,11 @@ No old picture of the game was used as a source.
 | tree-round-yellow | Stylized Nature MegaKit | CommonTree_1 | - |
 | tree-tall-snow | Stylized Nature MegaKit | CommonTree_3 | - |
 | tree-tall-snow-full | Stylized Nature MegaKit | CommonTree_3 | - |
+| tub | own work | - | Planks 037 A |
+| tub-full | own work | - | Planks 037 A |
+| tub-iron | own work | - | - |
+| tub-iron-full | own work | - | - |
+| tub-small | own work | - | Planks 037 A |
 | tuft-a | Stylized Nature MegaKit | Grass_Common_Tall | - |
 | tuft-b | Stylized Nature MegaKit | Grass_Common_Tall | - |
 | tuft-broad | Stylized Nature MegaKit | Grass_Common_Tall | - |
@@ -854,4 +979,12 @@ No old picture of the game was used as a source.
 | twig-bush | own work | - | - |
 | twigs-wall-east | own work | - | - |
 | twigs-wall-south | own work | - | - |
+| urn | own work | - | - |
+| water-barrel | Fantasy Props MegaKit | Barrel | Planks 037 A |
 | willow | Stylized Nature MegaKit | CommonTree_5 | - |
+| willow-with-roots | own work | - | - |
+| willow-with-roots-b | own work | - | - |
+| willow-with-roots-c | own work | - | - |
+| wood-pile | own work | - | - |
+| wooden-crates-three | Fantasy Props MegaKit | Crate_Wooden | Planks 037 A |
+| wooden-crates-two | Fantasy Props MegaKit | Crate_Wooden | Planks 037 A |

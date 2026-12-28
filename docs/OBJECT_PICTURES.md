@@ -7,7 +7,7 @@ draw the world from pictures. Some come from changed copies of the models, so th
 
 ## The table
 
-`pictures` has the whole names of 718 old pictures, such as `bed_1a.111`. Each says
+`pictures` has the whole names of 801 old pictures, such as `bed_1a.111`. Each says
 
 - `kind`: the new picture, a name in one of the lists in `materials/objects/`, such as `indoors.json`.
   Each name is in only one of them.
@@ -26,7 +26,7 @@ change of what a field means raises `version`. The form is
 
 ## Which look a mixed thing gets
 
-`materials/object-mixes.json` gives 85 old pictures of trees, rocks, ice and more two to four looks each. The names in `of` are
+`materials/object-mixes.json` gives 102 old pictures of trees, rocks, reeds, ice and more two to six looks each. The names in `of` are
 kinds, as in `object-kinds.json`, and no old picture is in both tables. The form is
 `schemas/object-mixes-v1/object-mixes.schema.json`. **No client uses it yet.**
 
@@ -82,15 +82,20 @@ Values to test with, for seed 7 and the weights 34, 33, 33:
 
 ## The pictures
 
-829 pictures of 821 kinds are in 16 sheets:
+962 pictures of 954 kinds are in 21 sheets:
 
 | Sheet | What is in it |
 |---|---|
 | `indoors` | Furniture, chests, doors, torches and candles |
+| `wood-straw-barrels` | Straw, sacks, wood, barrels, crates, buckets, small chests, brooms and spider webs |
+| `pots-and-tubs` | Jars, baskets, tubs, bowls, basins and cauldrons |
+| `plants-and-shells` | Plants in pots, daffodils, thorns, bushes, pumpkins, shells and grey mushrooms |
 | `wooden-doors` | Shut wooden doors and the same doors open |
 | `outdoors` | Trees, bushes, plants, mushrooms, rocks, fences and grates |
 | `firs`, `firs-and-snowy-trees` | Firs and spruces; autumn and blue firs, firs and trees under snow |
 | `trees-leafy`, `trees-small-bare-old` | Trees with leaves; small, bare, dead and very old trees, stumps |
+| `willow-and-burnt-trees` | Willows by the water, burnt trees and stumps, some under snow |
+| `reeds` | Reeds: whole squares, sides, corners and thin places |
 | `mushrooms-and-desert-plants` | Giant mushrooms, palms, cacti and rosettes |
 | `columns-and-altars`, `fountain` | Columns, ruins, altars, shrines, ice and dripstone; fountains and their water |
 | `boulders-and-crags` | Boulders, rocks, blue cave crags and rocks in snow |

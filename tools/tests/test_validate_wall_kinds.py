@@ -91,10 +91,22 @@ KEPT = {
     "lo_tree1.101": ("tree-old-round", "tree-old-round-2"),
     "lo_tree2.101": ("tree-old-bent", "tree-old-bent-2"),
     "lo_tree3.101": ("tree-old-slim", "tree-old-slim-2"),
+    "lo_tree4.101": ("willow-with-roots", "willow-with-roots-b", "willow-with-roots-c"),
     "lo_tree5.101": ("tree-ancient-moss", "tree-ancient-moss-2", "tree-ancient-moss-3"),
     "lo_tree6.101": ("tree-ancient-rocks", "tree-ancient-rocks-2", "tree-ancient-rocks-3"),
     "lo_tree7.101": ("tree-giant", "tree-giant-2", "tree-giant-3"),
     "pillar_blue7.101": ("ice-slim", "ice-slim-2", "ice-slim-3"),
+    "reed_small_m1.101": ("reeds-1", "reeds-2", "reeds-3", "reeds-4", "reeds-5", "reeds-6"),
+    "reed_small_m10.101": ("reeds-side-1", "reeds-side-2", "reeds-side-3"),
+    "reed_small_m11.101": ("reeds-side-1-4", "reeds-side-2-4", "reeds-side-3-4"),
+    "reed_small_m2.101": ("reeds-corner-1", "reeds-corner-2", "reeds-corner-3"),
+    "reed_small_m3.101": ("reeds-corner-1-4", "reeds-corner-2-4", "reeds-corner-3-4"),
+    "reed_small_m4.101": ("reeds-corner-1-3", "reeds-corner-2-3", "reeds-corner-3-3"),
+    "reed_small_m5.101": ("reeds-corner-1-2", "reeds-corner-2-2", "reeds-corner-3-2"),
+    "reed_small_m6.101": ("reeds-few-1", "reeds-few-2"),
+    "reed_small_m7.101": ("reeds-few-2-2", "reeds-few-1-2"),
+    "reed_small_m8.101": ("reeds-side-1-3", "reeds-side-2-3", "reeds-side-3-3"),
+    "reed_small_m9.101": ("reeds-side-1-2", "reeds-side-2-2", "reeds-side-3-2"),
     "rock1.101": ("rock-low", "rock-low-2"),
     "rock2.101": ("rock-in-dry-grass", "rock-in-dry-grass-2"),
     "rock_big1.101": ("boulder-1", "boulder-2", "boulder-3", "boulder-1-2"),
@@ -110,6 +122,8 @@ KEPT = {
     "rock_wall7.101": ("crag-blue-2-2", "crag-blue-3-2", "crag-blue-1-2"),
     "rock_wall8.101": ("crag-blue-3-3", "crag-blue-1-3", "crag-blue-2-3"),
     "snowy_autree2.101": ("tree-ball-snow", "tree-ball-snow-2"),
+    "snowy_burnedtree1.101": ("burnt-tree-snow-1", "burnt-tree-snow-2", "burnt-tree-snow-3"),
+    "snowy_burnedtree2.101": ("burnt-tree-white-1", "burnt-tree-white-2", "burnt-tree-white-3"),
     "snowy_pinetree1.101": ("snowy-fir-boughs-narrow", "snowy-fir-needles-narrow", "snowy-fir-dense"),
     "snowy_pinetree2.101": (
         "snowy-fir-boughs-narrow-white", "snowy-fir-needles-narrow-white", "snowy-fir-dense-white",
@@ -119,6 +133,8 @@ KEPT = {
     "snowy_tree_big1.101": ("snowy-fir-boughs", "snowy-fir-needles", "snowy-fir-dense-wide"),
     "snowy_tree_big2.101": ("snowy-fir-boughs-white", "snowy-fir-needles-white", "snowy-fir-dense-wide-white"),
     "snowy_treeb1.101": ("snowy-blue-fir-boughs-small", "snowy-blue-fir-needles-small"),
+    "trash_wood1.101": ("broken-boards", "broken-boards-2"),
+    "trash_wood2.101": ("broken-boards-few", "broken-boards-few-2"),
     "tree20.101": ("tree-loose-yellow", "tree-loose-b-yellow"),
     "tree21.101": ("tree-loose-orange", "tree-loose-b-orange"),
     "tree22.101": ("tree-loose-lime", "tree-loose-b-lime"),
@@ -166,6 +182,7 @@ KEPT = {
     "tree_big5b.101": ("fir-needles-narrow", "fir-boughs-narrow", "fir-dense"),
     "tree_big7.101": ("poplar", "poplar-b"),
     "tree_big7b.101": ("poplar-2", "poplar-b-2"),
+    "tree_burned4.101": ("burnt-tree-1", "burnt-tree-2", "burnt-tree-3"),
     "tree_huge.101": ("tree-huge", "tree-huge-2"),
     "tree_huge2.101": ("tree-huge-3", "tree-huge-4"),
 }
@@ -623,6 +640,7 @@ class ValidateWallKindsTest(unittest.TestCase):
         for picture, looks in KEPT.items():
             weights, picks = {
                 2: ((50, 50), "01010100"), 3: ((34, 33, 33), "11120200"), 4: ((25, 25, 25, 25), "12121310"),
+                6: ((17, 17, 17, 17, 16, 16), "23241411"),
             }[len(looks)]
             self.assertEqual(
                 [(part["look"], part["weight"]) for part in mixes[picture]["of"]], [*zip(looks, weights, strict=True)]

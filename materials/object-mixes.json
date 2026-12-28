@@ -44,6 +44,11 @@
       {"look": "tree-old-slim", "weight": 50},
       {"look": "tree-old-slim-2", "weight": 50}
     ]},
+    "lo_tree4.101": {"seed": 7, "of": [
+      {"look": "willow-with-roots", "weight": 34},
+      {"look": "willow-with-roots-b", "weight": 33},
+      {"look": "willow-with-roots-c", "weight": 33}
+    ]},
     "lo_tree5.101": {"seed": 7, "of": [
       {"look": "tree-ancient-moss", "weight": 34},
       {"look": "tree-ancient-moss-2", "weight": 33},
@@ -63,6 +68,62 @@
       {"look": "ice-slim", "weight": 34},
       {"look": "ice-slim-2", "weight": 33},
       {"look": "ice-slim-3", "weight": 33}
+    ]},
+    "reed_small_m1.101": {"seed": 7, "of": [
+      {"look": "reeds-1", "weight": 17},
+      {"look": "reeds-2", "weight": 17},
+      {"look": "reeds-3", "weight": 17},
+      {"look": "reeds-4", "weight": 17},
+      {"look": "reeds-5", "weight": 16},
+      {"look": "reeds-6", "weight": 16}
+    ]},
+    "reed_small_m10.101": {"seed": 7, "of": [
+      {"look": "reeds-side-1", "weight": 34},
+      {"look": "reeds-side-2", "weight": 33},
+      {"look": "reeds-side-3", "weight": 33}
+    ]},
+    "reed_small_m11.101": {"seed": 7, "of": [
+      {"look": "reeds-side-1-4", "weight": 34},
+      {"look": "reeds-side-2-4", "weight": 33},
+      {"look": "reeds-side-3-4", "weight": 33}
+    ]},
+    "reed_small_m2.101": {"seed": 7, "of": [
+      {"look": "reeds-corner-1", "weight": 34},
+      {"look": "reeds-corner-2", "weight": 33},
+      {"look": "reeds-corner-3", "weight": 33}
+    ]},
+    "reed_small_m3.101": {"seed": 7, "of": [
+      {"look": "reeds-corner-1-4", "weight": 34},
+      {"look": "reeds-corner-2-4", "weight": 33},
+      {"look": "reeds-corner-3-4", "weight": 33}
+    ]},
+    "reed_small_m4.101": {"seed": 7, "of": [
+      {"look": "reeds-corner-1-3", "weight": 34},
+      {"look": "reeds-corner-2-3", "weight": 33},
+      {"look": "reeds-corner-3-3", "weight": 33}
+    ]},
+    "reed_small_m5.101": {"seed": 7, "of": [
+      {"look": "reeds-corner-1-2", "weight": 34},
+      {"look": "reeds-corner-2-2", "weight": 33},
+      {"look": "reeds-corner-3-2", "weight": 33}
+    ]},
+    "reed_small_m6.101": {"seed": 7, "of": [
+      {"look": "reeds-few-1", "weight": 50},
+      {"look": "reeds-few-2", "weight": 50}
+    ]},
+    "reed_small_m7.101": {"seed": 7, "of": [
+      {"look": "reeds-few-2-2", "weight": 50},
+      {"look": "reeds-few-1-2", "weight": 50}
+    ]},
+    "reed_small_m8.101": {"seed": 7, "of": [
+      {"look": "reeds-side-1-3", "weight": 34},
+      {"look": "reeds-side-2-3", "weight": 33},
+      {"look": "reeds-side-3-3", "weight": 33}
+    ]},
+    "reed_small_m9.101": {"seed": 7, "of": [
+      {"look": "reeds-side-1-2", "weight": 34},
+      {"look": "reeds-side-2-2", "weight": 33},
+      {"look": "reeds-side-3-2", "weight": 33}
     ]},
     "rock1.101": {"seed": 7, "of": [
       {"look": "rock-low", "weight": 50},
@@ -132,6 +193,16 @@
       {"look": "tree-ball-snow", "weight": 50},
       {"look": "tree-ball-snow-2", "weight": 50}
     ]},
+    "snowy_burnedtree1.101": {"seed": 7, "of": [
+      {"look": "burnt-tree-snow-1", "weight": 34},
+      {"look": "burnt-tree-snow-2", "weight": 33},
+      {"look": "burnt-tree-snow-3", "weight": 33}
+    ]},
+    "snowy_burnedtree2.101": {"seed": 7, "of": [
+      {"look": "burnt-tree-white-1", "weight": 34},
+      {"look": "burnt-tree-white-2", "weight": 33},
+      {"look": "burnt-tree-white-3", "weight": 33}
+    ]},
     "snowy_pinetree1.101": {"seed": 7, "of": [
       {"look": "snowy-fir-boughs-narrow", "weight": 34},
       {"look": "snowy-fir-needles-narrow", "weight": 33},
@@ -163,6 +234,14 @@
     "snowy_treeb1.101": {"seed": 7, "of": [
       {"look": "snowy-blue-fir-boughs-small", "weight": 50},
       {"look": "snowy-blue-fir-needles-small", "weight": 50}
+    ]},
+    "trash_wood1.101": {"seed": 7, "of": [
+      {"look": "broken-boards", "weight": 50},
+      {"look": "broken-boards-2", "weight": 50}
+    ]},
+    "trash_wood2.101": {"seed": 7, "of": [
+      {"look": "broken-boards-few", "weight": 50},
+      {"look": "broken-boards-few-2", "weight": 50}
     ]},
     "tree20.101": {"seed": 7, "of": [
       {"look": "tree-loose-yellow", "weight": 50},
@@ -364,6 +443,11 @@
     "tree_big7b.101": {"seed": 7, "of": [
       {"look": "poplar-2", "weight": 50},
       {"look": "poplar-b-2", "weight": 50}
+    ]},
+    "tree_burned4.101": {"seed": 7, "of": [
+      {"look": "burnt-tree-1", "weight": 34},
+      {"look": "burnt-tree-2", "weight": 33},
+      {"look": "burnt-tree-3", "weight": 33}
     ]},
     "tree_huge.101": {"seed": 7, "of": [
       {"look": "tree-huge", "weight": 50},

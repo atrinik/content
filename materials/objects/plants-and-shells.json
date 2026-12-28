@@ -1,0 +1,207 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [389, 364],
+   "color": "plants-and-shells.png",
+   "relief": "plants-and-shells-relief.png"
+  },
+  "half": {
+   "size": [210, 199],
+   "color": "plants-and-shells-half.png",
+   "relief": "plants-and-shells-half-relief.png"
+  }
+ },
+ "kinds": {
+  "bush-low-1": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [187, 182, 100, 69, 39, 47],
+     "half": [101, 98, 52, 36, 20, 24]
+    }
+   ]
+  },
+  "bush-low-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [81, 2, 108, 91, 49, 71],
+     "half": [45, 2, 57, 47, 26, 36]
+    }
+   ]
+  },
+  "bush-low-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [273, 2, 112, 80, 46, 57],
+     "half": [148, 2, 58, 42, 24, 29]
+    }
+   ]
+  },
+  "bush-with-red-flowers": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [103, 182, 82, 70, 30, 55],
+     "half": [2, 98, 43, 38, 16, 29]
+    }
+   ]
+  },
+  "daffodil-magenta": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 104, 72, 76, 29, 60],
+     "half": [2, 56, 39, 40, 15, 31]
+    }
+   ]
+  },
+  "daffodil-red": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [76, 104, 72, 76, 29, 60],
+     "half": [43, 56, 39, 40, 15, 31]
+    }
+   ]
+  },
+  "daffodil-white": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [224, 104, 72, 76, 29, 60],
+     "half": [125, 56, 39, 40, 15, 31]
+    }
+   ]
+  },
+  "daffodil-yellow": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [150, 104, 72, 76, 29, 60],
+     "half": [84, 56, 39, 40, 15, 31]
+    }
+   ]
+  },
+  "grey-mushrooms": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [68, 254, 106, 61, 56, 31],
+     "half": [2, 138, 55, 33, 29, 17]
+    }
+   ]
+  },
+  "potted-palm": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 77, 100, 30, 84],
+     "half": [2, 2, 41, 52, 16, 43]
+    }
+   ]
+  },
+  "potted-plant-1": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 254, 64, 62, 24, 48],
+     "half": [59, 138, 34, 33, 13, 25]
+    }
+   ]
+  },
+  "potted-plant-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [289, 182, 61, 64, 24, 50],
+     "half": [155, 98, 33, 34, 13, 26]
+    }
+   ]
+  },
+  "potted-plant-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [176, 254, 65, 55, 24, 41],
+     "half": [95, 138, 35, 30, 13, 22]
+    }
+   ]
+  },
+  "potted-plant-large": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [191, 2, 80, 88, 31, 71],
+     "half": [104, 2, 42, 47, 17, 37]
+    }
+   ]
+  },
+  "pumpkin": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 318, 92, 44, 38, 26],
+     "half": [2, 173, 48, 24, 20, 14]
+    }
+   ]
+  },
+  "pumpkin-vine": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [243, 254, 113, 45, 48, 26],
+     "half": [132, 138, 58, 25, 25, 14]
+    }
+   ]
+  },
+  "shell-fan": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [303, 318, 75, 31, 35, 16],
+     "half": [167, 173, 40, 18, 19, 9]
+    }
+   ]
+  },
+  "shell-pair": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [173, 318, 66, 36, 29, 16],
+     "half": [95, 173, 35, 20, 16, 9]
+    }
+   ]
+  },
+  "shell-spiral": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [241, 318, 60, 36, 22, 25],
+     "half": [132, 173, 33, 20, 13, 13]
+    }
+   ]
+  },
+  "starfish": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [96, 318, 75, 39, 36, 19],
+     "half": [52, 173, 41, 22, 20, 11]
+    }
+   ]
+  },
+  "thorns": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 182, 99, 70, 40, 47],
+     "half": [47, 98, 52, 37, 21, 24]
+    }
+   ]
+  }
+ }
+}

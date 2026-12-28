@@ -1,6 +1,6 @@
 # Figures
 
-A man, a woman, a dwarf man, children, teens and 16 figures of creatures: 5054 pictures and 52 figure files.
+A man, a woman, a dwarf man, children, teens and 21 figures of creatures: 5074 pictures and 62 figure files.
 
 | Part | Source | Author | Licence | Address |
 | --- | --- | --- | --- | --- |
@@ -23,9 +23,10 @@ A man, a woman, a dwarf man, children, teens and 16 figures of creatures: 5054 p
 | **The two snowmen:** shape and movements, changed for these figures | Living Snowman | Asgart | **CC BY 4.0** | https://www.fab.com/listings/d7a25487-9c9c-4000-a730-ec15e3d725d3 |
 | Frog, snake, spiders, wasp and bee: shape and movements, changed for these figures | Easy Enemy Pack | Quaternius | CC0 1.0 | https://quaternius.com/packs/easyenemy.html |
 | Bat and skeletons: shape and movements, changed for these figures | Animated Monster Pack | Quaternius | CC0 1.0 | https://quaternius.com/packs/animatedmonster.html |
-| Puddings, blobs and cube; colours, surfaces and light of all these creatures; clothes and weapons of the skeletons | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
+| Wolves, dog and deer: shape and movements, changed for these figures | Ultimate Animated Animals | Quaternius | CC0 1.0 | https://quaternius.com/packs/ultimateanimatedanimals.html |
+| Puddings, blobs, cube, slimes and jellies; colours, surfaces and light of all these creatures; clothes and weapons of the skeletons | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
 
-The licence text in each of the four packs for people says CC0 1.0. The pages of the two packs for creatures say so, too.
+The licence text in each of the four packs for people says CC0 1.0. The pages of the three packs for creatures say so, too.
 
 **The snowmen need this credit** wherever they are shown or passed on:
 

@@ -7,7 +7,15 @@
     "blob_poison": {"model": "blob", "dyes": [[0, 216, 108]]},
     "blob_quivering": {"model": "blob_veined", "dyes": []},
     "cube_gel": {"model": "cube", "dyes": [[140, 140, 142]]},
+    "deer": {"model": "deer", "dyes": [[138, 82, 40], [200, 164, 124]]},
+    "dog_brown": {"model": "dog", "dyes": [[184, 120, 56], [220, 174, 112]]},
     "frog": {"model": "frog", "dyes": []},
+    "gray_ooze": {"model": "slime", "dyes": [[112, 112, 112]]},
+    "jelly_blue": {"model": "jelly", "dyes": [[0, 112, 224], [0, 112, 224]]},
+    "jelly_green": {"model": "jelly", "dyes": [[80, 160, 0], [80, 160, 0]]},
+    "jelly_ochre": {"model": "jelly", "dyes": [[165, 123, 0], [165, 123, 0]]},
+    "jelly_red": {"model": "jelly", "dyes": [[216, 0, 0], [216, 0, 0]]},
+    "jelly_spotted": {"model": "jelly", "dyes": [[0, 112, 224], [200, 0, 0]]},
     "pudding_black": {"model": "pudding", "dyes": [[34, 32, 32], [96, 48, 0]]},
     "pudding_blue": {"model": "pudding", "dyes": [[0, 64, 128], [170, 0, 0]]},
     "pudding_brown": {"model": "pudding", "dyes": [[132, 66, 0], [170, 0, 0]]},
@@ -21,11 +29,15 @@
     "skel_fighter2": {"model": "skeleton_2", "dyes": []},
     "skel_fighter3": {"model": "skeleton_3", "dyes": []},
     "skel_mage": {"model": "skeleton_mage", "dyes": []},
+    "slime": {"model": "slime", "dyes": [[62, 124, 0]]},
+    "slime_blue": {"model": "slime", "dyes": [[62, 120, 240]]},
     "snake": {"model": "snake", "dyes": []},
     "snowman_evil": {"model": "snowman", "dyes": []},
     "snowman_evil2": {"model": "snowman_giant", "dyes": []},
     "spider": {"model": "spider", "dyes": [[124, 62, 0], [44, 20, 6], [240, 200, 40]]},
     "spider_widow": {"model": "spider", "dyes": [[66, 63, 64], [176, 40, 4], [240, 50, 10]]},
-    "wasp_giant": {"model": "wasp", "dyes": [[232, 174, 0], [24, 22, 20]]}
+    "wasp_giant": {"model": "wasp", "dyes": [[232, 174, 0], [24, 22, 20]]},
+    "wolf": {"model": "wolf", "dyes": [[92, 92, 92], [168, 168, 164], [216, 176, 64]]},
+    "wolf_winter": {"model": "wolf", "dyes": [[152, 152, 155], [212, 212, 212], [214, 24, 24]]}
   }
 }

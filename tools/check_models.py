@@ -19,7 +19,10 @@ import sys
 from pathlib import Path
 
 LICENCE, AUTHOR = "CC-BY-4.0", "Seraphina Studios"
-PACKS = "Fantasy Props MegaKit|Medieval Village MegaKit|Stylized Nature MegaKit|Easy Enemy Pack|Animated Monster Pack"
+PACKS = "|".join((
+    "Fantasy Props MegaKit", "Medieval Village MegaKit", "Stylized Nature MegaKit",
+    "Easy Enemy Pack", "Animated Monster Pack", "Ultimate Animated Animals",
+))
 # Models of other authors that are not in the public domain. Each has to be named with its address.
 OTHERS = r"Living Snowman by Asgart \(CC BY 4\.0\), https://www\.fab\.com/listings/d7a25487-9c9c-4000-a730-ec15e3d725d3, changed"
 SOURCE = re.compile(

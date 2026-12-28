@@ -291,8 +291,8 @@ that the server sends. Neither the name of the person nor their gear changes any
 ## Creatures
 
 `figures/creatures.json` says which creature is drawn as which figure, by the name of the animation
-that the server sends: 26 creatures and 16 figures so far. A creature that is not in it stays as it is.
-No client draws them yet. Its form is `schemas/figure-creatures-v1/creatures.schema.json`.
+that the server sends: 38 creatures and 21 figures so far. A creature that is not in it stays as it is.
+The web client draws the rats, and the others only once it takes a release with them. The form is `schemas/figure-creatures-v1/creatures.schema.json`.
 
 ```json
 "figures": {"rat": {"head": 19, "walk": 0.406}},
@@ -313,6 +313,9 @@ No client draws them yet. Its form is `schemas/figure-creatures-v1/creatures.sch
 - **Points:** `head`, and `hit`, where a hit shows.
 - **The giant snowman has one set of pictures** for both sizes, because it is so large. Both files are the
   same, and `pixels` is 1 in both. So always take `pixels` from the file.
+- **The edge of the slime is see-through,** so draw it with its alpha.
+- **Jellies of one colour have two numbers** that differ a little, for body and spots. With them both look the
+  same, so do not make them equal.
 - **The two snowmen need a credit** to Asgart wherever they are shown: `figures/credits.md` has its words.
 
 [3D models](MODELS.md#creatures) have a list of their own, with other colours.

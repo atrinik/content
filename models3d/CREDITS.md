@@ -23,6 +23,7 @@ They ask for no credit; we name them anyway.
 | Stylized Nature MegaKit, https://quaternius.com | Quaternius | Trees, bushes, herbs, flowers, mushrooms, stones |
 | Easy Enemy Pack, https://quaternius.com/packs/easyenemy.html | Quaternius | Rat, frog, snake, spider, wasp |
 | Animated Monster Pack, https://quaternius.com/packs/animatedmonster.html | Quaternius | Bat, skeletons |
+| Ultimate Animated Animals, https://quaternius.com/packs/ultimateanimatedanimals.html | Quaternius | Wolf, dog, deer |
 | Living Snowman, https://www.fab.com/listings/d7a25487-9c9c-4000-a730-ec15e3d725d3 | Asgart, **CC BY 4.0** | Snowmen |
 | Planks 037 A, https://ambientcg.com/view?id=Planks037A | ambientCG | The wood in `pictures/goods.png` |
 | Rock Face 03, https://polyhaven.com/a/rock_face_03 | Dario Barresi and Rico Cilliers, Poly Haven | The rock in `pictures/goods.png` |
@@ -43,7 +44,8 @@ The other creatures have another size, a simple version for the distance, and ou
 - **Snowmen:** fewer triangles. Hopping, attacking, being hit and falling are partly made by us.
 - **Frog:** a tongue, and a lower seat. **Snake:** being hit and dying. **Spider and wasp:** being hit.
 - **Skeletons:** a smaller head, eye holes, clothes, the robe of the mage, swords and a shield.
-- **Puddings, blobs and the cube** are our own.
+- **Wolf:** it stands with its head low. **Dog:** the Shiba Inu of the pack, in brown. **Deer:** the stag.
+- **Puddings, blobs, the cube, slimes and jellies** are our own.
 
 ## Each model
 
@@ -154,6 +156,11 @@ The same is written inside each file. "own work" means that we built the shape o
 | skeleton_mage | Animated Monster Pack | Skeleton | - |
 | snowman | Living Snowman | - | - |
 | snowman_giant | Living Snowman | - | - |
+| slime | own work | - | - |
+| jelly | own work | - | - |
+| wolf | Ultimate Animated Animals | Wolf | - |
+| dog | Ultimate Animated Animals | ShibaInu | - |
+| deer | Ultimate Animated Animals | Stag | - |
 | pudding | own work | - | - |
 | blob | own work | - | - |
 | blob_veined | own work | - | - |

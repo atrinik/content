@@ -10,5 +10,5 @@ They were made from photographs and textures that are CC0 1.0
 with their authors. This licence changes nothing for those sources.
 
 It does not cover kinds.json, ground-kinds.json, thing-kinds.json, object-kinds.json,
-object-mixes.json or item-kinds.json. The directories ground, things, objects and
-items have a COPYING of their own.
+object-mixes.json or item-kinds.json. The directories ground, things, objects,
+items and water have a COPYING of their own.

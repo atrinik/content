@@ -111,6 +111,7 @@ def main() -> int:
             "tools.tests.test_world_weather",
             "tools.tests.test_world_ages",
             "tools.tests.test_world_young",
+            "tools.tests.test_world_faces",
         ],
         cwd=ROOT,
         check=True,

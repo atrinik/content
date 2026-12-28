@@ -11,7 +11,7 @@ import subprocess
 import sys
 from typing import Any, Mapping, Optional, Sequence
 
-from . import ConversionError, ages, weather, young
+from . import ConversionError, ages, faces, weather, young
 from .compare import compare
 from .changes import changes
 from .names import names
@@ -25,6 +25,7 @@ from .world import Builder, World, write
 
 REPORT = "report.json"
 REPORT_FORMATS = (  # The current one first.
+    "atrinik.world-conversion/13",
     "atrinik.world-conversion/12",
     "atrinik.world-conversion/11",
     "atrinik.world-conversion/10",
@@ -182,6 +183,10 @@ def convert(
     _write(output, report)
     changed = {**added.documents, **sky.documents}
     changed.update(young.add({**world.documents, **changed}))
+    given = faces.add({**world.documents, **changed})
+    report["faces"] = given.report
+    _write(output, report)
+    changed.update(given.documents)
     changed.update(ages.add({**world.documents, **changed}))
     write(world._replace(documents=changed), output / "world")
     if tilewright:

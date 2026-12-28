@@ -136,7 +136,9 @@
   Something new on a map around Brynknot that stands where plants for dyes lie fails the
   conversion: move the plant in `tools/world_conversion/newcomers.json` (`docs/WORLD_DYES.md`).
   The same goes for the places of teens, and for the names of people who became one, in
-  `tools/world_conversion/young.json` (`docs/WORLD_AGES.md`).
+  `tools/world_conversion/young.json` (`docs/WORLD_AGES.md`), and for those of thelra and
+  of guards with a name in `tools/world_conversion/faces.json`. A new name of a guard goes there too
+  (`docs/WORLD_LOOKS.md`).
   A new script needs an owner, and a changed script of a trigger the same change, in
   `tools/world_conversion/triggers.json` (`docs/WORLD_TRIGGERS.md`). A new region under the
   open sky, floor, clothing material, fire or lamp needs a line in

@@ -354,10 +354,10 @@ shows says nothing about what one can win from them.
   the people is not offered.
 
 So far these are 37 thelra, 42 humans and 6 drow. The thelra, and the guards from `guard_2` to `guard_5`,
-have names that the converted world does not have yet, so nothing shows these looks. All others go by the
-names that they have today. A client shows them as soon as it reads the list, on Classic's servers as well.
-Whoever has such a name looks like that, as with the old pictures: until the thelra have their own names,
-those with `mage_old` or `woman_old` look like that human. On Classic's servers three people whom the new
+have names that only the [converted world](WORLD_LOOKS.md#people-with-looks-of-their-own) has. All others go by the
+names that they have in Classic. A client shows them as soon as it reads the list, on Classic's servers as well.
+Whoever has such a name looks like that, as with the old pictures: on Classic's servers, thelra
+with `mage_old` or `woman_old` look like that human. On Classic's servers three people whom the new
 world makes teens still go by `female1` and `female3`, so there they look grown up, as they always have.
 
 The skins `drow_ash`, `drow_dusk` and `drow_night` are only for the drow of the world. No people is offered
@@ -448,8 +448,9 @@ a client reads them in this file, by the number of the people. Classic keeps its
   their old pictures until then.
 - **The thelra** have everything that the others have, and more. They wear `hair_parted` or
   `hair_shoulder` and `ears_upright_l` until they choose something else.
-  23 thelra who live in the world have the animations `thelra_male` and `thelra_female` as well, so they
-  get the new bodies too, in plain clothes.
+  On Classic's servers, 22 thelra who live in the world have the animations `thelra_male` and `thelra_female`
+  as well, so they get the new bodies too, in plain clothes. In the converted world each has
+  [a look of their own](WORLD_LOOKS.md#people-with-looks-of-their-own).
 - **What only thelra get:** the skins from 11 to 18, `hair_mane`, horns and a tail.
 
 ### More than one colour

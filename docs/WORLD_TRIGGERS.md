@@ -91,7 +91,7 @@ Now it holds two things. The boat from the Deserted Island goes straight to Bryn
 because Incuna comes later. Until then nobody and no sign on the ship in Brynknot offers the
 way back to Incuna. And Teldach in the Wizards' Tower answers two more questions, about the ears of the
 thelra and what else they can look like, because only the new world has their [new bodies](FIGURES.md).
-He has one himself there, instead of the picture of an old human mage.
+He has one himself there, see [Looks of their own](WORLD_LOOKS.md#people-with-looks-of-their-own).
 
 ## What is left
 

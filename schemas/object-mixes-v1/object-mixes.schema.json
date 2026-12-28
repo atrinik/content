@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atrinik.org/schema/content/object-mixes-v1/object-mixes.schema.json",
+  "title": "Which new pictures an old one gets by the place of its square",
+  "description": "materials/object-mixes.json. docs/OBJECT_PICTURES.md explains the fields and the pick. tools/validate_wall_kinds.py checks what a schema cannot.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "pictures"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "pictures": {
+      "description": "By the whole name of the old picture.",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/mix"
+      }
+    }
+  },
+  "$defs": {
+    "mix": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "seed",
+        "of"
+      ],
+      "properties": {
+        "seed": {
+          "description": "Where the hash of the square begins. A larger number would lose digits in JavaScript.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "of": {
+          "description": "The looks. Their order counts for the pick, so it never changes.",
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/part"
+          }
+        }
+      }
+    },
+    "part": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "look",
+        "weight"
+      ],
+      "properties": {
+        "look": {
+          "description": "The new picture, a name in one of the lists in materials/objects.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+        },
+        "weight": {
+          "description": "Its share. All weights of a mix are 100 together.",
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

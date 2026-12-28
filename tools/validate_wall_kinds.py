@@ -414,7 +414,7 @@ def _check_objects(root: Path, sheets: Mapping[str, Mapping[str, Any]], schema: 
     for picture, look in table["pictures"].items():
         if picture not in pictures:
             report.add("no-such-picture", picture=picture)
-        for kind in look.values():
+        for kind in (look[field] for field in ("kind", "raised") if field in look):
             used.add(kind)
             if kind not in kinds:
                 report.add("unknown-object", picture=picture, kind=kind)

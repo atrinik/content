@@ -483,7 +483,7 @@ class ValidateWallKindsTest(unittest.TestCase):
     def test_objects_replace_old_pictures(self):
         self.objects()
         self.assertEqual(self.codes(), [])
-        self.objects({"bed.101": {"kind": "bed", "raised": "tree"}})
+        self.objects({"bed.101": {"kind": "bed", "raised": "tree", "lowers": 8}})
         self.assertEqual(self.codes(), [])
         bed = {"bed.101": {"kind": "bed"}}
         for more, code in (

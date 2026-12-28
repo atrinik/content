@@ -11,6 +11,8 @@ draw the world from pictures. **No client draws them yet.**
 - `kind`: the new picture, a name in `indoors.json` or `outdoors.json`. No name is in both.
 - `raised`: another one for a thing that stands higher than the ground, with `z` above 0. Only candles
   have it: the tall candlestick stands on the floor, the short one on a table.
+- `lowers`: how many pixels lower the top of the new picture is than that of the old one. Only the
+  small tables have it. What stands on such a table comes down by as much.
 
 A picture that is not in the table stays as it is. A client ignores fields that it does not know. A
 change of what a field means raises `version`. The form is
@@ -41,9 +43,9 @@ never to mirror a picture.
 - **Burning wall torches** have three moments. The old names `.111` to `.114` show the first, second,
   third and second, so the animation keeps its speed. The flame is in the picture, and its light comes
   from the game.
-- **Tables are 8 pixels lower than the old ones.** In the maps, 58 things on 52 tables have a `z` that
-  fits the old height, so with the new tables they would float. A client that draws the tables has to
-  draw these things 8 pixels lower. None of them is in the area where new characters begin. The maps
+- **Small tables are 8 pixels lower than the old ones.** In the maps, 58 things on 52 tables have a `z`
+  that fits the old height, so with the new tables they would float. A client that draws the tables has
+  to draw these things lower, by `lowers`. What hangs on a wall in the same square stays where it is. None of them is in the area where new characters begin. The maps
   stay as they are, because Classic uses them too.
 
 ## Credit and release

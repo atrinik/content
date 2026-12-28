@@ -1,0 +1,230 @@
+{
+  "version": 1,
+  "kinds": {
+    "lively": [
+      {
+        "map_color": "#4a9094",
+        "full": {
+          "file": "lively-1.png",
+          "size": [
+            768,
+            384
+          ],
+          "bytes": 189610,
+          "sha256": "7331427c275df6472e1c001f748e9ba86619337aaf329371d17c9e133b261355"
+        },
+        "half": {
+          "file": "lively-1-half.png",
+          "size": [
+            384,
+            192
+          ],
+          "bytes": 62888,
+          "sha256": "59f56ec1dd0fa5467161586ae18a187ca4a364078526479cd714fb055fd9dfc9"
+        }
+      },
+      {
+        "map_color": "#317086",
+        "full": {
+          "file": "lively-2.png",
+          "size": [
+            768,
+            384
+          ],
+          "bytes": 188182,
+          "sha256": "0e84f747046a7fd7f03c27d8c934f62b48330893d016014cfc5261a9aa65be60"
+        },
+        "half": {
+          "file": "lively-2-half.png",
+          "size": [
+            384,
+            192
+          ],
+          "bytes": 63447,
+          "sha256": "ba5b464007d136ea1ec9b97cfdb90129eb7dcd06970dab15bfda7815ff0e9f9f"
+        }
+      },
+      {
+        "map_color": "#235476",
+        "full": {
+          "file": "lively-3.png",
+          "size": [
+            768,
+            384
+          ],
+          "bytes": 173658,
+          "sha256": "a2ddbceec2bd8bdfa6f398e0e13bce3ba5523fb26b25eb4eb5d45e2fbebc3432"
+        },
+        "half": {
+          "file": "lively-3-half.png",
+          "size": [
+            384,
+            192
+          ],
+          "bytes": 59567,
+          "sha256": "ee9b811c30167f0afc6d10d81dccad0523684e59fa6b7a65a5f7ffe55d9100af"
+        }
+      }
+    ],
+    "calm": [
+      {
+        "map_color": "#589890",
+        "full": {
+          "file": "calm-1.png",
+          "size": [
+            768,
+            384
+          ],
+          "bytes": 271282,
+          "sha256": "746a22b4be9b0ab6d846341cd9f7d01c5bbc9a86af0cfb1968cf07ccc07acd2c"
+        },
+        "half": {
+          "file": "calm-1-half.png",
+          "size": [
+            384,
+            192
+          ],
+          "bytes": 82699,
+          "sha256": "3217f8eed24d4d6dcf449c91041023e25b1cb1a3f4f5ce849736a9461c067f90"
+        }
+      },
+      {
+        "map_color": "#347a8a",
+        "full": {
+          "file": "calm-2.png",
+          "size": [
+            768,
+            384
+          ],
+          "bytes": 168890,
+          "sha256": "b3dc28053fb04583f6db1f4084bfaa20aefcb7334d02665209db1431b0a83410"
+        },
+        "half": {
+          "file": "calm-2-half.png",
+          "size": [
+            384,
+            192
+          ],
+          "bytes": 55267,
+          "sha256": "c10d4651e9e68fcb35527ff79ed70a590667cca29f68d6724e17201481667306"
+        }
+      },
+      {
+        "map_color": "#245a7a",
+        "full": {
+          "file": "calm-3.png",
+          "size": [
+            768,
+            384
+          ],
+          "bytes": 92210,
+          "sha256": "54c16ea48e383b2abb102ab9caaa92430d6fcacc0de5e073683ac8fa1593b880"
+        },
+        "half": {
+          "file": "calm-3-half.png",
+          "size": [
+            384,
+            192
+          ],
+          "bytes": 33711,
+          "sha256": "f302ac2aca0ece2ff7237e4ecdb686a62390d7b7ef3113049ca287d603ea6819"
+        }
+      }
+    ],
+    "dark": [
+      {
+        "map_color": "#3a5c5e",
+        "full": {
+          "file": "dark-1.png",
+          "size": [
+            768,
+            384
+          ],
+          "bytes": 98971,
+          "sha256": "5d7192584e1dff93898bf0004c7143cbc7d3bb2db42229d21f05a429b2952655"
+        },
+        "half": {
+          "file": "dark-1-half.png",
+          "size": [
+            384,
+            192
+          ],
+          "bytes": 35254,
+          "sha256": "845ef64ed851ee52a56f8382db43238c3e5126d06d1831161b2db79a05d01830"
+        }
+      },
+      {
+        "map_color": "#2a4a54",
+        "full": {
+          "file": "dark-2.png",
+          "size": [
+            768,
+            384
+          ],
+          "bytes": 99273,
+          "sha256": "4b70360f6fda7622abb121b9898a4a36f60930f601c0540e8d9c2ed737e809d7"
+        },
+        "half": {
+          "file": "dark-2-half.png",
+          "size": [
+            384,
+            192
+          ],
+          "bytes": 35950,
+          "sha256": "37eac0b3e914d1056be284ef16f23ba9c22cff52ebeca91fe107008f84aea709"
+        }
+      },
+      {
+        "map_color": "#1e3846",
+        "full": {
+          "file": "dark-3.png",
+          "size": [
+            768,
+            384
+          ],
+          "bytes": 88998,
+          "sha256": "e925aabdcbb8b69631a0f18a42e1cf959dee956743539d296776343cc226ad91"
+        },
+        "half": {
+          "file": "dark-3-half.png",
+          "size": [
+            384,
+            192
+          ],
+          "bytes": 32658,
+          "sha256": "32a4c8570c53c1360277f483b88c5e7129d52dd9b17b188feae984bfa756d37e"
+        }
+      }
+    ]
+  },
+  "waves": {
+    "file": "waves.png",
+    "size": [
+      1536,
+      1536
+    ],
+    "bytes": 295990,
+    "sha256": "825ef001d156c4720ebec88f31924fca82201f4a1e744022c03a4a3c6106981a",
+    "moment": [
+      768,
+      384
+    ],
+    "columns": 2,
+    "moments": 8
+  },
+  "rings": {
+    "file": "rings.png",
+    "size": [
+      384,
+      1536
+    ],
+    "bytes": 86825,
+    "sha256": "7228aefedfa0ab6d7c9e9e543aa940ee833605f772d9a01e916d2913a241a330",
+    "moment": [
+      384,
+      192
+    ],
+    "columns": 1,
+    "moments": 8
+  }
+}

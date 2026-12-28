@@ -248,16 +248,16 @@ bone_devil	Creatures and people	old	27	0
 bone_skull.101	Bones and graves	waits	213	91
 bones1.101	Bones and graves	waits	236	98
 bones10.101	Bones and graves	old	0	0
-bones11.101	Bones and graves	old	1	0
-bones12.101	Bones and graves	old	1	0
+bones11.101	Bones and graves	waits	1	0
+bones12.101	Bones and graves	waits	1	0
 bones2.101	Bones and graves	waits	39	29
 bones3.101	Bones and graves	waits	37	27
-bones4.101	Bones and graves	old	13	0
+bones4.101	Bones and graves	waits	13	0
 bones5.101	Bones and graves	old	0	0
 bones6.101	Bones and graves	old	0	0
 bones7.101	Bones and graves	old	0	0
-bones8.101	Bones and graves	old	3	0
-bones9.101	Bones and graves	old	1	0
+bones8.101	Bones and graves	waits	3	0
+bones9.101	Bones and graves	waits	1	0
 book.101	All else	waits	1	0
 book_blue.101	All else	waits	1	0
 book_cleric.101	All else	waits	0	0
@@ -320,7 +320,7 @@ border_wall_w1.101	Edges and stains on the ground	old	1200	0
 border_wall_w2.101	Edges and stains on the ground	old	45	0
 border_wall_w3.101	Edges and stains on the ground	old	0	0
 border_wall_w4.101	Edges and stains on the ground	old	3	0
-boulder.101	Loose rock and crystals	old	5	0
+boulder.101	Loose rock and crystals	waits	5	0
 bow.101	All else	waits	0	0
 bow_long.101	All else	waits	0	0
 bow_short.101	All else	waits	1	0
@@ -577,14 +577,14 @@ cave_deco1.131	Rock and slopes	old	1	0
 cave_deco2.111	Rock and slopes	old	1	0
 cave_deco3.111	Rock and slopes	old	6	0
 cave_deco3.131	Rock and slopes	old	1	0
-cave_deco_f1.101	Rock and slopes	old	48	0
-cave_deco_f2.101	Rock and slopes	old	39	0
-cave_deco_f3.101	Rock and slopes	old	64	0
-cave_deco_f4.101	Rock and slopes	old	65	0
-cave_deco_f5.101	Rock and slopes	old	44	0
-cave_deco_f6.101	Rock and slopes	old	55	0
-cave_deco_f7.101	Rock and slopes	old	50	0
-cave_deco_f8.101	Rock and slopes	old	53	0
+cave_deco_f1.101	Rock and slopes	waits	48	0
+cave_deco_f2.101	Rock and slopes	waits	39	0
+cave_deco_f3.101	Rock and slopes	waits	64	0
+cave_deco_f4.101	Rock and slopes	waits	65	0
+cave_deco_f5.101	Rock and slopes	waits	44	0
+cave_deco_f6.101	Rock and slopes	waits	55	0
+cave_deco_f7.101	Rock and slopes	waits	50	0
+cave_deco_f8.101	Rock and slopes	waits	53	0
 cave_deco_full.u.111	Rock and slopes	old	1	0
 cave_deco_full.u.131	Rock and slopes	old	1	0
 cave_deco_w1.u.151	Rock and slopes	old	3	0
@@ -600,8 +600,8 @@ cave_pillar3.101	Statues, altars and pillars	waits	38	3
 cave_pillar4.101	Statues, altars and pillars	waits	56	5
 cave_pillar5.101	Statues, altars and pillars	waits	44	2
 chain_hauberk.101	All else	waits	0	0
-chained_skel.111	Bones and graves	old	9	0
-chained_skel.171	Bones and graves	old	4	0
+chained_skel.111	Bones and graves	waits	9	0
+chained_skel.171	Bones and graves	waits	4	0
 chainmail.101	All else	waits	0	0
 chainpants.101	All else	waits	0	0
 chains1.u.131	Flags and hangings	old	17	0
@@ -706,8 +706,8 @@ club_giant.101	All else	waits	0	0
 club_giant_spiked.101	All else	waits	0	0
 club_spiked.101	All else	waits	0	0
 coat.101	All else	waits	0	0
-coffin_stone.111	Bones and graves	old	1	0
-coffin_stone.131	Bones and graves	old	2	0
+coffin_stone.111	Bones and graves	waits	1	0
+coffin_stone.131	Bones and graves	waits	2	0
 coffin_wood.111	Bones and graves	old	0	0
 coif_chain.101	All else	waits	0	0
 coif_scale.101	All else	waits	0	0
@@ -718,10 +718,10 @@ constr_build.101	All else	waits	1	0
 constr_remove.101	All else	waits	1	0
 cookie.101	All else	waits	0	0
 coppercoin.101	All else	waits	2	0
-corpse_default.101	Bones and graves	old	3	0
+corpse_default.101	Bones and graves	waits	3	0
 corpse_goblinoid.101	Bones and graves	old	0	0
 corpse_golem.101	Bones and graves	old	0	0
-corpse_human.101	Bones and graves	old	39	0
+corpse_human.101	Bones and graves	waits	39	0
 corpse_insect.101	Bones and graves	old	0	0
 corpse_pl.101	Bones and graves	old	0	0
 couch1a.111	Furniture, chests and pottery	old	2	0
@@ -739,26 +739,26 @@ crown2.101	All else	waits	0	0
 crown_dark.101	All else	waits	0	0
 crown_gold.101	All else	waits	0	0
 crown_mage.101	All else	waits	1	0
-crystal10.101	Loose rock and crystals	old	38	0
-crystal11.101	Loose rock and crystals	old	8	0
-crystal12.101	Loose rock and crystals	old	31	0
-crystal13.101	Loose rock and crystals	old	3	0
-crystal14.101	Loose rock and crystals	old	25	0
+crystal10.101	Loose rock and crystals	waits	38	0
+crystal11.101	Loose rock and crystals	waits	8	0
+crystal12.101	Loose rock and crystals	waits	31	0
+crystal13.101	Loose rock and crystals	waits	3	0
+crystal14.101	Loose rock and crystals	waits	25	0
 crystal_ball.101	Loose rock and crystals	waits	2	0
-crystal_blue.101	Loose rock and crystals	old	2	0
-crystal_blue_s.101	Loose rock and crystals	old	2	0
-crystal_green.101	Loose rock and crystals	old	0	0
-crystal_green_s.101	Loose rock and crystals	old	1	0
+crystal_blue.101	Loose rock and crystals	waits	2	0
+crystal_blue_s.101	Loose rock and crystals	waits	2	0
+crystal_green.101	Loose rock and crystals	waits	0	0
+crystal_green_s.101	Loose rock and crystals	waits	1	0
 crystal_mail.101	Loose rock and crystals	waits	1	0
-crystal_purple.101	Loose rock and crystals	old	195	2
-crystal_purple_s.101	Loose rock and crystals	old	434	2
-crystal_red.101	Loose rock and crystals	old	71	2
-crystal_red_s.101	Loose rock and crystals	old	87	3
-crystal_rune.101	Loose rock and crystals	old	2	0
-crystal_white.101	Loose rock and crystals	old	2	0
-crystal_white_s.101	Loose rock and crystals	old	2	0
-crystal_yellow.101	Loose rock and crystals	old	4	0
-crystal_yellow_s.101	Loose rock and crystals	old	5	0
+crystal_purple.101	Loose rock and crystals	waits	195	2
+crystal_purple_s.101	Loose rock and crystals	waits	434	2
+crystal_red.101	Loose rock and crystals	waits	71	2
+crystal_red_s.101	Loose rock and crystals	waits	87	3
+crystal_rune.101	Loose rock and crystals	waits	2	0
+crystal_white.101	Loose rock and crystals	waits	2	0
+crystal_white_s.101	Loose rock and crystals	waits	2	0
+crystal_yellow.101	Loose rock and crystals	waits	4	0
+crystal_yellow_s.101	Loose rock and crystals	waits	5	0
 cube_gel	Creatures and people	old	10	0
 cup_coffee.101	All else	waits	2	0
 cup_empty.101	Effects	waits	10	0
@@ -1591,18 +1591,18 @@ grate1_end.111	Lamps, fences, doors and signs	waits	19	1
 grate1_end.131	Lamps, fences, doors and signs	waits	25	1
 grate_door1.111	Lamps, fences, doors and signs	old	90	6
 grate_door1.131	Lamps, fences, doors and signs	old	66	7
-grave1.111	Bones and graves	old	13	0
-grave1.131	Bones and graves	old	12	0
-grave2.111	Bones and graves	old	16	0
-grave2.131	Bones and graves	old	3	0
-grave_cross1.111	Bones and graves	old	8	0
-grave_cross1.131	Bones and graves	old	8	0
-grave_cross2.111	Bones and graves	old	9	0
-grave_cross2.131	Bones and graves	old	11	0
-grave_fire_off.101	Bones and graves	old	2	0
-grave_fire_on.101	Bones and graves	old	111	50
-grave_open.111	Bones and graves	old	27	0
-grave_open.131	Bones and graves	old	2	0
+grave1.111	Bones and graves	waits	13	0
+grave1.131	Bones and graves	waits	12	0
+grave2.111	Bones and graves	waits	16	0
+grave2.131	Bones and graves	waits	3	0
+grave_cross1.111	Bones and graves	waits	8	0
+grave_cross1.131	Bones and graves	waits	8	0
+grave_cross2.111	Bones and graves	waits	9	0
+grave_cross2.131	Bones and graves	waits	11	0
+grave_fire_off.101	Bones and graves	waits	2	0
+grave_fire_on.101	Bones and graves	waits	111	50
+grave_open.111	Bones and graves	waits	27	0
+grave_open.131	Bones and graves	waits	2	0
 gravestone.101	Bones and graves	old	0	0
 gray_ooze	Creatures and people	old	17	15
 guard	Creatures and people	old	240	37
@@ -2394,41 +2394,41 @@ robe_midnight.101	All else	waits	1	0
 robe_purple.101	All else	waits	0	0
 robe_red.101	All else	waits	0	0
 robe_white.101	All else	waits	0	0
-rock1.101	Loose rock and crystals	old	66	1
-rock2.101	Loose rock and crystals	old	136	0
-rock3.101	Loose rock and crystals	old	14	0
-rock4.101	Loose rock and crystals	old	45	0
+rock1.101	Loose rock and crystals	waits	66	1
+rock2.101	Loose rock and crystals	waits	136	0
+rock3.101	Loose rock and crystals	waits	14	0
+rock4.101	Loose rock and crystals	waits	45	0
 rock5.101	Loose rock and crystals	waits	174	37
 rock6.101	Loose rock and crystals	waits	270	48
 rock_alch.101	Loose rock and crystals	waits	0	0
-rock_bb1.101	Loose rock and crystals	old	3	2
-rock_bb2.101	Loose rock and crystals	old	3	2
-rock_big1.101	Loose rock and crystals	old	5834	5
-rock_big10.101	Loose rock and crystals	old	22	1
-rock_big1_snow.101	Loose rock and crystals	old	14	0
-rock_big1_snow2.101	Loose rock and crystals	old	14	0
-rock_big1_snow3.101	Loose rock and crystals	old	18	0
+rock_bb1.101	Loose rock and crystals	waits	3	2
+rock_bb2.101	Loose rock and crystals	waits	3	2
+rock_big1.101	Loose rock and crystals	waits	5834	5
+rock_big10.101	Loose rock and crystals	waits	22	1
+rock_big1_snow.101	Loose rock and crystals	waits	14	0
+rock_big1_snow2.101	Loose rock and crystals	waits	14	0
+rock_big1_snow3.101	Loose rock and crystals	waits	18	0
 rock_big2.101	Loose rock and crystals	waits	3065	840
 rock_big2_waterfall.131	Loose rock and crystals	old	4	0
 rock_big2_waterfall.151	Loose rock and crystals	old	9	0
-rock_big3.101	Loose rock and crystals	old	4885	5
-rock_big3_snow.101	Loose rock and crystals	old	8	0
-rock_big3_snow2.101	Loose rock and crystals	old	19	0
-rock_big3_snow3.101	Loose rock and crystals	old	7	0
-rock_big4.101	Loose rock and crystals	old	67	0
-rock_big5.101	Loose rock and crystals	old	23	1
-rock_big6.101	Loose rock and crystals	old	21	1
-rock_big7.101	Loose rock and crystals	old	62	0
-rock_big8.101	Loose rock and crystals	old	22	0
-rock_big9.101	Loose rock and crystals	old	13	1
-rock_wall1.101	Loose rock and crystals	old	394	0
-rock_wall2.101	Loose rock and crystals	old	3	1
-rock_wall3.101	Loose rock and crystals	old	70	0
-rock_wall4.101	Loose rock and crystals	old	61	0
-rock_wall5.101	Loose rock and crystals	old	59	0
-rock_wall6.101	Loose rock and crystals	old	67	1
-rock_wall7.101	Loose rock and crystals	old	66	0
-rock_wall8.101	Loose rock and crystals	old	52	1
+rock_big3.101	Loose rock and crystals	waits	4885	5
+rock_big3_snow.101	Loose rock and crystals	waits	8	0
+rock_big3_snow2.101	Loose rock and crystals	waits	19	0
+rock_big3_snow3.101	Loose rock and crystals	waits	7	0
+rock_big4.101	Loose rock and crystals	waits	67	0
+rock_big5.101	Loose rock and crystals	waits	23	1
+rock_big6.101	Loose rock and crystals	waits	21	1
+rock_big7.101	Loose rock and crystals	waits	62	0
+rock_big8.101	Loose rock and crystals	waits	22	0
+rock_big9.101	Loose rock and crystals	waits	13	1
+rock_wall1.101	Loose rock and crystals	waits	394	0
+rock_wall2.101	Loose rock and crystals	waits	3	1
+rock_wall3.101	Loose rock and crystals	waits	70	0
+rock_wall4.101	Loose rock and crystals	waits	61	0
+rock_wall5.101	Loose rock and crystals	waits	59	0
+rock_wall6.101	Loose rock and crystals	waits	67	1
+rock_wall7.101	Loose rock and crystals	waits	66	0
+rock_wall8.101	Loose rock and crystals	waits	52	1
 rod_heavy.101	All else	waits	3	0
 rod_light.101	All else	waits	0	0
 rooster	Creatures and people	old	0	0

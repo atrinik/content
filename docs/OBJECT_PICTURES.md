@@ -99,7 +99,7 @@ Values to test with, for seed 7 and the weights 34, 33, 33:
 | `statues`, `busts`, `guns`, `wheel-sphere-arch` | Statues and busts, cannons, water wheels and arches |
 | `portals`, `sparks`, `force-fields`, `water-fog` | Portals, exits, sparks, lightning and force fields; waterfalls and fog |
 | `pool-edges`, `abyss-lava-edges`, `slabs-knots-rings-windows` | Rims of pools, edges of the abyss and of lava, slabs, patterns on floors, iron rings and windows |
-| `large-stones-houses-statue`, `pillars-and-steps`, `bottles-and-dishes`, `graves-bones-lights` | Things that no map uses yet |
+| `large-stones-houses-statue`, `pillars-and-steps`, `bottles-and-dishes`, `graves-bones-lights` | Things that almost no map uses |
 | `wooden-doors` | Shut wooden doors and the same doors open |
 | `outdoors` | Trees, bushes, plants, mushrooms, rocks and fences |
 | `firs`, `firs-and-snowy-trees` | Firs and spruces; autumn and blue firs, firs and trees under snow |

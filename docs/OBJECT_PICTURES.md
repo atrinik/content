@@ -2,7 +2,8 @@
 
 `materials/objects/` has new pictures of what stands in the world, and `materials/object-kinds.json`
 says which old picture gets which. They were drawn from the [3D models](MODELS.md), for clients that
-draw the world from pictures. **No client draws them yet.**
+draw the world from pictures. Some come from changed copies of the models, so they can look different.
+**No client draws them yet.**
 
 ## The table
 
@@ -23,8 +24,8 @@ change of what a field means raises `version`. The form is
 170 pictures of 164 kinds are in two sheets: `indoors.png` with furniture, chests, doors, torches and
 candles, and `outdoors.png` with trees, bushes, plants, mushrooms, rocks, fences and grates. Both have a
 relief and a half size. The lists have the same form as the one for
-[plants on the ground](GROUND_THINGS.md#the-pictures), and all rules there hold here too, such as
-never to mirror a picture.
+[plants on the ground](GROUND_THINGS.md#the-pictures), `schemas/thing-kinds-v1/things.schema.json`,
+and all rules there hold here too, such as never to mirror a picture.
 
 - **The foot stands on the middle of the thing's square**, at the height of the ground plus the `z` of
   the thing. This also holds for what hangs on a wall or stands at the edge of its square: the picture
@@ -41,12 +42,13 @@ never to mirror a picture.
 - **Chests and doors:** change the closed and the open picture together or neither. In the name of a
   door is first the edge where its leaf stands, then where it looks.
 - **Burning wall torches** have three moments. The old names `.111` to `.114` show the first, second,
-  third and second, so the animation keeps its speed. The flame is in the picture, and its light comes
-  from the game.
-- **Small tables are 8 pixels lower than the old ones.** In the maps, 58 things on 52 tables have a `z`
-  that fits the old height, so with the new tables they would float. A client that draws the tables has
-  to draw these things lower, by `lowers`. What hangs on a wall in the same square stays where it is. None of them is in the area where new characters begin. The maps
-  stay as they are, because Classic uses them too.
+  third and second, and so do `.171` to `.174`, so the animation keeps its speed. The flame is in the
+  picture, and its light comes from the game.
+- **Small tables are 8 pixels lower than the old ones.** In the maps, more than 100 things on such
+  tables have a `z` that fits the old height, so with the new tables they would float. A client that
+  draws the tables has to draw these things lower, by `lowers`, whatever their `sub_layer`. What hangs
+  on a wall in the same square stays where it is. None of these tables is in the area where new
+  characters begin. The maps stay as they are, because Classic uses them too.
 
 ## Credit and release
 

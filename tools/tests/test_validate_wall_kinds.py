@@ -502,6 +502,9 @@ class ValidateWallKindsTest(unittest.TestCase):
         self.objects(place=[5, 1, 4, 5, 2, 2])
         self.assertEqual(self.codes(), ["place-of-thing"])
         self.objects()
+        (folder / "outdoors.png").write_bytes(ROCK)
+        found = validate(self.root)["diagnostics"]
+        self.assertIn("objects/outdoors.png", [one.get("file") for one in found if one["code"] == "picture-without-alpha"])
         (folder / "outdoors.png").unlink()
         self.assertEqual(self.codes(), ["missing-file", "record-of-another-file"])
         self.objects()

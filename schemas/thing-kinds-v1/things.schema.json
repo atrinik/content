@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://atrinik.org/schema/content/thing-kinds-v1/things.schema.json",
   "title": "Where the pictures of things are in their sheets",
-  "description": "materials/things/ground-things.json, and indoors.json and outdoors.json in materials/objects. docs/GROUND_THINGS.md explains the fields.",
+  "description": "materials/things/ground-things.json, and the three lists in materials/objects. docs/GROUND_THINGS.md explains the fields.",
   "type": "object",
   "additionalProperties": false,
   "required": [

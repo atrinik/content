@@ -6,7 +6,7 @@ docs/WALL_KINDS.md explains the table. `materials/ground-kinds.json` does the sa
 floors, with the pictures in `materials/ground/`; docs/GROUND_MATERIALS.md explains
 both, and they are checked here too. So are the plants, leaves and stones on some floors, in
 `materials/thing-kinds.json` and `materials/things/`; docs/GROUND_THINGS.md explains these.
-The pictures of furniture, doors, plants, trees and rocks in `materials/objects/` and their table
+The pictures of furniture, plants, rocks, lamps, ships and more in `materials/objects/` and their table
 `materials/object-kinds.json` are checked as well; docs/OBJECT_PICTURES.md explains them.
 So are those of items, `materials/items/` and `materials/item-kinds.json`; docs/ITEM_PICTURES.md
 explains these.
@@ -61,7 +61,7 @@ THINGS = "things"
 SHEET = "ground-things.json"
 # The folder with the pictures of furniture, doors, plants, trees and rocks, and what describes them.
 OBJECTS = "objects"
-OBJECT_SHEETS = ("indoors.json", "outdoors.json")
+OBJECT_SHEETS = ("indoors.json", "outdoors.json", "ship-and-more.json")
 # The folder with the new pictures of items, and the file that describes them.
 ITEMS = "items"
 ITEM_LIST = "items.json"
@@ -400,7 +400,7 @@ def _check_things(
 
 
 def _check_objects(root: Path, sheets: Mapping[str, Mapping[str, Any]], schema: Mapping[str, Any], report: Report) -> int:
-    """Check the table of furniture, doors, plants, trees and rocks against the art and the pictures."""
+    """Check the table of furniture, plants, lamps, ships and more against the art and the pictures."""
 
     try:
         table = load_json(root / OBJECT_TABLE)
@@ -420,6 +420,11 @@ def _check_objects(root: Path, sheets: Mapping[str, Mapping[str, Any]], schema: 
             used.add(kind)
             if kind not in kinds:
                 report.add("unknown-object", picture=picture, kind=kind)
+    for picture in table.get("shows_nothing", ()):
+        if picture not in pictures:
+            report.add("no-such-picture", picture=picture)
+        if picture in table["pictures"]:
+            report.add("shows-something", picture=picture)
     for kind in sorted(set(kinds) - used):
         report.add("unused", kind="object", name=kind)
     return len(table["pictures"])

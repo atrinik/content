@@ -1,0 +1,773 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [930, 966],
+   "color": "ship-and-more.png",
+   "relief": "ship-and-more-relief.png"
+  },
+  "half": {
+   "size": [480, 540],
+   "color": "ship-and-more-half.png",
+   "relief": "ship-and-more-half-relief.png"
+  }
+ },
+ "kinds": {
+  "bone-broken": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [770, 927, 64, 31, 32, 15],
+     "half": [133, 519, 34, 18, 17, 9]
+    }
+   ]
+  },
+  "bones-heap": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [475, 869, 82, 52, 38, 32],
+     "half": [426, 459, 43, 28, 20, 17]
+    }
+   ]
+  },
+  "bones-heap-high": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [560, 409, 91, 96, 39, 72],
+     "half": [303, 209, 48, 50, 21, 37]
+    }
+   ]
+  },
+  "bones-scattered": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [164, 927, 67, 37, 28, 20],
+     "half": [255, 492, 36, 21, 15, 11]
+    }
+   ]
+  },
+  "branch-1": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 927, 84, 37, 47, 16],
+     "half": [127, 492, 45, 21, 25, 9]
+    }
+   ]
+  },
+  "branch-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [587, 927, 70, 34, 38, 17],
+     "half": [402, 492, 37, 20, 20, 10]
+    }
+   ]
+  },
+  "branch-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [88, 927, 74, 37, 36, 12],
+     "half": [174, 492, 39, 21, 19, 7]
+    }
+   ]
+  },
+  "flower-cup": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [725, 927, 43, 34, 16, 24],
+     "half": [107, 519, 24, 19, 9, 13]
+    }
+   ]
+  },
+  "flower-cups": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [699, 869, 59, 40, 22, 28],
+     "half": [368, 492, 32, 21, 12, 14]
+    }
+   ]
+  },
+  "flower-cushion-blue": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [522, 927, 63, 35, 29, 18],
+     "half": [37, 519, 33, 19, 15, 10]
+    }
+   ]
+  },
+  "flower-cushion-cream": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [457, 927, 63, 35, 29, 18],
+     "half": [2, 519, 33, 19, 15, 10]
+    }
+   ]
+  },
+  "flower-cushion-daisies": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [659, 927, 64, 34, 30, 18],
+     "half": [72, 519, 33, 19, 15, 10]
+    }
+   ]
+  },
+  "flower-cushion-red": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [392, 927, 63, 35, 29, 18],
+     "half": [441, 492, 33, 19, 15, 10]
+    }
+   ]
+  },
+  "lamp-hanging-bronze-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 545, 44, 90, 31, 90],
+     "half": [2, 330, 25, 46, 17, 46]
+    }
+   ]
+  },
+  "lamp-hanging-bronze-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [48, 545, 43, 90, 12, 90],
+     "half": [29, 330, 24, 46, 7, 46]
+    }
+   ]
+  },
+  "lamp-post-bronze-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [69, 409, 61, 134, 26, 119],
+     "half": [39, 209, 33, 69, 14, 60]
+    }
+   ]
+  },
+  "lamp-post-bronze-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [750, 2, 61, 146, 26, 131],
+     "half": [407, 2, 33, 76, 14, 67]
+    }
+   ]
+  },
+  "lamp-post-bronze-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 409, 65, 134, 35, 119],
+     "half": [2, 209, 35, 69, 19, 60]
+    }
+   ]
+  },
+  "lamp-post-bronze-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [683, 2, 65, 146, 35, 131],
+     "half": [370, 2, 35, 76, 19, 67]
+    }
+   ]
+  },
+  "lamp-post-iron": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [813, 2, 62, 140, 29, 124],
+     "half": [442, 2, 33, 72, 15, 63]
+    }
+   ]
+  },
+  "lamp-wall-iron-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [683, 409, 28, 96, 28, 96],
+     "half": [370, 209, 15, 49, 15, 49]
+    }
+   ]
+  },
+  "lamp-wall-iron-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [653, 409, 28, 96, 0, 96],
+     "half": [353, 209, 15, 49, 0, 49]
+    }
+   ]
+  },
+  "lamp-wall-iron-unlit-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [743, 409, 28, 96, 28, 96],
+     "half": [404, 209, 15, 49, 15, 49]
+    }
+   ]
+  },
+  "lamp-wall-iron-unlit-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [713, 409, 28, 96, 0, 96],
+     "half": [387, 209, 15, 49, 0, 49]
+    }
+   ]
+  },
+  "ship-bollard-tied-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [833, 869, 65, 38, 24, 25],
+     "half": [331, 492, 35, 21, 13, 13]
+    }
+   ]
+  },
+  "ship-bollard-tied-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [760, 869, 71, 38, 39, 25],
+     "half": [215, 492, 38, 21, 21, 13]
+    }
+   ]
+  },
+  "ship-bollard-tied-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [632, 869, 65, 46, 24, 25],
+     "half": [42, 492, 35, 25, 13, 13]
+    }
+   ]
+  },
+  "ship-bollard-tied-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [559, 869, 71, 46, 39, 25],
+     "half": [2, 492, 38, 25, 21, 13]
+    }
+   ]
+  },
+  "ship-bow-left-east-a": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 869, 117, 56, 42, 34],
+     "half": [300, 459, 61, 30, 22, 18]
+    }
+   ]
+  },
+  "ship-bow-left-east-b": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [121, 869, 117, 56, 66, 46],
+     "half": [363, 459, 61, 30, 34, 24]
+    }
+   ]
+  },
+  "ship-bow-left-north-a": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [221, 637, 79, 79, 26, 55],
+     "half": [298, 330, 42, 41, 14, 28]
+    }
+   ]
+  },
+  "ship-bow-left-north-b": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [302, 637, 79, 79, 50, 43],
+     "half": [175, 330, 42, 42, 26, 23]
+    }
+   ]
+  },
+  "ship-bow-left-south-a": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [845, 637, 74, 77, 41, 44],
+     "half": [2, 378, 39, 41, 21, 23]
+    }
+   ]
+  },
+  "ship-bow-left-south-b": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [768, 637, 75, 77, 17, 56],
+     "half": [43, 378, 39, 41, 9, 29]
+    }
+   ]
+  },
+  "ship-bow-left-west-a": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [691, 802, 115, 58, 62, 44],
+     "half": [2, 459, 60, 31, 32, 23]
+    }
+   ]
+  },
+  "ship-bow-left-west-b": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [808, 802, 115, 58, 38, 32],
+     "half": [64, 459, 60, 31, 20, 17]
+    }
+   ]
+  },
+  "ship-bow-right-east-a": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 723, 72, 77, 19, 44],
+     "half": [383, 330, 39, 41, 11, 23]
+    }
+   ]
+  },
+  "ship-bow-right-east-b": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [76, 723, 72, 77, 43, 56],
+     "half": [424, 330, 39, 41, 23, 29]
+    }
+   ]
+  },
+  "ship-bow-right-north-a": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [445, 802, 121, 58, 46, 44],
+     "half": [349, 421, 63, 31, 24, 23]
+    }
+   ]
+  },
+  "ship-bow-right-north-b": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [568, 802, 121, 58, 70, 32],
+     "half": [414, 421, 63, 31, 36, 17]
+    }
+   ]
+  },
+  "ship-bow-right-south-a": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [240, 869, 116, 56, 63, 34],
+     "half": [174, 459, 61, 30, 33, 18]
+    }
+   ]
+  },
+  "ship-bow-right-south-b": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [358, 869, 115, 56, 38, 46],
+     "half": [237, 459, 61, 30, 21, 24]
+    }
+   ]
+  },
+  "ship-bow-right-west-a": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [383, 637, 73, 79, 40, 55],
+     "half": [342, 330, 39, 41, 21, 28]
+    }
+   ]
+  },
+  "ship-bow-right-west-b": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [458, 637, 72, 79, 15, 43],
+     "half": [93, 330, 39, 43, 9, 23]
+    }
+   ]
+  },
+  "ship-rail-corner-east-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [329, 545, 94, 88, 19, 55],
+     "half": [302, 280, 50, 46, 11, 28]
+    }
+   ]
+  },
+  "ship-rail-corner-east-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [288, 723, 138, 68, 63, 34],
+     "half": [281, 378, 72, 36, 33, 18]
+    }
+   ]
+  },
+  "ship-rail-corner-high-east-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [132, 409, 94, 110, 19, 77],
+     "half": [74, 209, 50, 58, 11, 40]
+    }
+   ]
+  },
+  "ship-rail-corner-high-east-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [93, 545, 135, 89, 63, 55],
+     "half": [74, 280, 71, 47, 33, 29]
+    }
+   ]
+  },
+  "ship-rail-corner-high-north-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [773, 409, 135, 92, 62, 82],
+     "half": [2, 280, 70, 48, 32, 42]
+    }
+   ]
+  },
+  "ship-rail-corner-high-south-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [228, 409, 95, 109, 65, 77],
+     "half": [126, 209, 50, 58, 33, 40]
+    }
+   ]
+  },
+  "ship-rail-corner-north-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [150, 723, 136, 71, 62, 61],
+     "half": [209, 378, 70, 38, 32, 32]
+    }
+   ]
+  },
+  "ship-rail-corner-south-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [230, 545, 97, 88, 65, 55],
+     "half": [249, 280, 51, 46, 33, 28]
+    }
+   ]
+  },
+  "ship-rail-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [622, 723, 94, 67, 19, 34],
+     "half": [407, 378, 50, 36, 11, 18]
+    }
+   ]
+  },
+  "ship-rail-high-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [520, 545, 91, 88, 19, 55],
+     "half": [198, 280, 49, 47, 11, 29]
+    }
+   ]
+  },
+  "ship-rail-high-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [613, 545, 91, 87, 18, 77],
+     "half": [354, 280, 48, 46, 10, 40]
+    }
+   ]
+  },
+  "ship-rail-high-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [425, 545, 93, 88, 63, 55],
+     "half": [147, 280, 49, 47, 33, 29]
+    }
+   ]
+  },
+  "ship-rail-high-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [706, 545, 90, 87, 62, 77],
+     "half": [404, 280, 48, 46, 32, 40]
+    }
+   ]
+  },
+  "ship-rail-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [98, 802, 92, 65, 18, 55],
+     "half": [106, 421, 49, 34, 10, 28]
+    }
+   ]
+  },
+  "ship-rail-open-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [718, 723, 94, 67, 19, 34],
+     "half": [54, 421, 50, 36, 11, 18]
+    }
+   ]
+  },
+  "ship-rail-open-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [192, 802, 92, 65, 18, 55],
+     "half": [208, 421, 49, 34, 10, 28]
+    }
+   ]
+  },
+  "ship-rail-open-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [525, 723, 95, 67, 63, 34],
+     "half": [2, 421, 50, 36, 33, 18]
+    }
+   ]
+  },
+  "ship-rail-open-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 802, 94, 65, 62, 55],
+     "half": [259, 421, 49, 34, 32, 28]
+    }
+   ]
+  },
+  "ship-rail-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [428, 723, 95, 67, 63, 34],
+     "half": [355, 378, 50, 36, 33, 18]
+    }
+   ]
+  },
+  "ship-rail-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [814, 723, 94, 65, 62, 55],
+     "half": [157, 421, 49, 34, 32, 28]
+    }
+   ]
+  },
+  "ship-rope-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [286, 802, 87, 59, 38, 39],
+     "half": [126, 459, 46, 31, 20, 20]
+    }
+   ]
+  },
+  "ship-rope-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [375, 802, 68, 59, 28, 38],
+     "half": [310, 421, 37, 32, 15, 20]
+    }
+   ]
+  },
+  "ship-rope-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [233, 927, 87, 36, 39, 21],
+     "half": [79, 492, 46, 21, 21, 12]
+    }
+   ]
+  },
+  "ship-rope-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [322, 927, 68, 36, 27, 21],
+     "half": [293, 492, 36, 21, 14, 12]
+    }
+   ]
+  },
+  "ship-sail-furled-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [275, 2, 61, 372, 27, 372],
+     "half": [149, 2, 33, 187, 15, 187]
+    }
+   ]
+  },
+  "ship-sail-furled-east-and-rail": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [113, 2, 97, 405, 63, 372],
+     "half": [61, 2, 51, 205, 33, 187]
+    }
+   ]
+  },
+  "ship-sail-furled-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [557, 2, 61, 285, 21, 285],
+     "half": [300, 2, 33, 144, 12, 144]
+    }
+   ]
+  },
+  "ship-sail-furled-north-and-rail": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [453, 2, 102, 295, 62, 285],
+     "half": [245, 2, 53, 150, 32, 144]
+    }
+   ]
+  },
+  "ship-sail-furled-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [212, 2, 61, 372, 34, 372],
+     "half": [114, 2, 33, 187, 18, 187]
+    }
+   ]
+  },
+  "ship-sail-furled-south-and-rail": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 109, 405, 34, 372],
+     "half": [2, 2, 57, 205, 18, 187]
+    }
+   ]
+  },
+  "ship-sail-furled-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [620, 2, 61, 285, 39, 285],
+     "half": [335, 2, 33, 143, 21, 143]
+    }
+   ]
+  },
+  "ship-sail-furled-west-and-rail": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [338, 2, 113, 295, 39, 285],
+     "half": [184, 2, 59, 150, 21, 143]
+    }
+   ]
+  },
+  "ship-stem-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [532, 637, 118, 77, 62, 57],
+     "half": [84, 378, 61, 40, 32, 29]
+    }
+   ]
+  },
+  "ship-stem-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [325, 409, 117, 99, 62, 66],
+     "half": [178, 209, 61, 52, 32, 34]
+    }
+   ]
+  },
+  "ship-stem-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [652, 637, 114, 77, 39, 57],
+     "half": [147, 378, 60, 40, 21, 29]
+    }
+   ]
+  },
+  "ship-stem-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [444, 409, 114, 98, 39, 66],
+     "half": [241, 209, 60, 52, 21, 34]
+    }
+   ]
+  },
+  "skull": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [836, 927, 44, 27, 19, 16],
+     "half": [169, 519, 24, 16, 10, 9]
+    }
+   ]
+  },
+  "twigs-wall-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [149, 637, 70, 81, 2, 55],
+     "half": [259, 330, 37, 42, 2, 28]
+    },
+    {
+     "full": [2, 637, 71, 84, 7, 54],
+     "half": [134, 330, 39, 43, 5, 27]
+    }
+   ]
+  },
+  "twigs-wall-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [798, 545, 69, 85, 52, 58],
+     "half": [55, 330, 36, 45, 26, 30]
+    },
+    {
+     "full": [75, 637, 72, 81, 59, 55],
+     "half": [219, 330, 38, 42, 30, 28]
+    }
+   ]
+  }
+ }
+}

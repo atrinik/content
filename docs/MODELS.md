@@ -5,7 +5,7 @@ ships, and a table that says which of today's pictures each one stands for. **No
 draws them yet.** They are for the web client. Tilewright's renderer (`tilewright-renderer`) reads
 all of them from 1.88.0 on; older versions refuse 22.
 
-217 of the pictures in the table also have a new picture, drawn from these models or changed copies of them, in
+316 of the pictures in the table also have a new picture, drawn from these models or changed copies of them, in
 [`materials/objects/`](OBJECT_PICTURES.md). It is for clients that draw the world from pictures.
 
 ## Files

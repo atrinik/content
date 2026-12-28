@@ -255,6 +255,18 @@ class ValidateFiguresTest(unittest.TestCase):
             found, [("wrong-pixels", "man/man.figure.json"), ("wrong-pixels", "man/man.half.figure.json")]
         )
 
+    def test_a_large_creature_may_have_one_size(self):
+        self.whole = self.half
+        for name in ("man.body.png", "man.body.guide.png"):
+            (self.folder / name).unlink()
+        self.assertEqual(self.codes(), ["wrong-pixels"], "People need both sizes.")
+        lists = self.root / "figures" / "creatures.json"
+        lists.write_text(json.dumps({"figures": {"man": {}}}), encoding="utf-8")
+        report = self.report()
+        self.assertEqual((report["diagnostics"], report["scan"]["pictures"]), ([], 2))
+        self.whole = {**self.half, "actions": {"stand": {"millis": [100, 50]}}}
+        self.assertEqual(self.codes(), ["half-size-differs", "wrong-pixels"], "Only files that are the same.")
+
     def test_finds_missing_and_left_over_files(self):
         self.report()
         (self.folder / "man.half.figure.json").unlink()

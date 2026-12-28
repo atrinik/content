@@ -149,7 +149,7 @@ basin1_full.101	Furniture, chests and pottery	waits	16	0
 basket1.101	Furniture, chests and pottery	waits	56	5
 basket2.101	Furniture, chests and pottery	waits	44	4
 bastardsword.101	All else	waits	0	0
-bat_brown	Creatures and people	old	42	10
+bat_brown	Creatures and people	waits	42	10
 bath_tub1.101	Furniture, chests and pottery	waits	12	1
 bath_tub2.101	Furniture, chests and pottery	waits	6	1
 bath_tub3.101	Furniture, chests and pottery	waits	4	1
@@ -198,10 +198,10 @@ bedpost_a.111	Furniture, chests and pottery	old	31	9
 bedpost_a.171	Furniture, chests and pottery	old	14	8
 bedpost_b.111	Furniture, chests and pottery	old	31	9
 bedpost_b.171	Furniture, chests and pottery	old	14	8
-bee_killer	Creatures and people	old	17	0
+bee_killer	Creatures and people	waits	17	0
 beer.101	All else	waits	6	2
 beer_barrel.101	Furniture, chests and pottery	waits	74	5
-belt.101	All else	old	0	0
+belt.101	All else	waits	0	0
 bench1a.111	Furniture, chests and pottery	waits	13	1
 bench1a.171	Furniture, chests and pottery	waits	11	2
 bench1b.111	Furniture, chests and pottery	waits	13	1
@@ -217,9 +217,9 @@ bill_guisarme.101	All else	waits	0	0
 blackroot.101	All else	waits	2	0
 blade_stopper.101	All else	waits	0	0
 blindness.101	All else	old	0	0
-blob_acid	Creatures and people	old	7	0
-blob_poison	Creatures and people	old	3	0
-blob_quivering	Creatures and people	old	5	0
+blob_acid	Creatures and people	waits	7	0
+blob_poison	Creatures and people	waits	3	0
+blob_quivering	Creatures and people	waits	5	0
 blocked.111	Black squares	old	5250	1338
 blood.101	All else	waits	0	0
 blood_floor1.101	Edges and stains on the ground	old	726	34
@@ -730,9 +730,9 @@ couch1b.111	Furniture, chests and pottery	old	2	0
 couch1b.171	Furniture, chests and pottery	old	10	2
 cow	Creatures and people	old	0	0
 crocodile	Creatures and people	old	44	1
-crossbow.101	All else	old	0	0
-crossbow_large.101	All else	old	0	0
-crossbow_small.101	All else	old	0	0
+crossbow.101	All else	waits	0	0
+crossbow_large.101	All else	waits	0	0
+crossbow_small.101	All else	waits	0	0
 crowbar.101	All else	waits	0	0
 crown.101	All else	waits	0	0
 crown2.101	All else	waits	0	0
@@ -759,7 +759,7 @@ crystal_white.101	Loose rock and crystals	waits	2	0
 crystal_white_s.101	Loose rock and crystals	waits	2	0
 crystal_yellow.101	Loose rock and crystals	waits	4	0
 crystal_yellow_s.101	Loose rock and crystals	waits	5	0
-cube_gel	Creatures and people	old	10	0
+cube_gel	Creatures and people	waits	10	0
 cup_coffee.101	All else	waits	2	0
 cup_empty.101	Effects	waits	10	0
 cup_tea.101	All else	waits	1	0
@@ -775,7 +775,7 @@ dagger.101	All else	waits	0	0
 dagger2.101	All else	waits	0	0
 dagger_large.101	All else	waits	0	0
 dagger_small.101	All else	waits	0	0
-deer	Creatures and people	old	31	0
+deer	Creatures and people	waits	31	0
 degen.101	All else	waits	0	0
 demilich	Creatures and people	old	18	0
 demon_armour	Creatures and people	old	0	0
@@ -825,7 +825,7 @@ dirt_floor1.101	Edges and stains on the ground	old	992	172
 dirt_floor2.101	Edges and stains on the ground	old	905	203
 dirt_floor3.101	Edges and stains on the ground	old	341	36
 dirt_floor4.101	Edges and stains on the ground	old	371	50
-dog_brown	Creatures and people	old	11	0
+dog_brown	Creatures and people	waits	11	0
 dolmen01.101	Statues, altars and pillars	old	0	0
 door_bar1.111	Lamps, fences, doors and signs	old	1	0
 door_bar1.131	Lamps, fences, doors and signs	old	10	0
@@ -1383,7 +1383,7 @@ forge_on.171	All else	old	1	1
 fountain.101	Statues, altars and pillars	waits	2	1
 fountain2.101	Statues, altars and pillars	waits	1	0
 fountain_stream.101	Statues, altars and pillars	waits	14	1
-frog	Creatures and people	old	41	18
+frog	Creatures and people	waits	41	18
 frostbolt.111	Effects	old	0	0
 fstone1_m1.101	Loose rock and crystals	old	50	0
 fstone1_m10.101	Loose rock and crystals	old	26	0
@@ -1487,9 +1487,9 @@ giant_ice	Creatures and people	old	13	0
 giant_stone	Creatures and people	old	51	0
 gift_closed.111	All else	waits	0	0
 gift_open.111	All else	waits	0	0
-girdle.101	All else	old	0	0
-girdle2.101	All else	old	0	0
-girdle_yellow.101	All else	old	0	0
+girdle.101	All else	waits	0	0
+girdle2.101	All else	waits	0	0
+girdle_yellow.101	All else	waits	0	0
 gladius.101	All else	waits	0	0
 glaive.101	All else	waits	0	0
 gloves.101	All else	waits	0	0
@@ -1604,7 +1604,7 @@ grave_fire_on.101	Bones and graves	waits	111	50
 grave_open.111	Bones and graves	waits	27	0
 grave_open.131	Bones and graves	waits	2	0
 gravestone.101	Bones and graves	old	0	0
-gray_ooze	Creatures and people	old	17	15
+gray_ooze	Creatures and people	waits	17	15
 guard	Creatures and people	old	240	37
 guard_female	Creatures and people	old	4	0
 guard_pole	Creatures and people	old	34	0
@@ -1648,7 +1648,7 @@ honeycomb.101	All else	waits	1	0
 horn.101	All else	waits	3	0
 horn_legendary.101	All else	waits	1	0
 horns_demon.101	All else	waits	0	0
-horse_white	Creatures and people	old	3	0
+horse_white	Creatures and people	waits	3	0
 icecake.101	All else	waits	0	0
 icecube.111	All else	waits	0	0
 icefloor_cave1.101	Ground	waits	574	0
@@ -1726,11 +1726,11 @@ inv_s_generic.101	All else	waits	0	0
 jackolantern.101	Lamps, fences, doors and signs	waits	0	0
 jackolantern_unlit.101	Lamps, fences, doors and signs	waits	0	0
 jadecoin.101	All else	waits	0	0
-jelly_blue	Creatures and people	old	40	0
-jelly_green	Creatures and people	old	6	1
-jelly_ochre	Creatures and people	old	5	0
-jelly_red	Creatures and people	old	27	0
-jelly_spotted	Creatures and people	old	3	0
+jelly_blue	Creatures and people	waits	40	0
+jelly_green	Creatures and people	waits	6	1
+jelly_ochre	Creatures and people	waits	5	0
+jelly_red	Creatures and people	waits	27	0
+jelly_spotted	Creatures and people	waits	3	0
 jewel_blue.101	All else	waits	3	0
 jewel_clear.101	All else	waits	3	0
 jewel_green.101	All else	waits	3	0
@@ -1976,9 +1976,9 @@ minecart.111	All else	old	1	0
 minecart.131	All else	old	1	0
 minecart_track.111	All else	old	9	0
 minecart_track.131	All else	old	21	0
-miniskirt_magenta.101	All else	old	0	0
-miniskirt_red.101	All else	old	0	0
-miniskirt_yellow.101	All else	old	0	0
+miniskirt_magenta.101	All else	waits	0	0
+miniskirt_red.101	All else	waits	0	0
+miniskirt_yellow.101	All else	waits	0	0
 minotaur	Creatures and people	old	0	0
 mint.101	All else	waits	1	0
 mirror_big.111	Furniture, chests and pottery	old	19	1
@@ -2308,11 +2308,11 @@ prison_deco2.151	All else	old	39	0
 prison_deco3.131	All else	old	24	0
 prison_deco3.151	All else	old	18	0
 probe.101	Effects	old	0	0
-pudding_black	Creatures and people	old	8	0
-pudding_blue	Creatures and people	old	6	0
-pudding_brown	Creatures and people	old	6	0
-pudding_green	Creatures and people	old	5	0
-pudding_red	Creatures and people	old	6	0
+pudding_black	Creatures and people	waits	8	0
+pudding_blue	Creatures and people	waits	6	0
+pudding_brown	Creatures and people	waits	6	0
+pudding_green	Creatures and people	waits	5	0
+pudding_red	Creatures and people	waits	6	0
 pulp_yew.101	All else	waits	1	0
 pumpkin_01.101	Plants and litter	waits	12	0
 pumpkin_02.101	Plants and litter	waits	23	0
@@ -2781,16 +2781,16 @@ sign_pub.111	Lamps, fences, doors and signs	old	1	0
 sign_pub.131	Lamps, fences, doors and signs	old	2	0
 sign_pub.151	Lamps, fences, doors and signs	old	1	0
 silvercoin.101	All else	waits	1	0
-skel_fighter1	Creatures and people	old	52	0
-skel_fighter2	Creatures and people	old	55	0
-skel_fighter3	Creatures and people	old	45	0
-skel_mage	Creatures and people	old	63	0
+skel_fighter1	Creatures and people	waits	52	0
+skel_fighter2	Creatures and people	waits	55	0
+skel_fighter3	Creatures and people	waits	45	0
+skel_mage	Creatures and people	waits	63	0
 skin.101	All else	waits	0	0
-skirt_magenta.101	All else	old	0	0
-skirt_red.101	All else	old	0	0
-skirt_yellow.101	All else	old	0	0
-slime	Creatures and people	old	14	10
-slime_blue	Creatures and people	old	16	15
+skirt_magenta.101	All else	waits	0	0
+skirt_red.101	All else	waits	0	0
+skirt_yellow.101	All else	waits	0	0
+slime	Creatures and people	waits	14	10
+slime_blue	Creatures and people	waits	16	15
 sling.101	All else	waits	0	0
 sling_heavy.101	All else	waits	0	0
 sling_small.101	All else	waits	0	0
@@ -2800,7 +2800,7 @@ small_shie.101	All else	waits	0	0
 small_stones.101	Loose rock and crystals	waits	1418	77
 smith	Creatures and people	old	15	2
 smoking_pipe.101	All else	waits	1	0
-snake	Creatures and people	old	17	14
+snake	Creatures and people	waits	17	14
 snow.101	Ground	waits	2942	0
 snow.102	Ground	waits	2688	0
 snow.103	Ground	waits	2748	0
@@ -2843,8 +2843,8 @@ snow_path_wide_sw.111	Ground	old	0	0
 snow_path_wide_wl.101	Ground	old	0	0
 snowball.101	All else	waits	0	0
 snowball2.101	All else	waits	0	0
-snowman_evil	Creatures and people	old	63	0
-snowman_evil2	Creatures and people	old	0	0
+snowman_evil	Creatures and people	waits	63	0
+snowman_evil2	Creatures and people	waits	0	0
 snowy_autree2.101	Trees	waits	57	0
 snowy_burnedtree1.101	Trees	waits	33	0
 snowy_burnedtree2.101	Trees	waits	18	0
@@ -2863,9 +2863,9 @@ sparkle_lup.101	Effects	old	0	0
 spear.101	All else	waits	0	0
 spear_black.101	All else	waits	0	0
 spetum.101	All else	waits	0	0
-spider	Creatures and people	old	13	0
+spider	Creatures and people	waits	13	0
 spider_web.111	Plants and litter	waits	135	0
-spider_widow	Creatures and people	old	13	0
+spider_widow	Creatures and people	waits	13	0
 spinner.121	Edges and stains on the ground	old	1	0
 spinner.131	Edges and stains on the ground	old	1	0
 spinner.151	Edges and stains on the ground	old	1	0
@@ -3366,7 +3366,7 @@ wallsign_pub.131	Lamps, fences, doors and signs	old	1	0
 wallsign_text.131	Lamps, fences, doors and signs	old	1	0
 wallsign_weapon.131	Lamps, fences, doors and signs	old	0	0
 wand.101	All else	waits	0	0
-wasp_giant	Creatures and people	old	14	0
+wasp_giant	Creatures and people	waits	14	0
 water.101	Water and lava	waits	0	0
 water2.101	Water and lava	waits	0	0
 water_dk.101	Water and lava	old	42774	973
@@ -3512,9 +3512,9 @@ wmask_ruin1a.111	Flags and hangings	old	7	0
 wmask_ruin1a.131	Flags and hangings	old	11	0
 wmask_ruin1b.111	Flags and hangings	old	4	0
 wmask_wanted.u.151	Flags and hangings	old	0	0
-wolf	Creatures and people	old	19	0
+wolf	Creatures and people	waits	19	0
 wolf_pelt.101	All else	waits	0	0
-wolf_winter	Creatures and people	old	0	0
+wolf_winter	Creatures and people	waits	0	0
 woman_old	Creatures and people	old	11	4
 wood_pile.101	Plants and litter	waits	161	2
 worm_purple	Creatures and people	old	5	0

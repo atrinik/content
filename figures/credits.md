@@ -1,6 +1,6 @@
 # Figures
 
-A man, a woman, a dwarf man, children, teens and 21 figures of creatures: 5074 pictures and 62 figure files.
+A man, a woman, a dwarf man, children, teens and 22 figures of creatures: 5078 pictures and 64 figure files.
 
 | Part | Source | Author | Licence | Address |
 | --- | --- | --- | --- | --- |
@@ -24,6 +24,8 @@ A man, a woman, a dwarf man, children, teens and 21 figures of creatures: 5074 p
 | Frog, snake, spiders, wasp and bee: shape and movements, changed for these figures | Easy Enemy Pack | Quaternius | CC0 1.0 | https://quaternius.com/packs/easyenemy.html |
 | Bat and skeletons: shape and movements, changed for these figures | Animated Monster Pack | Quaternius | CC0 1.0 | https://quaternius.com/packs/animatedmonster.html |
 | Wolves, dog and deer: shape and movements, changed for these figures | Ultimate Animated Animals | Quaternius | CC0 1.0 | https://quaternius.com/packs/ultimateanimatedanimals.html |
+| Horse: skeleton and movements | Ultimate Animated Animals | Quaternius | CC0 1.0 | https://quaternius.com/packs/ultimateanimatedanimals.html |
+| Horse: body, colours, surfaces and light | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
 | Puddings, blobs, cube, slimes and jellies; colours, surfaces and light of all these creatures; clothes and weapons of the skeletons | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
 
 The licence text in each of the four packs for people says CC0 1.0. The pages of the three packs for creatures say so, too.

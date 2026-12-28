@@ -1,6 +1,6 @@
 # 3D models of things
 
-`models3d/` has 112 models of furniture, doors, chests, lights, plants, stones, bones, parts of
+`models3d/` has 113 models of furniture, doors, chests, lights, plants, stones, bones, parts of
 ships and creatures, and tables that say which of today's pictures each one stands for. **Nothing in the game
 draws them yet.** They are for the web client. Tilewright's renderer (`tilewright-renderer`) reads
 all of them from 1.88.0 on; older versions refuse 22.
@@ -69,8 +69,8 @@ dye (`plant_flower14`), cream (`plant_flower11`) and blue (`plant_flower13`).
 
 ## Creatures
 
-`creatures.json` says which creature is drawn as which model, by the name of its animation: 38
-creatures and 21 models so far. Its form is `schemas/model-creatures-v1/creatures.schema.json`.
+`creatures.json` says which creature is drawn as which model, by the name of its animation: 39
+creatures and 22 models so far. Its form is `schemas/model-creatures-v1/creatures.schema.json`.
 
 | Field | What it says |
 | --- | --- |

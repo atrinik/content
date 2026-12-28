@@ -24,7 +24,7 @@ class ValidateCreaturesTest(unittest.TestCase):
         return [one["code"] for one in found]
 
     def test_the_real_lists_fit(self):
-        self.assertEqual(validate(ROOT), {"ok": True, "diagnostics": [], "scan": {"figures": 38, "models": 38}})
+        self.assertEqual(validate(ROOT), {"ok": True, "diagnostics": [], "scan": {"figures": 39, "models": 39}})
         self.assertEqual(main(["--check"]), 0)
 
     def test_finds_what_does_not_fit(self):

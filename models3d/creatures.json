@@ -11,6 +11,7 @@
     "dog_brown": {"model": "dog", "dyes": [[184, 120, 56], [220, 174, 112]]},
     "frog": {"model": "frog", "dyes": []},
     "gray_ooze": {"model": "slime", "dyes": [[112, 112, 112]]},
+    "horse_white": {"model": "horse", "dyes": [[186, 186, 184], [112, 112, 117]]},
     "jelly_blue": {"model": "jelly", "dyes": [[0, 112, 224], [0, 112, 224]]},
     "jelly_green": {"model": "jelly", "dyes": [[80, 160, 0], [80, 160, 0]]},
     "jelly_ochre": {"model": "jelly", "dyes": [[165, 123, 0], [165, 123, 0]]},

@@ -70,27 +70,9 @@ type 79
 no_pick 1
 name_pl leaves
 end
-Object grass_leafm9
-name leaves
-face grass_leafm9.101
-no_teleport 1
-layer 2
-type 79
-no_pick 1
-name_pl leaves
-end
 Object grass_leafm10
 name leaves
 face grass_leafm10.101
-no_teleport 1
-layer 2
-type 79
-no_pick 1
-name_pl leaves
-end
-Object grass_leafm11
-name leaves
-face grass_leafm11.101
 no_teleport 1
 layer 2
 type 79

@@ -528,7 +528,8 @@ class RealTableTests(unittest.TestCase):
                 lies |= {item["proto"] for item in document["objects"]}
                 for name in document["terrain"]["floor"]["palette"].values():
                     grounds.add(world[f"defs/proto/{name}.jsonc"]["fields"]["weather_ground"])
-        self.assertEqual(grounds, set(weather.GROUNDS))
+        # No ground of the game is a path through snow any more.
+        self.assertEqual(grounds, set(weather.GROUNDS) - {"path"})
         fields = [world[f"defs/proto/{name}.jsonc"]["fields"] for name in lies]
         for field in ("warmth", "is_fire", "is_open_flame", "is_roof"):
             self.assertTrue(any(item.get(field) for item in fields), field)

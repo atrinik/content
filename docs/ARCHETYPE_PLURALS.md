@@ -45,6 +45,7 @@ reviewed canonical definition. New canonical archetypes must have exactly one
 explicit, non-empty plural; their ordinary content review owns the vocabulary.
 An archetype of the reviewed catalog that is deleted on purpose is named in `REMOVED` in
 `tools/archetype_plurals.py`; any other that is missing fails the audit.
+[`docs/DELETED_ARCHETYPES.md`](DELETED_ARCHETYPES.md) lists them for people with maps of their own.
 The historical manifest and cross-line proof remain unchanged, and migration
 and recovery continue to reject additions to their reviewed catalog. The audit
 rejects plurals on excluded multipart or nested objects.

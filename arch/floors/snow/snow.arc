@@ -45,27 +45,3 @@ no_teleport 1
 no_pick 1
 name_pl snow
 end
-
-Object snow5
-name snow
-face snow.105
-layer 1
-terrain_type 1
-type 71
-is_floor 1
-no_teleport 1
-no_pick 1
-name_pl snow
-end
-
-Object snow6
-name snow
-face snow.106
-layer 1
-terrain_type 1
-type 71
-is_floor 1
-no_teleport 1
-no_pick 1
-name_pl snow
-end

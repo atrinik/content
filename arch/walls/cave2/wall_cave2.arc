@@ -9,17 +9,6 @@ no_pick 1
 name_pl cave walls
 end
 
-Object wall_cave2_e2
-name cave wall
-face wall_cave2_e2.101
-type 77
-layer 5
-no_pass 1
-blocksview 1
-no_pick 1
-name_pl cave walls
-end
-
 Object wall_cave2_ne1
 name cave wall
 face wall_cave2_ne1.101
@@ -119,17 +108,6 @@ no_pick 1
 name_pl cave walls
 end
 
-Object wall_cave2_sw2
-name cave wall
-face wall_cave2_sw2.101
-type 77
-layer 5
-no_pass 1
-blocksview 1
-no_pick 1
-name_pl cave walls
-end
-
 Object wall_cave2_s1
 name cave wall
 face wall_cave2_s1.101
@@ -190,17 +168,6 @@ face wall_cave2_m.101
 type 77
 layer 5
 no_pass 1
-no_pick 1
-name_pl cave walls
-end
-
-Object wall_cave2_m1
-name cave wall
-face wall_cave2_m1.101
-type 77
-layer 5
-no_pass 1
-blocksview 1
 no_pick 1
 name_pl cave walls
 end

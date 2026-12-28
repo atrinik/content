@@ -178,21 +178,3 @@ type 79
 no_pick 1
 name_pl earth
 end
-Object earth_m21
-name earth
-face earth_m21.101
-no_teleport 1
-layer 2
-type 79
-no_pick 1
-name_pl earth
-end
-Object earth_m22
-name earth
-face earth_m22.101
-no_teleport 1
-layer 2
-type 79
-no_pick 1
-name_pl earth
-end

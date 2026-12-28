@@ -9,14 +9,3 @@ no_pick 1
 draw_double 1
 name_pl walls
 end
-Object fwall_grey2
-name wall
-face fwall_grey2.d.101
-blocksview 1
-no_pass 1
-layer 5
-type 77
-no_pick 1
-draw_double 1
-name_pl walls
-end

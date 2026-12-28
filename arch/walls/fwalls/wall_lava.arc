@@ -81,31 +81,3 @@ glow_radius 4
 light_color ff6030
 name_pl walls
 end
-
-Object fwall_lava1g
-name wall
-face fwall_lava1g.d.101
-blocksview 1
-layer 5
-type 77
-no_pick 1
-no_pass 1
-draw_double 1
-glow_radius 5
-light_color ff6030
-name_pl walls
-end
-
-Object fwall_lava1h
-name wall
-face fwall_lava1h.d.101
-blocksview 1
-layer 5
-type 77
-no_pick 1
-no_pass 1
-draw_double 1
-glow_radius 5
-light_color ff6030
-name_pl walls
-end

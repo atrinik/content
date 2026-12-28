@@ -42,31 +42,9 @@ no_pick 1
 is_floor 1
 name_pl floors
 end
-Object floor_grey2
-name floor
-face floor_grey2.101
-no_teleport 1
-layer 1
-terrain_type 1
-type 71
-no_pick 1
-is_floor 1
-name_pl floors
-end
 Object floor_grey3
 name floor
 face floor_grey3.101
-no_teleport 1
-layer 1
-terrain_type 1
-type 71
-no_pick 1
-is_floor 1
-name_pl floors
-end
-Object floor_grey4
-name floor
-face floor_grey4.101
 no_teleport 1
 layer 1
 terrain_type 1
@@ -108,75 +86,9 @@ no_pick 1
 is_floor 1
 name_pl floors
 end
-Object floor_grey8
-name floor
-face floor_grey8.101
-no_teleport 1
-layer 1
-terrain_type 1
-type 71
-no_pick 1
-is_floor 1
-name_pl floors
-end
 Object floor_grey9
 name floor
 face floor_grey9.101
-no_teleport 1
-layer 1
-terrain_type 1
-type 71
-no_pick 1
-is_floor 1
-name_pl floors
-end
-Object floor_grey9a
-name floor
-face floor_grey9a.101
-no_teleport 1
-layer 1
-terrain_type 1
-type 71
-no_pick 1
-is_floor 1
-name_pl floors
-end
-Object floor_grey9b
-name floor
-face floor_grey9b.101
-no_teleport 1
-layer 1
-terrain_type 1
-type 71
-no_pick 1
-is_floor 1
-name_pl floors
-end
-Object floor_grey9c
-name floor
-face floor_grey9c.101
-no_teleport 1
-layer 1
-terrain_type 1
-type 71
-no_pick 1
-is_floor 1
-name_pl floors
-end
-Object floor_grey9d
-name floor
-face floor_grey9d.101
-no_teleport 1
-layer 1
-terrain_type 1
-type 71
-no_pick 1
-is_floor 1
-name_pl floors
-end
-Object floor_grey10
-name floor
-face floor_grey10.101
 no_teleport 1
 layer 1
 terrain_type 1

@@ -24,7 +24,7 @@ MILD, COLD, CAVE = (f"shattered_islands/world_{name}" for name in ("1_68", "0_68
 SIZE = 24
 MEADOW, WOOD, ROCK = "grassd_1", "floor_wood1", "floor_cave1"
 # From the north: two rows of each, on both sides of the border between the areas.
-STRIPS = ("grassd_1", "floor_flagstone1a", "snow_path.111", "snow1", "water_lt", "lava", "desert.101")
+STRIPS = ("grassd_1", "floor_flagstone1a", "earth_brown1", "snow1", "water_lt", "floor_lava_3", "desert.101")
 HOUSE = range(15, 21), range(15, 21)  # Its floor and roof, by x and y.
 DOOR = 15, 18
 CAVE_STAIRS = 3, 21

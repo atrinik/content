@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atrinik.org/schema/content/model-creatures-v1/creatures.schema.json",
+  "title": "Which creature is drawn as which 3D model",
+  "description": "models3d/creatures.json. docs/MODELS.md explains the fields. tools/validate_creatures.py checks what a schema cannot.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "creatures"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "creatures": {
+      "description": "By the name of the animation, as the server sends it.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "model",
+          "dyes"
+        ],
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "dyes": {
+            "description": "Red, green and blue for each dye area of the model, in their order.",
+            "type": "array",
+            "items": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 255
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

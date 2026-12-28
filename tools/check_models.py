@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 LICENCE, AUTHOR = "CC-BY-4.0", "Seraphina Studios"
-PACKS = "Fantasy Props MegaKit|Medieval Village MegaKit|Stylized Nature MegaKit"
+PACKS = "Fantasy Props MegaKit|Medieval Village MegaKit|Stylized Nature MegaKit|Easy Enemy Pack"
 SOURCE = re.compile(
     rf"(?:(?P<pack>{PACKS}) by Quaternius \(CC0\): (?P<parts>\w+(?: \+ \w+)*)|own work)"
     r"(?P<wood>; wood from the photograph Planks 037 A by ambientCG \(CC0\), \S+)?"

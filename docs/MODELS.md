@@ -1,7 +1,7 @@
 # 3D models of things
 
-`models3d/` has 91 models of furniture, doors, chests, lights, plants, stones, bones and parts of
-ships, and a table that says which of today's pictures each one stands for. **Nothing in the game
+`models3d/` has 92 models of furniture, doors, chests, lights, plants, stones, bones, parts of
+ships and a rat, and tables that say which of today's pictures each one stands for. **Nothing in the game
 draws them yet.** They are for the web client. Tilewright's renderer (`tilewright-renderer`) reads
 all of them from 1.88.0 on; older versions refuse 22.
 
@@ -13,8 +13,9 @@ all of them from 1.88.0 on; older versions refuse 22.
 | File | What it is |
 | --- | --- |
 | `models/NAME.twmodel` | The models |
-| `pictures/goods.png`, `pictures/plants.png`, `pictures/more.png` | The three pictures that they share |
+| `pictures/goods.png`, `pictures/plants.png`, `pictures/more.png`, `pictures/beasts.png` | The four pictures that they share. The last one is for creatures |
 | `models.tsv` | Which model stands for which picture |
+| `creatures.json` | Which model stands for which [creature](#creatures) |
 | `CREDITS.md` | The sources of every model, and what was changed |
 | `COPYING` | The licence, CC BY 4.0, and how to credit them |
 | `SHA256SUMS` | Checksums of the models, the pictures and `CREDITS.md` |
@@ -66,6 +67,22 @@ dye (`plant_flower14`), cream (`plant_flower11`) and blue (`plant_flower13`).
 - **Ropes** of a tied ship are three pictures: the bollard, the rope with its high end at the ship,
   and the rail with an opening. The part of the rope that lies over that rail is not there.
 
+## Creatures
+
+`creatures.json` says which creature is drawn as which model, by the name of its animation. The rat
+is the only one so far. Its form is `schemas/model-creatures-v1/creatures.schema.json`.
+
+| Field | What it says |
+| --- | --- |
+| `model` | The name of the model |
+| `dyes` | Red, green and blue for each dye area: for the rat fur and eyes |
+
+- **Movements:** `idle`, `walk`, `run`, `strike` for an attack, `hurt`, and `fall` for a death.
+  How far a round of walking or running goes is in the model itself.
+- **Two points** of the rat move with it: `head` between the ears, and `hit` on the chest, where a hit shows.
+- [Figures](FIGURES.md#creatures) have a list of their own. Its colours are lighter, because the light is
+  already in those pictures, while a model gets its light when it is drawn.
+
 ## Release
 
 Each release has the whole folder as `atrinik-content-<version>-models3d.tar.gz`. While nothing in
@@ -88,6 +105,9 @@ fails on
   has a place, `line` or `use` that cannot be read
 - a picture or an archetype in the table that `arch/` does not have, or an archetype that cannot
   show the picture
+
+`python3 tools/validate_creatures.py --check` is part of it too, and checks `creatures.json`: see
+[Pictures of people and creatures](FIGURES.md#changing-it).
 
 So whoever renames one of these pictures or archetypes needs a new table, too. The table itself has
 no checksum: the check does not notice a wrong place or a line that is gone. It also does not look

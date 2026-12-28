@@ -130,6 +130,10 @@
   open sky, floor, clothing material, fire or lamp needs a line in
   `tools/world_conversion/weather.json` (`docs/WORLD_WEATHER.md`). The
   authored files stay the source; do not commit converted output.
+- `tools/old_pictures.tsv` lists the old pictures that players of the new game still see. The
+  `World conversion` job fails if a change brings one that is not in it, or gets rid of one.
+  Change the lines that it prints, and use a picture from the list where one will do
+  (`docs/OLD_PICTURES.md`).
 - Implementing agents must read the latest dependency review job summary for the
   current PR head even when a bot comment exists; comments may be stale. Fix
   actionable introduced findings or record explicit maintainer acceptance of

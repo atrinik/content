@@ -111,6 +111,9 @@ jobs:
           python3 -m tools.world_conversion --output build/world
           --tilewright "${TILEWRIGHT}" --summary "${GITHUB_STEP_SUMMARY}"
 
+      - name: Count the old pictures that are left
+        run: python3 tools/old_pictures.py build/world --summary "${GITHUB_STEP_SUMMARY}"
+
       - name: Write and pack the small world to try dyes in
         run: >-
           python3 -m tools.world_conversion.dye_world --output build/dyes

@@ -238,9 +238,7 @@
       {"body": 1, "figure": "dwarf_man", "own": [
         {"option": 4, "shape": "hair_parted"}, {"option": 8, "shape": "beard_long"}, {"option": 10, "shape": "ears_round_l"}
       ]}
-    ], "animations": [
-      {"animation": "dwarf_male", "body": 1}
-    ], "offers": []},
+    ], "animations": [], "offers": []},
     {"number": 4, "name": "thelra", "race": "thelra", "bodies": [], "animations": [], "offers": []}
   ]
 }

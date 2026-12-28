@@ -235,8 +235,7 @@ All places count from 0. To test:
 else. A colour may change; it changes for everybody who has it.
 
 **Man and woman are under `outfits`, and all other bodies under `bodies`,** because clients before
-the dwarf man read only the first and would draw him without ears and beard. They show the old
-picture of a dwarf instead.
+the dwarf man read only the first and would draw him without ears and beard.
 
 ```json
 "bodies": {"dwarf_man": {"outfits": "man"}}
@@ -291,8 +290,10 @@ More kinds may come. A reader skips an option of a kind that it does not know.
   only that hers lies a little better over a cloak. A man or woman who has
   chosen nothing still wears `hair`, and a dwarf man `hair_parted`.
 - **Dwarves and thelra** have their numbers and are offered nothing until they have both bodies,
-  since the body itself is a choice. The dwarf man is there already: show him for `dwarf_male`, with
-  what he has of his own. Dwarf women keep their old picture for now.
+  since the body itself is a choice.
+- **The dwarf man is there but not shown.** Men and women of a people get their new look together,
+  so its `animations` stay empty until both bodies are there. `dwarf_male` and `dwarf_female` keep
+  their old pictures until then.
 
 ### Streaks, tips and shadows
 
@@ -439,6 +440,7 @@ A test keeps the lists for the players as they are.
 - streaks, tips or shadows with other colours than the hair
 - a skin or hair colour of `outfits.json` that is missing, has another tone or is not offered
 - a look of a new character without a people, or with the body of the other gender, and an
-  animation that does not exist. Where the body of a gender is not drawn yet, its animation has none
+  animation that does not exist
+- a people that is shown before both of its bodies are there, or not shown although they are
 
 `drawn_but_not_offered` in its report names the styles that could be offered now.

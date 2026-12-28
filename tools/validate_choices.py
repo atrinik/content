@@ -217,6 +217,9 @@ def _check_people(
     for row in people["animations"]:
         if row["body"] not in bodies:
             yield {"code": "animation-without-body", **where, "animation": row["animation"]}
+    # Men and women get their new look together. Until then the old pictures of both show.
+    if bodies and bool(people["animations"]) != (set(bodies) == known):
+        yield {"code": "animations-without-all-bodies", **where}
     own: dict[tuple[int, int], str] = {}
     for row in people["bodies"]:
         if row["figure"] not in figures:
@@ -346,11 +349,9 @@ def _check_players(choices: Mapping[str, Any], players: Mapping[str, Mapping[str
         people = peoples.get(fields.get("race", ""))
         if people is None:
             yield {"code": "look-without-people", "look": look}
-        elif people["bodies"]:
+        elif people["bodies"] and people["animations"]:
             bodies = {row["animation"]: names.get(row["body"]) for row in people["animations"]}
             wanted = "man" if fields.get("is_male") == "1" else "woman"
-            if wanted not in {names.get(row["body"]) for row in people["bodies"]}:
-                wanted = None  # That body is not drawn yet, so the old picture shows.
             if bodies.get(fields.get("animation", "")) != wanted:
                 yield {"code": "look-with-another-body", "look": look}
 

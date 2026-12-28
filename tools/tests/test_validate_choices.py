@@ -67,14 +67,12 @@ class ValidateChoicesTest(unittest.TestCase):
             {animation: body["figure"] for animation, body in bodies.items()},
             {
                 "human_male": "man", "half_elf_male": "man", "human_female": "woman", "half_elf_female": "woman",
-                "dwarf_male": "dwarf_man",
             },
         )
-        dwarf = bodies.pop("dwarf_male")
         for body in bodies.values():
             self.assertEqual(body["own"], [{"option": HAIR_STYLE, "shape": "hair"}])
         self.assertEqual(
-            {row["option"]: row["shape"] for row in dwarf["own"]},
+            {row["option"]: row["shape"] for row in self.dwarf["bodies"][0]["own"]},
             {HAIR_STYLE: "hair_parted", BEARD: "beard_long", EARS: "ears_round_l"},
         )
 
@@ -84,9 +82,21 @@ class ValidateChoicesTest(unittest.TestCase):
         self.assertIn("offers-without-all-bodies", self.codes())
         self.figures["dwarf_woman"] = self.figures["dwarf_man"]
         self.dwarf["bodies"].append({**self.dwarf["bodies"][0], "body": 2, "figure": "dwarf_woman"})
-        self.dwarf["animations"].append({"animation": "dwarf_female", "body": 2})
+        self.dwarf["animations"] = [{"animation": "dwarf_male", "body": 1}, {"animation": "dwarf_female", "body": 2}]
         self.offer(self.dwarf, EARS, [2, 1, 3, 4])
         self.assertEqual(self.codes(), set())
+
+    def test_the_dwarf_man_waits_for_the_woman(self):
+        self.assertEqual([row["figure"] for row in self.dwarf["bodies"]], ["dwarf_man"])
+        self.assertEqual(self.dwarf["animations"], [])
+        self.dwarf["animations"] = [{"animation": "dwarf_male", "body": 1}]
+        self.assertIn("animations-without-all-bodies", self.codes())
+        self.figures["dwarf_woman"] = self.figures["dwarf_man"]
+        self.dwarf["bodies"].append({**self.dwarf["bodies"][0], "body": 2, "figure": "dwarf_woman"})
+        self.assertEqual(self.codes(), {"look-with-another-body"})
+        # Once she is there, nobody may forget to show them.
+        self.dwarf["animations"] = []
+        self.assertEqual(self.codes(), {"animations-without-all-bodies"})
 
     def test_nobody_is_without_ears(self):
         own = self.dwarf["bodies"][0]["own"]
@@ -415,7 +425,7 @@ class ValidateChoicesTest(unittest.TestCase):
         rows[0]["body"], rows[1]["body"] = rows[1]["body"], rows[0]["body"]
         self.assertEqual(self.codes(), {"look-with-another-body"})
         self.choices["peoples"][0]["animations"] = []
-        self.assertEqual(self.codes(), {"look-with-another-body"})
+        self.assertEqual(self.codes(), {"animations-without-all-bodies"})
 
     def test_there_are_not_more_offers_than_the_server_can_send(self):
         values = self.option(SKIN)["values"]

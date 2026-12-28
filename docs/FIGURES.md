@@ -91,6 +91,9 @@ gets. The feet stand still on the ground if one round of the action covers this 
 | `walk` | 0.8 |
 | `run` | 3.4 |
 
+These are the steps of adults. Those of children and teens are shorter: multiply by `step` in
+`bodies.json`.
+
 So choose the frame by the way somebody has come, not by the time. At the same part of a
 round the same foot is in front in both actions. Keep that part when changing from one to
 the other.
@@ -433,7 +436,7 @@ form. The renderer refuses a figure file that breaks the others.
 `python3 tools/validate_bodies.py --check` is part of it too. It fails on
 
 - a folder with a body that `bodies.json` does not have, or the other way round
-- a pose without a way or a next pose, or one that nobody can get to
+- a pose without a way or that `next` does not name, or one that nobody can get to
 - an action that one of the two sizes does not have, or pictures outside it
 - a way that does not end with the last picture of an action into its pose
 - a change without pictures in either direction

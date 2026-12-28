@@ -12,7 +12,7 @@ A man, a woman, a dwarf man, children and teens: 4944 pictures and 20 figure fil
 | Seven beards for each adult body | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
 | Bodies, and the hair that each has worn from the start. The dwarf man was made from it | Universal Base Characters, Standard | Quaternius | CC0 1.0 | https://quaternius.com/packs/universalbasecharacters.html |
 | Plain clothes | Modular Character Outfits - Fantasy, Standard | Quaternius | CC0 1.0 | https://quaternius.com/packs/modularcharacteroutfitsfantasy.html |
-| All other movements, changed for these figures | Universal Animation Library, Standard | Quaternius | CC0 1.0 | https://quaternius.com/packs/universalanimationlibrary.html |
+| All other movements of adults, changed for these figures | Universal Animation Library, Standard | Quaternius | CC0 1.0 | https://quaternius.com/packs/universalanimationlibrary.html |
 | Children and teens: shape of the bodies, tunic and dress, hair, and the movements of sitting, sleeping and waving | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
 | What the bodies of children and teens and their hair `hair_parted` were made from | Universal Base Characters, Standard | Quaternius | CC0 1.0 | https://quaternius.com/packs/universalbasecharacters.html |
 | What their shirt, trousers and boots were made from | Modular Character Outfits - Fantasy, Standard | Quaternius | CC0 1.0 | https://quaternius.com/packs/modularcharacteroutfitsfantasy.html |

@@ -127,6 +127,8 @@
   it (`docs/WORLD_TRADE.md`).
   Something new on a map around Brynknot that stands where plants for dyes lie fails the
   conversion: move the plant in `tools/world_conversion/newcomers.json` (`docs/WORLD_DYES.md`).
+  The same goes for the places of teens, and for the names of people who became one, in
+  `tools/world_conversion/young.json` (`docs/WORLD_AGES.md`).
   A new script needs an owner, and a changed script of a trigger the same change, in
   `tools/world_conversion/triggers.json` (`docs/WORLD_TRIGGERS.md`). A new region under the
   open sky, floor, clothing material, fire or lamp needs a line in

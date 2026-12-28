@@ -1,0 +1,342 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [623, 667],
+   "color": "cupboards-and-desks.png",
+   "relief": "cupboards-and-desks-relief.png"
+  },
+  "half": {
+   "size": [332, 359],
+   "color": "cupboards-and-desks-half.png",
+   "relief": "cupboards-and-desks-half-relief.png"
+  }
+ },
+ "kinds": {
+  "bureau-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [95, 358, 91, 88, 57, 74],
+     "half": [53, 191, 48, 46, 29, 38]
+    }
+   ]
+  },
+  "bureau-open-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [385, 261, 98, 88, 57, 74],
+     "half": [210, 139, 51, 46, 29, 38]
+    }
+   ]
+  },
+  "bureau-open-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [485, 261, 92, 88, 26, 74],
+     "half": [2, 191, 49, 46, 14, 38]
+    }
+   ]
+  },
+  "bureau-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 358, 91, 88, 25, 74],
+     "half": [263, 139, 49, 46, 14, 38]
+    }
+   ]
+  },
+  "cabinet-four-doors-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [356, 2, 98, 122, 59, 107],
+     "half": [2, 73, 51, 64, 31, 55]
+    }
+   ]
+  },
+  "cabinet-four-doors-open-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [456, 2, 98, 122, 59, 107],
+     "half": [192, 2, 52, 64, 31, 55]
+    }
+   ]
+  },
+  "cabinet-four-doors-open-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [245, 2, 109, 122, 40, 107],
+     "half": [132, 2, 58, 64, 21, 55]
+    }
+   ]
+  },
+  "cabinet-four-doors-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [102, 137, 97, 122, 28, 107],
+     "half": [246, 2, 51, 64, 15, 55]
+    }
+   ]
+  },
+  "chest-of-drawers-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [105, 261, 92, 95, 56, 81],
+     "half": [160, 139, 48, 50, 29, 42]
+    }
+   ]
+  },
+  "chest-of-drawers-open-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 261, 101, 95, 57, 81],
+     "half": [2, 139, 54, 50, 30, 42]
+    }
+   ]
+  },
+  "chest-of-drawers-open-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [292, 261, 91, 95, 25, 81],
+     "half": [109, 139, 49, 50, 14, 42]
+    }
+   ]
+  },
+  "chest-of-drawers-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [199, 261, 91, 95, 25, 81],
+     "half": [58, 139, 49, 50, 14, 42]
+    }
+   ]
+  },
+  "desk-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [212, 448, 107, 80, 59, 60],
+     "half": [236, 239, 56, 42, 31, 31]
+    }
+   ]
+  },
+  "desk-open-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [95, 448, 115, 80, 59, 60],
+     "half": [115, 239, 61, 42, 31, 31]
+    }
+   ]
+  },
+  "desk-open-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [429, 448, 106, 80, 37, 60],
+     "half": [60, 286, 56, 42, 19, 31]
+    }
+   ]
+  },
+  "desk-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [321, 448, 106, 80, 37, 60],
+     "half": [178, 239, 56, 42, 19, 31]
+    }
+   ]
+  },
+  "desk-two-pedestals-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 535, 106, 79, 59, 59],
+     "half": [2, 286, 56, 42, 31, 31]
+    }
+   ]
+  },
+  "desk-two-pedestals-open-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [324, 535, 115, 78, 59, 59],
+     "half": [52, 239, 61, 42, 31, 31]
+    }
+   ]
+  },
+  "desk-two-pedestals-open-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [217, 535, 105, 79, 37, 59],
+     "half": [175, 286, 55, 42, 19, 31]
+    }
+   ]
+  },
+  "desk-two-pedestals-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [110, 535, 105, 79, 37, 59],
+     "half": [118, 286, 55, 42, 19, 31]
+    }
+   ]
+  },
+  "round-topped-box-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [189, 616, 77, 49, 52, 38],
+     "half": [102, 330, 41, 27, 27, 20]
+    }
+   ]
+  },
+  "round-topped-box-open": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [441, 535, 107, 49, 48, 38],
+     "half": [232, 286, 57, 27, 26, 20]
+    }
+   ]
+  },
+  "round-topped-box-open-b": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 616, 104, 49, 52, 38],
+     "half": [2, 330, 54, 27, 27, 20]
+    }
+   ]
+  },
+  "round-topped-box-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [108, 616, 79, 49, 20, 38],
+     "half": [58, 330, 42, 27, 11, 20]
+    }
+   ]
+  },
+  "sideboard-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [452, 358, 93, 85, 57, 71],
+     "half": [2, 239, 48, 45, 29, 37]
+    }
+   ]
+  },
+  "sideboard-open": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [321, 358, 129, 86, 63, 72],
+     "half": [103, 191, 68, 45, 33, 37]
+    }
+   ]
+  },
+  "sideboard-open-b": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [188, 358, 131, 86, 57, 72],
+     "half": [173, 191, 67, 45, 29, 37]
+    }
+   ]
+  },
+  "sideboard-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 448, 91, 85, 25, 71],
+     "half": [242, 191, 49, 45, 14, 37]
+    }
+   ]
+  },
+  "wall-cupboard-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [531, 137, 62, 107, 47, 107],
+     "half": [288, 73, 34, 55, 25, 55]
+    }
+   ]
+  },
+  "wall-cupboard-open-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [384, 137, 81, 107, 47, 107],
+     "half": [207, 73, 43, 55, 25, 55]
+    }
+   ]
+  },
+  "wall-cupboard-open-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [300, 137, 82, 107, 35, 107],
+     "half": [161, 73, 44, 55, 19, 55]
+    }
+   ]
+  },
+  "wall-cupboard-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [467, 137, 62, 107, 15, 107],
+     "half": [252, 73, 34, 55, 9, 55]
+    }
+   ]
+  },
+  "wardrobe-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 137, 98, 122, 59, 107],
+     "half": [108, 73, 51, 64, 31, 55]
+    }
+   ]
+  },
+  "wardrobe-open-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 121, 133, 59, 107],
+     "half": [2, 2, 63, 69, 31, 55]
+    }
+   ]
+  },
+  "wardrobe-open-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [125, 2, 118, 132, 49, 107],
+     "half": [67, 2, 63, 68, 26, 54]
+    }
+   ]
+  },
+  "wardrobe-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [201, 137, 97, 122, 28, 107],
+     "half": [55, 73, 51, 64, 15, 55]
+    }
+   ]
+  }
+ }
+}

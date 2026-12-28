@@ -1,6 +1,6 @@
 # Figures
 
-A man, a woman, a dwarf man, a thelra man and woman, children, teens and 28 figures of creatures: 8590 pictures and 84 figure files.
+A man, a woman, a dwarf man, a thelra man and woman, children, teens and 38 figures of creatures: 8630 pictures and 104 figure files.
 
 | Part | Source | Author | Licence | Address |
 | --- | --- | --- | --- | --- |
@@ -29,6 +29,7 @@ A man, a woman, a dwarf man, a thelra man and woman, children, teens and 28 figu
 | Horse: body, colours, surfaces and light | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
 | Wraith: skull, ribs and arm bones | Animated Monster Pack | Quaternius | CC0 1.0 | https://quaternius.com/packs/animatedmonster.html |
 | Dragons and ants; the wraith's cloak, hands and movements; colours, surfaces and light of all | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
+| Evil trees, dragon of bones, oty, lost soul, crocodile, bears, mud hand and giant slug: shape, movements, colours, surfaces and light | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
 | Puddings, blobs, cube, slimes and jellies; colours, surfaces and light of all these creatures; clothes and weapons of the skeletons | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
 
 The licence text in each of the four packs for people says CC0 1.0. The pages of the three packs for creatures say so, too.

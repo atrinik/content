@@ -1,0 +1,162 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [416, 506],
+   "color": "sign-posts.png",
+   "relief": "sign-posts-relief.png"
+  },
+  "half": {
+   "size": [224, 268],
+   "color": "sign-posts-half.png",
+   "relief": "sign-posts-half-relief.png"
+  }
+ },
+ "kinds": {
+  "sign-post-bare": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [178, 389, 53, 115, 22, 103],
+     "half": [96, 206, 29, 60, 12, 52]
+    }
+   ]
+  },
+  "sign-post-four-boards": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [308, 131, 100, 127, 50, 114],
+     "half": [164, 70, 52, 66, 26, 58]
+    }
+   ]
+  },
+  "sign-post-one-board-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 260, 73, 127, 23, 114],
+     "half": [94, 138, 39, 66, 13, 58]
+    }
+   ]
+  },
+  "sign-post-one-board-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [152, 260, 81, 126, 50, 114],
+     "half": [2, 138, 44, 66, 26, 58]
+    }
+   ]
+  },
+  "sign-post-one-board-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [104, 389, 72, 115, 22, 103],
+     "half": [56, 206, 38, 60, 12, 52]
+    }
+   ]
+  },
+  "sign-post-one-board-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [318, 260, 82, 116, 50, 103],
+     "half": [127, 206, 44, 59, 26, 52]
+    }
+   ]
+  },
+  "sign-post-three-boards-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [206, 131, 100, 127, 50, 114],
+     "half": [110, 70, 52, 66, 26, 58]
+    }
+   ]
+  },
+  "sign-post-three-boards-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [308, 2, 100, 127, 50, 114],
+     "half": [164, 2, 52, 66, 26, 58]
+    }
+   ]
+  },
+  "sign-post-three-boards-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 131, 100, 127, 50, 114],
+     "half": [2, 70, 52, 66, 26, 58]
+    }
+   ]
+  },
+  "sign-post-three-boards-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [104, 131, 100, 127, 50, 114],
+     "half": [56, 70, 52, 66, 26, 58]
+    }
+   ]
+  },
+  "sign-post-two-boards-corner-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [206, 2, 100, 127, 50, 114],
+     "half": [110, 2, 52, 66, 26, 58]
+    }
+   ]
+  },
+  "sign-post-two-boards-corner-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [235, 260, 81, 126, 50, 114],
+     "half": [48, 138, 44, 66, 26, 58]
+    }
+   ]
+  },
+  "sign-post-two-boards-corner-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [77, 260, 73, 127, 23, 114],
+     "half": [135, 138, 38, 66, 12, 58]
+    }
+   ]
+  },
+  "sign-post-two-boards-corner-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 389, 100, 115, 50, 103],
+     "half": [2, 206, 52, 60, 26, 52]
+    }
+   ]
+  },
+  "sign-post-two-boards-opposite-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [104, 2, 100, 127, 50, 114],
+     "half": [56, 2, 52, 66, 26, 58]
+    }
+   ]
+  },
+  "sign-post-two-boards-opposite-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 100, 127, 50, 114],
+     "half": [2, 2, 52, 66, 26, 58]
+    }
+   ]
+  }
+ }
+}

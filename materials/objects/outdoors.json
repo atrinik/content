@@ -228,51 +228,6 @@
     }
    ]
   },
-  "grate-iron-corner-post": {
-   "lies": false,
-   "variants": [
-    {
-     "full": [267, 2, 129, 131, 59, 96],
-     "half": [141, 2, 68, 68, 31, 49]
-    }
-   ]
-  },
-  "grate-iron-east": {
-   "lies": false,
-   "variants": [
-    {
-     "full": [2, 186, 85, 127, 14, 96],
-     "half": [161, 98, 45, 66, 8, 49]
-    }
-   ]
-  },
-  "grate-iron-east-post": {
-   "lies": false,
-   "variants": [
-    {
-     "full": [398, 2, 97, 131, 26, 96],
-     "half": [211, 2, 51, 68, 14, 49]
-    }
-   ]
-  },
-  "grate-iron-south": {
-   "lies": false,
-   "variants": [
-    {
-     "full": [285, 186, 84, 126, 59, 95],
-     "half": [208, 98, 45, 65, 31, 48]
-    }
-   ]
-  },
-  "grate-iron-south-post": {
-   "lies": false,
-   "variants": [
-    {
-     "full": [691, 2, 96, 130, 59, 95],
-     "half": [2, 98, 51, 67, 31, 48]
-    }
-   ]
-  },
   "mushroom-large-brown": {
    "lies": false,
    "variants": [

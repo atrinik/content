@@ -1,0 +1,252 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [359, 380],
+   "color": "chains-fireplaces-floor.png",
+   "relief": "chains-fireplaces-floor-relief.png"
+  },
+  "half": {
+   "size": [198, 210],
+   "color": "chains-fireplaces-floor-half.png",
+   "relief": "chains-fireplaces-floor-half-relief.png"
+  }
+ },
+ "kinds": {
+  "chain-ring-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [229, 181, 26, 68, 0, 68],
+     "half": [129, 98, 14, 35, 0, 35]
+    }
+   ]
+  },
+  "chain-ring-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [201, 181, 26, 68, 26, 68],
+     "half": [113, 98, 14, 35, 14, 35]
+    }
+   ]
+  },
+  "chain-shackles-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [170, 181, 29, 68, 0, 68],
+     "half": [95, 98, 16, 35, 0, 35]
+    }
+   ]
+  },
+  "chain-shackles-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [138, 181, 30, 68, 30, 68],
+     "half": [77, 98, 16, 35, 16, 35]
+    }
+   ]
+  },
+  "chain-short-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [257, 181, 25, 68, 0, 68],
+     "half": [145, 98, 14, 35, 0, 35]
+    }
+   ]
+  },
+  "chain-short-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [284, 181, 24, 68, 24, 68],
+     "half": [161, 98, 13, 35, 13, 35]
+    }
+   ]
+  },
+  "crossed-hammers-floor": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [2, 301, 86, 46, 43, 0],
+     "half": [52, 165, 44, 24, 22, 0]
+    }
+   ]
+  },
+  "crossed-hammers-iron": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [323, 301, 34, 31, 17, 15],
+     "half": [31, 191, 18, 17, 9, 8]
+    }
+   ]
+  },
+  "dirt-bones": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [2, 349, 60, 29, 28, 15],
+     "half": [146, 165, 32, 17, 15, 9]
+    }
+   ]
+  },
+  "dirt-heap": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [64, 349, 51, 24, 26, 11],
+     "half": [51, 191, 28, 15, 14, 7]
+    }
+   ]
+  },
+  "dirt-moss": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [90, 301, 94, 42, 47, 21],
+     "half": [2, 165, 48, 24, 24, 12]
+    }
+   ]
+  },
+  "dirt-moss-more": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [186, 301, 86, 41, 43, 20],
+     "half": [98, 165, 46, 23, 23, 11]
+    }
+   ]
+  },
+  "fireplace-cold-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [128, 2, 91, 84, 13, 49],
+     "half": [73, 2, 49, 45, 8, 26]
+    }
+   ]
+  },
+  "fireplace-cold-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 96, 91, 83, 67, 49],
+     "half": [2, 52, 49, 44, 35, 26]
+    }
+   ]
+  },
+  "fireplace-lit-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [221, 2, 91, 84, 13, 49],
+     "half": [124, 2, 49, 45, 8, 26]
+    }
+   ]
+  },
+  "fireplace-lit-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [95, 96, 91, 83, 67, 49],
+     "half": [53, 52, 49, 44, 35, 26]
+    }
+   ]
+  },
+  "lava-down-a-wall-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [66, 2, 60, 92, 9, 58],
+     "half": [38, 2, 33, 48, 6, 30]
+    }
+   ]
+  },
+  "lava-down-a-wall-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 62, 92, 56, 61],
+     "half": [2, 2, 34, 48, 29, 31]
+    }
+   ]
+  },
+  "opening-closed-with-stones-b-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [70, 181, 66, 69, 4, 42],
+     "half": [2, 98, 36, 37, 3, 22]
+    }
+   ]
+  },
+  "opening-closed-with-stones-b-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 181, 66, 69, 47, 40],
+     "half": [40, 98, 35, 37, 24, 21]
+    }
+   ]
+  },
+  "opening-closed-with-stones-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [188, 96, 67, 71, 4, 44],
+     "half": [142, 52, 36, 38, 3, 23]
+    }
+   ]
+  },
+  "opening-closed-with-stones-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [257, 96, 66, 71, 47, 42],
+     "half": [104, 52, 36, 38, 25, 22]
+    }
+   ]
+  },
+  "pond-wall-corner": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 252, 127, 47, 61, 15],
+     "half": [50, 137, 66, 25, 32, 8]
+    }
+   ]
+  },
+  "pond-wall-corner-stone": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [274, 301, 47, 32, 21, 0],
+     "half": [2, 191, 27, 17, 12, 0]
+    }
+   ]
+  },
+  "pond-wall-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [131, 252, 87, 47, 21, 15],
+     "half": [118, 137, 45, 25, 11, 8]
+    }
+   ]
+  },
+  "pond-wall-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [220, 252, 86, 47, 61, 15],
+     "half": [2, 137, 46, 26, 32, 9]
+    }
+   ]
+  }
+ }
+}

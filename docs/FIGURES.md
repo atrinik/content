@@ -292,7 +292,7 @@ that the server sends. Neither the name of the person nor their gear changes any
 ## Creatures
 
 `figures/creatures.json` says which creature is drawn as which figure, by the name of the animation
-that the server sends: 47 creatures and 28 figures so far. A creature that is not in it stays as it is.
+that the server sends: 58 creatures and 38 figures so far. A creature that is not in it stays as it is.
 The web client draws the rats, and the others only once it takes a release with them. The form is `schemas/figure-creatures-v1/creatures.schema.json`.
 
 ```json

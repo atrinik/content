@@ -1,0 +1,117 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [651, 398],
+   "color": "water-fog.png",
+   "relief": "water-fog-relief.png"
+  },
+  "half": {
+   "size": [338, 208],
+   "color": "water-fog-half.png",
+   "relief": "water-fog-half-relief.png"
+  }
+ },
+ "kinds": {
+  "brook-over-rock-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [398, 220, 122, 86, 63, 56],
+     "half": [212, 113, 63, 45, 32, 29]
+    }
+   ]
+  },
+  "brook-over-rock-east-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [522, 220, 122, 86, 63, 56],
+     "half": [2, 161, 63, 45, 32, 29]
+    }
+   ]
+  },
+  "brook-over-rock-east-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 310, 122, 86, 63, 56],
+     "half": [67, 161, 63, 45, 32, 29]
+    }
+   ]
+  },
+  "brook-over-rock-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 220, 130, 88, 57, 59],
+     "half": [2, 113, 68, 46, 30, 30]
+    }
+   ]
+  },
+  "brook-over-rock-south-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [134, 220, 130, 88, 57, 59],
+     "half": [72, 113, 68, 46, 30, 30]
+    }
+   ]
+  },
+  "brook-over-rock-south-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [266, 220, 130, 88, 57, 59],
+     "half": [142, 113, 68, 46, 30, 30]
+    }
+   ]
+  },
+  "fog-bank": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [247, 310, 117, 71, 62, 40],
+     "half": [194, 161, 59, 37, 31, 21]
+    }
+   ]
+  },
+  "fog-bank-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [126, 310, 119, 71, 62, 38],
+     "half": [132, 161, 60, 37, 31, 20]
+    }
+   ]
+  },
+  "waterfall-high-rock": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [219, 2, 213, 215, 41, 145],
+     "half": [114, 2, 109, 109, 22, 73]
+    }
+   ]
+  },
+  "waterfall-high-rock-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [434, 2, 213, 215, 41, 145],
+     "half": [225, 2, 109, 109, 22, 73]
+    }
+   ]
+  },
+  "waterfall-high-rock-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 215, 216, 43, 145],
+     "half": [2, 2, 110, 109, 23, 73]
+    }
+   ]
+  }
+ }
+}

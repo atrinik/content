@@ -1,8 +1,9 @@
 # Children and teens in the converted world
 
 `tools/world_conversion/ages.json`, kept by hand, names every definition that is a child or a
-teen. The conversion gives these the field `age_group`, `child` or `teen`. Everybody else is an
-adult and has no such field. It also takes their `loot` away. The maps and archetypes of this repository don't change.
+teen. The conversion gives these the field `age_group`, `child` or `teen`, and takes their `loot`
+away. Everybody else is an adult and has no such field. The maps and archetypes of this repository
+don't change.
 
 **Nobody can harm them.** The server sees to it since version 1.65.0, whatever their faction, level
 and values say, and they notice nobody. It also lets them walk at 0.66 (children) and 0.88

@@ -1,0 +1,783 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [
+    420,
+    823
+   ],
+   "color": "palace-walls.png",
+   "relief": "palace-walls-relief.png"
+  },
+  "half": {
+   "size": [
+    220,
+    419
+   ],
+   "color": "palace-walls-half.png",
+   "relief": "palace-walls-half-relief.png"
+  }
+ },
+ "kinds": {
+  "palace-block-low": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      322,
+      691,
+      96,
+      99,
+      48,
+      75
+     ],
+     "half": [
+      101,
+      354,
+      48,
+      50,
+      24,
+      38
+     ]
+    }
+   ]
+  },
+  "palace-column-01": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      271,
+      691,
+      49,
+      124,
+      24,
+      112
+     ],
+     "half": [
+      74,
+      354,
+      25,
+      62,
+      12,
+      56
+     ]
+    }
+   ]
+  },
+  "palace-column-04": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      240,
+      2,
+      68,
+      133,
+      34,
+      116
+     ],
+     "half": [
+      124,
+      2,
+      34,
+      67,
+      17,
+      58
+     ]
+    }
+   ]
+  },
+  "palace-column-05": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      310,
+      2,
+      68,
+      133,
+      34,
+      116
+     ],
+     "half": [
+      160,
+      2,
+      34,
+      67,
+      17,
+      58
+     ]
+    }
+   ]
+  },
+  "palace-column-06": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      2,
+      691,
+      62,
+      130,
+      28,
+      116
+     ],
+     "half": [
+      141,
+      285,
+      31,
+      65,
+      14,
+      58
+     ]
+    }
+   ]
+  },
+  "palace-column-07": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      282,
+      556,
+      62,
+      131,
+      28,
+      114
+     ],
+     "half": [
+      74,
+      285,
+      31,
+      66,
+      14,
+      57
+     ]
+    }
+   ]
+  },
+  "palace-column-08": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      346,
+      556,
+      63,
+      131,
+      34,
+      114
+     ],
+     "half": [
+      107,
+      285,
+      32,
+      66,
+      17,
+      57
+     ]
+    }
+   ]
+  },
+  "palace-column-09": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      66,
+      691,
+      63,
+      130,
+      34,
+      116
+     ],
+     "half": [
+      174,
+      285,
+      32,
+      65,
+      17,
+      58
+     ]
+    }
+   ]
+  },
+  "palace-wall-02": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      2,
+      151,
+      68,
+      133,
+      34,
+      116
+     ],
+     "half": [
+      2,
+      78,
+      34,
+      67,
+      17,
+      58
+     ]
+    }
+   ]
+  },
+  "palace-wall-03": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      72,
+      151,
+      68,
+      133,
+      34,
+      116
+     ],
+     "half": [
+      38,
+      78,
+      34,
+      67,
+      17,
+      58
+     ]
+    }
+   ]
+  },
+  "palace-wall-10": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      100,
+      2,
+      68,
+      140,
+      34,
+      116
+     ],
+     "half": [
+      52,
+      2,
+      34,
+      70,
+      17,
+      58
+     ]
+    }
+   ]
+  },
+  "palace-wall-11": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      142,
+      151,
+      82,
+      133,
+      48,
+      116
+     ],
+     "half": [
+      74,
+      78,
+      41,
+      67,
+      24,
+      58
+     ]
+    }
+   ]
+  },
+  "palace-wall-12": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      226,
+      151,
+      82,
+      133,
+      34,
+      116
+     ],
+     "half": [
+      117,
+      78,
+      41,
+      67,
+      17,
+      58
+     ]
+    }
+   ]
+  },
+  "palace-wall-13": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      170,
+      2,
+      68,
+      140,
+      34,
+      116
+     ],
+     "half": [
+      88,
+      2,
+      34,
+      70,
+      17,
+      58
+     ]
+    }
+   ]
+  },
+  "palace-wall-18": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      310,
+      151,
+      52,
+      133,
+      34,
+      116
+     ],
+     "half": [
+      160,
+      78,
+      26,
+      67,
+      17,
+      58
+     ]
+    }
+   ]
+  },
+  "palace-wall-19": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      131,
+      691,
+      68,
+      125,
+      34,
+      116
+     ],
+     "half": [
+      2,
+      354,
+      34,
+      63,
+      17,
+      58
+     ]
+    }
+   ]
+  },
+  "palace-wall-20": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      364,
+      151,
+      52,
+      133,
+      18,
+      116
+     ],
+     "half": [
+      188,
+      78,
+      26,
+      67,
+      9,
+      58
+     ]
+    }
+   ]
+  },
+  "palace-wall-21": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      201,
+      691,
+      68,
+      125,
+      34,
+      108
+     ],
+     "half": [
+      38,
+      354,
+      34,
+      63,
+      17,
+      54
+     ]
+    }
+   ]
+  },
+  "palace-wall-22": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      2,
+      286,
+      68,
+      133,
+      34,
+      116
+     ],
+     "half": [
+      2,
+      147,
+      34,
+      67,
+      17,
+      58
+     ]
+    }
+   ]
+  },
+  "palace-wall-23": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      72,
+      286,
+      68,
+      133,
+      34,
+      116
+     ],
+     "half": [
+      38,
+      147,
+      34,
+      67,
+      17,
+      58
+     ]
+    }
+   ]
+  },
+  "palace-wall-24": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      142,
+      286,
+      68,
+      133,
+      34,
+      116
+     ],
+     "half": [
+      74,
+      147,
+      34,
+      67,
+      17,
+      58
+     ]
+    }
+   ]
+  },
+  "palace-wall-25": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      212,
+      286,
+      68,
+      133,
+      34,
+      116
+     ],
+     "half": [
+      110,
+      147,
+      34,
+      67,
+      17,
+      58
+     ]
+    }
+   ]
+  },
+  "palace-wall-37": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      2,
+      2,
+      96,
+      147,
+      48,
+      123
+     ],
+     "half": [
+      2,
+      2,
+      48,
+      74,
+      24,
+      62
+     ]
+    }
+   ]
+  },
+  "palace-window-blue-left": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      282,
+      286,
+      68,
+      133,
+      34,
+      116
+     ],
+     "half": [
+      146,
+      147,
+      34,
+      67,
+      17,
+      58
+     ]
+    }
+   ]
+  },
+  "palace-window-blue-right": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      2,
+      421,
+      68,
+      133,
+      34,
+      116
+     ],
+     "half": [
+      182,
+      147,
+      34,
+      67,
+      17,
+      58
+     ]
+    }
+   ]
+  },
+  "palace-window-gems-left": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      72,
+      421,
+      68,
+      133,
+      34,
+      116
+     ],
+     "half": [
+      2,
+      216,
+      34,
+      67,
+      17,
+      58
+     ]
+    }
+   ]
+  },
+  "palace-window-gems-right": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      142,
+      421,
+      68,
+      133,
+      34,
+      116
+     ],
+     "half": [
+      38,
+      216,
+      34,
+      67,
+      17,
+      58
+     ]
+    }
+   ]
+  },
+  "palace-window-green-left": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      212,
+      421,
+      68,
+      133,
+      34,
+      116
+     ],
+     "half": [
+      74,
+      216,
+      34,
+      67,
+      17,
+      58
+     ]
+    }
+   ]
+  },
+  "palace-window-green-right": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      282,
+      421,
+      68,
+      133,
+      34,
+      116
+     ],
+     "half": [
+      110,
+      216,
+      34,
+      67,
+      17,
+      58
+     ]
+    }
+   ]
+  },
+  "palace-window-rose-left": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      2,
+      556,
+      68,
+      133,
+      34,
+      116
+     ],
+     "half": [
+      146,
+      216,
+      34,
+      67,
+      17,
+      58
+     ]
+    }
+   ]
+  },
+  "palace-window-rose-right": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      72,
+      556,
+      68,
+      133,
+      34,
+      116
+     ],
+     "half": [
+      182,
+      216,
+      34,
+      67,
+      17,
+      58
+     ]
+    }
+   ]
+  },
+  "palace-window-sun-left": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      142,
+      556,
+      68,
+      133,
+      34,
+      116
+     ],
+     "half": [
+      2,
+      285,
+      34,
+      67,
+      17,
+      58
+     ]
+    }
+   ]
+  },
+  "palace-window-sun-right": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      212,
+      556,
+      68,
+      133,
+      34,
+      116
+     ],
+     "half": [
+      38,
+      285,
+      34,
+      67,
+      17,
+      58
+     ]
+    }
+   ]
+  }
+ }
+}

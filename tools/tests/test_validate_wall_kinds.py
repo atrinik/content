@@ -189,6 +189,10 @@ KEPT = {
     "tree_burned4.101": ("burnt-tree-1", "burnt-tree-2", "burnt-tree-3"),
     "tree_huge.101": ("tree-huge", "tree-huge-2"),
     "tree_huge2.101": ("tree-huge-3", "tree-huge-4"),
+    "wall_black1_d1.111": ("broken-dark-1-111-1", "broken-dark-1-111-2"),
+    "wall_black1_d1.131": ("broken-dark-1-131-1", "broken-dark-1-131-2"),
+    "wall_black1_d2.111": ("broken-dark-2-111-1", "broken-dark-2-111-2"),
+    "wall_black1_d2.131": ("broken-dark-2-131-1", "broken-dark-2-131-2"),
     "wall_ruin_c1.111": (
         "broken-ruin-1-111-1", "broken-ruin-1-111-2", "broken-ruin-1-111-3", "broken-ruin-1-111-4", "broken-ruin-1-111-5",
     ),
@@ -677,10 +681,16 @@ class ValidateWallKindsTest(unittest.TestCase):
         self.assertEqual(self.codes(), [])
         self.objects({"bed.101": {"kind": "bed", "raised": "tree", "lowers": 8}})
         self.assertEqual(self.codes(), [])
+        self.objects({"bed.101": {"kind": "bed", "doubled": "tree"}})
+        self.assertEqual(self.codes(), [])
+        self.objects({"bed.101": {"kind": "bed", "doubled": "bed"}, "tree.101": {"kind": "tree"}})
+        self.assertEqual(self.codes(), [])
         bed = {"bed.101": {"kind": "bed"}}
         for more, code in (
             ({"gone.101": {"kind": "tree"}}, "no-such-picture"),
             ({"tree.101": {"kind": "tree", "raised": "gone"}}, "unknown-object"),
+            ({"tree.101": {"kind": "tree", "doubled": "gone"}}, "unknown-object"),
+            ({"tree.101": {"kind": "tree", "raised": "tree", "doubled": "tree"}}, "raised-and-doubled"),
             ({}, "unused"),
             ({"tree.101": {"raised": "tree"}}, "object-schema"),
         ):

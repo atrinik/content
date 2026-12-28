@@ -1,0 +1,139 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [
+    420,
+    257
+   ],
+   "color": "telescope-bird-angel.png",
+   "relief": "telescope-bird-angel-relief.png"
+  },
+  "half": {
+   "size": [
+    220,
+    134
+   ],
+   "color": "telescope-bird-angel-half.png",
+   "relief": "telescope-bird-angel-half-relief.png"
+  }
+ },
+ "kinds": {
+  "statue-angel-white-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      100,
+      2,
+      100,
+      139,
+      57,
+      119
+     ],
+     "half": [
+      53,
+      2,
+      51,
+      71,
+      29,
+      60
+     ]
+    }
+   ]
+  },
+  "statue-angel-white-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      2,
+      2,
+      96,
+      150,
+      39,
+      130
+     ],
+     "half": [
+      2,
+      2,
+      49,
+      76,
+      20,
+      65
+     ]
+    }
+   ]
+  },
+  "statue-red-bird-sitting": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      2,
+      154,
+      78,
+      101,
+      36,
+      82
+     ],
+     "half": [
+      2,
+      80,
+      40,
+      52,
+      18,
+      42
+     ]
+    }
+   ]
+  },
+  "statue-red-bird-wings-raised": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      202,
+      2,
+      95,
+      135,
+      55,
+      116
+     ],
+     "half": [
+      106,
+      2,
+      48,
+      69,
+      28,
+      59
+     ]
+    }
+   ]
+  },
+  "telescope-large": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      299,
+      2,
+      79,
+      128,
+      35,
+      111
+     ],
+     "half": [
+      156,
+      2,
+      41,
+      65,
+      18,
+      56
+     ]
+    }
+   ]
+  }
+ }
+}

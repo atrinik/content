@@ -621,6 +621,92 @@ class ValidateWallKindsTest(unittest.TestCase):
         }
         (folder / "materials.provenance.json").write_text(json.dumps({"outputs": outputs}), encoding="utf-8")
 
+    def water(self) -> dict:
+        """Write water of one pixel for each side of a tile, and return its list."""
+
+        folder = self.root / "materials" / "water"
+        folder.mkdir(exist_ok=True)
+
+        def draw(file: str, width: int, height: int, colours: int) -> dict:
+            data = ROCK[:16] + width.to_bytes(4, "big") + height.to_bytes(4, "big") + bytes((8, colours)) + ROCK[26:]
+            (folder / file).write_bytes(data)
+            return {
+                "file": file, "size": [width, height], "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(),
+            }
+
+        about = {
+            "version": 1,
+            "kinds": {
+                kind: [
+                    {
+                        "map_color": "#4a9094",
+                        "full": draw(f"{kind}-{depth}.png", 4, 2, 2), "half": draw(f"{kind}-{depth}-half.png", 2, 1, 2),
+                    }
+                    for depth in (1, 2, 3)
+                ]
+                for kind in ("lively", "calm", "dark")
+            },
+            "waves": {**draw("waves.png", 8, 8, 6), "moment": [4, 2], "columns": 2, "moments": 8},
+            "rings": {**draw("rings.png", 2, 8, 6), "moment": [2, 1], "columns": 1, "moments": 8},
+        }
+        for file in ("COPYING", "credits.md"):
+            (folder / file).write_text("Free.", encoding="utf-8")
+        (folder / "water.json").write_text(json.dumps(about), encoding="utf-8")
+        return about
+
+    def test_the_pictures_of_water_are_whole(self):
+        folder = self.root / "materials" / "water"
+        self.water()
+        self.assertEqual(self.codes(), [])
+        (folder / "waves.png").write_bytes(b"version https://git-lfs.github.com/spec/v1\n")
+        (folder / "calm-1.png").unlink()
+        rings = (folder / "rings.png").read_bytes()
+        (folder / "rings.png").write_bytes(rings[:-1] + bytes((rings[-1] ^ 1,)))
+        for file in ("COPYING", "credits.md"):
+            (folder / file).unlink()
+        (folder / "old.png").write_bytes(ROCK)
+        self.assertEqual(
+            [(one["code"], one["file"]) for one in self.report()["diagnostics"]],
+            [
+                ("missing-file", "water/COPYING"), ("missing-file", "water/credits.md"),
+                ("missing-file", "water/calm-1.png"), ("changed-file", "water/waves.png"),
+                ("changed-file", "water/rings.png"), ("file-of-no-material", "water/old.png"),
+            ],
+        )
+
+    def test_the_list_of_water_fits_its_pictures(self):
+        def of(about: dict, *keys) -> dict:
+            for key in keys:
+                about = about[key]
+            return about
+
+        calm = ("kinds", "calm", 0)
+        for keys, change, code in (
+            ((*calm, "half"), {"size": [2, 2]}, ["half-of-another-size", "size-of-picture"]),
+            ((*calm, "full"), {"file": "calm-2.png"}, ["file-of-no-material", "picture-twice"]),
+            ((*calm, "full"), {"file": "../rock.png"}, ["water-schema"]),
+            (calm, {"map_color": "blue"}, ["water-schema"]),
+            (("kinds",), {"frozen": []}, ["water-schema"]),
+            (("kinds",), {"calm": []}, ["water-schema"]),
+            (("waves",), {"columns": 3}, ["moments-outside-the-picture"]),
+            (("waves",), {"moments": 6}, ["moments-outside-the-picture"]),
+            (("waves",), {"moments": 9}, ["moments-outside-the-picture"]),
+            ((), {"version": 2}, ["water-schema"]),
+        ):
+            with self.subTest(keys=keys, change=change):
+                about = self.water()
+                of(about, *keys).update(change)
+                (self.root / "materials" / "water" / "water.json").write_text(json.dumps(about), encoding="utf-8")
+                self.assertEqual(self.codes(), code)
+        # Water is opaque, and what moves on it is not.
+        about = self.water()
+        waves = self.root / "materials" / "water" / "waves.png"
+        data = waves.read_bytes()[:25] + bytes((2,)) + waves.read_bytes()[26:]
+        waves.write_bytes(data)
+        about["waves"].update(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
+        (waves.parent / "water.json").write_text(json.dumps(about), encoding="utf-8")
+        self.assertEqual(self.codes(), ["picture-with-other-colours"])
+
     def icons(self, pictures: dict, **more) -> None:
         table = {"version": 1, "pictures": pictures, **more}
         (self.root / "materials" / "item-kinds.json").write_text(json.dumps(table), encoding="utf-8")

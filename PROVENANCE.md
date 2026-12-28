@@ -25,6 +25,7 @@ from 3D models of Seraphina Studios. Its `credits.md` names the CC0 1.0 models a
 behind them.
 The pictures of items in `materials/items/` were drawn from 3D models that are not in this repository.
 Its `credits.md` names the CC0 1.0 packs behind some of them; the others are Atrinik's own.
+The pictures of water in `materials/water/` were drawn by code, without a source.
 
 ## Clean-room M1 evidence
 

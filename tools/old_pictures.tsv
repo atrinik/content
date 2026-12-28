@@ -69,9 +69,9 @@ angel_warrior.211	All else	old	1	0
 angel_warrior.251	All else	old	3	0
 announcement.111	Lamps, fences, doors and signs	waits	19	2
 announcement.171	Lamps, fences, doors and signs	waits	12	1
-ant_queen	Creatures and people	old	1	0
-ant_red	Creatures and people	old	34	0
-ant_soldier	Creatures and people	old	23	0
+ant_queen	Creatures and people	waits	1	0
+ant_red	Creatures and people	waits	34	0
+ant_soldier	Creatures and people	waits	23	0
 anvil.111	Furniture, chests and pottery	waits	8	1
 anvil.131	Furniture, chests and pottery	waits	2	1
 anvil_big.111	Furniture, chests and pottery	waits	14	2
@@ -847,11 +847,11 @@ doorway_stone.111	Lamps, fences, doors and signs	waits	8	0
 doorway_stone.131	Lamps, fences, doors and signs	waits	9	0
 doorway_wood1.111	Lamps, fences, doors and signs	waits	38	3
 doorway_wood1.131	Lamps, fences, doors and signs	waits	46	2
-dragon_black	Creatures and people	old	17	0
-dragon_blue	Creatures and people	old	16	0
+dragon_black	Creatures and people	waits	17	0
+dragon_blue	Creatures and people	waits	16	0
 dragon_demonic	Creatures and people	old	1	0
-dragon_fire	Creatures and people	old	20	0
-dragon_green	Creatures and people	old	19	0
+dragon_fire	Creatures and people	waits	20	0
+dragon_green	Creatures and people	waits	19	0
 dragon_skeletal	Creatures and people	old	8	0
 dragon_water_small	Creatures and people	old	2	1
 drawers1.111	Furniture, chests and pottery	waits	12	0
@@ -3520,7 +3520,7 @@ wood_pile.101	Plants and litter	waits	161	2
 worm_purple	Creatures and people	old	5	0
 wose_ancient	Creatures and people	old	1	0
 wounds.101	Effects	old	0	0
-wraith	Creatures and people	old	59	0
+wraith	Creatures and people	waits	59	0
 wrench.101	All else	waits	0	0
 writing_pen.101	All else	waits	0	0
 wyvern	Creatures and people	old	9	0

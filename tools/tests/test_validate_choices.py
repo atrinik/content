@@ -563,6 +563,8 @@ class ValidateChoicesTest(unittest.TestCase):
             lambda: self.choices["peoples"][0].update(words="Humans"),
             lambda: self.choices["peoples"][0].update(description=""),
             lambda: self.choices["peoples"][0].update(description="Two\nlines"),
+            lambda: self.choices["peoples"][0].update(description="Two\u2028lines"),
+            lambda: self.choices["peoples"][0].update(description="A line and its end\n"),
             lambda: self.choices["peoples"][0].update(description="Some <b>bold</b> words"),
             lambda: self.choices["peoples"][0].update(description="w" * 601),
         ):

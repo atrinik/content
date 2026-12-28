@@ -76,6 +76,11 @@ class OldPicturesTests(unittest.TestCase):
         rows = self.count().rows
         return {name: {look.state for look in rows if look.picture == name} for name in names}
 
+    def test_a_kind_of_water_is_the_same_picture(self) -> None:
+        before = self.count().rows
+        self.protos["deep"] = {"layer": "floor", "image": "water_dk_dark.101"}
+        self.assertEqual(self.count().rows, before)
+
     def test_counts_by_picture_and_area(self) -> None:
         kept = self.count().kept
         self.assertEqual(kept["grassd_1.101", WAITS], ("Ground", Row(2, 2)))

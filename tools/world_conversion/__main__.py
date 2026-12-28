@@ -11,7 +11,7 @@ import subprocess
 import sys
 from typing import Any, Mapping, Optional, Sequence
 
-from . import ConversionError, weather
+from . import ConversionError, water, weather
 from .compare import compare
 from .changes import changes
 from .names import names
@@ -25,6 +25,7 @@ from .world import Builder, World, write
 
 REPORT = "report.json"
 REPORT_FORMATS = (  # The current one first.
+    "atrinik.world-conversion/13",
     "atrinik.world-conversion/12",
     "atrinik.world-conversion/11",
     "atrinik.world-conversion/10",
@@ -95,7 +96,7 @@ def _summary(world: World, compared: Optional[Outcome], added: Mapping[str, Any]
     dyed = Counter(item["kind"] for item in shown if "dye" in item.get("takes", ()))
     kinds = Counter(item["kind"] for item in shown)
     special = {look: len(found) for look, found in world.looks["only_special"].items()}
-    sky = added["weather"]
+    sky, waters = added["weather"], added["water"]
     grounds = {name: len(found) for name, found in sky["grounds"].items()}
     areas = {f"{name} ({area['climate']})": area["maps"] for name, area in sky["areas"].items()}
     areas.update(
@@ -118,6 +119,8 @@ def _summary(world: World, compared: Optional[Outcome], added: Mapping[str, Any]
             *rows_of("Rooms without a roof that get no weather: tiles", sky["rooms"]),
             *rows_of("At home in snow only where it is cold", sky["at_home_where_it_is_cold"]),
             *rows_of("Grounds by what snow and water do there", grounds),
+            *rows_of("Tiles of water by kind", waters["tiles"]),
+            *rows_of("Rivers that end in the sea: tiles", waters["rivers"]),
             *rows_of("Looks that only special items have", special),
             *rows_of("To check by hand", dict(findings.most_common())),
             *rows_of("Talks and quests: what is left", dict(sorted(talks.items()))),
@@ -176,11 +179,16 @@ def convert(
     if compared.talks:
         report["talks_compared"] = compared.talks._asdict()
         _write(output, report)
-    # Only now, because Classic has nothing to compare these two with.
+    # Only now, because Classic has nothing to compare these with.
     sky = weather.add({**world.documents, **added.documents})
     report["weather"] = sky.report
+    kinds = water.add({**world.documents, **added.documents, **sky.documents})
+    report["water"] = kinds.report
     _write(output, report)
-    write(world._replace(documents={**added.documents, **sky.documents}), output / "world")
+    write(
+        world._replace(documents={**added.documents, **sky.documents, **kinds.documents}),
+        output / "world",
+    )
     if tilewright:
         (output / "pack").mkdir()
         for command in (
@@ -188,7 +196,7 @@ def convert(
             ["compile", output / "world", output / "pack"],
         ):
             subprocess.run([tilewright, *command], check=True)
-    return world, compared.talks, {**added.report, "weather": sky.report}
+    return world, compared.talks, {**added.report, "weather": sky.report, "water": kinds.report}
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:

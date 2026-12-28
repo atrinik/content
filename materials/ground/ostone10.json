@@ -1,0 +1,114 @@
+{
+  "name": "ostone10",
+  "kind": "ground",
+  "map_color": "#a98b77",
+  "repeat": {
+    "width": 768,
+    "height": 384
+  },
+  "margin": 0,
+  "tile": {
+    "width": 96,
+    "height": 48
+  },
+  "height": {
+    "file": "relief",
+    "channel": "alpha",
+    "flat": 128,
+    "steps_per_pixel": 12
+  },
+  "bytes": 1237224,
+  "files": {
+    "ostone10.png": {
+      "use": "color",
+      "scale": 1.0,
+      "width": 768,
+      "height": 384,
+      "bytes": 488225,
+      "sha256": "bdb8e7e4b4a8cecab677b52fd2a6753e9fe72a02e5236fca6b9a0f8b15ecf2e6"
+    },
+    "ostone10-relief.png": {
+      "use": "relief",
+      "scale": 1.0,
+      "width": 768,
+      "height": 384,
+      "bytes": 482321,
+      "sha256": "4fc8d871ab15e5afef979dcd01c946437ff6b1143c000a99fbe0b15113d6f428"
+    },
+    "ostone10-half.png": {
+      "use": "color",
+      "scale": 0.5,
+      "width": 384,
+      "height": 192,
+      "bytes": 129631,
+      "sha256": "bf73a6db76caa6a37c4d6064f73c1bffc685d85e8c462e648753acbe9cadd64a"
+    },
+    "ostone10-half-relief.png": {
+      "use": "relief",
+      "scale": 0.5,
+      "width": 384,
+      "height": 192,
+      "bytes": 137047,
+      "sha256": "c50b1370968b8342f59e13dfc72b8f856d8cfae4f9032f677959c511acf700cb"
+    }
+  },
+  "sources": {
+    "photo": {
+      "title": "Rock Face 03 (rock_face_03)",
+      "authors": [
+        "Dario Barresi",
+        "Rico Cilliers"
+      ],
+      "address": "https://polyhaven.com/a/rock_face_03",
+      "license": "CC0-1.0",
+      "files": {
+        "rock_face_03/rock_face_03_diff_1k.jpg": {
+          "use": [
+            "color"
+          ],
+          "bytes": 927082,
+          "sha256": "ea48e0e47ad42c8bd312476178b1248ec66f0eb19156a26a1c222f2a40caaf2d"
+        },
+        "rock_face_03/rock_face_03_nor_gl_1k.jpg": {
+          "use": [
+            "normal"
+          ],
+          "bytes": 1146788,
+          "sha256": "c6423169583f31715cf0636954bad524e806848a5f2861fcea6794275f726ff0"
+        },
+        "rock_face_03/rock_face_03_disp_1k.jpg": {
+          "use": [
+            "height"
+          ],
+          "bytes": 264231,
+          "sha256": "fb053bfd46cef976da9cfee67f045367469cddd69469dcacd67d3fca4bd41545"
+        }
+      }
+    }
+  },
+  "measured": {
+    "relief": 0.134,
+    "brightness": 143.6,
+    "darkest": 0.738,
+    "lightest": 172.8,
+    "seam_side": 1.04,
+    "seam_top": 0.97,
+    "clear": false
+  },
+  "warnings": [],
+  "tools": {
+    "floors": {
+      "version": "1",
+      "files": {
+        "floors.py": "ea523e0cbbeaa47f1c45a3e8855f1d54c19812e89eb754f98845b86de6822b35",
+        "pack.py": "e2fbc68ab8db5bb94f8ba3261cc2b802cbf44dc50acef4e051a8019f6794fe30"
+      }
+    },
+    "blender": {
+      "version": "5.2.6",
+      "build_hash": "7ff2de0bb2c1",
+      "archive_sha256": "cb46b4a3f2cb033e4a1813d024ca5b184bd8738194e5aca8e6d313cd8a4cde4e",
+      "used for": "its Python, numpy and OpenImageIO"
+    }
+  }
+}

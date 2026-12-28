@@ -1,0 +1,81 @@
+{
+  "name": "white3a",
+  "kind": "ground",
+  "map_color": "#b0afac",
+  "repeat": {
+    "width": 768,
+    "height": 384
+  },
+  "margin": 0,
+  "tile": {
+    "width": 96,
+    "height": 48
+  },
+  "height": {
+    "file": "relief",
+    "channel": "alpha",
+    "flat": 128,
+    "steps_per_pixel": 12
+  },
+  "bytes": 241780,
+  "files": {
+    "white3a.png": {
+      "use": "color",
+      "scale": 1.0,
+      "width": 768,
+      "height": 384,
+      "bytes": 117976,
+      "sha256": "cc1ff6c8eb016c47339786c1d056cc7a4d8d4af010f9d02ca8cfd36111070185"
+    },
+    "white3a-relief.png": {
+      "use": "relief",
+      "scale": 1.0,
+      "width": 768,
+      "height": 384,
+      "bytes": 64780,
+      "sha256": "54bf24d398f0c4003e0e95c3e7570f5315e062ed278ef7254e001e6dcd4cbfb4"
+    },
+    "white3a-half.png": {
+      "use": "color",
+      "scale": 0.5,
+      "width": 384,
+      "height": 192,
+      "bytes": 42259,
+      "sha256": "ae265b4c31cf81f20173302bbb06e0259d35d0c15441129ecae5a707cfb263d1"
+    },
+    "white3a-half-relief.png": {
+      "use": "relief",
+      "scale": 0.5,
+      "width": 384,
+      "height": 192,
+      "bytes": 16765,
+      "sha256": "2005d29bdf6b497bb1c9250c09f664c09e951201ed39659f1151e494575a2538"
+    }
+  },
+  "sources": {},
+  "measured": {
+    "relief": 0.051,
+    "brightness": 175.3,
+    "darkest": 0.753,
+    "lightest": 204.0,
+    "seam_side": 1.08,
+    "seam_top": 1.01,
+    "clear": false
+  },
+  "warnings": [],
+  "tools": {
+    "floors": {
+      "version": "1",
+      "files": {
+        "floors.py": "ea523e0cbbeaa47f1c45a3e8855f1d54c19812e89eb754f98845b86de6822b35",
+        "pack.py": "e2fbc68ab8db5bb94f8ba3261cc2b802cbf44dc50acef4e051a8019f6794fe30"
+      }
+    },
+    "blender": {
+      "version": "5.2.6",
+      "build_hash": "7ff2de0bb2c1",
+      "archive_sha256": "cb46b4a3f2cb033e4a1813d024ca5b184bd8738194e5aca8e6d313cd8a4cde4e",
+      "used for": "its Python, numpy and OpenImageIO"
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "name": "fur1",
+  "kind": "ground",
+  "map_color": "#4d3420",
+  "repeat": {
+    "width": 768,
+    "height": 384
+  },
+  "margin": 0,
+  "tile": {
+    "width": 96,
+    "height": 48
+  },
+  "height": {
+    "file": "relief",
+    "channel": "alpha",
+    "flat": 128,
+    "steps_per_pixel": 12
+  },
+  "bytes": 1086969,
+  "files": {
+    "fur1.png": {
+      "use": "color",
+      "scale": 1.0,
+      "width": 768,
+      "height": 384,
+      "bytes": 340667,
+      "sha256": "44719d79f3e6249fc1f19357d2301959ece7b68c9d0f4304f899afc5bd2bf0cd"
+    },
+    "fur1-relief.png": {
+      "use": "relief",
+      "scale": 1.0,
+      "width": 768,
+      "height": 384,
+      "bytes": 516577,
+      "sha256": "7230dde52f9a4d6331267ce019b4cf26c0f12219742bb021de0475b8037e0ca9"
+    },
+    "fur1-half.png": {
+      "use": "color",
+      "scale": 0.5,
+      "width": 384,
+      "height": 192,
+      "bytes": 83030,
+      "sha256": "e890844534f36d1225301aca39cf4c0f7d9d5f10ff8d51042c9974ddb7e85bd8"
+    },
+    "fur1-half-relief.png": {
+      "use": "relief",
+      "scale": 0.5,
+      "width": 384,
+      "height": 192,
+      "bytes": 146695,
+      "sha256": "b605aaf23d07c424160af944610b45c11095e5e52015f4962c5a8ce9d34fa395"
+    }
+  },
+  "sources": {},
+  "measured": {
+    "relief": 0.122,
+    "brightness": 55.9,
+    "darkest": 0.718,
+    "lightest": 72.5,
+    "seam_side": 0.99,
+    "seam_top": 1.15,
+    "clear": false
+  },
+  "warnings": [],
+  "tools": {
+    "floors": {
+      "version": "1",
+      "files": {
+        "floors.py": "ea523e0cbbeaa47f1c45a3e8855f1d54c19812e89eb754f98845b86de6822b35",
+        "pack.py": "e2fbc68ab8db5bb94f8ba3261cc2b802cbf44dc50acef4e051a8019f6794fe30"
+      }
+    },
+    "blender": {
+      "version": "5.2.6",
+      "build_hash": "7ff2de0bb2c1",
+      "archive_sha256": "cb46b4a3f2cb033e4a1813d024ca5b184bd8738194e5aca8e6d313cd8a4cde4e",
+      "used for": "its Python, numpy and OpenImageIO"
+    }
+  }
+}

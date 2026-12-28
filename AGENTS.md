@@ -96,7 +96,7 @@
   `docs/GROUND_MATERIALS.md` explains both. `materials/thing-kinds.json` says which plants,
   leaves and stones from `materials/things/` a floor gets; `docs/GROUND_THINGS.md` explains it.
   `materials/object-kinds.json` says which picture from `materials/objects/` stands for an old one
-  of furniture, a plant, a rock, a lamp, a part of a ship, stairs and so on.
+  of furniture, a plant, a rock, a lamp, a part of a ship, a cart, stairs and so on.
   `materials/object-mixes.json` says which old picture gets several new ones; the place decides which
   one is drawn (`docs/OBJECT_PICTURES.md`).
   `materials/items/` has the pictures of items that Classic does not have, and new icons for old

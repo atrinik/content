@@ -1,6 +1,6 @@
-# Furniture, doors, plants, trees, rocks, lamps, bones, ships and stairs
+# Furniture, doors, plants, trees, rocks, lamps, bones, ships, carts and stairs
 
-356 pictures, drawn by Seraphina Studios from its own 3D models.
+482 pictures, drawn by Seraphina Studios from its own 3D models.
 
 Author: Seraphina Studios. Licence: CC-BY-4.0.
 
@@ -8,6 +8,7 @@ Author: Seraphina Studios. Licence: CC-BY-4.0.
 
 - Fantasy Props MegaKit, Stylized Nature MegaKit and Medieval Village MegaKit by Quaternius, CC0 1.0, https://quaternius.com. The models were reshaped and coloured anew.
 - Wood: the photograph Planks 037 A by ambientCG, CC0 1.0, https://ambientcg.com/view?id=Planks037A
+- The planks of the deck: the ground `planks` in `materials/ground/`, by Seraphina Studios, so that the deck looks like the floor beside it. It is made from the same photograph Planks 037 A.
 - Rock: the photograph Rock Face 03 by Dario Barresi and Rico Cilliers, Poly Haven, CC0 1.0, https://polyhaven.com/a/rock_face_03
 - Everything else is own work, also where the table names a pack: flames, candle poles, flasks and cups; for the five flowers with petals from the pack also their leaves and stems.
 
@@ -45,6 +46,7 @@ No old picture of the game was used as a source.
 | bench-padded-south-brown | own work | - | - |
 | bench-padded-west | own work | - | - |
 | bench-padded-west-brown | own work | - | - |
+| bollard | own work | - | - |
 | bone-broken | own work | - | - |
 | bones-heap | own work | - | - |
 | bones-heap-high | own work | - | - |
@@ -92,6 +94,8 @@ No old picture of the game was used as a source.
 | bush-3 | Stylized Nature MegaKit | Bush_Common_Flowers | - |
 | candlestick-lit | Fantasy Props MegaKit | CandleStick_Triple | - |
 | candlestick-tall-lit | Fantasy Props MegaKit | CandleStick_Triple | - |
+| cart-east | Medieval Village MegaKit | Prop_Wagon | Planks 037 A |
+| cart-south | Medieval Village MegaKit | Prop_Wagon | Planks 037 A |
 | chair-east | Fantasy Props MegaKit | Chair_1 | Planks 037 A |
 | chair-north | Fantasy Props MegaKit | Chair_1 | Planks 037 A |
 | chair-south | Fantasy Props MegaKit | Chair_1 | Planks 037 A |
@@ -124,9 +128,7 @@ No old picture of the game was used as a source.
 | chest-small-east-open | Fantasy Props MegaKit | Chest_Wood | Planks 037 A |
 | chest-small-south | Fantasy Props MegaKit | Chest_Wood | Planks 037 A |
 | chest-small-south-open | Fantasy Props MegaKit | Chest_Wood | Planks 037 A |
-| climber-east | Medieval Village MegaKit | Prop_Vine1, Prop_Vine2 | - |
 | climber-east | Medieval Village MegaKit | Prop_Vine2, Prop_Vine4 | - |
-| climber-south | Medieval Village MegaKit | Prop_Vine1, Prop_Vine2 | - |
 | climber-south | Medieval Village MegaKit | Prop_Vine2, Prop_Vine4 | - |
 | crate | Fantasy Props MegaKit | Crate_Wooden | Planks 037 A |
 | door-iron-east-edge-looks-east | Medieval Village MegaKit | Door_2_Round | - |
@@ -176,20 +178,94 @@ No old picture of the game was used as a source.
 | flower-spike-purple | Stylized Nature MegaKit | Flower_4_Single, Grass_Wispy_Short | - |
 | flower-spike-violet | Stylized Nature MegaKit | Flower_4_Single, Grass_Wispy_Short | - |
 | flower-tiny-orange | Stylized Nature MegaKit | petals from its picture Flowers.png | - |
-| grate-iron-corner-post | Medieval Village MegaKit | Prop_MetalFence_Ornament | - |
 | grate-iron-corner-post | own work | - | Rock Face 03 |
 | grate-iron-east | Medieval Village MegaKit | Prop_MetalFence_Ornament | - |
-| grate-iron-east-post | Medieval Village MegaKit | Prop_MetalFence_Ornament | - |
 | grate-iron-east-post | own work | - | Rock Face 03 |
 | grate-iron-south | Medieval Village MegaKit | Prop_MetalFence_Ornament | - |
-| grate-iron-south-post | Medieval Village MegaKit | Prop_MetalFence_Ornament | - |
 | grate-iron-south-post | own work | - | Rock Face 03 |
+| hand-cart-east | Medieval Village MegaKit | Prop_Wagon | Planks 037 A |
+| hand-cart-south | Medieval Village MegaKit | Prop_Wagon | Planks 037 A |
 | hole-large | own work | - | Rock Face 03 |
 | hole-small | own work | - | Rock Face 03 |
-| hole-with-ladder-north | own work | - | Planks 037 A |
 | hole-with-ladder-north | own work | - | Rock Face 03 |
-| hole-with-ladder-west | own work | - | Planks 037 A |
 | hole-with-ladder-west | own work | - | Rock Face 03 |
+| hull-e-high | own work | - | Planks 037 A |
+| hull-e-high-corner-n | own work | - | Planks 037 A |
+| hull-e-low | own work | - | Planks 037 A |
+| hull-e-low-corner-n | own work | - | Planks 037 A |
+| hull-prow-e-front-1 | own work | - | Planks 037 A |
+| hull-prow-e-front-2 | own work | - | Planks 037 A |
+| hull-prow-e-front-3 | own work | - | Planks 037 A |
+| hull-prow-e-front-3-dark | own work | - | Planks 037 A |
+| hull-prow-e-front-3-light | own work | - | Planks 037 A |
+| hull-prow-e-front-strokeside-1 | own work | - | Planks 037 A |
+| hull-prow-e-front-strokeside-1-dark | own work | - | Planks 037 A |
+| hull-prow-e-front-strokeside-1-light | own work | - | Planks 037 A |
+| hull-prow-e-front-strokeside-2 | own work | - | Planks 037 A |
+| hull-prow-e-front-strokeside-2-dark | own work | - | Planks 037 A |
+| hull-prow-e-front-strokeside-2-light | own work | - | Planks 037 A |
+| hull-prow-e-rear-1 | own work | - | Planks 037 A |
+| hull-prow-e-rear-2 | own work | - | Planks 037 A |
+| hull-prow-e-rear-3 | own work | - | Planks 037 A |
+| hull-prow-e-rear-4 | own work | - | Planks 037 A |
+| hull-prow-e-rear-5 | own work | - | Planks 037 A |
+| hull-prow-e-rear-6 | own work | - | Planks 037 A |
+| hull-prow-n-front-1 | own work | - | Planks 037 A |
+| hull-prow-n-front-1-dark | own work | - | Planks 037 A |
+| hull-prow-n-front-1-light | own work | - | Planks 037 A |
+| hull-prow-n-front-2 | own work | - | Planks 037 A |
+| hull-prow-n-front-3 | own work | - | Planks 037 A |
+| hull-prow-n-front-3-dark | own work | - | Planks 037 A |
+| hull-prow-n-front-3-light | own work | - | Planks 037 A |
+| hull-prow-n-front-strokeside | own work | - | Planks 037 A |
+| hull-prow-n-front-strokeside-dark | own work | - | Planks 037 A |
+| hull-prow-n-front-strokeside-light | own work | - | Planks 037 A |
+| hull-prow-n-rear-1 | own work | - | Planks 037 A |
+| hull-prow-n-rear-2 | own work | - | Planks 037 A |
+| hull-prow-n-rear-3 | own work | - | Planks 037 A |
+| hull-prow-n-rear-4 | own work | - | Planks 037 A |
+| hull-prow-n-rear-4-dark | own work | - | Planks 037 A |
+| hull-prow-n-rear-4-light | own work | - | Planks 037 A |
+| hull-prow-s-front-1 | own work | - | Planks 037 A |
+| hull-prow-s-front-2 | own work | - | Planks 037 A |
+| hull-prow-s-front-3 | own work | - | Planks 037 A |
+| hull-prow-s-front-3-dark | own work | - | Planks 037 A |
+| hull-prow-s-front-3-light | own work | - | Planks 037 A |
+| hull-prow-s-front-starboard-1 | own work | - | Planks 037 A |
+| hull-prow-s-front-starboard-1-dark | own work | - | Planks 037 A |
+| hull-prow-s-front-starboard-1-light | own work | - | Planks 037 A |
+| hull-prow-s-front-starboard-2 | own work | - | Planks 037 A |
+| hull-prow-s-front-starboard-2-dark | own work | - | Planks 037 A |
+| hull-prow-s-front-starboard-2-light | own work | - | Planks 037 A |
+| hull-prow-s-rear-1 | own work | - | Planks 037 A |
+| hull-prow-s-rear-2 | own work | - | Planks 037 A |
+| hull-prow-s-rear-3 | own work | - | Planks 037 A |
+| hull-prow-s-rear-4 | own work | - | Planks 037 A |
+| hull-prow-s-rear-5 | own work | - | Planks 037 A |
+| hull-prow-s-rear-6 | own work | - | Planks 037 A |
+| hull-prow-w-front-1 | own work | - | Planks 037 A |
+| hull-prow-w-front-1-dark | own work | - | Planks 037 A |
+| hull-prow-w-front-1-light | own work | - | Planks 037 A |
+| hull-prow-w-front-2 | own work | - | Planks 037 A |
+| hull-prow-w-front-3 | own work | - | Planks 037 A |
+| hull-prow-w-front-3-dark | own work | - | Planks 037 A |
+| hull-prow-w-front-3-light | own work | - | Planks 037 A |
+| hull-prow-w-front-starboard | own work | - | Planks 037 A |
+| hull-prow-w-front-starboard-dark | own work | - | Planks 037 A |
+| hull-prow-w-front-starboard-light | own work | - | Planks 037 A |
+| hull-prow-w-rear-1 | own work | - | Planks 037 A |
+| hull-prow-w-rear-2 | own work | - | Planks 037 A |
+| hull-prow-w-rear-3 | own work | - | Planks 037 A |
+| hull-prow-w-rear-4 | own work | - | Planks 037 A |
+| hull-prow-w-rear-4-dark | own work | - | Planks 037 A |
+| hull-prow-w-rear-4-light | own work | - | Planks 037 A |
+| hull-s-high | own work | - | Planks 037 A |
+| hull-s-high-corner-w | own work | - | Planks 037 A |
+| hull-s-low | own work | - | Planks 037 A |
+| hull-s-low-corner-w | own work | - | Planks 037 A |
+| hull-se-high | own work | - | Planks 037 A |
+| hull-se-low-astern-e | own work | - | Planks 037 A |
+| hull-se-low-astern-s | own work | - | Planks 037 A |
 | ladder-north | own work | - | Planks 037 A |
 | ladder-tall-north | own work | - | Planks 037 A |
 | ladder-tall-west | own work | - | Planks 037 A |
@@ -205,6 +281,26 @@ No old picture of the game was used as a source.
 | lamp-wall-iron-south | own work | - | - |
 | lamp-wall-iron-unlit-east | own work | - | - |
 | lamp-wall-iron-unlit-south | own work | - | - |
+| mast-long-east | own work | - | Planks 037 A |
+| mast-long-north | own work | - | Planks 037 A |
+| mast-long-south | own work | - | Planks 037 A |
+| mast-long-west | own work | - | Planks 037 A |
+| mast-sail-1-e | own work | - | Planks 037 A |
+| mast-sail-1-n | own work | - | Planks 037 A |
+| mast-sail-1-s | own work | - | Planks 037 A |
+| mast-sail-1-w | own work | - | Planks 037 A |
+| mast-sail-2-e | own work | - | Planks 037 A |
+| mast-sail-2-n | own work | - | Planks 037 A |
+| mast-sail-2-s | own work | - | Planks 037 A |
+| mast-sail-2-w | own work | - | Planks 037 A |
+| mast-sail-3-e | own work | - | Planks 037 A |
+| mast-sail-3-n | own work | - | Planks 037 A |
+| mast-sail-3-s | own work | - | Planks 037 A |
+| mast-sail-3-w | own work | - | Planks 037 A |
+| mast-short-east | own work | - | Planks 037 A |
+| mast-short-north | own work | - | Planks 037 A |
+| mast-short-south | own work | - | Planks 037 A |
+| mast-short-west | own work | - | Planks 037 A |
 | mushroom-large-brown | Stylized Nature MegaKit | Mushroom_Common | - |
 | mushrooms-patch-blue | Stylized Nature MegaKit | Mushroom_Common | - |
 | mushrooms-patch-red | Stylized Nature MegaKit | Mushroom_Common | - |
@@ -214,22 +310,35 @@ No old picture of the game was used as a source.
 | pebble-1 | Stylized Nature MegaKit | Pebble_Round_1 | Rock Face 03 |
 | pebble-2 | Stylized Nature MegaKit | Pebble_Round_4 | Rock Face 03 |
 | pebble-3 | Stylized Nature MegaKit | Pebble_Square_6 | Rock Face 03 |
-| rock | Stylized Nature MegaKit | Rock_Medium_1, Rock_Medium_2 | Rock Face 03 |
-| rock | Stylized Nature MegaKit | Rock_Medium_1, Rock_Medium_3 | Rock Face 03 |
+| rail-dip-east | own work | - | Planks 037 A |
+| rail-dip-north | own work | - | Planks 037 A |
+| rail-dip-south | own work | - | Planks 037 A |
+| rail-dip-west | own work | - | Planks 037 A |
+| rail-rise-east | own work | - | Planks 037 A |
+| rail-rise-left-south | own work | - | Planks 037 A |
+| rail-rise-left-west | own work | - | Planks 037 A |
+| rail-rise-north | own work | - | Planks 037 A |
+| rigging-high-e | own work | - | Planks 037 A |
+| rigging-high-n | own work | - | Planks 037 A |
+| rigging-high-s | own work | - | Planks 037 A |
+| rigging-high-w | own work | - | Planks 037 A |
+| rigging-low-e | own work | - | Planks 037 A |
+| rigging-low-n | own work | - | Planks 037 A |
+| rigging-low-s | own work | - | Planks 037 A |
+| rigging-low-w | own work | - | Planks 037 A |
 | rock | Stylized Nature MegaKit | Rock_Medium_2, Rock_Medium_3 | Rock Face 03 |
 | rock-heap-1 | Stylized Nature MegaKit | Rock_Medium_1, Rock_Medium_2, Rock_Medium_3 | Rock Face 03 |
 | rock-heap-2 | Stylized Nature MegaKit | Rock_Medium_1, Rock_Medium_2, Rock_Medium_3 | Rock Face 03 |
 | rope-hanging | own work | - | - |
+| rudder-east | own work | - | Planks 037 A |
+| rudder-small-east | own work | - | Planks 037 A |
+| rudder-small-south | own work | - | Planks 037 A |
+| rudder-south | own work | - | Planks 037 A |
 | shaft-round | own work | - | Rock Face 03 |
-| shaft-round-ladder-north | own work | - | Planks 037 A |
 | shaft-round-ladder-north | own work | - | Rock Face 03 |
-| shaft-round-with-lid | own work | - | - |
 | shaft-round-with-lid | own work | - | Rock Face 03 |
-| shaft-square-ladder-north | own work | - | Planks 037 A |
 | shaft-square-ladder-north | own work | - | Rock Face 03 |
-| shaft-square-ladder-north-low | own work | - | Planks 037 A |
 | shaft-square-ladder-north-low | own work | - | Rock Face 03 |
-| shaft-square-ladder-west | own work | - | Planks 037 A |
 | shaft-square-ladder-west | own work | - | Rock Face 03 |
 | shelf-books-east | Fantasy Props MegaKit | BookGroup_Medium_2, Candle_2, Shelf_Simple | Planks 037 A |
 | shelf-books-south | Fantasy Props MegaKit | BookGroup_Medium_2, Candle_2, Shelf_Simple | Planks 037 A |
@@ -293,6 +402,10 @@ No old picture of the game was used as a source.
 | ship-stem-north | own work | - | Planks 037 A |
 | ship-stem-south | own work | - | Planks 037 A |
 | ship-stem-west | own work | - | Planks 037 A |
+| ship-wheel-double-east | own work | - | Planks 037 A |
+| ship-wheel-double-south | own work | - | Planks 037 A |
+| ship-wheel-east | own work | - | Planks 037 A |
+| ship-wheel-south | own work | - | Planks 037 A |
 | skull | own work | - | - |
 | spruce-boughs | own work | - | - |
 | spruce-boughs-dark | own work | - | - |

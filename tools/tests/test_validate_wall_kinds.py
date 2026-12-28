@@ -9,7 +9,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from tools.validate_wall_kinds import ROOT, _unsupported, looks, main, validate
+from tools.validate_wall_kinds import OBJECT_SHEETS, ROOT, _unsupported, looks, main, validate
 
 
 ARCHETYPES = """Object stone
@@ -464,18 +464,19 @@ class ValidateWallKindsTest(unittest.TestCase):
         self.things(sheet={"sheets": {"full": size, "half": size}})
         self.assertEqual(self.codes(), ["size-of-picture"])
 
-    def objects(self, pictures=None, kinds=("bed", "tree", "bow", "stairs", "fir"), nothing=None, place=None, mixes=None) -> None:
+    def objects(self, pictures=None, kinds=("bed", "tree", "bow", "hull", "stairs", "fir"), nothing=None, place=None, mixes=None) -> None:
         """Write a piece of furniture, a plant, their table and their record."""
 
         self.draw("indoors/bed.101")
         self.draw("outdoors/tree.101")
         self.draw("ship/bow.101")
         self.draw("ship/bow_end.101")
+        self.draw("ship/hull.101")
         self.draw("stairs/stairs.101")
         self.draw("trees/fir.101")
         folder = self.root / "materials" / "objects"
         folder.mkdir(exist_ok=True)
-        for name, kind in zip(("indoors", "outdoors", "ship-and-more", "stairs-and-bridges", "firs"), kinds):
+        for name, kind in zip((about.removesuffix(".json") for about in OBJECT_SHEETS), kinds, strict=True):
             size = {"size": [8, 8], "color": f"{name}.png", "relief": f"{name}-relief.png"}
             whole = [1, 1, 4, 5, 2, 5]
             about = {
@@ -493,7 +494,7 @@ class ValidateWallKindsTest(unittest.TestCase):
         }
         (folder / "materials.provenance.json").write_text(json.dumps({"outputs": outputs}), encoding="utf-8")
         pictures = pictures or {"bed.101": {"kind": "bed"}, "tree.101": {"kind": "tree"}}
-        pictures = {"bow.101": {"kind": "bow"}, "stairs.101": {"kind": "stairs"}, **pictures}
+        pictures = {"bow.101": {"kind": "bow"}, "hull.101": {"kind": "hull"}, "stairs.101": {"kind": "stairs"}, **pictures}
         table = {"version": 1, "pictures": pictures, **({} if nothing is None else {"shows_nothing": nothing})}
         (self.root / "materials" / "object-kinds.json").write_text(json.dumps(table), encoding="utf-8")
         mixes = mixes or {"fir.101": self.mix(("fir", 60), ("bow", 40))}
@@ -566,7 +567,7 @@ class ValidateWallKindsTest(unittest.TestCase):
         ):
             self.objects({**bed, **more})
             self.assertEqual(self.codes(), [code], more)
-        self.objects({"bed.101": {"kind": "bed"}}, kinds=("bed", "bed", "bow", "stairs", "fir"))
+        self.objects({"bed.101": {"kind": "bed"}}, kinds=("bed", "bed", "bow", "hull", "stairs", "fir"))
         self.assertEqual(self.codes(), ["object-in-two-sheets"])
 
     def test_some_old_pictures_show_nothing(self):

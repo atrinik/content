@@ -64,7 +64,10 @@ THINGS = "things"
 SHEET = "ground-things.json"
 # The folder with the pictures of furniture, plants, lamps, ships, stairs and more, and what describes them.
 OBJECTS = "objects"
-OBJECT_SHEETS = ("indoors.json", "outdoors.json", "ship-and-more.json", "stairs-and-bridges.json", "firs.json")
+OBJECT_SHEETS = (
+    "indoors.json", "outdoors.json", "ship-and-more.json", "ship-hull-and-masts.json", "stairs-and-bridges.json",
+    "firs.json",
+)
 # The folder with the new pictures of items, and the file that describes them.
 ITEMS = "items"
 ITEM_LIST = "items.json"

@@ -158,7 +158,7 @@ name of the folder. So a new body needs no change of the client. Its form is
 
 ## Points of weapons
 
-Ten weapons say where they are held and where they end, for effects such as a burning blade:
+Eleven weapons say where they are held and where they end, for effects such as a burning blade:
 `points` in their art has `grip` and `tip` for every action, facing and frame. The renderer gives
 them as `weapon.grip` and `weapon.tip`, and those of the bow as `bow.grip` and `bow.tip`, because
 the bow has a place of its own.
@@ -166,7 +166,7 @@ the bow has a place of its own.
 | Shape | `grip` | `tip` |
 | --- | --- | --- |
 | `sword`, `sword_great`, `dagger` | middle of the handle | point of the blade |
-| `axe`, `mace`, `hammer` | middle of the handle | top of the head, in line with the handle |
+| `axe`, `pickaxe`, `mace`, `hammer` | middle of the handle | top of the head, in line with the handle |
 | `staff` | middle of the handle | top end, not the foot |
 | `spear`, `halberd` | middle of the handle | the point |
 | `bow` | middle of the handle, in the left hand | end of the limb that is the upper one when standing |

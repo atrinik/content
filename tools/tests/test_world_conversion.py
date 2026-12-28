@@ -7,7 +7,7 @@ import unittest
 from unittest import mock
 
 from tools.validate_looks import FORCE, WORN
-from tools.world_conversion import ConversionError, ages, weather, young
+from tools.world_conversion import ConversionError, ages, faces, weather, young
 from tools.world_conversion.__main__ import convert
 from tools.world_conversion.compare import compare
 from tools.world_conversion.looks import by_hand, magic
@@ -924,6 +924,10 @@ class WorldConversionTests(unittest.TestCase):
         nobody_new = mock.patch.object(young, "add", return_value={})
         nobody_new.start()
         self.addCleanup(nobody_new.stop)
+        # And whoever has a look of their own.
+        no_faces = mock.patch.object(faces, "add", return_value=faces.Added({}, {}))
+        no_faces.start()
+        self.addCleanup(no_faces.stop)
         marked = {"defs/proto/gem.jsonc": {"type": "proto", "id": "gem", "fields": {"age_group": "child"}}}
         no_children = mock.patch.object(ages, "add", return_value=marked)
         children = no_children.start()

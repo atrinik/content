@@ -78,6 +78,27 @@ the server, by an enchantment made at random. The rule:
    the item shows `flames`, `frost` or `sparks`. If two are equal, the first in this order counts.
 3. Any other magical item shows `gleam`, whatever else it does or protects from.
 
+## People with looks of their own
+
+Classic draws all its guards alike, and many thelra as humans. `tools/world_conversion/faces.json`, kept
+by hand, gives them looks of `figures/people.json`, which the owner has approved. The maps of this
+repository don't change.
+
+- **37 thelra** (`own`) have an animation each, such as `thelra_teldach`. The table names their
+  map, the square on it, the definition and the name there, which is empty if they have none.
+- **Guards** (`groups`) have five faces: `guard` as always, and `guard_2` to `guard_5`. The number of the
+  face in the list, counted from 0, is `(x + y) mod 5`, with the square on their old map. So a guard keeps the
+  face as long as the place stays, and guards side by side look different.
+- **`women`** says which faces are those of women. Whoever gets one has `is_female`, and not `is_male`.
+- **`men`** are guards with a name whom talks call "he" or who have the name of a man. `instead` says which
+  face they get if their place gives that of a woman.
+- Somebody whose map gives an animation already keeps it.
+
+`image` is the old picture, the same as in `people.json`, for clients that do not have the new ones.
+The conversion stops if somebody in the table is no longer there, is there twice, or has a look that is not in
+`people.json`. After moving or renaming one of them on a map, change the table too. `faces` in the
+report counts how many people have each look.
+
 ## In the report
 
 `looks` in the report lists:

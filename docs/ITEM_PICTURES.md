@@ -33,7 +33,7 @@ The new name is one in `pictures` of `items.json`. Its form is
 `schemas/item-kinds-v1/item-kinds.schema.json`. A client that sees an old name
 
 1. looks it up in this table, and keeps the old picture if it is not there,
-2. shows that picture on the ground,
+2. shows that picture on the ground, unless the name is in `only_in_bags`,
 3. shows the one of its `in_bag` in bags, trade windows and lists, or the same one without `in_bag`.
 
 - **An icon is 64 x 64**, and 32 x 32 at half the size. The thing is in the middle, so put the middle of
@@ -48,8 +48,9 @@ The new name is one in `pictures` of `items.json`. Its form is
 - **`only_in_bags` names icons that must not stand on a map.** `pillar_blue10.101` and `tree_branch1.101`
   are the pictures of two items for quests, and also of a pillar and of twigs on the ground, which look
   different. There they keep the old picture, or get the one of `materials/object-kinds.json`.
-- **`materials/object-kinds.json` goes first for what is on a map.** Only `barrel2.101` is in both: that
-  table has the barrel that stands there, and this one its icon for bags and lists.
+- **`materials/object-kinds.json` goes first for what is on a map.** `barrel2.101` and `tree_branch1.101`
+  are in both: that table has the barrel and the twigs that are there, and this one the icons for bags
+  and lists.
 - **Nothing moves or sparkles.** All eight pictures of the animation of `god_hammer` lead to the same icon,
   and so do those of the crystal ball, the wand, the lit torch and others. The light around a torch
   comes from the game.

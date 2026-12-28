@@ -109,6 +109,11 @@ class OldPicturesTests(unittest.TestCase):
         self.assertIn(("axe.101", WAITS), shown)
         self.assertNotIn(("kobold", OLD), shown)
 
+    def test_children_are_new_and_creatures_with_a_figure_wait(self) -> None:
+        living = {"layer": "living", "kind": "monster", "is_animated": True}
+        self.protos |= {name: {**living, "animation": name} for name in ("childm2", "rat_a")}
+        self.assertEqual(self.states("childm2", "rat_a"), {"childm2": {NEW}, "rat_a": {WAITS}})
+
     def test_creatures_count_where_they_come_from(self) -> None:
         self.objects.append(thing("spawn_point", 0, 0, inventory=[
             {"proto": "kobold", "count": 3}, {"proto": "somebody"}, {"proto": "loot"},

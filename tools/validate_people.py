@@ -18,7 +18,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from tools.content_contracts.contracts import ContractError, load_json, validate_instance
-from tools.figure_files import is_playable, read_figure
+from tools.figure_files import folders_of_people, is_playable, read_figure
 from tools.validate_wall_kinds import load_animations
 
 
@@ -115,8 +115,7 @@ def validate(root: Path) -> dict[str, Any]:
         folder = root / FIGURES
         figures = {
             path.name: {end: read_figure(path / (path.name + end))[0] for end in SIZES}
-            for path in sorted(folder.iterdir())
-            if path.is_dir()
+            for path in folders_of_people(folder)
         }
         diagnostics += check(
             table["people"], figures, load_json(folder / "outfits.json"), load_json(folder / "choices.json")

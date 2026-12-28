@@ -71,7 +71,7 @@
   points, spawned creatures and other things that stand below a tile whose floors are
   all raised. `docs/AUTHORED_FLOOR_VALIDATION.md` has the rule. Fix the map:
   move the thing to the floor's `sub_layer`, or give it its own `z`.
-- `figures/` has the pictures of people and the figure files that put them together;
+- `figures/` has the pictures of people and creatures and the figure files that put them together;
   `docs/FIGURES.md` explains them. A figure file is split into parts: after a change to
   one run `tools/figure_files.py` on it, and read it with `read_figure` from there.
   `tools/validate_figures.py` and `tools/validate_looks.py`, both part of the aggregate
@@ -84,6 +84,8 @@
   `figures/bodies.json` says how each body sits; `tools/validate_bodies.py` checks it.
   `figures/people.json` says what each child and teen looks like; `tools/validate_people.py`
   checks it. Players can never be one of them.
+  `figures/creatures.json` says which creature is drawn as which figure, such as the rat, and
+  `models3d/creatures.json` the same for 3D models; `tools/validate_creatures.py` checks both.
 - `materials/kinds.json` says for each old wall, rock and roof picture which shape and
   material clients draw instead; `docs/WALL_KINDS.md` explains it and
   `tools/validate_wall_kinds.py`, part of the aggregate validator, checks it. A map that
@@ -94,7 +96,7 @@
   `docs/GROUND_MATERIALS.md` explains both. `materials/thing-kinds.json` says which plants,
   leaves and stones from `materials/things/` a floor gets; `docs/GROUND_THINGS.md` explains it.
   `materials/object-kinds.json` says which picture from `materials/objects/` stands for an old one
-  of furniture, a door, a plant, a tree or a rock (`docs/OBJECT_PICTURES.md`).
+  of furniture, a plant, a rock, a lamp, a part of a ship, stairs and so on (`docs/OBJECT_PICTURES.md`).
   `materials/items/` has the pictures of items that Classic does not have, and new icons for old
   items; `materials/item-kinds.json` says which old picture gets which
   (`docs/ITEM_PICTURES.md`). Never put any of them into `arch/`.

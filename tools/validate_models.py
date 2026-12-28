@@ -31,7 +31,7 @@ COLUMNS = (
     "picture", "archetypes", "model", "dye", "turn", "east", "south", "up", "pose", "line", "use", "note",
 )
 NUMBER = re.compile(r"-?\d+(\.\d+)?")
-FILES = {"COPYING", "CREDITS.md", "SHA256SUMS", "models", "models.tsv", "pictures"}
+FILES = {"COPYING", "CREDITS.md", "SHA256SUMS", "creatures.json", "models", "models.tsv", "pictures"}
 
 
 def check_files(folder: Path) -> list[dict[str, Any]]:

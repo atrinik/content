@@ -644,5 +644,9 @@
     "xmas_present_white_open.101": "xmas_present_white_open",
     "xmas_present_yellow_close.101": "xmas_present_yellow_close",
     "xmas_present_yellow_open.101": "xmas_present_yellow_open"
-  }
+  },
+  "only_in_bags": [
+    "pillar_blue10.101",
+    "tree_branch1.101"
+  ]
 }

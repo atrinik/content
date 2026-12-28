@@ -20,6 +20,13 @@
         "type": "string",
         "pattern": "^[a-z][a-z0-9_]*$"
       }
+    },
+    "only_in_bags": {
+      "description": "Names in `pictures` that keep their old picture on a map, because something else looks like it there.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
     }
   }
 }

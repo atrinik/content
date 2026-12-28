@@ -45,13 +45,16 @@ The new name is one in `pictures` of `items.json`. Its form is
   `scroll.101`.
 - **Icons show what people wear.** Shape and colours come from `figures/looks.json`. If a look changes
   there, its icon has to be drawn anew. No check notices that.
+- **`only_in_bags` names icons that must not stand on a map.** `pillar_blue10.101` and `tree_branch1.101`
+  are the pictures of two items for quests, and also of a pillar and of twigs on the ground, which look
+  different. There they keep the old picture, or get the one of `materials/object-kinds.json`.
 - **`materials/object-kinds.json` goes first for what is on a map.** Only `barrel2.101` is in both: that
   table has the barrel that stands there, and this one its icon for bags and lists.
 - **Nothing moves or sparkles.** All eight pictures of the animation of `god_hammer` lead to the same icon,
   and so do those of 14 others, such as the crystal ball, the wand and the lit torch. The light around a
   torch comes from the game.
 - **`kettle.101` is a teapot,** so its icon is `teapot`. The picture `kettle` is the one of a dyer.
-- **The pick axe and the mattock** are pickaxes here, but people still hold an axe.
+- **The pick axe and the mattock** are pickaxes here, and people hold one in the hand.
 
 What is not in the table has no new picture yet: crossbows, belts and skirts, arrows in flight, spells and
 skills, and items that show a thing of the world, such as a chest.
@@ -97,5 +100,5 @@ packs; `materials/items/credits.md` names them. `materials/items/COPYING` says h
 missing, left over or of another size, if a picture has no alpha or its foot is outside, if an
 `in_bag` does not name a picture without one, if a hash in
 `materials.provenance.json` does not fit, or if `item-kinds.json` has an old or a new name that does
-not exist. `python3 tools/validate_dyes.py --check` fails if a pot
+not exist, or one in `only_in_bags` that has no icon. `python3 tools/validate_dyes.py --check` fails if a pot
 or something it is made from has no picture here.

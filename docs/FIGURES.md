@@ -112,7 +112,7 @@ sit on is written nowhere yet.
   With a bow, the weapon and the shield don't count: the bow takes the place of the one and hides the other.
   `.shoot` lacks only the other weapons, the shields and the pickaxe. On a seat, child and teen have two of
   their hairs so far.
-- **What they have is the same** as in the figure file for standing: areas for dyes and rules. All places are
+- **What they have is the same** as in the figure file for standing: areas for dyes and rules, but not `points`. All places are
   there, even those that no piece of the set uses. Only `plain` is missing where the set lacks that piece, and
   `wears` of a body names only pieces that the set has.
 - **The box and `feet` are their own,** since a drawn bow is wide.
@@ -197,7 +197,8 @@ name of the folder. So a new body needs no change of the client. Its form is
 ## Points of weapons
 
 Eleven weapons say where they are held and where they end, for effects such as a burning blade:
-`points` in their art has `grip` and `tip` for every action, facing and frame. The renderer gives
+`points` in their art has `grip` and `tip` for every action, facing and frame. Only on a seat (`.seat`) they
+have none yet, so show no such effect there. The renderer gives
 them as `weapon.grip` and `weapon.tip`, and those of the bow as `bow.grip` and `bow.tip`, because
 the bow has a place of its own.
 

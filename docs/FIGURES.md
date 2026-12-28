@@ -324,7 +324,7 @@ The web client draws the rats, and the others only once it takes a release with 
 ## What players can choose
 
 `figures/choices.json` says which body, skin colour, hair colour and hair style a character can
-have, which streaks, tips and shadows in the hair, and which beard.
+have, which streaks, tips and shadows in the hair, and which beard, ears, horns and tail.
 [Decision 0011](https://github.com/atrinik/server/blob/main/decisions/0011-look-choices.md)
 of the server says why it is made this way. The server offers what the list says since version
 1.63.0. Its form is `schemas/look-choices-v1/choices.schema.json`.
@@ -346,15 +346,16 @@ The kinds of options:
 | `kind` | What a value has | What the option has |
 | --- | --- | --- |
 | `body` | nothing more | `coloured_by`: the option with the colour of the body |
-| `colour` | `colour` | `free_colours`: whether any other colour can be taken as well. Only then it may have no values. It can have `follows`: see [below](#beards) |
-| `shape` | `shape`: the name of the piece in the figure files | `coloured_by`: the option with its colour. It can have `layers`: see [below](#streaks-tips-and-shadows) |
+| `colour` | `colour` | `free_colours`: whether any other colour can be taken as well. Only then it may have no values. It can have `follows` or `usual`: see [below](#where-nothing-is-chosen) |
+| `shape` | `shape`: the name of the piece in the figure files | `coloured_by`: the option with its colour. It can have `also_coloured_by` for [more areas](#more-than-one-colour), and `layers`: see [below](#streaks-tips-and-shadows) |
 
 More kinds may come. A reader skips an option of a kind that it does not know.
 
 - **0 is none, and chosen**: a bald head, a shaven face, or no streaks. It is no
   value of the list, but an offer can have it.
 - **A number belongs to its option.** 2 is `porcelain` as a skin and `black` as a hair colour. A
-  name is also there only once in its option, but `brown` and `honey` are skins and hair colours.
+  name is also there only once in its option, but `brown`, `honey` and
+  `violet` are skins and hair colours.
 - **The names are also for the screen**: `ice_blue` is "Ice blue".
 - **A hair style** replaces `hair` at the same place, and has one area, for the hair colour. The one
   for under a helmet has the name with `_low`: that is the `instead` of the style and no value.
@@ -366,10 +367,36 @@ More kinds may come. A reader skips an option of a kind that it does not know.
 - **The dwarf man is there but not shown.** Men and women of a people get their new look together,
   so its `animations` stay empty until both bodies are there. `dwarf_male` and `dwarf_female` keep
   their old pictures until then.
-- **The thelra have bodies but are not shown either.** `choices.json` does not name the bodies yet: two
-  kinds of ears and the tail have two areas for colours, skin and fur or tail and tip, and an option can
-  name only one. Until it does, do not split their figure files again: the tool would move their own ears,
+- **The thelra have bodies but are not shown either.** All that they can choose is in `options`, with its
+  numbers. Their `bodies`, `animations` and `offers` stay empty until the web client can draw pieces with
+  two colours. Until then, do not split their figure files again: the tool would move their own ears,
   `ears_upright_l`, and the hair they wear into parts.
+- **What only thelra get:** the skins from 11 on, `hair_mane`, horns and a tail.
+
+### More than one colour
+
+Two kinds of ears have an area for the skin and one for the fur, and the tail has one for itself and one for
+its tip. `coloured_by` names the option for the first area, and `also_coloured_by` those for the second, the
+third and so on:
+
+```json
+{"number": 10, "name": "ears", "kind": "shape", "coloured_by": 2, "also_coloured_by": [3], …}
+```
+
+- **A piece with fewer areas needs only the first ones.** Most ears have one, for the skin.
+- The renderer needs a colour for each area that the figure file has for a piece, so count them there.
+- A client that does not know the field must not draw pieces with more than one area.
+
+### Where nothing is chosen
+
+| Field of a colour | What counts then |
+| --- | --- |
+| `follows` | The colour of the option it names: the beard and the tail follow the hair |
+| `usual` | This value of its own list: the tip of a tail is `white` (12), and horns are `bone` (1) |
+| neither | Skin and hair colour come from the name. Streaks, tips and shadows are not drawn |
+
+No colour has both. `usual` does not mean that something was chosen, so nothing is sent or saved. It is one of
+the offered values, so players can go back to it, and 0 is not offered there.
 
 ### Streaks, tips and shadows
 
@@ -418,15 +445,22 @@ which there are:
 
 - **The dwarf man's head has no ears.** They are pieces with a place of their own, so always draw
   some: those that were chosen, or else his own, `ears_round_l`. Nobody is offered 0 there.
-- **They have the colour of the skin.**
+- **They have the colour of the skin,** and `ears_upright_l` and `ears_upright_m` have fur in the colour of the hair.
 - **Under a hat** the renderer takes the stand-in with `_low`, and under every helmet they are gone.
 - **The thelra have ears as pieces too,** and always need some: their own are `ears_upright_l`.
 - Man and woman have theirs on the head, and nobody chooses them yet.
 
+### Horns and tail
+
+- **Whoever has chosen none has none.** No body has them of its own, and 0 is offered for both.
+- **Horns** come through a hat and sit on the steel of helmets.
+- **Under a cloak** the renderer takes `tail_low`, which hangs close to the body.
+
 ### Numbers are for ever
 
 `figures/choices_kept.json` has every people, option and value that was once released: peoples
-with their race, options with their kind and what colours them or what they follow, layers as
+with their race, options with their kind, what colours them, what they follow and what is usual,
+areas from the second one on as `option.area` with the option of their colour, layers as
 `option.colour` with their ending, and values as `option.value` with their shape. A number that is gone or means something else would change
 characters, so the check stops. After adding something, run
 
@@ -524,6 +558,8 @@ A test keeps the lists for the players as they are.
   and streaks, tips or shadows that follow or are followed: there 0 is none
 - a piece for under a hat that only one of the bodies has
 - a colour that is offered although nothing shows it
+- a piece with more areas than its option has colours, and a usual colour that is not in the list, not
+  offered, or on an option that follows another one or colours only layers
 - a piece of its own under an option that it does not belong to, or with more than one colour area
 - a body with pieces for ears that has none of its own, or no ears as an offer
 - a bald head that is offered without any hair style, or streaks, tips, shadows or a

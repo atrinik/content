@@ -15,7 +15,15 @@
       {"number": 7, "name": "brown", "colour": "#8e5b3c"},
       {"number": 8, "name": "umber", "colour": "#76482f"},
       {"number": 9, "name": "dark", "colour": "#5f3b2a"},
-      {"number": 10, "name": "ebony", "colour": "#4a3029"}
+      {"number": 10, "name": "ebony", "colour": "#4a3029"},
+      {"number": 11, "name": "fawn", "colour": "#b08a63"},
+      {"number": 12, "name": "rust", "colour": "#a5583a"},
+      {"number": 13, "name": "ash", "colour": "#aeb0b0"},
+      {"number": 14, "name": "coal", "colour": "#4a4a54"},
+      {"number": 15, "name": "sage", "colour": "#87a06c"},
+      {"number": 16, "name": "slate", "colour": "#6b8299"},
+      {"number": 17, "name": "mist", "colour": "#a9c4d2"},
+      {"number": 18, "name": "violet", "colour": "#806a9c"}
     ]},
     {"number": 3, "name": "hair_colour", "kind": "colour", "free_colours": false, "values": [
       {"number": 1, "name": "raven", "colour": "#1c1f2b"},
@@ -61,7 +69,8 @@
       {"number": 7, "name": "ponytail", "shape": "hair_ponytail"},
       {"number": 8, "name": "braid", "shape": "hair_braid"},
       {"number": 9, "name": "long", "shape": "hair_long"},
-      {"number": 10, "name": "mohawk", "shape": "hair_mohawk"}
+      {"number": 10, "name": "mohawk", "shape": "hair_mohawk"},
+      {"number": 11, "name": "mane", "shape": "hair_mane"}
     ]},
     {"number": 5, "name": "streaks", "kind": "colour", "free_colours": false, "values": [
       {"number": 1, "name": "raven", "colour": "#1c1f2b"},
@@ -192,11 +201,90 @@
       {"number": 27, "name": "deep_teal", "colour": "#2f6b68"},
       {"number": 28, "name": "moss", "colour": "#6f7a45"}
     ]},
-    {"number": 10, "name": "ears", "kind": "shape", "coloured_by": 2, "values": [
+    {"number": 10, "name": "ears", "kind": "shape", "coloured_by": 2, "also_coloured_by": [3], "values": [
       {"number": 1, "name": "round_medium", "shape": "ears_round_m"},
       {"number": 2, "name": "round_large", "shape": "ears_round_l"},
       {"number": 3, "name": "round_very_large", "shape": "ears_round_xl"},
-      {"number": 4, "name": "slightly_pointed_medium", "shape": "ears_leaf_m"}
+      {"number": 4, "name": "slightly_pointed_medium", "shape": "ears_leaf_m"},
+      {"number": 5, "name": "swept_very_large", "shape": "ears_swept_xl"},
+      {"number": 6, "name": "broad_large", "shape": "ears_broad_l"},
+      {"number": 7, "name": "upright_medium", "shape": "ears_upright_m"},
+      {"number": 8, "name": "upright_large", "shape": "ears_upright_l"}
+    ]},
+    {"number": 11, "name": "horns", "kind": "shape", "coloured_by": 12, "values": [
+      {"number": 1, "name": "small", "shape": "horn_small"},
+      {"number": 2, "name": "short", "shape": "horn_short"},
+      {"number": 3, "name": "swept", "shape": "horn_swept"},
+      {"number": 4, "name": "curled", "shape": "horn_curled"}
+    ]},
+    {"number": 12, "name": "horn_colour", "kind": "colour", "free_colours": false, "usual": 1, "values": [
+      {"number": 1, "name": "bone", "colour": "#c9b590"},
+      {"number": 2, "name": "dark", "colour": "#4a4038"},
+      {"number": 3, "name": "grey", "colour": "#8d8f92"},
+      {"number": 4, "name": "red", "colour": "#7c3a2c"}
+    ]},
+    {"number": 13, "name": "tail", "kind": "shape", "coloured_by": 14, "also_coloured_by": [15], "values": [
+      {"number": 1, "name": "long", "shape": "tail"}
+    ]},
+    {"number": 14, "name": "tail_colour", "kind": "colour", "free_colours": false, "follows": 3, "values": [
+      {"number": 1, "name": "raven", "colour": "#1c1f2b"},
+      {"number": 2, "name": "black", "colour": "#33302f"},
+      {"number": 3, "name": "dark_brown", "colour": "#4a3020"},
+      {"number": 4, "name": "brown", "colour": "#6b452e"},
+      {"number": 5, "name": "chestnut", "colour": "#8a4a2a"},
+      {"number": 6, "name": "auburn", "colour": "#7b2f21"},
+      {"number": 7, "name": "red", "colour": "#bc5527"},
+      {"number": 8, "name": "honey", "colour": "#a97b42"},
+      {"number": 9, "name": "blond", "colour": "#d9b368"},
+      {"number": 10, "name": "platinum", "colour": "#f0dfb4"},
+      {"number": 11, "name": "grey", "colour": "#a9a8a6"},
+      {"number": 12, "name": "white", "colour": "#e4e1da"},
+      {"number": 13, "name": "crimson", "colour": "#c4203a"},
+      {"number": 14, "name": "orange", "colour": "#ec7a22"},
+      {"number": 15, "name": "pink", "colour": "#ec7fb4"},
+      {"number": 16, "name": "violet", "colour": "#8a4cc8"},
+      {"number": 17, "name": "blue", "colour": "#3163d2"},
+      {"number": 18, "name": "ice_blue", "colour": "#9ed3ee"},
+      {"number": 19, "name": "teal", "colour": "#1fa79c"},
+      {"number": 20, "name": "green", "colour": "#4f9f3a"},
+      {"number": 21, "name": "burgundy", "colour": "#7a2740"},
+      {"number": 22, "name": "copper", "colour": "#c27a50"},
+      {"number": 23, "name": "dusty_rose", "colour": "#c48a98"},
+      {"number": 24, "name": "plum", "colour": "#6f4a80"},
+      {"number": 25, "name": "slate_blue", "colour": "#55698f"},
+      {"number": 26, "name": "ash_blue", "colour": "#9db2c0"},
+      {"number": 27, "name": "deep_teal", "colour": "#2f6b68"},
+      {"number": 28, "name": "moss", "colour": "#6f7a45"}
+    ]},
+    {"number": 15, "name": "tail_tip", "kind": "colour", "free_colours": false, "usual": 12, "values": [
+      {"number": 1, "name": "raven", "colour": "#1c1f2b"},
+      {"number": 2, "name": "black", "colour": "#33302f"},
+      {"number": 3, "name": "dark_brown", "colour": "#4a3020"},
+      {"number": 4, "name": "brown", "colour": "#6b452e"},
+      {"number": 5, "name": "chestnut", "colour": "#8a4a2a"},
+      {"number": 6, "name": "auburn", "colour": "#7b2f21"},
+      {"number": 7, "name": "red", "colour": "#bc5527"},
+      {"number": 8, "name": "honey", "colour": "#a97b42"},
+      {"number": 9, "name": "blond", "colour": "#d9b368"},
+      {"number": 10, "name": "platinum", "colour": "#f0dfb4"},
+      {"number": 11, "name": "grey", "colour": "#a9a8a6"},
+      {"number": 12, "name": "white", "colour": "#e4e1da"},
+      {"number": 13, "name": "crimson", "colour": "#c4203a"},
+      {"number": 14, "name": "orange", "colour": "#ec7a22"},
+      {"number": 15, "name": "pink", "colour": "#ec7fb4"},
+      {"number": 16, "name": "violet", "colour": "#8a4cc8"},
+      {"number": 17, "name": "blue", "colour": "#3163d2"},
+      {"number": 18, "name": "ice_blue", "colour": "#9ed3ee"},
+      {"number": 19, "name": "teal", "colour": "#1fa79c"},
+      {"number": 20, "name": "green", "colour": "#4f9f3a"},
+      {"number": 21, "name": "burgundy", "colour": "#7a2740"},
+      {"number": 22, "name": "copper", "colour": "#c27a50"},
+      {"number": 23, "name": "dusty_rose", "colour": "#c48a98"},
+      {"number": 24, "name": "plum", "colour": "#6f4a80"},
+      {"number": 25, "name": "slate_blue", "colour": "#55698f"},
+      {"number": 26, "name": "ash_blue", "colour": "#9db2c0"},
+      {"number": 27, "name": "deep_teal", "colour": "#2f6b68"},
+      {"number": 28, "name": "moss", "colour": "#6f7a45"}
     ]}
   ],
   "peoples": [

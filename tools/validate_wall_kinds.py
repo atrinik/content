@@ -433,6 +433,7 @@ def _check_objects(
         return 0, 0
     table, mixes = tables
     kinds = [kind for sheet in sheets.values() for kind in sheet["kinds"]]
+    lies = {kind: about["lies"] for sheet in sheets.values() for kind, about in sheet["kinds"].items()}
     for kind in sorted({kind for kind in kinds if kinds.count(kind) > 1}):
         report.add("object-in-two-sheets", kind=kind)
     pictures = {path.stem for path in (root / "arch").rglob("*.png")}
@@ -463,6 +464,8 @@ def _check_objects(
                 report.add("unknown-object", picture=picture, kind=look)
             if looks.count(look) > 1:
                 report.add("look-twice", picture=picture, kind=look)
+        if len({lies[look] for look in looks if look in lies}) > 1:
+            report.add("some-looks-lie", picture=picture)
     for kind in sorted(set(kinds) - used):
         report.add("unused", kind="object", name=kind)
     return len(table["pictures"]), len(mixes["pictures"])

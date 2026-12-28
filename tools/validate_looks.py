@@ -190,10 +190,8 @@ def _check_outfits(
 ) -> Iterator[Finding]:
     """Check the skins, hair and plain clothes that a name can get."""
 
-    if (
-        outfits.keys() != {"version", "dyes", "hair", "skins", "areas", "outfits"}
-        or outfits["version"] != VERSION
-    ):
+    needed = {"version", "dyes", "hair", "skins", "areas", "outfits"}
+    if outfits.keys() - {"bodies"} != needed or outfits["version"] != VERSION:
         yield {"code": "unknown-form"}
         return
     for colours in (outfits["dyes"], outfits["hair"], {skin["name"]: skin["colour"] for skin in outfits["skins"]}):
@@ -204,20 +202,42 @@ def _check_outfits(
     for skin in outfits["skins"]:
         if not skin["hair"] or set(skin["hair"]) - outfits["hair"].keys():
             yield {"code": "unknown-hair", "skin": skin["name"]}
-    if not outfits["skins"] or not bodies.keys() == outfits["areas"].keys() == outfits["outfits"].keys():
+    later = outfits.get("bodies", {})
+    # A body that shares the list of another one says so with its name, and that one has a list itself.
+    lists = {
+        **outfits["outfits"], **{body: row["outfits"] for body, row in later.items() if "areas" in row}
+    }
+    listed = {**outfits["areas"], **{body: row["areas"] for body, row in later.items() if "areas" in row}}
+    for body, row in later.items():
+        if not {"outfits"} <= row.keys() <= {"outfits", "areas"}:
+            yield {"code": "unknown-form", "body": body}
+            return
+        if "areas" not in row:
+            if not isinstance(row["outfits"], str) or row["outfits"] not in lists:
+                yield {"code": "no-list-to-share", "body": body}
+                return
+            listed[body] = listed[row["outfits"]]
+    if (
+        not outfits["skins"]
+        or outfits["areas"].keys() != outfits["outfits"].keys()
+        or outfits["areas"].keys() & later.keys()
+        or bodies.keys() != listed.keys()
+    ):
         yield {"code": "other-bodies"}
         return
-    for body, areas in outfits["areas"].items():
+    for body, areas in listed.items():
         for piece, names in areas.items():
             for finding in bodies[body].check(piece, len(names)):
                 yield {**finding, "body": body}
         places = bodies[body].places(areas)
         if len(set(places)) != len(places):
             yield {"code": "place-twice", "body": body}
+        if body not in lists:
+            continue  # The list itself was checked with the body that has it.
         wanted = {piece: len(names) for piece, names in areas.items()}
-        if not outfits["outfits"][body]:
+        if not lists[body]:
             yield {"code": "no-outfits", "body": body}
-        for number, outfit in enumerate(outfits["outfits"][body]):
+        for number, outfit in enumerate(lists[body]):
             where = {"body": body, "outfit": number}
             if {piece: len(colours) for piece, colours in outfit.items()} != wanted:
                 yield {"code": "bad-outfit", **where}

@@ -15,7 +15,8 @@
     "6": ["tips", "colour"],
     "7": ["shadows", "colour"],
     "8": ["beard", "shape", {"coloured_by": 9}],
-    "9": ["beard_colour", "colour", {"follows": 3}]
+    "9": ["beard_colour", "colour", {"follows": 3}],
+    "10": ["ears", "shape", {"coloured_by": 2}]
   },
   "layers": {
     "4.5": "_streaks",
@@ -191,6 +192,10 @@
     "9.25": "slate_blue",
     "9.26": "ash_blue",
     "9.27": "deep_teal",
-    "9.28": "moss"
+    "9.28": "moss",
+    "10.1": ["round_medium", "ears_round_m"],
+    "10.2": ["round_large", "ears_round_l"],
+    "10.3": ["round_very_large", "ears_round_xl"],
+    "10.4": ["slightly_pointed_medium", "ears_leaf_m"]
   }
 }

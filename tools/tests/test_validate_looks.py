@@ -232,6 +232,32 @@ class ValidateLooksTest(unittest.TestCase):
             change(self.outfits)
             self.assertIn(code, self.codes())
 
+    def test_other_bodies_share_a_list_or_have_their_own(self):
+        (self.root / "figures" / "dwarf").mkdir()
+        (self.root / "figures" / "dwarf" / "dwarf.figure.json").write_text(json.dumps(MAN), encoding="utf-8")
+        self.looks["bodies"]["dwarf"] = LOOKS["bodies"]["man"]
+        self.assertEqual(self.codes(), ["other-bodies"])
+        own = {"areas": {"shirt": ["cloth", "belt"]}, "outfits": [{"shirt": ["red", "blue"]}]}
+        for row, codes in (
+            ({"outfits": "man"}, []),
+            (own, []),
+            ({"outfits": "woman"}, ["number-of-colours"]),
+            ({"outfits": "dwarf"}, ["no-list-to-share"]),
+            ({"outfits": "elf"}, ["no-list-to-share"]),
+            ({"outfits": own["outfits"]}, ["no-list-to-share"]),
+            ({**own, "outfits": "man"}, ["bad-file"]),
+            ({**own, "outfits": []}, ["no-outfits"]),
+            ({**own, "outfits": [{"shirt": ["red"]}]}, ["bad-outfit"]),
+            ({"outfits": "man", "own": {}}, ["unknown-form"]),
+        ):
+            self.outfits["bodies"] = {"dwarf": row}
+            self.assertEqual(self.codes(), codes, row)
+        # Whoever is under `outfits` stays only there, because older clients read nothing else.
+        self.outfits["bodies"] = {"dwarf": {"outfits": "man"}, "man": own}
+        self.assertEqual(self.codes(), ["other-bodies"])
+        self.outfits["bodies"] = {"dwarf": {"outfits": "man"}, "elf": own}
+        self.assertEqual(self.codes(), ["other-bodies"])
+
     def test_outfits_do_not_need_every_dye(self) -> None:
         self.looks["colours"]["dyes"]["raven"] = "#17171c"
         self.assertEqual(self.codes(), [])

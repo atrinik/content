@@ -1,23 +1,23 @@
 # 3D models of things
 
-`models3d/` has 60 models of furniture, doors, chests, lights, plants and stones, and a table that
-says which of today's pictures each one stands for. **Nothing in the game draws them yet.** They
+`models3d/` has 91 models of furniture, doors, chests, lights, plants, stones, bones and parts of
+ships, and a table that says which of today's pictures each one stands for. **Nothing in the game draws them yet.** They
 are for the web client. Tilewright's renderer (`tilewright-renderer`) reads all of them from 1.88.0
-on; older versions refuse 16.
+on; older versions refuse 22.
 
 ## Files
 
 | File | What it is |
 | --- | --- |
 | `models/NAME.twmodel` | The models |
-| `pictures/goods.png`, `pictures/plants.png` | The two pictures that they share |
+| `pictures/goods.png`, `pictures/plants.png`, `pictures/more.png` | The three pictures that they share |
 | `models.tsv` | Which model stands for which picture |
 | `CREDITS.md` | The sources of every model, and what was changed |
 | `COPYING` | The licence, CC BY 4.0, and how to credit them |
 | `SHA256SUMS` | Checksums of the models, the pictures and `CREDITS.md` |
 
-Four models have no picture today and are free to use: `table_long`, `bench` (without a back),
-`mug` and `banner`.
+Seven models have no picture today and are free to use: `table_long`, `bench` (without a back),
+`mug`, `banner`, `lamp_post_panes`, `lamp_hanging_panes` and `lamp_wall_round`.
 
 ## The table
 
@@ -40,7 +40,8 @@ in the table has no model yet and stays as it is.
 
 **Never leave out the dye.** Some pictures differ only by it: `bench2` and `bench3` are both
 `bench_padded`, the red one without a dye and the brown one with `84 50 28`. Beds, flowers and
-mushrooms work the same way.
+mushrooms work the same way. The low flower cushions are one model in three colours: red without a
+dye (`plant_flower14`), cream (`plant_flower11`) and blue (`plant_flower13`).
 
 - **Beds and the long bench** cover two squares but are one model. The line of the first half, such
   as `bed_1a`, draws it, and the second half, `bed_1b`, draws nothing.
@@ -51,8 +52,16 @@ mushrooms work the same way.
   **Climbers** hang on the outer face of the wall in their own square.
 - **Corners of fences and grates** are two straight models. The stone post of the grate has none.
 - **Torches and candles** have no flame. The light and the flame come from the game.
-
-The blue of `plant_flower9` is a proposal that the owner has not approved yet.
+- **Lamps** have bright glass, but no light of their own: the light, its colour and the glow come
+  from the game. The glass is also bright where the lamp does not burn, as in `lamp_wall.110`.
+- **Rails of ships** stand on the edges of their square and look away from the ship. A corner is
+  three lines, two rails and a post.
+- **The bow** has a piece for each side and a tip: `ship_bow_side_2` for starboard, `ship_bow_side`
+  for the other side. The pictures that show only the end of a board beside them have the model `-`.
+- **Furled sails** hang high above their square, where the yard is today. A height that the map
+  gives them (`z`) comes on top.
+- **Ropes** of a tied ship are three pictures: the bollard, the rope with its high end at the ship,
+  and the rail with an opening. The part of the rope that lies over that rail is not there.
 
 ## Release
 

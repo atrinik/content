@@ -20,11 +20,12 @@ They ask for no credit; we name them anyway.
 | Rock Face 03, https://polyhaven.com/a/rock_face_03 | Dario Barresi and Rico Cilliers, Poly Haven | The rock in `pictures/goods.png` |
 
 **What was changed:** we put the models together anew, gave them our own sizes, fewer triangles, simple versions for the
-distance and our own shading, and replaced their pictures by two small shared ones that we drew ourselves or made
+distance and our own shading, and replaced their pictures by small shared ones that we drew ourselves or made
 smaller and calmer from the sources above.
 
 The leaves, flowers, grass, mushrooms, bark and climbing plants in `pictures/plants.png` come from the pictures of the
 Stylized Nature and Medieval Village packs. The iron, cloth, books and small colours in `pictures/goods.png` are our own.
+`pictures/more.png` (bones, dead bark, rope, lamp glass, small leaves and flowers) is all our own.
 
 ## Each model
 
@@ -92,3 +93,34 @@ The same is written inside each file. "own work" means that we built the shape o
 | vine_3 | Medieval Village MegaKit | Prop_Vine4 | - |
 | mug | Fantasy Props MegaKit | Mug | Planks 037 A |
 | banner | Fantasy Props MegaKit | Banner_1_Cloth | - |
+| bones_scattered | own work | - | - |
+| skull | own work | - | - |
+| bone_broken | own work | - | - |
+| bones_heap | own work | - | - |
+| bones_heap_high | own work | - | - |
+| branch_1 | own work | - | - |
+| branch_2 | own work | - | - |
+| branch_3 | own work | - | - |
+| flower_cushion | own work | - | - |
+| flower_cushion_daisies | own work | - | - |
+| flower_cups | own work | - | - |
+| flower_cup | own work | - | - |
+| twigs_wall_1 | own work | - | - |
+| twigs_wall_2 | own work | - | - |
+| lamp_post_round | own work | - | - |
+| lamp_hanging_round | own work | - | - |
+| lamp_wall_round | own work | - | - |
+| lamp_post_panes | own work | - | Rock Face 03 |
+| lamp_hanging_panes | own work | - | - |
+| lamp_wall_panes | own work | - | - |
+| ship_rail | own work | - | Planks 037 A |
+| ship_rail_open | own work | - | Planks 037 A |
+| ship_rail_high | own work | - | Planks 037 A |
+| ship_corner | own work | - | Planks 037 A |
+| ship_corner_high | own work | - | Planks 037 A |
+| ship_bow_side | own work | - | Planks 037 A |
+| ship_bow_side_2 | own work | - | Planks 037 A |
+| ship_stem | own work | - | Planks 037 A |
+| bollard_tied | own work | - | - |
+| rope_slack | own work | - | - |
+| sail_furled | own work | - | Planks 037 A |

@@ -98,7 +98,8 @@ def check_creatures(
 def _people(figures: Path) -> set[str]:
     choices = load_json(figures / "choices.json")["peoples"]
     adults = {look["animation"] for people in choices for look in people["animations"]}
-    return adults | set(load_json(figures / "people.json")["people"])
+    world = load_json(figures / "people.json")
+    return adults | world["people"].keys() | world.get("adults", {}).keys()
 
 
 def validate(root: Path) -> dict[str, Any]:

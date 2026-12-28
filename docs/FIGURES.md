@@ -289,6 +289,38 @@ that the server sends. Neither the name of the person nor their gear changes any
 
 [Children and teens in the converted world](WORLD_AGES.md) says who they are.
 
+## People of the world
+
+The list `adults` in `figures/people.json` says what grown people of the world look like, again by the name
+of the animation that the server sends. They are drawn like players and move like them. What such a person
+shows says nothing about what one can win from them.
+
+```json
+"thelra_teldach": {"image": "mage_old.131", "figure": "thelra_man",
+  "chosen": {"skin": "fawn", "hair_style": "long", "hair_colour": "white", "beard": "long_full", "ears": "upright_large"},
+  "wears": [["robe", "slate", "gold", "gold", "walnut"], ["shirt", "charcoal", "walnut"], ["trousers", "charcoal"],
+            ["boots", "walnut"], ["hat", "slate", "gold", "charcoal"]],
+  "weapon": ["staff", "walnut", "walnut", "gold"]}
+```
+
+| Field | What it says |
+| --- | --- |
+| `image` | The old picture, for an animation that the art does not have |
+| `figure` | The body of a player, which can sit |
+| `chosen` | What a player could [choose](#what-players-can-choose): the names of options in `choices.json`, each with the name of one of its values. A shape can also be `none`. What is not there is as for a player who has chosen nothing. Skin, hair style and its colour are always there. The body is not, because `figure` says it |
+| `wears` | The name of an item in `looks.json`, or a line as there: a role or piece, and then its colours. The first at a place shows |
+| `weapon`, `ranged` | What is in the hands, in the same way |
+
+- **Everybody wears what the plain clothes of the body have:** shirt, trousers and boots, and women gloves as
+  well. So nobody is ever without clothes, and no gap shows.
+- **One animation is one look.** Whoever should look different needs an animation of their own.
+- **Players never have these animations,** and an animation is only in one of the lists.
+- The check compares shapes with what the body has. Any colour in `choices.json` is allowed, also one that
+  the people is not offered.
+
+The 37 thelra of the world are the first. The converted world does not have these animations yet, so
+nothing shows them.
+
 ## Creatures
 
 `figures/creatures.json` says which creature is drawn as which figure, by the name of the animation
@@ -367,10 +399,10 @@ More kinds may come. A reader skips an option of a kind that it does not know.
 - **The dwarf man is there but not shown.** Men and women of a people get their new look together,
   so its `animations` stay empty until both bodies are there. `dwarf_male` and `dwarf_female` keep
   their old pictures until then.
-- **The thelra have bodies but are not shown either.** All that they can choose is in `options`, with its
-  numbers. Their `bodies`, `animations` and `offers` stay empty until the web client can draw pieces with
-  two colours. Until then, do not split their figure files again: the tool would move their own ears,
-  `ears_upright_l`, and the hair they wear into parts.
+- **The thelra** have everything that the others have, and more. They wear `hair_parted` or
+  `hair_shoulder` and `ears_upright_l` until they choose something else.
+  23 thelra who live in the world have the animations `thelra_male` and `thelra_female` as well, so they
+  get the new bodies too, in plain clothes.
 - **What only thelra get:** the skins from 11 on, `hair_mane`, horns and a tail.
 
 ### More than one colour
@@ -385,7 +417,7 @@ third and so on:
 
 - **A piece with fewer areas needs only the first ones.** Most ears have one, for the skin.
 - **`areas` on a value says how many it has,** but only where that is fewer than the option has colours. So ears
-  without fur have `"areas": 1`, and nobody with them is offered a colour for fur. A client can read this
+  without fur have `"areas": 1`, and a client need not offer a colour for fur with them. It can read this
   before it has loaded the [part](#parts) with the piece.
 - The renderer needs a colour for each area that the figure file has for a piece.
 - A client that does not know the field must not draw pieces with more than one area.
@@ -451,7 +483,7 @@ which there are:
 - **They have the colour of the skin,** and `ears_upright_l` and `ears_upright_m` have fur in the colour of the hair.
 - **Under a hat** the renderer takes the stand-in with `_low`, and under every helmet they are gone.
 - **The thelra have ears as pieces too,** and always need some: their own are `ears_upright_l`.
-- Man and woman have theirs on the head, and nobody chooses them yet.
+- Man and woman have theirs on the head, and humans and half-elves cannot choose any yet.
 
 ### Horns and tail
 
@@ -526,6 +558,9 @@ A test keeps the man and the woman as they are.
 - a figure, body, hair or colour of `people.json` that is not there, or a body for another age
 - clothes in a colour that is close to a skin
 - a child or teen in `choices.json`
+- a name in `adults` that is not there, or a value, item, piece or number of colours that does not fit
+- hair, ears or a tail among the clothes, or an item that has no picture on a figure
+- an adult without a piece that the plain clothes of the body have, with more than 20 parts, or with another list that has them too
 - an animation that the art does not have, without an old `image`, or an `image` where it has one
 
 `python3 tools/validate_creatures.py --check` is part of it too. For the figures and the 3D models of

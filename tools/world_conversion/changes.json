@@ -46,5 +46,23 @@
     "why": "Incuna comes with step 4. Until then the boat goes from the Deserted Island to Brynknot",
     "old": "This ship will take you to back to Incuna.\nendmsg\nname To Incuna\n",
     "new": "This ship is not sailing anywhere at the moment.\nendmsg\nname Sam Goodberry's ship\n"
+  },
+  {
+    "file": "maps/interfaces/lyondale_archipelago/wizard/teldach.xml",
+    "why": "The thelra have new bodies in the new world, with ears, horns, tails, manes and skins to choose. Classic draws none of them",
+    "old": "<response destination=\"telltower\" message=\"Tell me about the tower.\"/>",
+    "new": "<response destination=\"telltower\" message=\"Tell me about the tower.\"/><response destination=\"tellears\" message=\"Tell me about your ears.\"/>"
+  },
+  {
+    "file": "maps/interfaces/lyondale_archipelago/wizard/teldach.xml",
+    "why": "The thelra have new bodies in the new world, with ears, horns, tails, manes and skins to choose. Classic draws none of them",
+    "old": "        <dialog name=\"tellfight\">",
+    "new": "        <dialog name=\"tellears\"><message>Most of us have them like this: tall, upright and covered in fur. In the North they keep out the frost, and we hear a snowstorm before we see it. In some families they hang down or lie back. Just don't touch them. We really don't like that.</message><response destination=\"tellalike\" message=\"Do all Thelras look like you?\"/></dialog><dialog name=\"tellalike\"><message>Far from it! Some have horns, some have a tail, and some wear their hair as a long mane. My cousin's skin is as blue as ice in the morning. In the North, nobody thinks twice about it. We only noticed when we came south and people began to stare.</message></dialog><dialog name=\"tellfight\">"
+  },
+  {
+    "file": "maps/shattered_islands/world_17_2",
+    "why": "Teldach tells about the ears of the thelra, so he has to have them. His archetype is a human mage",
+    "old": "arch mage_old\nname Teldach\nlevel 30\n",
+    "new": "arch mage_old\nname Teldach\nanimation thelra_male\nlevel 30\n"
   }
 ]

@@ -29,6 +29,7 @@ from tools.validate_bodies import validate as validate_bodies
 from tools.validate_choices import validate as validate_choices
 from tools.validate_dyes import validate as validate_dyes
 from tools.validate_looks import validate as validate_looks
+from tools.validate_people import validate as validate_people
 from tools.validate_tiling import validate as validate_tiling
 from tools.validate_wall_kinds import validate as validate_wall_kinds
 
@@ -97,6 +98,7 @@ def main() -> int:
             "tools.tests.test_validate_floors",
             "tools.tests.test_validate_looks",
             "tools.tests.test_validate_models",
+            "tools.tests.test_validate_people",
             "tools.tests.test_validate_tiling",
             "tools.tests.test_validate_wall_kinds",
             "tools.tests.test_world_conversion",
@@ -106,6 +108,7 @@ def main() -> int:
             "tools.tests.test_world_triggers",
             "tools.tests.test_world_weather",
             "tools.tests.test_world_ages",
+            "tools.tests.test_world_young",
         ],
         cwd=ROOT,
         check=True,
@@ -220,6 +223,14 @@ def main() -> int:
             )
         )
     print("Bodies: {poses} poses of {bodies} bodies can be drawn.".format(**bodies_report["scan"]), flush=True)
+    people_report = validate_people(ROOT)
+    if not people_report["ok"]:
+        raise ValueError(
+            "figures/people.json does not fit the figure files or the colours: {}".format(
+                json.dumps(people_report["diagnostics"], sort_keys=True)
+            )
+        )
+    print("Children and teens: {people} looks can be drawn.".format(**people_report["scan"]), flush=True)
     choices_report = validate_choices(ROOT)
     if not choices_report["ok"]:
         raise ValueError(

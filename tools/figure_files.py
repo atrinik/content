@@ -206,6 +206,12 @@ def _likeness(art: Json, other: Json, sheets: list[Json]) -> Optional[dict[int, 
     return found
 
 
+def is_playable(figure: Mapping[str, Any]) -> bool:
+    """Whether somebody who plays can have the bodies of a figure file. Those of the young say no."""
+
+    return all(body.get("playable", True) for body in figure.get("bodies", {}).values())
+
+
 def own_shapes(figures: Path, body: str) -> frozenset[str]:
     """Return what a body has where nothing was chosen, in any people that has it."""
 

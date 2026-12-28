@@ -101,6 +101,8 @@ class Pictures:
             for people in _load(root / "figures" / "choices.json")["peoples"]
             for look in people["animations"]
         }
+        # Children and teens, whom the page does not draw yet.
+        self.young = set(_load(root / "figures" / "people.json")["people"])
         self.animations = load_animations(root)
 
     def wall(self, picture: str) -> Optional[str]:
@@ -184,7 +186,10 @@ def shown(fields: Mapping[str, Any], layer: str, art: Pictures) -> Optional[Show
     animation, image = fields.get("animation", ""), fields.get("image", "")
     if layer == "living":
         who = animation or image
-        return Shown(who, NEW if who in art.people else OLD, _kind(who, layer)) if who else None
+        if not who:
+            return None
+        state = NEW if who in art.people else WAITS if who in art.young else OLD
+        return Shown(who, state, _kind(who, layer))
     frames = art.frames(animation, DIRECTIONS.index(fields.get("direction", "none")))
     if frames:
         # The pictures of a gate go from open to shut.

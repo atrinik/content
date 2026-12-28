@@ -1,0 +1,309 @@
+{
+ "why": "Classic has no teens, and two pairs of children look the same. The owner chose names, places, words and looks",
+ "plane": "overworld",
+ "definitions": {
+  "teen_boy": {
+   "layer": "living",
+   "kind": "monster",
+   "name": "boy",
+   "race": "human",
+   "monster": {
+    "behavior": [
+     "opens_doors",
+     "uses_exits"
+    ],
+    "base_actions_per_second": 0.376,
+    "starts_at_random_moment": true,
+    "is_creature": true,
+    "sight_range": 6
+   },
+   "direction": "south",
+   "is_male": true,
+   "is_good": true,
+   "can_move_on": [
+    "ground",
+    "shallow_water"
+   ],
+   "image": "peasant.131",
+   "is_animated": true,
+   "animation_step_seconds": 0.5,
+   "cannot_be_picked_up": true,
+   "health": -1,
+   "max_health": 8,
+   "level": 1,
+   "weight_kg": 55,
+   "faction": {
+    "name": "npcs"
+   },
+   "intelligence": 15,
+   "plural_name": "boys"
+  },
+  "teen_girl": {
+   "layer": "living",
+   "kind": "monster",
+   "name": "girl",
+   "race": "human",
+   "monster": {
+    "behavior": [
+     "opens_doors",
+     "uses_exits"
+    ],
+    "base_actions_per_second": 0.376,
+    "starts_at_random_moment": true,
+    "is_creature": true,
+    "sight_range": 6
+   },
+   "direction": "south",
+   "is_female": true,
+   "is_good": true,
+   "can_move_on": [
+    "ground",
+    "shallow_water"
+   ],
+   "image": "female1.131",
+   "is_animated": true,
+   "animation_step_seconds": 0.5,
+   "cannot_be_picked_up": true,
+   "health": -1,
+   "max_health": 8,
+   "level": 1,
+   "weight_kg": 50,
+   "faction": {
+    "name": "npcs"
+   },
+   "intelligence": 15,
+   "plural_name": "girls"
+  }
+ },
+ "talks": {
+  "strakewood_island.asteria.gemi": {
+   "openings": [
+    {
+     "talk": "usual"
+    }
+   ],
+   "topics": [
+    {
+     "talk": "usual",
+     "id": "hello",
+     "steps": [
+      {
+       "say": "The Mayor is busy. The Treasurer is busy. So I carry the papers from one to the other. That makes me busy, too!"
+      }
+     ]
+    }
+   ]
+  },
+  "strakewood_island.brynknot.jory_green": {
+   "openings": [
+    {
+     "talk": "usual"
+    }
+   ],
+   "topics": [
+    {
+     "talk": "usual",
+     "id": "hello",
+     "steps": [
+      {
+       "say": "Grandma says I shouldn't waste my energy. So I'm sitting here. Elred has run past me forty times."
+      }
+     ]
+    }
+   ]
+  },
+  "strakewood_island.brynknot.wenna_pike": {
+   "openings": [
+    {
+     "talk": "usual"
+    }
+   ],
+   "topics": [
+    {
+     "talk": "usual",
+     "id": "hello",
+     "steps": [
+      {
+       "say": "Grandpa looks at the water and sees tomorrow's weather. I look at it and see fish."
+      }
+     ]
+    }
+   ]
+  },
+  "strakewood_island.brynknot.perrin_combe": {
+   "openings": [
+    {
+     "talk": "usual"
+    }
+   ],
+   "topics": [
+    {
+     "talk": "usual",
+     "id": "hello",
+     "steps": [
+      {
+       "say": "Rosalind cuts, and I sweep. You would not believe how many colours end up on this floor."
+      }
+     ]
+    }
+   ]
+  },
+  "strakewood_island.asteria.lina_west": {
+   "openings": [
+    {
+     "talk": "usual"
+    }
+   ],
+   "topics": [
+    {
+     "talk": "usual",
+     "id": "hello",
+     "steps": [
+      {
+       "say": "I count the ships from here. Eleven today, if the little one counts. I say it does."
+      }
+     ]
+    }
+   ]
+  },
+  "strakewood_island.greyton.corin_strake": {
+   "openings": [
+    {
+     "talk": "usual"
+    }
+   ],
+   "topics": [
+    {
+     "talk": "usual",
+     "id": "hello",
+     "steps": [
+      {
+       "say": "Father shows everybody the way to Greyton. Mother makes supper. I fetch the water, and then I'm the one who is late to the table."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "changed": [
+  {
+   "name": "Roy Thrat",
+   "at": [
+    129,
+    1000
+   ],
+   "proto": "childm4",
+   "becomes": "childm3"
+  },
+  {
+   "name": "Maria Thrat",
+   "at": [
+    130,
+    1004
+   ],
+   "proto": "childf1",
+   "becomes": "childf2"
+  },
+  {
+   "name": "Princess Helena",
+   "at": [
+    170,
+    1091
+   ],
+   "proto": "female3",
+   "becomes": "teen_girl",
+   "fields": {
+    "animation": "teen_helena",
+    "image": "female3.131"
+   }
+  },
+  {
+   "name": "Gemi",
+   "at": [
+    178,
+    1109
+   ],
+   "proto": "female1",
+   "becomes": "teen_girl",
+   "fields": {
+    "animation": "teen_gemi"
+   },
+   "dialogue": "strakewood_island.asteria.gemi"
+  },
+  {
+   "name": "Sivinn Palmer",
+   "at": [
+    -18,
+    1647
+   ],
+   "proto": "female1",
+   "becomes": "teen_girl",
+   "fields": {
+    "animation": "teen_sivinn"
+   }
+  }
+ ],
+ "new": [
+  {
+   "name": "Jory Green",
+   "at": [
+    -10,
+    1665
+   ],
+   "proto": "teen_boy",
+   "animation": "teen_jory",
+   "direction": "west",
+   "faction": "brynknot_citizens",
+   "dialogue": "strakewood_island.brynknot.jory_green"
+  },
+  {
+   "name": "Wenna Pike",
+   "at": [
+    6,
+    1681
+   ],
+   "proto": "teen_girl",
+   "animation": "teen_wenna",
+   "direction": "west",
+   "faction": "brynknot_citizens",
+   "dialogue": "strakewood_island.brynknot.wenna_pike"
+  },
+  {
+   "name": "Perrin Combe",
+   "at": [
+    -1,
+    1670
+   ],
+   "is_inside": true,
+   "proto": "teen_boy",
+   "animation": "teen_perrin",
+   "direction": "west",
+   "faction": "brynknot_citizens",
+   "dialogue": "strakewood_island.brynknot.perrin_combe"
+  },
+  {
+   "name": "Lina West",
+   "at": [
+    248,
+    1028
+   ],
+   "proto": "teen_girl",
+   "animation": "teen_lina",
+   "direction": "east",
+   "faction": "asteria_citizens",
+   "dialogue": "strakewood_island.asteria.lina_west"
+  },
+  {
+   "name": "Corin Strake",
+   "at": [
+    175,
+    1666
+   ],
+   "proto": "teen_boy",
+   "animation": "teen_corin",
+   "direction": "south",
+   "faction": "greyton_citizens",
+   "dialogue": "strakewood_island.greyton.corin_strake"
+  }
+ ]
+}

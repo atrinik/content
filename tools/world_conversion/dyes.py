@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 from typing import Any, Iterable, Iterator, Mapping, Optional, Sequence
 
-from tools.figure_files import read_figure
+from tools.figure_files import is_playable, read_figure
 
 from . import ConversionError
 
@@ -59,15 +59,20 @@ def numbers(parts: Parts) -> list[int]:
 
 
 def read_figures(root: Path) -> dict[str, dict[str, list[str]]]:
-    """Return what the areas of each piece are made of, by body."""
+    """Return what the areas of each piece are made of, by body, for all who can wear items."""
 
-    return {
-        path.name: {
-            piece: [area if isinstance(area, str) else area["material"] for area in shape["areas"]]
-            for piece, shape in read_figure(path / f"{path.name}.figure.json")[0]["shapes"].items()
-        }
+    figures = {
+        path.name: read_figure(path / f"{path.name}.figure.json")[0]
         for path in sorted((root / "figures").glob("*"))
         if path.is_dir()
+    }
+    return {
+        name: {
+            piece: [area if isinstance(area, str) else area["material"] for area in shape["areas"]]
+            for piece, shape in figure["shapes"].items()
+        }
+        for name, figure in figures.items()
+        if is_playable(figure)
     }
 
 

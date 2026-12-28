@@ -50,7 +50,7 @@ the Tilewright release pinned in `.github/workflows/check.yml`.
 | `figures/choices.json`: what players can choose for their look | A definition of the type `look_choices`. See [What others see](WORLD_LOOKS.md#what-players-can-choose) |
 | Nothing: the pots of dye, what they are made from, scrolls that call the weather, and the dyer, tailor, fisherman and barber of Brynknot are new | Definitions, and objects at the end of their chunks. See [Dyes](WORLD_DYES.md), [Weather](WORLD_WEATHER.md) and [the barber](WORLD_LOOKS.md#the-barber-of-brynknot) |
 | Nothing: calendar, climates, weather areas, and what snow does on each ground are new | Definitions, fields of definitions, and `weather_area` of zones. See [Weather](WORLD_WEATHER.md) |
-| Nothing: who is a child or a teen is new | The field `age_group` of definitions. See [Children and teens](WORLD_AGES.md) |
+| Nothing: who is a child or a teen, five new teens and what teens say are new | The field `age_group` of definitions, definitions, dialogues, and objects in their chunks. See [Children and teens](WORLD_AGES.md) |
 | Simple scripts, now those of the Deserted Island | Definitions of the type `trigger`. See [Triggers](WORLD_TRIGGERS.md) |
 | Fields | Fields with clear names and plain units |
 | Exits | Portals to an exact tile |

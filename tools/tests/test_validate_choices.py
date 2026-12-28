@@ -140,7 +140,8 @@ class ValidateChoicesTest(unittest.TestCase):
         ears = next(row for row in own if row["option"] == EARS)
         beard = next(row for row in own if row["option"] == BEARD)
         beard["shape"] = ears["shape"]
-        self.assertEqual(self.codes(), {"own-shape-does-not-fit"})
+        # The place of what a body has of its own is that of what it is offered.
+        self.assertEqual(self.codes(), {"own-shape-does-not-fit", "offered-without-picture"})
         own.remove(beard)
         own.append({"option": EARS, "shape": "ears_round_m"})
         self.assertEqual(self.codes(), {"there-twice"})

@@ -107,7 +107,8 @@ class AdultsTest(unittest.TestCase):
         cls.real = load_json(ROOT / PEOPLE)["adults"]
 
     def setUp(self):
-        self.sitting = {"thelra_man", "thelra_woman"}
+        self.bodies = {name: {"sits": {}} for name in ("thelra_man", "thelra_woman", "woman")}
+        self.bodies["woman"]["pieces"] = {name: {"whole": True} for name in ("dress_summer", "underclothes_soft")}
         self.look = {
             "figure": "thelra_man",
             "chosen": {"skin": "fawn", "hair_style": "long", "hair_colour": "white", "tail": "long"},
@@ -116,13 +117,13 @@ class AdultsTest(unittest.TestCase):
         }
 
     def codes(self, others=()) -> set[str]:
-        found = check_adults({"bo": self.look}, self.shapes, self.looks, self.choices, self.outfits, self.sitting, others)
+        found = check_adults({"bo": self.look}, self.shapes, self.looks, self.choices, self.outfits, self.bodies, others)
         return {one["code"] for one in found}
 
     def test_a_look_that_fits(self):
         self.assertEqual(self.codes(), set())
         self.assertEqual(self.codes({"bo"}), {"in-another-list-as-well"})
-        self.sitting.remove("thelra_man")
+        self.bodies.pop("thelra_man")
         self.assertEqual(self.codes(), {"cannot-sit"})
 
     def test_the_thelra_of_the_world(self):
@@ -206,6 +207,24 @@ class AdultsTest(unittest.TestCase):
         self.assertEqual(self.codes(), {"without-clothes"})
         self.look["wears"].append(["gloves", "walnut"])
         self.assertEqual(self.codes(), set())
+
+    def test_a_woman_can_have_bare_hands_and_a_dress(self):
+        self.look["figure"] = "woman"
+        self.look["chosen"].pop("tail")
+        self.look["wears"] = [["shirt", "madder", "walnut"], ["skirt_long", "madder", "rust"], ["boots", "walnut"]]
+        self.assertEqual(self.codes(), set())
+        self.look["wears"] = [["dress_summer", "sky", "gold"]]
+        self.assertEqual(self.codes(), set())
+        self.looks = {**self.looks, "items": {**self.looks["items"], "dress": [["dress_summer", "sky", "gold"]]}}
+        self.look["wears"] = ["dress"]
+        self.assertEqual(self.codes(), set())
+        # The first piece at a place shows, so here the dress does not.
+        self.look["wears"].insert(0, ["shirt", "madder", "walnut"])
+        self.assertEqual(self.codes(), {"without-clothes"})
+        # Nobody goes out in underclothes, or with a skirt alone.
+        for line in (["underclothes_soft", "sky", "bone"], ["skirt_long", "madder", "rust"]):
+            self.look["wears"] = [line]
+            self.assertEqual(self.codes(), {"without-clothes"}, line)
 
     def test_a_body_can_have_plain_clothes_of_its_own(self):
         own = {"outfits": [], "areas": {"robe": ["cloth"] * 4}}

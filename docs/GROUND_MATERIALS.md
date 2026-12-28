@@ -18,7 +18,7 @@ as `floor_grit1.101`. Each says
   `y` from north to south; see [below](#files). Without it, use the picture as it is.
 
 Draw the old picture for every floor that is not in the table. That is on purpose for
-water, lava, burning floors and a few floors that lie on no map. Fields and the grass with tall blades,
+water, lava, burning floors and floors that lie on no map. Fields and the grass with tall blades,
 flowers, leaves or stones are in `materials/thing-kinds.json` instead, together with what
 grows there; see [`GROUND_THINGS.md`](GROUND_THINGS.md). Only that table uses `field`. `mud`
 is not used yet.
@@ -40,6 +40,10 @@ groups belong together:
 - **White marble:** `white3a` to `white3d` are a corner that points up, two straight pieces and a corner that
   points down. On the maps they are the steps round a small pool, so never put one for another.
 
+**An ornament that tells players something stands on every tile of the picture**, as on `ostone9`, which marks
+plates that click. A pattern may change from tile to tile only where the floor is laid as an area, or a map
+that has it on single tiles shows one or the other by chance.
+
 All of these floors end hard and straight along the tile. They need no soft edge to other ground.
 
 ## Files
@@ -52,7 +56,9 @@ colour, `<name>-relief.png`, and both at half size. Read the file names from
 Ground is drawn in the slanted view of the game, so a client does not tilt it. A picture
 of full size is 8 tiles wide and 8 tiles high (`repeat` divided by `tile`) and then
 repeats in both directions without a seam. Its top left pixel is the back corner of a
-tile.
+tile. Start it at tile (0, 0) of the coordinates that all areas share, so that it runs on from one
+area to the next and lies the same for everybody. Without such coordinates, start at tile (0, 0) of the
+map: most maps are 24 tiles wide and high, so their neighbours fit.
 
 Lines, as in `planks`, `slabs-long`, `setts`, `slate` and `field`, run from west to east.
 For lines from north to south, mirror the picture from left to right, and in the relief

@@ -1,7 +1,7 @@
 # Pictures of people
 
-`figures/` has the finished pictures of a man and a woman, with ten hair styles, their streaks,
-tips and shadows, seven beards, plain clothes, armour and weapons. `looks.json` says which pieces
+`figures/` has the finished pictures of a man, a woman and a dwarf man, with ten hair styles, their
+streaks, tips and shadows, seven beards, plain clothes, armour and weapons. `looks.json` says which pieces
 show an item, and `outfits.json` which skin, hair and clothes a player has. The web client draws
 them. `choices.json` says what players can choose instead, and `bodies.json` how each body sits.
 
@@ -29,8 +29,8 @@ half its size, and 1 in the half size, for a view from far away. Both have the s
 actions and pieces. Only a loop may show nothing but its first frame in the half size, for as
 long as the whole loop takes, because nobody sees somebody breathe from so far away.
 
-Three pieces are only in one of the bodies: the man has `forearms` and `hands`, the woman
-has `gloves`.
+Some pieces are not in all of the bodies: the man and the dwarf man have `forearms` and `hands`, the
+woman has `gloves`, and only the dwarf man has [ears](#ears) as pieces.
 
 Some pieces are stand-ins that the `instead` of another piece names. Most show the same
 pictures at another depth: `cloak_over` is a cloak that lies over a robe. `hair_low` has
@@ -50,7 +50,8 @@ files.** Older ones refuse them.
 What goes where:
 
 - `forearms`, `hands`, `sleeves`, `shirt`, `trousers`, `boots`, `hair`, `hair_low` and what a body
-  `wears` stay in the figure file.
+  `wears` stay in the figure file. So does what `choices.json` says a body has of its own, with the
+  stand-ins of it: the dwarf man's `hair_parted`, `beard_long` and `ears_round_l`.
 - A hair style is one part with all that belongs to it: `hair_braid` has its streaks, tips and
   shadows, and those for under a helmet. The man's `hair_parted` itself is in the figure file,
   because it uses the sheets of his plain hair.
@@ -74,7 +75,8 @@ layer more places than it had. The tool looks into the picture and refuses that 
 completely clear there. A piece that lacks a whole side keeps its own numbers, so that the check
 still finds that. Run `python3 tools/validate_figures.py --check` before splitting as well.
 
-The tool can run again on files that are split already, and then changes nothing. A new piece with
+The tool can run again on files that are split already, and then changes nothing unless
+`choices.json` gives the body something else of its own. A new piece with
 sheets of its own can be added to a figure file as if that had no parts, and the tool moves it. If
 it shares a sheet with a piece in a part, or its `instead` is there, add it to that part and to the
 list in the figure file.
@@ -100,6 +102,8 @@ files of their own so that nobody loads them where nobody sits. Each is complete
 all pieces of the other files at the same places and with the same areas for dyes. So the same
 list of what somebody wears fits both. What somebody holds goes down with them and then lies
 beside them on the ground.
+
+The dwarf man sits like the man.
 
 | Pose | What it looks like | Man | Woman |
 | --- | --- | --- | --- |
@@ -230,6 +234,20 @@ All places count from 0. To test:
 **Never change the order or the length of these lists**, or players look like somebody
 else. A colour may change; it changes for everybody who has it.
 
+**Man and woman are under `outfits`, and all other bodies under `bodies`,** because clients before
+the dwarf man read only the first and would draw him without ears and beard. They show the old
+picture of a dwarf instead.
+
+```json
+"bodies": {"dwarf_man": {"outfits": "man"}}
+```
+
+- `outfits` names a body whose list and `areas` count here as well. That one has a list itself.
+- A body can also have its own: then `outfits` is a list as above, and `areas` stands beside it.
+- What it has of its own, such as ears and a beard, is in `choices.json`, since one body can belong
+  to several peoples. So are the colours: where nothing is chosen, the option `skin` has the one
+  that the name gives, and so does `hair_colour`.
+
 In both files, a change of what a field means raises `version`.
 
 ## What players can choose
@@ -248,7 +266,7 @@ nobody has chosen is missing, and then the look follows from gender and name as 
 | `options` | What can be chosen: `number`, `name`, `kind`, and all `values`, also those that nobody is offered |
 | `values` | `number`, `name`, and what the kind needs |
 | `peoples` | `number`, `name`, and the `race` of the characters that belong to it |
-| `bodies` of a people | For each value of the option `body` the folder with its `figure`, and its `own` shapes, which it has where nothing was chosen |
+| `bodies` of a people | For the values of the option `body` the folder with its `figure`, and its `own` shapes, which it has where nothing was chosen. One that is not drawn yet is missing |
 | `animations` of a people | The body that goes with an animation where none was chosen |
 | `offers` of a people | For each option the values that it can choose, in the order on the screen |
 
@@ -271,7 +289,9 @@ More kinds may come. A reader skips an option of a kind that it does not know.
   for under a helmet has the name with `_low`: that is the `instead` of the style and no value.
   `hair_parted` is what the man has worn from the start, and `hair_shoulder` what the woman has,
   only that hers lies a little better over a cloak. Whoever has chosen nothing still wears `hair`.
-- **Dwarves and thelra** have their numbers and are offered nothing until they have bodies.
+- **Dwarves and thelra** have their numbers and are offered nothing until they have both bodies,
+  since the body itself is a choice. The dwarf man is there already: show him for `dwarf_male`, with
+  what he has of his own. Dwarf women keep their old picture for now.
 
 ### Streaks, tips and shadows
 
@@ -305,8 +325,8 @@ which there are:
 
 ### Beards
 
-- **Every body can have each of them.** No body has one of its own yet, so whoever has chosen
-  nothing has none.
+- **Every body can have each of them.** Only the dwarf man has one of his own, `beard_long`. Whoever
+  else has chosen nothing has none.
 - **`follows` names the option whose colour this one has while nothing is chosen here.**
   `beard_colour` follows `hair_colour`. So a beard has the colour that was chosen for the hair, or
   else the one that the name gives the hair, also on a bald head. Once a colour is chosen for the
@@ -315,6 +335,14 @@ which there are:
   offers.
 - **Under a closed helmet** only the two long ones show: `beard_long` and `beard_plaits` have an
   `instead`. The renderer does this by itself. Hats, crowns and open helmets change nothing.
+
+### Ears
+
+- **The dwarf man's head has no ears.** They are pieces with a place of their own, so always draw
+  some: those that were chosen, or else his own, `ears_round_l`. Nobody is offered 0 there.
+- **They have the colour of the skin.**
+- **Under a hat** the renderer takes the stand-in with `_low`, and under every helmet they are gone.
+- Man and woman have theirs on the head, and nobody chooses them yet.
 
 ### Numbers are for ever
 
@@ -383,6 +411,7 @@ A test keeps the man and the woman as they are.
 - a number of colours that does not fit the areas, or a colour that is not in the list
 - two pieces at one place, or a role or piece that differs between the bodies
 - an outfit that does not have exactly the pieces and areas that `areas` names
+- a body without clothes, or one that shares those of a body without a list or with other pieces
 
 A test keeps the lists for the players as they are.
 
@@ -400,6 +429,7 @@ A test keeps the lists for the players as they are.
   and streaks, tips or shadows that follow or are followed: there 0 is none
 - a piece for under a hat that only one of the bodies has
 - a colour that is offered although nothing shows it
+- a body with pieces for ears that has none of its own, or no ears as an offer
 - a bald head that is offered without any hair style, or streaks, tips, shadows or a
   colour for the beard without none
 - a layer that no offered style has, that only one of the bodies has, or that does not lie at the
@@ -407,6 +437,6 @@ A test keeps the lists for the players as they are.
 - streaks, tips or shadows with other colours than the hair
 - a skin or hair colour of `outfits.json` that is missing, has another tone or is not offered
 - a look of a new character without a people, or with the body of the other gender, and an
-  animation that does not exist
+  animation that does not exist. Where the body of a gender is not drawn yet, its animation has none
 
 `drawn_but_not_offered` in its report names the styles that could be offered now.

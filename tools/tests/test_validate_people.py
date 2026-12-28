@@ -5,7 +5,10 @@ import unittest
 
 from tools.content_contracts.contracts import ContractError, load_json, validate_instance
 from tools.figure_files import read_figure
-from tools.validate_people import FIGURES, PEOPLE, ROOT, SCHEMA, SIZES, check, check_images, main, validate
+from tools.validate_choices import read_shapes
+from tools.validate_people import (
+    FIGURES, PEOPLE, ROOT, SCHEMA, SIZES, check, check_adults, check_images, main, validate,
+)
 
 
 class ValidatePeopleTest(unittest.TestCase):
@@ -29,7 +32,7 @@ class ValidatePeopleTest(unittest.TestCase):
         return {found["code"] for found in check(self.people, self.files, self.outfits, self.choices)}
 
     def test_the_real_file_fits(self):
-        self.assertEqual(validate(ROOT), {"ok": True, "diagnostics": [], "scan": {"people": 15}})
+        self.assertEqual(validate(ROOT), {"ok": True, "diagnostics": [], "scan": {"people": 15, "adults": 37}})
         self.assertEqual(self.codes(), set())
         self.assertEqual(main(["--check"]), 0)
 
@@ -91,6 +94,108 @@ class ValidatePeopleTest(unittest.TestCase):
             table["people"]["childf1"].update(change)
             with self.subTest(change), self.assertRaises(ContractError):
                 validate_instance(table, schema)
+
+
+class AdultsTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        folder = ROOT / FIGURES
+        cls.shapes = read_shapes(ROOT)
+        cls.looks, cls.choices = (load_json(folder / name) for name in ("looks.json", "choices.json"))
+        cls.real = load_json(ROOT / PEOPLE)["adults"]
+
+    def setUp(self):
+        self.look = {
+            "figure": "thelra_man",
+            "chosen": {"skin": "fawn", "hair_style": "long", "hair_colour": "white", "tail": "long"},
+            "wears": [["shirt", "charcoal", "walnut"], ["trousers", "charcoal"], ["boots", "walnut"]],
+            "weapon": ["staff", "walnut", "walnut", "gold"],
+        }
+
+    def codes(self, others=()) -> set[str]:
+        return {found["code"] for found in check_adults({"bo": self.look}, self.shapes, self.looks, self.choices, others)}
+
+    def test_a_look_that_fits(self):
+        self.assertEqual(self.codes(), set())
+        self.assertEqual(self.codes({"bo"}), {"in-another-list-as-well"})
+
+    def test_the_thelra_of_the_world(self):
+        # As the owner has chosen them: the usual ears, a tail for about half of them, and no horns.
+        self.assertEqual({look["chosen"]["ears"] for look in self.real.values()}, {"upright_large"})
+        self.assertEqual(sum("tail" in look["chosen"] for look in self.real.values()), 19)
+        self.assertFalse([name for name, look in self.real.items() if "horns" in look["chosen"]])
+
+    def test_only_a_player_can_look_like_an_adult(self):
+        for figure in ("teen", "rat", "nobody"):
+            self.look["figure"] = figure
+            self.assertEqual(self.codes(), {"unknown-figure"})
+
+    def test_finds_choices_that_are_not_there(self):
+        for option, value, code in (
+            ("hat", "red", "unknown-option"),
+            ("body", "man", "unknown-option"),
+            ("skin", "woad", "unknown-value"),
+            ("hair_style", "hair_long", "unknown-value"),
+            ("ears", "round_large", "unknown-piece"),
+            ("ears", "none", "none-does-not-fit"),
+            ("skin", "none", "none-does-not-fit"),
+        ):
+            with self.subTest(option=option, value=value):
+                before = dict(self.look["chosen"])
+                self.look["chosen"][option] = value
+                self.assertEqual(self.codes(), {code})
+                self.look["chosen"] = before
+        self.look["chosen"].update(hair_style="none", tail="none")
+        self.assertEqual(self.codes(), set())
+
+    def test_finds_clothes_that_are_not_there(self):
+        for line, code in (
+            ("no_such_item", "unknown-item"),
+            (["kilt", "woad"], "unknown-piece"),
+            (["cloak", "woad"], "number-of-colours"),
+            (["gloves", "woad", "woad"], "number-of-colours"),
+            (["gloves", "green"], "unknown-colour"),
+            (["staff", "walnut", "walnut", "gold"], "not-for-this-place"),
+        ):
+            with self.subTest(line=line):
+                self.look["wears"].append(line)
+                self.assertEqual(self.codes(), {code})
+                self.look["wears"].pop()
+        for held in ("weapon", "ranged"):
+            self.look[held] = ["gloves", "walnut"]
+            self.assertEqual(self.codes(), {"not-for-this-place"})
+            del self.look[held]
+
+    def test_items_can_be_named(self):
+        self.look["wears"].append("amulet")
+        self.assertEqual(self.codes(), set())
+
+    def test_nobody_is_without_clothes(self):
+        for number in range(3):
+            taken = self.look["wears"].pop(number)
+            self.assertEqual(self.codes(), {"without-clothes"})
+            self.look["wears"].insert(number, taken)
+
+    def test_nobody_has_more_parts_than_a_client_draws(self):
+        # The body, four pieces of clothes, a staff, hair, ears and a tail are nine. Then two layers, a beard and horns.
+        self.look["chosen"].update(streaks="red", tips="red", beard="short", horns="small")
+        self.look["wears"] += [
+            ["gloves", "walnut"], ["cloak", "woad", "bone", "gold"], ["amulet", "gold", "gold"], ["crown", "gold", "ruby"],
+            ["pauldrons", "steel", "steel"], ["greaves", "steel", "steel", "steel"], ["robe", "woad", "gold", "gold", "walnut"],
+        ]
+        self.assertEqual(self.codes(), set())
+        self.look["wears"].append(["gauntlets", "steel", "steel"])
+        self.assertEqual(self.codes(), {"too-many-parts"})
+
+    def test_the_form(self):
+        schema, table = load_json(ROOT / SCHEMA), load_json(ROOT / PEOPLE)
+        look = table["adults"]["thelra_teldach"]
+        validate_instance(table, schema)
+        for change in ({"wears": []}, {"name": "Teldach"}, {"chosen": {"skin": "fawn"}}, {"weapon": ["staff"]}):
+            with self.subTest(change=change):
+                table["adults"]["thelra_teldach"] = {**look, **change}
+                with self.assertRaises(ContractError):
+                    validate_instance(table, schema)
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://atrinik.org/schema/content/figure-people-v1/people.schema.json",
-  "title": "What each child and teen of the world looks like",
+  "title": "What the people of the world look like",
   "description": "figures/people.json. docs/FIGURES.md explains the fields. tools/validate_people.py checks what a schema cannot.",
   "type": "object",
   "additionalProperties": false,
@@ -14,7 +14,7 @@
       "const": 1
     },
     "people": {
-      "description": "By the name of the animation, as the server sends it.",
+      "description": "Children and teens, by the name of the animation, as the server sends it.",
       "type": "object",
       "minProperties": 1,
       "propertyNames": {
@@ -22,6 +22,17 @@
       },
       "additionalProperties": {
         "$ref": "#/$defs/look"
+      }
+    },
+    "adults": {
+      "description": "Grown people, in the same way.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/adult"
       }
     }
   },
@@ -77,6 +88,74 @@
             "type": "string",
             "pattern": "^[a-z][a-z0-9_]*$"
           }
+        }
+      }
+    },
+    "line": {
+      "description": "The name of an item in looks.json, or a line as there: a role or a piece, and then its colours.",
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          }
+        }
+      ]
+    },
+    "adult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "figure",
+        "chosen",
+        "wears"
+      ],
+      "properties": {
+        "image": {
+          "description": "The old picture that shows somebody until the new ones are there. Only for an animation that the art does not have.",
+          "type": "string",
+          "pattern": "^[a-z][A-Za-z0-9_-]*\\.[0-9]+$"
+        },
+        "figure": {
+          "description": "A body of a player: the folder with the pictures, and the entry in bodies.json.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "chosen": {
+          "description": "What a player could choose: names of options in choices.json with the names of their values, or none. The body is not among them, because `figure` says it.",
+          "type": "object",
+          "required": [
+            "skin",
+            "hair_style",
+            "hair_colour"
+          ],
+          "propertyNames": {
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          }
+        },
+        "wears": {
+          "description": "The first at a place shows.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/line"
+          }
+        },
+        "weapon": {
+          "$ref": "#/$defs/line"
+        },
+        "ranged": {
+          "$ref": "#/$defs/line"
         }
       }
     }

@@ -243,7 +243,7 @@ def main() -> int:
                 json.dumps(people_report["diagnostics"], sort_keys=True)
             )
         )
-    print("Children and teens: {people} looks can be drawn.".format(**people_report["scan"]), flush=True)
+    print("People of the world: {people} children and teens and {adults} adults can be drawn.".format(**people_report["scan"]), flush=True)
     choices_report = validate_choices(ROOT)
     if not choices_report["ok"]:
         raise ValueError(

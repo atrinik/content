@@ -100,13 +100,14 @@ class Pictures:
         self.replaced |= icons["pictures"].keys() - set(icons.get("only_in_bags", ()))
         for table in ("object-kinds.json", "object-mixes.json"):
             self.replaced |= _load(materials / table)["pictures"].keys()
-        # Adults, and children and teens.
+        # Players, and people of the world.
         self.people = {
             look["animation"]
             for people in _load(root / "figures" / "choices.json")["peoples"]
             for look in people["animations"]
         }
-        self.people |= _load(root / "figures" / "people.json")["people"].keys()
+        world = _load(root / "figures" / "people.json")
+        self.people |= world["people"].keys() | world.get("adults", {}).keys()
         self.creatures = _load(root / "figures" / "creatures.json")["creatures"].keys()
         self.animations = load_animations(root)
 

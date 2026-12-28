@@ -289,6 +289,35 @@ that the server sends. Neither the name of the person nor their gear changes any
 
 [Children and teens in the converted world](WORLD_AGES.md) says who they are.
 
+## People of the world
+
+The list `adults` in `figures/people.json` says what grown people of the world look like, again by the name
+of the animation that the server sends. They are drawn like players and move like them. What such a person
+shows says nothing about what one can win from them.
+
+```json
+"thelra_teldach": {"image": "mage_old.131", "figure": "thelra_man",
+  "chosen": {"skin": "fawn", "hair_style": "long", "hair_colour": "white", "beard": "long_full", "ears": "upright_large"},
+  "wears": [["robe", "slate", "gold", "gold", "walnut"], ["shirt", "charcoal", "walnut"], ["trousers", "charcoal"],
+            ["boots", "walnut"], ["hat", "slate", "gold", "charcoal"]],
+  "weapon": ["staff", "walnut", "walnut", "gold"]}
+```
+
+| Field | What it says |
+| --- | --- |
+| `image` | The old picture, for an animation that the art does not have |
+| `figure` | The body of a player |
+| `chosen` | What a player could [choose](#what-players-can-choose): the names of options in `choices.json`, each with the name of one of its values, or `none`. What is not there is as for a player who has chosen nothing. Skin, hair style and its colour are always there. The body is not, because `figure` says it |
+| `wears` | The name of an item in `looks.json`, or a line as there: a role or piece, and then its colours. The first at a place shows |
+| `weapon`, `ranged` | What is in the hands, in the same way |
+
+- **Everybody wears shirt, trousers and boots,** so nobody is ever without clothes.
+- **One animation is one look.** Whoever should look different needs an animation of their own.
+- Nobody can look like this by choice, and an animation is only in one of the lists.
+
+The 37 thelra of the world are the first. The converted world does not have these animations yet, so
+nothing shows them.
+
 ## Creatures
 
 `figures/creatures.json` says which creature is drawn as which figure, by the name of the animation
@@ -526,6 +555,8 @@ A test keeps the man and the woman as they are.
 - a figure, body, hair or colour of `people.json` that is not there, or a body for another age
 - clothes in a colour that is close to a skin
 - a child or teen in `choices.json`
+- a name in `adults` that is not there, or a value, item, piece or number of colours that does not fit
+- an adult without shirt, trousers or boots, with more than 20 parts, or with another list that has them too
 - an animation that the art does not have, without an old `image`, or an `image` where it has one
 
 `python3 tools/validate_creatures.py --check` is part of it too. For the figures and the 3D models of

@@ -1,9 +1,10 @@
 # New pictures of items
 
-`materials/items/` has two groups of pictures:
+`materials/items/` has three groups of pictures:
 
 - **Items that Classic does not have.** All are for [dyes](WORLD_DYES.md) so far.
 - **New icons for old items,** such as swords, rings, potions, books, food and tools. No client draws these yet.
+- **Icons for spells, prayers, conditions and skills,** which no client draws yet either.
 
 ## For dyes
 
@@ -58,7 +59,18 @@ The new name is one in `pictures` of `items.json`. Its form is
 - **`kettle.101` is a teapot,** so its icon is `teapot`. The picture `kettle` is the one of a dyer.
 - **The pick axe and the mattock** are pickaxes here, and people hold one in the hand.
 
-What is not in the table has no new picture yet: arrows in flight, spells and skills, items that show a thing of the world, such as a chest, and pictures that no item uses.
+What is not in the table has no new picture yet: arrows in flight, spells that fly or burn in the world, items that show a thing of the world, such as a chest, and pictures that no item uses.
+
+## Icons for spells, prayers, conditions and skills
+
+75 more names in `item-kinds.json` are not of items: 20 spells, 21 prayers, 17 conditions and 17 skills, such as
+`icon_firestorm.101` or `poisoning.101`. A client looks them up in the same way.
+
+- **The tile is in the picture,** with corners that one can see through: blue for spells, green for prayers,
+  dark red for conditions and brown for skills. Don't put it on another tile.
+- **They are only for windows and lists.** Nothing on a map has them, so their foot means nothing.
+- **`atheletes_foot`** is spelled like that in the game.
+- **Players never see** `icon_default.101`, `force.101` and `power.101`, so these have no new icon.
 
 ## The files
 

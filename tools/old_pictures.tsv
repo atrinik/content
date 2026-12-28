@@ -225,33 +225,33 @@ blood.101	All else	old	0	0
 blood_floor1.101	Edges and stains on the ground	old	726	34
 blood_floor2.101	Edges and stains on the ground	old	780	31
 bollard.101	Ships and wagons	old	6	0
-bollard_tied_e_1.101	Ships and wagons	old	4	2
-bollard_tied_e_2.101	Ships and wagons	old	6	4
-bollard_tied_e_3.101	Ships and wagons	old	4	2
-bollard_tied_n_1.101	Ships and wagons	old	6	0
-bollard_tied_n_2.101	Ships and wagons	old	6	0
-bollard_tied_n_3.101	Ships and wagons	old	7	0
-bollard_tied_s_1.101	Ships and wagons	old	2	0
-bollard_tied_s_2.101	Ships and wagons	old	15	0
-bollard_tied_s_3.101	Ships and wagons	old	2	0
-bollard_tied_w_1.101	Ships and wagons	old	12	2
-bollard_tied_w_2.101	Ships and wagons	old	2	0
-bollard_tied_w_3.101	Ships and wagons	old	12	2
+bollard_tied_e_1.101	Ships and wagons	waits	4	2
+bollard_tied_e_2.101	Ships and wagons	waits	6	4
+bollard_tied_e_3.101	Ships and wagons	waits	4	2
+bollard_tied_n_1.101	Ships and wagons	waits	6	0
+bollard_tied_n_2.101	Ships and wagons	waits	6	0
+bollard_tied_n_3.101	Ships and wagons	waits	7	0
+bollard_tied_s_1.101	Ships and wagons	waits	2	0
+bollard_tied_s_2.101	Ships and wagons	waits	15	0
+bollard_tied_s_3.101	Ships and wagons	waits	2	0
+bollard_tied_w_1.101	Ships and wagons	waits	12	2
+bollard_tied_w_2.101	Ships and wagons	waits	2	0
+bollard_tied_w_3.101	Ships and wagons	waits	12	2
 bolt.101	All else	old	0	0
 bolt_dwarven.101	All else	old	0	0
 bolt_fey.101	All else	old	0	0
 bolt_woodlanders.101	All else	old	0	0
 bonbons.101	All else	old	1	0
 bone_armour.101	Bones and graves	old	1	0
-bone_broken.101	Bones and graves	old	183	82
+bone_broken.101	Bones and graves	waits	183	82
 bone_devil	Creatures and people	old	27	0
-bone_skull.101	Bones and graves	old	213	91
-bones1.101	Bones and graves	old	236	98
+bone_skull.101	Bones and graves	waits	213	91
+bones1.101	Bones and graves	waits	236	98
 bones10.101	Bones and graves	old	0	0
 bones11.101	Bones and graves	old	1	0
 bones12.101	Bones and graves	old	1	0
-bones2.101	Bones and graves	old	39	29
-bones3.101	Bones and graves	old	37	27
+bones2.101	Bones and graves	waits	39	29
+bones3.101	Bones and graves	waits	37	27
 bones4.101	Bones and graves	old	13	0
 bones5.101	Bones and graves	old	0	0
 bones6.101	Bones and graves	old	0	0
@@ -1853,19 +1853,19 @@ lake.101	Water and lava	old	1386	0
 lamellar_mail.101	All else	old	0	0
 lamp_lit1.101	Lamps, fences, doors and signs	old	1	0
 lamp_mithril_lit.101	Lamps, fences, doors and signs	old	1	0
-lamp_wall.110	Lamps, fences, doors and signs	old	2	0
-lamp_wall.111	Lamps, fences, doors and signs	old	122	6
-lamp_wall.170	Lamps, fences, doors and signs	old	1	0
-lamp_wall.171	Lamps, fences, doors and signs	old	162	5
+lamp_wall.110	Lamps, fences, doors and signs	waits	2	0
+lamp_wall.111	Lamps, fences, doors and signs	waits	122	6
+lamp_wall.170	Lamps, fences, doors and signs	waits	1	0
+lamp_wall.171	Lamps, fences, doors and signs	waits	162	5
 lance.101	All else	old	0	0
-lantern2_magic.131	Lamps, fences, doors and signs	old	62	18
-lantern2_magic.151	Lamps, fences, doors and signs	old	55	14
-lantern_black.101	Lamps, fences, doors and signs	old	455	0
+lantern2_magic.131	Lamps, fences, doors and signs	waits	62	18
+lantern2_magic.151	Lamps, fences, doors and signs	waits	55	14
+lantern_black.101	Lamps, fences, doors and signs	waits	455	0
 lantern_blue.101	Lamps, fences, doors and signs	old	12	0
-lantern_magic.111	Lamps, fences, doors and signs	old	71	35
-lantern_magic.131	Lamps, fences, doors and signs	old	74	27
-lantern_magic.151	Lamps, fences, doors and signs	old	51	26
-lantern_magic.171	Lamps, fences, doors and signs	old	89	38
+lantern_magic.111	Lamps, fences, doors and signs	waits	71	35
+lantern_magic.131	Lamps, fences, doors and signs	waits	74	27
+lantern_magic.151	Lamps, fences, doors and signs	waits	51	26
+lantern_magic.171	Lamps, fences, doors and signs	waits	89	38
 lantern_red.101	Lamps, fences, doors and signs	old	0	0
 lava.101	Water and lava	old	0	0
 lava_blob.101	Water and lava	old	59	0
@@ -2197,8 +2197,8 @@ plant16.101	Plants and litter	waits	697	28
 plant17.101	Plants and litter	waits	640	32
 plant18.101	Plants and litter	old	67	2
 plant19.101	Plants and litter	old	52	3
-plant1_wall.131	Plants and litter	old	559	131
-plant1_wall.151	Plants and litter	old	547	144
+plant1_wall.131	Plants and litter	waits	559	131
+plant1_wall.151	Plants and litter	waits	547	144
 plant2.101	Plants and litter	waits	24	5
 plant20.101	Plants and litter	old	55	9
 plant21.101	Plants and litter	old	59	7
@@ -2222,16 +2222,16 @@ plant_daffodil_white.101	Plants and litter	old	0	0
 plant_daffodil_yellow.101	Plants and litter	old	1	0
 plant_flower1.101	Plants and litter	waits	718	30
 plant_flower10.101	Plants and litter	waits	96	17
-plant_flower11.101	Plants and litter	old	514	30
-plant_flower12.101	Plants and litter	old	50	8
-plant_flower13.101	Plants and litter	old	74	10
-plant_flower14.101	Plants and litter	old	529	35
+plant_flower11.101	Plants and litter	waits	514	30
+plant_flower12.101	Plants and litter	waits	50	8
+plant_flower13.101	Plants and litter	waits	74	10
+plant_flower14.101	Plants and litter	waits	529	35
 plant_flower15.101	Plants and litter	old	0	0
-plant_flower2.101	Plants and litter	old	745	30
+plant_flower2.101	Plants and litter	waits	745	30
 plant_flower3.101	Plants and litter	waits	124	26
 plant_flower4.101	Plants and litter	waits	80	17
 plant_flower5.101	Plants and litter	waits	749	19
-plant_flower6.101	Plants and litter	old	573	19
+plant_flower6.101	Plants and litter	waits	573	19
 plant_flower7.101	Plants and litter	waits	728	36
 plant_flower8.101	Plants and litter	waits	86	21
 plant_flower9.101	Plants and litter	waits	101	25
@@ -2439,14 +2439,14 @@ saber.101	All else	old	0	0
 saber2.101	All else	old	0	0
 saber3.101	All else	old	0	0
 sack.101	All else	old	1	0
-sail_reffed_e.101	Ships and wagons	old	25	0
-sail_reffed_e_over_rail.101	Ships and wagons	old	4	0
-sail_reffed_n.101	Ships and wagons	old	6	3
-sail_reffed_n_over_rail.101	Ships and wagons	old	0	0
-sail_reffed_s.101	Ships and wagons	old	56	11
-sail_reffed_s_over_rail.101	Ships and wagons	old	6	1
-sail_reffed_w.101	Ships and wagons	old	0	0
-sail_reffed_w_over_rail.101	Ships and wagons	old	0	0
+sail_reffed_e.101	Ships and wagons	waits	25	0
+sail_reffed_e_over_rail.101	Ships and wagons	waits	4	0
+sail_reffed_n.101	Ships and wagons	waits	6	3
+sail_reffed_n_over_rail.101	Ships and wagons	waits	0	0
+sail_reffed_s.101	Ships and wagons	waits	56	11
+sail_reffed_s_over_rail.101	Ships and wagons	waits	6	1
+sail_reffed_w.101	Ships and wagons	waits	0	0
+sail_reffed_w_over_rail.101	Ships and wagons	waits	0	0
 sail_short_mast_e_1.101	Ships and wagons	old	7	1
 sail_short_mast_e_2.101	Ships and wagons	old	7	1
 sail_short_mast_e_3.101	Ships and wagons	old	7	1
@@ -2677,78 +2677,78 @@ ship_hull_se_low_astern_e.101	Ships and wagons	old	1	0
 ship_hull_se_low_astern_s.101	Ships and wagons	old	2	1
 ship_n_steering_wheel.101	Ships and wagons	old	3	2
 ship_n_steering_wheel_double.101	Ships and wagons	old	9	1
-ship_prow_e.101	Ships and wagons	old	2	0
-ship_prow_e_long.101	Ships and wagons	old	10	1
-ship_prow_e_midship.101	Ships and wagons	old	12	1
-ship_prow_e_starboard_a.101	Ships and wagons	old	18	1
-ship_prow_e_starboard_b.101	Ships and wagons	old	18	1
-ship_prow_e_starboard_c.101	Ships and wagons	old	6	0
-ship_prow_e_strokeside_a.101	Ships and wagons	old	18	1
-ship_prow_e_strokeside_b.101	Ships and wagons	old	18	1
-ship_prow_e_strokeside_c.101	Ships and wagons	old	6	0
-ship_prow_n.101	Ships and wagons	old	1	0
-ship_prow_n_long.101	Ships and wagons	old	3	1
-ship_prow_n_midship.101	Ships and wagons	old	4	1
-ship_prow_n_starboard_a.101	Ships and wagons	old	6	1
-ship_prow_n_starboard_b.101	Ships and wagons	old	6	1
-ship_prow_n_starboard_c.101	Ships and wagons	old	2	0
-ship_prow_n_strokeside_a.101	Ships and wagons	old	6	1
-ship_prow_n_strokeside_b.101	Ships and wagons	old	6	1
-ship_prow_n_strokeside_c.101	Ships and wagons	old	2	0
-ship_prow_s.101	Ships and wagons	old	1	1
-ship_prow_s_long.101	Ships and wagons	old	11	2
-ship_prow_s_midship.101	Ships and wagons	old	12	4
-ship_prow_s_starboard_a.101	Ships and wagons	old	20	7
-ship_prow_s_starboard_b.101	Ships and wagons	old	20	7
-ship_prow_s_starboard_c.101	Ships and wagons	old	8	3
-ship_prow_s_strokeside_a.101	Ships and wagons	old	20	7
-ship_prow_s_strokeside_b.101	Ships and wagons	old	20	7
-ship_prow_s_strokeside_c.101	Ships and wagons	old	8	3
-ship_prow_w.101	Ships and wagons	old	0	0
-ship_prow_w_long.101	Ships and wagons	old	1	0
-ship_prow_w_midship.101	Ships and wagons	old	1	0
-ship_prow_w_starboard_a.101	Ships and wagons	old	1	0
-ship_prow_w_starboard_b.101	Ships and wagons	old	1	0
-ship_prow_w_starboard_c.101	Ships and wagons	old	0	0
-ship_prow_w_strokeside_a.101	Ships and wagons	old	1	0
-ship_prow_w_strokeside_b.101	Ships and wagons	old	1	0
-ship_prow_w_strokeside_c.101	Ships and wagons	old	0	0
-ship_rail_e.101	Ships and wagons	old	74	14
+ship_prow_e.101	Ships and wagons	waits	2	0
+ship_prow_e_long.101	Ships and wagons	waits	10	1
+ship_prow_e_midship.101	Ships and wagons	waits	12	1
+ship_prow_e_starboard_a.101	Ships and wagons	waits	18	1
+ship_prow_e_starboard_b.101	Ships and wagons	waits	18	1
+ship_prow_e_starboard_c.101	Ships and wagons	waits	6	0
+ship_prow_e_strokeside_a.101	Ships and wagons	waits	18	1
+ship_prow_e_strokeside_b.101	Ships and wagons	waits	18	1
+ship_prow_e_strokeside_c.101	Ships and wagons	waits	6	0
+ship_prow_n.101	Ships and wagons	waits	1	0
+ship_prow_n_long.101	Ships and wagons	waits	3	1
+ship_prow_n_midship.101	Ships and wagons	waits	4	1
+ship_prow_n_starboard_a.101	Ships and wagons	waits	6	1
+ship_prow_n_starboard_b.101	Ships and wagons	waits	6	1
+ship_prow_n_starboard_c.101	Ships and wagons	waits	2	0
+ship_prow_n_strokeside_a.101	Ships and wagons	waits	6	1
+ship_prow_n_strokeside_b.101	Ships and wagons	waits	6	1
+ship_prow_n_strokeside_c.101	Ships and wagons	waits	2	0
+ship_prow_s.101	Ships and wagons	waits	1	1
+ship_prow_s_long.101	Ships and wagons	waits	11	2
+ship_prow_s_midship.101	Ships and wagons	waits	12	4
+ship_prow_s_starboard_a.101	Ships and wagons	waits	20	7
+ship_prow_s_starboard_b.101	Ships and wagons	waits	20	7
+ship_prow_s_starboard_c.101	Ships and wagons	waits	8	3
+ship_prow_s_strokeside_a.101	Ships and wagons	waits	20	7
+ship_prow_s_strokeside_b.101	Ships and wagons	waits	20	7
+ship_prow_s_strokeside_c.101	Ships and wagons	waits	8	3
+ship_prow_w.101	Ships and wagons	waits	0	0
+ship_prow_w_long.101	Ships and wagons	waits	1	0
+ship_prow_w_midship.101	Ships and wagons	waits	1	0
+ship_prow_w_starboard_a.101	Ships and wagons	waits	1	0
+ship_prow_w_starboard_b.101	Ships and wagons	waits	1	0
+ship_prow_w_starboard_c.101	Ships and wagons	waits	0	0
+ship_prow_w_strokeside_a.101	Ships and wagons	waits	1	0
+ship_prow_w_strokeside_b.101	Ships and wagons	waits	1	0
+ship_prow_w_strokeside_c.101	Ships and wagons	waits	0	0
+ship_rail_e.101	Ships and wagons	waits	74	14
 ship_rail_e_bow_1.101	Ships and wagons	old	0	0
 ship_rail_e_bow_2.101	Ships and wagons	old	0	0
-ship_rail_e_high.101	Ships and wagons	old	32	7
-ship_rail_e_high.d.101	Ships and wagons	old	0	0
-ship_rail_e_hole.101	Ships and wagons	old	40	8
-ship_rail_n.101	Ships and wagons	old	25	5
+ship_rail_e_high.101	Ships and wagons	waits	32	7
+ship_rail_e_high.d.101	Ships and wagons	waits	0	0
+ship_rail_e_hole.101	Ships and wagons	waits	40	8
+ship_rail_n.101	Ships and wagons	waits	25	5
 ship_rail_n_bow_1.101	Ships and wagons	old	0	0
 ship_rail_n_bow_2.101	Ships and wagons	old	0	0
-ship_rail_n_high.101	Ships and wagons	old	16	1
-ship_rail_n_high.d.101	Ships and wagons	old	0	0
-ship_rail_n_hole.101	Ships and wagons	old	25	1
-ship_rail_ne.101	Ships and wagons	old	1	0
-ship_rail_ne_high.101	Ships and wagons	old	2	0
-ship_rail_ne_high.d.101	Ships and wagons	old	0	0
-ship_rail_nw.101	Ships and wagons	old	7	1
-ship_rail_nw_high.101	Ships and wagons	old	0	0
-ship_rail_nw_high.d.101	Ships and wagons	old	0	0
-ship_rail_s.101	Ships and wagons	old	58	11
+ship_rail_n_high.101	Ships and wagons	waits	16	1
+ship_rail_n_high.d.101	Ships and wagons	waits	0	0
+ship_rail_n_hole.101	Ships and wagons	waits	25	1
+ship_rail_ne.101	Ships and wagons	waits	1	0
+ship_rail_ne_high.101	Ships and wagons	waits	2	0
+ship_rail_ne_high.d.101	Ships and wagons	waits	0	0
+ship_rail_nw.101	Ships and wagons	waits	7	1
+ship_rail_nw_high.101	Ships and wagons	waits	0	0
+ship_rail_nw_high.d.101	Ships and wagons	waits	0	0
+ship_rail_s.101	Ships and wagons	waits	58	11
 ship_rail_s_bow_1.101	Ships and wagons	old	0	0
 ship_rail_s_bow_2.101	Ships and wagons	old	0	0
-ship_rail_s_high.101	Ships and wagons	old	24	8
-ship_rail_s_high.d.101	Ships and wagons	old	0	0
-ship_rail_s_hole.101	Ships and wagons	old	33	1
-ship_rail_se.101	Ships and wagons	old	1	0
-ship_rail_se_high.101	Ships and wagons	old	9	1
-ship_rail_se_high.d.101	Ships and wagons	old	0	0
-ship_rail_sw.101	Ships and wagons	old	7	1
-ship_rail_sw_high.101	Ships and wagons	old	4	2
-ship_rail_sw_high.d.101	Ships and wagons	old	0	0
-ship_rail_w.101	Ships and wagons	old	58	11
+ship_rail_s_high.101	Ships and wagons	waits	24	8
+ship_rail_s_high.d.101	Ships and wagons	waits	0	0
+ship_rail_s_hole.101	Ships and wagons	waits	33	1
+ship_rail_se.101	Ships and wagons	waits	1	0
+ship_rail_se_high.101	Ships and wagons	waits	9	1
+ship_rail_se_high.d.101	Ships and wagons	waits	0	0
+ship_rail_sw.101	Ships and wagons	waits	7	1
+ship_rail_sw_high.101	Ships and wagons	waits	4	2
+ship_rail_sw_high.d.101	Ships and wagons	waits	0	0
+ship_rail_w.101	Ships and wagons	waits	58	11
 ship_rail_w_bow_1.101	Ships and wagons	old	0	0
 ship_rail_w_bow_2.101	Ships and wagons	old	0	0
-ship_rail_w_high.101	Ships and wagons	old	13	6
-ship_rail_w_high.d.101	Ships and wagons	old	0	0
-ship_rail_w_hole.101	Ships and wagons	old	41	11
+ship_rail_w_high.101	Ships and wagons	waits	13	6
+ship_rail_w_high.d.101	Ships and wagons	waits	0	0
+ship_rail_w_hole.101	Ships and wagons	waits	41	11
 ship_w_steering_wheel.101	Ships and wagons	old	6	1
 ship_w_steering_wheel_double.101	Ships and wagons	old	2	0
 shootingstar.101	All else	old	0	0
@@ -3106,11 +3106,11 @@ tree_big7.101	Trees	old	44	0
 tree_big7b.101	Trees	old	16	0
 tree_big8.101	Trees	old	0	0
 tree_big8b.101	Trees	old	0	0
-tree_branch1.101	Plants and litter	old	624	15
+tree_branch1.101	Plants and litter	waits	624	15
 tree_branch1_winter.101	Plants and litter	old	93	0
-tree_branch2.101	Plants and litter	old	622	25
+tree_branch2.101	Plants and litter	waits	622	25
 tree_branch2_winter.101	Plants and litter	old	100	0
-tree_branch3.101	Plants and litter	old	598	27
+tree_branch3.101	Plants and litter	waits	598	27
 tree_branch3_winter.101	Plants and litter	old	107	0
 tree_burned1.101	Trees	old	426	0
 tree_burned2.101	Trees	old	193	2

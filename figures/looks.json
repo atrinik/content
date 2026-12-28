@@ -19,23 +19,33 @@
   "bodies": {
     "man": {
       "shirt": [["shirt", 0, 1], ["sleeves", 0]],
-      "gloves": [["hands", 0]]
+      "gloves": [["hands", 0]],
+      "skirt": [["trousers", 0]],
+      "miniskirt": [["trousers", 0]]
     },
     "dwarf_man": {
       "shirt": [["shirt", 0, 1], ["sleeves", 0]],
-      "gloves": [["hands", 0]]
+      "gloves": [["hands", 0]],
+      "skirt": [["trousers", 0]],
+      "miniskirt": [["trousers", 0]]
     },
     "woman": {
       "shirt": [["shirt", 0, 0, 1], ["sleeves", 0, 1]],
-      "gloves": [["gloves", 0]]
+      "gloves": [["gloves", 0]],
+      "skirt": [["skirt_long", 0, 0]],
+      "miniskirt": [["skirt_short", 0, 0]]
     },
     "thelra_man": {
       "shirt": [["shirt", 0, 1], ["sleeves", 0]],
-      "gloves": [["hands", 0]]
+      "gloves": [["hands", 0]],
+      "skirt": [["trousers", 0]],
+      "miniskirt": [["trousers", 0]]
     },
     "thelra_woman": {
       "shirt": [["shirt", 0, 0, 1], ["sleeves", 0, 1]],
-      "gloves": [["gloves", 0]]
+      "gloves": [["gloves", 0]],
+      "skirt": [["trousers", 0]],
+      "miniskirt": [["trousers", 0]]
     }
   },
   "items": {
@@ -204,9 +214,9 @@
     "mace_spiked_war": [["mace", "gold", "iron", "walnut"]],
     "mace_war": [["mace", "gold", "iron", "walnut"]],
     "mattock": [["pickaxe", "silver", "silver", "walnut"]],
-    "miniskirt_magenta": [["trousers", "plum"]],
-    "miniskirt_red": [["trousers", "madder"]],
-    "miniskirt_yellow": [["trousers", "weld"]],
+    "miniskirt_magenta": [["miniskirt", "plum"]],
+    "miniskirt_red": [["miniskirt", "madder"]],
+    "miniskirt_yellow": [["miniskirt", "weld"]],
     "mithril_armour": [["shirt", "sapphire", "weld"]],
     "mithril_coat": [["shirt", "woad", "gold"]],
     "mithril_ring": [["shirt", "moss", "rust"]],
@@ -294,9 +304,9 @@
     "shootingstar": [["mace", "steel", "steel", "copper"]],
     "shorts_brown": [["trousers", "walnut"]],
     "shortsword": [["sword", "gold", "silver", "walnut"]],
-    "skirt_magenta": [["trousers", "plum"]],
-    "skirt_red": [["trousers", "madder"]],
-    "skirt_yellow": [["trousers", "weld"]],
+    "skirt_magenta": [["skirt", "plum"]],
+    "skirt_red": [["skirt", "madder"]],
+    "skirt_yellow": [["skirt", "weld"]],
     "sling": [],
     "sling_heavy": [],
     "sling_small": [],

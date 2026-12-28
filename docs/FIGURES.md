@@ -207,7 +207,8 @@ His `upper` is his bare chest. Bare arms, legs, feet and hands are pieces of the
 at the place `hands_bare` is `hands` for him and `hands_bare` for her. They all are in `wears` of the body, so the
 renderer always draws them, and `takes` and `hides` of a piece say what it covers.
 
-43 newer clothes and eleven pieces of jewellery are cut for man and woman. **No item shows them yet.** They are for grown
+43 newer clothes and eleven pieces of jewellery are cut for man and woman. So far, items show only the two skirts, and some
+people of the world wear `skirt_long` or `dress_wedding_wide`. They are for grown
 people only, so no body of a child or teen can have them. Dwarves and thelra do not have them either.
 
 A client puts plain clothes on wherever somebody wears nothing, and has to know two things for that:
@@ -267,6 +268,8 @@ without the number at its end: `sword.101` is `sword`.
   it: each line there is a piece and, for each of its areas, the number of the part's
   colour, counted from 0. Look here first, since `shirt` is a role and a piece.
 - Any other name is a piece of the figure file, with one colour for each of its areas.
+- The roles `skirt` and `miniskirt` have one colour. For the woman they are real skirts, `skirt_long` and `skirt_short`, with
+  a hem of the same colour, and for all other bodies trousers, because no skirt is cut for them.
 - `[]` shows nothing, on purpose: rings, belts, and what no piece comes near.
 
 What an item shows replaces the plain clothes at the same place. If two worn items show a
@@ -380,8 +383,9 @@ shows says nothing about what one can win from them.
 | `wears` | The name of an item in `looks.json`, or a line as there: a role or piece, and then its colours. The first at a place shows |
 | `weapon`, `ranged` | What is in the hands, in the same way |
 
-- **Everybody wears what the plain clothes of the body have:** shirt, trousers and boots, and women gloves as
-  well. So nobody is ever without clothes, and no gap shows.
+- **Everybody wears what the plain clothes of the body have:** shirt, trousers or a skirt, and boots. So nobody is ever
+  without clothes, and no gap shows. Women whose body has no bare hands, as those of the thelra, need gloves too.
+- **A piece that is `whole`, as a dress, is enough by itself.** Underclothes are not: nobody wears only those.
 - **One animation is one look.** Whoever should look different needs an animation of their own.
 - **Players never have these animations,** and an animation is only in one of the lists.
 - The check compares shapes with what the body has. Any colour in `choices.json` is allowed, also one that

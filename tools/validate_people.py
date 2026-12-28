@@ -39,6 +39,9 @@ SLEEVES, LIGHT = 1, "bone"
 HELD = {"weapon": "weapon", "ranged": "bow"}
 # How much of one person a client draws, with the body.
 MOST_PARTS = 20
+# Whose body has bare hands as a piece can go without gloves.
+GLOVES, BARE_HANDS = "hands", "hands_bare"
+CLOTHES_AT = "shirt"
 
 Finding = dict[str, Any]
 # The figure files of a folder, by the end of their name.
@@ -171,7 +174,7 @@ def check_adults(
     looks: Mapping[str, Any],
     choices: Mapping[str, Any],
     outfits: Mapping[str, Any],
-    sitting: Collection[str],
+    bodies: Mapping[str, Any],
     others: Collection[str],
 ) -> list[Finding]:
     """Compare grown people with the pieces of their bodies, what players choose and what items look like."""
@@ -183,7 +186,7 @@ def check_adults(
         if look["figure"] not in figures or look["figure"] not in looks["bodies"]:
             found += [{**one, "who": who} for one in [*wrong, {"code": "unknown-figure"}]]
             continue
-        if look["figure"] not in sitting:
+        if "sits" not in bodies.get(look["figure"], {}):
             wrong.append({"code": "cannot-sit"})
         shapes = figures[look["figure"]]
         body, roles = Body({"shapes": shapes}), looks["bodies"][look["figure"]]
@@ -210,6 +213,15 @@ def check_adults(
         # As many pieces as the plain clothes of this body have, which leave no gap.
         plain = _plain_clothes(look["figure"], outfits)
         missing = {shapes[piece]["place"] for piece in plain} - shown
+        if any(shape["place"] == BARE_HANDS for shape in shapes.values()):
+            missing.discard(GLOVES)
+        # A dress is enough by itself. Underclothes are not: nobody in the world wears only those.
+        if any(
+            shapes[line[0]]["place"] == CLOTHES_AT
+            for line in look["wears"]
+            if line[0] in bodies.get(look["figure"], {}).get("pieces", {}) and line[0] in shapes
+        ):
+            missing = set()
         if missing:
             wrong.append({"code": "without-clothes", "places": sorted(missing)})
         parts = 1 + len(shown) + _count_chosen(look["chosen"], own.get(look["figure"], ()), choices)
@@ -255,8 +267,8 @@ def validate(root: Path) -> dict[str, Any]:
             *(row["animation"] for one in choices["peoples"] for row in one["animations"]),
         }
         looks = load_json(folder / "looks.json")
-        sitting = {name for name, body in load_json(folder / "bodies.json")["bodies"].items() if "sits" in body}
-        diagnostics += check_adults(adults, read_shapes(root), looks, choices, outfits, sitting, others)
+        bodies = load_json(folder / "bodies.json")["bodies"]
+        diagnostics += check_adults(adults, read_shapes(root), looks, choices, outfits, bodies, others)
         pictures = {path.stem for path in (root / "arch").rglob("*.png")}
         diagnostics += check_images({**table["people"], **adults}, load_animations(root), pictures)
         scan.update(people=len(table["people"]), adults=len(adults))

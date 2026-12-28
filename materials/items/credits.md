@@ -10,7 +10,7 @@ The pot of dye in 22 colours and undyed, three plants and their bunches, walnut 
 
 ## Icons
 
-592 icons, 256 of them with a smaller picture for the ground, drawn from 3D shapes.
+605 icons, 257 of them with a smaller picture for the ground, drawn from 3D shapes.
 
 ## Works by others that the shapes come from
 
@@ -54,6 +54,7 @@ All other shapes were made by Seraphina Studios. No old picture of the game was 
 | barrel2 | Fantasy Props MegaKit: Barrel |
 | bastardsword, broadsword, cutlass, degen, falchion, flamberge, gladius, katana, longsword, ninjato, pallasch, rapier, rapier2, saber, saber2, saber3, scimitar, shiavona, shortsword, sword, sword_curved, tsurugi, tulwar, wakizashi | own work: the sword of the figures |
 | beer, eggnog | own work: the shape mug |
+| belt, girdle, girdle2, girdle_yellow | own work: the shape belt |
 | blackroot | own work: the shape root dark |
 | blade_stopper, shield, shield_ankh, shield_battle, shield_bone, shield_chitin, shield_defender, shield_demon, shield_heater, shield_high, shield_kite, shield_protector, shield_scale_white, shield_war | own work: the shield tall of the figures |
 | blood, glue | own work: the shape puddle 2 |
@@ -106,6 +107,7 @@ All other shapes were made by Seraphina Studios. No old picture of the game was 
 | constr_build | own work: the shape trowel |
 | constr_remove, god_hammer, hammer, hammer_2, hammer_battle, hammer_giant, hammer_military, hammer_small, hammer_swar_giant, hammer_war, hammer_war_giant | own work: the hammer of the figures |
 | cookie | own work: the shape cookie |
+| crossbow, crossbow_large, crossbow_small | own work: the shape crossbow |
 | crowbar | own work: the shape crowbar |
 | crown, crown2, crown_dark, crown_gold, crown_mage | own work: the crown of the figures |
 | crystal_ball | own work: the shape crystal ball |
@@ -158,6 +160,7 @@ All other shapes were made by Seraphina Studios. No old picture of the game was 
 | mattock, pick_axe | Fantasy Props MegaKit: the head of Pickaxe_Bronze; own work: the handle of the axe of the figures |
 | melon | own work: the shape melon |
 | mercury | own work: the shape puddle |
+| miniskirt_magenta, miniskirt_red, miniskirt_yellow | own work: the shape short skirt |
 | mint | own work: the shape sprig |
 | mushroom1, mushroom2, mushroom3 | own work: the shape mushroom |
 | nugget_copper_h, nugget_gold_h, nugget_mit_h, nugget_silver_h | own work: the shape lump 3 |
@@ -201,6 +204,7 @@ All other shapes were made by Seraphina Studios. No old picture of the game was 
 | seed_b | own work: the shape seed bud |
 | shovel | own work: the shape shovel |
 | skin | own work: the shape skin |
+| skirt_magenta, skirt_red, skirt_yellow | own work: the shape skirt |
 | sling, sling_heavy, sling_small | own work: the shape sling |
 | smoking_pipe | own work: the shape tobacco |
 | snowball | own work: the shape snowballs |

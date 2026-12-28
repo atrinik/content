@@ -1,6 +1,6 @@
 # Figures
 
-A man, a woman, a dwarf man, children, teens and a rat: 4996 pictures and 22 figure files.
+A man, a woman, a dwarf man, children, teens and 22 figures of creatures: 5078 pictures and 64 figure files.
 
 | Part | Source | Author | Licence | Address |
 | --- | --- | --- | --- | --- |
@@ -20,5 +20,19 @@ A man, a woman, a dwarf man, children, teens and a rat: 4996 pictures and 22 fig
 | What their standing, walking and running were made from | Universal Animation Library, Standard | Quaternius | CC0 1.0 | https://quaternius.com/packs/universalanimationlibrary.html |
 | The rat: shape and movements, changed for these figures | Easy Enemy Pack | Quaternius | CC0 1.0 | https://quaternius.com/packs/easyenemy.html |
 | The rat: colours, surface and light | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
+| **The two snowmen:** shape and movements, changed for these figures | Living Snowman | Asgart | **CC BY 4.0** | https://www.fab.com/listings/d7a25487-9c9c-4000-a730-ec15e3d725d3 |
+| Frog, snake, spiders, wasp and bee: shape and movements, changed for these figures | Easy Enemy Pack | Quaternius | CC0 1.0 | https://quaternius.com/packs/easyenemy.html |
+| Bat and skeletons: shape and movements, changed for these figures | Animated Monster Pack | Quaternius | CC0 1.0 | https://quaternius.com/packs/animatedmonster.html |
+| Wolves, dog and deer: shape and movements, changed for these figures | Ultimate Animated Animals | Quaternius | CC0 1.0 | https://quaternius.com/packs/ultimateanimatedanimals.html |
+| Horse: skeleton and movements | Ultimate Animated Animals | Quaternius | CC0 1.0 | https://quaternius.com/packs/ultimateanimatedanimals.html |
+| Horse: body, colours, surfaces and light | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
+| Puddings, blobs, cube, slimes and jellies; colours, surfaces and light of all these creatures; clothes and weapons of the skeletons | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
 
-The licence text in each of the four packs for people says CC0 1.0. The page of the pack for the rat says so, too.
+The licence text in each of the four packs for people says CC0 1.0. The pages of the three packs for creatures say so, too.
+
+**The snowmen need this credit** wherever they are shown or passed on:
+
+> "Living Snowman" by Asgart (https://www.fab.com/listings/d7a25487-9c9c-4000-a730-ec15e3d725d3),
+> licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changed by Seraphina Studios.
+
+The page of the snowman says "Creative Commons (CC-BY)", with a link to version 4.0.

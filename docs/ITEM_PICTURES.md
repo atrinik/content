@@ -58,8 +58,7 @@ The new name is one in `pictures` of `items.json`. Its form is
 - **`kettle.101` is a teapot,** so its icon is `teapot`. The picture `kettle` is the one of a dyer.
 - **The pick axe and the mattock** are pickaxes here, and people hold one in the hand.
 
-What is not in the table has no new picture yet: crossbows, belts and skirts, arrows in flight, spells and
-skills, items that show a thing of the world, such as a chest, and pictures that no item uses.
+What is not in the table has no new picture yet: arrows in flight, spells and skills, items that show a thing of the world, such as a chest, and pictures that no item uses.
 
 ## The files
 

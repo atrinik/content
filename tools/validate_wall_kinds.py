@@ -59,9 +59,9 @@ GROUND = "ground"
 # The folder with the pictures of things on the ground, and the file that describes them.
 THINGS = "things"
 SHEET = "ground-things.json"
-# The folder with the pictures of furniture, doors, plants, trees and rocks, and what describes them.
+# The folder with the pictures of furniture, plants, lamps, ships, stairs and more, and what describes them.
 OBJECTS = "objects"
-OBJECT_SHEETS = ("indoors.json", "outdoors.json", "ship-and-more.json")
+OBJECT_SHEETS = ("indoors.json", "outdoors.json", "ship-and-more.json", "stairs-and-bridges.json")
 # The folder with the new pictures of items, and the file that describes them.
 ITEMS = "items"
 ITEM_LIST = "items.json"
@@ -410,7 +410,7 @@ def _check_objects(root: Path, sheets: Mapping[str, Mapping[str, Any]], schema: 
         return 0
     kinds = [kind for sheet in sheets.values() for kind in sheet["kinds"]]
     for kind in sorted({kind for kind in kinds if kinds.count(kind) > 1}):
-        report.add("object-in-both-sheets", kind=kind)
+        report.add("object-in-two-sheets", kind=kind)
     pictures = {path.stem for path in (root / "arch").rglob("*.png")}
     used = set()
     for picture, look in table["pictures"].items():

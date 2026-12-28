@@ -1,6 +1,6 @@
-# Furniture, doors, plants, trees, rocks, lamps, bones and ships
+# Furniture, doors, plants, trees, rocks, lamps, bones, ships and stairs
 
-255 pictures, drawn by Seraphina Studios from its own 3D models.
+335 pictures, drawn by Seraphina Studios from its own 3D models.
 
 Author: Seraphina Studios. Licence: CC-BY-4.0.
 
@@ -60,6 +60,33 @@ No old picture of the game was used as a source.
 | branch-1 | own work | - | - |
 | branch-2 | own work | - | - |
 | branch-3 | own work | - | - |
+| bridge-bit-with-post | own work | - | Planks 037 A |
+| bridge-corner-a | own work | - | Planks 037 A |
+| bridge-corner-b | own work | - | Planks 037 A |
+| bridge-corner-c | own work | - | Planks 037 A |
+| bridge-corner-d | own work | - | Planks 037 A |
+| bridge-ew-edge-and-edge-rail-corner | own work | - | Planks 037 A |
+| bridge-ew-edge-end-east-rail-end | own work | - | Planks 037 A |
+| bridge-ew-edge-end-west-rail-end | own work | - | Planks 037 A |
+| bridge-ew-edge-rail-north | own work | - | Planks 037 A |
+| bridge-ew-end-east | own work | - | Planks 037 A |
+| bridge-ew-end-east-rail-end | own work | - | Planks 037 A |
+| bridge-ew-end-west | own work | - | Planks 037 A |
+| bridge-ew-end-west-rail-end | own work | - | Planks 037 A |
+| bridge-ew-rail-corner | own work | - | Planks 037 A |
+| bridge-ew-rail-north | own work | - | Planks 037 A |
+| bridge-ew-rail-west | own work | - | Planks 037 A |
+| bridge-ns-edge-end-north-rail-end | own work | - | Planks 037 A |
+| bridge-ns-edge-end-south-rail-end | own work | - | Planks 037 A |
+| bridge-ns-edge-rail-west | own work | - | Planks 037 A |
+| bridge-ns-end-north | own work | - | Planks 037 A |
+| bridge-ns-end-north-rail-end | own work | - | Planks 037 A |
+| bridge-ns-end-south | own work | - | Planks 037 A |
+| bridge-ns-end-south-rail-end | own work | - | Planks 037 A |
+| bridge-ns-rail-corner | own work | - | Planks 037 A |
+| bridge-ns-rail-north | own work | - | Planks 037 A |
+| bridge-ns-rail-west | own work | - | Planks 037 A |
+| bridge-post | own work | - | Planks 037 A |
 | bush-1 | Stylized Nature MegaKit | Bush_Common_Flowers | - |
 | bush-2 | Stylized Nature MegaKit | Bush_Common_Flowers | - |
 | bush-3 | Stylized Nature MegaKit | Bush_Common_Flowers | - |
@@ -145,6 +172,16 @@ No old picture of the game was used as a source.
 | grate-iron-south | Medieval Village MegaKit | Prop_MetalFence_Ornament | - |
 | grate-iron-south-post | Medieval Village MegaKit | Prop_MetalFence_Ornament | - |
 | grate-iron-south-post | own work | - | Rock Face 03 |
+| hole-large | own work | - | Rock Face 03 |
+| hole-small | own work | - | Rock Face 03 |
+| hole-with-ladder-north | own work | - | Planks 037 A |
+| hole-with-ladder-north | own work | - | Rock Face 03 |
+| hole-with-ladder-west | own work | - | Planks 037 A |
+| hole-with-ladder-west | own work | - | Rock Face 03 |
+| ladder-north | own work | - | Planks 037 A |
+| ladder-tall-north | own work | - | Planks 037 A |
+| ladder-tall-west | own work | - | Planks 037 A |
+| ladder-west | own work | - | Planks 037 A |
 | lamp-hanging-bronze-east | own work | - | - |
 | lamp-hanging-bronze-south | own work | - | - |
 | lamp-post-bronze-east | own work | - | - |
@@ -170,6 +207,18 @@ No old picture of the game was used as a source.
 | rock | Stylized Nature MegaKit | Rock_Medium_2, Rock_Medium_3 | Rock Face 03 |
 | rock-heap-1 | Stylized Nature MegaKit | Rock_Medium_1, Rock_Medium_2, Rock_Medium_3 | Rock Face 03 |
 | rock-heap-2 | Stylized Nature MegaKit | Rock_Medium_1, Rock_Medium_2, Rock_Medium_3 | Rock Face 03 |
+| rope-hanging | own work | - | - |
+| shaft-round | own work | - | Rock Face 03 |
+| shaft-round-ladder-north | own work | - | Planks 037 A |
+| shaft-round-ladder-north | own work | - | Rock Face 03 |
+| shaft-round-with-lid | own work | - | - |
+| shaft-round-with-lid | own work | - | Rock Face 03 |
+| shaft-square-ladder-north | own work | - | Planks 037 A |
+| shaft-square-ladder-north | own work | - | Rock Face 03 |
+| shaft-square-ladder-north-low | own work | - | Planks 037 A |
+| shaft-square-ladder-north-low | own work | - | Rock Face 03 |
+| shaft-square-ladder-west | own work | - | Planks 037 A |
+| shaft-square-ladder-west | own work | - | Rock Face 03 |
 | shelf-books-east | Fantasy Props MegaKit | BookGroup_Medium_2, Candle_2, Shelf_Simple | Planks 037 A |
 | shelf-books-south | Fantasy Props MegaKit | BookGroup_Medium_2, Candle_2, Shelf_Simple | Planks 037 A |
 | shelf-bottles-east | Fantasy Props MegaKit | Bottle_1, Mug, Potion_1, Potion_2, Shelf_Simple, Table_Plate | Planks 037 A |
@@ -233,6 +282,44 @@ No old picture of the game was used as a source.
 | ship-stem-south | own work | - | Planks 037 A |
 | ship-stem-west | own work | - | Planks 037 A |
 | skull | own work | - | - |
+| stairs-carpet-down-east | own work | - | Rock Face 03 |
+| stairs-carpet-down-north | own work | - | Rock Face 03 |
+| stairs-carpet-down-south | own work | - | Rock Face 03 |
+| stairs-carpet-down-west | own work | - | Rock Face 03 |
+| stairs-carpet-east | own work | - | Rock Face 03 |
+| stairs-carpet-north | own work | - | Rock Face 03 |
+| stairs-carpet-south | own work | - | Rock Face 03 |
+| stairs-carpet-upper-east | own work | - | Rock Face 03 |
+| stairs-carpet-upper-north | own work | - | Rock Face 03 |
+| stairs-carpet-upper-south | own work | - | Rock Face 03 |
+| stairs-carpet-upper-west | own work | - | Rock Face 03 |
+| stairs-carpet-west | own work | - | Rock Face 03 |
+| stairs-spiral | own work | - | Rock Face 03 |
+| stairs-spiral-down | own work | - | Rock Face 03 |
+| stairs-stone-down-east | own work | - | Rock Face 03 |
+| stairs-stone-down-north | own work | - | Rock Face 03 |
+| stairs-stone-down-south | own work | - | Rock Face 03 |
+| stairs-stone-down-west | own work | - | Rock Face 03 |
+| stairs-stone-east | own work | - | Rock Face 03 |
+| stairs-stone-north | own work | - | Rock Face 03 |
+| stairs-stone-south | own work | - | Rock Face 03 |
+| stairs-stone-upper-east | own work | - | Rock Face 03 |
+| stairs-stone-upper-north | own work | - | Rock Face 03 |
+| stairs-stone-upper-south | own work | - | Rock Face 03 |
+| stairs-stone-upper-west | own work | - | Rock Face 03 |
+| stairs-stone-west | own work | - | Rock Face 03 |
+| stairs-wood-down-east | own work | - | Planks 037 A, Rock Face 03 |
+| stairs-wood-down-north | own work | - | Planks 037 A, Rock Face 03 |
+| stairs-wood-down-south | own work | - | Planks 037 A, Rock Face 03 |
+| stairs-wood-down-west | own work | - | Planks 037 A, Rock Face 03 |
+| stairs-wood-east | own work | - | Planks 037 A |
+| stairs-wood-north | own work | - | Planks 037 A |
+| stairs-wood-south | own work | - | Planks 037 A |
+| stairs-wood-upper-east | own work | - | Planks 037 A |
+| stairs-wood-upper-north | own work | - | Planks 037 A |
+| stairs-wood-upper-south | own work | - | Planks 037 A |
+| stairs-wood-upper-west | own work | - | Planks 037 A |
+| stairs-wood-west | own work | - | Planks 037 A |
 | stones-strewn | Stylized Nature MegaKit | Pebble_Round_2, Pebble_Round_5, Pebble_Square_1, Pebble_Square_5 | Rock Face 03 |
 | stool | Fantasy Props MegaKit | Stool | Planks 037 A |
 | table-lab-brew-east | Fantasy Props MegaKit | Book_5, Cauldron, Potion_1, Potion_2, SmallBottles_1, Table_Large | Planks 037 A |

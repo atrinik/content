@@ -344,35 +344,35 @@ brazier_lit.101	Lamps, fences, doors and signs	old	69	0
 bread.101	All else	old	0	0
 bread2.101	All else	old	1	0
 breastplate.101	All else	waits	1	0
-bridge_wood_01	Stairs, ladders and bridges	old	12	1
-bridge_wood_02	Stairs, ladders and bridges	old	9	0
-bridge_wood_03	Stairs, ladders and bridges	old	9	1
-bridge_wood_04	Ground	old	3	0
-bridge_wood_05	Ground	old	2	0
-bridge_wood_06	Ground	old	12	0
-bridge_wood_07	Ground	old	4	0
+bridge_wood_01	Stairs, ladders and bridges	waits	12	1
+bridge_wood_02	Stairs, ladders and bridges	waits	9	0
+bridge_wood_03	Stairs, ladders and bridges	waits	9	1
+bridge_wood_04	Ground	waits	3	0
+bridge_wood_05	Ground	waits	2	0
+bridge_wood_06	Ground	waits	12	0
+bridge_wood_07	Ground	waits	4	0
 bridge_wood_EW.101	Ground	waits	385	17
-bridge_wood_EW.111	Ground	old	125	10
-bridge_wood_EW.121	Stairs, ladders and bridges	old	4	0
-bridge_wood_EW.131	Stairs, ladders and bridges	old	15	1
-bridge_wood_EW.141	Stairs, ladders and bridges	old	4	0
-bridge_wood_EW.151	Stairs, ladders and bridges	old	166	14
-bridge_wood_EW.161	Stairs, ladders and bridges	old	8	0
-bridge_wood_EW.171	Stairs, ladders and bridges	old	25	0
-bridge_wood_EW.181	Stairs, ladders and bridges	old	8	0
+bridge_wood_EW.111	Ground	waits	125	10
+bridge_wood_EW.121	Stairs, ladders and bridges	waits	4	0
+bridge_wood_EW.131	Stairs, ladders and bridges	waits	15	1
+bridge_wood_EW.141	Stairs, ladders and bridges	waits	4	0
+bridge_wood_EW.151	Stairs, ladders and bridges	waits	166	14
+bridge_wood_EW.161	Stairs, ladders and bridges	waits	8	0
+bridge_wood_EW.171	Stairs, ladders and bridges	waits	25	0
+bridge_wood_EW.181	Stairs, ladders and bridges	waits	8	0
 bridge_wood_NS.101	Ground	waits	447	74
-bridge_wood_NS.111	Stairs, ladders and bridges	old	18	5
-bridge_wood_NS.121	Stairs, ladders and bridges	old	7	1
-bridge_wood_NS.131	Stairs, ladders and bridges	old	135	13
-bridge_wood_NS.141	Stairs, ladders and bridges	old	7	0
-bridge_wood_NS.151	Stairs, ladders and bridges	old	25	1
-bridge_wood_NS.161	Stairs, ladders and bridges	old	7	0
-bridge_wood_NS.171	Ground	old	133	16
-bridge_wood_NS.181	Stairs, ladders and bridges	old	6	1
-bridge_wood_corner.121	Ground	old	9	0
-bridge_wood_corner.141	Ground	old	5	1
-bridge_wood_corner.161	Ground	old	6	0
-bridge_wood_corner.181	Ground	old	21	0
+bridge_wood_NS.111	Stairs, ladders and bridges	waits	18	5
+bridge_wood_NS.121	Stairs, ladders and bridges	waits	7	1
+bridge_wood_NS.131	Stairs, ladders and bridges	waits	135	13
+bridge_wood_NS.141	Stairs, ladders and bridges	waits	7	0
+bridge_wood_NS.151	Stairs, ladders and bridges	waits	25	1
+bridge_wood_NS.161	Stairs, ladders and bridges	waits	7	0
+bridge_wood_NS.171	Ground	waits	133	16
+bridge_wood_NS.181	Stairs, ladders and bridges	waits	6	1
+bridge_wood_corner.121	Ground	waits	9	0
+bridge_wood_corner.141	Ground	waits	5	1
+bridge_wood_corner.161	Ground	waits	6	0
+bridge_wood_corner.181	Ground	waits	21	0
 brigandine.101	All else	waits	0	0
 broadsword.101	All else	waits	0	0
 broom.111	All else	old	30	0
@@ -1646,8 +1646,8 @@ helm_plate.101	All else	waits	0	0
 helm_war.101	All else	waits	0	0
 high_boots.101	All else	waits	0	0
 hobgoblin	Creatures and people	old	1	0
-hole1.101	Stairs, ladders and bridges	old	27	6
-hole2.101	Stairs, ladders and bridges	old	11	8
+hole1.101	Stairs, ladders and bridges	waits	27	6
+hole2.101	Stairs, ladders and bridges	waits	11	8
 holyword.101	Effects	old	0	0
 honeycomb.101	All else	old	1	0
 horn.101	All else	old	3	0
@@ -1847,16 +1847,16 @@ kobold_fighter	Creatures and people	old	14	0
 kobold_guard	Creatures and people	old	20	0
 kobold_shaman	Creatures and people	old	3	0
 lab_cauld_brk.101	Furniture, chests and pottery	old	25	2
-ladder_down.111	Stairs, ladders and bridges	old	17	0
-ladder_down.171	Stairs, ladders and bridges	old	3	0
-ladder_down_01.101	Stairs, ladders and bridges	old	4	3
-ladder_down_02.101	Stairs, ladders and bridges	old	16	0
-ladder_down_04.101	Stairs, ladders and bridges	old	2	0
-ladder_round_down_01.101	Stairs, ladders and bridges	old	5	0
-ladder_tall.111	Stairs, ladders and bridges	old	0	0
-ladder_tall.171	Stairs, ladders and bridges	old	7	0
-ladder_up.111	Stairs, ladders and bridges	old	74	24
-ladder_up.171	Stairs, ladders and bridges	old	26	8
+ladder_down.111	Stairs, ladders and bridges	waits	17	0
+ladder_down.171	Stairs, ladders and bridges	waits	3	0
+ladder_down_01.101	Stairs, ladders and bridges	waits	4	3
+ladder_down_02.101	Stairs, ladders and bridges	waits	16	0
+ladder_down_04.101	Stairs, ladders and bridges	waits	2	0
+ladder_round_down_01.101	Stairs, ladders and bridges	waits	5	0
+ladder_tall.111	Stairs, ladders and bridges	waits	0	0
+ladder_tall.171	Stairs, ladders and bridges	waits	7	0
+ladder_up.111	Stairs, ladders and bridges	waits	74	24
+ladder_up.171	Stairs, ladders and bridges	waits	26	8
 lake.101	Water and lava	old	1386	0
 lamellar_mail.101	All else	waits	0	0
 lamp_lit1.101	Lamps, fences, doors and signs	waits	1	0
@@ -2440,7 +2440,7 @@ rod_heavy.101	All else	old	3	0
 rod_light.101	All else	old	0	0
 rooster	Creatures and people	old	0	0
 root_mandrake.101	All else	old	3	0
-rope_up.101	All else	old	7	1
+rope_up.101	All else	waits	7	1
 rows.101	All else	old	3	1
 rubbish.101	All else	old	22	5
 rudder_e.101	Ships and wagons	old	1	0
@@ -2526,8 +2526,8 @@ seed_a.101	Effects	old	1	0
 seed_b.101	All else	old	0	0
 seraph	Creatures and people	old	0	0
 sewer_close.101	All else	old	3	3
-sewer_hole1.101	All else	old	1	0
-sewer_hole2.101	All else	old	3	2
+sewer_hole1.101	All else	waits	1	0
+sewer_hole2.101	All else	waits	3	2
 sewer_plate.101	All else	old	1	1
 sewer_plate2.101	All else	old	5	5
 sewer_plate3.101	All else	old	2	1
@@ -2883,37 +2883,37 @@ sstone.101	All else	waits	0	0
 sstone_fey.101	All else	waits	0	0
 sstone_iron.101	All else	waits	0	0
 sstone_woodlanders.101	All else	waits	0	0
-stairs_red_down.111	Stairs, ladders and bridges	old	2	0
-stairs_red_down.131	Stairs, ladders and bridges	old	1	0
-stairs_red_up.111	Stairs, ladders and bridges	old	2	0
-stairs_red_up.131	Stairs, ladders and bridges	old	1	0
-stairs_red_up2.131	Stairs, ladders and bridges	old	0	0
-stairs_spiral_stone_down.101	Stairs, ladders and bridges	old	8	0
-stairs_spiral_stone_up.101	Stairs, ladders and bridges	old	8	0
-stairs_stone_down.111	Stairs, ladders and bridges	old	32	0
-stairs_stone_down.131	Stairs, ladders and bridges	old	22	0
-stairs_stone_down.151	Stairs, ladders and bridges	old	32	3
-stairs_stone_down.171	Stairs, ladders and bridges	old	17	1
-stairs_stone_up.111	Stairs, ladders and bridges	old	48	0
-stairs_stone_up.131	Stairs, ladders and bridges	old	25	0
-stairs_stone_up.151	Stairs, ladders and bridges	old	47	3
-stairs_stone_up.171	Stairs, ladders and bridges	old	12	1
-stairs_stone_up2.111	Stairs, ladders and bridges	old	13	0
-stairs_stone_up2.131	Stairs, ladders and bridges	old	13	0
-stairs_stone_up2.151	Stairs, ladders and bridges	old	18	3
-stairs_stone_up2.171	Stairs, ladders and bridges	old	8	1
-stairs_wood_down.111	Stairs, ladders and bridges	old	15	2
-stairs_wood_down.131	Stairs, ladders and bridges	old	18	1
-stairs_wood_down.151	Stairs, ladders and bridges	old	12	4
-stairs_wood_down.171	Stairs, ladders and bridges	old	3	1
-stairs_wood_up.111	Stairs, ladders and bridges	old	5	0
-stairs_wood_up.131	Stairs, ladders and bridges	old	23	2
-stairs_wood_up.151	Stairs, ladders and bridges	old	11	3
-stairs_wood_up.171	Stairs, ladders and bridges	old	11	0
-stairs_wood_up2.111	Stairs, ladders and bridges	old	5	0
-stairs_wood_up2.131	Stairs, ladders and bridges	old	9	2
-stairs_wood_up2.151	Stairs, ladders and bridges	old	10	3
-stairs_wood_up2.171	Stairs, ladders and bridges	old	3	0
+stairs_red_down.111	Stairs, ladders and bridges	waits	2	0
+stairs_red_down.131	Stairs, ladders and bridges	waits	1	0
+stairs_red_up.111	Stairs, ladders and bridges	waits	2	0
+stairs_red_up.131	Stairs, ladders and bridges	waits	1	0
+stairs_red_up2.131	Stairs, ladders and bridges	waits	0	0
+stairs_spiral_stone_down.101	Stairs, ladders and bridges	waits	8	0
+stairs_spiral_stone_up.101	Stairs, ladders and bridges	waits	8	0
+stairs_stone_down.111	Stairs, ladders and bridges	waits	32	0
+stairs_stone_down.131	Stairs, ladders and bridges	waits	22	0
+stairs_stone_down.151	Stairs, ladders and bridges	waits	32	3
+stairs_stone_down.171	Stairs, ladders and bridges	waits	17	1
+stairs_stone_up.111	Stairs, ladders and bridges	waits	48	0
+stairs_stone_up.131	Stairs, ladders and bridges	waits	25	0
+stairs_stone_up.151	Stairs, ladders and bridges	waits	47	3
+stairs_stone_up.171	Stairs, ladders and bridges	waits	12	1
+stairs_stone_up2.111	Stairs, ladders and bridges	waits	13	0
+stairs_stone_up2.131	Stairs, ladders and bridges	waits	13	0
+stairs_stone_up2.151	Stairs, ladders and bridges	waits	18	3
+stairs_stone_up2.171	Stairs, ladders and bridges	waits	8	1
+stairs_wood_down.111	Stairs, ladders and bridges	waits	15	2
+stairs_wood_down.131	Stairs, ladders and bridges	waits	18	1
+stairs_wood_down.151	Stairs, ladders and bridges	waits	12	4
+stairs_wood_down.171	Stairs, ladders and bridges	waits	3	1
+stairs_wood_up.111	Stairs, ladders and bridges	waits	5	0
+stairs_wood_up.131	Stairs, ladders and bridges	waits	23	2
+stairs_wood_up.151	Stairs, ladders and bridges	waits	11	3
+stairs_wood_up.171	Stairs, ladders and bridges	waits	11	0
+stairs_wood_up2.111	Stairs, ladders and bridges	waits	5	0
+stairs_wood_up2.131	Stairs, ladders and bridges	waits	9	2
+stairs_wood_up2.151	Stairs, ladders and bridges	waits	10	3
+stairs_wood_up2.171	Stairs, ladders and bridges	waits	3	0
 starfish.101	Plants and litter	old	49	7
 starsdavid.101	All else	waits	0	0
 starsofdavid.101	All else	waits	0	0

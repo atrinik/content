@@ -498,7 +498,7 @@ class ValidateWallKindsTest(unittest.TestCase):
             self.objects({**bed, **more})
             self.assertEqual(self.codes(), [code], more)
         self.objects({"bed.101": {"kind": "bed"}}, kinds=("bed", "bed", "bow"))
-        self.assertEqual(self.codes(), ["object-in-both-sheets"])
+        self.assertEqual(self.codes(), ["object-in-two-sheets"])
 
     def test_some_old_pictures_show_nothing(self):
         self.objects(nothing=["bow_end.101"])

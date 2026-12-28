@@ -23,7 +23,6 @@
     "shows_nothing": {
       "description": "Whole names of old pictures that a client leaves out where it draws the new ones around them.",
       "type": "array",
-      "uniqueItems": true,
       "items": {
         "type": "string"
       }

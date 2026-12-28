@@ -1,6 +1,6 @@
 # Figures
 
-A man, a woman, a dwarf man, a thelra man and woman, children, teens and 38 figures of creatures: 8630 pictures and 104 figure files.
+A man, a woman, a dwarf man, a thelra man and woman, children, teens and 46 figures of creatures: 10586 pictures and 132 figure files.
 
 | Part | Source | Author | Licence | Address |
 | --- | --- | --- | --- | --- |

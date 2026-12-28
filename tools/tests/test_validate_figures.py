@@ -204,10 +204,10 @@ class ValidateFiguresTest(unittest.TestCase):
         self.half["shapes"]["hat"]["art"]["person"]["points"]["tip"]["stand"][0] = [None]
         self.assertEqual(self.codes(), ["half-size-differs"])
 
-    def sit(self, **changes) -> list[str]:
+    def sit(self, name=".sit", **changes) -> list[str]:
         """Add a second set of actions, with pictures of its own."""
 
-        for end, figure in ((".sit", self.whole), (".sit.half", self.half)):
+        for end, figure in ((name, self.whole), (f"{name}.half", self.half)):
             names = {"color": f"man.body{end}.png", "guide": f"man.body{end}.guide.png"}
             for name in names.values():
                 (self.folder / name).write_bytes(png(8, 6))
@@ -234,6 +234,77 @@ class ValidateFiguresTest(unittest.TestCase):
             if ".sit" not in path.name:
                 (woman / path.name.replace("man.f", "woman.f").replace("man.half.f", "woman.half.f")).write_bytes(path.read_bytes())
         self.assertEqual(self.codes(), ["bodies-with-other-sets-of-actions"])
+
+    def test_not_every_body_needs_a_seat_or_a_bow(self):
+        self.sit()
+        woman = self.root / "figures" / "woman"
+        woman.mkdir()
+        for path in self.folder.iterdir():
+            name = path.name.replace("man.", "woman.", 1) if path.name.endswith(".json") else path.name
+            (woman / name).write_bytes(path.read_bytes())
+        self.assertEqual(self.codes(), [])
+        self.assertEqual(self.sit(".seat"), [])
+        self.assertEqual(self.sit(".seat", shapes={}, places=[]), [])
+        self.assertEqual(self.sit(".seat", places=[{"name": "head", "lift": 2}]), ["other-pieces"])
+        self.sit(".seat")
+        self.assertEqual(self.sit(".kneel"), ["bodies-with-other-sets-of-actions"])
+
+    def with_bow(self, **changes) -> list[str]:
+        """Add a set with a bow, which has no hat."""
+
+        times = {"idle": 1, "walk": 2, "draw": 2, "shoot": 3, "lower": 2}
+        frames = {action: [[[0, 0, 0, 4, 6, 2, 1]] * count] * 8 for action, count in times.items()}
+        self.bow = {"place": "head", "areas": ["cloth"]}
+        for figure in (self.whole, self.half):
+            figure["shapes"]["bow"] = {**self.bow, "art": {"person": {"frames": {"stand": STAND}}}}
+        art = {"frames": frames, "points": {"arrow": {"shoot": [[[3, 1, 1], None, None]] * 8}}}
+        return self.sit(".shoot", **{
+            "actions": {action: {"millis": [100] * count} for action, count in times.items()},
+            "rest": "idle",
+            "bodies": {"man": {"build": "person", "art": {"frames": frames}}},
+            "shapes": {"bow": {**self.bow, "art": {"person": art}}},
+            **changes,
+        })
+
+    def test_a_set_with_a_bow_may_lack_pieces(self):
+        self.assertEqual(self.with_bow(), [])
+        path = self.folder / "man.shoot.figure.json"
+        real = json.loads(path.read_text(encoding="utf-8"))
+        for change, codes in (
+            (lambda bow: bow["shapes"]["bow"].update(areas=["metal"]), ["half-size-differs", "other-pieces"]),
+            (lambda bow: bow["shapes"].update(cap=bow["shapes"]["bow"]), ["half-size-differs", "other-pieces"]),
+            (lambda bow: bow["shapes"].pop("bow"), ["half-size-differs", "no-bow"]),
+            (lambda bow: bow["bodies"]["man"].update(playable=False), ["bow-of-the-young", "half-size-differs", "other-pieces"]),
+            (lambda bow: bow["actions"].pop("lower"), None),
+        ):
+            bow = copy.deepcopy(real)
+            change(bow)
+            path.write_text(json.dumps(bow), encoding="utf-8")
+            with self.subTest(codes=codes):
+                if codes is None:
+                    self.assertIn("other-actions-than-with-a-bow", self.codes())
+                else:
+                    self.assertEqual(self.codes(), codes)
+
+    def test_the_arrow_flies_off_in_the_first_picture_of_shoot(self):
+        self.with_bow()
+        path = self.folder / "man.shoot.figure.json"
+        real = json.loads(path.read_text(encoding="utf-8"))
+        place = [3, 1, 1]
+        for arrow in (
+            None,
+            {"shoot": [[None, place, None]] * 8},
+            {"shoot": [[place, None, None]] * 7 + [None]},
+            {"shoot": [[place, None, None]] * 8, "draw": [[None, place]] * 8},
+        ):
+            bow = copy.deepcopy(real)
+            points = bow["shapes"]["bow"]["art"]["person"]["points"]
+            points.pop("arrow")
+            if arrow:
+                points["arrow"] = arrow
+            path.write_text(json.dumps(bow), encoding="utf-8")
+            with self.subTest(arrow=arrow):
+                self.assertIn("arrow-at-another-time", self.codes())
 
     def test_a_bad_figure_file_is_a_finding_and_no_crash(self):
         self.report()

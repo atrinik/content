@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atrinik.org/schema/content/figure-people-v1/people.schema.json",
+  "title": "What each child and teen of the world looks like",
+  "description": "figures/people.json. docs/FIGURES.md explains the fields. tools/validate_people.py checks what a schema cannot.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "people"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "people": {
+      "description": "By the name of the animation, as the server sends it.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/look"
+      }
+    }
+  },
+  "$defs": {
+    "look": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "figure",
+        "body",
+        "skin",
+        "hair",
+        "hair_colour",
+        "clothes"
+      ],
+      "properties": {
+        "figure": {
+          "description": "The folder with the pictures, which is also the start of the names of its figure files, and the entry in bodies.json.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "body": {
+          "description": "The body in these figure files.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "skin": {
+          "description": "The colour of the first area of the body: a name of `skins` in outfits.json.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "hair": {
+          "description": "The piece for the hair.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "hair_colour": {
+          "description": "A name of `hair` in outfits.json.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "clothes": {
+          "description": "The colours of the other three areas of the body: names of `dyes` in outfits.json.",
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          }
+        }
+      }
+    }
+  }
+}

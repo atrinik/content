@@ -15,6 +15,8 @@ from . import ConversionError
 
 
 TABLE = Path(__file__).with_name("ages.json")
+# What each of them looks like, by animation.
+PEOPLE = Path(__file__).resolve().parents[2] / "figures" / "people.json"
 AGE_GROUP = "age_group"
 GROUPS = ("child", "teen", "adult")  # As in the server. Without the mark somebody is an adult.
 LOOKS = ("animation", "image")
@@ -28,6 +30,14 @@ def by_hand() -> Mapping[str, Any]:
     return json.loads(TABLE.read_text(encoding="utf-8"))
 
 
+@lru_cache(maxsize=1)
+def looks_by_hand() -> Mapping[str, str]:
+    """Return the animation of everybody with a look of their own, and the age it is for."""
+
+    people = json.loads(PEOPLE.read_text(encoding="utf-8"))["people"]
+    return {name: look["figure"] for name, look in people.items()}
+
+
 def proto_schema() -> dict[str, Any]:
     """Return the new field of a definition. What is placed cannot have it."""
 
@@ -38,10 +48,14 @@ def _wrong(what: str) -> ConversionError:
     return ConversionError(f"{TABLE.name}: {what}")
 
 
-def add(documents: Documents, table: Optional[Mapping[str, Any]] = None) -> dict[str, Any]:
+def add(
+    documents: Documents,
+    table: Optional[Mapping[str, Any]] = None,
+    drawn: Optional[Mapping[str, str]] = None,
+) -> dict[str, Any]:
     """Return the definitions of children and teens with their mark, and without loot."""
 
-    table = table or by_hand()
+    table, drawn = table or by_hand(), looks_by_hand() if drawn is None else drawn
     if not table["groups"].keys() <= {"child", "teen"}:
         raise _wrong(f"unknown groups: {sorted(table['groups'].keys() - {'child', 'teen'})}")
     paths = {
@@ -64,6 +78,7 @@ def add(documents: Documents, table: Optional[Mapping[str, Any]] = None) -> dict
         fields.pop("loot", None)
         changed[paths[name]] = {**document, "fields": fields}
     _check({**documents, **changed}, paths, group_of, table["may_carry"])
+    _check_looks(documents, paths, group_of, drawn)
     return changed
 
 
@@ -108,9 +123,11 @@ def _check(
 
     looks = {
         (field, _look(field, value))
-        for name in group_of
+        for name, group in group_of.items()
         for field in LOOKS
-        if (value := _of(documents, paths, name, field)) is not None
+        # A teen has the picture of an adult, for clients that do not know the new one.
+        if (field, group) != ("image", "teen")
+        and (value := _of(documents, paths, name, field)) is not None
     }
     for name in paths.keys() - group_of.keys():
         for field in LOOKS:
@@ -133,3 +150,20 @@ def _check(
             fields = thing.get("fields", {})
             if any((field, _look(field, fields.get(field))) in looks for field in LOOKS):
                 raise _wrong(f"{name} in {path} looks like a child or a teen, but is none")
+
+
+def _check_looks(
+    documents: Documents, paths: Mapping[str, str], group_of: Mapping[str, str], drawn: Mapping[str, str]
+) -> None:
+    """Every child and teen on a map has a look, and nobody has that of another age."""
+
+    seen = set()
+    for path, thing in _things(documents):
+        name = thing["proto"]
+        look = thing.get("fields", {}).get("animation") or _of(documents, paths, name, "animation")
+        if name in group_of:
+            seen.add(look)
+        if drawn.get(look) != group_of.get(name):
+            raise _wrong(f"{name} in {path} has a look in people.json that is not for them, or none: {look}")
+    if drawn.keys() - seen:
+        raise _wrong(f"nobody has these looks in people.json: {sorted(drawn.keys() - seen)}")

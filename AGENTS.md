@@ -82,6 +82,8 @@
   Characters hold its numbers, so never change or reuse one; `tools/validate_choices.py`
   checks it, and `--add` puts new numbers into `figures/choices_kept.json`.
   `figures/bodies.json` says how each body sits; `tools/validate_bodies.py` checks it.
+  `figures/people.json` says what each child and teen looks like; `tools/validate_people.py`
+  checks it. Players can never be one of them.
 - `materials/kinds.json` says for each old wall, rock and roof picture which shape and
   material clients draw instead; `docs/WALL_KINDS.md` explains it and
   `tools/validate_wall_kinds.py`, part of the aggregate validator, checks it. A map that
@@ -129,7 +131,8 @@
   `tools/world_conversion/triggers.json` (`docs/WORLD_TRIGGERS.md`). A new region under the
   open sky, floor, clothing material, fire or lamp needs a line in
   `tools/world_conversion/weather.json` (`docs/WORLD_WEATHER.md`). Whoever is a child or a teen
-  needs a line in `tools/world_conversion/ages.json` (`docs/WORLD_AGES.md`). The
+  needs a line in `tools/world_conversion/ages.json` and a look in `figures/people.json`
+  (`docs/WORLD_AGES.md`). The
   authored files stay the source; do not commit converted output.
 - `tools/old_pictures.tsv` lists the old pictures that players of the new game still see. The
   `World conversion` job fails if a change brings one that is not in it, or gets rid of one.

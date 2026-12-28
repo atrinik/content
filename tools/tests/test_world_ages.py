@@ -21,6 +21,7 @@ PROTOS = {
 class AgesTest(unittest.TestCase):
     def setUp(self):
         self.protos, self.table = copy.deepcopy(PROTOS), copy.deepcopy(TABLE)
+        self.drawn = {"kid": "child"}
         self.objects = [
             {"proto": "spawn_point", "inventory": [{"proto": "kid", "inventory": [{"proto": "waypoint"}]}]},
             {"proto": "woman", "inventory": [{"proto": "sword"}]},
@@ -33,7 +34,7 @@ class AgesTest(unittest.TestCase):
         }
         documents["planes/overworld/layers/0/0_0.jsonc"] = {"objects": self.objects}
         before = copy.deepcopy(documents)
-        changed = ages.add(documents, self.table)
+        changed = ages.add(documents, self.table, self.drawn)
         self.assertEqual(documents, before)
         return changed
 
@@ -76,6 +77,22 @@ class AgesTest(unittest.TestCase):
         self.protos["kid"]["carries"] = [{"proto": "sword"}]
         self.refuses("kid may not have carries")
 
+    def test_everybody_has_a_look_for_their_age(self):
+        # A teen may have the picture of an adult, but only an animation of their own.
+        self.protos["girl"] = {"kind": "monster", "image": "woman.131"}
+        girl = {"proto": "girl", "fields": {"animation": "teen_ann", "image": "woman.131"}}
+        self.objects.append({"proto": "spawn_point", "inventory": [girl]})
+        self.refuses("girl in .* has a look .*: teen_ann")
+        self.drawn["teen_ann"] = "child"
+        self.refuses("girl in .* has a look .*: teen_ann")
+        self.drawn["teen_ann"] = "teen"
+        self.add()
+        self.objects[1]["fields"] = {"animation": "teen_ann"}
+        self.refuses("woman in .* has a look .*: teen_ann")
+        self.objects[1]["fields"] = {}
+        self.drawn["teen_bob"] = "teen"
+        self.refuses(r"nobody has these looks in people.json: \['teen_bob'\]")
+
     def test_the_table_fits_the_world(self):
         for groups, words in (
             ({"child": ["kid", "boy"]}, "there is no boy"),
@@ -89,7 +106,7 @@ class AgesTest(unittest.TestCase):
 
     def test_the_real_table(self):
         groups = ages.by_hand()["groups"]
-        self.assertEqual({group: len(names) for group, names in groups.items()}, {"child": 12, "teen": 0})
+        self.assertEqual({group: len(names) for group, names in groups.items()}, {"child": 12, "teen": 2})
 
 
 if __name__ == "__main__":

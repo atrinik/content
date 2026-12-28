@@ -11,7 +11,7 @@ import subprocess
 import sys
 from typing import Any, Mapping, Optional, Sequence
 
-from . import ConversionError, ages, weather
+from . import ConversionError, ages, weather, young
 from .compare import compare
 from .changes import changes
 from .names import names
@@ -181,6 +181,7 @@ def convert(
     report["weather"] = sky.report
     _write(output, report)
     changed = {**added.documents, **sky.documents}
+    changed.update(young.add({**world.documents, **changed}))
     changed.update(ages.add({**world.documents, **changed}))
     write(world._replace(documents=changed), output / "world")
     if tilewright:

@@ -156,6 +156,15 @@ def _count_chosen(chosen: Mapping[str, str], own: Collection[int], choices: Mapp
     return count
 
 
+def _plain_clothes(figure: str, outfits: Mapping[str, Any]) -> Collection[str]:
+    """Return the pieces of the plain clothes of a body, which may be those of another one."""
+
+    body = outfits["bodies"].get(figure)
+    if body is None:
+        return outfits["areas"][figure]
+    return body["areas"] if "areas" in body else _plain_clothes(body["outfits"], outfits)
+
+
 def check_adults(
     adults: Mapping[str, Any],
     figures: Mapping[str, Mapping[str, Any]],
@@ -199,7 +208,7 @@ def check_adults(
                         wrong.append({"code": "not-for-this-place", "field": field, "place": place})
                     shown.add(place)
         # As many pieces as the plain clothes of this body have, which leave no gap.
-        plain = outfits["areas"][outfits["bodies"].get(look["figure"], {"outfits": look["figure"]})["outfits"]]
+        plain = _plain_clothes(look["figure"], outfits)
         missing = {shapes[piece]["place"] for piece in plain} - shown
         if missing:
             wrong.append({"code": "without-clothes", "places": sorted(missing)})

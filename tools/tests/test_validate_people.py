@@ -191,6 +191,13 @@ class AdultsTest(unittest.TestCase):
         self.look["wears"].append(["gloves", "walnut"])
         self.assertEqual(self.codes(), set())
 
+    def test_a_body_can_have_plain_clothes_of_its_own(self):
+        own = {"outfits": [], "areas": {"robe": ["cloth"] * 4}}
+        self.outfits = {**self.outfits, "bodies": {**self.outfits["bodies"], "thelra_man": own}}
+        self.assertEqual(self.codes(), {"without-clothes"})
+        self.look["wears"].append(["robe", "woad", "gold", "gold", "walnut"])
+        self.assertEqual(self.codes(), set())
+
     def test_nobody_has_more_parts_than_a_client_draws(self):
         # The body, four pieces of clothes, a staff, hair, ears and a tail are nine. Then two layers, a beard and horns.
         self.look["chosen"].update(streaks="red", tips="red", beard="short", horns="small")

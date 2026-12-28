@@ -328,21 +328,25 @@ class WorldTriggerTests(SmallWorld):
 
 
 class ChangeTests(SmallWorld):
-    def test_a_change_must_fit_and_keep_the_lines(self):
+    def test_a_change_must_fit_and_keep_the_lines_of_talks(self):
         for old, new, fits in (
             (b"one", b"two", True),
             (b"missing", b"two", False),
             (b"o", b"0", False),  # Twice.
             (b"one", b"two\n", False),
         ):
-            change = {"file": "a", "old": old.decode(), "new": new.decode()}
+            change = {"file": "a.xml", "old": old.decode(), "new": new.decode()}
             with mock.patch.object(changes, "changes", lambda c=change: [c]):
                 if fits:
-                    self.assertEqual(changes.changed(b"one or", "a"), b"two or")
-                    self.assertEqual(changes.changed(b"one or", "b"), b"one or")
+                    self.assertEqual(changes.changed(b"one or", "a.xml"), b"two or")
+                    self.assertEqual(changes.changed(b"one or", "b.xml"), b"one or")
                 else:
                     with self.assertRaises(ConversionError):
-                        changes.changed(b"one or", "a")
+                        changes.changed(b"one or", "a.xml")
+        # Findings name no lines of maps.
+        change = {"file": "maps/a", "old": "one\n", "new": "one\ntwo\n"}
+        with mock.patch.object(changes, "changes", lambda: [change]):
+            self.assertEqual(changes.changed(b"one\n", "maps/a"), b"one\ntwo\n")
 
     def test_a_whole_conversion_uses_the_changes(self):
         script = "/interfaces/isle/mel.xml"
@@ -382,7 +386,8 @@ class ChangeTests(SmallWorld):
             text = (root / file).read_bytes()
             changed = changes.changed(text, file)
             self.assertNotEqual(changed, text)
-            self.assertEqual(changed.count(b"\n"), text.count(b"\n"))
+            if file.endswith(".xml"):
+                self.assertEqual(changed.count(b"\n"), text.count(b"\n"))
 
 
 class GuardTests(SmallWorld):

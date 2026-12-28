@@ -58,7 +58,7 @@ class ValidateChoicesTest(unittest.TestCase):
         self.assertEqual(self.codes(), set())
         self.assertEqual(list(compare(load_json(ROOT / KEPT), lines_now(self.choices))), [])
 
-    def test_who_has_chosen_nothing_looks_as_before(self):
+    def test_what_whoever_has_chosen_nothing_looks_like(self):
         bodies = {
             row["animation"]: next(body for body in people["bodies"] if body["body"] == row["body"])
             for people in self.choices["peoples"]
@@ -175,6 +175,9 @@ class ValidateChoicesTest(unittest.TestCase):
             for people in self.choices["peoples"]
         }
         self.assertEqual(offers["dwarf"], {})
+        # The first is what whoever makes a character sees first: no tail, and the ears of the body.
+        first = {row["option"]: row["values"][0] for row in self.thelra["offers"]}
+        self.assertEqual([first[number] for number in (EARS, HORNS, TAIL, TAIL_TIP)], [8, 0, 0, 12])
         self.assertEqual(offers["human"], offers["half_elf"])
         more = {number: values - offers["human"].get(number, set()) for number, values in offers["thelra"].items()}
         self.assertEqual(

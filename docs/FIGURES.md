@@ -369,6 +369,8 @@ More kinds may come. A reader skips an option of a kind that it does not know.
   their old pictures until then.
 - **The thelra** have everything that the others have, and more. They wear `hair_parted` or
   `hair_shoulder` and `ears_upright_l` until they choose something else.
+  23 thelra who live in the world have the animations `thelra_male` and `thelra_female` as well, so they
+  get the new bodies too, in plain clothes.
 - **What only thelra get:** the skins from 11 on, `hair_mane`, horns and a tail.
 
 ### More than one colour
@@ -449,7 +451,7 @@ which there are:
 - **They have the colour of the skin,** and `ears_upright_l` and `ears_upright_m` have fur in the colour of the hair.
 - **Under a hat** the renderer takes the stand-in with `_low`, and under every helmet they are gone.
 - **The thelra have ears as pieces too,** and always need some: their own are `ears_upright_l`.
-- Man and woman have theirs on the head, and nobody chooses them yet.
+- Man and woman have theirs on the head, and humans and half-elves cannot choose any yet.
 
 ### Horns and tail
 

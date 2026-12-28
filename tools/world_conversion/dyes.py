@@ -10,6 +10,8 @@ import json
 from pathlib import Path
 from typing import Any, Iterable, Iterator, Mapping, Optional, Sequence
 
+from tools.figure_files import read_figure
+
 from . import ConversionError
 
 
@@ -62,9 +64,7 @@ def read_figures(root: Path) -> dict[str, dict[str, list[str]]]:
     return {
         path.name: {
             piece: [area if isinstance(area, str) else area["material"] for area in shape["areas"]]
-            for piece, shape in json.loads(
-                (path / f"{path.name}.figure.json").read_text(encoding="utf-8")
-            )["shapes"].items()
+            for piece, shape in read_figure(path / f"{path.name}.figure.json")[0]["shapes"].items()
         }
         for path in sorted((root / "figures").glob("*"))
         if path.is_dir()

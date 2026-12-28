@@ -14,7 +14,10 @@ their timing, where each piece is worn, which parts of it can be dyed, and where
 frame lies in the pictures. Its form is `tilewright.figure/1`, which the renderer
 describes in its own `docs/FIGURES.md`.
 
-It names its pictures, which lie beside it. Take the names from there. Each sheet has two:
+Most pieces are in [parts](#parts), files of their own such as `man.robe.json`, which the figure
+file names.
+
+Both name their pictures, which lie beside them. Take the names from there. Each sheet has two:
 
 - `color`: the piece as it is drawn. Gear is grey where it can be dyed. Bodies, hair and
   plain clothes have colours of their own, which a dye replaces.
@@ -34,6 +37,47 @@ pictures at another depth: `cloak_over` is a cloak that lies over a robe. `hair_
 pictures of its own, hair that fits under a helmet, and so has the one of each hair style and of
 what lies over it. The
 renderer chooses stand-ins by itself, so a list of what somebody wears never names them.
+
+## Parts
+
+A figure file has the body, plain clothes and plain hair. All other pieces are in parts, so that a
+page loads what somebody wears and not the whole wardrobe. `parts` in the figure file has a line
+for each: its `file`, which lies beside it, and its `shapes` with their places. So a client knows
+every piece before it loads any part. A part has the form `tilewright.figure-part/1`: pieces as in
+a figure file, and the sheets for them. **A client needs version 1.94.0 of the renderer for these
+files.** Older ones refuse them.
+
+What goes where:
+
+- `forearms`, `hands`, `sleeves`, `shirt`, `trousers`, `boots`, `hair`, `hair_low` and what a body
+  `wears` stay in the figure file.
+- A hair style is one part with all that belongs to it: `hair_braid` has its streaks, tips and
+  shadows, and those for under a helmet. The man's `hair_parted` itself is in the figure file,
+  because it uses the sheets of his plain hair.
+- Every other piece is a part of its own, together with the piece that its `instead` names.
+- Pieces on the same sheet stay together, or it would be loaded twice.
+
+Where a piece lies on the same places as another one, as streaks do on their hair, it says `like`
+and the name of that one instead of repeating the numbers.
+
+**Give a part a new name whenever its content changes,** if browsers may keep it or if somebody may
+have a page open while you replace the files. The renderer refuses a part that does not match its
+figure file, with all pieces in it. The names here stay the same from release to release, so a
+client that puts the files on the web has to do this: name each part by its content, as for the
+pictures, and write that name into `parts` of the figure file. Keep the old parts for as long as
+pages may have the old figure file.
+
+`python3 tools/figure_files.py figures/<body>/*.figure.json` splits figure files where they lie, by
+these rules, which are at its top. It needs Pillow. It first reads the result back and compares
+every value with the file as it was, and writes nothing if one differs. `like` can only give a
+layer more places than it had. The tool looks into the picture and refuses that unless it is
+completely clear there. A piece that lacks a whole side keeps its own numbers, so that the check
+still finds that. Run `python3 tools/validate_figures.py --check` before splitting as well.
+
+The tool can run again on files that are split already, and then changes nothing. A new piece with
+sheets of its own can be added to a figure file as if that had no parts, and the tool moves it. If
+it shares a sheet with a piece in a part, or its `instead` is there, add it to that part and to the
+list in the figure file.
 
 ## Walking and running
 
@@ -312,7 +356,12 @@ release uses another version of tar or gzip.
   half size. Where such a layer shows may differ, too
 - a figure file for sitting with other pieces than the one for standing, or that only one of
   the bodies has
+- a part that has other pieces, places, `pixels`, `frame` or `feet` than its figure file says, a
+  piece or a sheet that is in two files, or an `instead` or `like` that leads into another part
 - a file that no figure file names
+
+It reads each figure file together with its parts, as if it had never been split, and so do the
+other checks here. `read_figure` in `tools/figure_files.py` does that.
 
 It does not read the pictures beyond their size, and it does not check every rule of the
 form. The renderer refuses a figure file that breaks the others.

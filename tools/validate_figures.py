@@ -18,6 +18,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from tools.content_contracts.contracts import ContractError, load_json
+from tools.figure_files import read_figure
 
 
 FOLDER = Path("figures")
@@ -205,14 +206,18 @@ def _sets(folder: Path) -> list[str]:
 def _check_figure(
     folder: Path, path: Path, pixels: int, endings: tuple[str, ...]
 ) -> tuple[list[dict[str, Any]], set[str], Any]:
-    """Check one figure file. Return the findings, its pictures and what the other files share."""
+    """Check one figure file with its parts, as if it was whole.
+
+    Return the findings, the files it names and what the other figure files share.
+    """
 
     found: list[dict[str, Any]] = []
     files: set[str] = set()
     try:
-        figure = load_json(path)
+        figure, parts = read_figure(path)
         if figure["format"] != FORMAT:
             return [{"code": "unknown-format"}], files, None
+        files.update(parts)
         if figure["pixels"] != pixels:
             found.append({"code": "wrong-pixels", "pixels": figure["pixels"], "expected": pixels})
         for name, action in figure["actions"].items():
@@ -259,7 +264,7 @@ def validate(root: Path) -> dict[str, Any]:
                 found, files, shared = _check_figure(folder / body, folder / body / file, pixels, endings)
                 diagnostics += [{"file": f"{body}/{file}", **finding} for finding in found]
                 expected |= {f"{body}/{name}" for name in files}
-                pictures += len(files)
+                pictures += sum(name.endswith(".png") for name in files)
                 both.append(shared)
             if None in both:
                 unread.add(body)

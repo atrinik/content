@@ -22,6 +22,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from tools.content_contracts.contracts import ContractError, load_json, validate_instance
+from tools.figure_files import read_figure
 from tools.validate_wall_kinds import load_animations
 from tools.world_conversion import ConversionError
 from tools.world_conversion.choices import FILE, player_looks
@@ -392,7 +393,7 @@ def read_shapes(root: Path) -> dict[str, dict[str, Any]]:
 
     found: dict[str, dict[str, Any]] = {}
     for path in sorted((root / FIGURES).glob("*/*.figure.json")):
-        figure, name = load_json(path), path.parent.name
+        (figure, _), name = read_figure(path), path.parent.name
         build = figure["bodies"][name]["build"]
         pieces = {piece: shape for piece, shape in figure["shapes"].items() if build in shape["art"]}
         known = found.setdefault(name, pieces)

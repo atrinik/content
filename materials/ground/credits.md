@@ -1,6 +1,6 @@
 # Materials
 
-53 materials, 212 pictures, 62,324,838 bytes. Made with `sprite-material` 1 and, for the 33 coloured and patterned floors, `floors` 1, tools of Seraphina Studios.
+53 materials, 212 pictures, 62,490,684 bytes. Made with `sprite-material` 1 and, for the 33 coloured and patterned floors, `floors` 1, tools of Seraphina Studios.
 Authors: ambientCG, Dario Barresi, Rico Cilliers. Licences of the sources: CC0-1.0.
 Drawn by the tools, without a source: dirt, field, fur1, fur2, granite, grass, gravel, ice, marble, mud, sand, snow, swamp, white3a, white3b, white3c, white3d.
 The grass was made fresher afterwards: red times 1.12, green times 1.38, blue times 1.10.

@@ -1,7 +1,7 @@
 {
   "name": "ostone6",
   "kind": "ground",
-  "map_color": "#c29975",
+  "map_color": "#c39b79",
   "repeat": {
     "width": 768,
     "height": 384
@@ -17,39 +17,39 @@
     "flat": 128,
     "steps_per_pixel": 12
   },
-  "bytes": 1230684,
+  "bytes": 1307644,
   "files": {
     "ostone6.png": {
       "use": "color",
       "scale": 1.0,
       "width": 768,
       "height": 384,
-      "bytes": 495439,
-      "sha256": "7afe94fd64e31b96008fce6c382297ea68e8033368e539a33e8cf132e1b98d1d"
+      "bytes": 523871,
+      "sha256": "85918bb54bda3b5b2cc555d00b2e5df794ab996b7b0584a9e11e74d31d55205a"
     },
     "ostone6-relief.png": {
       "use": "relief",
       "scale": 1.0,
       "width": 768,
       "height": 384,
-      "bytes": 463828,
-      "sha256": "47e2ed634ab0d74c96cfdbe37eec4161b7a7f8ee3ff84b02c67ac99b058ef7a8"
+      "bytes": 497395,
+      "sha256": "35b7f0e42595ad6d15e96d610813123096b374cc247bc6725d5710c640658251"
     },
     "ostone6-half.png": {
       "use": "color",
       "scale": 0.5,
       "width": 384,
       "height": 192,
-      "bytes": 132849,
-      "sha256": "6dba4ca1876e5ae35c79215de6953ef84a839d67fbc590c2786560b60aae3058"
+      "bytes": 142660,
+      "sha256": "22f130acba8c3c06aaf86ba813132f26e0226c8f6179b425782575ea95e20399"
     },
     "ostone6-half-relief.png": {
       "use": "relief",
       "scale": 0.5,
       "width": 384,
       "height": 192,
-      "bytes": 138568,
-      "sha256": "d67cdde2fd571c9be510bfee29c6913ae1b458e52faba18540da74b396748a43"
+      "bytes": 143718,
+      "sha256": "77b2239b611f7d625cde3e45e799e00ceedefbf885f021419d08a53d1b28cf85"
     }
   },
   "sources": {
@@ -88,19 +88,19 @@
   },
   "measured": {
     "relief": 0.115,
-    "brightness": 158.8,
-    "darkest": 0.744,
-    "lightest": 200.8,
-    "seam_side": 1.03,
-    "seam_top": 1.09,
+    "brightness": 161.0,
+    "darkest": 0.747,
+    "lightest": 203.7,
+    "seam_side": 1.08,
+    "seam_top": 1.1,
     "clear": false
   },
   "warnings": [],
   "tools": {
     "floors": {
-      "version": "1",
+      "version": "2",
       "files": {
-        "floors.py": "ea523e0cbbeaa47f1c45a3e8855f1d54c19812e89eb754f98845b86de6822b35",
+        "floors.py": "a795d8253ca3a24ac1baeb4734bed5336694076ce9a2befd43a621141cb3b1c6",
         "pack.py": "e2fbc68ab8db5bb94f8ba3261cc2b802cbf44dc50acef4e051a8019f6794fe30"
       }
     },

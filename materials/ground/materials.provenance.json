@@ -1,10 +1,10 @@
 {
-  "bytes": 62324838,
+  "bytes": 62490684,
   "materials": {
     "blue1": {
       "kind": "ground",
-      "map_color": "#496d81",
-      "bytes": 1634717
+      "map_color": "#35668c",
+      "bytes": 1591014
     },
     "blue2": {
       "kind": "ground",
@@ -153,8 +153,8 @@
     },
     "ostone6": {
       "kind": "ground",
-      "map_color": "#c29975",
-      "bytes": 1230684
+      "map_color": "#c39b79",
+      "bytes": 1307644
     },
     "ostone7": {
       "kind": "ground",
@@ -168,8 +168,8 @@
     },
     "ostone9": {
       "kind": "ground",
-      "map_color": "#7e7c79",
-      "bytes": 1235145
+      "map_color": "#87827b",
+      "bytes": 1367734
     },
     "paving": {
       "kind": "ground",
@@ -395,14 +395,21 @@
         "floors.py": "ea523e0cbbeaa47f1c45a3e8855f1d54c19812e89eb754f98845b86de6822b35",
         "pack.py": "e2fbc68ab8db5bb94f8ba3261cc2b802cbf44dc50acef4e051a8019f6794fe30"
       }
+    },
+    "floors-2": {
+      "version": "2",
+      "files": {
+        "floors.py": "a795d8253ca3a24ac1baeb4734bed5336694076ce9a2befd43a621141cb3b1c6",
+        "pack.py": "e2fbc68ab8db5bb94f8ba3261cc2b802cbf44dc50acef4e051a8019f6794fe30"
+      }
     }
   },
   "outputs": {
     "blue1-half-relief.png": "198f570ae1199496eec02e00d130c06f588144c8f584ef6449c77273fa211862",
-    "blue1-half.png": "7a7916535aceff89daf0ef1c1878994a90097a97b1f0f496cba5a0801cb468fd",
+    "blue1-half.png": "6052a4c60b6bdf68826d595c02135b6119c572fcf26676e689ddfd83371ae941",
     "blue1-relief.png": "27e3ef19289d25faa6eb40e10336786251dd208907504e5acd8933acbefe18cf",
-    "blue1.json": "a157d35f6fe9845bef682aa0c127f17ee2d929aebc1619f90dc187e5c5abce9b",
-    "blue1.png": "d266e797128226437cb79a0207feb2d00b2b9b8591649fba45327b9691a4ade3",
+    "blue1.json": "f06c8a4949698fd27926d137e354e5cf04f7291ff418cc4d4d433e611b059288",
+    "blue1.png": "dab3b072cd1651e58aa91d0b37f0aa58268b8011770b1a45225debe1f5522cad",
     "blue2-half-relief.png": "9becc212bb8c95a2470af7aebd540f5d08b7e771208e0abd7c49ef3acb0a42cb",
     "blue2-half.png": "55c6a12e53bb40c5a83da22d9f8ab6ba3a3b4453508d3e5599ad8e3db51b8303",
     "blue2-relief.png": "9b1ee1b067c37ddea105c3cf1a4a213fd668b447227d4f7fd1ded35a1ca9639c",
@@ -438,7 +445,7 @@
     "cobbles-relief.png": "a656792c96bd058168a4d30dde06b70ad1d11c750f09952269afb3d27a141d55",
     "cobbles.json": "453f93e20c4e3fd5f59393fca57a861f00edce368d75367e9ad5913ee71a2d5f",
     "cobbles.png": "a0425cd86e8bb4988b151b2d34ff5996c45c7c236c04b5edb2038406d1f3abd0",
-    "credits.md": "7eedbff030864bf5523dff612ab59f6cbb8bd45289f1e5dfb3697720e73cd1ac",
+    "credits.md": "7ea8e5fb0a69a032f7c2b7a1eedf6eeb670ed95e08640bf42cf8d6e00d3745bf",
     "dirt-half-relief.png": "2ff7e5e580634c11bd165c40dd0a9dc099587f8f617e2c1790efbed3ed7dce7d",
     "dirt-half.png": "7994c8c97e93ac2d918e9e35fe3e3e6750b260a87cc1b356910a422a279cc29f",
     "dirt-relief.png": "6dcf0464cd333a675925ff14b56984a053a14daf8acc921be42da63c41286a0d",
@@ -549,11 +556,11 @@
     "ostone5-relief.png": "5c0a97c2e5b8c6b989fac9ba3cbe4a6adfd2408b617d57199f819601fe3732ff",
     "ostone5.json": "b0da56eab030e37954e92641c3cb0f55c6d501cd7b18e8b7d7a12315599333de",
     "ostone5.png": "4c2de2e37c5fd84b0ee490e17f54a12ad4de60bb13d482b125ead0f98d1b1c61",
-    "ostone6-half-relief.png": "d67cdde2fd571c9be510bfee29c6913ae1b458e52faba18540da74b396748a43",
-    "ostone6-half.png": "6dba4ca1876e5ae35c79215de6953ef84a839d67fbc590c2786560b60aae3058",
-    "ostone6-relief.png": "47e2ed634ab0d74c96cfdbe37eec4161b7a7f8ee3ff84b02c67ac99b058ef7a8",
-    "ostone6.json": "499808fa8e1be41ab82d79fe9706e7218efa1ecfa89011ae69e4eeadf9de02b9",
-    "ostone6.png": "7afe94fd64e31b96008fce6c382297ea68e8033368e539a33e8cf132e1b98d1d",
+    "ostone6-half-relief.png": "77b2239b611f7d625cde3e45e799e00ceedefbf885f021419d08a53d1b28cf85",
+    "ostone6-half.png": "22f130acba8c3c06aaf86ba813132f26e0226c8f6179b425782575ea95e20399",
+    "ostone6-relief.png": "35b7f0e42595ad6d15e96d610813123096b374cc247bc6725d5710c640658251",
+    "ostone6.json": "f9f9e4a53bdbf78ab07a56bfe569794eccc12d412381266b8f0fc623b85b5b3c",
+    "ostone6.png": "85918bb54bda3b5b2cc555d00b2e5df794ab996b7b0584a9e11e74d31d55205a",
     "ostone7-half-relief.png": "1366de09f18f040b762226a8773ea043478fbb14be70d1856f248b8598e9cb6a",
     "ostone7-half.png": "809ca10114f47691bb1f1c712ab90f9d1ad5937db00d3631aba246b5809b58de",
     "ostone7-relief.png": "d740dc87c018dc9e001c1db0ead966538fdc50993079c0b0646533a7f36f200f",
@@ -564,11 +571,11 @@
     "ostone8-relief.png": "41c468e4ff3e342fd0a7400d1b6af1636b9c6e23cdc0ce9c560b2715bad3d9c5",
     "ostone8.json": "99e7e3788652cc5813b2848927922f1c3013e6b25d3d6166ca0b47b7c5f3c620",
     "ostone8.png": "f1b67ba6c1f88e508a66ead4479d9d2ea85bb347c1b5c00a0a1ff03e74ed6951",
-    "ostone9-half-relief.png": "feaeab8bfb917da6a1c449586f04a7373d33b2b12dbc12e7a10530d876fff918",
-    "ostone9-half.png": "b24d52510551c511cebfe978ace9fa2fc1ffe6c94265bba53e0e7b800c006452",
-    "ostone9-relief.png": "77467d4319ca98f490231e00ab15431ac0a060fe3d49e67aead98f30f9da561a",
-    "ostone9.json": "c45f3e8586f4a08f041ae3c9221a7beb74ce392eca9fa37d8e1734161b3faa15",
-    "ostone9.png": "b08264152d294827ed2399554b89fbb3626fc4672fdd3696b4f9554d85d8ecb5",
+    "ostone9-half-relief.png": "7598a334e13caa31852c28c1f6045ad68adba5c57dd87e308ea35f2eb3392d96",
+    "ostone9-half.png": "5463518572a535ccf012c805091fead1ef8186b7563d2590803ac956eae93366",
+    "ostone9-relief.png": "b3d6de37b5d96b8d814c02e8e14a9046e9c1e4030ec42e6fa6387b7123085c42",
+    "ostone9.json": "3716bcf29a6cff7459803356c51091deebbc29da1e86ec0741ef9e9e9aa15b0b",
+    "ostone9.png": "eeedb374a94c2ac2b59af1cfadba097fcc0a00397830cf3326710c0c93d9ba9a",
     "paving-half-relief.png": "ca1aa56caa9b06d416cc63a050ce026648a782d58a90511654533e8390b652be",
     "paving-half.png": "0c5996e60c95c2a92318ce4bc53a777e4ea102c2eb3d42e1b2cf04ece456dc03",
     "paving-relief.png": "775a411f8fa41ecef29de97c806cbf60e6de7e597b3191a5ee8efae7889dc6ec",

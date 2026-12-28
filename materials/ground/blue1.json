@@ -1,7 +1,7 @@
 {
   "name": "blue1",
   "kind": "ground",
-  "map_color": "#496d81",
+  "map_color": "#35668c",
   "repeat": {
     "width": 768,
     "height": 384
@@ -17,15 +17,15 @@
     "flat": 128,
     "steps_per_pixel": 12
   },
-  "bytes": 1634717,
+  "bytes": 1591014,
   "files": {
     "blue1.png": {
       "use": "color",
       "scale": 1.0,
       "width": 768,
       "height": 384,
-      "bytes": 589901,
-      "sha256": "d266e797128226437cb79a0207feb2d00b2b9b8591649fba45327b9691a4ade3"
+      "bytes": 559394,
+      "sha256": "dab3b072cd1651e58aa91d0b37f0aa58268b8011770b1a45225debe1f5522cad"
     },
     "blue1-relief.png": {
       "use": "relief",
@@ -40,8 +40,8 @@
       "scale": 0.5,
       "width": 384,
       "height": 192,
-      "bytes": 151569,
-      "sha256": "7a7916535aceff89daf0ef1c1878994a90097a97b1f0f496cba5a0801cb468fd"
+      "bytes": 138373,
+      "sha256": "6052a4c60b6bdf68826d595c02135b6119c572fcf26676e689ddfd83371ae941"
     },
     "blue1-half-relief.png": {
       "use": "relief",
@@ -88,19 +88,19 @@
   },
   "measured": {
     "relief": 0.122,
-    "brightness": 103.1,
-    "darkest": 0.771,
-    "lightest": 136.9,
-    "seam_side": 1.0,
-    "seam_top": 1.07,
+    "brightness": 94.0,
+    "darkest": 0.826,
+    "lightest": 117.9,
+    "seam_side": 0.99,
+    "seam_top": 1.1,
     "clear": false
   },
   "warnings": [],
   "tools": {
     "floors": {
-      "version": "1",
+      "version": "2",
       "files": {
-        "floors.py": "ea523e0cbbeaa47f1c45a3e8855f1d54c19812e89eb754f98845b86de6822b35",
+        "floors.py": "a795d8253ca3a24ac1baeb4734bed5336694076ce9a2befd43a621141cb3b1c6",
         "pack.py": "e2fbc68ab8db5bb94f8ba3261cc2b802cbf44dc50acef4e051a8019f6794fe30"
       }
     },

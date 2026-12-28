@@ -26,9 +26,12 @@ change of what a field means raises `version`. The form is
 
 ## Which look a mixed thing gets
 
-`materials/object-mixes.json` gives 7 old pictures of firs three looks each. The names in `of` are kinds, as in
-`object-kinds.json`, and no old picture is in both tables. The form is
-`schemas/object-mixes-v1/object-mixes.schema.json`. Which one stands on a square follows from the square alone, so every client shows the same tree at the same place, today and tomorrow.
+`materials/object-mixes.json` gives 7 old pictures of firs three looks each. The names in `of` are
+kinds, as in `object-kinds.json`, and no old picture is in both tables. The form is
+`schemas/object-mixes-v1/object-mixes.schema.json`. **No client uses it yet.**
+
+Which look stands on a square follows from the square alone, so every client shows the same tree at
+the same place, today and tomorrow.
 
 The hash works with whole numbers of 64 bits without a sign; what runs over is cut off:
 
@@ -39,13 +42,17 @@ hash   = mix(mix(mix(mix(seed) ^ level) ^ x) ^ y)
 
 - `seed` is the entry's seed.
 - `level` is the map's level: 0 on the ground, 1 for the one above, -1 for the one below.
-- `x` and `y` are the square's place in the world, not in its map. For maps without a place in the world, such as the inside of a house, they are the square's place in the map.
+- `x` and `y` are the square's place in the world, not in its map. For maps without a place in the
+  world, such as the inside of a house, they are the square's place in the map. No client has tried
+  this yet.
 - Numbers below 0 are taken in two's complement: -1 is `0xffffffffffffffff`.
 - A thing made of several pictures counts by the square of its foot.
 
-The look: `r = hash mod (sum of all weights)`. Go through `of` in its order and add up the weights; the first look at which the running sum is greater than `r` is the one.
+The look: `r = hash mod (sum of all weights)`. Go through `of` in its order and add up the weights; the
+first look at which the running sum is greater than `r` is the one.
 
-So the order of the list, the seed and the sum of the weights must stay as they are. If one of them changes, trees change their look. To change shares later, keep the sum at 100.
+So the seed, the order of the list and the weights stay as they are. If one of them changes, trees change
+their look. If shares ever have to change, keep the sum at 100: then only some trees change, not nearly all.
 
 In JavaScript:
 
@@ -78,8 +85,8 @@ Values to test with, for seed 7 and the weights 34, 33, 33:
 356 pictures of 348 kinds are in five sheets: `indoors.png` with furniture, chests, doors, torches and
 candles, `outdoors.png` with trees, bushes, plants, mushrooms, rocks, fences and grates,
 `ship-and-more.png` with parts of ships, lamps, bones, branches and flowers,
-`stairs-and-bridges.png` with stairs, ladders, shafts and bridges, and `firs.png` with firs and spruces. All have a relief and a half size. The
-lists have the same form as the one for [plants on the ground](GROUND_THINGS.md#the-pictures), `schemas/thing-kinds-v1/things.schema.json`,
+`stairs-and-bridges.png` with stairs, ladders, shafts and bridges, and `firs.png` with firs and spruces.
+All have a relief and a half size. The lists have the same form as the one for [plants on the ground](GROUND_THINGS.md#the-pictures), `schemas/thing-kinds-v1/things.schema.json`,
 and all rules there hold here too, such as never to mirror a picture.
 
 - **The foot stands on the middle of the thing's square**, at the height of the ground plus the `z` of
@@ -129,10 +136,11 @@ each kind. They are part of `atrinik-content-<version>-materials.tar.gz`.
 
 `python3 tools/validate_wall_kinds.py --check`, part of `tools/validate.py`, fails if
 
-- the table names an old picture that is not in the art, or a kind that is not there
+- one of the two tables names an old picture that is not in the art, or a kind that is not there
 - a kind is in more than one list, or no old picture gets it
 - a name in `shows_nothing` is not in the art, or gets a picture as well
-- an old picture is in both tables, or the weights of a mix are not 100 together
+- an old picture is in both tables, a mix has the same look twice, or its weights are not
+  100 together
 - a picture lies outside its sheet, or its foot outside the picture
 - a sheet is missing or has another size, a colour sheet has no alpha, or a hash in
   `materials.provenance.json` does not fit

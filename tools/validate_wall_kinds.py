@@ -6,8 +6,9 @@ docs/WALL_KINDS.md explains the table. `materials/ground-kinds.json` does the sa
 floors, with the pictures in `materials/ground/`; docs/GROUND_MATERIALS.md explains
 both, and they are checked here too. So are the plants, leaves and stones on some floors, in
 `materials/thing-kinds.json` and `materials/things/`; docs/GROUND_THINGS.md explains these.
-The pictures of furniture, plants, rocks, lamps, ships and more in `materials/objects/` and their table
-`materials/object-kinds.json` are checked as well, and so is `materials/object-mixes.json`; docs/OBJECT_PICTURES.md explains them.
+The pictures of furniture, plants, rocks, lamps, ships and more in `materials/objects/` and their tables
+`materials/object-kinds.json` and `materials/object-mixes.json` are checked as well;
+docs/OBJECT_PICTURES.md explains them.
 So are those of items, `materials/items/` and `materials/item-kinds.json`; docs/ITEM_PICTURES.md
 explains these.
 """
@@ -410,14 +411,17 @@ def _check_objects(
     Return how many old pictures get a new one, and how many get several.
     """
 
-    try:
-        table = load_json(root / OBJECT_TABLE)
-        validate_instance(table, schema)
-        mixes = load_json(root / MIX_TABLE)
-        validate_instance(mixes, mix_schema)
-    except ContractError as error:
-        report.add("object-schema", message=str(error))
+    tables = []
+    for path, form in ((OBJECT_TABLE, schema), (MIX_TABLE, mix_schema)):
+        try:
+            loaded = load_json(root / path)
+            validate_instance(loaded, form)
+            tables.append(loaded)
+        except ContractError as error:
+            report.add("object-schema", file=path.name, message=str(error))
+    if len(tables) < 2:
         return 0, 0
+    table, mixes = tables
     kinds = [kind for sheet in sheets.values() for kind in sheet["kinds"]]
     for kind in sorted({kind for kind in kinds if kinds.count(kind) > 1}):
         report.add("object-in-two-sheets", kind=kind)

@@ -514,6 +514,7 @@ class ValidateWallKindsTest(unittest.TestCase):
             ({"fir.101": self.mix(("fir", 60), ("fir", 40))}, "look-twice"),
             ({"fir.101": self.mix(("fir", 100))}, "object-schema"),
             ({"fir.101": self.mix(("fir", 100), ("tree", 0))}, "object-schema"),
+            ({"fir.101": {**good, "seed": 2**53}}, "object-schema"),
             ({"bow_end.101": good}, "picture-in-two-tables"),
         ):
             self.objects(mixes=mixes, nothing=["bow_end.101"])

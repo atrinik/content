@@ -110,8 +110,7 @@ sit on is written nowhere yet.
 - **They may lack pieces.** `shapes` and `parts` of the figure file name all that it has. If somebody wears one
   thing that is not there, take the whole person from the figure file for standing, and never mix the two.
   With a bow, the weapon and the shield don't count: the bow takes the place of the one and hides the other.
-  `.shoot` lacks only the other weapons, the shields and the pickaxe. On a seat, child and teen have two of
-  their hairs so far.
+  `.shoot` lacks only the other weapons, the shields and the pickaxe, and `.seat` lacks nothing.
 - **What they have is the same** as in the figure file for standing: areas for dyes and rules, but not `points`. All places are
   there, even those that no piece of the set uses. Only `plain` is missing where the set lacks that piece, and
   `wears` of a body names only pieces that the set has.

@@ -51,13 +51,13 @@ The new name is one in `pictures` of `items.json`. Its form is
 - **`materials/object-kinds.json` goes first for what is on a map.** Only `barrel2.101` is in both: that
   table has the barrel that stands there, and this one its icon for bags and lists.
 - **Nothing moves or sparkles.** All eight pictures of the animation of `god_hammer` lead to the same icon,
-  and so do those of 14 others, such as the crystal ball, the wand and the lit torch. The light around a
-  torch comes from the game.
+  and so do those of the crystal ball, the wand, the lit torch and others. The light around a torch
+  comes from the game.
 - **`kettle.101` is a teapot,** so its icon is `teapot`. The picture `kettle` is the one of a dyer.
 - **The pick axe and the mattock** are pickaxes here, and people hold one in the hand.
 
 What is not in the table has no new picture yet: crossbows, belts and skirts, arrows in flight, spells and
-skills, and items that show a thing of the world, such as a chest.
+skills, items that show a thing of the world, such as a chest, and pictures that no item uses.
 
 ## The files
 

@@ -24,7 +24,7 @@ PROTOS = {
     "somebody": {"layer": "living", "kind": "monster", "animation": "human_male"},
     "spawn_point": {"layer": "sys", "kind": "spawn_point"},
     "trap": {"layer": "item", "image": "spikes.101", "is_hidden_from_players": True},
-    "loot": {"layer": "item", "image": "crystal_ball.101"},
+    "loot": {"layer": "item", "image": "some_item.101"},
     "big_a": {"layer": "wall", "image": "gazer_big.101", "part": {"shape": 3, "number": 0}},
     "big_b": {"layer": "wall", "image": "gazer_big.101", "part": {"shape": 3, "number": 1}},
 }
@@ -82,7 +82,7 @@ class OldPicturesTests(unittest.TestCase):
         self.assertEqual(kept["grassd_1.101", WAITS], ("Ground", Row(2, 2)))
         self.assertEqual(kept["water_dk.101", OLD], ("Water and lava", Row(1, 0)))
         self.assertEqual(kept["tree_big.101", WAITS], ("Trees", Row(2, 1)))
-        self.assertEqual(kept["crystal_ball.101", OLD][1], Row(0, 0))
+        self.assertEqual(kept["some_item.101", OLD][1], Row(0, 0))
         self.assertNotIn("spikes.101", {picture for picture, _ in kept})
 
     def test_a_wall_is_new_unless_it_is_more_than_that(self) -> None:
@@ -97,10 +97,10 @@ class OldPicturesTests(unittest.TestCase):
         self.assertIn(OLD, self.states("wall_stone1.d.111")["wall_stone1.d.111"])
 
     def test_carried_things_are_listed_as_on_no_map(self) -> None:
-        key = {"proto": "loot", "fields": {"image": "pearl.101"}}
+        key = {"proto": "loot", "fields": {"image": "other_item.101"}}
         bag = {"proto": "loot", "inventory": [key]}
         self.objects.append(thing("statue", 0, 0, inventory=[bag]))
-        self.assertEqual(self.count().kept["pearl.101", OLD][1], Row(0, 0))
+        self.assertEqual(self.count().kept["other_item.101", OLD][1], Row(0, 0))
 
     def test_creatures_that_do_not_move_show_their_picture(self) -> None:
         still = {"image": "axe.101", "is_animated": False}
@@ -115,7 +115,7 @@ class OldPicturesTests(unittest.TestCase):
         ]))
         count = self.count()
         self.assertEqual(count.kept["kobold", OLD], ("Creatures and people", Row(3, 3)))
-        self.assertEqual(count.kept["crystal_ball.101", OLD][1], Row(0, 0))
+        self.assertEqual(count.kept["some_item.101", OLD][1], Row(0, 0))
         self.assertEqual({look.state for look in count.rows if look.picture == "human_male"}, {NEW})
 
     def test_a_lamp_that_is_out_shows_its_own_picture(self) -> None:
@@ -156,7 +156,7 @@ class OldPicturesTests(unittest.TestCase):
         listed = self.listed()
         self.objects.append(thing("loot", 0, 0))
         lacks, loses = compare(self.count(), listed)
-        self.assertEqual([line.split("\t")[0] for line in lacks], ["crystal_ball.101"])
+        self.assertEqual([line.split("\t")[0] for line in lacks], ["some_item.101"])
         self.assertEqual([line.split("\t")[3] for line in loses], ["0"])
 
     def test_a_new_picture_and_one_that_is_gone(self) -> None:

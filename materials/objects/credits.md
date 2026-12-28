@@ -1,6 +1,6 @@
-# Furniture, carpets, flags, wall pictures, goods, pots, doors, fences, gates, signs, statues, portals, edges, force fields, plants, trees, rocks, ice, crystals, columns, altars, graves, fountains, puddles, marks in the floor, eyes, lamps, bones, ships, carts, stairs, broken walls, dark broken walls and walls of the palace
+# Furniture, carpets, flags, wall pictures, goods, pots, doors, fences, gates, signs, statues, portals, edges, force fields, plants, trees, rocks, ice, crystals, columns, altars, graves, fountains, puddles, marks in the floor, eyes, lamps, bones, ships, carts, stairs, broken walls, dark broken walls, walls of the palace, passages through the ruins and a telescope
 
-2253 pictures, drawn by Seraphina Studios: the puddles, the marks in the floor, the eyes, the stones that shoot, the broken walls, the dark broken walls and the walls of the palace by code, all others from its own 3D models.
+2260 pictures, drawn by Seraphina Studios: the puddles, the marks in the floor, the eyes, the stones that shoot, the broken walls, the dark broken walls, the walls of the palace and the passages through the ruins by code, all others from its own 3D models.
 
 Author: Seraphina Studios. Licence: CC-BY-4.0.
 
@@ -14,6 +14,7 @@ Author: Seraphina Studios. Licence: CC-BY-4.0.
 - The sides of the stones that shoot: the material `grey-blocks` in `materials/`, made from the 3TD Fantasy Ruins Pack by Ron Kapaun/3TD Studios, CC0 1.0, https://opengameart.org/node/30813
 - The stone of the broken walls: the material `cut-stone` in `materials/`, made from the 3TD Fantasy Ruins Pack by Ron Kapaun/3TD Studios, CC0 1.0, https://opengameart.org/node/30813
 - The stone of the dark broken walls: the material `grey-blocks` in `materials/`, darkened; made from the 3TD Fantasy Ruins Pack by Ron Kapaun/3TD Studios, CC0 1.0, https://opengameart.org/node/30813
+- The stone of the passages through the ruins: the materials `cut-stone` and `coping` in `materials/`, made from the 3TD Fantasy Ruins Pack by Ron Kapaun/3TD Studios, CC0 1.0, https://opengameart.org/node/30813
 - Everything else is own work, also where the table names a pack: flames, candle poles, flasks and cups; for the five flowers with petals from the pack also their leaves and stems.
 
 No old picture of the game was used as a source.
@@ -1730,6 +1731,8 @@ No old picture of the game was used as a source.
 | ruin-hollow | own work | - | Rock Face 03 |
 | ruin-leaning | own work | - | Rock Face 03 |
 | ruin-low | own work | - | Rock Face 03 |
+| ruin-passage-1 | 3TD Fantasy Ruins Pack | the materials `cut-stone` and `coping`, for the stone | - |
+| ruin-passage-2 | 3TD Fantasy Ruins Pack | the materials `cut-stone` and `coping`, for the stone | - |
 | ruin-slab-east | own work | - | Rock Face 03 |
 | ruin-slab-north | own work | - | Rock Face 03 |
 | ruin-stones-one-block | own work | - | Rock Face 03 |
@@ -2061,6 +2064,10 @@ No old picture of the game was used as a source.
 | standing-stones-south-west | own work | - | Rock Face 03 |
 | standing-stones-west | own work | - | Rock Face 03 |
 | starfish | own work | - | Rock Face 03 |
+| statue-angel-white-north | Universal Base Characters | Hair_Buns, head of Superhero_Female_FullBody | - |
+| statue-angel-white-north | own work | - | - |
+| statue-angel-white-south | Universal Base Characters | Hair_Buns, head of Superhero_Female_FullBody | - |
+| statue-angel-white-south | own work | - | - |
 | statue-dwarf-golden-east | own work | - | - |
 | statue-dwarf-golden-east | own work | - | Rock Face 03 |
 | statue-dwarf-golden-south | own work | - | - |
@@ -2078,6 +2085,8 @@ No old picture of the game was used as a source.
 | statue-player-black | Universal Base Characters | Hair_Buzzed, head of Superhero_Male_FullBody | - |
 | statue-player-white-east | Universal Base Characters | Hair_Buzzed, head of Superhero_Male_FullBody | - |
 | statue-player-white-south | Universal Base Characters | Hair_Buzzed, head of Superhero_Male_FullBody | - |
+| statue-red-bird-sitting | own work | - | - |
+| statue-red-bird-wings-raised | own work | - | - |
 | statue-rider-east | Universal Base Characters | Hair_Beard, head of Superhero_Male_FullBody | Rock Face 03 |
 | statue-rider-south | Universal Base Characters | Hair_Beard, head of Superhero_Male_FullBody | Rock Face 03 |
 | statue-sage-black | Universal Base Characters | Hair_Beard, Hair_SimpleParted, head of Superhero_Male_FullBody | - |
@@ -2139,6 +2148,7 @@ No old picture of the game was used as a source.
 | table-small-south | Fantasy Props MegaKit | Workbench | Planks 037 A |
 | table-small-south-cup | Fantasy Props MegaKit | Workbench | Planks 037 A |
 | table-small-south-flask | Fantasy Props MegaKit | Workbench | Planks 037 A |
+| telescope-large | own work | - | Planks 037 A |
 | tent-green-east | own work | - | Planks 037 A |
 | tent-green-south | own work | - | Planks 037 A |
 | tent-large-green-east | own work | - | Planks 037 A |

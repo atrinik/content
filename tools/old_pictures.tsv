@@ -64,8 +64,8 @@ amulet_silver.101	All else	waits	0	0
 amulet_tin.101	All else	waits	0	0
 ancus.101	All else	waits	0	0
 angel_warrior	Creatures and people	old	0	0
-angel_warrior.211	All else	old	1	0
-angel_warrior.251	All else	old	3	0
+angel_warrior.211	All else	waits	1	0
+angel_warrior.251	All else	waits	3	0
 announcement.111	Lamps, fences, doors and signs	waits	19	2
 announcement.171	Lamps, fences, doors and signs	waits	12	1
 ant_queen	Creatures and people	waits	1	0
@@ -402,8 +402,8 @@ cannon.171	All else	waits	4	0
 cape.101	All else	waits	0	0
 cape_red.101	All else	waits	0	0
 card.101	All else	waits	0	0
-cardinal_giant.151	All else	old	4	0
-cardinal_giant.231	All else	old	1	0
+cardinal_giant.151	All else	waits	4	0
+cardinal_giant.231	All else	waits	1	0
 carpet1.101	Carpets and wall pictures	waits	1023	101
 carpet1.111	Carpets and wall pictures	waits	420	25
 carpet1.121	Carpets and wall pictures	waits	3	0
@@ -1319,8 +1319,8 @@ fwall_plant.d.101	Walls	old	426	0
 fwall_rock1.d.101	Rock and slopes	waits	2639	0
 fwall_rock2.d.101	Rock and slopes	waits	1527	0
 fwall_rock3.d.101	Rock and slopes	waits	1729	0
-fwall_ruin1a.d.101	Walls	old	2	0
-fwall_ruin1b.d.101	Walls	old	2	0
+fwall_ruin1a.d.101	Walls	waits	2	0
+fwall_ruin1b.d.101	Walls	waits	2	0
 fwall_sand1a.d.101	Rock and slopes	waits	1246	761
 fwall_sand1b.d.101	Rock and slopes	waits	1237	740
 gate_door1.111	Lamps, fences, doors and signs	waits	8	0
@@ -2815,7 +2815,7 @@ target.111	All else	waits	6	0
 target.131	All else	waits	2	0
 teabag.101	All else	waits	1	0
 teddy.101	All else	waits	0	0
-telescope_large.101	Effects	old	1	0
+telescope_large.101	Effects	waits	1	0
 ten_kilo.101	All else	waits	1	0
 tent_large.131	All else	waits	0	0
 tent_large.151	All else	waits	0	0

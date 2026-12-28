@@ -7,7 +7,7 @@ draw the world from pictures. Some come from changed copies of the models, so th
 
 ## The table
 
-`pictures` has the whole names of 2,064 old pictures, such as `bed_1a.111`. Each says
+`pictures` has the whole names of 2,071 old pictures, such as `bed_1a.111`. Each says
 
 - `kind`: the new picture, a name in one of the lists in `materials/objects/`, such as `indoors.json`.
   Each name is in only one of them.
@@ -18,7 +18,8 @@ draw the world from pictures. Some come from changed copies of the models, so th
   full height already. Only walls and columns of the palace have it, mostly the same picture as in `kind`.
   The full block `wall_palace_37` has a low one in `kind`, for where the map does not double it. Without
   `doubled`, draw `kind` twice, as the old picture: the drum `stone-drum` becomes a pillar that way. No
-  entry has both `raised` and `doubled`.
+  entry has both `raised` and `doubled`. A client that does not know this field must keep the old picture
+  of every name that has it, or these walls would stand on top of themselves.
 - `lowers`: how many pixels lower the top of the new picture is than that of the old one. Only the
   small tables have it. What stands on such a table comes down by as much.
 
@@ -88,7 +89,7 @@ Values to test with, for seed 7 and the weights 34, 33, 33:
 
 ## The pictures
 
-2,253 pictures of 2,245 kinds are in 64 sheets:
+2,260 pictures of 2,252 kinds are in 66 sheets:
 
 | Sheet | What is in it |
 |---|---|
@@ -120,6 +121,8 @@ Values to test with, for seed 7 and the weights 34, 33, 33:
 | `broken-walls` | Broken walls between the whole walls of ruins. They stand, and a client draws them as pictures, as `materials/kinds.json` says |
 | `broken-dark-walls` | The same between the whole dark walls |
 | `palace-walls` | Walls, columns, corners, a low block and stained glass of the palace, in warm stone. They stand in the middle of their squares, not on the edges, so a client draws them as pictures too |
+| `telescope-bird-angel` | A telescope, statues of a red bird, and the statue of an angel in white marble |
+| `ruin-passages` | Two low blocks of cut stone in ruins that one can walk through, as the ones beside them |
 | `crystals-graves-bones` | Crystals, rubble in caves, graves, bowls of fire, bones and hanging skeletons |
 | `fallen-creatures` | What is left of people, animals, goblins, golems and insects after a fight |
 | `corrected-again` | A barrel, a keg, reeds, two anvils, a stone table and a coffin |
@@ -155,6 +158,10 @@ and all rules there hold here too, such as never to mirror a picture.
   relief is flat.
 - **Not every movement goes round.** Gates, levers and the portcullis go one way and back, and `burnout` and `fire_trail`
   run once and stop.
+- **The statue of the angel** goes by pictures of a creature, `angel_warrior.211` and `.251`. If the creature gets
+  a look of its own some day, the statue has to keep this one.
+- **The two blocks of `ruin-passages`** are in `materials/kinds.json` too, as `ruin-block`. The same holds for them as
+  for the low wall of ponds.
 - **The low wall of ponds,** `flagwall_short_brick1`, is in `materials/kinds.json` too, as `low-stone-edge`. A client that
   draws it as a wall keeps doing so, and takes the picture only where it could not.
 - **Burning wall torches** have three moments. The old names `.111` to `.114` show the first, second,

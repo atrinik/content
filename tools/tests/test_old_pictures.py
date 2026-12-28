@@ -96,10 +96,10 @@ class OldPicturesTests(unittest.TestCase):
         self.assertIn(OLD, self.states("wall_stone1.d.111")["wall_stone1.d.111"])
 
     def test_carried_things_are_listed_as_on_no_map(self) -> None:
-        key = {"proto": "loot", "fields": {"image": "key_green.111"}}
+        key = {"proto": "loot", "fields": {"image": "pearl.101"}}
         bag = {"proto": "loot", "inventory": [key]}
         self.objects.append(thing("statue", 0, 0, inventory=[bag]))
-        self.assertEqual(self.count().kept["key_green.111", OLD][1], Row(0, 0))
+        self.assertEqual(self.count().kept["pearl.101", OLD][1], Row(0, 0))
 
     def test_creatures_count_where_they_come_from(self) -> None:
         self.objects.append(thing("spawn_point", 0, 0, inventory=[
@@ -114,7 +114,8 @@ class OldPicturesTests(unittest.TestCase):
         lamp = {"layer": "item", "kind": "lamp", "image": "lamp_unlit.101", "animation": "lamp"}
         self.protos |= {"lamp": {**lamp, "is_animated": False}, "burning": {**lamp, "is_animated": True}}
         self.objects = [thing("lamp", 0, 0)]
-        self.assertIn("lamp_unlit.101", {look.picture for look in self.count().rows})
+        shown = {look.picture: row for look, row in self.count().rows.items()}
+        self.assertEqual([shown[name].everywhere for name in ("lamp_lit1.101", "lamp_unlit.101")], [0, 1])
         self.objects = [thing("lamp", 0, 0, fields={"is_animated": True})]
         shown = {look.picture: row for look, row in self.count().rows.items()}
         self.assertEqual([shown[name].everywhere for name in ("lamp_lit1.101", "lamp_unlit.101")], [1, 0])

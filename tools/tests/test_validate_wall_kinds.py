@@ -529,7 +529,7 @@ class ValidateWallKindsTest(unittest.TestCase):
             **changes,
         }
         (folder / "items.json").write_text(json.dumps(about), encoding="utf-8")
-        self.icons({"bed.101": "pot_red"})
+        self.icons({"wall_stone.d.111": "pot_red"})
         for name in ("pot", "pot-half", *(name + end for name in about["pictures"] for end in ("", "-half"))):
             (folder / f"{name}.png").write_bytes(RELIEF)
         for name in ("pot-guide", "pot-half-guide"):
@@ -550,8 +550,8 @@ class ValidateWallKindsTest(unittest.TestCase):
         self.items()
         self.assertEqual(self.codes(), [])
         for pictures, found in (
-            ({"gone.101": "pot_red"}, "no-such-picture"), ({"bed.101": "gone"}, "unknown-item"),
-            ({"bed.101": {"kind": "pot_red"}}, "icon-schema"), ({"bed.101": "pot"}, "unknown-item"),
+            ({"gone.101": "pot_red"}, "no-such-picture"), ({"wall_stone.d.111": "gone"}, "unknown-item"),
+            ({"wall_stone.d.111": {"kind": "pot_red"}}, "icon-schema"), ({"wall_stone.d.111": "pot"}, "unknown-item"),
         ):
             with self.subTest(found):
                 self.icons(pictures)

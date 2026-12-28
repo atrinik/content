@@ -315,9 +315,11 @@ class Count:
         for name in world.own:
             fields = world.fields(name)
             look = shown(fields, fields.get("layer", "sys"), art)
-            # Some items have another picture in a bag, which nobody sees on a map.
-            bag = _seen(fields.get("inventory_picture", ""), {}, "item", art)
-            for one in (look, bag):
+            # Some items have another picture in a bag, and a lamp one for when it burns.
+            others = [fields.get("inventory_picture", "")]
+            if fields.get("kind") == "lamp":
+                others += art.frames(fields.get("animation", ""), 0)[:1]
+            for one in (look, *(_seen(other, {}, "item", art) for other in others)):
                 if one is not None and one not in everywhere:
                     everywhere[one] = 0
         self.rows = {look: Row(everywhere[look], first[look]) for look in everywhere}

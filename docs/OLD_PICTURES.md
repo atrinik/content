@@ -33,10 +33,10 @@ animation, whatever its number of pictures. Every picture is in one of three sta
   further on in it goes unnoticed.
 - **The first area** is the region of Brynknot and the island where new characters begin.
 - **A thing shows its animation** only if it is animated or has directions, as in the server. A lamp
-  that is out shows its own picture.
+  that is out shows its own picture, and the burning one is in the list with the number 0.
 - **Icons in windows are not told apart** from the same picture in the world. The pictures that
-  items have only in a bag, and those of things that are on no map, such as loot and spells, are in the list with the number 0, but
-  the first line does not count them.
+  items have only in a bag, and those of things that are on no map, such as loot and spells, are in
+  the list with the number 0, but the first line does not count them.
 
 When the web client draws one of the waiting replacements, change `Pictures` or `shown` in
 `tools/old_pictures.py` so that these become `new`.

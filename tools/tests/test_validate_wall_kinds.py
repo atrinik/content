@@ -9,7 +9,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from tools.validate_wall_kinds import OBJECT_SHEETS, ROOT, _unsupported, looks, main, validate
+from tools.validate_wall_kinds import ROOT, _unsupported, looks, main, validate
 
 
 ARCHETYPES = """Object stone
@@ -79,15 +79,77 @@ TABLE = {
     ],
 }
 
-# The looks of mixed trees, in the order that decides which tree stands where.
+# The looks of mixed trees and pillars, in the order that decides which one stands where.
 KEPT = {
+    "au_tree1.101": ("tree-ball", "tree-ball-b", "tree-ball-2"),
+    "au_tree2.101": ("tree-airy-big", "tree-airy-big-b", "tree-airy-big-2"),
+    "au_tree3.101": ("autumn-fir-boughs", "autumn-fir-needles", "autumn-fir-dense"),
+    "lo_tree1.101": ("tree-old-round", "tree-old-round-2"),
+    "lo_tree2.101": ("tree-old-bent", "tree-old-bent-2"),
+    "lo_tree3.101": ("tree-old-slim", "tree-old-slim-2"),
+    "lo_tree5.101": ("tree-ancient-moss", "tree-ancient-moss-2", "tree-ancient-moss-3"),
+    "lo_tree6.101": ("tree-ancient-rocks", "tree-ancient-rocks-2", "tree-ancient-rocks-3"),
+    "lo_tree7.101": ("tree-giant", "tree-giant-2", "tree-giant-3"),
+    "pillar_blue7.101": ("ice-slim", "ice-slim-2", "ice-slim-3"),
+    "snowy_autree2.101": ("tree-ball-snow", "tree-ball-snow-2"),
+    "snowy_pinetree1.101": ("snowy-fir-boughs-narrow", "snowy-fir-needles-narrow", "snowy-fir-dense"),
+    "snowy_pinetree2.101": (
+        "snowy-fir-boughs-narrow-white", "snowy-fir-needles-narrow-white", "snowy-fir-dense-white",
+    ),
+    "snowy_tree1.101": ("tree-leafy-snow", "tree-leafy-snow-2"),
+    "snowy_tree2.101": ("tree-leafy-snow-3", "tree-leafy-snow-4"),
+    "snowy_tree_big1.101": ("snowy-fir-boughs", "snowy-fir-needles", "snowy-fir-dense-wide"),
+    "snowy_tree_big2.101": ("snowy-fir-boughs-white", "snowy-fir-needles-white", "snowy-fir-dense-wide-white"),
+    "snowy_treeb1.101": ("snowy-blue-fir-boughs-small", "snowy-blue-fir-needles-small"),
+    "tree20.101": ("tree-loose-yellow", "tree-loose-b-yellow"),
+    "tree21.101": ("tree-loose-orange", "tree-loose-b-orange"),
+    "tree22.101": ("tree-loose-lime", "tree-loose-b-lime"),
+    "tree23.101": ("tree-loose-green", "tree-loose-b-green"),
+    "tree24.101": ("tree-loose-copper", "tree-loose-b-copper"),
+    "tree25.101": ("tree-loose-gold", "tree-loose-b-gold"),
+    "tree26.101": ("tree-leafy-thin", "tree-leafy-thin-2"),
+    "tree27.101": ("tree-bare", "tree-bare-2"),
+    "tree28.101": ("tree-leafy-green", "tree-leafy-b-green", "tree-leafy-green-2"),
+    "tree29.101": ("tree-leafy-gold", "tree-leafy-b-gold", "tree-leafy-gold-2"),
+    "tree31.101": ("tree-leafy-lime", "tree-leafy-b-lime", "tree-leafy-lime-2"),
+    "tree32.101": ("blue-fir-boughs-dark", "blue-fir-needles-dark", "blue-fir-dense-dark"),
     "tree33.101": ("spruce-needles-dark", "spruce-boughs-dark", "spruce-dense-dark"),
+    "tree34.101": ("tree-red", "tree-red-2"),
     "tree35.101": ("spruce-needles-small", "spruce-boughs-small", "spruce-dense-small"),
+    "tree39.101": ("shrub-tree-orange", "shrub-tree-b-orange"),
+    "tree40.101": ("shrub-tree-yellow", "shrub-tree-b-yellow"),
+    "tree41.101": ("shrub-tree-pale", "shrub-tree-b-pale"),
+    "tree42.101": ("shrub-tree-pale-2", "shrub-tree-b-pale-2"),
+    "tree44.101": ("blue-fir-boughs-green", "blue-fir-needles-green", "blue-fir-dense-green"),
     "tree45.101": ("spruce-needles", "spruce-boughs", "spruce-dense"),
+    "tree47.101": ("palm", "palm-2"),
+    "tree48.101": ("blue-fir-boughs-small", "blue-fir-needles-small"),
+    "tree_a_03.101": ("cypress-green", "cypress-b-green"),
+    "tree_a_03.102": ("cypress-green", "cypress-b-green"),
+    "tree_a_03.103": ("cypress-green", "cypress-b-green"),
+    "tree_a_03.104": ("cypress-green", "cypress-b-green"),
+    "tree_a_04.101": ("birch-small-green", "birch-small-b-green"),
+    "tree_a_04.102": ("birch-small-green", "birch-small-b-green"),
+    "tree_a_04.103": ("birch-small-green", "birch-small-b-green"),
+    "tree_a_04.104": ("birch-small-green", "birch-small-b-green"),
+    "tree_a_07.101": ("cypress-olive", "cypress-b-olive"),
+    "tree_a_07.102": ("cypress-olive", "cypress-b-olive"),
+    "tree_a_07.103": ("cypress-olive", "cypress-b-olive"),
+    "tree_a_07.104": ("cypress-olive", "cypress-b-olive"),
+    "tree_a_08.101": ("birch-small-blue", "birch-small-b-blue"),
+    "tree_a_08.102": ("birch-small-blue", "birch-small-b-blue"),
+    "tree_a_08.103": ("birch-small-blue", "birch-small-b-blue"),
+    "tree_a_08.104": ("birch-small-blue", "birch-small-b-blue"),
+    "tree_b.101": ("sapling", "sapling-2"),
+    "tree_big2.101": ("tree-airy", "tree-airy-b", "tree-airy-2"),
     "tree_big4.101": ("fir-needles-small", "fir-boughs-small", "fir-dense-small"),
     "tree_big4b.101": ("fir-needles", "fir-boughs", "fir-dense-wide"),
     "tree_big5.101": ("fir-needles-small-2", "fir-boughs-small-2", "fir-dense-small-2"),
     "tree_big5b.101": ("fir-needles-narrow", "fir-boughs-narrow", "fir-dense"),
+    "tree_big7.101": ("poplar", "poplar-b"),
+    "tree_big7b.101": ("poplar-2", "poplar-b-2"),
+    "tree_huge.101": ("tree-huge", "tree-huge-2"),
+    "tree_huge2.101": ("tree-huge-3", "tree-huge-4"),
 }
 
 
@@ -464,19 +526,17 @@ class ValidateWallKindsTest(unittest.TestCase):
         self.things(sheet={"sheets": {"full": size, "half": size}})
         self.assertEqual(self.codes(), ["size-of-picture"])
 
-    def objects(self, pictures=None, kinds=("bed", "tree", "bow", "hull", "stairs", "fir"), nothing=None, place=None, mixes=None) -> None:
+    def objects(self, pictures=None, kinds=("bed", "tree", "bow", "fir"), nothing=None, place=None, mixes=None) -> None:
         """Write a piece of furniture, a plant, their table and their record."""
 
         self.draw("indoors/bed.101")
         self.draw("outdoors/tree.101")
         self.draw("ship/bow.101")
         self.draw("ship/bow_end.101")
-        self.draw("ship/hull.101")
-        self.draw("stairs/stairs.101")
         self.draw("trees/fir.101")
         folder = self.root / "materials" / "objects"
         folder.mkdir(exist_ok=True)
-        for name, kind in zip((about.removesuffix(".json") for about in OBJECT_SHEETS), kinds, strict=True):
+        for name, kind in zip(("indoors", "outdoors", "ship-and-more", "firs"), kinds, strict=True):
             size = {"size": [8, 8], "color": f"{name}.png", "relief": f"{name}-relief.png"}
             whole = [1, 1, 4, 5, 2, 5]
             about = {
@@ -494,7 +554,7 @@ class ValidateWallKindsTest(unittest.TestCase):
         }
         (folder / "materials.provenance.json").write_text(json.dumps({"outputs": outputs}), encoding="utf-8")
         pictures = pictures or {"bed.101": {"kind": "bed"}, "tree.101": {"kind": "tree"}}
-        pictures = {"bow.101": {"kind": "bow"}, "hull.101": {"kind": "hull"}, "stairs.101": {"kind": "stairs"}, **pictures}
+        pictures = {"bow.101": {"kind": "bow"}, **pictures}
         table = {"version": 1, "pictures": pictures, **({} if nothing is None else {"shows_nothing": nothing})}
         (self.root / "materials" / "object-kinds.json").write_text(json.dumps(table), encoding="utf-8")
         mixes = mixes or {"fir.101": self.mix(("fir", 60), ("bow", 40))}
@@ -543,14 +603,11 @@ class ValidateWallKindsTest(unittest.TestCase):
         squares = [(0, 0, 0), (0, 1, 0), (0, 0, 1), (0, -1, -1), (0, 24, 0), (0, 1000, 2000), (1, 48, 1656), (-1, 48, 1656)]
         mixes = json.loads((ROOT / "materials" / "object-mixes.json").read_text(encoding="utf-8"))["pictures"]
         for picture, looks in KEPT.items():
-            first, second, third = looks
+            weights, picks = {2: ((50, 50), "01010100"), 3: ((34, 33, 33), "11120200")}[len(looks)]
             self.assertEqual(
-                [(part["look"], part["weight"]) for part in mixes[picture]["of"]], [(first, 34), (second, 33), (third, 33)]
+                [(part["look"], part["weight"]) for part in mixes[picture]["of"]], [*zip(looks, weights, strict=True)]
             )
-            self.assertEqual(
-                [pick(mixes[picture], *square) for square in squares],
-                [second, second, second, third, first, third, first, first],
-            )
+            self.assertEqual([pick(mixes[picture], *square) for square in squares], [looks[int(at)] for at in picks])
         self.assertEqual(sorted(KEPT), sorted(mixes), "Add a new mix here, too.")
 
     def test_objects_replace_old_pictures(self):
@@ -567,7 +624,7 @@ class ValidateWallKindsTest(unittest.TestCase):
         ):
             self.objects({**bed, **more})
             self.assertEqual(self.codes(), [code], more)
-        self.objects({"bed.101": {"kind": "bed"}}, kinds=("bed", "bed", "bow", "hull", "stairs", "fir"))
+        self.objects({"bed.101": {"kind": "bed"}}, kinds=("bed", "bed", "bow", "fir"))
         self.assertEqual(self.codes(), ["object-in-two-sheets"])
 
     def test_some_old_pictures_show_nothing(self):
@@ -592,6 +649,8 @@ class ValidateWallKindsTest(unittest.TestCase):
         self.assertEqual(self.codes(), ["file-of-no-material"])
         (folder / "old.png").unlink()
         (folder / "outdoors.json").unlink()
+        self.assertEqual(self.codes(), ["file-of-no-material", "record-of-another-file", "unknown-object"])
+        (folder / "outdoors.json").write_text("{}", encoding="utf-8")
         self.assertEqual(self.codes(), ["sheet-schema"])
         self.objects()
         (self.root / "materials" / "object-kinds.json").unlink()

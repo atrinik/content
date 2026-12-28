@@ -19,32 +19,32 @@ abyss_nw2.101	Edges and stains on the ground	old	8	0
 abyss_w1.101	Edges and stains on the ground	old	29	0
 abyss_w2.101	Edges and stains on the ground	old	6	0
 agnes	Creatures and people	old	1	0
-altar_dalosha.111	Statues, altars and pillars	old	2	0
-altar_dalosha.131	Statues, altars and pillars	old	3	0
-altar_default.111	Statues, altars and pillars	old	4	0
-altar_default.131	Statues, altars and pillars	old	3	0
-altar_drolaxi.111	Statues, altars and pillars	old	2	0
-altar_drolaxi.131	Statues, altars and pillars	old	1	0
-altar_elathiel.111	Statues, altars and pillars	old	9	0
-altar_elathiel.131	Statues, altars and pillars	old	8	1
-altar_grumthar.111	Statues, altars and pillars	old	1	0
-altar_grumthar.131	Statues, altars and pillars	old	5	0
-altar_grunhilde.111	Statues, altars and pillars	old	1	0
-altar_grunhilde.131	Statues, altars and pillars	old	3	0
-altar_jotarl.111	Statues, altars and pillars	old	1	0
-altar_jotarl.131	Statues, altars and pillars	old	1	0
-altar_rashindel.111	Statues, altars and pillars	old	1	0
-altar_rashindel.131	Statues, altars and pillars	old	1	0
-altar_rogroth.111	Statues, altars and pillars	old	1	0
-altar_rogroth.131	Statues, altars and pillars	old	1	0
-altar_shaligar.111	Statues, altars and pillars	old	0	0
-altar_shaligar.131	Statues, altars and pillars	old	2	0
-altar_terria.111	Statues, altars and pillars	old	2	0
-altar_terria.131	Statues, altars and pillars	old	1	0
-altar_tylowyn.111	Statues, altars and pillars	old	1	0
-altar_tylowyn.131	Statues, altars and pillars	old	1	0
-altar_zechna.111	Statues, altars and pillars	old	4	0
-altar_zechna.131	Statues, altars and pillars	old	2	0
+altar_dalosha.111	Statues, altars and pillars	waits	2	0
+altar_dalosha.131	Statues, altars and pillars	waits	3	0
+altar_default.111	Statues, altars and pillars	waits	4	0
+altar_default.131	Statues, altars and pillars	waits	3	0
+altar_drolaxi.111	Statues, altars and pillars	waits	2	0
+altar_drolaxi.131	Statues, altars and pillars	waits	1	0
+altar_elathiel.111	Statues, altars and pillars	waits	9	0
+altar_elathiel.131	Statues, altars and pillars	waits	8	1
+altar_grumthar.111	Statues, altars and pillars	waits	1	0
+altar_grumthar.131	Statues, altars and pillars	waits	5	0
+altar_grunhilde.111	Statues, altars and pillars	waits	1	0
+altar_grunhilde.131	Statues, altars and pillars	waits	3	0
+altar_jotarl.111	Statues, altars and pillars	waits	1	0
+altar_jotarl.131	Statues, altars and pillars	waits	1	0
+altar_rashindel.111	Statues, altars and pillars	waits	1	0
+altar_rashindel.131	Statues, altars and pillars	waits	1	0
+altar_rogroth.111	Statues, altars and pillars	waits	1	0
+altar_rogroth.131	Statues, altars and pillars	waits	1	0
+altar_shaligar.111	Statues, altars and pillars	waits	0	0
+altar_shaligar.131	Statues, altars and pillars	waits	2	0
+altar_terria.111	Statues, altars and pillars	waits	2	0
+altar_terria.131	Statues, altars and pillars	waits	1	0
+altar_tylowyn.111	Statues, altars and pillars	waits	1	0
+altar_tylowyn.131	Statues, altars and pillars	waits	1	0
+altar_zechna.111	Statues, altars and pillars	waits	4	0
+altar_zechna.131	Statues, altars and pillars	waits	2	0
 ambercoin.101	All else	waits	0	0
 amphora1.101	Furniture, chests and pottery	old	38	1
 amphora1_water.101	Furniture, chests and pottery	old	2	0
@@ -77,7 +77,7 @@ anvil.131	Furniture, chests and pottery	old	2	1
 anvil_big.111	Furniture, chests and pottery	old	14	2
 anvil_big.131	Furniture, chests and pottery	old	2	0
 apple.101	All else	waits	1	0
-apple_tree.101	Trees	old	26	0
+apple_tree.101	Trees	waits	26	0
 apricot.101	All else	waits	0	0
 archer	Creatures and people	old	42	0
 arrow.101	All else	waits	2	0
@@ -87,9 +87,9 @@ arrow_woodlanders.101	All else	waits	0	0
 ash.101	All else	waits	0	0
 asteroid.101	Effects	old	0	0
 athame.101	All else	waits	0	0
-au_tree1.101	Trees	old	130	0
-au_tree2.101	Trees	old	92	0
-au_tree3.101	Trees	old	119	0
+au_tree1.101	Trees	waits	130	0
+au_tree2.101	Trees	waits	92	0
+au_tree3.101	Trees	waits	119	0
 axe.101	All else	waits	1	0
 axe_2h.101	All else	waits	0	0
 axe_2h_battle.101	All else	waits	0	0
@@ -382,15 +382,15 @@ buckler.101	All else	waits	0	0
 bullet.101	All else	waits	0	0
 burnout.101	All else	old	1	0
 cactus.101	Trees	old	0	0
-cactus1.101	Trees	old	19	0
+cactus1.101	Trees	waits	19	0
 cactus10.101	Trees	old	0	0
 cactus11.101	Trees	old	0	0
 cactus12.101	Trees	old	0	0
 cactus13.101	Trees	old	0	0
-cactus2.101	Trees	old	23	0
-cactus3.101	Trees	old	18	0
-cactus4.101	Trees	old	12	0
-cactus5.101	Trees	old	25	0
+cactus2.101	Trees	waits	23	0
+cactus3.101	Trees	waits	18	0
+cactus4.101	Trees	waits	12	0
+cactus5.101	Trees	waits	25	0
 cactus6.101	Trees	old	0	0
 cactus7.101	Trees	old	0	0
 cactus8.101	Trees	old	0	0
@@ -594,11 +594,11 @@ cave_deco_w3.u.131	Rock and slopes	old	1	0
 cave_deco_w3.u.151	Rock and slopes	old	4	0
 cave_deco_w4.u.151	Rock and slopes	old	1	0
 cave_deco_w5.u.151	Rock and slopes	old	3	0
-cave_pillar1.101	Statues, altars and pillars	old	47	2
-cave_pillar2.101	Statues, altars and pillars	old	34	4
-cave_pillar3.101	Statues, altars and pillars	old	38	3
-cave_pillar4.101	Statues, altars and pillars	old	56	5
-cave_pillar5.101	Statues, altars and pillars	old	44	2
+cave_pillar1.101	Statues, altars and pillars	waits	47	2
+cave_pillar2.101	Statues, altars and pillars	waits	34	4
+cave_pillar3.101	Statues, altars and pillars	waits	38	3
+cave_pillar4.101	Statues, altars and pillars	waits	56	5
+cave_pillar5.101	Statues, altars and pillars	waits	44	2
 chain_hauberk.101	All else	waits	0	0
 chained_skel.111	Bones and graves	old	9	0
 chained_skel.171	Bones and graves	old	4	0
@@ -1380,9 +1380,9 @@ forge.111	All else	old	18	3
 forge.171	All else	old	7	2
 forge_on.111	All else	old	2	0
 forge_on.171	All else	old	1	1
-fountain.101	Statues, altars and pillars	old	2	1
-fountain2.101	Statues, altars and pillars	old	1	0
-fountain_stream.101	Statues, altars and pillars	old	14	1
+fountain.101	Statues, altars and pillars	waits	2	1
+fountain2.101	Statues, altars and pillars	waits	1	0
+fountain_stream.101	Statues, altars and pillars	waits	14	1
 frog	Creatures and people	old	41	18
 frostbolt.111	Effects	old	0	0
 fstone1_m1.101	Loose rock and crystals	old	50	0
@@ -1905,13 +1905,13 @@ lightning.141	All else	old	1	0
 lightning.161	All else	old	1	0
 lightning.181	All else	old	1	0
 liver.101	All else	waits	0	0
-lo_tree1.101	Trees	old	14	0
-lo_tree2.101	Trees	old	11	0
-lo_tree3.101	Trees	old	20	0
+lo_tree1.101	Trees	waits	14	0
+lo_tree2.101	Trees	waits	11	0
+lo_tree3.101	Trees	waits	20	0
 lo_tree4.101	Trees	old	16	0
-lo_tree5.101	Trees	old	3	0
-lo_tree6.101	Trees	old	3	0
-lo_tree7.101	Trees	old	1	0
+lo_tree5.101	Trees	waits	3	0
+lo_tree6.101	Trees	waits	3	0
+lo_tree7.101	Trees	waits	1	0
 locker1.111	Furniture, chests and pottery	old	21	1
 locker1.112	Furniture, chests and pottery	old	0	0
 locker1.171	Furniture, chests and pottery	old	25	0
@@ -1996,19 +1996,19 @@ mud_hand	Creatures and people	old	42	0
 mushroom1.101	Plants and litter	waits	17	12
 mushroom2.101	Plants and litter	waits	2	0
 mushroom3.101	Plants and litter	waits	0	0
-mushroom_giant1.101	Plants and litter	old	134	21
-mushroom_giant10.101	Plants and litter	old	6	0
-mushroom_giant11.101	Plants and litter	old	7	1
-mushroom_giant12.101	Plants and litter	old	7	0
-mushroom_giant13.101	Plants and litter	old	8	0
-mushroom_giant2.101	Plants and litter	old	135	21
-mushroom_giant3.101	Plants and litter	old	112	22
-mushroom_giant4.101	Plants and litter	old	29	12
-mushroom_giant5.101	Plants and litter	old	12	0
-mushroom_giant6.101	Plants and litter	old	10	0
-mushroom_giant7.101	Plants and litter	old	8	1
-mushroom_giant8.101	Plants and litter	old	11	1
-mushroom_giant9.101	Plants and litter	old	7	0
+mushroom_giant1.101	Plants and litter	waits	134	21
+mushroom_giant10.101	Plants and litter	waits	6	0
+mushroom_giant11.101	Plants and litter	waits	7	1
+mushroom_giant12.101	Plants and litter	waits	7	0
+mushroom_giant13.101	Plants and litter	waits	8	0
+mushroom_giant2.101	Plants and litter	waits	135	21
+mushroom_giant3.101	Plants and litter	waits	112	22
+mushroom_giant4.101	Plants and litter	waits	29	12
+mushroom_giant5.101	Plants and litter	waits	12	0
+mushroom_giant6.101	Plants and litter	waits	10	0
+mushroom_giant7.101	Plants and litter	waits	8	1
+mushroom_giant8.101	Plants and litter	waits	11	1
+mushroom_giant9.101	Plants and litter	waits	7	0
 mushroom_medium.101	Plants and litter	waits	182	28
 mushroom_spot1.101	Plants and litter	waits	418	36
 mushroom_spot2.101	Plants and litter	waits	444	41
@@ -2032,7 +2032,7 @@ nugget_mit_s.101	All else	waits	0	0
 nugget_silver_h.101	All else	waits	0	0
 nugget_silver_l.101	All else	waits	0	0
 nugget_silver_s.101	All else	waits	0	0
-obelisk.101	Statues, altars and pillars	old	9	0
+obelisk.101	Statues, altars and pillars	waits	9	0
 obstacle_volcano_1.101	All else	old	3	0
 obstacle_volcano_2.101	All else	old	5	0
 obstacle_volcano_3.101	All else	old	3	0
@@ -2046,7 +2046,7 @@ oil_mineral.101	All else	waits	1	0
 oil_pool.101	Ground	old	0	0
 olive_oil.101	All else	waits	0	0
 orange.101	All else	waits	0	0
-orange_tree.101	Trees	old	1	0
+orange_tree.101	Trees	waits	1	0
 orc_berserker	Creatures and people	old	20	0
 orc_captain	Creatures and people	old	18	0
 orc_fighter	Creatures and people	old	27	0
@@ -2133,52 +2133,52 @@ pile_floor3.101	Edges and stains on the ground	old	116	14
 pile_skulls.101	All else	old	0	0
 pillar_black1a.101	Statues, altars and pillars	old	0	0
 pillar_black1b.101	Statues, altars and pillars	old	0	0
-pillar_black1c.111	Statues, altars and pillars	old	0	0
-pillar_black1d.111	Statues, altars and pillars	old	4	0
-pillar_black2a.101	Statues, altars and pillars	old	3	0
+pillar_black1c.111	Statues, altars and pillars	waits	0	0
+pillar_black1d.111	Statues, altars and pillars	waits	4	0
+pillar_black2a.101	Statues, altars and pillars	waits	3	0
 pillar_black2b.101	Statues, altars and pillars	old	0	0
-pillar_black2c.111	Statues, altars and pillars	old	12	0
-pillar_black2d.111	Statues, altars and pillars	old	22	0
-pillar_black_big1.101	Statues, altars and pillars	old	4	0
-pillar_blue.101	Statues, altars and pillars	old	3	0
-pillar_blue1.101	Statues, altars and pillars	old	1	0
-pillar_blue10.101	Statues, altars and pillars	old	9	0
-pillar_blue2.101	Statues, altars and pillars	old	62	0
-pillar_blue3.101	Statues, altars and pillars	old	3	0
-pillar_blue4.101	Statues, altars and pillars	old	58	0
-pillar_blue5.101	Statues, altars and pillars	old	3	0
-pillar_blue6.101	Statues, altars and pillars	old	2	0
-pillar_blue7.101	Statues, altars and pillars	old	281	1
-pillar_blue8.101	Statues, altars and pillars	old	6	0
-pillar_blue9.101	Statues, altars and pillars	old	39	0
+pillar_black2c.111	Statues, altars and pillars	waits	12	0
+pillar_black2d.111	Statues, altars and pillars	waits	22	0
+pillar_black_big1.101	Statues, altars and pillars	waits	4	0
+pillar_blue.101	Statues, altars and pillars	waits	3	0
+pillar_blue1.101	Statues, altars and pillars	waits	1	0
+pillar_blue10.101	Statues, altars and pillars	waits	9	0
+pillar_blue2.101	Statues, altars and pillars	waits	62	0
+pillar_blue3.101	Statues, altars and pillars	waits	3	0
+pillar_blue4.101	Statues, altars and pillars	waits	58	0
+pillar_blue5.101	Statues, altars and pillars	waits	3	0
+pillar_blue6.101	Statues, altars and pillars	waits	2	0
+pillar_blue7.101	Statues, altars and pillars	waits	281	1
+pillar_blue8.101	Statues, altars and pillars	waits	6	0
+pillar_blue9.101	Statues, altars and pillars	waits	39	0
 pillar_dark2a.d.101	Statues, altars and pillars	old	0	0
 pillar_dark2b.d.101	Statues, altars and pillars	old	0	0
 pillar_dark2c.d.101	Statues, altars and pillars	old	0	0
 pillar_dark_s.d.101	Statues, altars and pillars	old	0	0
-pillar_ruin1b.101	Statues, altars and pillars	old	13	0
-pillar_ruin1c.101	Statues, altars and pillars	old	16	0
-pillar_ruin1d.101	Statues, altars and pillars	old	31	0
-pillar_ruin1e.101	Statues, altars and pillars	old	11	0
-pillar_rune1.101	Statues, altars and pillars	old	1	1
-pillar_rune2.101	Statues, altars and pillars	old	2	2
-pillar_rune3.101	Statues, altars and pillars	old	6	6
-pillar_rune4.101	Statues, altars and pillars	old	2	2
-pillar_rune5.101	Statues, altars and pillars	old	1	1
+pillar_ruin1b.101	Statues, altars and pillars	waits	13	0
+pillar_ruin1c.101	Statues, altars and pillars	waits	16	0
+pillar_ruin1d.101	Statues, altars and pillars	waits	31	0
+pillar_ruin1e.101	Statues, altars and pillars	waits	11	0
+pillar_rune1.101	Statues, altars and pillars	waits	1	1
+pillar_rune2.101	Statues, altars and pillars	waits	2	2
+pillar_rune3.101	Statues, altars and pillars	waits	6	6
+pillar_rune4.101	Statues, altars and pillars	waits	2	2
+pillar_rune5.101	Statues, altars and pillars	waits	1	1
 pillar_rune6.101	Statues, altars and pillars	old	0	0
 pillar_rune7.101	Statues, altars and pillars	old	0	0
 pillar_rune8.101	Statues, altars and pillars	old	0	0
-pillar_small_01.101	Statues, altars and pillars	old	2	0
+pillar_small_01.101	Statues, altars and pillars	waits	2	0
 pillar_small_02.101	Statues, altars and pillars	old	0	0
 pillar_small_03.101	Statues, altars and pillars	old	0	0
 pillar_small_04.101	Statues, altars and pillars	old	0	0
 pillar_white1a.101	Statues, altars and pillars	old	0	0
 pillar_white1b.101	Statues, altars and pillars	old	0	0
-pillar_white1c.111	Statues, altars and pillars	old	0	0
-pillar_white1d.111	Statues, altars and pillars	old	6	0
+pillar_white1c.111	Statues, altars and pillars	waits	0	0
+pillar_white1d.111	Statues, altars and pillars	waits	6	0
 pillar_white2a.101	Statues, altars and pillars	old	0	0
 pillar_white2b.101	Statues, altars and pillars	old	0	0
-pillar_white2c.111	Statues, altars and pillars	old	0	0
-pillar_white2d.111	Statues, altars and pillars	old	0	0
+pillar_white2c.111	Statues, altars and pillars	waits	0	0
+pillar_white2d.111	Statues, altars and pillars	waits	0	0
 pineapple.101	All else	waits	2	0
 pipe.101	All else	waits	0	0
 pipeweed.101	All else	waits	1	0
@@ -2195,30 +2195,30 @@ pizza.101	All else	waits	3	1
 plant1.101	Plants and litter	waits	715	34
 plant10.101	Plants and litter	waits	753	33
 plant11.101	Plants and litter	waits	668	32
-plant12.101	Plants and litter	old	670	29
+plant12.101	Plants and litter	waits	670	29
 plant13.101	Plants and litter	waits	654	23
 plant14.101	Plants and litter	waits	207	5
 plant15.101	Plants and litter	waits	748	26
 plant16.101	Plants and litter	waits	697	28
 plant17.101	Plants and litter	waits	640	32
-plant18.101	Plants and litter	old	67	2
+plant18.101	Plants and litter	waits	67	2
 plant19.101	Plants and litter	old	52	3
 plant1_wall.131	Plants and litter	waits	559	131
 plant1_wall.151	Plants and litter	waits	547	144
 plant2.101	Plants and litter	waits	24	5
-plant20.101	Plants and litter	old	55	9
-plant21.101	Plants and litter	old	59	7
-plant22.101	Plants and litter	old	49	4
+plant20.101	Plants and litter	waits	55	9
+plant21.101	Plants and litter	waits	59	7
+plant22.101	Plants and litter	waits	49	4
 plant2_wall.131	Plants and litter	waits	641	404
 plant2_wall.151	Plants and litter	waits	706	418
 plant3.101	Plants and litter	waits	156	18
-plant4.101	Plants and litter	old	184	6
+plant4.101	Plants and litter	waits	184	6
 plant5.101	Plants and litter	waits	680	29
 plant6.101	Plants and litter	waits	488	296
 plant7.101	Plants and litter	waits	2733	684
 plant8.101	Plants and litter	waits	2704	695
 plant9.101	Plants and litter	waits	661	34
-plant_big1.101	Plants and litter	old	153	4
+plant_big1.101	Plants and litter	waits	153	4
 plant_bush1.101	Plants and litter	old	0	0
 plant_bush2.101	Plants and litter	old	0	0
 plant_bush3.101	Plants and litter	old	0	0
@@ -2770,8 +2770,8 @@ shop_empty.111	Ground	waits	560	110
 shorts_brown.101	All else	waits	0	0
 shortsword.101	All else	waits	0	0
 shovel.101	All else	waits	3	0
-shrine1.111	Statues, altars and pillars	old	33	0
-shrine1.171	Statues, altars and pillars	old	24	5
+shrine1.111	Statues, altars and pillars	waits	33	0
+shrine1.171	Statues, altars and pillars	waits	24	5
 sign.111	Lamps, fences, doors and signs	old	106	3
 sign_generic.111	Lamps, fences, doors and signs	old	1	0
 sign_generic.131	Lamps, fences, doors and signs	old	22	0
@@ -2845,18 +2845,18 @@ snowball.101	All else	waits	0	0
 snowball2.101	All else	waits	0	0
 snowman_evil	Creatures and people	old	63	0
 snowman_evil2	Creatures and people	old	0	0
-snowy_autree2.101	Trees	old	57	0
+snowy_autree2.101	Trees	waits	57	0
 snowy_burnedtree1.101	Trees	old	33	0
 snowy_burnedtree2.101	Trees	old	18	0
-snowy_pinetree1.101	Trees	old	41	0
-snowy_pinetree2.101	Trees	old	43	0
-snowy_tree1.101	Trees	old	5	0
-snowy_tree2.101	Trees	old	8	0
-snowy_tree_big1.101	Trees	old	33	0
-snowy_tree_big2.101	Trees	old	33	0
-snowy_tree_bigb1.101	Trees	old	59	0
-snowy_tree_bigb2.101	Trees	old	48	0
-snowy_treeb1.101	Trees	old	32	0
+snowy_pinetree1.101	Trees	waits	41	0
+snowy_pinetree2.101	Trees	waits	43	0
+snowy_tree1.101	Trees	waits	5	0
+snowy_tree2.101	Trees	waits	8	0
+snowy_tree_big1.101	Trees	waits	33	0
+snowy_tree_big2.101	Trees	waits	33	0
+snowy_tree_bigb1.101	Trees	waits	59	0
+snowy_tree_bigb2.101	Trees	waits	48	0
+snowy_treeb1.101	Trees	waits	32	0
 snozzcumber.101	All else	waits	0	0
 soul_depletion.101	All else	old	0	0
 sparkle_lup.101	Effects	old	0	0
@@ -3060,46 +3060,46 @@ trash_wood2.101	Plants and litter	old	162	10
 traveller_parka	Creatures and people	old	7	1
 traveller_wife	Creatures and people	old	8	0
 treant_evil	Creatures and people	old	138	0
-tree20.101	Trees	old	1	0
-tree21.101	Trees	old	2	0
-tree22.101	Trees	old	3	0
-tree23.101	Trees	old	1	0
-tree24.101	Trees	old	1	0
-tree25.101	Trees	old	1	0
-tree26.101	Trees	old	6	0
-tree27.101	Trees	old	73	0
-tree28.101	Trees	old	43	0
-tree29.101	Trees	old	6	0
+tree20.101	Trees	waits	1	0
+tree21.101	Trees	waits	2	0
+tree22.101	Trees	waits	3	0
+tree23.101	Trees	waits	1	0
+tree24.101	Trees	waits	1	0
+tree25.101	Trees	waits	1	0
+tree26.101	Trees	waits	6	0
+tree27.101	Trees	waits	73	0
+tree28.101	Trees	waits	43	0
+tree29.101	Trees	waits	6	0
 tree30.101	Trees	old	0	0
-tree31.101	Trees	old	6	0
-tree32.101	Trees	old	54	0
+tree31.101	Trees	waits	6	0
+tree32.101	Trees	waits	54	0
 tree33.101	Trees	waits	117	0
-tree34.101	Trees	old	8	0
+tree34.101	Trees	waits	8	0
 tree35.101	Trees	waits	124	0
-tree36.101	Trees	old	1	0
-tree37.101	Trees	old	2	0
-tree38.101	Trees	old	3	0
-tree39.101	Trees	old	2	0
-tree40.101	Trees	old	4	0
-tree41.101	Trees	old	1	0
-tree42.101	Trees	old	1	0
-tree43.101	Trees	old	20	0
-tree44.101	Trees	old	77	0
+tree36.101	Trees	waits	1	0
+tree37.101	Trees	waits	2	0
+tree38.101	Trees	waits	3	0
+tree39.101	Trees	waits	2	0
+tree40.101	Trees	waits	4	0
+tree41.101	Trees	waits	1	0
+tree42.101	Trees	waits	1	0
+tree43.101	Trees	waits	20	0
+tree44.101	Trees	waits	77	0
 tree45.101	Trees	waits	160	0
-tree46.101	Trees	old	9	0
-tree47.101	Trees	old	58	0
-tree48.101	Trees	old	5	0
-tree49.101	Trees	old	41	0
-tree50.101	Trees	old	59	6
-tree51.101	Trees	old	85	16
+tree46.101	Trees	waits	9	0
+tree47.101	Trees	waits	58	0
+tree48.101	Trees	waits	5	0
+tree49.101	Trees	waits	41	0
+tree50.101	Trees	waits	59	6
+tree51.101	Trees	waits	85	16
 tree_a_01.101	Trees	waits	5	1
 tree_a_02.101	Trees	waits	7	1
-tree_a_03.101	Trees	old	19	1
-tree_a_04.101	Trees	old	6	0
+tree_a_03.101	Trees	waits	19	1
+tree_a_04.101	Trees	waits	6	0
 tree_a_05.101	Trees	waits	6	1
 tree_a_06.101	Trees	waits	15	3
-tree_a_07.101	Trees	old	7	1
-tree_a_08.101	Trees	old	10	2
+tree_a_07.101	Trees	waits	7	1
+tree_a_08.101	Trees	waits	10	2
 tree_a_09.101	Trees	old	0	0
 tree_a_10.101	Trees	old	0	0
 tree_a_11.101	Trees	old	0	0
@@ -3108,9 +3108,9 @@ tree_a_13.101	Trees	old	0	0
 tree_a_14.101	Trees	old	0	0
 tree_a_15.101	Trees	old	0	0
 tree_a_16.101	Trees	old	0	0
-tree_b.101	Trees	old	64	0
+tree_b.101	Trees	waits	64	0
 tree_big.101	Trees	waits	4278	108
-tree_big2.101	Trees	old	4381	92
+tree_big2.101	Trees	waits	4381	92
 tree_big3.101	Trees	waits	4504	97
 tree_big4.101	Trees	waits	262	3
 tree_big4b.101	Trees	waits	4321	89
@@ -3118,8 +3118,8 @@ tree_big5.101	Trees	waits	156	1
 tree_big5_winter.101	Trees	old	0	0
 tree_big5b.101	Trees	waits	1844	5
 tree_big6.101	Trees	old	0	0
-tree_big7.101	Trees	old	44	0
-tree_big7b.101	Trees	old	16	0
+tree_big7.101	Trees	waits	44	0
+tree_big7b.101	Trees	waits	16	0
 tree_big8.101	Trees	old	0	0
 tree_big8b.101	Trees	old	0	0
 tree_branch1.101	Plants and litter	waits	624	15
@@ -3132,13 +3132,13 @@ tree_burned1.101	Trees	old	426	0
 tree_burned2.101	Trees	old	193	2
 tree_burned3.101	Trees	old	169	0
 tree_burned4.101	Trees	old	329	1
-tree_c.101	Trees	old	52	0
+tree_c.101	Trees	waits	52	0
 tree_cut1.101	Plants and litter	old	60	0
-tree_huge.101	Trees	old	14	0
-tree_huge2.101	Trees	old	13	0
+tree_huge.101	Trees	waits	14	0
+tree_huge2.101	Trees	waits	13	0
 tree_huge3.101	Trees	old	0	0
-tree_small.101	Trees	old	37	0
-tree_smalld.101	Trees	old	135	0
+tree_small.101	Trees	waits	37	0
+tree_smalld.101	Trees	waits	135	0
 trident.101	All else	waits	0	0
 troll	Creatures and people	old	32	0
 true_lead.101	All else	waits	2	0
@@ -3262,7 +3262,7 @@ wall_fortified_low_4.131	Walls	old	0	0
 wall_fortified_low_4.151	Walls	old	0	0
 wall_fortified_spec.171	Walls	old	0	0
 wall_fstone_corner.101	Walls	old	0	0
-wall_fstone_pillar.101	Statues, altars and pillars	old	23	0
+wall_fstone_pillar.101	Statues, altars and pillars	waits	23	0
 wall_palace2_01.111	Walls	old	0	0
 wall_palace2_02.111	Walls	old	0	0
 wall_palace2_04.111	Walls	old	0	0

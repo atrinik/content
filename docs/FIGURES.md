@@ -489,7 +489,7 @@ A test keeps the man and the woman as they are.
 creatures, it fails on
 
 - a figure, model or animation that is not there, or a figure that no creature uses
-- more or fewer colours than areas
+- more or fewer colours than areas. Only a 3D model may have none, if no other creature with it has any
 - a figure or model without one of the movements above, or a figure with pieces
 - a creature that is also a person in `choices.json` or `people.json`
 

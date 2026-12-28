@@ -81,8 +81,8 @@ creatures and 21 models so far. Its form is `schemas/model-creatures-v1/creature
   skeletons, the wolf, the dog and the deer also have `run`.
   How far a round of walking or running goes is in the model itself.
 - **Two points** of each creature move with it: `head`, and `hit`, where a hit shows.
-- [Figures](FIGURES.md#creatures) have a list of their own. Its colours are lighter, because the light is
-  already in those pictures, while a model gets its light when it is drawn.
+- [Figures](FIGURES.md#creatures) have a list of their own. Its colours differ on purpose, because the
+  light is already in those pictures, while a model gets its light when it is drawn.
 
 ## Release
 

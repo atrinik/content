@@ -11,6 +11,7 @@ The pictures of furniture, plants, rocks, lamps, ships and more in `materials/ob
 docs/OBJECT_PICTURES.md explains them.
 So are those of items, `materials/items/` and `materials/item-kinds.json`; docs/ITEM_PICTURES.md
 explains these.
+The pictures of water in `materials/water/` have no table; docs/WATER_PICTURES.md explains them.
 """
 
 from __future__ import annotations
@@ -53,6 +54,7 @@ MIX_SCHEMA = Path("schemas/object-mixes-v1/object-mixes.schema.json")
 ICON_TABLE = Path("materials/item-kinds.json")
 ICON_SCHEMA = Path("schemas/item-kinds-v1/item-kinds.schema.json")
 ITEM_SCHEMA = Path("schemas/item-pictures-v1/items.schema.json")
+WATER_SCHEMA = Path("schemas/water-pictures-v1/water.schema.json")
 # Files beside the table that belong to all materials.
 CREDITS = "credits.md"
 RECORD = "materials.provenance.json"
@@ -71,6 +73,9 @@ OBJECT_SHEETS = (
 # The folder with the new pictures of items, and the file that describes them.
 ITEMS = "items"
 ITEM_LIST = "items.json"
+# The folder with the pictures of water, and the file that describes them.
+WATER = "water"
+WATER_LIST = "water.json"
 # Folders below arch/ with walls, rocks and roofs. The table has to name every
 # picture in them that a map uses, also those that stay pictures.
 FOLDERS = (
@@ -111,6 +116,7 @@ ONLY_FOR: Mapping[str, tuple[str, ...]] = {
 CAPS = ("own", "none")
 # Bits and colour type of a PNG file with red, green, blue and alpha.
 RGBA = bytes((8, 6))
+RGB = bytes((8, 2))
 
 
 class Report:
@@ -527,6 +533,53 @@ def _check_items(folder: Path, schema: Mapping[str, Any], report: Report) -> set
     return files
 
 
+def _check_water(folder: Path, schema: Mapping[str, Any], report: Report) -> set[str]:
+    """Check the pictures of water, and return the names of the files. The list has their hashes itself."""
+
+    for file in ("COPYING", CREDITS):
+        if not (folder / file).is_file():
+            report.add("missing-file", file=f"{WATER}/{file}")
+    try:
+        described = load_json(folder / WATER_LIST)
+        validate_instance(described, schema)
+    except ContractError as error:
+        report.add("water-schema", message=str(error))
+        # Which files belong to it is not known.
+        return {path.name for path in folder.iterdir()}
+    pictures = []
+    for depths in described["kinds"].values():
+        for depth in depths:
+            full, half = depth["full"], depth["half"]
+            pictures += [(full, RGB), (half, RGB)]
+            if full["size"] != [2 * side for side in half["size"]]:
+                report.add("half-of-another-size", file=f"{WATER}/{half['file']}")
+    for name in ("waves", "rings"):
+        moving = described[name]
+        pictures.append((moving, RGBA))
+        (width, height), columns = moving["moment"], moving["columns"]
+        rows, left = divmod(moving["moments"], columns)
+        if left or moving["size"] != [width * columns, height * rows]:
+            report.add("moments-outside-the-picture", file=f"{WATER}/{moving['file']}")
+    files = {"COPYING", CREDITS, WATER_LIST}
+    for picture, colours in pictures:
+        file = picture["file"]
+        if file in files:
+            report.add("picture-twice", file=f"{WATER}/{file}")
+        files.add(file)
+        path = folder / file
+        if path.is_symlink() or not path.is_file():
+            report.add("missing-file", file=f"{WATER}/{file}")
+            continue
+        data = path.read_bytes()
+        if len(data) != picture["bytes"] or hashlib.sha256(data).hexdigest() != picture["sha256"]:
+            report.add("changed-file", file=f"{WATER}/{file}")
+        elif list(_png_size(data)) != picture["size"]:
+            report.add("size-of-picture", file=f"{WATER}/{file}")
+        elif data[24:26] != colours:
+            report.add("picture-with-other-colours", file=f"{WATER}/{file}")
+    return files
+
+
 def _check_icons(root: Path, schema: Mapping[str, Any], report: Report) -> int:
     """Check which new picture each old one of an item gets."""
 
@@ -552,7 +605,7 @@ def _check_icons(root: Path, schema: Mapping[str, Any], report: Report) -> int:
 def _check_files(
     root: Path, table: Mapping[str, Any], sheet: Mapping[str, Any],
     objects: Mapping[str, Mapping[str, Any]], schema: Mapping[str, Any],
-    item_schema: Mapping[str, Any], report: Report,
+    item_schema: Mapping[str, Any], water_schema: Mapping[str, Any], report: Report,
 ) -> tuple[int, int]:
     """Check that materials are there, or planned, and that all files are whole.
 
@@ -612,6 +665,10 @@ def _check_files(
         _check_record(items, f"{ITEMS}/", files | {CREDITS}, report)
         expected |= {f"{ITEMS}/{file}" for file in files | set(SHARED_FILES)}
         expected.add(ICON_TABLE.name)
+
+    water = folder / WATER
+    if water.is_dir():
+        expected |= {f"{WATER}/{file}" for file in _check_water(water, water_schema, report)}
 
     for path in sorted(folder.rglob("*")):
         file = path.relative_to(folder).as_posix()
@@ -720,11 +777,11 @@ def validate(root: Path, schema_root: Path = ROOT) -> dict[str, Any]:
     try:
         schemas = [load_json(schema_root / path) for path in (
             SCHEMA, MATERIAL_SCHEMA, GROUND_SCHEMA, THING_SCHEMA, SHEET_SCHEMA, ITEM_SCHEMA, OBJECT_SCHEMA,
-            ICON_SCHEMA, MIX_SCHEMA,
+            ICON_SCHEMA, MIX_SCHEMA, WATER_SCHEMA,
         )]
         (
             schema, material_schema, ground_schema, thing_schema, sheet_schema, item_schema, object_schema,
-            icon_schema, mix_schema,
+            icon_schema, mix_schema, water_schema,
         ) = schemas
         unsupported = set().union(*map(_unsupported, schemas))
         if unsupported:
@@ -757,7 +814,7 @@ def validate(root: Path, schema_root: Path = ROOT) -> dict[str, Any]:
             except ContractError as error:
                 report.add("sheet-schema", file=f"{OBJECTS}/{about}", message=str(error))
         scan["materials_ready"], scan["ground"] = _check_files(
-            root, table, sheet, objects, material_schema, item_schema, report
+            root, table, sheet, objects, material_schema, item_schema, water_schema, report
         )
         if len(objects) == len(OBJECT_SHEETS):
             scan["objects"], scan["mixes"] = _check_objects(root, objects, object_schema, mix_schema, report)

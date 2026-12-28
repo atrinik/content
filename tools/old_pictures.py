@@ -185,8 +185,11 @@ def shown(fields: Mapping[str, Any], layer: str, art: Pictures) -> Optional[Show
         return None  # The first tile of a large thing has the picture of all.
     animation, image = fields.get("animation", ""), fields.get("image", "")
     if layer == "living":
-        who = animation or image
-        return Shown(who, NEW if who in art.people else OLD, _kind(who, layer)) if who else None
+        if animation and (fields.get("is_animated") or not image):
+            state = NEW if animation in art.people else OLD
+            return Shown(animation, state, _kind(animation, layer))
+        # Somebody who does not move, or a thing with a will of its own, such as branches in the way.
+        return _seen(image, fields, "item", art)
     # A lamp that is out has an animation too, for when it burns. Players see its picture until then.
     moves = fields.get("is_animated") or fields.get("has_directions") or not image
     frames = art.frames(animation, DIRECTIONS.index(fields.get("direction", "none"))) if moves else []

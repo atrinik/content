@@ -10,8 +10,6 @@ The pictures of furniture, doors, plants, trees and rocks in `materials/objects/
 `materials/object-kinds.json` are checked as well; docs/OBJECT_PICTURES.md explains them.
 So are those of items, `materials/items/` and `materials/item-kinds.json`; docs/ITEM_PICTURES.md
 explains these.
-The new pictures of items in `materials/items/` are in no table, but their files are checked
-here as well; docs/ITEM_PICTURES.md explains them.
 """
 
 from __future__ import annotations
@@ -499,8 +497,8 @@ def _check_icons(root: Path, schema: Mapping[str, Any], report: Report) -> int:
     try:
         table = load_json(root / ICON_TABLE)
         validate_instance(table, schema)
-        there = load_json(root / TABLE.parent / ITEMS / ITEM_LIST)["pictures"]
-    except (ContractError, KeyError, TypeError) as error:
+        there = load_json(root / TABLE.parent / ITEMS / ITEM_LIST)["pictures"].keys()
+    except (AttributeError, ContractError, KeyError, TypeError) as error:
         report.add("icon-schema", message=str(error))
         return 0
     old = {path.stem for path in (root / "arch").rglob("*.png")}

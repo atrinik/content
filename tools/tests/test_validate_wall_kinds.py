@@ -556,6 +556,12 @@ class ValidateWallKindsTest(unittest.TestCase):
             with self.subTest(found):
                 self.icons(pictures)
                 self.assertEqual(self.codes(), [found])
+        self.icons({"wall_stone.d.111": "pot_red"})
+        path = self.root / "materials" / "items" / "items.json"
+        whole = path.read_text(encoding="utf-8")
+        path.write_text('{"version": 1, "pictures": null}', encoding="utf-8")
+        self.assertIn("icon-schema", self.codes())
+        path.write_text(whole, encoding="utf-8")
         (self.root / "materials" / "item-kinds.json").unlink()
         self.assertEqual(self.codes(), ["icon-schema"])
 

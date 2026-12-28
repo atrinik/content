@@ -19,7 +19,8 @@ PROTOS = {
     "statue": {"layer": "wall", "image": "statue_hero_c.101"},
     "small_statue": {"base": "statue", "layer": "wall"},
     "wall": {"layer": "wall", "kind": "wall", "image": "wall_stone1.d.111"},
-    "kobold": {"layer": "living", "kind": "monster", "animation": "kobold", "image": "kobold.131"},
+    "kobold": {"layer": "living", "kind": "monster", "animation": "kobold", "image": "kobold.131",
+               "is_animated": True},
     "somebody": {"layer": "living", "kind": "monster", "animation": "human_male"},
     "spawn_point": {"layer": "sys", "kind": "spawn_point"},
     "trap": {"layer": "item", "image": "spikes.101", "is_hidden_from_players": True},
@@ -100,6 +101,13 @@ class OldPicturesTests(unittest.TestCase):
         bag = {"proto": "loot", "inventory": [key]}
         self.objects.append(thing("statue", 0, 0, inventory=[bag]))
         self.assertEqual(self.count().kept["pearl.101", OLD][1], Row(0, 0))
+
+    def test_creatures_that_do_not_move_show_their_picture(self) -> None:
+        still = {"image": "axe.101", "is_animated": False}
+        self.objects.append(thing("kobold", 0, 0, fields=still))
+        shown = {(look.picture, look.state) for look, row in self.count().rows.items() if row.everywhere}
+        self.assertIn(("axe.101", WAITS), shown)
+        self.assertNotIn(("kobold", OLD), shown)
 
     def test_creatures_count_where_they_come_from(self) -> None:
         self.objects.append(thing("spawn_point", 0, 0, inventory=[

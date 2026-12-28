@@ -41,14 +41,17 @@ The new name is one in `pictures` of `items.json`. Its form is
 - **`in_bag` keeps things on the ground as large as they were.** An icon that would lie there too large
   has a smaller picture beside it: `crown` for the ground, and `crown_bag` for the bag.
 - **A few old names stand for a picture that is only for the bag:** nine scrolls, such as
-  `scroll_fire.101`. They are the `inventory_picture` of an item. On the ground it shows `scroll.101`.
+  `scroll_fire.101`. They are the `inventory_picture` of an item, which has another picture on the ground, mostly
+  `scroll.101`.
 - **Icons show what people wear.** Shape and colours come from `figures/looks.json`. If a look changes
   there, its icon has to be drawn anew. No check notices that.
-- **`barrel2.101` is in `materials/object-kinds.json` as well.** That one is for the barrel on a map, this
-  one for bags and lists.
+- **`materials/object-kinds.json` goes first for what is on a map.** Only `barrel2.101` is in both: that
+  table has the barrel that stands there, and this one its icon for bags and lists.
+- **`god_hammer` is the only one that moved.** All eight pictures of its animation lead to the same icon,
+  so the hammer lies still now.
 - **The pick axe and the mattock** are pickaxes here, but people still hold an axe.
 
-What is not in the table has no new picture yet: food, powders, belts, crossbows, wands and others.
+What is not in the table has no new picture yet: most food, powders, belts, crossbows, wands and others.
 
 ## The files
 

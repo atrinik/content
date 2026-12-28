@@ -74,16 +74,6 @@ no_pick 1
 no_pass 1
 name_pl stone walls
 end
-Object wall_fortified_spec.171
-name stone wall
-face wall_fortified_spec.171
-blocksview 1
-type 77
-layer 5
-no_pick 1
-no_pass 1
-name_pl stone walls
-end
 Object wall_fortified_high_1.111
 name stone wall
 face wall_fortified_high_1.111
@@ -288,16 +278,6 @@ no_pick 1
 no_pass 1
 name_pl stone walls
 end
-Object wall_fortified_high_4.171
-name stone wall
-face wall_fortified_high_4.171
-blocksview 1
-type 77
-layer 5
-no_pick 1
-no_pass 1
-name_pl stone walls
-end
 Object wall_fortified_high_a.131
 name stone wall
 face wall_fortified_high_a.131
@@ -351,126 +331,6 @@ end
 Object wall_fortified_high_c.111
 name stone wall
 face wall_fortified_high_c.111
-blocksview 0
-type 77
-layer 5
-no_pick 1
-no_pass 1
-name_pl stone walls
-end
-Object wall_fortified_low_12.111
-name stone wall
-face wall_fortified_low_12.111
-blocksview 0
-type 77
-layer 5
-no_pick 1
-no_pass 1
-name_pl stone walls
-end
-Object wall_fortified_low_34.111
-name stone wall
-face wall_fortified_low_34.111
-blocksview 0
-type 77
-layer 5
-no_pick 1
-no_pass 1
-name_pl stone walls
-end
-Object wall_fortified_low_12.171
-name stone wall
-face wall_fortified_low_12.171
-blocksview 0
-type 77
-layer 5
-no_pick 1
-no_pass 1
-name_pl stone walls
-end
-Object wall_fortified_low_34.171
-name stone wall
-face wall_fortified_low_34.171
-blocksview 0
-type 77
-layer 5
-no_pick 1
-no_pass 1
-name_pl stone walls
-end
-Object wall_fortified_low_1.151
-name stone wall
-face wall_fortified_low_1.151
-blocksview 0
-type 77
-layer 5
-no_pick 1
-no_pass 1
-name_pl stone walls
-end
-Object wall_fortified_low_2.151
-name stone wall
-face wall_fortified_low_2.151
-blocksview 0
-type 77
-layer 5
-no_pick 1
-no_pass 1
-name_pl stone walls
-end
-Object wall_fortified_low_3.151
-name stone wall
-face wall_fortified_low_3.151
-blocksview 0
-type 77
-layer 5
-no_pick 1
-no_pass 1
-name_pl stone walls
-end
-Object wall_fortified_low_4.151
-name stone wall
-face wall_fortified_low_4.151
-blocksview 0
-type 77
-layer 5
-no_pick 1
-no_pass 1
-name_pl stone walls
-end
-Object wall_fortified_low_1.131
-name stone wall
-face wall_fortified_low_1.131
-blocksview 0
-type 77
-layer 5
-no_pick 1
-no_pass 1
-name_pl stone walls
-end
-Object wall_fortified_low_2.131
-name stone wall
-face wall_fortified_low_2.131
-blocksview 0
-type 77
-layer 5
-no_pick 1
-no_pass 1
-name_pl stone walls
-end
-Object wall_fortified_low_3.131
-name stone wall
-face wall_fortified_low_3.131
-blocksview 0
-type 77
-layer 5
-no_pick 1
-no_pass 1
-name_pl stone walls
-end
-Object wall_fortified_low_4.131
-name stone wall
-face wall_fortified_low_4.131
 blocksview 0
 type 77
 layer 5

@@ -138,14 +138,11 @@
       "leaves": "soil",
       "floor": "hard",
       "wood bridge": "hard",
-      "snow path": "path",
       "snow": "snow",
       "ice": "snow",
       "swamp": "water",
       "lava": "none",
-      "fire": "none",
-      "pool of oil": "none",
-      "pool of quicksilver": "none"
+      "fire": "none"
     },
     "definitions": {
       "earth_brown*": "soil",
@@ -154,7 +151,6 @@
       "floor_sand_d*": "soil",
       "floor_volcano_*": "none",
       "floor_inv": "none",
-      "floor_wood_hole1": "none",
       "trans": "none",
       "blocked": "none",
       "map": "none",

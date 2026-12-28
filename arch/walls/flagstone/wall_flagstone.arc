@@ -194,17 +194,6 @@ no_pass 1
 draw_double 1
 name_pl stone walls
 end
-Object wall_fstone_corner.101
-name stone wall
-face wall_fstone_corner.101
-blocksview 1
-type 77
-layer 5
-no_pick 1
-no_pass 1
-draw_double 1
-name_pl stone walls
-end
 Object wall_fstone_half.101
 name stone wall
 face wall_fstone_half.101

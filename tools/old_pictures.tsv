@@ -402,10 +402,8 @@ cannon.171	All else	waits	4	0
 cape.101	All else	waits	0	0
 cape_red.101	All else	waits	0	0
 card.101	All else	waits	0	0
-cardinal_giant.131	All else	old	0	0
 cardinal_giant.151	All else	old	4	0
 cardinal_giant.231	All else	old	1	0
-cardinal_giant.251	All else	old	0	0
 carpet1.101	Carpets and wall pictures	waits	1023	101
 carpet1.111	Carpets and wall pictures	waits	420	25
 carpet1.121	Carpets and wall pictures	waits	3	0
@@ -774,9 +772,6 @@ desert.101	Ground	waits	2490	0
 desert.102	Ground	waits	2304	0
 desert.103	Ground	waits	2442	0
 desert.104	Ground	waits	2232	0
-desert.105	Ground	old	0	0
-desert.106	Ground	old	0	0
-desert.107	Ground	old	0	0
 desert_fmask.101	Edges and stains on the ground	old	71	0
 desert_fmask.102	Edges and stains on the ground	old	53	0
 desert_fmask.103	Edges and stains on the ground	old	81	0
@@ -889,8 +884,6 @@ earth_m18.101	Edges and stains on the ground	old	33	9
 earth_m19.101	Edges and stains on the ground	old	27	12
 earth_m2.101	Edges and stains on the ground	old	10	4
 earth_m20.101	Edges and stains on the ground	old	29	13
-earth_m21.101	Edges and stains on the ground	old	0	0
-earth_m22.101	Edges and stains on the ground	old	0	0
 earth_m3.101	Edges and stains on the ground	old	5	2
 earth_m4.101	Edges and stains on the ground	old	6	2
 earth_m5.101	Edges and stains on the ground	old	74	59
@@ -998,17 +991,10 @@ floor_black1c.101	Ground	waits	227	0
 floor_black1d.101	Ground	waits	209	0
 floor_black2a.101	Ground	waits	238	0
 floor_black2b.101	Ground	waits	241	0
-floor_black2c.101	Ground	old	0	0
-floor_black2d.101	Ground	old	0	0
 floor_blue1.101	Ground	waits	54	0
 floor_blue2.101	Ground	waits	66	0
 floor_blue3.101	Ground	waits	348	0
 floor_bw1.101	Ground	waits	1847	0
-floor_bw2a.101	Ground	old	0	0
-floor_bw2b.101	Ground	old	0	0
-floor_bw2c.101	Ground	old	0	0
-floor_bw2d.101	Ground	old	0	0
-floor_bw3.101	Ground	old	0	0
 floor_bw4.101	Ground	waits	29	0
 floor_cave1.101	Ground	waits	2634	507
 floor_cave2.101	Ground	waits	2478	502
@@ -1016,23 +1002,7 @@ floor_cave3.101	Ground	waits	31	0
 floor_cave4.101	Ground	waits	31	0
 floor_cave5.101	Ground	waits	2555	510
 floor_cave6.101	Ground	waits	2677	524
-floor_cracked.101	Ground	old	0	0
-floor_cracked10.101	Ground	old	0	0
-floor_cracked11.101	Ground	old	0	0
-floor_cracked12.101	Ground	old	0	0
-floor_cracked13.101	Ground	old	0	0
-floor_cracked14.101	Ground	old	0	0
-floor_cracked15.101	Ground	old	0	0
-floor_cracked2.101	Ground	old	0	0
-floor_cracked3.101	Ground	old	0	0
-floor_cracked4.101	Ground	old	0	0
-floor_cracked5.101	Ground	old	0	0
-floor_cracked6.101	Ground	old	0	0
-floor_cracked7.101	Ground	old	0	0
-floor_cracked8.101	Ground	old	0	0
-floor_cracked9.101	Ground	old	0	0
 floor_dark1a.101	Ground	waits	3	0
-floor_dark1b.101	Ground	old	0	0
 floor_dungeon1a.101	Ground	waits	769	0
 floor_dungeon1b.101	Ground	waits	108	0
 floor_earth1a.101	Ground	waits	5740	1048
@@ -1067,7 +1037,6 @@ floor_flagm3.101	Ground	waits	3904	529
 floor_flagm4.101	Ground	waits	4284	539
 floor_flagstone1a.101	Ground	waits	441	441
 floor_flagstone1b.101	Ground	waits	482	482
-floor_flagstone1c.101	Ground	old	0	0
 floor_flagstone1d.101	Ground	waits	180	0
 floor_fs_grey1a.101	Ground	waits	550	0
 floor_fs_grey1b.101	Ground	waits	12096	0
@@ -1086,23 +1055,15 @@ floor_fstone2j.101	Ground	waits	7	0
 floor_fur1.101	Ground	waits	0	0
 floor_fur2.101	Ground	waits	287	0
 floor_green1.101	Ground	waits	228	0
-floor_grey10.101	Ground	old	0	0
 floor_grey1a1.101	Ground	waits	494	242
 floor_grey1a2.101	Ground	waits	162	0
 floor_grey1b1.101	Ground	waits	308	0
 floor_grey1b2.101	Ground	waits	168	0
-floor_grey2.101	Ground	old	0	0
 floor_grey3.101	Ground	waits	112	0
-floor_grey4.101	Ground	old	0	0
 floor_grey5.101	Ground	waits	610	0
 floor_grey6.101	Ground	waits	102	55
 floor_grey7.101	Ground	waits	161	0
-floor_grey8.101	Ground	old	0	0
 floor_grey9.101	Ground	waits	680	0
-floor_grey9a.101	Ground	old	0	0
-floor_grey9b.101	Ground	old	0	0
-floor_grey9c.101	Ground	old	0	0
-floor_grey9d.101	Ground	old	0	0
 floor_grit1.101	Ground	waits	88	0
 floor_grit2.101	Ground	waits	42	0
 floor_grit3a.101	Ground	waits	469	0
@@ -1113,9 +1074,6 @@ floor_grit4b.101	Ground	waits	137	0
 floor_grit4c.101	Ground	waits	9	0
 floor_grit4d.101	Ground	waits	3	0
 floor_ice.101	Ground	waits	54	0
-floor_ice2.101	Ground	old	0	0
-floor_ice3.101	Ground	old	0	0
-floor_ice4.101	Ground	old	0	0
 floor_lava2_1.101	Water and lava	old	4	0
 floor_lava2_2.101	Water and lava	old	2	0
 floor_lava2_3.101	Water and lava	old	4	0
@@ -1143,22 +1101,10 @@ floor_marble3d.101	Ground	waits	47	0
 floor_marble3e.101	Ground	waits	41	0
 floor_marble3f.101	Ground	waits	45	0
 floor_marble4a.101	Ground	waits	35	0
-floor_marble4b.101	Ground	old	0	0
-floor_marble4c.101	Ground	old	0	0
-floor_marble4d.101	Ground	old	0	0
-floor_marble4e.101	Ground	old	0	0
-floor_marble4f.101	Ground	old	0	0
-floor_marble5a.101	Ground	old	0	0
-floor_marble5b.101	Ground	old	0	0
-floor_marble5c.101	Ground	old	0	0
-floor_marble5d.101	Ground	old	0	0
-floor_marble5e.101	Ground	old	0	0
-floor_marble5f.101	Ground	old	0	0
 floor_marble6a.101	Ground	waits	9	0
 floor_marble6b.101	Ground	waits	8	0
 floor_marble6c.101	Ground	waits	2	0
 floor_marble6d.101	Ground	waits	33	0
-floor_marble6e.101	Ground	old	0	0
 floor_marble6f.101	Ground	waits	3	0
 floor_marble_b1a.101	Ground	waits	235	0
 floor_marble_b1b.101	Ground	waits	213	0
@@ -1183,28 +1129,13 @@ floor_ostone6.101	Ground	waits	0	0
 floor_ostone7.101	Ground	waits	0	0
 floor_ostone8.101	Ground	waits	277	0
 floor_ostone9.101	Ground	waits	7	5
-floor_parquet1a.101	Ground	old	0	0
-floor_parquet1b.101	Ground	old	0	0
 floor_parquet1c.101	Ground	waits	35	0
-floor_parquet1d.101	Ground	old	0	0
-floor_parquet1e.101	Ground	old	0	0
-floor_parquet1f.101	Ground	old	0	0
 floor_parquet2a.101	Ground	waits	74	13
 floor_parquet2b.101	Ground	waits	29	16
 floor_parquet2c.101	Ground	waits	87	27
 floor_parquet2d.101	Ground	waits	78	19
 floor_parquet2e.101	Ground	waits	42	18
 floor_parquet2f.101	Ground	waits	127	27
-floor_parquet3a.101	Ground	old	0	0
-floor_parquet3b.101	Ground	old	0	0
-floor_parquet3c.101	Ground	old	0	0
-floor_parquet3d.101	Ground	old	0	0
-floor_parquet3e.101	Ground	old	0	0
-floor_parquet3f.101	Ground	old	0	0
-floor_parquet3g.101	Ground	old	0	0
-floor_parquet3h.101	Ground	old	0	0
-floor_parquet3i.101	Ground	old	0	0
-floor_parquet3j.101	Ground	old	0	0
 floor_pattern1a.101	Ground	waits	124	0
 floor_pattern1b.101	Ground	waits	6	0
 floor_pattern1c.101	Ground	waits	7	0
@@ -1235,9 +1166,6 @@ floor_sblack3b.101	Ground	waits	1526	0
 floor_stone1a.101	Ground	waits	371	0
 floor_stone1b.101	Ground	waits	392	0
 floor_stone1c.101	Ground	waits	389	0
-floor_stone2a.101	Ground	old	0	0
-floor_stone2b.101	Ground	old	0	0
-floor_stone2c.101	Ground	old	0	0
 floor_stone3a.101	Ground	waits	53	0
 floor_stone3b.101	Ground	waits	1486	0
 floor_stone3c.101	Ground	waits	55	0
@@ -1261,12 +1189,8 @@ floor_white1c.101	Ground	waits	84	0
 floor_white1d.101	Ground	waits	163	0
 floor_white1e.101	Ground	waits	177	0
 floor_white2a.101	Ground	waits	7	0
-floor_white2b.101	Ground	old	0	0
 floor_white2c.101	Ground	waits	3	0
 floor_white2d.101	Ground	waits	95	0
-floor_white2e.101	Ground	old	0	0
-floor_white2f.101	Ground	old	0	0
-floor_white2g.101	Ground	old	0	0
 floor_white3a.101	Ground	waits	1	0
 floor_white3b.101	Ground	waits	3	0
 floor_white3c.101	Ground	waits	3	0
@@ -1283,17 +1207,10 @@ floor_wood3a.101	All else	old	1	0
 floor_wood3a.101	Ground	waits	671	304
 floor_wood3b.101	All else	old	1	0
 floor_wood3b.101	Ground	waits	198	0
-floor_wood3c.101	Ground	old	0	0
-floor_wood3d.101	Ground	old	0	0
-floor_wood3e.101	Ground	old	0	0
 floor_wood3f.101	Ground	waits	279	0
 floor_wood3g.101	Ground	waits	260	0
 floor_wood3h.101	Ground	waits	263	0
-floor_wood4a.101	Ground	old	0	0
-floor_wood4b.101	Ground	old	0	0
-floor_wood4c.101	Ground	old	0	0
 floor_wood4d.101	Ground	waits	42	0
-floor_wood_hole1.101	Ground	old	0	0
 floor_yellow1.101	Ground	waits	24	0
 floor_yellow2.101	Ground	waits	0	0
 fmask_rockforge.101	Flags and hangings	waits	12	0
@@ -1376,7 +1293,6 @@ fstone1a.101	Ground	waits	835	0
 fstone1b.101	Ground	waits	2700	0
 fstone1c.101	Ground	waits	2078	0
 fullhelmet.101	All else	waits	0	0
-fwall_brown1.d.101	Walls	old	0	0
 fwall_cave1a.d.101	Rock and slopes	waits	54	0
 fwall_cave1b.d.101	Rock and slopes	waits	52	0
 fwall_cave1c.d.101	Rock and slopes	waits	133	0
@@ -1388,40 +1304,18 @@ fwall_fstone2a.d.101	Walls	old	8	0
 fwall_fstone2b.d.101	Walls	old	8	0
 fwall_fstone2c.d.101	Walls	old	8	0
 fwall_fstone2d.d.101	Walls	old	8	0
-fwall_grey2.d.101	Walls	old	0	0
 fwall_grit1a.d.101	Rock and slopes	waits	125	0
 fwall_grit1b.d.101	Rock and slopes	waits	109	0
 fwall_grit1c.d.101	Rock and slopes	waits	195	0
 fwall_grit2a.d.101	Rock and slopes	waits	401	0
 fwall_grit2b.d.101	Rock and slopes	waits	386	0
 fwall_ice.101	Rock and slopes	old	156	0
-fwall_ice_transparent.101	Rock and slopes	old	0	0
 fwall_lava1a.d.101	Rock and slopes	old	38	0
 fwall_lava1b.d.101	Rock and slopes	old	48	0
 fwall_lava1c.d.101	Rock and slopes	old	46	0
 fwall_lava1d.d.101	Rock and slopes	old	124	0
 fwall_lava1e.d.101	Rock and slopes	old	102	0
 fwall_lava1f.d.101	Rock and slopes	old	108	0
-fwall_lava1g.d.101	Rock and slopes	old	0	0
-fwall_lava1h.d.101	Rock and slopes	old	0	0
-fwall_pattern1.d.101	Walls	old	0	0
-fwall_pattern10.d.101	Walls	old	0	0
-fwall_pattern11.d.101	Walls	old	0	0
-fwall_pattern13.d.101	Walls	old	0	0
-fwall_pattern14.d.101	Walls	old	0	0
-fwall_pattern15.d.101	Walls	old	0	0
-fwall_pattern16.d.101	Walls	old	0	0
-fwall_pattern17.d.101	Walls	old	0	0
-fwall_pattern18.d.101	Walls	old	0	0
-fwall_pattern19.d.101	Walls	old	0	0
-fwall_pattern2.d.101	Walls	old	0	0
-fwall_pattern3.d.101	Walls	old	0	0
-fwall_pattern4.d.101	Walls	old	0	0
-fwall_pattern5.d.101	Walls	old	0	0
-fwall_pattern6.d.101	Walls	old	0	0
-fwall_pattern7.d.101	Walls	old	0	0
-fwall_pattern8.d.101	Walls	old	0	0
-fwall_pattern9.d.101	Walls	old	0	0
 fwall_plant.d.101	Walls	old	426	0
 fwall_rock1.d.101	Rock and slopes	waits	2639	0
 fwall_rock2.d.101	Rock and slopes	waits	1527	0
@@ -1430,9 +1324,6 @@ fwall_ruin1a.d.101	Walls	old	2	0
 fwall_ruin1b.d.101	Walls	old	2	0
 fwall_sand1a.d.101	Rock and slopes	waits	1246	761
 fwall_sand1b.d.101	Rock and slopes	waits	1237	740
-fwall_sstone1a.d.101	Walls	old	0	0
-fwall_sstone1b.d.101	Walls	old	0	0
-fwall_sstone1c.d.101	Walls	old	0	0
 gate_door1.111	Lamps, fences, doors and signs	waits	8	0
 gate_door1.131	Lamps, fences, doors and signs	waits	12	0
 gate_lock1.111	Lamps, fences, doors and signs	waits	31	4
@@ -1508,7 +1399,6 @@ grass_leaf1.101	Ground	waits	268	0
 grass_leaf2.101	Ground	waits	244	0
 grass_leafm1.101	Plants and litter	old	4	0
 grass_leafm10.101	Plants and litter	old	2	0
-grass_leafm11.101	Plants and litter	old	0	0
 grass_leafm12.101	Plants and litter	old	1	0
 grass_leafm13.101	Plants and litter	old	3	0
 grass_leafm14.101	Plants and litter	old	3	0
@@ -1519,7 +1409,6 @@ grass_leafm5.101	Plants and litter	old	1	0
 grass_leafm6.101	Plants and litter	old	4	0
 grass_leafm7.101	Plants and litter	old	1	0
 grass_leafm8.101	Plants and litter	old	1	0
-grass_leafm9.101	Plants and litter	old	0	0
 grass_scarce.101	Plants and litter	waits	2	1
 grass_stone1.101	Ground	waits	47	0
 grass_stone2.101	Ground	waits	33	0
@@ -1838,16 +1727,7 @@ lantern_magic.131	Lamps, fences, doors and signs	waits	74	27
 lantern_magic.151	Lamps, fences, doors and signs	waits	51	26
 lantern_magic.171	Lamps, fences, doors and signs	waits	89	38
 lantern_red.101	Lamps, fences, doors and signs	waits	0	0
-lava.101	Water and lava	old	0	0
 lava_blob.101	Water and lava	waits	59	0
-lava_fmask.111	Water and lava	old	0	0
-lava_fmask.121	Water and lava	old	0	0
-lava_fmask.131	Water and lava	old	0	0
-lava_fmask.141	Water and lava	old	0	0
-lava_fmask.151	Water and lava	old	0	0
-lava_fmask.161	Water and lava	old	0	0
-lava_fmask.171	Water and lava	old	0	0
-lava_fmask.181	Water and lava	old	0	0
 lavagolem	Creatures and people	waits	21	0
 lcrystal_lit1.101	All else	waits	0	0
 lcrystal_unlit.101	All else	waits	2	0
@@ -2009,7 +1889,6 @@ oclunus	Creatures and people	old	9	0
 ogre	Creatures and people	old	55	0
 oil_lamp.101	Lamps, fences, doors and signs	waits	0	0
 oil_mineral.101	All else	waits	1	0
-oil_pool.101	Ground	old	0	0
 olive_oil.101	All else	waits	0	0
 orange.101	All else	waits	0	0
 orange_tree.101	Trees	waits	1	0
@@ -2279,7 +2158,6 @@ pyramid_slab1.131	All else	waits	0	0
 pyramid_slab2.141	All else	waits	0	0
 pyrite.101	All else	waits	0	0
 quaterstaff.101	All else	waits	0	0
-quicksilver_pool.101	Ground	old	0	0
 quickwood	Creatures and people	waits	104	0
 quill_pen.101	All else	waits	2	0
 quiver.101	All else	waits	0	0
@@ -2565,10 +2443,6 @@ ship_floor_we_dark_1.101	Ground	waits	163	3
 ship_floor_we_dark_2.101	Ground	waits	74	3
 ship_floor_we_dark_3.101	Ground	waits	54	3
 ship_floor_we_dark_4.101	Ground	waits	74	7
-ship_floor_we_light_1.101	Ground	old	0	0
-ship_floor_we_light_2.101	Ground	old	0	0
-ship_floor_we_light_3.101	Ground	old	0	0
-ship_floor_we_light_4.101	Ground	old	0	0
 ship_hull_e_high.101	Ships and wagons	waits	96	21
 ship_hull_e_high_corner_n.101	Ships and wagons	waits	10	2
 ship_hull_e_low.101	Ships and wagons	waits	2	0
@@ -2761,8 +2635,6 @@ snow.101	Ground	waits	2942	0
 snow.102	Ground	waits	2688	0
 snow.103	Ground	waits	2748	0
 snow.104	Ground	waits	2692	0
-snow.105	Ground	old	0	0
-snow.106	Ground	old	0	0
 snow_fmask.101	Edges and stains on the ground	old	423	0
 snow_fmask.102	Edges and stains on the ground	old	242	0
 snow_fmask.103	Edges and stains on the ground	old	420	0
@@ -2776,27 +2648,6 @@ snow_fmask.114	Edges and stains on the ground	old	247	0
 snow_fmask.116	Edges and stains on the ground	old	224	0
 snow_fmask.118	Edges and stains on the ground	old	240	0
 snow_fmask.121	Edges and stains on the ground	old	14	0
-snow_path.111	Ground	old	0	0
-snow_path.131	Ground	old	0	0
-snow_path_cross.101	Ground	old	0	0
-snow_path_ne.101	Ground	old	0	0
-snow_path_nt.101	Ground	old	0	0
-snow_path_nw.101	Ground	old	0	0
-snow_path_se.101	Ground	old	0	0
-snow_path_st.101	Ground	old	0	0
-snow_path_sw.101	Ground	old	0	0
-snow_path_wide.111	Ground	old	0	0
-snow_path_wide.112	Ground	old	0	0
-snow_path_wide.131	Ground	old	0	0
-snow_path_wide.132	Ground	old	0	0
-snow_path_wide_el.101	Ground	old	0	0
-snow_path_wide_ne.111	Ground	old	0	0
-snow_path_wide_nl.101	Ground	old	0	0
-snow_path_wide_nw.111	Ground	old	0	0
-snow_path_wide_se.111	Ground	old	0	0
-snow_path_wide_sl.101	Ground	old	0	0
-snow_path_wide_sw.111	Ground	old	0	0
-snow_path_wide_wl.101	Ground	old	0	0
 snowball.101	All else	waits	0	0
 snowball2.101	All else	waits	0	0
 snowman_evil	Creatures and people	waits	63	0
@@ -3113,12 +2964,6 @@ wall_blue1.d.141	Walls	old	8	0
 wall_blue1.d.181	Walls	old	9	0
 wall_blue1_w.111	Walls	old	12	0
 wall_blue1_w.131	Walls	old	7	0
-wall_blue2.d.111	Walls	old	0	0
-wall_blue2.d.131	Walls	old	0	0
-wall_blue2.d.141	Walls	old	0	0
-wall_blue2.d.181	Walls	old	0	0
-wall_blue2_w.111	Walls	old	0	0
-wall_blue2_w.131	Walls	old	0	0
 wall_cave1.101	Walls	old	6	0
 wall_cave1.111	Walls	old	11	0
 wall_cave1.121	Walls	old	11	0
@@ -3130,9 +2975,7 @@ wall_cave1.181	Walls	old	2	0
 wall_cave1b.141	Walls	old	6	0
 wall_cave1b.161	Walls	old	12	0
 wall_cave2_e1.101	Walls	old	1	1
-wall_cave2_e2.101	Walls	old	0	0
 wall_cave2_m.101	Walls	old	1	1
-wall_cave2_m1.101	Walls	old	0	0
 wall_cave2_md1.101	Walls	old	1	1
 wall_cave2_mu1.101	Walls	old	1	1
 wall_cave2_n1.101	Walls	old	2	2
@@ -3146,17 +2989,8 @@ wall_cave2_s2.101	Walls	old	5	5
 wall_cave2_se1.101	Walls	old	3	3
 wall_cave2_se2.101	Walls	old	3	3
 wall_cave2_sw1.101	Walls	old	1	1
-wall_cave2_sw2.101	Walls	old	0	0
 wall_cave2_w1.101	Walls	old	2	2
 wall_cave2_w2.101	Walls	old	3	3
-wall_dark1.d.141	Walls	old	0	0
-wall_dark1.d.181	Walls	old	0	0
-wall_dark1_w.111	Walls	old	0	0
-wall_dark1_w.131	Walls	old	0	0
-wall_dark1a.d.111	Walls	old	0	0
-wall_dark1a.d.131	Walls	old	0	0
-wall_dark1b.d.111	Walls	old	0	0
-wall_dark1b.d.131	Walls	old	0	0
 wall_drain1.131	Walls	waits	13	7
 wall_drain1.151	Walls	waits	6	2
 wall_drain2.131	Walls	waits	4	3
@@ -3180,41 +3014,11 @@ wall_fortified_high_3.171	Walls	old	20	0
 wall_fortified_high_4.111	Walls	old	84	0
 wall_fortified_high_4.131	Walls	old	1	0
 wall_fortified_high_4.151	Walls	old	8	0
-wall_fortified_high_4.171	Walls	old	0	0
 wall_fortified_high_a.111	Walls	old	5	0
 wall_fortified_high_a.131	Walls	old	4	0
 wall_fortified_high_b.111	Walls	old	6	0
 wall_fortified_high_b.131	Walls	old	4	0
-wall_fortified_low_1.131	Walls	old	0	0
-wall_fortified_low_1.151	Walls	old	0	0
-wall_fortified_low_12.111	Walls	old	0	0
-wall_fortified_low_12.171	Walls	old	0	0
-wall_fortified_low_2.131	Walls	old	0	0
-wall_fortified_low_2.151	Walls	old	0	0
-wall_fortified_low_3.131	Walls	old	0	0
-wall_fortified_low_3.151	Walls	old	0	0
-wall_fortified_low_34.111	Walls	old	0	0
-wall_fortified_low_34.171	Walls	old	0	0
-wall_fortified_low_4.131	Walls	old	0	0
-wall_fortified_low_4.151	Walls	old	0	0
-wall_fortified_spec.171	Walls	old	0	0
-wall_fstone_corner.101	Walls	old	0	0
 wall_fstone_pillar.101	Statues, altars and pillars	waits	23	0
-wall_palace2_01.111	Walls	old	0	0
-wall_palace2_02.111	Walls	old	0	0
-wall_palace2_04.111	Walls	old	0	0
-wall_palace2_06.111	Walls	old	0	0
-wall_palace2_10.111	Walls	old	0	0
-wall_palace2_14.111	Walls	old	0	0
-wall_palace2_18.111	Walls	old	0	0
-wall_palace2_22.111	Walls	old	0	0
-wall_palace2_26.111	Walls	old	0	0
-wall_palace2_27.111	Walls	old	0	0
-wall_palace2_29.111	Walls	old	0	0
-wall_palace2_31.111	Walls	old	0	0
-wall_palace2_33.111	Walls	old	0	0
-wall_palace2_35.111	Walls	old	0	0
-wall_palace2_37.111	Walls	old	0	0
 wall_palace_01.111	Walls	old	6	0
 wall_palace_02.111	Walls	old	40	0
 wall_palace_03.111	Walls	old	40	0
@@ -3228,7 +3032,6 @@ wall_palace_10.111	Walls	old	4	0
 wall_palace_11.111	Walls	old	2	0
 wall_palace_12.111	Walls	old	5	0
 wall_palace_13.111	Walls	old	2	0
-wall_palace_14.111	Walls	old	0	0
 wall_palace_18.111	Walls	old	4	0
 wall_palace_19.111	Walls	old	4	0
 wall_palace_20.111	Walls	old	4	0
@@ -3237,7 +3040,6 @@ wall_palace_22.111	Walls	old	2	0
 wall_palace_23.111	Walls	old	2	0
 wall_palace_24.111	Walls	old	2	0
 wall_palace_25.111	Walls	old	2	0
-wall_palace_26.111	Walls	old	0	0
 wall_palace_27.111	Walls	old	8	0
 wall_palace_28.111	Walls	old	3	0
 wall_palace_29.111	Walls	old	4	0
@@ -3259,7 +3061,6 @@ wall_pattern2.d.111	Walls	old	22	0
 wall_pattern2.d.131	Walls	old	31	0
 wall_pattern2.d.141	Walls	old	4	0
 wall_pattern2.d.181	Walls	old	3	0
-wall_pattern2_w.111	Walls	old	0	0
 wall_pattern2_w.131	Walls	old	2	0
 wall_pattern3.d.111	Walls	old	19	0
 wall_pattern3.d.131	Walls	old	16	0
@@ -3314,10 +3115,7 @@ water_dk2_m.131	Water and lava	old	42	0
 water_dk2_m.151	Water and lava	old	16	0
 water_dk2_m.171	Water and lava	old	22	0
 water_dk3.101	Water and lava	old	42888	988
-water_dk3_m.101	Water and lava	old	0	0
 water_dk4.101	Water and lava	old	42804	975
-water_dk4_m.101	Water and lava	old	0	0
-water_dk5_m.101	Water and lava	old	0	0
 water_dk_m.101	Water and lava	old	0	0
 water_dk_m.111	Water and lava	old	27	0
 water_dk_m.121	Water and lava	old	37	0

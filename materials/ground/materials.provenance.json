@@ -1,5 +1,5 @@
 {
-  "bytes": 26165484,
+  "bytes": 26308500,
   "materials": {
     "cave": {
       "kind": "ground",
@@ -28,8 +28,8 @@
     },
     "grass": {
       "kind": "ground",
-      "map_color": "#394b21",
-      "bytes": 1459373
+      "map_color": "#406724",
+      "bytes": 1602389
     },
     "gravel": {
       "kind": "ground",
@@ -203,7 +203,7 @@
     "cobbles-relief.png": "a656792c96bd058168a4d30dde06b70ad1d11c750f09952269afb3d27a141d55",
     "cobbles.json": "453f93e20c4e3fd5f59393fca57a861f00edce368d75367e9ad5913ee71a2d5f",
     "cobbles.png": "a0425cd86e8bb4988b151b2d34ff5996c45c7c236c04b5edb2038406d1f3abd0",
-    "credits.md": "6331aa3f8f87a75e224da4958e1e7b3ae755dbf516d9e5af573a7436057f1187",
+    "credits.md": "0c5332e34116303d49d660fd02146a05a797808ab489b8d8fb1fac2272706263",
     "dirt-half-relief.png": "2ff7e5e580634c11bd165c40dd0a9dc099587f8f617e2c1790efbed3ed7dce7d",
     "dirt-half.png": "7994c8c97e93ac2d918e9e35fe3e3e6750b260a87cc1b356910a422a279cc29f",
     "dirt-relief.png": "6dcf0464cd333a675925ff14b56984a053a14daf8acc921be42da63c41286a0d",
@@ -220,10 +220,10 @@
     "granite.json": "fbaf6b11a6db0f0455c43d1c15745fc30b59976f6df3bd2936869dbfa4fcd6f7",
     "granite.png": "73ed60fb94f923a60cee15badc9b044d28e2a9c3c088438f21df453d2d82cde0",
     "grass-half-relief.png": "1f1a646d50b5c61b21d07f7610553ccceb7b81914c7cb3ffc2ad7c4aa4913c51",
-    "grass-half.png": "41c7edb75b20e6483a29d424af93590acfdbe4af638eca4739769a68b46b1856",
+    "grass-half.png": "e647c6154c7ea7ca972558db835ce53c64006fa029e4070eae0a788a6c74c8e6",
     "grass-relief.png": "24c6fb4e316d0dc6b69d3bd71ad23a0e5725179e24274969c472277d7e511365",
-    "grass.json": "074e3c6bb3cc730ebc610c85fc236a0843a9c2cb72be04a20a7fdb6eaf3687f0",
-    "grass.png": "8dd823ce9d9f098d27fcf655189326d2d07a52a84e69ac3fbbb0961910be517a",
+    "grass.json": "5798aef94789e2dd75ed448c25f76e3a55e8ff9c0215572f8490fce5adbb0a69",
+    "grass.png": "e8df06ec795d234b235bcbaf681477b92262576460d3e937d783179ac2412eb7",
     "gravel-half-relief.png": "4475a145dfeca332b31cd9b6f2278a71e720b60be169e031ac5c64d4848822f9",
     "gravel-half.png": "8aaeab2e5a4122db5421cae39accec75f15b7f0ea7468726a44c85a08d71d7ff",
     "gravel-relief.png": "7207f47abd90ed8c3fd93b71b49b70a64967231ee0a7ce015dae5ba8d27b411c",

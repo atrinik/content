@@ -25,8 +25,12 @@ PACKS = "|".join((
 ))
 # Models of other authors that are not in the public domain. Each has to be named with its address.
 OTHERS = r"Living Snowman by Asgart \(CC BY 4\.0\), https://www\.fab\.com/listings/d7a25487-9c9c-4000-a730-ec15e3d725d3, changed"
+# Creatures with the shape or the movements of a free person.
+PEOPLE, MOVEMENTS = "Universal Base Characters", "Universal Animation Library"
 SOURCE = re.compile(
-    rf"(?:(?P<pack>{PACKS}) by Quaternius \(CC0\): (?P<parts>\w+(?: \+ \w+)*)|(?P<other>{OTHERS})|own work)"
+    rf"(?:(?P<pack>{PACKS}) by Quaternius \(CC0\): (?P<parts>\w+(?: \+ \w+)*)|(?P<other>{OTHERS})"
+    rf"|{PEOPLE} and {MOVEMENTS} by Quaternius \(CC0\), reshaped; (?P<ours>clothes(?: and weapon)?) own work"
+    rf"|own work(?:; the bones and the movements (?P<moved>\w+(?:, \w+)* and \w+) after the {MOVEMENTS} by Quaternius \(CC0\))?)"
     r"(?P<wood>; wood from the photograph Planks 037 A by ambientCG \(CC0\), \S+)?"
     r"(?P<rock>; rock from the photograph Rock Face 03 by [^;]+ \(CC0\), \S+)?"
 )
@@ -116,6 +120,10 @@ def credit_row(name, source):
     photographs = [t for t, k in (("Planks 037 A", "wood"), ("Rock Face 03", "rock")) if source[k]]
     parts = (source["parts"] or "-").replace(" + ", ", ")
     pack = source["pack"] or (source["other"] or "own work").split(" by ")[0]
+    if source["ours"]:
+        pack, parts = f"{PEOPLE}, {MOVEMENTS}", f"The man, reshaped; {source['ours']} are ours"
+    elif source["moved"]:
+        pack, parts = MOVEMENTS, f"Bones, {source['moved']}; the rest is ours"
     return f"| {name} | {pack} | {parts} | {', '.join(photographs) or '-'} |"
 
 

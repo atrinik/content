@@ -92,8 +92,9 @@ of tar or gzip.
 
 ## Changing it
 
-The models and the table are made elsewhere and come here finished, together with
-`tools/check_models.py`, which checks them. Copy all of them unchanged, and do not edit them here.
+The models and the table are made elsewhere and come here finished. Copy them unchanged, and do not edit
+them here. `tools/check_models.py` checks them. Its first version came with them; now it is changed here,
+for example when models are made from a new pack.
 
 `python3 tools/validate_models.py --check` is part of `tools/validate.py`. It runs that tool, and
 fails on

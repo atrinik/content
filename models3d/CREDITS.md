@@ -16,6 +16,7 @@ They ask for no credit; we name them anyway.
 | Fantasy Props MegaKit, https://quaternius.com | Quaternius | Furniture, goods, lights and iron things |
 | Medieval Village MegaKit, https://quaternius.com | Quaternius | Doors, fences, climbing plants |
 | Stylized Nature MegaKit, https://quaternius.com | Quaternius | Trees, bushes, herbs, flowers, mushrooms, stones |
+| Easy Enemy Pack, https://quaternius.com/packs/easyenemy.html | Quaternius | The rat |
 | Planks 037 A, https://ambientcg.com/view?id=Planks037A | ambientCG | The wood in `pictures/goods.png` |
 | Rock Face 03, https://polyhaven.com/a/rock_face_03 | Dario Barresi and Rico Cilliers, Poly Haven | The rock in `pictures/goods.png` |
 
@@ -26,6 +27,9 @@ smaller and calmer from the sources above.
 The leaves, flowers, grass, mushrooms, bark and climbing plants in `pictures/plants.png` come from the pictures of the
 Stylized Nature and Medieval Village packs. The iron, cloth, books and small colours in `pictures/goods.png` are our own.
 `pictures/more.png` (bones, dead bark, rope, lamp glass, small leaves and flowers) is all our own.
+
+The rat has another size than in its pack, is wider and has a shorter tail. Its eyes, its surface in
+`pictures/beasts.png` and its colours are our own. We made its movement for being hit from those of the pack.
 
 ## Each model
 
@@ -124,3 +128,4 @@ The same is written inside each file. "own work" means that we built the shape o
 | bollard_tied | own work | - | - |
 | rope_slack | own work | - | - |
 | sail_furled | own work | - | Planks 037 A |
+| rat | Easy Enemy Pack | Rat | - |

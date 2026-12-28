@@ -16,6 +16,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from tools.content_contracts.contracts import ContractError, load_json, validate_instance
+from tools.figure_files import folders_of_people
 
 
 FIGURES = Path("figures")
@@ -95,7 +96,7 @@ def check(bodies: Mapping[str, Any], figures: Mapping[str, Mapping[str, Counts]]
 
 
 def _read_counts(root: Path) -> dict[str, dict[str, Counts]]:
-    folders = sorted(path for path in (root / FIGURES).iterdir() if path.is_dir())
+    folders = folders_of_people(root / FIGURES)
     return {
         folder.name: {
             folder.name + end: {

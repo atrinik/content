@@ -71,7 +71,7 @@
   points, spawned creatures and other things that stand below a tile whose floors are
   all raised. `docs/AUTHORED_FLOOR_VALIDATION.md` has the rule. Fix the map:
   move the thing to the floor's `sub_layer`, or give it its own `z`.
-- `figures/` has the pictures of people and the figure files that put them together;
+- `figures/` has the pictures of people and creatures and the figure files that put them together;
   `docs/FIGURES.md` explains them. A figure file is split into parts: after a change to
   one run `tools/figure_files.py` on it, and read it with `read_figure` from there.
   `tools/validate_figures.py` and `tools/validate_looks.py`, both part of the aggregate
@@ -84,6 +84,8 @@
   `figures/bodies.json` says how each body sits; `tools/validate_bodies.py` checks it.
   `figures/people.json` says what each child and teen looks like; `tools/validate_people.py`
   checks it. Players can never be one of them.
+  `figures/creatures.json` says which creature is drawn as which figure, such as the rat, and
+  `models3d/creatures.json` the same for 3D models; `tools/validate_creatures.py` checks both.
 - `materials/kinds.json` says for each old wall, rock and roof picture which shape and
   material clients draw instead; `docs/WALL_KINDS.md` explains it and
   `tools/validate_wall_kinds.py`, part of the aggregate validator, checks it. A map that

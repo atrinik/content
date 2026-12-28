@@ -1,6 +1,6 @@
 # Figures
 
-A man, a woman, a dwarf man, children and teens: 4992 pictures and 20 figure files.
+A man, a woman, a dwarf man, children, teens and a rat: 4996 pictures and 22 figure files.
 
 | Part | Source | Author | Licence | Address |
 | --- | --- | --- | --- | --- |
@@ -18,5 +18,7 @@ A man, a woman, a dwarf man, children and teens: 4992 pictures and 20 figure fil
 | What the bodies of children and teens and their hair `hair_parted` were made from | Universal Base Characters, Standard | Quaternius | CC0 1.0 | https://quaternius.com/packs/universalbasecharacters.html |
 | What their shirt, trousers and boots were made from | Modular Character Outfits - Fantasy, Standard | Quaternius | CC0 1.0 | https://quaternius.com/packs/modularcharacteroutfitsfantasy.html |
 | What their standing, walking and running were made from | Universal Animation Library, Standard | Quaternius | CC0 1.0 | https://quaternius.com/packs/universalanimationlibrary.html |
+| The rat: shape and movements, changed for these figures | Easy Enemy Pack | Quaternius | CC0 1.0 | https://quaternius.com/packs/easyenemy.html |
+| The rat: colours, surface and light | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
 
-The licence text in each of the four packs says CC0 1.0.
+The licence text in each of the four packs for people says CC0 1.0. The page of the pack for the rat says so, too.

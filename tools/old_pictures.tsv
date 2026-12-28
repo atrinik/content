@@ -659,14 +659,9 @@ chest_sw_open.111	Furniture, chests and pottery	waits	0	0
 chest_wood_s.111	Furniture, chests and pottery	waits	0	0
 chicken_large	Creatures and people	old	0	0
 chicken_leg.101	All else	waits	0	0
-childf1	Creatures and people	waits	1	0
-childf2	Creatures and people	waits	1	0
 childf3	Creatures and people	old	0	0
 childf4	Creatures and people	old	0	0
 childm1	Creatures and people	old	0	0
-childm2	Creatures and people	waits	1	1
-childm3	Creatures and people	waits	1	0
-childm4	Creatures and people	waits	2	1
 chilli.101	All else	old	0	0
 chimney.101	Roofs	old	3	0
 chimney2.101	Roofs	old	8	2
@@ -1756,8 +1751,6 @@ key_skull.111	All else	waits	0	0
 key_yervas.111	All else	waits	0	0
 kicking_boots.101	All else	waits	0	0
 kid1	Creatures and people	old	0	0
-kid2	Creatures and people	waits	1	0
-kid3	Creatures and people	waits	1	0
 kid4	Creatures and people	old	0	0
 king	Creatures and people	old	0	0
 king1	Creatures and people	old	1	0
@@ -2347,10 +2340,10 @@ ranger	Creatures and people	old	43	10
 ranseur.101	All else	waits	0	0
 rapier.101	All else	waits	0	0
 rapier2.101	All else	waits	0	0
-rat_a	Creatures and people	old	20	14
-rat_b	Creatures and people	old	16	12
-rat_c	Creatures and people	old	28	18
-rat_d	Creatures and people	old	8	3
+rat_a	Creatures and people	waits	20	14
+rat_b	Creatures and people	waits	16	12
+rat_c	Creatures and people	waits	28	18
+rat_d	Creatures and people	waits	8	3
 raw_mana.101	Effects	old	0	0
 redwine.101	All else	waits	0	0
 reed_small_m1.101	Plants and litter	old	3669	273
@@ -3017,14 +3010,6 @@ target.111	All else	old	6	0
 target.131	All else	old	2	0
 teabag.101	All else	old	1	0
 teddy.101	All else	old	0	0
-teen_corin	Creatures and people	waits	1	0
-teen_gemi	Creatures and people	waits	1	0
-teen_helena	Creatures and people	waits	1	0
-teen_jory	Creatures and people	waits	1	1
-teen_lina	Creatures and people	waits	1	0
-teen_perrin	Creatures and people	waits	1	1
-teen_sivinn	Creatures and people	waits	1	1
-teen_wenna	Creatures and people	waits	1	1
 telescope_large.101	Effects	old	1	0
 ten_kilo.101	All else	old	1	0
 tent_large.131	All else	old	0	0

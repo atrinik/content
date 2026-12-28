@@ -22,7 +22,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from tools.content_contracts.contracts import ContractError, load_json, validate_instance
-from tools.figure_files import read_figure
+from tools.figure_files import folders_of_people, read_figure
 from tools.validate_wall_kinds import load_animations
 from tools.world_conversion import ConversionError
 from tools.world_conversion.choices import FILE, player_looks
@@ -418,7 +418,8 @@ def read_shapes(root: Path) -> dict[str, dict[str, Any]]:
     """Return the pieces of each figure that all of its files have for its body."""
 
     found: dict[str, dict[str, Any]] = {}
-    for path in sorted((root / FIGURES).glob("*/*.figure.json")):
+    files = (path for folder in folders_of_people(root / FIGURES) for path in sorted(folder.glob("*.figure.json")))
+    for path in files:
         (figure, _), name = read_figure(path), path.parent.name
         if name not in figure["bodies"]:
             continue  # Children and teens, whom nobody can choose.

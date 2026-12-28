@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "figures": {
+    "rat": {"head": 19, "walk": 0.406}
+  },
+  "creatures": {
+    "rat_a": {"figure": "rat", "colours": [[122, 122, 126], [232, 232, 232]]},
+    "rat_b": {"figure": "rat", "colours": [[169, 107, 24], [36, 36, 36]]},
+    "rat_c": {"figure": "rat", "colours": [[97, 61, 17], [36, 36, 36]]},
+    "rat_d": {"figure": "rat", "colours": [[234, 233, 232], [229, 25, 25]]}
+  }
+}

@@ -7,12 +7,18 @@ draw the world from pictures. Some come from changed copies of the models, so th
 
 ## The table
 
-`pictures` has the whole names of 2,032 old pictures, such as `bed_1a.111`. Each says
+`pictures` has the whole names of 2,064 old pictures, such as `bed_1a.111`. Each says
 
 - `kind`: the new picture, a name in one of the lists in `materials/objects/`, such as `indoors.json`.
   Each name is in only one of them.
 - `raised`: another one for a thing that stands higher than the ground, with `z` above 0. Only candles
   have it: the tall candlestick stands on the floor, the short one on a table.
+- `doubled`: the one for a thing that the map doubles, with `draw_double` or `draw_double_always` (in a
+  converted world `is_drawn_double`). Draw it **once**, in the place of the lower of the two old pictures: it has the
+  full height already. Only walls and columns of the palace have it, mostly the same picture as in `kind`.
+  The full block `wall_palace_37` has a low one in `kind`, for where the map does not double it. Without
+  `doubled`, draw `kind` twice, as the old picture: the drum `stone-drum` becomes a pillar that way. No
+  entry has both `raised` and `doubled`.
 - `lowers`: how many pixels lower the top of the new picture is than that of the old one. Only the
   small tables have it. What stands on such a table comes down by as much.
 
@@ -26,8 +32,8 @@ change of what a field means raises `version`. The form is
 
 ## Which look a mixed thing gets
 
-`materials/object-mixes.json` gives 113 old pictures of trees, rocks, reeds, ice, puddles, rims of pools, broken walls and more two to six looks each. The names in `of` are
-kinds, as in `object-kinds.json`, and no old picture is in both tables. The form is
+`materials/object-mixes.json` gives 117 old pictures of trees, rocks, reeds, ice, puddles, rims of pools,
+broken walls and more two to six looks each. The names in `of` are kinds, as in `object-kinds.json`, and no old picture is in both tables. The form is
 `schemas/object-mixes-v1/object-mixes.schema.json`. **No client uses it yet.**
 
 Which look stands on a square follows from the square alone, so every client shows the same tree at
@@ -82,7 +88,7 @@ Values to test with, for seed 7 and the weights 34, 33, 33:
 
 ## The pictures
 
-2,212 pictures of 2,204 kinds are in 62 sheets:
+2,253 pictures of 2,245 kinds are in 64 sheets:
 
 | Sheet | What is in it |
 |---|---|
@@ -112,6 +118,8 @@ Values to test with, for seed 7 and the weights 34, 33, 33:
 | `puddles` | Puddles that a map has laid down. They stay in dry weather. The ground shows through them |
 | `marks-and-eyes` | Arrows, wheels and a snowflake in the floor, stones that shoot, and eyes in the dark. On most maps the arrows and stones are hidden parts of traps, and hidden they stay. The old `.101` of these three have no direction; on purpose they show the picture of `.111` |
 | `broken-walls` | Broken walls between the whole walls of ruins. They stand, and a client draws them as pictures, as `materials/kinds.json` says |
+| `broken-dark-walls` | The same between the whole dark walls |
+| `palace-walls` | Walls, columns, corners, a low block and stained glass of the palace, in warm stone. They stand in the middle of their squares, not on the edges, so a client draws them as pictures too |
 | `crystals-graves-bones` | Crystals, rubble in caves, graves, bowls of fire, bones and hanging skeletons |
 | `fallen-creatures` | What is left of people, animals, goblins, golems and insects after a fight |
 | `corrected-again` | A barrel, a keg, reeds, two anvils, a stone table and a coffin |
@@ -191,6 +199,7 @@ each kind. They are part of `atrinik-content-<version>-materials.tar.gz`.
 - an old picture is in both tables, a mix has the same look twice, or its weights are not
   100 together
 - some looks of a mix lie and others stand
+- an entry has both `raised` and `doubled`
 - a picture lies outside its sheet, or its foot outside the picture
 - a sheet is missing or has another size, a colour sheet has no alpha, or a hash in
   `materials.provenance.json` does not fit

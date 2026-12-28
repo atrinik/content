@@ -441,7 +441,9 @@ def _check_objects(
     for picture, look in table["pictures"].items():
         if picture not in pictures:
             report.add("no-such-picture", picture=picture)
-        for kind in (look[field] for field in ("kind", "raised") if field in look):
+        if "raised" in look and "doubled" in look:
+            report.add("raised-and-doubled", picture=picture)
+        for kind in (look[field] for field in ("kind", "raised", "doubled") if field in look):
             used.add(kind)
             if kind not in kinds:
                 report.add("unknown-object", picture=picture, kind=kind)

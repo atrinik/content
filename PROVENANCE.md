@@ -28,9 +28,9 @@ Its `credits.md` names the CC0 1.0 packs behind some of them; the others are Atr
 The pictures of water in `materials/water/` and of lava in `materials/lava/` were drawn by code, without a
 source. The picture in `materials/slabs/` was calculated from the ground `cobbles`. The materials `lava`,
 `hedge`, `plaster`, `plaster-vines`, `patterned-stone`, `carved-stone` and `ice` were drawn by code, too, and so
-were the puddles, the marks in the floor, the eyes, the stones that shoot and the broken walls in
-`materials/objects/`. The sides of those stones come from the material `grey-blocks`, the stone of the broken
-walls from `cut-stone`.
+were the puddles, the marks in the floor, the eyes, the stones that shoot, the broken walls, the dark
+broken walls and the walls of the palace in `materials/objects/`. The sides of those stones and the dark broken
+walls come from the material `grey-blocks`, the stone of the other broken walls from `cut-stone`.
 
 ## Clean-room M1 evidence
 

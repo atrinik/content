@@ -1,6 +1,6 @@
-# Furniture, carpets, flags, wall pictures, goods, pots, doors, fences, gates, signs, statues, portals, edges, force fields, plants, trees, rocks, ice, crystals, columns, altars, graves, fountains, puddles, marks in the floor, eyes, lamps, bones, ships, carts, stairs and broken walls
+# Furniture, carpets, flags, wall pictures, goods, pots, doors, fences, gates, signs, statues, portals, edges, force fields, plants, trees, rocks, ice, crystals, columns, altars, graves, fountains, puddles, marks in the floor, eyes, lamps, bones, ships, carts, stairs, broken walls, dark broken walls and walls of the palace
 
-2212 pictures, drawn by Seraphina Studios: the puddles, the marks in the floor, the eyes, the stones that shoot and the broken walls by code, all others from its own 3D models.
+2253 pictures, drawn by Seraphina Studios: the puddles, the marks in the floor, the eyes, the stones that shoot, the broken walls, the dark broken walls and the walls of the palace by code, all others from its own 3D models.
 
 Author: Seraphina Studios. Licence: CC-BY-4.0.
 
@@ -13,6 +13,7 @@ Author: Seraphina Studios. Licence: CC-BY-4.0.
 - The 15 wall pictures, the signs on the flags, the notice and the patterns of the carpets: our own paintings, made for this set. None of them copies a painting by somebody else.
 - The sides of the stones that shoot: the material `grey-blocks` in `materials/`, made from the 3TD Fantasy Ruins Pack by Ron Kapaun/3TD Studios, CC0 1.0, https://opengameart.org/node/30813
 - The stone of the broken walls: the material `cut-stone` in `materials/`, made from the 3TD Fantasy Ruins Pack by Ron Kapaun/3TD Studios, CC0 1.0, https://opengameart.org/node/30813
+- The stone of the dark broken walls: the material `grey-blocks` in `materials/`, darkened; made from the 3TD Fantasy Ruins Pack by Ron Kapaun/3TD Studios, CC0 1.0, https://opengameart.org/node/30813
 - Everything else is own work, also where the table names a pack: flames, candle poles, flasks and cups; for the five flowers with petals from the pack also their leaves and stems.
 
 No old picture of the game was used as a source.
@@ -302,6 +303,14 @@ No old picture of the game was used as a source.
 | broken-boards-2 | own work | - | - |
 | broken-boards-few | own work | - | - |
 | broken-boards-few-2 | own work | - | - |
+| broken-dark-1-111-1 | 3TD Fantasy Ruins Pack | the material `grey-blocks`, for the stone | - |
+| broken-dark-1-111-2 | 3TD Fantasy Ruins Pack | the material `grey-blocks`, for the stone | - |
+| broken-dark-1-131-1 | 3TD Fantasy Ruins Pack | the material `grey-blocks`, for the stone | - |
+| broken-dark-1-131-2 | 3TD Fantasy Ruins Pack | the material `grey-blocks`, for the stone | - |
+| broken-dark-2-111-1 | 3TD Fantasy Ruins Pack | the material `grey-blocks`, for the stone | - |
+| broken-dark-2-111-2 | 3TD Fantasy Ruins Pack | the material `grey-blocks`, for the stone | - |
+| broken-dark-2-131-1 | 3TD Fantasy Ruins Pack | the material `grey-blocks`, for the stone | - |
+| broken-dark-2-131-2 | 3TD Fantasy Ruins Pack | the material `grey-blocks`, for the stone | - |
 | broken-ruin-1-111-1 | 3TD Fantasy Ruins Pack | the material `cut-stone`, for the stone | - |
 | broken-ruin-1-111-2 | 3TD Fantasy Ruins Pack | the material `cut-stone`, for the stone | - |
 | broken-ruin-1-111-3 | 3TD Fantasy Ruins Pack | the material `cut-stone`, for the stone | - |
@@ -1394,6 +1403,39 @@ No old picture of the game was used as a source.
 | opening-closed-with-stones-east | own work | - | Rock Face 03 |
 | opening-closed-with-stones-south | own work | - | Rock Face 03 |
 | orange-tree | Stylized Nature MegaKit | CommonTree_1 | - |
+| palace-block-low | own work | - | - |
+| palace-column-01 | own work | - | - |
+| palace-column-04 | own work | - | - |
+| palace-column-05 | own work | - | - |
+| palace-column-06 | own work | - | - |
+| palace-column-07 | own work | - | - |
+| palace-column-08 | own work | - | - |
+| palace-column-09 | own work | - | - |
+| palace-wall-02 | own work | - | - |
+| palace-wall-03 | own work | - | - |
+| palace-wall-10 | own work | - | - |
+| palace-wall-11 | own work | - | - |
+| palace-wall-12 | own work | - | - |
+| palace-wall-13 | own work | - | - |
+| palace-wall-18 | own work | - | - |
+| palace-wall-19 | own work | - | - |
+| palace-wall-20 | own work | - | - |
+| palace-wall-21 | own work | - | - |
+| palace-wall-22 | own work | - | - |
+| palace-wall-23 | own work | - | - |
+| palace-wall-24 | own work | - | - |
+| palace-wall-25 | own work | - | - |
+| palace-wall-37 | own work | - | - |
+| palace-window-blue-left | own work | - | - |
+| palace-window-blue-right | own work | - | - |
+| palace-window-gems-left | own work | - | - |
+| palace-window-gems-right | own work | - | - |
+| palace-window-green-left | own work | - | - |
+| palace-window-green-right | own work | - | - |
+| palace-window-rose-left | own work | - | - |
+| palace-window-rose-right | own work | - | - |
+| palace-window-sun-left | own work | - | - |
+| palace-window-sun-right | own work | - | - |
 | pallet-straw-rag-east | own work | - | Rock Face 03 |
 | pallet-straw-rag-north | own work | - | Rock Face 03 |
 | pallet-straw-red-blanket-east | own work | - | Rock Face 03 |

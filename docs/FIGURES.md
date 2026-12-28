@@ -91,7 +91,7 @@ Two more sets of actions stand beside those for standing and [sitting](#sitting)
 
 | Set | What it shows | Who has it |
 | --- | --- | --- |
-| `.shoot` | somebody with a bow ready. Never a child or teen | man, woman |
+| `.shoot` | somebody with a bow ready. Never a child or teen | man, woman, dwarf man, thelra man, thelra woman |
 | `.seat` | somebody on a chair or bench | man, woman, child, teen |
 
 | Action | What it shows |

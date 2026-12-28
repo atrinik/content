@@ -46,6 +46,11 @@
           "type": "string",
           "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
         },
+        "doubled": {
+          "description": "The one for a thing that the map doubles (`draw_double`). It is drawn once.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+        },
         "lowers": {
           "description": "How many pixels of the world lower the top is than that of the old picture. What stands on it comes down by as much.",
           "type": "integer",

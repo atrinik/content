@@ -1,0 +1,208 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [
+    420,
+    141
+   ],
+   "color": "broken-dark-walls.png",
+   "relief": "broken-dark-walls-relief.png"
+  },
+  "half": {
+   "size": [
+    220,
+    74
+   ],
+   "color": "broken-dark-walls-half.png",
+   "relief": "broken-dark-walls-half-relief.png"
+  }
+ },
+ "kinds": {
+  "broken-dark-1-111-1": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      266,
+      2,
+      60,
+      59,
+      48,
+      35
+     ],
+     "half": [
+      139,
+      2,
+      30,
+      30,
+      24,
+      18
+     ]
+    }
+   ]
+  },
+  "broken-dark-1-111-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      328,
+      2,
+      60,
+      57,
+      48,
+      33
+     ],
+     "half": [
+      171,
+      2,
+      30,
+      29,
+      24,
+      17
+     ]
+    }
+   ]
+  },
+  "broken-dark-1-131-1": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      2,
+      82,
+      60,
+      57,
+      12,
+      33
+     ],
+     "half": [
+      2,
+      43,
+      30,
+      29,
+      6,
+      17
+     ]
+    }
+   ]
+  },
+  "broken-dark-1-131-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      64,
+      82,
+      60,
+      45,
+      12,
+      21
+     ],
+     "half": [
+      34,
+      43,
+      30,
+      23,
+      6,
+      11
+     ]
+    }
+   ]
+  },
+  "broken-dark-2-111-1": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      204,
+      2,
+      60,
+      76,
+      48,
+      52
+     ],
+     "half": [
+      107,
+      2,
+      30,
+      38,
+      24,
+      26
+     ]
+    }
+   ]
+  },
+  "broken-dark-2-111-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      135,
+      2,
+      67,
+      77,
+      48,
+      53
+     ],
+     "half": [
+      2,
+      2,
+      34,
+      39,
+      24,
+      27
+     ]
+    }
+   ]
+  },
+  "broken-dark-2-131-1": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      2,
+      2,
+      63,
+      78,
+      15,
+      54
+     ],
+     "half": [
+      38,
+      2,
+      32,
+      39,
+      8,
+      27
+     ]
+    }
+   ]
+  },
+  "broken-dark-2-131-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      67,
+      2,
+      66,
+      78,
+      18,
+      54
+     ],
+     "half": [
+      72,
+      2,
+      33,
+      39,
+      9,
+      27
+     ]
+    }
+   ]
+  }
+ }
+}

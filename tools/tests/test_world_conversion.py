@@ -913,17 +913,23 @@ class WorldConversionTests(unittest.TestCase):
         self.add_map("a", thing("gem"))
         output = self.root.parent / "output"
         # The areas of the weather are those of the real world.
-        no_weather = mock.patch.object(weather, "add", return_value=weather.Weather({}, {}))
+        sky = {"defs/proto/gem.jsonc": {"type": "proto", "id": "gem", "fields": {"is_fire": True}}}
+        no_weather = mock.patch.object(weather, "add", return_value=weather.Weather(sky, {}))
         no_weather.start()
         self.addCleanup(no_weather.stop)
         # So are the children.
-        no_children = mock.patch.object(ages, "add", return_value={})
-        no_children.start()
+        marked = {"defs/proto/gem.jsonc": {"type": "proto", "id": "gem", "fields": {"age_group": "child"}}}
+        no_children = mock.patch.object(ages, "add", return_value=marked)
+        children = no_children.start()
         self.addCleanup(no_children.stop)
         convert(self.root, output, None)
         (output / "world" / "stale").touch()
         convert(self.root, output, None)
         self.assertFalse((output / "world" / "stale").exists())
+        # The ages come last: they see what the weather changed, and are written.
+        path = "defs/proto/gem.jsonc"
+        self.assertEqual(children.call_args.args[0][path], sky[path])
+        self.assertIn("age_group", (output / "world" / path).read_text(encoding="utf-8"))
         (output / "report.json").write_text("{}", encoding="utf-8")
         with self.assertRaisesRegex(ConversionError, "not a conversion"):
             convert(self.root, output, None)

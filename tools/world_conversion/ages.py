@@ -18,6 +18,7 @@ TABLE = Path(__file__).with_name("ages.json")
 AGE_GROUP = "age_group"
 GROUPS = ("child", "teen", "adult")  # As in the server. Without the mark somebody is an adult.
 LOOKS = ("animation", "image")
+GIVES = {"loot", "carries"}
 
 Documents = Mapping[str, Any]
 
@@ -37,12 +38,8 @@ def _wrong(what: str) -> ConversionError:
     return ConversionError(f"{TABLE.name}: {what}")
 
 
-def add(
-    documents: Documents,
-    table: Optional[Mapping[str, Any]] = None,
-    is_whole_world: bool = True,
-) -> dict[str, Any]:
-    """Return the definitions of children and teens with their mark."""
+def add(documents: Documents, table: Optional[Mapping[str, Any]] = None) -> dict[str, Any]:
+    """Return the definitions of children and teens with their mark, and without loot."""
 
     table = table or by_hand()
     if not table["groups"].keys() <= {"child", "teen"}:
@@ -56,9 +53,7 @@ def add(
             if name in group_of:
                 raise _wrong(f"{name} is there twice")
             if name not in paths:
-                if is_whole_world:
-                    raise _wrong(f"there is no {name}")
-                continue
+                raise _wrong(f"there is no {name}")
             group_of[name] = group
     changed = {}
     for name, group in group_of.items():
@@ -66,8 +61,9 @@ def add(
         if _of(documents, paths, name, "kind") != "monster":
             raise _wrong(f"{name} is nobody")
         fields = {**document["fields"], AGE_GROUP: group}
+        fields.pop("loot", None)
         changed[paths[name]] = {**document, "fields": fields}
-    _check(documents, paths, group_of, table["may_carry"])
+    _check({**documents, **changed}, paths, group_of, table["may_carry"])
     return changed
 
 
@@ -82,16 +78,27 @@ def _of(documents: Documents, paths: Mapping[str, str], name: str, field: str) -
     return None
 
 
+def _look(field: str, value: Any) -> Any:
+    """Return what all pictures of somebody share: `kid1` of `kid1.131`."""
+
+    return value.rpartition(".")[0] or value if field == "image" and value else value
+
+
+def _inside(thing: Mapping[str, Any]) -> Iterator[Mapping[str, Any]]:
+    for item in thing.get("inventory", ()):
+        yield item
+        yield from _inside(item)
+
+
 def _things(documents: Documents) -> Iterator[tuple[str, Mapping[str, Any]]]:
     """Yield all that is placed, also what is inside something, with its document."""
 
     for path, document in documents.items():
         if "/layers/" in path:
-            left = list(document["objects"])
-            while left:
-                thing = left.pop()
+            for thing in document["objects"]:
                 yield path, thing
-                left.extend(thing.get("inventory", ()))
+                for item in _inside(thing):
+                    yield path, item
 
 
 def _check(
@@ -100,24 +107,29 @@ def _check(
     """Everybody who looks like a child is one, and no child has anything to win or to fight with."""
 
     looks = {
-        (field, value)
+        (field, _look(field, value))
         for name in group_of
         for field in LOOKS
         if (value := _of(documents, paths, name, field)) is not None
     }
     for name in paths.keys() - group_of.keys():
         for field in LOOKS:
-            if (field, _of(documents, paths, name, field)) in looks:
+            if (field, _look(field, _of(documents, paths, name, field))) in looks:
                 raise _wrong(f"{name} looks like a child or a teen, but has no line")
         if documents[paths[name]]["fields"].get("base") in group_of:
             raise _wrong(f"{name} is made from a child or a teen, but has no line")
+    for name in group_of:
+        for field in GIVES:
+            if _of(documents, paths, name, field) is not None:
+                raise _wrong(f"{name} may not have {field}")
     for path, thing in _things(documents):
         name = thing["proto"]
         if name in group_of:
-            carried = {item["proto"] for item in thing.get("inventory", ())} - may_carry.keys()
+            carried = {item["proto"] for item in _inside(thing)} - may_carry.keys()
+            carried |= GIVES & thing.get("fields", {}).keys()
             if carried:
                 raise _wrong(f"{name} in {path} may not carry {sorted(carried)}")
         else:
             fields = thing.get("fields", {})
-            if any((field, fields.get(field)) in looks for field in LOOKS):
+            if any((field, _look(field, fields.get(field))) in looks for field in LOOKS):
                 raise _wrong(f"{name} in {path} looks like a child or a teen, but is none")

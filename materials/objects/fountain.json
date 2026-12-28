@@ -1,0 +1,126 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [466, 692],
+   "color": "fountain.png",
+   "relief": "fountain-relief.png"
+  },
+  "half": {
+   "size": [246, 363],
+   "color": "fountain-half.png",
+   "relief": "fountain-half-relief.png"
+  }
+ },
+ "kinds": {
+  "fountain-grey": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 230, 160, 111, 55],
+     "half": [2, 2, 118, 82, 57, 28]
+    }
+   ]
+  },
+  "fountain-sand": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [234, 2, 230, 160, 111, 55],
+     "half": [122, 2, 118, 82, 57, 28]
+    }
+   ]
+  },
+  "fountain-water-1": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 164, 143, 132, 75, 79],
+     "half": [156, 86, 74, 68, 39, 40]
+    }
+   ]
+  },
+  "fountain-water-10": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 298, 141, 131, 74, 78],
+     "half": [2, 156, 73, 68, 38, 40]
+    }
+   ]
+  },
+  "fountain-water-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [147, 164, 144, 131, 75, 78],
+     "half": [2, 86, 75, 68, 39, 40]
+    }
+   ]
+  },
+  "fountain-water-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [293, 164, 144, 131, 75, 78],
+     "half": [79, 86, 75, 68, 39, 40]
+    }
+   ]
+  },
+  "fountain-water-4": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 562, 145, 128, 75, 78],
+     "half": [2, 295, 75, 66, 39, 40]
+    }
+   ]
+  },
+  "fountain-water-5": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [293, 298, 145, 129, 75, 78],
+     "half": [77, 156, 75, 67, 39, 40]
+    }
+   ]
+  },
+  "fountain-water-6": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 431, 145, 129, 75, 78],
+     "half": [154, 156, 75, 67, 39, 40]
+    }
+   ]
+  },
+  "fountain-water-7": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [149, 431, 145, 129, 75, 78],
+     "half": [2, 226, 75, 67, 39, 40]
+    }
+   ]
+  },
+  "fountain-water-8": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [145, 298, 146, 129, 75, 78],
+     "half": [79, 226, 75, 67, 38, 40]
+    }
+   ]
+  },
+  "fountain-water-9": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [296, 431, 144, 129, 73, 78],
+     "half": [156, 226, 75, 67, 38, 40]
+    }
+   ]
+  }
+ }
+}

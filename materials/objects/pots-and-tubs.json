@@ -1,0 +1,270 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [481, 474],
+   "color": "pots-and-tubs.png",
+   "relief": "pots-and-tubs-relief.png"
+  },
+  "half": {
+   "size": [261, 257],
+   "color": "pots-and-tubs-half.png",
+   "relief": "pots-and-tubs-half-relief.png"
+  }
+ },
+ "kinds": {
+  "amphora": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [225, 2, 77, 81, 28, 65],
+     "half": [120, 2, 41, 43, 15, 34]
+    }
+   ]
+  },
+  "amphora-brown": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [304, 2, 77, 81, 28, 65],
+     "half": [163, 2, 41, 43, 15, 34]
+    }
+   ]
+  },
+  "amphora-brown-full": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [383, 2, 77, 81, 28, 65],
+     "half": [206, 2, 41, 43, 15, 34]
+    }
+   ]
+  },
+  "amphora-full": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 116, 77, 81, 28, 65],
+     "half": [2, 62, 41, 43, 15, 34]
+    }
+   ]
+  },
+  "basin": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [81, 116, 76, 81, 35, 62],
+     "half": [45, 62, 41, 43, 19, 32]
+    }
+   ]
+  },
+  "basin-full": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [159, 116, 76, 81, 35, 62],
+     "half": [88, 62, 41, 43, 19, 32]
+    }
+   ]
+  },
+  "basket-grain": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [163, 415, 74, 47, 32, 29],
+     "half": [90, 225, 39, 26, 17, 16]
+    }
+   ]
+  },
+  "basket-grain-large": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [246, 199, 99, 74, 42, 52],
+     "half": [130, 107, 52, 39, 22, 27]
+    }
+   ]
+  },
+  "bowl": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [325, 415, 76, 43, 32, 26],
+     "half": [177, 225, 40, 24, 17, 14]
+    }
+   ]
+  },
+  "bowl-full": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [403, 415, 76, 43, 32, 26],
+     "half": [219, 225, 40, 24, 17, 14]
+    }
+   ]
+  },
+  "bowl-lid": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [69, 415, 92, 54, 37, 36],
+     "half": [39, 225, 49, 29, 20, 19]
+    }
+   ]
+  },
+  "cauldron": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [333, 351, 72, 60, 25, 46],
+     "half": [172, 189, 39, 32, 14, 24]
+    }
+   ]
+  },
+  "cauldron-brew": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [407, 351, 72, 60, 25, 46],
+     "half": [213, 189, 39, 32, 14, 24]
+    }
+   ]
+  },
+  "cauldron-over-fire-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 110, 112, 52, 84],
+     "half": [61, 2, 57, 58, 27, 43]
+    }
+   ]
+  },
+  "cauldron-over-fire-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [114, 2, 109, 112, 52, 84],
+     "half": [2, 2, 57, 58, 27, 43]
+    }
+   ]
+  },
+  "cauldron-spilled": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [197, 280, 104, 65, 47, 35],
+     "half": [58, 151, 55, 35, 25, 19]
+    }
+   ]
+  },
+  "jars-colours": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 351, 101, 62, 58, 43],
+     "half": [163, 151, 53, 34, 30, 23]
+    }
+   ]
+  },
+  "jars-four": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [137, 199, 107, 78, 45, 56],
+     "half": [73, 107, 55, 41, 23, 29]
+    }
+   ]
+  },
+  "jars-teal": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [347, 199, 105, 71, 43, 50],
+     "half": [184, 107, 55, 37, 23, 26]
+    }
+   ]
+  },
+  "jars-three": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [107, 280, 88, 66, 40, 46],
+     "half": [115, 151, 46, 35, 21, 24]
+    }
+   ]
+  },
+  "jars-two": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [303, 280, 91, 64, 56, 48],
+     "half": [2, 189, 48, 34, 29, 25]
+    }
+   ]
+  },
+  "jars-wide-three": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 280, 103, 69, 47, 47],
+     "half": [2, 151, 54, 36, 25, 24]
+    }
+   ]
+  },
+  "tub": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [105, 351, 112, 61, 49, 38],
+     "half": [52, 189, 58, 33, 26, 20]
+    }
+   ]
+  },
+  "tub-full": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [219, 351, 112, 61, 49, 38],
+     "half": [112, 189, 58, 33, 26, 20]
+    }
+   ]
+  },
+  "tub-iron": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [237, 116, 133, 79, 61, 49],
+     "half": [131, 62, 69, 42, 32, 26]
+    }
+   ]
+  },
+  "tub-iron-full": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 199, 133, 79, 61, 49],
+     "half": [2, 107, 69, 42, 32, 26]
+    }
+   ]
+  },
+  "tub-small": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [239, 415, 84, 44, 37, 25],
+     "half": [131, 225, 44, 24, 20, 14]
+    }
+   ]
+  },
+  "urn": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 415, 65, 57, 23, 44],
+     "half": [2, 225, 35, 30, 13, 23]
+    }
+   ]
+  }
+ }
+}

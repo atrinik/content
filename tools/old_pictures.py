@@ -96,7 +96,9 @@ class Pictures:
         self.items = set(_load(materials / "items" / "items.json")["pictures"])
         lines = (root / "models3d" / "models.tsv").read_text(encoding="utf-8").splitlines()
         self.replaced = {line.split("\t")[0] for line in lines[1:]}
-        for table in ("object-kinds.json", "object-mixes.json", "item-kinds.json"):
+        icons = _load(materials / "item-kinds.json")
+        self.replaced |= icons["pictures"].keys() - set(icons.get("only_in_bags", ()))
+        for table in ("object-kinds.json", "object-mixes.json"):
             self.replaced |= _load(materials / table)["pictures"].keys()
         # Adults, and children and teens.
         self.people = {

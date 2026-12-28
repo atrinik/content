@@ -1,0 +1,324 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [458, 458],
+   "color": "wood-straw-barrels.png",
+   "relief": "wood-straw-barrels-relief.png"
+  },
+  "half": {
+   "size": [255, 251],
+   "color": "wood-straw-barrels-half.png",
+   "relief": "wood-straw-barrels-half-relief.png"
+  }
+ },
+ "kinds": {
+  "beer-barrel-on-legs": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [99, 106, 84, 74, 35, 55],
+     "half": [2, 58, 44, 40, 18, 29]
+    }
+   ]
+  },
+  "branch-in-snow-1": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [344, 369, 84, 37, 47, 16],
+     "half": [139, 201, 45, 21, 25, 9]
+    }
+   ]
+  },
+  "branch-in-snow-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [256, 420, 70, 34, 38, 17],
+     "half": [2, 229, 37, 20, 20, 10]
+    }
+   ]
+  },
+  "branch-in-snow-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [268, 369, 74, 39, 40, 16],
+     "half": [97, 201, 40, 22, 22, 9]
+    }
+   ]
+  },
+  "broken-boards": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [245, 315, 101, 49, 43, 25],
+     "half": [46, 170, 53, 27, 23, 14]
+    }
+   ]
+  },
+  "broken-boards-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [348, 315, 100, 49, 56, 24],
+     "half": [101, 170, 52, 27, 29, 13]
+    }
+   ]
+  },
+  "broken-boards-few": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [118, 420, 67, 35, 36, 18],
+     "half": [41, 229, 36, 20, 19, 10]
+    }
+   ]
+  },
+  "broken-boards-few-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [187, 420, 67, 35, 30, 18],
+     "half": [79, 229, 36, 19, 16, 10]
+    }
+   ]
+  },
+  "broom-at-wall-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [286, 106, 44, 73, 32, 66],
+     "half": [153, 58, 24, 39, 17, 34]
+    }
+   ]
+  },
+  "broom-at-wall-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [332, 106, 53, 70, 8, 63],
+     "half": [179, 58, 29, 38, 5, 33]
+    }
+   ]
+  },
+  "bucket": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 420, 56, 36, 23, 23],
+     "half": [186, 201, 29, 21, 12, 13]
+    }
+   ]
+  },
+  "bucket-of-water": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [60, 420, 56, 36, 23, 23],
+     "half": [217, 201, 29, 21, 12, 13]
+    }
+   ]
+  },
+  "bucket-on-a-rope": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 55, 102, 23, 89],
+     "half": [2, 2, 29, 54, 12, 46]
+    }
+   ]
+  },
+  "chest-small-black": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [360, 253, 79, 52, 36, 33],
+     "half": [101, 137, 42, 29, 19, 18]
+    }
+   ]
+  },
+  "chest-small-black-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 315, 79, 52, 36, 33],
+     "half": [145, 137, 42, 29, 19, 18]
+    }
+   ]
+  },
+  "chest-small-metal": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [83, 315, 79, 52, 36, 33],
+     "half": [189, 137, 42, 29, 19, 18]
+    }
+   ]
+  },
+  "chest-small-metal-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [164, 315, 79, 52, 36, 33],
+     "half": [2, 170, 42, 29, 19, 18]
+    }
+   ]
+  },
+  "cut-trunk": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [91, 369, 75, 49, 32, 25],
+     "half": [55, 201, 40, 26, 17, 13]
+    }
+   ]
+  },
+  "keg-with-tap": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [174, 253, 82, 57, 34, 39],
+     "half": [2, 137, 43, 31, 18, 21]
+    }
+   ]
+  },
+  "sack": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [99, 253, 73, 59, 31, 44],
+     "half": [214, 100, 39, 32, 17, 23]
+    }
+   ]
+  },
+  "sack-and-barrel": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [59, 2, 76, 78, 32, 57],
+     "half": [89, 2, 40, 41, 17, 29]
+    }
+   ]
+  },
+  "sack-lying": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [168, 369, 98, 47, 46, 30],
+     "half": [2, 201, 51, 26, 24, 16]
+    }
+   ]
+  },
+  "sacks-and-barrel": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [350, 2, 97, 76, 39, 55],
+     "half": [188, 2, 51, 40, 21, 28]
+    }
+   ]
+  },
+  "sacks-and-bucket": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 106, 95, 74, 45, 53],
+     "half": [102, 58, 49, 39, 23, 28]
+    }
+   ]
+  },
+  "spider-web": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [180, 182, 99, 64, 41, 55],
+     "half": [55, 100, 52, 34, 22, 28]
+    }
+   ]
+  },
+  "spider-web-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [281, 182, 99, 64, 41, 55],
+     "half": [109, 100, 52, 34, 22, 28]
+    }
+   ]
+  },
+  "straw-bale-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [242, 2, 106, 76, 49, 52],
+     "half": [131, 2, 55, 40, 25, 27]
+    }
+   ]
+  },
+  "straw-bale-long": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [81, 182, 97, 65, 43, 42],
+     "half": [2, 100, 51, 35, 22, 22]
+    }
+   ]
+  },
+  "straw-bale-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [137, 2, 103, 77, 46, 52],
+     "half": [33, 2, 54, 41, 24, 27]
+    }
+   ]
+  },
+  "travel-case": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 369, 87, 49, 37, 33],
+     "half": [155, 170, 46, 27, 20, 18]
+    }
+   ]
+  },
+  "water-barrel": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 182, 77, 69, 30, 53],
+     "half": [210, 58, 40, 37, 16, 28]
+    }
+   ]
+  },
+  "wood-pile": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 253, 95, 60, 45, 36],
+     "half": [163, 100, 49, 32, 23, 19]
+    }
+   ]
+  },
+  "wooden-crates-three": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [185, 106, 99, 73, 43, 56],
+     "half": [48, 58, 52, 39, 23, 29]
+    }
+   ]
+  },
+  "wooden-crates-two": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [258, 253, 100, 52, 44, 35],
+     "half": [47, 137, 52, 29, 23, 19]
+    }
+   ]
+  }
+ }
+}

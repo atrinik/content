@@ -84,7 +84,7 @@
   `figures/bodies.json` says how each body sits; `tools/validate_bodies.py` checks it.
   `figures/people.json` says what each child and teen looks like; `tools/validate_people.py`
   checks it. Players can never be one of them.
-  `figures/creatures.json` says which creature is drawn as which figure, such as the rat, and
+  `figures/creatures.json` says which creature is drawn as which figure, such as a rat, and
   `models3d/creatures.json` the same for 3D models; `tools/validate_creatures.py` checks both.
 - `materials/kinds.json` says for each old wall, rock and roof picture which shape and
   material clients draw instead; `docs/WALL_KINDS.md` explains it and
@@ -104,8 +104,8 @@
   (`docs/ITEM_PICTURES.md`). `materials/water/` has the pictures of water (`docs/WATER_PICTURES.md`). Never put any of them into `arch/`.
 - `models3d/` has 3D models of things and `models3d/models.tsv`, which says which pictures
   they stand for; `docs/MODELS.md` explains them. `tools/validate_models.py`, part of the
-  aggregate validator, checks them. They come here finished: never edit the models, the
-  table or `tools/check_models.py` here. Renaming a picture or an archetype that is in the
+  aggregate validator, checks them. They come here finished: never edit the models or the
+  table here. `tools/check_models.py` came with them at first and is our own now. Renaming a picture or an archetype that is in the
   table needs a new table.
 - The `Map checker` CI job builds the classic runtime and runs the Qt map
   checker from the `atrinik/tools` revision pinned in `check.yml`. It fails on

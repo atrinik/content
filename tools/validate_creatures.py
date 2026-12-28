@@ -32,8 +32,7 @@ FIGURE_SCHEMA = Path("schemas/figure-creatures-v1/creatures.schema.json")
 MODEL_SCHEMA = Path("schemas/model-creatures-v1/creatures.schema.json")
 SIZES = (".figure.json", ".half.figure.json")
 # Every creature can stand, walk, attack, be hit and die. A client has something else for the rest.
-FIGURE_ACTIONS = frozenset({"idle", "walk", "strike", "hurt", "fall"})
-MODEL_ACTIONS = FIGURE_ACTIONS | {"run"}
+ACTIONS = frozenset({"idle", "walk", "strike", "hurt", "fall"})
 
 Finding = dict[str, Any]
 
@@ -55,13 +54,13 @@ def check_figures(files: Mapping[str, Mapping[str, Any]]) -> Iterator[Finding]:
                 yield {"code": "other-body", **where}
             if figure["shapes"]:
                 yield {"code": "pieces-of-a-creature", "pieces": sorted(figure["shapes"]), **where}
-            if missing := FIGURE_ACTIONS - set(figure["actions"]):
+            if missing := ACTIONS - set(figure["actions"]):
                 yield {"code": "missing-actions", "actions": sorted(missing), **where}
 
 
 def check_models(files: Mapping[str, Mapping[str, Any]]) -> Iterator[Finding]:
     for name, model in sorted(files.items()):
-        if missing := MODEL_ACTIONS - set(model["moves"]):
+        if missing := ACTIONS - set(model["moves"]):
             yield {"code": "missing-actions", "actions": sorted(missing), "model": name}
 
 
@@ -73,8 +72,13 @@ def check_creatures(
     animations: Collection[str],
     people: Collection[str],
 ) -> Iterator[Finding]:
-    """Compare the creatures of a list with what they are drawn as, and with the art."""
+    """Compare the creatures of a list with what they are drawn as, and with the art.
 
+    A model has colours of its own for its dye areas, so it needs no dye. But where one creature has some,
+    the others with the same model are told apart only by theirs.
+    """
+
+    dyed = {look[kind] for look in creatures.values() if look[colours]}
     for name, look in creatures.items():
         where = {"creature": name, kind: look[kind]}
         if name not in animations:
@@ -83,6 +87,8 @@ def check_creatures(
             yield {"code": "in-the-lists-of-people-as-well", **where}
         if look[kind] not in areas:
             yield {"code": f"unknown-{kind}", **where}
+        elif kind == "model" and look[kind] not in dyed:
+            continue
         elif areas[look[kind]] not in (None, len(look[colours])):
             yield {"code": "number-of-colours", "areas": areas[look[kind]], **where}
     for unused in sorted(set(areas) - {look[kind] for look in creatures.values()}):

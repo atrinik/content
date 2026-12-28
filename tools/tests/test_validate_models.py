@@ -49,6 +49,17 @@ class ValidateModelsTest(unittest.TestCase):
         (self.folder / "COPYING").unlink()
         self.assertEqual(self.messages(), ["missing-file COPYING"])
 
+    def test_a_source_that_asks_for_a_credit_is_named_with_its_address(self):
+        credits = self.folder / "CREDITS.md"
+        text = credits.read_text(encoding="utf-8")
+        self.assertIn("fab.com/listings/", text)
+        credits.write_text(text.replace("fab.com/listings/", "fab.com/"), encoding="utf-8")
+        wrong = "CREDITS.md does not say the same"
+        self.assertEqual(
+            [message for message in self.messages() if wrong in message],
+            [f"models/{name}.twmodel: {wrong}" for name in ("snowman", "snowman_giant")],
+        )
+
     def test_a_tool_that_stops_is_a_finding(self):
         (self.folder / "SHA256SUMS").write_text("Ann\n", encoding="utf-8")
         (message,) = self.messages()

@@ -1,0 +1,324 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [569, 519],
+   "color": "reeds.png",
+   "relief": "reeds-relief.png"
+  },
+  "half": {
+   "size": [299, 279],
+   "color": "reeds-half.png",
+   "relief": "reeds-half-relief.png"
+  }
+ },
+ "kinds": {
+  "reeds-1": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [312, 2, 125, 68, 58, 39],
+     "half": [168, 2, 65, 36, 30, 20]
+    }
+   ]
+  },
+  "reeds-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [122, 144, 123, 66, 59, 36],
+     "half": [71, 41, 64, 35, 31, 19]
+    }
+   ]
+  },
+  "reeds-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [439, 2, 125, 68, 56, 38],
+     "half": [137, 41, 63, 35, 29, 19]
+    }
+   ]
+  },
+  "reeds-4": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [219, 74, 129, 67, 59, 37],
+     "half": [2, 41, 67, 35, 31, 19]
+    }
+   ]
+  },
+  "reeds-5": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [247, 144, 122, 66, 57, 36],
+     "half": [2, 115, 63, 34, 30, 18]
+    }
+   ]
+  },
+  "reeds-6": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [350, 74, 121, 67, 53, 36],
+     "half": [202, 41, 63, 35, 28, 19]
+    }
+   ]
+  },
+  "reeds-corner-1": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [107, 2, 97, 70, 61, 37],
+     "half": [115, 2, 51, 37, 32, 19]
+    }
+   ]
+  },
+  "reeds-corner-1-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [370, 407, 127, 52, 65, 35],
+     "half": [175, 219, 65, 27, 33, 18]
+    }
+   ]
+  },
+  "reeds-corner-1-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [113, 213, 96, 66, 31, 38],
+     "half": [182, 78, 51, 35, 18, 20]
+    }
+   ]
+  },
+  "reeds-corner-1-4": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [245, 407, 123, 53, 55, 22],
+     "half": [2, 250, 64, 27, 29, 11]
+    }
+   ]
+  },
+  "reeds-corner-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [119, 74, 98, 68, 54, 37],
+     "half": [235, 78, 51, 35, 28, 19]
+    }
+   ]
+  },
+  "reeds-corner-2-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 346, 121, 59, 59, 39],
+     "half": [2, 186, 62, 31, 30, 20]
+    }
+   ]
+  },
+  "reeds-corner-2-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 103, 70, 38, 41],
+     "half": [59, 2, 54, 37, 20, 21]
+    }
+   ]
+  },
+  "reeds-corner-2-4": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [369, 346, 122, 56, 57, 28],
+     "half": [2, 219, 63, 29, 29, 14]
+    }
+   ]
+  },
+  "reeds-corner-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [456, 213, 105, 63, 53, 32],
+     "half": [2, 151, 55, 33, 28, 16]
+    }
+   ]
+  },
+  "reeds-corner-3-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [336, 281, 118, 60, 59, 35],
+     "half": [59, 151, 61, 32, 30, 18]
+    }
+   ]
+  },
+  "reeds-corner-3-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 213, 109, 66, 48, 39],
+     "half": [124, 78, 56, 35, 25, 20]
+    }
+   ]
+  },
+  "reeds-corner-3-4": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [125, 346, 120, 59, 51, 31],
+     "half": [66, 186, 61, 31, 26, 16]
+    }
+   ]
+  },
+  "reeds-few-1": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [92, 465, 78, 52, 6, 28],
+     "half": [132, 219, 41, 28, 4, 15]
+    }
+   ]
+  },
+  "reeds-few-1-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [268, 465, 94, 47, 52, 22],
+     "half": [167, 250, 49, 26, 27, 12]
+    }
+   ]
+  },
+  "reeds-few-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 465, 88, 52, 12, 28],
+     "half": [119, 250, 46, 27, 7, 14]
+    }
+   ]
+  },
+  "reeds-few-2-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [172, 465, 94, 49, 52, 22],
+     "half": [68, 250, 49, 27, 27, 12]
+    }
+   ]
+  },
+  "reeds-side-1": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [223, 281, 111, 61, 58, 32],
+     "half": [122, 151, 58, 32, 30, 17]
+    }
+   ]
+  },
+  "reeds-side-1-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [105, 281, 116, 62, 56, 37],
+     "half": [194, 115, 61, 33, 29, 19]
+    }
+   ]
+  },
+  "reeds-side-1-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [371, 144, 111, 66, 49, 38],
+     "half": [64, 78, 58, 35, 26, 20]
+    }
+   ]
+  },
+  "reeds-side-1-4": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [247, 346, 120, 59, 55, 29],
+     "half": [129, 186, 61, 31, 28, 15]
+    }
+   ]
+  },
+  "reeds-side-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 281, 101, 63, 54, 34],
+     "half": [182, 151, 53, 32, 28, 17]
+    }
+   ]
+  },
+  "reeds-side-2-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 407, 119, 56, 55, 35],
+     "half": [192, 186, 62, 30, 29, 18]
+    }
+   ]
+  },
+  "reeds-side-2-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [206, 2, 104, 69, 42, 39],
+     "half": [2, 2, 55, 37, 23, 20]
+    }
+   ]
+  },
+  "reeds-side-2-4": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [123, 407, 120, 55, 57, 27],
+     "half": [67, 219, 63, 29, 31, 14]
+    }
+   ]
+  },
+  "reeds-side-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 74, 115, 68, 61, 37],
+     "half": [2, 78, 60, 35, 32, 19]
+    }
+   ]
+  },
+  "reeds-side-3-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [211, 213, 120, 65, 59, 39],
+     "half": [67, 115, 61, 34, 30, 20]
+    }
+   ]
+  },
+  "reeds-side-3-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 144, 118, 67, 51, 40],
+     "half": [235, 2, 61, 36, 27, 21]
+    }
+   ]
+  },
+  "reeds-side-3-4": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [333, 213, 121, 64, 53, 33],
+     "half": [130, 115, 62, 33, 28, 17]
+    }
+   ]
+  }
+ }
+}

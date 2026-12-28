@@ -16,7 +16,8 @@ The pictures in `figures/` are not part of that inventory. `figures/COPYING` and
 
 The pictures in `materials/` are not part of that inventory. `materials/COPYING`
 and `materials/credits.md` cover all of them, except those in `materials/ground/`,
-`materials/things/`, `materials/objects/`, `materials/items/` and `materials/water/`, which have a
+`materials/things/`, `materials/objects/`, `materials/items/`, `materials/water/`, `materials/lava/` and
+`materials/slabs/`, which have a
 `COPYING` and a `credits.md` of their own.
 
 The models and pictures in `models3d/` are not part of that inventory. `models3d/COPYING` and

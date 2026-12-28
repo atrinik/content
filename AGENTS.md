@@ -101,7 +101,8 @@
   one is drawn (`docs/OBJECT_PICTURES.md`).
   `materials/items/` has the pictures of items that Classic does not have, and new icons for old
   items; `materials/item-kinds.json` says which old picture gets which
-  (`docs/ITEM_PICTURES.md`). `materials/water/` has the pictures of water (`docs/WATER_PICTURES.md`). Never put any of them into `arch/`.
+  (`docs/ITEM_PICTURES.md`). `materials/water/` has the pictures of water (`docs/WATER_PICTURES.md`),
+  `materials/lava/` and `materials/slabs/` those of lava and loose slabs (`docs/LAVA_AND_SLABS.md`). Never put any of them into `arch/`.
 - `models3d/` has 3D models of things and `models3d/models.tsv`, which says which pictures
   they stand for; `docs/MODELS.md` explains them. `tools/validate_models.py`, part of the
   aggregate validator, checks them. They come here finished: never edit the models or the

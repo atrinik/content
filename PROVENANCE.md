@@ -17,7 +17,7 @@ photographs and textures that `materials/credits.md` lists.
 `materials/materials.provenance.json` records the hashes of those sources, of
 the tools and of the pictures. `materials/COPYING` has the licence.
 
-`materials/ground/` has the same files for the pictures of ground. Eleven of its 20
+`materials/ground/` has the same files for the pictures of ground. Eighteen of its 54
 kinds were drawn without a source; its `credits.md` names them. All pictures of plants, leaves
 and stones in `materials/things/` were drawn by code, without a source.
 The pictures of furniture, plants, rocks, lamps, ships and more in `materials/objects/` were drawn
@@ -25,7 +25,9 @@ from 3D models of Seraphina Studios. Its `credits.md` names the CC0 1.0 models a
 behind them.
 The pictures of items in `materials/items/` were drawn from 3D models that are not in this repository.
 Its `credits.md` names the CC0 1.0 packs behind some of them; the others are Atrinik's own.
-The pictures of water in `materials/water/` were drawn by code, without a source.
+The pictures of water in `materials/water/` and of lava in `materials/lava/` were drawn by code, without a
+source. The picture in `materials/slabs/` was calculated from the ground `cobbles`. The materials `lava` and
+`hedge` and the puddles in `materials/objects/` were drawn by code, too.
 
 ## Clean-room M1 evidence
 

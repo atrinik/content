@@ -90,7 +90,7 @@
           }
         },
         "planned": {
-          "description": "It has no files yet.",
+          "description": "Clients keep the old pictures. Its files may be there already.",
           "const": true
         }
       }

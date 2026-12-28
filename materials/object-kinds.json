@@ -942,6 +942,7 @@
     "grain3.101": {"kind": "sack-and-barrel"},
     "grain4.101": {"kind": "sacks-and-barrel"},
     "grain5.101": {"kind": "sacks-and-bucket"},
+    "grass_scarce.101": {"kind": "tuft-b"},
     "grate1.111": {"kind": "grate-iron-thin-south"},
     "grate1.131": {"kind": "grate-iron-thin-east"},
     "grate1.141": {"kind": "grate-iron-thin-corner-post"},

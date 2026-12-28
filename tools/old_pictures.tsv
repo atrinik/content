@@ -1520,7 +1520,7 @@ grass_leafm6.101	Plants and litter	old	4	0
 grass_leafm7.101	Plants and litter	old	1	0
 grass_leafm8.101	Plants and litter	old	1	0
 grass_leafm9.101	Plants and litter	old	0	0
-grass_scarce.101	Plants and litter	old	2	1
+grass_scarce.101	Plants and litter	waits	2	1
 grass_stone1.101	Ground	waits	47	0
 grass_stone2.101	Ground	waits	33	0
 grass_stone3.101	Ground	waits	41	0
@@ -3327,7 +3327,7 @@ water_dk_m.151	Water and lava	old	18	0
 water_dk_m.161	Water and lava	old	61	0
 water_dk_m.171	Water and lava	old	30	0
 water_dk_m.181	Water and lava	old	31	0
-water_floor.101	Water and lava	old	290	3
+water_floor.101	Water and lava	waits	290	3
 water_lily1.101	Water and lava	waits	45	1
 water_lily2.101	Water and lava	waits	53	1
 water_lily3.101	Water and lava	waits	17	1

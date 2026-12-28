@@ -189,6 +189,7 @@ KEPT = {
     "tree_burned4.101": ("burnt-tree-1", "burnt-tree-2", "burnt-tree-3"),
     "tree_huge.101": ("tree-huge", "tree-huge-2"),
     "tree_huge2.101": ("tree-huge-3", "tree-huge-4"),
+    "water_floor.101": ("puddle-1", "puddle-2", "puddle-3", "puddle-4", "puddle-5"),
 }
 
 
@@ -324,8 +325,9 @@ class ValidateWallKindsTest(unittest.TestCase):
         self.describe()
         self.assertEqual(self.codes(), [])
         self.table["materials"]["rock"]["planned"] = True
-        self.assertEqual(self.codes(), ["planned-material-with-files"])
+        self.assertEqual(self.codes(), [], "Its files may be there before a client draws them.")
         del self.table["materials"]["rock"]["planned"]
+        self.table["materials"]["rock"]["planned"] = True
         (folder / "rock.png").write_bytes(ROCK[:-1] + b"\x09")
         (folder / "old").mkdir()
         (folder / "old" / "other.webp").write_bytes(b"")
@@ -644,6 +646,7 @@ class ValidateWallKindsTest(unittest.TestCase):
         for picture, looks in KEPT.items():
             weights, picks = {
                 2: ((50, 50), "01010100"), 3: ((34, 33, 33), "11120200"), 4: ((25, 25, 25, 25), "12121310"),
+                5: ((20, 20, 20, 20, 20), "23131311"),
                 6: ((17, 17, 17, 17, 16, 16), "23241411"),
             }[len(looks)]
             self.assertEqual(
@@ -726,15 +729,8 @@ class ValidateWallKindsTest(unittest.TestCase):
     def water(self) -> dict:
         """Write water of one pixel for each side of a tile, and return its list."""
 
-        folder = self.root / "materials" / "water"
-        folder.mkdir(exist_ok=True)
-
-        def draw(file: str, width: int, height: int, colours: int) -> dict:
-            data = ROCK[:16] + width.to_bytes(4, "big") + height.to_bytes(4, "big") + bytes((8, colours)) + ROCK[26:]
-            (folder / file).write_bytes(data)
-            return {
-                "file": file, "size": [width, height], "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(),
-            }
+        def draw(file: str, *facts: int) -> dict:
+            return self.listed("water", file, *facts)
 
         about = {
             "version": 1,
@@ -751,10 +747,74 @@ class ValidateWallKindsTest(unittest.TestCase):
             "waves": {**draw("waves.png", 8, 8, 6), "moment": [4, 2], "columns": 2, "moments": 8},
             "rings": {**draw("rings.png", 2, 8, 6), "moment": [2, 1], "columns": 1, "moments": 8},
         }
+        self.write_list("water", about)
+        return about
+
+    def listed(self, place: str, file: str, width: int, height: int, colours: int) -> dict:
+        """Write a picture into a folder whose list has the hashes, and return what the list says of it."""
+
+        data = ROCK[:16] + width.to_bytes(4, "big") + height.to_bytes(4, "big") + bytes((8, colours)) + ROCK[26:]
+        (self.root / "materials" / place).mkdir(exist_ok=True)
+        (self.root / "materials" / place / file).write_bytes(data)
+        return {"file": file, "size": [width, height], "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+
+    def write_list(self, place: str, about: dict) -> None:
+        folder = self.root / "materials" / place
         for file in ("COPYING", "credits.md"):
             (folder / file).write_text("Free.", encoding="utf-8")
-        (folder / "water.json").write_text(json.dumps(about), encoding="utf-8")
-        return about
+        (folder / f"{place}.json").write_text(json.dumps(about), encoding="utf-8")
+
+    def test_the_pictures_of_lava_and_its_light_are_whole(self):
+        self.ground()
+
+        def codes(name="rock", place="ground", side=8, half=4, colours=6) -> list[str]:
+            """Write lava, and a light over the ground, which has 8 x 8 pixels."""
+
+            def draw(*facts) -> dict:
+                return self.listed("lava", *facts)
+
+            light = {"full": draw("light.png", side, side, colours), "half": draw("light-half.png", half, half, 6)}
+            self.write_list("lava", {
+                "version": 1,
+                "kinds": {"lava": [
+                    {"map_color": "#863e1f", "full": draw(f"{n}.png", 4, 2, 2), "half": draw(f"{n}-half.png", 2, 1, 2)}
+                    for n in (1, 2, 3)
+                ]},
+                "waves": {**draw("waves.png", 8, 8, 6), "moment": [4, 2], "columns": 2, "moments": 8},
+                "light": {"ground": {}, "walls": {}, place: {name: light}},
+            })
+            return self.codes()
+
+        self.assertEqual(codes(), [])
+        self.assertEqual(codes(name="moss"), ["light-that-fits-no-picture"])
+        self.assertEqual(codes(place="walls"), ["light-that-fits-no-picture"])
+        self.assertEqual(codes(side=16, half=8), ["light-that-fits-no-picture"])
+        self.assertEqual(codes(half=8), ["half-of-another-size"])
+        self.assertEqual(codes(colours=2), ["picture-with-other-colours"])
+        self.assertEqual(codes(place="roofs"), ["lava-schema"])
+
+    def test_loose_slabs_fit_their_ground_and_name_old_pictures(self):
+        self.ground()
+
+        def codes(ground="rock", name="statue.101", side=8, colours=6, **fray) -> list[str]:
+            fray = {"of": "rock", **(fray or {"edges": ["north", "west"]})}
+            stones = {ground: self.listed("slabs", "stones.png", side, side, colours)}
+            self.write_list("slabs", {"version": 1, "stones": stones, "frays": {name: fray}})
+            return self.codes()
+
+        self.assertEqual(codes(), [])
+        self.assertEqual(codes(corner="back"), [])
+        self.assertEqual(codes(corner="top"), ["slabs-schema"])
+        self.assertEqual(codes(corner="back", edges=["north"]), ["slabs-schema"])
+        self.assertEqual(codes(edges=["north", "south"]), ["edges-that-do-not-meet"])
+        self.assertEqual(codes(edges=["north", "north"]), ["edges-that-do-not-meet"])
+        self.assertEqual(codes(name="statue.102"), ["no-such-picture"])
+        self.assertEqual(codes(of="moss", edges=["north"]), ["ground-without-stones", "unused-stones"])
+        self.assertEqual(codes(ground="moss", of="moss", edges=["north"]), ["stones-that-fit-no-ground"])
+        self.assertEqual(codes(side=16), ["stones-that-fit-no-ground"])
+        self.assertEqual(codes(colours=2), ["picture-with-other-colours"])
+        (self.root / "materials" / "slabs" / "stones.png").write_bytes(ROCK)
+        self.assertEqual(self.codes(), ["changed-file"])
 
     def test_the_pictures_of_water_are_whole(self):
         folder = self.root / "materials" / "water"

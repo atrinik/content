@@ -1,0 +1,139 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [
+    420,
+    60
+   ],
+   "color": "puddles.png",
+   "relief": "puddles-relief.png"
+  },
+  "half": {
+   "size": [
+    220,
+    33
+   ],
+   "color": "puddles-half.png",
+   "relief": "puddles-half-relief.png"
+  }
+ },
+ "kinds": {
+  "puddle-1": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [
+      175,
+      2,
+      92,
+      29,
+      43,
+      15
+     ],
+     "half": [
+      91,
+      2,
+      46,
+      15,
+      21,
+      8
+     ]
+    }
+   ]
+  },
+  "puddle-2": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [
+      269,
+      2,
+      93,
+      25,
+      48,
+      12
+     ],
+     "half": [
+      139,
+      2,
+      47,
+      13,
+      24,
+      6
+     ]
+    }
+   ]
+  },
+  "puddle-3": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [
+      2,
+      2,
+      65,
+      32,
+      33,
+      17
+     ],
+     "half": [
+      2,
+      2,
+      33,
+      16,
+      17,
+      8
+     ]
+    }
+   ]
+  },
+  "puddle-4": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [
+      69,
+      2,
+      104,
+      31,
+      44,
+      16
+     ],
+     "half": [
+      37,
+      2,
+      52,
+      16,
+      22,
+      8
+     ]
+    }
+   ]
+  },
+  "puddle-5": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [
+      2,
+      36,
+      66,
+      22,
+      31,
+      11
+     ],
+     "half": [
+      2,
+      20,
+      33,
+      11,
+      16,
+      6
+     ]
+    }
+   ]
+  }
+ }
+}

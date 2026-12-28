@@ -1,7 +1,8 @@
 # Materials
 
-13 materials, 52 pictures, 5,195,776 bytes. Made with `sprite-material` 1, a tool of Seraphina Studios.
+15 materials, 60 pictures, 6,673,340 bytes. Made with `sprite-material` 1 and, for lava and hedge, `wall-materials` 1, tools of Seraphina Studios.
 Authors: ambientCG, Dario Barresi, Rico Cilliers, Rob Tuytel, Ron Kapaun/3TD Studios, rubberduck. Licences of the sources: CC0-1.0.
+Drawn by the tools, without a source: hedge, lava.
 
 | Source | Author | Licence | Address | Used for |
 | --- | --- | --- | --- | --- |

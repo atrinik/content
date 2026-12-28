@@ -1,6 +1,6 @@
 # Pictures of ground
 
-`materials/ground/` has 53 kinds of ground, such as grass, sand and coloured floors, as finished
+`materials/ground/` has 54 kinds of ground, such as grass, sand and coloured floors, as finished
 pictures, and `materials/ground-kinds.json` says which old floor gets which. No client
 draws them yet. [`WALL_KINDS.md`](WALL_KINDS.md) explains the materials of walls, rocks and
 roofs. `marble`, `planks` and `slate` are names in both folders, for different pictures.
@@ -21,7 +21,7 @@ Draw the old picture for every floor that is not in the table. That is on purpos
 water, lava, burning floors and floors that lie on no map. Fields and the grass with tall blades,
 flowers, leaves or stones are in `materials/thing-kinds.json` instead, together with what
 grows there; see [`GROUND_THINGS.md`](GROUND_THINGS.md). Only that table uses `field`. `mud`
-is not used yet.
+and `cooled-lava` are not used yet; see [`LAVA_AND_SLABS.md`](LAVA_AND_SLABS.md).
 
 The table is for floors only: objects on layer 1, whatever their type, since the floors
 of shops have a type of their own. A few objects on other layers use the same pictures,

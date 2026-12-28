@@ -1,6 +1,6 @@
-# Furniture, carpets, flags, wall pictures, goods, pots, doors, fences, gates, signs, statues, portals, edges, force fields, plants, trees, rocks, ice, crystals, columns, altars, graves, fountains, lamps, bones, ships, carts and stairs
+# Furniture, carpets, flags, wall pictures, goods, pots, doors, fences, gates, signs, statues, portals, edges, force fields, plants, trees, rocks, ice, crystals, columns, altars, graves, fountains, puddles, lamps, bones, ships, carts and stairs
 
-2159 pictures, drawn by Seraphina Studios from its own 3D models.
+2164 pictures, drawn by Seraphina Studios: the puddles by code, all others from its own 3D models.
 
 Author: Seraphina Studios. Licence: CC-BY-4.0.
 
@@ -1530,6 +1530,11 @@ No old picture of the game was used as a source.
 | potted-plant-2 | Stylized Nature MegaKit | Fern_1 | Rock Face 03 |
 | potted-plant-3 | Stylized Nature MegaKit | Fern_1, Plant_1 | Rock Face 03 |
 | potted-plant-large | Stylized Nature MegaKit | Plant_1 | Rock Face 03 |
+| puddle-1 | own work | - | - |
+| puddle-2 | own work | - | - |
+| puddle-3 | own work | - | - |
+| puddle-4 | own work | - | - |
+| puddle-5 | own work | - | - |
 | puddle-green | own work | - | - |
 | pumpkin | own work | - | - |
 | pumpkin-vine | own work | - | - |

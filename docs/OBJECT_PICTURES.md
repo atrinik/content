@@ -7,7 +7,7 @@ draw the world from pictures. Some come from changed copies of the models, so th
 
 ## The table
 
-`pictures` has the whole names of 2,002 old pictures, such as `bed_1a.111`. Each says
+`pictures` has the whole names of 2,003 old pictures, such as `bed_1a.111`. Each says
 
 - `kind`: the new picture, a name in one of the lists in `materials/objects/`, such as `indoors.json`.
   Each name is in only one of them.
@@ -26,7 +26,7 @@ change of what a field means raises `version`. The form is
 
 ## Which look a mixed thing gets
 
-`materials/object-mixes.json` gives 106 old pictures of trees, rocks, reeds, ice, rims of pools and more two to six looks each. The names in `of` are
+`materials/object-mixes.json` gives 107 old pictures of trees, rocks, reeds, ice, puddles, rims of pools and more two to six looks each. The names in `of` are
 kinds, as in `object-kinds.json`, and no old picture is in both tables. The form is
 `schemas/object-mixes-v1/object-mixes.schema.json`. **No client uses it yet.**
 
@@ -82,7 +82,7 @@ Values to test with, for seed 7 and the weights 34, 33, 33:
 
 ## The pictures
 
-2,159 pictures of 2,151 kinds are in 59 sheets:
+2,164 pictures of 2,156 kinds are in 60 sheets:
 
 | Sheet | What is in it |
 |---|---|
@@ -109,6 +109,7 @@ Values to test with, for seed 7 and the weights 34, 33, 33:
 | `mushrooms-and-desert-plants` | Giant mushrooms, palms, cacti and rosettes |
 | `columns-and-altars`, `fountain` | Columns, ruins, altars, shrines, ice and dripstone; fountains and their water |
 | `boulders-and-crags` | Boulders, rocks, blue cave crags and rocks in snow |
+| `puddles` | Puddles that a map has laid down. They stay in dry weather. The ground shows through them |
 | `crystals-graves-bones` | Crystals, rubble in caves, graves, bowls of fire, bones and hanging skeletons |
 | `fallen-creatures` | What is left of people, animals, goblins, golems and insects after a fight |
 | `corrected-again` | A barrel, a keg, reeds, two anvils, a stone table and a coffin |
@@ -125,7 +126,7 @@ and all rules there hold here too, such as never to mirror a picture.
   has it in the right place already. An old picture ends 12 pixels below that middle.
 - **A kind with several `variants`**, the large rock, the climbers and the twigs on walls: choose by the
   place on the map, so that a square looks the same each time.
-- **`lies` is true for 399 kinds:** holes, shafts, stairs that go down, hull and deck of ships, carpets, stains, rails,
+- **`lies` is true for 404 kinds:** holes, shafts, stairs that go down, hull and deck of ships, carpets, stains, puddles, rails,
   the edges of pools, lava and the abyss, loose bones, fallen creatures, small ruins, and all planks of bridges, also those with a ladder, a rail or a post. People walk on them, so draw them right after the ground. Drawn
   as standing things, they would cut off the feet of somebody who comes in from the north or west.
 - **A soft shadow at the foot is part of the picture.** The long shadow of the sun, which the old trees

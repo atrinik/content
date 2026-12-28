@@ -130,7 +130,8 @@
   A new script needs an owner, and a changed script of a trigger the same change, in
   `tools/world_conversion/triggers.json` (`docs/WORLD_TRIGGERS.md`). A new region under the
   open sky, floor, clothing material, fire or lamp needs a line in
-  `tools/world_conversion/weather.json` (`docs/WORLD_WEATHER.md`). The
+  `tools/world_conversion/weather.json` (`docs/WORLD_WEATHER.md`). Whoever is a child or a teen
+  needs a line in `tools/world_conversion/ages.json` (`docs/WORLD_AGES.md`). The
   authored files stay the source; do not commit converted output.
 - `tools/old_pictures.tsv` lists the old pictures that players of the new game still see. The
   `World conversion` job fails if a change brings one that is not in it, or gets rid of one.

@@ -11,7 +11,7 @@ import subprocess
 import sys
 from typing import Any, Mapping, Optional, Sequence
 
-from . import ConversionError, weather
+from . import ConversionError, ages, weather
 from .compare import compare
 from .changes import changes
 from .names import names
@@ -176,11 +176,13 @@ def convert(
     if compared.talks:
         report["talks_compared"] = compared.talks._asdict()
         _write(output, report)
-    # Only now, because Classic has nothing to compare these two with.
+    # Only now, because Classic has nothing to compare these with.
     sky = weather.add({**world.documents, **added.documents})
     report["weather"] = sky.report
     _write(output, report)
-    write(world._replace(documents={**added.documents, **sky.documents}), output / "world")
+    changed = {**added.documents, **sky.documents}
+    changed.update(ages.add({**world.documents, **changed}))
+    write(world._replace(documents=changed), output / "world")
     if tilewright:
         (output / "pack").mkdir()
         for command in (

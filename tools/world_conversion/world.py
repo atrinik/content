@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 from typing import Any, Mapping, NamedTuple, Optional
 
-from . import ConversionError, choices, weather
+from . import ConversionError, ages, choices, weather
 from .choices import LOOK_CHOICES
 from .dialogue import Dialogues, Places, TalkFinding, find_uses, schemas
 from .dyes import refuse_special_pots
@@ -696,6 +696,7 @@ def _profile(table: Names, treasure_depth: int) -> dict[str, Any]:
         "dyes_with": text,
     }
     own.update(weather.proto_schema())
+    own.update(ages.proto_schema())
     if own.keys() & fields.keys() or from_rules.keys() & (own.keys() | fields.keys()):
         raise ConversionError("a field and a part of the definition share a name")
     fields.update(from_rules)
@@ -703,7 +704,7 @@ def _profile(table: Names, treasure_depth: int) -> dict[str, Any]:
         "profile/profile.jsonc": {
             "format": "tilewright.profile/1",
             "id": "atrinik",
-            "version": "0.12.0",
+            "version": "0.13.0",
             "projection": {"kind": "isometric", "tile_width": 48, "tile_height": 24},
             "render_layers": list(LAYERS),
             "ground_layers": ["floor", "mask"],

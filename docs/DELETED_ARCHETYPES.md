@@ -4,14 +4,16 @@ The archetypes on this page were deleted, with their pictures and animations. No
 dialogue, treasure list or random map of the game used them.
 
 **If you have maps of your own:** after the update, the server does not know these names any more.
-Look for them in your maps first and choose other archetypes. For example, this
-finds the lines that name an archetype, with `NAMES` as a file that has one name per line:
+It leaves such things out when it loads a map, and most of the time only its log says so. Look for
+the names in your maps first and choose other archetypes. This finds every line that ends with one,
+also as `other_arch`, `face` or `animation`; `NAMES` is a file with one name per line:
 
-```sh
-grep -rnxFf <(sed 's/^/arch /' NAMES) maps/
+```bash
+grep -rnE "^(arch|other_arch|face|animation|inv_face|inv_animation) ($(sed 's/\./\\./g' NAMES | paste -sd'|'))"$'\r?$' maps/
 ```
 
-`REMOVED` in `tools/archetype_plurals.py` has all of these names in one list.
+`REMOVED` in `tools/archetype_plurals.py` has all archetypes in one list. The pictures and animations
+are listed at the end of this page: some are named differently from their archetypes.
 
 ## Floors, walls and edges, December 2026
 
@@ -74,3 +76,34 @@ grep -rnxFf <(sed 's/^/arch /' NAMES) maps/
 `cactus`, `cactus6`, `cactus7`, `cactus8`, `cactus9`, `cactus10`, `cactus11`, `cactus12`,
 `cactus13`, `tree30`, `tree_a_09`, `tree_a_10`, `tree_a_11`, `tree_a_12`, `tree_a_13`, `tree_a_14`,
 `tree_a_15`, `tree_a_16`, `tree_big5_winter`, `tree_big6`, `tree_big8`, `tree_big8b`, `tree_huge3`
+
+## Pictures and animations, December 2026
+
+With the floors, walls and edges went all pictures that have the name of a deleted archetype and a
+number, such as `lava.101` to `lava.105`. The pictures `wall_palace_05.111` and `wall_palace_08.111`
+are still there, because other walls use them. These 69 pictures have other names:
+
+`cardinal_giant.131`, `cardinal_giant.251`, `fwall_brown1.d.101`, `fwall_grey2.d.101`,
+`fwall_lava1g.d.101`, `fwall_lava1h.d.101`, `fwall_pattern1.d.101`, `fwall_pattern10.d.101`,
+`fwall_pattern11.d.101`, `fwall_pattern13.d.101`, `fwall_pattern14.d.101`, `fwall_pattern15.d.101`,
+`fwall_pattern16.d.101`, `fwall_pattern17.d.101`, `fwall_pattern18.d.101`, `fwall_pattern19.d.101`,
+`fwall_pattern2.d.101`, `fwall_pattern3.d.101`, `fwall_pattern4.d.101`, `fwall_pattern5.d.101`,
+`fwall_pattern6.d.101`, `fwall_pattern7.d.101`, `fwall_pattern8.d.101`, `fwall_pattern9.d.101`,
+`fwall_sstone1a.d.101`, `fwall_sstone1b.d.101`, `fwall_sstone1c.d.101`, `snow.105`, `snow.106`,
+`wall_blue2.d.111`, `wall_blue2.d.131`, `wall_blue2.d.141`, `wall_blue2.d.181`, `wall_dark1.d.141`,
+`wall_dark1.d.181`, `wall_dark1_w.111`, `wall_dark1_w.131`, `wall_dark1a.d.111`,
+`wall_dark1a.d.131`, `wall_dark1b.d.111`, `wall_dark1b.d.131`, `wall_palace2_15.111`,
+`wall_palace2_16.111`, `wall_palace2_17.111`, `wall_palace2_18.111`, `wall_palace2_19.111`,
+`wall_palace2_20.111`, `wall_palace2_21.111`, `wall_palace2_22.111`, `wall_palace2_23.111`,
+`wall_palace2_24.111`, `wall_palace2_25.111`, `wall_palace2_26.111`, `wall_palace2_27.111`,
+`wall_palace2_28.111`, `wall_palace2_29.111`, `wall_palace2_30.111`, `wall_palace2_31.111`,
+`wall_palace2_32.111`, `wall_palace2_33.111`, `wall_palace2_34.111`, `wall_palace2_35.111`,
+`wall_palace2_36.111`, `wall_palace2_37.111`, `wall_palace_14.111`, `wall_palace_15.111`,
+`wall_palace_16.111`, `wall_palace_17.111`, `wall_palace_26.111`
+
+These 19 animations are gone:
+
+`lava`, `oil_pool`, `quicksilver_pool`, `wall_palace2_01`, `wall_palace2_02`, `wall_palace2_03`,
+`wall_palace2_04`, `wall_palace2_05`, `wall_palace2_06`, `wall_palace2_07`, `wall_palace2_09`,
+`wall_palace2_10`, `wall_palace2_11`, `wall_palace2_12`, `wall_palace2_13`, `wall_palace_05`,
+`water_dk3_m`, `water_dk4_m`, `water_dk5_m`

@@ -133,7 +133,7 @@ foothills with a gap in its wall, and the edges of the courtyard of Fort Sether.
 | `path` | none | leaves puddles | Paths through snow. No ground of the game has it at the moment |
 | `snow` | always there | none | Snow and ice that Classic's maps have |
 | `water` | none | none | Water and swamp |
-| `none` | none | none | Lava, fire, oil, and what is not seen |
+| `none` | none | none | Lava, fire, and what is not seen |
 
 It comes from the name of the floor, or from `definitions` where the name says too little:
 earth is called "floor" in Classic. Floors with the same picture have the same value,

@@ -110,7 +110,7 @@ Values to test with, for seed 7 and the weights 34, 33, 33:
 | `columns-and-altars`, `fountain` | Columns, ruins, altars, shrines, ice and dripstone; fountains and their water |
 | `boulders-and-crags` | Boulders, rocks, blue cave crags and rocks in snow |
 | `puddles` | Puddles that a map has laid down. They stay in dry weather. The ground shows through them |
-| `marks-and-eyes` | Arrows, wheels and a snowflake in the floor, stones that shoot, and eyes in the dark. On most maps the arrows and stones are hidden parts of traps, and hidden they stay |
+| `marks-and-eyes` | Arrows, wheels and a snowflake in the floor, stones that shoot, and eyes in the dark. On most maps the arrows and stones are hidden parts of traps, and hidden they stay. The old `.101` of these three have no direction; on purpose they show the picture of `.111` |
 | `crystals-graves-bones` | Crystals, rubble in caves, graves, bowls of fire, bones and hanging skeletons |
 | `fallen-creatures` | What is left of people, animals, goblins, golems and insects after a fight |
 | `corrected-again` | A barrel, a keg, reeds, two anvils, a stone table and a coffin |

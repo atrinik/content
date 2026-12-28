@@ -28,8 +28,8 @@ from tools.validate_floors import validate as validate_floors
 from tools.validate_bodies import validate as validate_bodies
 from tools.validate_choices import validate as validate_choices
 from tools.validate_dyes import validate as validate_dyes
-from tools.validate_people import validate as validate_people
 from tools.validate_looks import validate as validate_looks
+from tools.validate_people import validate as validate_people
 from tools.validate_tiling import validate as validate_tiling
 from tools.validate_wall_kinds import validate as validate_wall_kinds
 

@@ -9,8 +9,8 @@ draw the world from pictures. Some come from changed copies of the models, so th
 
 `pictures` has the whole names of 396 old pictures, such as `bed_1a.111`. Each says
 
-- `kind`: the new picture, a name in `indoors.json`, `outdoors.json`, `ship-and-more.json` or
-  `stairs-and-bridges.json`. Each name is in only one.
+- `kind`: the new picture, a name in `indoors.json`, `outdoors.json`, `ship-and-more.json`,
+  `stairs-and-bridges.json` or `firs.json`. Each name is in only one.
 - `raised`: another one for a thing that stands higher than the ground, with `z` above 0. Only candles
   have it: the tall candlestick stands on the floor, the short one on a table.
 - `lowers`: how many pixels lower the top of the new picture is than that of the old one. Only the
@@ -24,12 +24,61 @@ A picture that is not in the table stays as it is. A client ignores fields that 
 change of what a field means raises `version`. The form is
 `schemas/object-kinds-v1/object-kinds.schema.json`.
 
+## Which look a mixed thing gets
+
+`materials/object-mixes.json` gives 7 old pictures of firs three looks each. The names in `of` are kinds, as in
+`object-kinds.json`, and no old picture is in both tables. The form is
+`schemas/object-mixes-v1/object-mixes.schema.json`. Which one stands on a square follows from the square alone, so every client shows the same tree at the same place, today and tomorrow.
+
+The hash works with whole numbers of 64 bits without a sign; what runs over is cut off:
+
+```text
+mix(z) = z ^= z >> 30; z *= 0xbf58476d1ce4e5b9; z ^= z >> 27; z *= 0x94d049bb133111eb; z ^ (z >> 31)
+hash   = mix(mix(mix(mix(seed) ^ level) ^ x) ^ y)
+```
+
+- `seed` is the entry's seed.
+- `level` is the map's level: 0 on the ground, 1 for the one above, -1 for the one below.
+- `x` and `y` are the square's place in the world, not in its map. For maps without a place in the world, such as the inside of a house, they are the square's place in the map.
+- Numbers below 0 are taken in two's complement: -1 is `0xffffffffffffffff`.
+- A thing made of several pictures counts by the square of its foot.
+
+The look: `r = hash mod (sum of all weights)`. Go through `of` in its order and add up the weights; the first look at which the running sum is greater than `r` is the one.
+
+So the order of the list, the seed and the sum of the weights must stay as they are. If one of them changes, trees change their look. To change shares later, keep the sum at 100.
+
+In JavaScript:
+
+```js
+const u64 = (z) => BigInt.asUintN(64, z)
+const mix = (z) => {
+  z = u64((z ^ (z >> 30n)) * 0xbf58476d1ce4e5b9n)
+  z = u64((z ^ (z >> 27n)) * 0x94d049bb133111ebn)
+  return z ^ (z >> 31n)
+}
+const hash = (seed, level, x, y) =>
+  [level, x, y].reduce((value, part) => mix(value ^ u64(BigInt(part))), mix(BigInt(seed)))
+```
+
+Values to test with, for seed 7 and the weights 34, 33, 33:
+
+| Level | x | y | Hash | mod 100 | Look |
+|---|---|---|---|---|---|
+| 0 | 0 | 0 | `ea754efa14d2e45f` | 47 | second |
+| 0 | 1 | 0 | `9b8af5ddc9f45b15` | 61 | second |
+| 0 | 0 | 1 | `f0b7acdf31b1484f` | 35 | second |
+| 0 | -1 | -1 | `52c4423977fa6175` | 69 | third |
+| 0 | 24 | 0 | `92150ccf7c6f8f7d` | 29 | first |
+| 0 | 1000 | 2000 | `f7abee67f4fd10e2` | 78 | third |
+| 1 | 48 | 1656 | `d44165107c591eb4` | 32 | first |
+| -1 | 48 | 1656 | `c562e5394dcc901a` | 22 | first |
+
 ## The pictures
 
-335 pictures of 327 kinds are in four sheets: `indoors.png` with furniture, chests, doors, torches and
+356 pictures of 348 kinds are in five sheets: `indoors.png` with furniture, chests, doors, torches and
 candles, `outdoors.png` with trees, bushes, plants, mushrooms, rocks, fences and grates,
-`ship-and-more.png` with parts of ships, lamps, bones, branches and flowers, and
-`stairs-and-bridges.png` with stairs, ladders, shafts and bridges. All have a relief and a half size. The
+`ship-and-more.png` with parts of ships, lamps, bones, branches and flowers,
+`stairs-and-bridges.png` with stairs, ladders, shafts and bridges, and `firs.png` with firs and spruces. All have a relief and a half size. The
 lists have the same form as the one for [plants on the ground](GROUND_THINGS.md#the-pictures), `schemas/thing-kinds-v1/things.schema.json`,
 and all rules there hold here too, such as never to mirror a picture.
 
@@ -83,6 +132,9 @@ each kind. They are part of `atrinik-content-<version>-materials.tar.gz`.
 - the table names an old picture that is not in the art, or a kind that is not there
 - a kind is in more than one list, or no old picture gets it
 - a name in `shows_nothing` is not in the art, or gets a picture as well
+- an old picture is in both tables, or the weights of a mix are not 100 together
 - a picture lies outside its sheet, or its foot outside the picture
 - a sheet is missing or has another size, a colour sheet has no alpha, or a hash in
   `materials.provenance.json` does not fit
+
+A test also holds the looks of each mix in their order, so that no tree changes by accident.

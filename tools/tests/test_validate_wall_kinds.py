@@ -9,7 +9,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from tools.validate_wall_kinds import _unsupported, looks, main, validate
+from tools.validate_wall_kinds import ROOT, _unsupported, looks, main, validate
 
 
 ARCHETYPES = """Object stone
@@ -77,6 +77,17 @@ TABLE = {
             "height": 24, "eave": 3, "material": "stone",
         },
     ],
+}
+
+# The looks of mixed trees, in the order that decides which tree stands where.
+KEPT = {
+    "tree33.101": ("spruce-needles-dark", "spruce-boughs-dark", "spruce-dense-dark"),
+    "tree35.101": ("spruce-needles-small", "spruce-boughs-small", "spruce-dense-small"),
+    "tree45.101": ("spruce-needles", "spruce-boughs", "spruce-dense"),
+    "tree_big4.101": ("fir-needles-small", "fir-boughs-small", "fir-dense-small"),
+    "tree_big4b.101": ("fir-needles", "fir-boughs", "fir-dense-wide"),
+    "tree_big5.101": ("fir-needles-small-2", "fir-boughs-small-2", "fir-dense-small-2"),
+    "tree_big5b.101": ("fir-needles-narrow", "fir-boughs-narrow", "fir-dense"),
 }
 
 
@@ -453,7 +464,7 @@ class ValidateWallKindsTest(unittest.TestCase):
         self.things(sheet={"sheets": {"full": size, "half": size}})
         self.assertEqual(self.codes(), ["size-of-picture"])
 
-    def objects(self, pictures=None, kinds=("bed", "tree", "bow", "stairs"), nothing=None, place=None) -> None:
+    def objects(self, pictures=None, kinds=("bed", "tree", "bow", "stairs", "fir"), nothing=None, place=None, mixes=None) -> None:
         """Write a piece of furniture, a plant, their table and their record."""
 
         self.draw("indoors/bed.101")
@@ -461,9 +472,10 @@ class ValidateWallKindsTest(unittest.TestCase):
         self.draw("ship/bow.101")
         self.draw("ship/bow_end.101")
         self.draw("stairs/stairs.101")
+        self.draw("trees/fir.101")
         folder = self.root / "materials" / "objects"
         folder.mkdir(exist_ok=True)
-        for name, kind in zip(("indoors", "outdoors", "ship-and-more", "stairs-and-bridges"), kinds):
+        for name, kind in zip(("indoors", "outdoors", "ship-and-more", "stairs-and-bridges", "firs"), kinds):
             size = {"size": [8, 8], "color": f"{name}.png", "relief": f"{name}-relief.png"}
             whole = [1, 1, 4, 5, 2, 5]
             about = {
@@ -484,6 +496,60 @@ class ValidateWallKindsTest(unittest.TestCase):
         pictures = {"bow.101": {"kind": "bow"}, "stairs.101": {"kind": "stairs"}, **pictures}
         table = {"version": 1, "pictures": pictures, **({} if nothing is None else {"shows_nothing": nothing})}
         (self.root / "materials" / "object-kinds.json").write_text(json.dumps(table), encoding="utf-8")
+        mixes = mixes or {"fir.101": self.mix(("fir", 60), ("bow", 40))}
+        table = {"version": 1, "pictures": mixes}
+        (self.root / "materials" / "object-mixes.json").write_text(json.dumps(table), encoding="utf-8")
+
+    @staticmethod
+    def mix(*looks) -> dict:
+        return {"seed": 7, "of": [{"look": look, "weight": weight} for look, weight in looks]}
+
+    def test_some_old_pictures_get_several_looks(self):
+        good = self.mix(("fir", 60), ("tree", 40))
+        for mixes, code in (
+            ({"fir.101": good, "gone.101": good}, "no-such-picture"),
+            ({"fir.101": good, "bow.101": good}, "picture-in-two-tables"),
+            ({"fir.101": self.mix(("fir", 60), ("tree", 41))}, "weights-not-100"),
+            ({"fir.101": self.mix(("fir", 60), ("tree", 20), ("gone", 20))}, "unknown-object"),
+            ({"fir.101": self.mix(("fir", 60), ("fir", 40))}, "look-twice"),
+            ({"fir.101": self.mix(("fir", 100))}, "object-schema"),
+            ({"fir.101": self.mix(("fir", 100), ("tree", 0))}, "object-schema"),
+            ({"bow_end.101": good}, "picture-in-two-tables"),
+        ):
+            self.objects(mixes=mixes, nothing=["bow_end.101"])
+            self.assertEqual(self.codes(), [code], mixes)
+
+    def test_trees_keep_their_looks(self):
+        """A tree must never change, so neither may the seeds, the weights and the order of the looks."""
+
+        def mix(z):
+            z = (z ^ z >> 30) * 0xBF58476D1CE4E5B9 % 2**64
+            z = (z ^ z >> 27) * 0x94D049BB133111EB % 2**64
+            return z ^ z >> 31
+
+        def pick(entry, level, x, y):
+            value = mix(entry["seed"])
+            for part in (level, x, y):
+                value = mix(value ^ part % 2**64)
+            rest = value % sum(part["weight"] for part in entry["of"])
+            for part in entry["of"]:
+                rest -= part["weight"]
+                if rest < 0:
+                    return part["look"]
+
+        # The squares of the table in docs/OBJECT_PICTURES.md.
+        squares = [(0, 0, 0), (0, 1, 0), (0, 0, 1), (0, -1, -1), (0, 24, 0), (0, 1000, 2000), (1, 48, 1656), (-1, 48, 1656)]
+        mixes = json.loads((ROOT / "materials" / "object-mixes.json").read_text(encoding="utf-8"))["pictures"]
+        for picture, looks in KEPT.items():
+            first, second, third = looks
+            self.assertEqual(
+                [(part["look"], part["weight"]) for part in mixes[picture]["of"]], [(first, 34), (second, 33), (third, 33)]
+            )
+            self.assertEqual(
+                [pick(mixes[picture], *square) for square in squares],
+                [second, second, second, third, first, third, first, first],
+            )
+        self.assertEqual(sorted(KEPT), sorted(mixes), "Add a new mix here, too.")
 
     def test_objects_replace_old_pictures(self):
         self.objects()
@@ -499,7 +565,7 @@ class ValidateWallKindsTest(unittest.TestCase):
         ):
             self.objects({**bed, **more})
             self.assertEqual(self.codes(), [code], more)
-        self.objects({"bed.101": {"kind": "bed"}}, kinds=("bed", "bed", "bow", "stairs"))
+        self.objects({"bed.101": {"kind": "bed"}}, kinds=("bed", "bed", "bow", "stairs", "fir"))
         self.assertEqual(self.codes(), ["object-in-two-sheets"])
 
     def test_some_old_pictures_show_nothing(self):

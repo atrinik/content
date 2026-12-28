@@ -7,7 +7,7 @@ floors, with the pictures in `materials/ground/`; docs/GROUND_MATERIALS.md expla
 both, and they are checked here too. So are the plants, leaves and stones on some floors, in
 `materials/thing-kinds.json` and `materials/things/`; docs/GROUND_THINGS.md explains these.
 The pictures of furniture, plants, rocks, lamps, ships and more in `materials/objects/` and their table
-`materials/object-kinds.json` are checked as well; docs/OBJECT_PICTURES.md explains them.
+`materials/object-kinds.json` are checked as well, and so is `materials/object-mixes.json`; docs/OBJECT_PICTURES.md explains them.
 So are those of items, `materials/items/` and `materials/item-kinds.json`; docs/ITEM_PICTURES.md
 explains these.
 """
@@ -47,6 +47,8 @@ THING_SCHEMA = Path("schemas/thing-kinds-v1/thing-kinds.schema.json")
 SHEET_SCHEMA = Path("schemas/thing-kinds-v1/things.schema.json")
 OBJECT_TABLE = Path("materials/object-kinds.json")
 OBJECT_SCHEMA = Path("schemas/object-kinds-v1/object-kinds.schema.json")
+MIX_TABLE = Path("materials/object-mixes.json")
+MIX_SCHEMA = Path("schemas/object-mixes-v1/object-mixes.schema.json")
 ICON_TABLE = Path("materials/item-kinds.json")
 ICON_SCHEMA = Path("schemas/item-kinds-v1/item-kinds.schema.json")
 ITEM_SCHEMA = Path("schemas/item-pictures-v1/items.schema.json")
@@ -61,7 +63,7 @@ THINGS = "things"
 SHEET = "ground-things.json"
 # The folder with the pictures of furniture, plants, lamps, ships, stairs and more, and what describes them.
 OBJECTS = "objects"
-OBJECT_SHEETS = ("indoors.json", "outdoors.json", "ship-and-more.json", "stairs-and-bridges.json")
+OBJECT_SHEETS = ("indoors.json", "outdoors.json", "ship-and-more.json", "stairs-and-bridges.json", "firs.json")
 # The folder with the new pictures of items, and the file that describes them.
 ITEMS = "items"
 ITEM_LIST = "items.json"
@@ -399,15 +401,23 @@ def _check_things(
     return len(floors)
 
 
-def _check_objects(root: Path, sheets: Mapping[str, Mapping[str, Any]], schema: Mapping[str, Any], report: Report) -> int:
-    """Check the table of furniture, plants, lamps, ships and more against the art and the pictures."""
+def _check_objects(
+    root: Path, sheets: Mapping[str, Mapping[str, Any]], schema: Mapping[str, Any],
+    mix_schema: Mapping[str, Any], report: Report,
+) -> tuple[int, int]:
+    """Check the tables of furniture, plants, lamps, ships and more against the art and the pictures.
+
+    Return how many old pictures get a new one, and how many get several.
+    """
 
     try:
         table = load_json(root / OBJECT_TABLE)
         validate_instance(table, schema)
+        mixes = load_json(root / MIX_TABLE)
+        validate_instance(mixes, mix_schema)
     except ContractError as error:
         report.add("object-schema", message=str(error))
-        return 0
+        return 0, 0
     kinds = [kind for sheet in sheets.values() for kind in sheet["kinds"]]
     for kind in sorted({kind for kind in kinds if kinds.count(kind) > 1}):
         report.add("object-in-two-sheets", kind=kind)
@@ -425,9 +435,23 @@ def _check_objects(root: Path, sheets: Mapping[str, Mapping[str, Any]], schema: 
             report.add("no-such-picture", picture=picture)
         if picture in table["pictures"]:
             report.add("shows-something", picture=picture)
+    for picture, mix in mixes["pictures"].items():
+        if picture not in pictures:
+            report.add("no-such-picture", picture=picture)
+        if picture in table["pictures"] or picture in table.get("shows_nothing", ()):
+            report.add("picture-in-two-tables", picture=picture)
+        if sum(part["weight"] for part in mix["of"]) != 100:
+            report.add("weights-not-100", picture=picture)
+        looks = [part["look"] for part in mix["of"]]
+        for look in sorted(set(looks)):
+            used.add(look)
+            if look not in kinds:
+                report.add("unknown-object", picture=picture, kind=look)
+            if looks.count(look) > 1:
+                report.add("look-twice", picture=picture, kind=look)
     for kind in sorted(set(kinds) - used):
         report.add("unused", kind="object", name=kind)
-    return len(table["pictures"])
+    return len(table["pictures"]), len(mixes["pictures"])
 
 
 def _check_sheets(folder: Path, about: str, sheet: Mapping[str, Any], report: Report) -> set[str]:
@@ -570,7 +594,7 @@ def _check_files(
         else:
             _check_record(pictured, f"{OBJECTS}/", files | {CREDITS}, report)
         expected |= {f"{OBJECTS}/{file}" for file in files | set(SHARED_FILES)}
-        expected.add(OBJECT_TABLE.name)
+        expected |= {OBJECT_TABLE.name, MIX_TABLE.name}
 
     items = folder / ITEMS
     if items.is_dir():
@@ -686,9 +710,12 @@ def validate(root: Path, schema_root: Path = ROOT) -> dict[str, Any]:
     try:
         schemas = [load_json(schema_root / path) for path in (
             SCHEMA, MATERIAL_SCHEMA, GROUND_SCHEMA, THING_SCHEMA, SHEET_SCHEMA, ITEM_SCHEMA, OBJECT_SCHEMA,
-            ICON_SCHEMA,
+            ICON_SCHEMA, MIX_SCHEMA,
         )]
-        schema, material_schema, ground_schema, thing_schema, sheet_schema, item_schema, object_schema, icon_schema = schemas
+        (
+            schema, material_schema, ground_schema, thing_schema, sheet_schema, item_schema, object_schema,
+            icon_schema, mix_schema,
+        ) = schemas
         unsupported = set().union(*map(_unsupported, schemas))
         if unsupported:
             raise ContractError(f"unsupported schema keywords: {sorted(unsupported)}")
@@ -723,7 +750,7 @@ def validate(root: Path, schema_root: Path = ROOT) -> dict[str, Any]:
             root, table, sheet, objects, material_schema, item_schema, report
         )
         if len(objects) == len(OBJECT_SHEETS):
-            scan["objects"] = _check_objects(root, objects, object_schema, report)
+            scan["objects"], scan["mixes"] = _check_objects(root, objects, object_schema, mix_schema, report)
         if (root / TABLE.parent / ITEMS).is_dir():
             scan["icons"] = _check_icons(root, icon_schema, report)
         if (root / TABLE.parent / GROUND).is_dir():

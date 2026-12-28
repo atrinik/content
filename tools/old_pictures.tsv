@@ -3088,9 +3088,9 @@ tree29.101	Trees	old	6	0
 tree30.101	Trees	old	0	0
 tree31.101	Trees	old	6	0
 tree32.101	Trees	old	54	0
-tree33.101	Trees	old	117	0
+tree33.101	Trees	waits	117	0
 tree34.101	Trees	old	8	0
-tree35.101	Trees	old	124	0
+tree35.101	Trees	waits	124	0
 tree36.101	Trees	old	1	0
 tree37.101	Trees	old	2	0
 tree38.101	Trees	old	3	0
@@ -3100,7 +3100,7 @@ tree41.101	Trees	old	1	0
 tree42.101	Trees	old	1	0
 tree43.101	Trees	old	20	0
 tree44.101	Trees	old	77	0
-tree45.101	Trees	old	160	0
+tree45.101	Trees	waits	160	0
 tree46.101	Trees	old	9	0
 tree47.101	Trees	old	58	0
 tree48.101	Trees	old	5	0
@@ -3127,11 +3127,11 @@ tree_b.101	Trees	old	64	0
 tree_big.101	Trees	waits	4278	108
 tree_big2.101	Trees	old	4381	92
 tree_big3.101	Trees	waits	4504	97
-tree_big4.101	Trees	old	262	3
-tree_big4b.101	Trees	old	4321	89
-tree_big5.101	Trees	old	156	1
+tree_big4.101	Trees	waits	262	3
+tree_big4b.101	Trees	waits	4321	89
+tree_big5.101	Trees	waits	156	1
 tree_big5_winter.101	Trees	old	0	0
-tree_big5b.101	Trees	old	1844	5
+tree_big5b.101	Trees	waits	1844	5
 tree_big6.101	Trees	old	0	0
 tree_big7.101	Trees	old	44	0
 tree_big7b.101	Trees	old	16	0

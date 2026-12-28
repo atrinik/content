@@ -1,0 +1,207 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [835, 837],
+   "color": "firs.png",
+   "relief": "firs-relief.png"
+  },
+  "half": {
+   "size": [435, 434],
+   "color": "firs-half.png",
+   "relief": "firs-half-relief.png"
+  }
+ },
+ "kinds": {
+  "fir-boughs": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [310, 257, 165, 217, 74, 175],
+     "half": [161, 133, 84, 111, 38, 89]
+    }
+   ]
+  },
+  "fir-boughs-narrow": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [433, 492, 121, 193, 58, 163],
+     "half": [228, 254, 63, 99, 30, 83]
+    }
+   ]
+  },
+  "fir-boughs-small": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [130, 694, 116, 140, 52, 108],
+     "half": [70, 359, 60, 72, 27, 55]
+    }
+   ]
+  },
+  "fir-boughs-small-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 694, 126, 141, 61, 110],
+     "half": [2, 359, 66, 73, 32, 56]
+    }
+   ]
+  },
+  "fir-dense": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [668, 492, 102, 189, 43, 166],
+     "half": [352, 254, 53, 97, 22, 84]
+    }
+   ]
+  },
+  "fir-dense-small": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [559, 694, 73, 115, 29, 99],
+     "half": [297, 359, 38, 59, 15, 50]
+    }
+   ]
+  },
+  "fir-dense-small-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [483, 694, 74, 116, 29, 99],
+     "half": [256, 359, 39, 59, 15, 50]
+    }
+   ]
+  },
+  "fir-dense-wide": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 492, 146, 200, 66, 169],
+     "half": [2, 254, 75, 103, 33, 86]
+    }
+   ]
+  },
+  "fir-needles": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [477, 257, 152, 210, 64, 172],
+     "half": [247, 133, 78, 107, 33, 87]
+    }
+   ]
+  },
+  "fir-needles-narrow": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [556, 492, 110, 190, 48, 162],
+     "half": [293, 254, 57, 97, 25, 82]
+    }
+   ]
+  },
+  "fir-needles-small": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [366, 694, 115, 134, 52, 105],
+     "half": [132, 359, 60, 70, 27, 54]
+    }
+   ]
+  },
+  "fir-needles-small-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [248, 694, 116, 135, 55, 106],
+     "half": [194, 359, 60, 69, 29, 54]
+    }
+   ]
+  },
+  "spruce-boughs": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 175, 253, 78, 207],
+     "half": [2, 2, 89, 129, 40, 105]
+    }
+   ]
+  },
+  "spruce-boughs-dark": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [179, 2, 187, 252, 91, 206],
+     "half": [93, 2, 95, 128, 46, 104]
+    }
+   ]
+  },
+  "spruce-boughs-small": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [150, 492, 140, 195, 63, 164],
+     "half": [79, 254, 73, 100, 33, 83]
+    }
+   ]
+  },
+  "spruce-dense": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 257, 152, 233, 72, 196],
+     "half": [2, 133, 78, 119, 37, 99]
+    }
+   ]
+  },
+  "spruce-dense-dark": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [156, 257, 152, 230, 68, 196],
+     "half": [82, 133, 77, 117, 34, 99]
+    }
+   ]
+  },
+  "spruce-dense-small": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [631, 257, 144, 204, 62, 170],
+     "half": [327, 133, 74, 104, 32, 86]
+    }
+   ]
+  },
+  "spruce-needles": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [547, 2, 182, 245, 85, 203],
+     "half": [282, 2, 94, 124, 44, 102]
+    }
+   ]
+  },
+  "spruce-needles-dark": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [368, 2, 177, 248, 85, 203],
+     "half": [190, 2, 90, 126, 43, 102]
+    }
+   ]
+  },
+  "spruce-needles-small": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [292, 492, 139, 194, 62, 164],
+     "half": [154, 254, 72, 99, 32, 83]
+    }
+   ]
+  }
+ }
+}

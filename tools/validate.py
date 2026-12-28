@@ -105,6 +105,7 @@ def main() -> int:
             "tools.tests.test_world_trade",
             "tools.tests.test_world_triggers",
             "tools.tests.test_world_weather",
+            "tools.tests.test_world_ages",
         ],
         cwd=ROOT,
         check=True,

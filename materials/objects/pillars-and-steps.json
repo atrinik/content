@@ -1,0 +1,279 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [643, 589],
+   "color": "pillars-and-steps.png",
+   "relief": "pillars-and-steps-relief.png"
+  },
+  "half": {
+   "size": [342, 313],
+   "color": "pillars-and-steps-half.png",
+   "relief": "pillars-and-steps-half-relief.png"
+  }
+ },
+ "kinds": {
+  "column-broken-fluted": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [140, 182, 90, 109, 43, 86],
+     "half": [76, 96, 47, 57, 23, 44]
+    }
+   ]
+  },
+  "column-broken-fluted-tall-black": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [94, 2, 90, 178, 43, 155],
+     "half": [52, 2, 48, 92, 23, 79]
+    }
+   ]
+  },
+  "column-broken-fluted-tall-white": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 90, 178, 43, 155],
+     "half": [2, 2, 48, 92, 23, 79]
+    }
+   ]
+  },
+  "column-broken-smooth-black": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [487, 307, 90, 102, 43, 79],
+     "half": [259, 162, 48, 54, 23, 41]
+    }
+   ]
+  },
+  "column-broken-smooth-tall-black": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [278, 2, 90, 175, 43, 152],
+     "half": [152, 2, 48, 89, 23, 77]
+    }
+   ]
+  },
+  "column-broken-smooth-tall-white": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [186, 2, 90, 175, 43, 152],
+     "half": [102, 2, 48, 89, 23, 77]
+    }
+   ]
+  },
+  "column-broken-smooth-white": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [395, 307, 90, 102, 43, 79],
+     "half": [209, 162, 48, 54, 23, 41]
+    }
+   ]
+  },
+  "pillar-black-marble-1": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [216, 502, 62, 74, 25, 60],
+     "half": [117, 266, 34, 39, 14, 31]
+    }
+   ]
+  },
+  "pillar-black-marble-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [280, 502, 62, 74, 25, 60],
+     "half": [153, 266, 34, 39, 14, 31]
+    }
+   ]
+  },
+  "pillar-black-marble-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [344, 502, 62, 74, 25, 60],
+     "half": [189, 266, 34, 39, 14, 31]
+    }
+   ]
+  },
+  "pillar-black-marble-low": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [133, 502, 81, 76, 39, 55],
+     "half": [71, 266, 44, 41, 21, 29]
+    }
+   ]
+  },
+  "pillar-slim-of-black": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [71, 182, 67, 123, 29, 108],
+     "half": [39, 96, 35, 64, 15, 55]
+    }
+   ]
+  },
+  "pillar-slim-of-brown": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 182, 67, 123, 29, 108],
+     "half": [2, 96, 35, 64, 15, 55]
+    }
+   ]
+  },
+  "pillar-slim-of-grey": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [544, 2, 67, 123, 29, 108],
+     "half": [296, 2, 35, 64, 15, 55]
+    }
+   ]
+  },
+  "pyramid-steps-corner-north-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [499, 412, 129, 85, 62, 53],
+     "half": [266, 218, 67, 45, 32, 28]
+    }
+   ]
+  },
+  "pyramid-steps-corner-north-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [408, 502, 129, 69, 62, 37],
+     "half": [225, 266, 67, 37, 32, 20]
+    }
+   ]
+  },
+  "pyramid-steps-corner-south-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 307, 129, 103, 62, 71],
+     "half": [2, 162, 67, 54, 32, 37]
+    }
+   ]
+  },
+  "pyramid-steps-corner-south-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [89, 412, 135, 85, 62, 53],
+     "half": [50, 218, 70, 45, 32, 28]
+    }
+   ]
+  },
+  "pyramid-steps-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [264, 307, 129, 103, 62, 71],
+     "half": [140, 162, 67, 54, 32, 37]
+    }
+   ]
+  },
+  "pyramid-steps-inner-corner-north-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [133, 307, 129, 103, 62, 71],
+     "half": [71, 162, 67, 54, 32, 37]
+    }
+   ]
+  },
+  "pyramid-steps-inner-corner-north-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [363, 412, 134, 85, 62, 53],
+     "half": [122, 218, 70, 45, 32, 28]
+    }
+   ]
+  },
+  "pyramid-steps-inner-corner-south-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [369, 182, 134, 103, 62, 71],
+     "half": [125, 96, 70, 54, 32, 37]
+    }
+   ]
+  },
+  "pyramid-steps-inner-corner-south-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [232, 182, 135, 103, 62, 71],
+     "half": [197, 96, 70, 54, 32, 37]
+    }
+   ]
+  },
+  "pyramid-steps-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 502, 129, 85, 62, 53],
+     "half": [2, 266, 67, 45, 32, 28]
+    }
+   ]
+  },
+  "pyramid-steps-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [505, 182, 134, 103, 62, 71],
+     "half": [269, 96, 70, 54, 32, 37]
+    }
+   ]
+  },
+  "pyramid-steps-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [226, 412, 135, 85, 62, 53],
+     "half": [194, 218, 70, 45, 32, 28]
+    }
+   ]
+  },
+  "rune-pillar-b": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [457, 2, 85, 132, 38, 112],
+     "half": [249, 2, 45, 68, 20, 57]
+    }
+   ]
+  },
+  "rune-pillar-low-b": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 412, 85, 88, 39, 68],
+     "half": [2, 218, 46, 46, 21, 35]
+    }
+   ]
+  },
+  "rune-pillar-tall-b": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [370, 2, 85, 175, 38, 155],
+     "half": [202, 2, 45, 89, 20, 78]
+    }
+   ]
+  }
+ }
+}

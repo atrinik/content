@@ -1,0 +1,504 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [703, 703],
+   "color": "sparks.png",
+   "relief": "sparks-relief.png"
+  },
+  "half": {
+   "size": [358, 368],
+   "color": "sparks-half.png",
+   "relief": "sparks-half-relief.png"
+  }
+ },
+ "kinds": {
+  "burning-up": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [475, 624, 22, 36, 11, 27],
+     "half": [308, 320, 12, 19, 6, 14]
+    }
+   ]
+  },
+  "burning-up-10": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [165, 673, 10, 17, 5, 14],
+     "half": [177, 348, 6, 9, 3, 7]
+    }
+   ]
+  },
+  "burning-up-11": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [177, 673, 9, 16, 5, 14],
+     "half": [169, 348, 6, 9, 3, 7]
+    }
+   ]
+  },
+  "burning-up-12": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [188, 673, 8, 11, 4, 10],
+     "half": [185, 348, 6, 7, 3, 6]
+    }
+   ]
+  },
+  "burning-up-13": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [198, 673, 7, 10, 3, 9],
+     "half": [193, 348, 4, 6, 2, 5]
+    }
+   ]
+  },
+  "burning-up-14": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [121, 673, 28, 21, 13, 17],
+     "half": [142, 348, 15, 12, 7, 9]
+    }
+   ]
+  },
+  "burning-up-15": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [56, 673, 31, 25, 14, 21],
+     "half": [104, 348, 16, 14, 7, 11]
+    }
+   ]
+  },
+  "burning-up-16": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 673, 33, 28, 15, 24],
+     "half": [72, 348, 18, 15, 8, 12]
+    }
+   ]
+  },
+  "burning-up-17": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [649, 624, 36, 31, 17, 27],
+     "half": [51, 348, 19, 17, 9, 14]
+    }
+   ]
+  },
+  "burning-up-18": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [567, 624, 39, 34, 19, 31],
+     "half": [285, 320, 21, 19, 10, 16]
+    }
+   ]
+  },
+  "burning-up-19": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [523, 624, 42, 34, 21, 34],
+     "half": [2, 348, 22, 18, 11, 18]
+    }
+   ]
+  },
+  "burning-up-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [406, 624, 21, 41, 11, 32],
+     "half": [219, 320, 12, 22, 6, 17]
+    }
+   ]
+  },
+  "burning-up-20": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [429, 624, 44, 37, 23, 37],
+     "half": [260, 320, 23, 19, 12, 19]
+    }
+   ]
+  },
+  "burning-up-21": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [357, 624, 47, 41, 25, 41],
+     "half": [233, 320, 25, 21, 13, 21]
+    }
+   ]
+  },
+  "burning-up-22": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [305, 624, 50, 44, 27, 44],
+     "half": [191, 320, 26, 23, 14, 23]
+    }
+   ]
+  },
+  "burning-up-23": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [127, 624, 51, 47, 28, 47],
+     "half": [97, 320, 27, 24, 15, 24]
+    }
+   ]
+  },
+  "burning-up-24": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [637, 533, 54, 51, 30, 51],
+     "half": [2, 320, 28, 26, 16, 26]
+    }
+   ]
+  },
+  "burning-up-25": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [580, 533, 55, 54, 31, 54],
+     "half": [308, 272, 29, 27, 16, 27]
+    }
+   ]
+  },
+  "burning-up-26": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [520, 533, 58, 57, 33, 57],
+     "half": [276, 272, 30, 29, 17, 29]
+    }
+   ]
+  },
+  "burning-up-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [499, 624, 22, 35, 11, 26],
+     "half": [322, 320, 12, 19, 6, 14]
+    }
+   ]
+  },
+  "burning-up-4": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [627, 624, 20, 33, 10, 25],
+     "half": [26, 348, 11, 18, 5, 13]
+    }
+   ]
+  },
+  "burning-up-5": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [608, 624, 17, 34, 9, 27],
+     "half": [39, 348, 10, 18, 5, 14]
+    }
+   ]
+  },
+  "burning-up-6": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [37, 673, 17, 26, 8, 20],
+     "half": [92, 348, 10, 15, 5, 11]
+    }
+   ]
+  },
+  "burning-up-7": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [89, 673, 15, 24, 7, 19],
+     "half": [132, 348, 8, 13, 4, 10]
+    }
+   ]
+  },
+  "burning-up-8": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [106, 673, 13, 24, 7, 20],
+     "half": [122, 348, 8, 14, 4, 11]
+    }
+   ]
+  },
+  "burning-up-9": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [151, 673, 12, 19, 6, 15],
+     "half": [159, 348, 8, 11, 4, 8]
+    }
+   ]
+  },
+  "lightning-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [195, 533, 107, 68, 53, 61],
+     "half": [106, 272, 55, 36, 27, 31]
+    }
+   ]
+  },
+  "lightning-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [413, 533, 105, 61, 51, 53],
+     "half": [220, 272, 54, 32, 26, 27]
+    }
+   ]
+  },
+  "lightning-northeast": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 624, 123, 47, 61, 47],
+     "half": [32, 320, 63, 24, 31, 24]
+    }
+   ]
+  },
+  "lightning-northwest": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [47, 533, 39, 89, 18, 59],
+     "half": [27, 272, 21, 46, 10, 30]
+    }
+   ]
+  },
+  "lightning-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [88, 533, 105, 73, 53, 59],
+     "half": [50, 272, 54, 38, 27, 30]
+    }
+   ]
+  },
+  "lightning-southeast": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 533, 43, 89, 20, 63],
+     "half": [2, 272, 23, 46, 10, 32]
+    }
+   ]
+  },
+  "lightning-southwest": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [180, 624, 123, 45, 61, 44],
+     "half": [126, 320, 63, 23, 31, 22]
+    }
+   ]
+  },
+  "lightning-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [304, 533, 107, 67, 51, 49],
+     "half": [163, 272, 55, 35, 26, 25]
+    }
+   ]
+  },
+  "sparks-blue": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 139, 142, 70, 108],
+     "half": [2, 2, 70, 71, 35, 54]
+    }
+   ]
+  },
+  "sparks-blue-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [122, 290, 127, 118, 57, 93],
+     "half": [63, 148, 63, 59, 28, 46]
+    }
+   ]
+  },
+  "sparks-blue-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [131, 413, 106, 117, 48, 96],
+     "half": [67, 211, 53, 59, 24, 48]
+    }
+   ]
+  },
+  "sparks-blue-4": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [143, 146, 118, 121, 59, 102],
+     "half": [74, 75, 59, 61, 29, 51]
+    }
+   ]
+  },
+  "sparks-green": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [143, 2, 139, 142, 70, 108],
+     "half": [74, 2, 70, 71, 35, 54]
+    }
+   ]
+  },
+  "sparks-green-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [251, 290, 127, 118, 57, 93],
+     "half": [128, 148, 63, 59, 28, 46]
+    }
+   ]
+  },
+  "sparks-green-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [239, 413, 106, 117, 48, 96],
+     "half": [122, 211, 53, 59, 24, 48]
+    }
+   ]
+  },
+  "sparks-green-4": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [263, 146, 118, 121, 59, 102],
+     "half": [135, 75, 59, 61, 29, 51]
+    }
+   ]
+  },
+  "sparks-pink": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [284, 2, 139, 142, 70, 108],
+     "half": [146, 2, 70, 71, 35, 54]
+    }
+   ]
+  },
+  "sparks-pink-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [380, 290, 127, 118, 57, 93],
+     "half": [193, 148, 63, 59, 28, 46]
+    }
+   ]
+  },
+  "sparks-pink-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [347, 413, 106, 117, 48, 96],
+     "half": [177, 211, 53, 59, 24, 48]
+    }
+   ]
+  },
+  "sparks-pink-4": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [383, 146, 118, 121, 59, 102],
+     "half": [196, 75, 59, 61, 29, 51]
+    }
+   ]
+  },
+  "sparks-violet": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [425, 2, 139, 142, 70, 108],
+     "half": [218, 2, 70, 71, 35, 54]
+    }
+   ]
+  },
+  "sparks-violet-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [509, 290, 127, 118, 57, 93],
+     "half": [258, 148, 63, 59, 28, 46]
+    }
+   ]
+  },
+  "sparks-violet-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [455, 413, 106, 117, 48, 96],
+     "half": [232, 211, 53, 59, 24, 48]
+    }
+   ]
+  },
+  "sparks-violet-4": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [503, 146, 118, 121, 59, 102],
+     "half": [257, 75, 59, 61, 29, 51]
+    }
+   ]
+  },
+  "sparks-yellow": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 146, 139, 142, 70, 108],
+     "half": [2, 75, 70, 71, 35, 54]
+    }
+   ]
+  },
+  "sparks-yellow-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 413, 127, 118, 57, 93],
+     "half": [2, 211, 63, 59, 28, 46]
+    }
+   ]
+  },
+  "sparks-yellow-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [563, 413, 106, 117, 48, 96],
+     "half": [287, 211, 53, 59, 24, 48]
+    }
+   ]
+  },
+  "sparks-yellow-4": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 290, 118, 121, 59, 102],
+     "half": [2, 148, 59, 61, 29, 51]
+    }
+   ]
+  }
+ }
+}

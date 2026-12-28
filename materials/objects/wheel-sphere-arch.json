@@ -1,0 +1,207 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [1105, 1122],
+   "color": "wheel-sphere-arch.png",
+   "relief": "wheel-sphere-arch-relief.png"
+  },
+  "half": {
+   "size": [570, 575],
+   "color": "wheel-sphere-arch-half.png",
+   "relief": "wheel-sphere-arch-half-relief.png"
+  }
+ },
+ "kinds": {
+  "dwarven-machine-house": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [418, 2, 317, 341, 153, 215],
+     "half": [218, 2, 162, 173, 78, 109]
+    }
+   ]
+  },
+  "dwarven-sphere": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [210, 349, 206, 315, 85, 239],
+     "half": [109, 179, 106, 159, 44, 120]
+    }
+   ]
+  },
+  "dwarven-sphere-10": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [626, 349, 206, 296, 85, 220],
+     "half": [325, 179, 105, 150, 43, 111]
+    }
+   ]
+  },
+  "dwarven-sphere-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 349, 206, 334, 85, 258],
+     "half": [2, 179, 105, 169, 44, 130]
+    }
+   ]
+  },
+  "dwarven-sphere-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [210, 2, 206, 345, 85, 269],
+     "half": [110, 2, 106, 175, 44, 136]
+    }
+   ]
+  },
+  "dwarven-sphere-4": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 206, 345, 85, 269],
+     "half": [2, 2, 106, 175, 44, 136]
+    }
+   ]
+  },
+  "dwarven-sphere-5": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [737, 2, 206, 334, 85, 258],
+     "half": [382, 2, 105, 169, 44, 130]
+    }
+   ]
+  },
+  "dwarven-sphere-6": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [418, 349, 206, 315, 85, 239],
+     "half": [217, 179, 106, 159, 44, 120]
+    }
+   ]
+  },
+  "dwarven-sphere-7": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [834, 349, 206, 296, 85, 220],
+     "half": [432, 179, 105, 150, 43, 111]
+    }
+   ]
+  },
+  "dwarven-sphere-8": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [210, 685, 206, 285, 85, 209],
+     "half": [110, 350, 106, 145, 44, 106]
+    }
+   ]
+  },
+  "dwarven-sphere-9": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 685, 206, 285, 85, 209],
+     "half": [2, 350, 106, 145, 44, 106]
+    }
+   ]
+  },
+  "ruined-arch-east-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [418, 685, 170, 212, 38, 149],
+     "half": [218, 350, 87, 109, 20, 76]
+    }
+   ]
+  },
+  "ruined-arch-north-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [590, 685, 170, 212, 126, 149],
+     "half": [307, 350, 88, 108, 64, 75]
+    }
+   ]
+  },
+  "water-wheel-east-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [907, 685, 143, 148, 37, 104],
+     "half": [232, 497, 74, 76, 20, 53]
+    }
+   ]
+  },
+  "water-wheel-east-west-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 972, 143, 148, 37, 104],
+     "half": [308, 497, 74, 76, 20, 53]
+    }
+   ]
+  },
+  "water-wheel-east-west-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [147, 972, 143, 148, 37, 104],
+     "half": [384, 497, 74, 76, 20, 53]
+    }
+   ]
+  },
+  "water-wheel-east-west-still": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [762, 685, 143, 148, 37, 104],
+     "half": [156, 497, 74, 76, 20, 53]
+    }
+   ]
+  },
+  "water-wheel-north-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [292, 972, 143, 147, 85, 104],
+     "half": [474, 350, 75, 76, 44, 53]
+    }
+   ]
+  },
+  "water-wheel-north-south-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [437, 972, 143, 147, 85, 104],
+     "half": [2, 497, 75, 76, 44, 53]
+    }
+   ]
+  },
+  "water-wheel-north-south-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [582, 972, 143, 147, 85, 104],
+     "half": [79, 497, 75, 76, 44, 53]
+    }
+   ]
+  },
+  "water-wheel-north-south-still": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [727, 972, 142, 147, 85, 104],
+     "half": [397, 350, 75, 76, 44, 53]
+    }
+   ]
+  }
+ }
+}

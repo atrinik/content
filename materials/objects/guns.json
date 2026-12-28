@@ -1,0 +1,162 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [501, 527],
+   "color": "guns.png",
+   "relief": "guns-relief.png"
+  },
+  "half": {
+   "size": [273, 262],
+   "color": "guns-half.png",
+   "relief": "guns-half-relief.png"
+  }
+ },
+ "kinds": {
+  "cannon-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [137, 454, 120, 71, 66, 25],
+     "half": [148, 183, 63, 37, 34, 13]
+    }
+   ]
+  },
+  "cannon-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 352, 123, 100, 66, 42],
+     "half": [140, 127, 64, 52, 34, 22]
+    }
+   ]
+  },
+  "cannon-northeast": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 454, 133, 71, 78, 27],
+     "half": [76, 183, 70, 38, 41, 15]
+    }
+   ]
+  },
+  "cannon-northwest": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 132, 81, 112, 33, 48],
+     "half": [226, 2, 43, 59, 18, 25]
+    }
+   ]
+  },
+  "cannon-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [259, 454, 113, 70, 44, 25],
+     "half": [2, 223, 59, 37, 23, 13]
+    }
+   ]
+  },
+  "cannon-southeast": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [374, 454, 81, 68, 33, 26],
+     "half": [63, 223, 44, 36, 18, 14]
+    }
+   ]
+  },
+  "cannon-southwest": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [242, 352, 138, 71, 55, 27],
+     "half": [2, 183, 72, 38, 29, 15]
+    }
+   ]
+  },
+  "cannon-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [127, 352, 113, 100, 44, 42],
+     "half": [206, 127, 59, 52, 23, 22]
+    }
+   ]
+  },
+  "large-crossbow-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [244, 132, 155, 104, 74, 21],
+     "half": [83, 70, 79, 55, 38, 12]
+    }
+   ]
+  },
+  "large-crossbow-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [276, 2, 152, 120, 73, 35],
+     "half": [64, 2, 79, 63, 38, 19]
+    }
+   ]
+  },
+  "large-crossbow-northeast": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 246, 143, 104, 66, 30],
+     "half": [2, 127, 74, 54, 34, 16]
+    }
+   ]
+  },
+  "large-crossbow-northwest": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 116, 128, 56, 45],
+     "half": [2, 2, 60, 66, 29, 24]
+    }
+   ]
+  },
+  "large-crossbow-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [147, 246, 152, 103, 67, 21],
+     "half": [2, 70, 79, 55, 35, 12]
+    }
+   ]
+  },
+  "large-crossbow-southeast": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [301, 246, 116, 103, 56, 24],
+     "half": [78, 127, 60, 53, 29, 13]
+    }
+   ]
+  },
+  "large-crossbow-southwest": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [85, 132, 157, 104, 72, 30],
+     "half": [164, 70, 81, 54, 37, 16]
+    }
+   ]
+  },
+  "large-crossbow-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [120, 2, 154, 121, 68, 35],
+     "half": [145, 2, 79, 63, 35, 19]
+    }
+   ]
+  }
+ }
+}

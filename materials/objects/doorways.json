@@ -1,0 +1,126 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [399, 400],
+   "color": "doorways.png",
+   "relief": "doorways-relief.png"
+  },
+  "half": {
+   "size": [210, 212],
+   "color": "doorways-half.png",
+   "relief": "doorways-half-relief.png"
+  }
+ },
+ "kinds": {
+  "curtain-red-aside-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [148, 272, 78, 111, 5, 95],
+     "half": [83, 144, 42, 58, 4, 49]
+    }
+   ]
+  },
+  "curtain-red-aside-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [228, 272, 61, 110, 56, 95],
+     "half": [127, 144, 34, 58, 30, 49]
+    }
+   ]
+  },
+  "curtain-red-aside-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 272, 76, 126, 49, 95],
+     "half": [2, 144, 41, 66, 26, 49]
+    }
+   ]
+  },
+  "curtain-red-aside-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [80, 272, 66, 125, 17, 95],
+     "half": [45, 144, 36, 65, 10, 49]
+    }
+   ]
+  },
+  "curtain-red-drawn-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [271, 140, 88, 126, 14, 95],
+     "half": [154, 75, 46, 66, 8, 49]
+    }
+   ]
+  },
+  "curtain-red-drawn-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [182, 140, 87, 127, 60, 95],
+     "half": [106, 75, 46, 66, 31, 49]
+    }
+   ]
+  },
+  "doorway-curtains-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [92, 140, 88, 130, 16, 99],
+     "half": [154, 2, 46, 68, 9, 51]
+    }
+   ]
+  },
+  "doorway-curtains-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 140, 88, 130, 60, 99],
+     "half": [106, 2, 46, 68, 31, 51]
+    }
+   ]
+  },
+  "doorway-stone-arch-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [293, 2, 95, 130, 23, 98],
+     "half": [54, 75, 50, 67, 12, 50]
+    }
+   ]
+  },
+  "doorway-stone-arch-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [196, 2, 95, 130, 62, 98],
+     "half": [2, 75, 50, 67, 32, 50]
+    }
+   ]
+  },
+  "doorway-wood-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [99, 2, 95, 136, 22, 104],
+     "half": [54, 2, 50, 70, 12, 53]
+    }
+   ]
+  },
+  "doorway-wood-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 95, 136, 62, 104],
+     "half": [2, 2, 50, 71, 32, 53]
+    }
+   ]
+  }
+ }
+}

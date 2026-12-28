@@ -1,0 +1,279 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [520, 516],
+   "color": "yard-and-camp.png",
+   "relief": "yard-and-camp-relief.png"
+  },
+  "half": {
+   "size": [280, 284],
+   "color": "yard-and-camp-half.png",
+   "relief": "yard-and-camp-half-relief.png"
+  }
+ },
+ "kinds": {
+  "archery-target-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [199, 236, 80, 83, 34, 63],
+     "half": [207, 126, 42, 44, 18, 33]
+    }
+   ]
+  },
+  "archery-target-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [281, 236, 78, 83, 37, 63],
+     "half": [162, 126, 43, 44, 20, 33]
+    }
+   ]
+  },
+  "camp-fire": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [103, 336, 99, 62, 47, 40],
+     "half": [126, 179, 52, 33, 25, 21]
+    }
+   ]
+  },
+  "camp-fire-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 336, 99, 69, 47, 47],
+     "half": [72, 179, 52, 36, 25, 24]
+    }
+   ]
+  },
+  "camp-fire-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [204, 336, 99, 62, 47, 40],
+     "half": [180, 179, 52, 33, 25, 21]
+    }
+   ]
+  },
+  "camp-fire-out": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [330, 407, 99, 53, 47, 31],
+     "half": [118, 253, 52, 29, 25, 17]
+    }
+   ]
+  },
+  "hammock-left-half": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [383, 123, 103, 98, 30, 79],
+     "half": [2, 126, 53, 51, 16, 41]
+    }
+   ]
+  },
+  "hammock-right-half": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 236, 96, 98, 55, 79],
+     "half": [57, 126, 51, 51, 29, 41]
+    }
+   ]
+  },
+  "heap-of-old-things": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [128, 123, 120, 110, 60, 81],
+     "half": [105, 66, 62, 56, 31, 41]
+    }
+   ]
+  },
+  "letter-box": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [305, 336, 58, 58, 21, 46],
+     "half": [234, 179, 33, 31, 12, 24]
+    }
+   ]
+  },
+  "oars-two": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [332, 2, 66, 118, 29, 108],
+     "half": [173, 2, 36, 61, 16, 55]
+    }
+   ]
+  },
+  "pallet-straw-rag-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [112, 407, 107, 53, 52, 27],
+     "half": [2, 221, 56, 30, 27, 15]
+    }
+   ]
+  },
+  "pallet-straw-rag-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 462, 104, 52, 52, 25],
+     "half": [2, 253, 56, 29, 28, 14]
+    }
+   ]
+  },
+  "pallet-straw-red-blanket-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [221, 407, 107, 53, 52, 27],
+     "half": [176, 221, 56, 30, 27, 15]
+    }
+   ]
+  },
+  "pallet-straw-red-blanket-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [108, 462, 104, 52, 52, 25],
+     "half": [60, 253, 56, 29, 28, 14]
+    }
+   ]
+  },
+  "pallet-straw-skeleton-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 407, 108, 53, 52, 27],
+     "half": [118, 221, 56, 30, 27, 15]
+    }
+   ]
+  },
+  "pallet-straw-skeleton-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [365, 336, 104, 56, 52, 29],
+     "half": [60, 221, 56, 30, 28, 15]
+    }
+   ]
+  },
+  "rack-blue-shield-axes-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [400, 2, 57, 112, 40, 105],
+     "half": [37, 66, 32, 58, 22, 53]
+    }
+   ]
+  },
+  "rack-blue-shield-axes-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 123, 61, 111, 12, 105],
+     "half": [211, 2, 33, 58, 7, 54]
+    }
+   ]
+  },
+  "rack-red-shield-swords-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [320, 123, 61, 102, 39, 97],
+     "half": [207, 66, 34, 54, 21, 50]
+    }
+   ]
+  },
+  "rack-red-shield-swords-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [250, 123, 68, 102, 9, 97],
+     "half": [169, 66, 36, 54, 5, 50]
+    }
+   ]
+  },
+  "rack-shield-spears-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [459, 2, 57, 112, 40, 105],
+     "half": [71, 66, 32, 58, 22, 53]
+    }
+   ]
+  },
+  "rack-shield-spears-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [65, 123, 61, 111, 12, 105],
+     "half": [2, 66, 33, 58, 7, 54]
+    }
+   ]
+  },
+  "scarecrow-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [361, 236, 62, 76, 26, 66],
+     "half": [37, 179, 33, 40, 14, 34]
+    }
+   ]
+  },
+  "scarecrow-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [425, 236, 61, 76, 26, 66],
+     "half": [2, 179, 33, 40, 14, 34]
+    }
+   ]
+  },
+  "strongbox-small": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [214, 462, 78, 46, 36, 27],
+     "half": [172, 253, 41, 26, 19, 15]
+    }
+   ]
+  },
+  "tent-green-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [168, 2, 162, 119, 74, 47],
+     "half": [88, 2, 83, 61, 38, 24]
+    }
+   ]
+  },
+  "tent-green-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 164, 119, 83, 47],
+     "half": [2, 2, 84, 62, 42, 25]
+    }
+   ]
+  },
+  "well-with-winch": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [100, 236, 97, 85, 42, 63],
+     "half": [110, 126, 50, 45, 22, 33]
+    }
+   ]
+  }
+ }
+}

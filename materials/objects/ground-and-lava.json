@@ -1,0 +1,171 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [295, 321],
+   "color": "ground-and-lava.png",
+   "relief": "ground-and-lava-relief.png"
+  },
+  "half": {
+   "size": [171, 170],
+   "color": "ground-and-lava-half.png",
+   "relief": "ground-and-lava-half-relief.png"
+  }
+ },
+ "kinds": {
+  "blood-small": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [2, 199, 85, 43, 41, 22],
+     "half": [98, 81, 44, 23, 21, 12]
+    }
+   ]
+  },
+  "blood-wide": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [2, 93, 115, 52, 54, 27],
+     "half": [2, 50, 59, 29, 28, 15]
+    }
+   ]
+  },
+  "heap-of-ash": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [176, 199, 86, 38, 43, 19],
+     "half": [96, 107, 44, 21, 22, 11]
+    }
+   ]
+  },
+  "heap-of-rags": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [2, 283, 76, 36, 37, 18],
+     "half": [45, 131, 40, 20, 19, 10]
+    }
+   ]
+  },
+  "heap-of-rubbish": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [91, 244, 77, 37, 37, 19],
+     "half": [2, 131, 41, 21, 20, 11]
+    }
+   ]
+  },
+  "lava-spurt": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [149, 283, 45, 24, 22, 12],
+     "half": [2, 154, 24, 14, 12, 7]
+    }
+   ]
+  },
+  "lava-spurt-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [80, 283, 67, 36, 33, 17],
+     "half": [129, 131, 35, 20, 17, 10]
+    }
+   ]
+  },
+  "lava-spurt-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [85, 2, 80, 78, 39, 56],
+     "half": [46, 2, 43, 41, 21, 29]
+    }
+   ]
+  },
+  "lava-spurt-4": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 81, 89, 37, 68],
+     "half": [2, 2, 42, 46, 19, 35]
+    }
+   ]
+  },
+  "lava-spurt-5": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [167, 2, 86, 65, 38, 45],
+     "half": [91, 2, 47, 35, 20, 24]
+    }
+   ]
+  },
+  "lava-spurt-6": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [170, 244, 74, 37, 31, 20],
+     "half": [87, 131, 40, 20, 17, 11]
+    }
+   ]
+  },
+  "ruin-slab-east": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [2, 147, 98, 50, 48, 25],
+     "half": [117, 50, 52, 28, 25, 14]
+    }
+   ]
+  },
+  "ruin-slab-north": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [119, 93, 99, 50, 49, 25],
+     "half": [63, 50, 52, 28, 26, 14]
+    }
+   ]
+  },
+  "ruin-stones-one-block": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [204, 147, 74, 44, 28, 28],
+     "half": [57, 81, 39, 24, 15, 15]
+    }
+   ]
+  },
+  "ruin-stones-small": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 244, 87, 37, 40, 15],
+     "half": [49, 107, 45, 21, 21, 9]
+    }
+   ]
+  },
+  "ruin-stones-three": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [89, 199, 85, 40, 39, 24],
+     "half": [2, 107, 45, 22, 21, 13]
+    }
+   ]
+  },
+  "ruin-stones-two-blocks": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [102, 147, 100, 45, 46, 25],
+     "half": [2, 81, 53, 24, 24, 13]
+    }
+   ]
+  }
+ }
+}

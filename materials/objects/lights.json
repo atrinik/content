@@ -1,0 +1,162 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [180, 459],
+   "color": "lights.png",
+   "relief": "lights-relief.png"
+  },
+  "half": {
+   "size": [80, 293],
+   "color": "lights-half.png",
+   "relief": "lights-half-relief.png"
+  }
+ },
+ "kinds": {
+  "candelabra-lit": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 245, 52, 87, 25, 74],
+     "half": [33, 128, 28, 46, 13, 38]
+    }
+   ]
+  },
+  "candle-small-violet": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 420, 62, 37, 62, 6],
+     "half": [2, 270, 32, 21, 32, 4]
+    }
+   ]
+  },
+  "candle-small-yellow": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [66, 420, 62, 34, 62, 3],
+     "half": [36, 270, 32, 20, 32, 3]
+    }
+   ]
+  },
+  "candle-stand-red": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [95, 144, 55, 92, 27, 77],
+     "half": [2, 128, 29, 48, 14, 39]
+    }
+   ]
+  },
+  "fire-bowl-on-foot": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [33, 334, 68, 81, 32, 64],
+     "half": [40, 178, 36, 43, 17, 33]
+    }
+   ]
+  },
+  "fire-bowl-on-foot-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [56, 245, 68, 85, 32, 68],
+     "half": [2, 178, 36, 45, 17, 35]
+    }
+   ]
+  },
+  "fire-bowl-on-foot-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [103, 334, 68, 80, 32, 63],
+     "half": [2, 225, 36, 43, 17, 33]
+    }
+   ]
+  },
+  "lamp-post-blue": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 62, 140, 29, 124],
+     "half": [2, 2, 33, 72, 15, 63]
+    }
+   ]
+  },
+  "torch-green-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 334, 29, 84, 29, 84],
+     "half": [58, 225, 16, 43, 16, 43]
+    }
+   ]
+  },
+  "torch-green-east-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [33, 144, 29, 99, 29, 99],
+     "half": [38, 76, 16, 50, 16, 50]
+    }
+   ]
+  },
+  "torch-green-east-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [97, 2, 29, 102, 29, 102],
+     "half": [55, 2, 16, 52, 16, 52]
+    }
+   ]
+  },
+  "torch-green-east-4": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [64, 144, 29, 99, 29, 99],
+     "half": [56, 76, 16, 50, 16, 50]
+    }
+   ]
+  },
+  "torch-green-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [126, 245, 29, 84, 0, 84],
+     "half": [40, 225, 16, 43, 0, 43]
+    }
+   ]
+  },
+  "torch-green-south-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [128, 2, 29, 99, 0, 99],
+     "half": [2, 76, 16, 50, 0, 50]
+    }
+   ]
+  },
+  "torch-green-south-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [66, 2, 29, 102, 0, 102],
+     "half": [37, 2, 16, 52, 0, 52]
+    }
+   ]
+  },
+  "torch-green-south-4": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 144, 29, 99, 0, 99],
+     "half": [20, 76, 16, 50, 0, 50]
+    }
+   ]
+  }
+ }
+}

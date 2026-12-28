@@ -48,7 +48,7 @@ def _check_way(pose: str, way: Sequence[Any], counts: Counts) -> Iterator[Findin
             yield {"code": "ends-in-another-pose", "stretch": stretch}
 
 
-def _check_sits(sits: Mapping[str, Any], counts: Counts) -> Iterator[Finding]:
+def _check_sits(sits: Mapping[str, Any], counts: Counts, half: bool = False) -> Iterator[Finding]:
     """Check that each pose can be reached, left and drawn with the actions of one figure file."""
 
     ways, leads = sits["ways"], sits["next"]
@@ -81,7 +81,7 @@ def _check_sits(sits: Mapping[str, Any], counts: Counts) -> Iterator[Finding]:
         if action not in counts:
             yield {"code": "unknown-action", "action": action}
         # A loop can stand still in the half size: one picture, which needs one number.
-        elif len(pictures) != counts[action] and not (counts[action] == len(set(pictures)) == 1):
+        elif len(pictures) != counts[action] and not (half and counts[action] == len(set(pictures)) == 1):
             yield {"code": "barefoot-for-other-pictures", "action": action, "pictures": counts[action]}
     for pose, after in leads.items():
         for other in after:
@@ -100,7 +100,7 @@ def check(bodies: Mapping[str, Any], figures: Mapping[str, Mapping[str, Counts]]
         if about["sits"]["lower"] >= about["head"]:
             found.append({"code": "head-below-the-feet", "body": body})
         for file, counts in figures[body].items():
-            found += [{**one, "file": file, "body": body} for one in _check_sits(about["sits"], counts)]
+            found += [{**one, "file": file, "body": body} for one in _check_sits(about["sits"], counts, ".half." in file)]
     return found
 
 

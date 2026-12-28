@@ -113,7 +113,7 @@ sit on is written nowhere yet.
   `.shoot` lacks the other weapons, the shields and the pickaxe, and both lack [the newer clothes](#clothes-of-man-and-woman).
 - **On a seat, show plain clothes instead of a newer piece,** since nobody can sit on a chair in the figure file for
   standing.
-- **What they have is the same** as in the figure file for standing: areas for dyes and rules, but not `points`. All places are
+- **What they have is the same** as in the figure file for standing: areas for dyes and rules. In `.shoot` only the bow has `points`. All places are
   there, even those that no piece of the set uses. Only `plain` is missing where the set lacks that piece, and
   `wears` of a body names only pieces that the set has.
 - **The box and `feet` are their own,** since a drawn bow is wide.
@@ -202,9 +202,10 @@ name of the folder. So a new body needs no change of the client. Its form is
 
 ## Clothes of man and woman
 
-Under all clothes, the bodies of man and woman wear plain, opaque underclothes: the pieces `upper` (only hers) and
-`lower`. Bare arms, legs, feet and her hands are pieces of their own too, such as `legs_bare`. They all are in `wears`
-of the body, so the renderer always draws them, and `takes` and `hides` of a piece say what it covers.
+Under all clothes, the bodies of man and woman wear plain, opaque underclothes: the piece `lower`, and hers also `upper`.
+His `upper` is his bare chest. Bare arms, legs, feet and hands are pieces of their own too, such as `legs_bare`; the piece
+at the place `hands_bare` is `hands` for him and `hands_bare` for her. They all are in `wears` of the body, so the
+renderer always draws them, and `takes` and `hides` of a piece say what it covers.
 
 43 newer clothes and eleven pieces of jewellery are cut for man and woman. **No item shows them yet.** They are for grown
 people only, so no body of a child or teen can have them. Dwarves and thelra do not have them either.
@@ -212,7 +213,8 @@ people only, so no body of a child or teen can have them. Dwarves and thelra do 
 A client puts plain clothes on wherever somebody wears nothing, and has to know two things for that:
 
 - **A piece that is `whole` in `bodies.json` dresses the whole body**, as a dress, a coat or swimwear. While it shows, add no
-  plain clothes: no shirt, sleeves or trousers. Shoes, and whatever else is really worn, stay.
+  plain clothes: no shirt, sleeves or trousers, and no boots or gloves either. So somebody in a dress without shoes is
+  barefoot. Whatever is really worn stays.
 - **Underclothes** are at the place `under_low`. Show them only while nothing is worn at the body and nothing at the
   legs. As soon as there is something at one of them, leave the underclothes out of the look, and add plain clothes as
   always. Otherwise they would show on top of the trousers.

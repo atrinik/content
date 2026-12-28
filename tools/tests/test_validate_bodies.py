@@ -93,6 +93,10 @@ class ValidateBodiesTest(unittest.TestCase):
         # The half size shows only one picture of this loop.
         barefoot["rest_2"] = [2, 2, 2, 1]
         self.assertEqual(self.codes(), {"barefoot-for-other-pictures"})
+        # The whole size may not do that.
+        barefoot["rest_2"] = [2, 2, 2]
+        self.figures["man"]["man.sit.figure.json"]["rest_2"] = 1
+        self.assertEqual(self.codes(), {"barefoot-for-other-pictures"})
         self.man["barefoot"] = {"sit_7": [1]}
         self.assertEqual(self.codes(), {"unknown-action"})
 
@@ -176,6 +180,12 @@ class ValidateBodiesTest(unittest.TestCase):
                 (root / BODIES).write_text(json.dumps(bad), encoding="utf-8")
                 self.assertEqual([one["code"] for one in validate(root)["diagnostics"]], ["bad-file"], bad)
             self.assertEqual(main(["--root", folder, "--check"]), 1)
+            # What the form allows is compared with the figure files.
+            man = {**self.real["man"], "pieces": {"hat": {"whole": True}}}
+            (root / BODIES).write_text(json.dumps({**good, "bodies": {**self.real, "man": man}}), encoding="utf-8")
+            found = validate(root)["diagnostics"]
+            self.assertIn({"code": "not-whole", "piece": "hat", "body": "man"}, found)
+            self.assertIn({"code": "whole-is-missing", "piece": "trunks", "body": "man"}, found)
             self.assertEqual(main(["--root", folder]), 0)
 
 

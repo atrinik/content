@@ -60,6 +60,8 @@
     ]
   },
   "bodies": {
-    "dwarf_man": {"outfits": "man"}
+    "dwarf_man": {"outfits": "man"},
+    "thelra_man": {"outfits": "man"},
+    "thelra_woman": {"outfits": "woman"}
   }
 }

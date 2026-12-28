@@ -1,6 +1,6 @@
 # Pictures of people and creatures
 
-`figures/` has the finished pictures of a man, a woman and a dwarf man, with ten hair styles, their
+`figures/` has the finished pictures of a man, a woman, a dwarf man, a thelra man and a thelra woman, with ten hair styles, their
 streaks, tips and shadows, seven beards, plain clothes, armour and weapons. `looks.json` says which pieces
 show an item, and `outfits.json` which skin, hair and clothes a player has. The web client draws
 them. [Children and teens](#children-and-teens) have pictures and a list of their own, and so have
@@ -31,8 +31,9 @@ half its size, and 1 in the half size, for a view from far away. Both have the s
 actions and pieces. Only a loop may show nothing but its first frame in the half size, for as
 long as the whole loop takes, because nobody sees somebody breathe from so far away.
 
-Some pieces are not in all of the bodies: the man and the dwarf man have `forearms` and `hands`, the
-woman has `gloves`, and only the dwarf man has [ears](#ears) as pieces.
+Some pieces are not in all of the bodies: the men have `forearms` and `hands`, the women
+have `gloves`. Only the dwarf man and the thelra have [ears](#ears) as pieces, and only the thelra have
+`horn_…`, `tail` and `hair_mane`.
 
 Some pieces are stand-ins that the `instead` of another piece names. Most show the same
 pictures at another depth: `cloak_over` is a cloak that lies over a robe. `hair_low` has
@@ -108,7 +109,7 @@ all pieces of the other files at the same places and with the same areas for dye
 list of what somebody wears fits both. What somebody holds goes down with them and then lies
 beside them on the ground.
 
-The dwarf man sits like the man.
+The dwarf man and the thelra man sit like the man, the thelra woman like the woman.
 
 | Pose | What it looks like | Man | Woman |
 | --- | --- | --- | --- |
@@ -365,6 +366,10 @@ More kinds may come. A reader skips an option of a kind that it does not know.
 - **The dwarf man is there but not shown.** Men and women of a people get their new look together,
   so its `animations` stay empty until both bodies are there. `dwarf_male` and `dwarf_female` keep
   their old pictures until then.
+- **The thelra have bodies but are not shown either.** `choices.json` does not name the bodies yet: two
+  kinds of ears and the tail have two areas for colours, skin and fur or tail and tip, and an option can
+  name only one. Until it does, do not split their figure files again: the tool would move their own ears,
+  `ears_upright_l`, and the hair they wear into parts.
 
 ### Streaks, tips and shadows
 
@@ -415,6 +420,7 @@ which there are:
   some: those that were chosen, or else his own, `ears_round_l`. Nobody is offered 0 there.
 - **They have the colour of the skin.**
 - **Under a hat** the renderer takes the stand-in with `_low`, and under every helmet they are gone.
+- **The thelra have ears as pieces too,** and always need some: their own are `ears_upright_l`.
 - Man and woman have theirs on the head, and nobody chooses them yet.
 
 ### Numbers are for ever

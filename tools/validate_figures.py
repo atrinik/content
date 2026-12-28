@@ -191,11 +191,11 @@ def _check_names(figure: Mapping[str, Any]) -> Iterator[dict[str, Any]]:
 
 
 def _shared(figure: Mapping[str, Any], soft: Collection[str]) -> dict[str, Any]:
-    """Return what a whole and a half figure file have to share."""
+    """Return what a whole and a half figure file have to share. Of `art`, that is who has some."""
 
     pieces = {
         kind: {
-            name: {key: value for key, value in item.items() if key != "art"}
+            name: {key: sorted(value) if key == "art" else value for key, value in item.items()}
             for name, item in figure[kind].items()
         }
         for kind in ("bodies", "shapes")

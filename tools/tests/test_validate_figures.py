@@ -220,6 +220,7 @@ class ValidateFiguresTest(unittest.TestCase):
         self.assertEqual(validate(self.root)["scan"], {"bodies": 1, "pictures": 8})
         self.assertEqual(self.sit(places=[{"name": "head", "lift": 2}]), ["other-pieces"])
         self.assertEqual(self.sit(shapes={}), ["other-pieces"])
+        self.assertEqual(self.sit(shapes={"hat": {**self.whole["shapes"]["hat"], "art": {}}}), ["other-pieces"])
         self.sit()
         (self.folder / "man.sit.half.figure.json").unlink()
         self.assertEqual(self.codes(), ["bad-figure-file"])
@@ -245,6 +246,9 @@ class ValidateFiguresTest(unittest.TestCase):
         self.assertEqual(self.codes(), [])
         self.assertEqual(self.sit(".seat"), [])
         self.assertEqual(self.sit(".seat", shapes={}), [])
+        self.assertEqual(
+            self.sit(".seat", shapes={"hat": {**self.whole["shapes"]["hat"], "art": {}}}), ["other-pieces"]
+        )
         self.assertEqual(self.sit(".seat", shapes={}, places=[]), ["other-pieces"])
         bodies = copy.deepcopy(self.whole["bodies"])
         for figure in (self.whole, self.half):
@@ -285,7 +289,7 @@ class ValidateFiguresTest(unittest.TestCase):
             (lambda bow: bow["shapes"]["bow"].update(areas=["metal"]), ["half-size-differs", "other-pieces"]),
             (lambda bow: bow["shapes"].update(cap=bow["shapes"]["bow"]), ["half-size-differs", "other-pieces"]),
             (lambda bow: bow["shapes"].pop("bow"), ["half-size-differs", "no-bow"]),
-            (lambda bow: bow["shapes"]["bow"].update(art={}), ["half-size-differs", "no-bow"]),
+            (lambda bow: bow["shapes"]["bow"].update(art={}), ["half-size-differs", "no-bow", "other-pieces"]),
             (lambda bow: bow["bodies"]["man"].update(playable=False), ["bow-of-the-young", "half-size-differs", "other-pieces"]),
             (lambda bow: bow["actions"].pop("lower"), None),
         ):

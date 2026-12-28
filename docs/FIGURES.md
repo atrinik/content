@@ -551,16 +551,16 @@ A test keeps the lists for the players as they are.
 - a number, name, race or shape that is there twice, or a value that does not fit its kind
 - a people that is offered something without having every body
 - a style that is offered although one of the bodies lacks its picture, the one for under a
-  helmet included, that names another one for it, or that has more than one colour area. A beard
+  helmet included, that names another one for it, or that has more areas than its option has colours. A beard
   needs none for under a helmet
 - shapes of one option that belong to different places
 - a colour that follows something else than a colour, or has other values than that,
   and streaks, tips or shadows that follow or are followed: there 0 is none
 - a piece for under a hat that only one of the bodies has
 - a colour that is offered although nothing shows it
-- a piece with more areas than its option has colours, and a usual colour that is not in the list, not
-  offered, or on an option that follows another one or colours only layers
-- a piece of its own under an option that it does not belong to, or with more than one colour area
+- a usual colour that is not in the list, not offered, or on an option that follows another one or
+  colours only layers
+- a piece of its own under an option that it does not belong to, or with more areas than that has colours
 - a body with pieces for ears that has none of its own, or no ears as an offer
 - a bald head that is offered without any hair style, or streaks, tips, shadows or a
   colour for the beard without none

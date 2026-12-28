@@ -1,6 +1,6 @@
 # 3D models of things
 
-`models3d/` has 129 models of furniture, doors, chests, lights, plants, stones, bones, parts of
+`models3d/` has 137 models of furniture, doors, chests, lights, plants, stones, bones, parts of
 ships and creatures, and tables that say which of today's pictures each one stands for. **Nothing in the game
 draws them yet.** They are for the web client. Tilewright's renderer (`tilewright-renderer`) reads
 all of them from 1.88.0 on; older versions refuse 22.
@@ -69,8 +69,8 @@ dye (`plant_flower14`), cream (`plant_flower11`) and blue (`plant_flower13`).
 
 ## Creatures
 
-`creatures.json` says which creature is drawn as which model, by the name of its animation: 58
-creatures and 38 models so far. Its form is `schemas/model-creatures-v1/creatures.schema.json`.
+`creatures.json` says which creature is drawn as which model, by the name of its animation: 69
+creatures and 46 models so far. Its form is `schemas/model-creatures-v1/creatures.schema.json`.
 
 | Field | What it says |
 | --- | --- |
@@ -78,7 +78,7 @@ creatures and 38 models so far. Its form is `schemas/model-creatures-v1/creature
 | `dyes` | Red, green and blue for each dye area: for the rat fur and eyes. Empty: no dye, the model has its own colours |
 
 - **Movements:** `idle`, `walk`, `strike` for an attack, `hurt`, and `fall` for a death. The rat, the
-  skeletons, the wolf, the dog, the deer and the horse also have `run`.
+  skeletons, the wolf, the dog, the deer, the horse, the orc warrior and the ghoul also have `run`.
   How far a round of walking or running goes is in the model itself.
 - **Two points** of each creature move with it: `head`, and `hit`, where a hit shows.
 - [Figures](FIGURES.md#creatures) have a list of their own. Its colours differ on purpose, because the

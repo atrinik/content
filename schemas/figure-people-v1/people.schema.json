@@ -38,6 +38,11 @@
         "clothes"
       ],
       "properties": {
+        "image": {
+          "description": "The old picture that shows somebody until the new ones are there. Only for an animation that the art does not have.",
+          "type": "string",
+          "pattern": "^[a-z][A-Za-z0-9_-]*\\.[0-9]+$"
+        },
         "figure": {
           "description": "The folder with the pictures, which is also the start of the names of its figure files, and the entry in bodies.json.",
           "type": "string",

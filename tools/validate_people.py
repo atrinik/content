@@ -10,7 +10,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from typing import Any, Iterator, Mapping, Optional, Sequence
+from typing import Any, Collection, Iterator, Mapping, Optional, Sequence
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,6 +19,7 @@ if str(ROOT) not in sys.path:
 
 from tools.content_contracts.contracts import ContractError, load_json, validate_instance
 from tools.figure_files import is_playable, read_figure
+from tools.validate_wall_kinds import load_animations
 
 
 FIGURES = Path("figures")
@@ -91,6 +92,20 @@ def check(
     return found
 
 
+def check_images(
+    people: Mapping[str, Any], animations: Mapping[str, Any], pictures: Collection[str]
+) -> list[Finding]:
+    """Whoever has no old animation needs an old picture, and nobody else has one here."""
+
+    found: list[Finding] = []
+    for name, look in people.items():
+        if (name in animations) == ("image" in look):
+            found.append({"code": "image-or-animation", "who": name})
+        elif "image" in look and look["image"] not in pictures:
+            found.append({"code": "unknown-image", "who": name, "image": look["image"]})
+    return found
+
+
 def validate(root: Path) -> dict[str, Any]:
     diagnostics: list[Finding] = []
     scan = {"people": 0}
@@ -106,6 +121,8 @@ def validate(root: Path) -> dict[str, Any]:
         diagnostics += check(
             table["people"], figures, load_json(folder / "outfits.json"), load_json(folder / "choices.json")
         )
+        pictures = {path.stem for path in (root / "arch").rglob("*.png")}
+        diagnostics += check_images(table["people"], load_animations(root), pictures)
         scan["people"] = len(table["people"])
     except (ContractError, OSError, KeyError, TypeError, ValueError, AttributeError) as error:
         diagnostics.append({"code": "bad-file", "message": f"{type(error).__name__}: {error}"})

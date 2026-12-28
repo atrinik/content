@@ -5,7 +5,7 @@ import unittest
 
 from tools.content_contracts.contracts import ContractError, load_json, validate_instance
 from tools.figure_files import read_figure
-from tools.validate_people import FIGURES, PEOPLE, ROOT, SCHEMA, SIZES, check, main, validate
+from tools.validate_people import FIGURES, PEOPLE, ROOT, SCHEMA, SIZES, check, check_images, main, validate
 
 
 class ValidatePeopleTest(unittest.TestCase):
@@ -73,6 +73,16 @@ class ValidatePeopleTest(unittest.TestCase):
     def test_the_young_have_no_body_of_an_adult(self):
         self.look.update(figure="man", body="man", hair="hair_short")
         self.assertIn("body-of-another-age", self.codes())
+
+    def test_whoever_has_no_old_animation_has_an_old_picture(self):
+        people = {"kid": {}, "teen_ann": {"image": "woman.131"}}
+        codes = lambda: [one["code"] for one in check_images(people, {"kid": ()}, {"woman.131"})]
+        self.assertEqual(codes(), [])
+        people["teen_ann"]["image"] = "queen.131"
+        self.assertEqual(codes(), ["unknown-image"])
+        people["teen_ann"] = {}
+        people["kid"] = {"image": "woman.131"}
+        self.assertEqual(codes(), ["image-or-animation"] * 2)
 
     def test_the_form(self):
         schema = load_json(ROOT / SCHEMA)

@@ -21,7 +21,7 @@ PROTOS = {
 class AgesTest(unittest.TestCase):
     def setUp(self):
         self.protos, self.table = copy.deepcopy(PROTOS), copy.deepcopy(TABLE)
-        self.drawn = {"kid": "child"}
+        self.drawn = {"kid": {"figure": "child"}}
         self.objects = [
             {"proto": "spawn_point", "inventory": [{"proto": "kid", "inventory": [{"proto": "waypoint"}]}]},
             {"proto": "woman", "inventory": [{"proto": "sword"}]},
@@ -83,14 +83,16 @@ class AgesTest(unittest.TestCase):
         girl = {"proto": "girl", "fields": {"animation": "teen_ann", "image": "woman.131"}}
         self.objects.append({"proto": "spawn_point", "inventory": [girl]})
         self.refuses("girl in .* has a look .*: teen_ann")
-        self.drawn["teen_ann"] = "child"
+        self.drawn["teen_ann"] = {"figure": "child"}
         self.refuses("girl in .* has a look .*: teen_ann")
-        self.drawn["teen_ann"] = "teen"
+        self.drawn["teen_ann"] = {"figure": "teen", "image": "man.131"}
+        self.refuses("teen_ann has another image")
+        self.drawn["teen_ann"]["image"] = "woman.131"
         self.add()
         self.objects[1]["fields"] = {"animation": "teen_ann"}
         self.refuses("woman in .* has a look .*: teen_ann")
         self.objects[1]["fields"] = {}
-        self.drawn["teen_bob"] = "teen"
+        self.drawn["teen_bob"] = {"figure": "teen"}
         self.refuses(r"nobody has these looks in people.json: \['teen_bob'\]")
 
     def test_the_table_fits_the_world(self):

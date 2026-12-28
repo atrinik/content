@@ -31,11 +31,10 @@ def by_hand() -> Mapping[str, Any]:
 
 
 @lru_cache(maxsize=1)
-def looks_by_hand() -> Mapping[str, str]:
-    """Return the animation of everybody with a look of their own, and the age it is for."""
+def looks_by_hand() -> Mapping[str, Mapping[str, Any]]:
+    """Return what everybody with a look of their own looks like, by animation."""
 
-    people = json.loads(PEOPLE.read_text(encoding="utf-8"))["people"]
-    return {name: look["figure"] for name, look in people.items()}
+    return json.loads(PEOPLE.read_text(encoding="utf-8"))["people"]
 
 
 def proto_schema() -> dict[str, Any]:
@@ -51,7 +50,7 @@ def _wrong(what: str) -> ConversionError:
 def add(
     documents: Documents,
     table: Optional[Mapping[str, Any]] = None,
-    drawn: Optional[Mapping[str, str]] = None,
+    drawn: Optional[Mapping[str, Mapping[str, Any]]] = None,
 ) -> dict[str, Any]:
     """Return the definitions of children and teens with their mark, and without loot."""
 
@@ -153,17 +152,25 @@ def _check(
 
 
 def _check_looks(
-    documents: Documents, paths: Mapping[str, str], group_of: Mapping[str, str], drawn: Mapping[str, str]
+    documents: Documents,
+    paths: Mapping[str, str],
+    group_of: Mapping[str, str],
+    drawn: Mapping[str, Mapping[str, Any]],
 ) -> None:
     """Every child and teen on a map has a look, and nobody has that of another age."""
 
     seen = set()
     for path, thing in _things(documents):
         name = thing["proto"]
-        look = thing.get("fields", {}).get("animation") or _of(documents, paths, name, "animation")
+        look, image = (
+            thing.get("fields", {}).get(field) or _of(documents, paths, name, field) for field in LOOKS
+        )
         if name in group_of:
             seen.add(look)
-        if drawn.get(look) != group_of.get(name):
+        known = drawn.get(look, {})
+        if known.get("figure") != group_of.get(name):
             raise _wrong(f"{name} in {path} has a look in people.json that is not for them, or none: {look}")
+        if known.get("image", image) != image:
+            raise _wrong(f"{look} has another image in people.json than in {path}")
     if drawn.keys() - seen:
         raise _wrong(f"nobody has these looks in people.json: {sorted(drawn.keys() - seen)}")

@@ -268,6 +268,7 @@ that the server sends. Neither the name of the person nor their gear changes any
 
 | Field | What it says |
 | --- | --- |
+| `image` | Only for teens: the old picture of an adult. The art has no animation of this name, so a client shows this until it has the new pictures. The world has the same one |
 | `figure` | The folder, the start of the names of its figure files, and the name in `bodies.json` |
 | `body` | The body in these files: with shirt, tunic or dress. The three share a folder, and so the hair |
 | `skin` | The colour of area 1 of the body, a name of `skins` in `outfits.json` |
@@ -444,6 +445,7 @@ A test keeps the man and the woman as they are.
 - a figure, body, hair or colour of `people.json` that is not there, or a body for another age
 - clothes in a colour that is close to a skin
 - a child or teen in `choices.json`
+- an animation that the art does not have, without an old `image`, or an `image` where it has one
 
 `python3 tools/validate_looks.py --check` is part of it too. It fails on
 

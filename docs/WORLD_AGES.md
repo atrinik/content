@@ -30,8 +30,8 @@ places, words and looks:
   of Asteria, and Corin Strake near Greyton. Each has a family there.
 
 Every teen has an animation of their own, such as `teen_helena`, which leads to the look in
-`figures/people.json`. The `image` beside it is that of an adult, for clients that do not know the
-new pictures. Children keep the names of their old animations.
+`figures/people.json`. The `image` beside it, the same in both files, is that of an adult, for clients
+that do not have the new pictures. Children keep the names of their old animations.
 
 ## What stops the conversion
 

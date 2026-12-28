@@ -75,7 +75,7 @@ creatures and 21 models so far. Its form is `schemas/model-creatures-v1/creature
 | Field | What it says |
 | --- | --- |
 | `model` | The name of the model |
-| `dyes` | Red, green and blue for each dye area: for the rat fur and eyes. Empty if a model has none |
+| `dyes` | Red, green and blue for each dye area: for the rat fur and eyes. Empty: no dye, the model has its own colours |
 
 - **Movements:** `idle`, `walk`, `strike` for an attack, `hurt`, and `fall` for a death. The rat, the
   skeletons, the wolf, the dog and the deer also have `run`.

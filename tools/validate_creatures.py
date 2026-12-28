@@ -72,8 +72,13 @@ def check_creatures(
     animations: Collection[str],
     people: Collection[str],
 ) -> Iterator[Finding]:
-    """Compare the creatures of a list with what they are drawn as, and with the art."""
+    """Compare the creatures of a list with what they are drawn as, and with the art.
 
+    A model has colours of its own for its dye areas, so it needs no dye. But where one creature has some,
+    the others with the same model are told apart only by theirs.
+    """
+
+    dyed = {look[kind] for look in creatures.values() if look[colours]}
     for name, look in creatures.items():
         where = {"creature": name, kind: look[kind]}
         if name not in animations:
@@ -82,6 +87,8 @@ def check_creatures(
             yield {"code": "in-the-lists-of-people-as-well", **where}
         if look[kind] not in areas:
             yield {"code": f"unknown-{kind}", **where}
+        elif kind == "model" and look[kind] not in dyed:
+            continue
         elif areas[look[kind]] not in (None, len(look[colours])):
             yield {"code": "number-of-colours", "areas": areas[look[kind]], **where}
     for unused in sorted(set(areas) - {look[kind] for look in creatures.values()}):

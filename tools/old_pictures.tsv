@@ -381,20 +381,11 @@ bucket_water.101	Furniture, chests and pottery	waits	6	0
 buckler.101	All else	waits	0	0
 bullet.101	All else	waits	0	0
 burnout.101	All else	waits	1	0
-cactus.101	Trees	old	0	0
 cactus1.101	Trees	waits	19	0
-cactus10.101	Trees	old	0	0
-cactus11.101	Trees	old	0	0
-cactus12.101	Trees	old	0	0
-cactus13.101	Trees	old	0	0
 cactus2.101	Trees	waits	23	0
 cactus3.101	Trees	waits	18	0
 cactus4.101	Trees	waits	12	0
 cactus5.101	Trees	waits	25	0
-cactus6.101	Trees	old	0	0
-cactus7.101	Trees	old	0	0
-cactus8.101	Trees	old	0	0
-cactus9.101	Trees	old	0	0
 cake.101	All else	waits	1	0
 cake_chocolate.101	All else	waits	0	0
 campfire.101	All else	waits	8	1
@@ -3070,7 +3061,6 @@ tree26.101	Trees	waits	6	0
 tree27.101	Trees	waits	73	0
 tree28.101	Trees	waits	43	0
 tree29.101	Trees	waits	6	0
-tree30.101	Trees	old	0	0
 tree31.101	Trees	waits	6	0
 tree32.101	Trees	waits	54	0
 tree33.101	Trees	waits	117	0
@@ -3100,14 +3090,6 @@ tree_a_05.101	Trees	waits	6	1
 tree_a_06.101	Trees	waits	15	3
 tree_a_07.101	Trees	waits	7	1
 tree_a_08.101	Trees	waits	10	2
-tree_a_09.101	Trees	old	0	0
-tree_a_10.101	Trees	old	0	0
-tree_a_11.101	Trees	old	0	0
-tree_a_12.101	Trees	old	0	0
-tree_a_13.101	Trees	old	0	0
-tree_a_14.101	Trees	old	0	0
-tree_a_15.101	Trees	old	0	0
-tree_a_16.101	Trees	old	0	0
 tree_b.101	Trees	waits	64	0
 tree_big.101	Trees	waits	4278	108
 tree_big2.101	Trees	waits	4381	92
@@ -3115,13 +3097,9 @@ tree_big3.101	Trees	waits	4504	97
 tree_big4.101	Trees	waits	262	3
 tree_big4b.101	Trees	waits	4321	89
 tree_big5.101	Trees	waits	156	1
-tree_big5_winter.101	Trees	old	0	0
 tree_big5b.101	Trees	waits	1844	5
-tree_big6.101	Trees	old	0	0
 tree_big7.101	Trees	waits	44	0
 tree_big7b.101	Trees	waits	16	0
-tree_big8.101	Trees	old	0	0
-tree_big8b.101	Trees	old	0	0
 tree_branch1.101	Plants and litter	waits	624	15
 tree_branch1_winter.101	Plants and litter	waits	93	0
 tree_branch2.101	Plants and litter	waits	629	25
@@ -3136,7 +3114,6 @@ tree_c.101	Trees	waits	52	0
 tree_cut1.101	Plants and litter	waits	60	0
 tree_huge.101	Trees	waits	14	0
 tree_huge2.101	Trees	waits	13	0
-tree_huge3.101	Trees	old	0	0
 tree_small.101	Trees	waits	37	0
 tree_smalld.101	Trees	waits	135	0
 trident.101	All else	waits	0	0

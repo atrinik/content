@@ -36,7 +36,7 @@ class Small:
 
     def __init__(self, plane="overworld", layer=0):
         self.table = copy.deepcopy(TABLE)
-        self.level, self.size = (plane, layer), 96
+        self.level, self.size, self.first = (plane, layer), 96, 0  # The first chunk.
         self.floor, self.objects, self.protos = {}, [], dict(PROTOS)
 
     def fill(self, left, top, right, bottom, name="water_lt"):
@@ -51,7 +51,7 @@ class Small:
         plane, layer = self.level
         result = {
             MAPS_FILE: {"maps": [{
-                "path": "/here", "plane": plane, "layer": layer, "at": [0, 0],
+                "path": "/here", "plane": plane, "layer": layer, "at": [self.first * CHUNK] * 2,
                 "size": [self.size, self.size],
             }]},
             **{
@@ -59,8 +59,9 @@ class Small:
                 for name, fields in self.protos.items()
             },
         }
-        for cx in range(self.size // CHUNK):
-            for cy in range(self.size // CHUNK):
+        chunks = range(self.first, self.first + self.size // CHUNK)
+        for cx in chunks:
+            for cy in chunks:
                 cells = {
                     (x, y): self.floor.get((cx * CHUNK + x, cy * CHUNK + y), "grass")
                     for x in range(CHUNK) for y in range(CHUNK)
@@ -109,6 +110,18 @@ class KindTests(unittest.TestCase):
         world.fill(36, 36, 41, 41, "water_still")  # 36 tiles that touch it at a corner.
         world.add()
         self.assertEqual(world.result.documents, {})
+
+    def test_places_left_of_and_above_the_middle(self):
+        world = Small()
+        world.first = -2
+        world.fill(-40, -40, -30, -36)  # 55 tiles in two chunks.
+        world.put("water_lt_m", -29, -38)
+        report = world.add().report
+        self.assertEqual(report["tiles"], {"lively": 0, "calm": 55, "dark": 0})
+        self.assertEqual(
+            [world.at(-40, -40), world.at(-30, -36), world.at(-29, -38)],
+            [["water_lt_calm"], ["water_lt_calm"], ["grass", "water_lt_m_calm"]],
+        )
 
     def test_below_the_ground_and_in_named_planes_it_is_dark(self):
         for plane, layer, planes in (
@@ -239,6 +252,10 @@ class TableTests(unittest.TestCase):
         world.protos["water_new"] = {"layer": "floor", "image": "new.101", "terrain": ["water"]}
         with self.assertRaisesRegex(ConversionError, "water without a line: .'water_new'"):
             world.add()
+        del world.protos["water_new"]
+        world.protos["water_new_m"] = {"layer": "mask", "image": "new_m.101"}
+        with self.assertRaisesRegex(ConversionError, "water without a line: .'water_new_m'"):
+            world.add()
 
     def test_lines_that_fit_nothing_are_refused(self):
         def world():
@@ -248,7 +265,7 @@ class TableTests(unittest.TestCase):
 
         changes = (
             ("waters", [*TABLE["waters"], "gone"], "no longer there"),
-            ("shores", ["gone_m"], "no longer there"),
+            ("shores", [*TABLE["shores"], "gone_m"], "no longer there"),
             ("maps", {"gone": {"kind": "calm"}}, "there is no map gone"),
             ("planes", {"gone": {"kind": "calm"}}, "planes without water"),
             ("smaller", "green", "kinds that are not there"),

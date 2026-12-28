@@ -124,8 +124,16 @@ class _Waters:
             and document["fields"].get("layer") == "floor"
             and "water" in document["fields"].get("terrain", ())
         }
-        if found - self.waters:
-            raise self._wrong(f"water without a line: {sorted(found - self.waters)}")
+        shores = {
+            document["id"]
+            for path, document in self.old.items()
+            if path.startswith("defs/proto/")
+            and document["fields"].get("layer") == "mask"
+            and re.fullmatch(r"water_\w+_m", document["id"])
+        }
+        new = (found - self.waters) | (shores - self.shores)
+        if new:
+            raise self._wrong(f"water without a line: {sorted(new)}")
         known = {
             document["id"] for path, document in self.old.items() if path.startswith("defs/proto/")
         }
@@ -176,7 +184,6 @@ class _Waters:
                     kind = self.table["smaller"]
                 else:
                     kind = LIVELY
-                self.bodies[kind] += 1
                 if kind != LIVELY:
                     self.kinds[level].update(dict.fromkeys(body, kind))
                 elif own and level == (MAIN_PLANE, 0):
@@ -186,8 +193,11 @@ class _Waters:
             raise self._wrong(f"planes without water: {sorted(unused)}")
         self._rivers()
         for level, tiles in self.tiles.items():
-            self.count[LIVELY] += len(tiles) - len(self.kinds[level])
-            self.count.update(self.kinds[level].values())
+            kinds = self.kinds[level]
+            for kind in (LIVELY, *self.table["kinds"]):
+                alike = {tile for tile in tiles if kinds.get(tile, LIVELY) == kind}
+                self.count[kind] += len(alike)
+                self.bodies[kind] += sum(1 for _ in _bodies(alike))
 
     def _by_map(self) -> dict[Level, dict[Tile, str]]:
         """Return the water on the maps that are named by hand. All that it touches counts."""

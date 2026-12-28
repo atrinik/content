@@ -44,10 +44,14 @@ within two tiles, or else stay as they are.
 
 ## What stops the conversion
 
-- A floor with the terrain `water` that is not in `waters`: add its name there.
+- A floor with the terrain `water` that is not in `waters`, or a shore named `water_…_m` that is
+  not in `shores`: add its name there.
 - A name, map or plane in the table that is no longer there, has no water, or a river that is
   not found.
 - Two maps in `maps` that want different kinds for the same water.
 - Water or a shore on a map with a picture of its own, if it would get a kind.
 
-The report of a conversion has the tiles of each kind and river under `water`.
+Water that a `creator` would make is not looked at. It keeps the lively name.
+
+The report of a conversion has the tiles and the separate waters of each kind, and the tiles of
+each river, under `water`.

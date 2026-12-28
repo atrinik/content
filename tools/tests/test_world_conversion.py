@@ -6,7 +6,7 @@ import unittest
 from unittest import mock
 
 from tools.validate_looks import FORCE, WORN
-from tools.world_conversion import ConversionError, weather
+from tools.world_conversion import ConversionError, ages, weather
 from tools.world_conversion.__main__ import convert
 from tools.world_conversion.compare import compare
 from tools.world_conversion.looks import by_hand, magic
@@ -916,6 +916,10 @@ class WorldConversionTests(unittest.TestCase):
         no_weather = mock.patch.object(weather, "add", return_value=weather.Weather({}, {}))
         no_weather.start()
         self.addCleanup(no_weather.stop)
+        # So are the children.
+        no_children = mock.patch.object(ages, "add", return_value={})
+        no_children.start()
+        self.addCleanup(no_children.stop)
         convert(self.root, output, None)
         (output / "world" / "stale").touch()
         convert(self.root, output, None)

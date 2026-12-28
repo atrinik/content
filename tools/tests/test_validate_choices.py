@@ -98,6 +98,21 @@ class ValidateChoicesTest(unittest.TestCase):
         self.offer(self.dwarf, EARS, [2, 1, 3, 4, 0])
         self.assertIn("none-does-not-fit", self.codes())
 
+    def test_what_a_body_has_of_its_own_belongs_to_its_option(self):
+        own = self.dwarf["bodies"][0]["own"]
+        ears = next(row for row in own if row["option"] == EARS)
+        beard = next(row for row in own if row["option"] == BEARD)
+        beard["shape"] = ears["shape"]
+        self.assertEqual(self.codes(), {"own-shape-does-not-fit"})
+        own.remove(beard)
+        own.append({"option": EARS, "shape": "ears_round_m"})
+        self.assertEqual(self.codes(), {"there-twice"})
+        own.pop()
+        self.assertEqual(self.codes(), set())
+        # Ears with hair on them need a second colour, and nothing says yet where it comes from.
+        self.figures["dwarf_man"][ears["shape"]]["areas"].append({})
+        self.assertEqual(self.codes(), {"own-shape-does-not-fit"})
+
     def test_all_styles_and_a_bald_head_are_offered(self):
         styles = [value["number"] for value in self.option(HAIR_STYLE)["values"]]
         for people in (self.human, self.half_elf):

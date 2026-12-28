@@ -262,7 +262,11 @@ class FigureFilesTest(unittest.TestCase):
 
     def test_the_real_bodies_have_their_own_pieces_in_the_figure_file(self):
         figures = Path(__file__).resolve().parents[2] / "figures"
-        for path in sorted(figures.glob("*/*.figure.json")):
+        choices = json.loads((figures / "choices.json").read_text(encoding="utf-8"))
+        # A body that belongs to no people, such as that of a child, has nothing there.
+        bodies = {row["figure"] for people in choices["peoples"] for row in people["bodies"]}
+        self.assertLessEqual({"man", "woman", "dwarf_man"}, bodies)
+        for path in sorted(path for body in bodies for path in figures.glob(f"{body}/*.figure.json")):
             own = figure_files.own_shapes(figures, path.parent.name)
             self.assertTrue(own, path.name)
             self.assertLessEqual(own, json.loads(path.read_text(encoding="utf-8"))["shapes"].keys(), path.name)

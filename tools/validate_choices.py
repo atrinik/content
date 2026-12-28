@@ -197,6 +197,13 @@ def _is_shown(option: Mapping[str, Any], people: Mapping[str, Any], options: Map
     )
 
 
+def _is_own_of(option: Mapping[str, Any], shape: str, pieces: Shapes) -> bool:
+    """Say whether a chosen shape would take the place of this one, and whether one colour is enough."""
+
+    places = {pieces[value["shape"]]["place"] for value in option["values"] if value["shape"] in pieces}
+    return len(pieces[shape]["areas"]) == 1 and (not places or pieces[shape]["place"] in places)
+
+
 def _check_people(
     people: Mapping[str, Any], options: Mapping[int, Mapping[str, Any]], body: int, figures: Mapping[str, Shapes]
 ) -> Iterator[Finding]:
@@ -220,7 +227,11 @@ def _check_people(
             if kind != "shape" or mine["shape"] not in figures[row["figure"]]:
                 yield {"code": "own-shape-is-not-drawn", **where, "shape": mine["shape"]}
                 return
+            if not _is_own_of(options[mine["option"]], mine["shape"], figures[row["figure"]]):
+                yield {"code": "own-shape-does-not-fit", **where, "shape": mine["shape"], "option": mine["option"]}
             own[row["body"], mine["option"]] = mine["shape"]
+        for number in _twice(mine["option"] for mine in row["own"]):
+            yield {"code": "there-twice", "in": row["figure"], "own": number}
         places = {figures[row["figure"]][mine["shape"]]["place"] for mine in row["own"]}
         drawn = {piece["place"] for piece in figures[row["figure"]].values()}
         for place in sorted(NEVER_NONE & drawn - places):
@@ -469,7 +480,7 @@ def validate(root: Path) -> dict[str, Any]:
             "peoples": len(choices["peoples"]),
             "offers": sum(bool(people["offers"]) for people in choices["peoples"]),
         }
-    except (ContractError, ConversionError, OSError, KeyError, TypeError, ValueError) as error:
+    except (ContractError, ConversionError, OSError, AttributeError, KeyError, TypeError, ValueError) as error:
         diagnostics.append({"code": "bad-file", "message": f"{type(error).__name__}: {error}"})
     return {"ok": not diagnostics, "diagnostics": diagnostics, "drawn_but_not_offered": waiting, "scan": scan}
 

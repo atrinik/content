@@ -40,7 +40,7 @@ renderer chooses stand-ins by itself, so a list of what somebody wears never nam
 
 ## Parts
 
-A figure file has the body, plain clothes and plain hair. All other pieces are in parts, so that a
+A figure file has the body, plain clothes, plain hair and what the body has of its own. All other pieces are in parts, so that a
 page loads what somebody wears and not the whole wardrobe. `parts` in the figure file has a line
 for each: its `file`, which lies beside it, and its `shapes` with their places. So a client knows
 every piece before it loads any part. A part has the form `tilewright.figure-part/1`: pieces as in
@@ -288,7 +288,8 @@ More kinds may come. A reader skips an option of a kind that it does not know.
 - **A hair style** replaces `hair` at the same place, and has one area, for the hair colour. The one
   for under a helmet has the name with `_low`: that is the `instead` of the style and no value.
   `hair_parted` is what the man has worn from the start, and `hair_shoulder` what the woman has,
-  only that hers lies a little better over a cloak. Whoever has chosen nothing still wears `hair`.
+  only that hers lies a little better over a cloak. A man or woman who has
+  chosen nothing still wears `hair`, and a dwarf man `hair_parted`.
 - **Dwarves and thelra** have their numbers and are offered nothing until they have both bodies,
   since the body itself is a choice. The dwarf man is there already: show him for `dwarf_male`, with
   what he has of his own. Dwarf women keep their old picture for now.
@@ -429,6 +430,7 @@ A test keeps the lists for the players as they are.
   and streaks, tips or shadows that follow or are followed: there 0 is none
 - a piece for under a hat that only one of the bodies has
 - a colour that is offered although nothing shows it
+- a piece of its own under an option that it does not belong to, or with more than one colour area
 - a body with pieces for ears that has none of its own, or no ears as an offer
 - a bald head that is offered without any hair style, or streaks, tips, shadows or a
   colour for the beard without none

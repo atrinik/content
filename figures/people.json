@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "people": {
+    "childm2": {"figure": "child", "body": "child_shirt", "skin": "fair", "hair": "hair_coils", "hair_colour": "black", "clothes": ["slate", "charcoal", "charcoal"]},
+    "childm4": {"figure": "child", "body": "child_shirt", "skin": "fair", "hair": "hair_parted", "hair_colour": "black", "clothes": ["forest", "woad", "charcoal"]},
+    "childf1": {"figure": "child", "body": "child_dress", "skin": "porcelain", "hair": "hair_shoulder", "hair_colour": "blond", "clothes": ["plum", "teal", "charcoal"]},
+    "childf2": {"figure": "child", "body": "child_tunic", "skin": "tan", "hair": "hair_braid", "hair_colour": "brown", "clothes": ["woad", "charcoal", "charcoal"]},
+    "childm3": {"figure": "child", "body": "child_tunic", "skin": "tan", "hair": "hair_parted", "hair_colour": "brown", "clothes": ["weld", "charcoal", "charcoal"]},
+    "kid3": {"figure": "child", "body": "child_shirt", "skin": "fair", "hair": "hair_coils", "hair_colour": "chestnut", "clothes": ["madder", "slate", "charcoal"]},
+    "kid2": {"figure": "child", "body": "child_shirt", "skin": "fair", "hair": "hair_parted", "hair_colour": "brown", "clothes": ["plum", "slate", "charcoal"]},
+    "teen_helena": {"image": "female3.131", "figure": "teen", "body": "teen_dress", "skin": "porcelain", "hair": "hair_shoulder", "hair_colour": "brown", "clothes": ["madder", "charcoal", "charcoal"]},
+    "teen_sivinn": {"image": "female1.131", "figure": "teen", "body": "teen_tunic", "skin": "fair", "hair": "hair_ponytail", "hair_colour": "chestnut", "clothes": ["woad", "charcoal", "charcoal"]},
+    "teen_gemi": {"image": "female1.131", "figure": "teen", "body": "teen_tunic", "skin": "porcelain", "hair": "hair_parted", "hair_colour": "red", "clothes": ["forest", "slate", "charcoal"]},
+    "teen_jory": {"image": "peasant.131", "figure": "teen", "body": "teen_shirt", "skin": "fair", "hair": "hair_coils", "hair_colour": "brown", "clothes": ["weld", "charcoal", "charcoal"]},
+    "teen_wenna": {"image": "female1.131", "figure": "teen", "body": "teen_shirt", "skin": "porcelain", "hair": "hair_braid", "hair_colour": "blond", "clothes": ["teal", "slate", "charcoal"]},
+    "teen_perrin": {"image": "peasant.131", "figure": "teen", "body": "teen_tunic", "skin": "olive", "hair": "hair_parted", "hair_colour": "black", "clothes": ["slate", "charcoal", "charcoal"]},
+    "teen_lina": {"image": "female1.131", "figure": "teen", "body": "teen_dress", "skin": "brown", "hair": "hair_shoulder", "hair_colour": "black", "clothes": ["slate", "bone", "charcoal"]},
+    "teen_corin": {"image": "peasant.131", "figure": "teen", "body": "teen_shirt", "skin": "tan", "hair": "hair_parted", "hair_colour": "chestnut", "clothes": ["madder", "woad", "charcoal"]}
+  }
+}

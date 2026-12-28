@@ -659,14 +659,14 @@ chest_sw_open.111	Furniture, chests and pottery	waits	0	0
 chest_wood_s.111	Furniture, chests and pottery	waits	0	0
 chicken_large	Creatures and people	old	0	0
 chicken_leg.101	All else	waits	0	0
-childf1	Creatures and people	old	2	0
-childf2	Creatures and people	old	0	0
+childf1	Creatures and people	waits	1	0
+childf2	Creatures and people	waits	1	0
 childf3	Creatures and people	old	0	0
 childf4	Creatures and people	old	0	0
 childm1	Creatures and people	old	0	0
-childm2	Creatures and people	old	1	1
-childm3	Creatures and people	old	0	0
-childm4	Creatures and people	old	3	1
+childm2	Creatures and people	waits	1	1
+childm3	Creatures and people	waits	1	0
+childm4	Creatures and people	waits	2	1
 chilli.101	All else	old	0	0
 chimney.101	Roofs	old	3	0
 chimney2.101	Roofs	old	8	2
@@ -956,9 +956,10 @@ fairy2	Creatures and people	old	2	0
 falchion.101	All else	waits	0	0
 fauchard.101	All else	waits	0	0
 feather.101	All else	old	0	0
-female1	Creatures and people	old	23	4
+female1	Creatures and people	old	21	3
+female1.131	All else	old	0	0
 female2	Creatures and people	old	8	1
-female3	Creatures and people	old	4	0
+female3	Creatures and people	old	3	0
 fence_01.111	Lamps, fences, doors and signs	old	41	0
 fence_01.112	Lamps, fences, doors and signs	old	3	0
 fence_01.113	Lamps, fences, doors and signs	old	3	0
@@ -1755,8 +1756,8 @@ key_skull.111	All else	waits	0	0
 key_yervas.111	All else	waits	0	0
 kicking_boots.101	All else	waits	0	0
 kid1	Creatures and people	old	0	0
-kid2	Creatures and people	old	1	0
-kid3	Creatures and people	old	1	0
+kid2	Creatures and people	waits	1	0
+kid3	Creatures and people	waits	1	0
 kid4	Creatures and people	old	0	0
 king	Creatures and people	old	0	0
 king1	Creatures and people	old	1	0
@@ -2086,6 +2087,7 @@ pearl.101	All else	old	0	0
 pearl_black.101	All else	old	0	0
 pearl_gold.101	All else	old	0	0
 peasant	Creatures and people	old	35	4
+peasant.131	All else	old	0	0
 ped_black.111	All else	old	0	0
 ped_black_h1.111	All else	old	4	0
 ped_black_hs1.111	All else	old	2	0
@@ -3015,6 +3017,14 @@ target.111	All else	old	6	0
 target.131	All else	old	2	0
 teabag.101	All else	old	1	0
 teddy.101	All else	old	0	0
+teen_corin	Creatures and people	waits	1	0
+teen_gemi	Creatures and people	waits	1	0
+teen_helena	Creatures and people	waits	1	0
+teen_jory	Creatures and people	waits	1	1
+teen_lina	Creatures and people	waits	1	0
+teen_perrin	Creatures and people	waits	1	1
+teen_sivinn	Creatures and people	waits	1	1
+teen_wenna	Creatures and people	waits	1	1
 telescope_large.101	Effects	old	1	0
 ten_kilo.101	All else	old	1	0
 tent_large.131	All else	old	0	0

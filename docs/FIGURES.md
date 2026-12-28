@@ -3,7 +3,7 @@
 `figures/` has the finished pictures of a man, a woman and a dwarf man, with ten hair styles, their
 streaks, tips and shadows, seven beards, plain clothes, armour and weapons. `looks.json` says which pieces
 show an item, and `outfits.json` which skin, hair and clothes a player has. The web client draws
-them. `choices.json` says what players can choose instead, and `bodies.json` how each body sits.
+them. [Children and teens](#children-and-teens) have pictures and a list of their own. `choices.json` says what players can choose instead, and `bodies.json` how each body sits.
 
 ## Files
 
@@ -91,6 +91,9 @@ gets. The feet stand still on the ground if one round of the action covers this 
 | `walk` | 0.8 |
 | `run` | 3.4 |
 
+These are the steps of adults. Those of children and teens are shorter: multiply by `step` in
+`bodies.json`.
+
 So choose the frame by the way somebody has come, not by the time. At the same part of a
 round the same foot is in front in both actions. Keep that part when changing from one to
 the other.
@@ -136,9 +139,10 @@ name of the folder. So a new body needs no change of the client. Its form is
 | Field | What it says |
 | --- | --- |
 | `head` | How high the head is above the feet when standing, in art pixels: those of the half size |
+| `step` | How long the steps are, compared with those of an adult. Without it they are as long |
 | `sits.lower` | How much lower the head is when sitting. It is the same for all poses, that of the highest one |
 | `sits.first` | The poses that somebody may sit down in |
-| `sits.next` | For each pose those that it can change to |
+| `sits.next` | For each pose those that it can change to. With an empty list the pose never changes |
 | `sits.ways` | For each pose the pictures on the way down to it |
 
 - **The order of `first` and `next` counts.** Clients draw lots from these lists, and with another
@@ -248,6 +252,39 @@ the dwarf man read only the first and would draw him without ears and beard.
   that the name gives, and so does `hair_colour`.
 
 In both files, a change of what a field means raises `version`.
+
+## Children and teens
+
+`figures/child/` and `figures/teen/` have the pictures of children and teens. **Players can never be
+one of them**, and no item shows on them. So neither is in `looks.json`, `outfits.json` or
+`choices.json`, and each body in their figure files says `"playable": false`. No client draws them
+yet.
+
+`figures/people.json` says what each of them in the world looks like, by the name of the animation
+that the server sends. Neither the name of the person nor their gear changes anything. Its form is
+`schemas/figure-people-v1/people.schema.json`.
+
+```json
+"childm2": {"figure": "child", "body": "child_shirt", "skin": "fair",
+            "hair": "hair_coils", "hair_colour": "black", "clothes": ["slate", "charcoal", "charcoal"]}
+```
+
+| Field | What it says |
+| --- | --- |
+| `image` | Only for teens: the old picture of an adult. The art has no animation of this name, so a client shows this until it has the new pictures. The world has the same one |
+| `figure` | The folder, the start of the names of its figure files, and the name in `bodies.json` |
+| `body` | The body in these files: with shirt, tunic or dress. The three share a folder, and so the hair |
+| `skin` | The colour of area 1 of the body, a name of `skins` in `outfits.json` |
+| `clothes` | The colours of areas 2, 3 and 4, names of `dyes` there: shirt, tunic or dress; trousers, or the sleeves of a dress; shoes and belt |
+| `hair`, `hair_colour` | The piece, and a name of `hair` in `outfits.json` |
+
+- **The clothes are drawn into the body**, so nothing can take them off, and no missing file either.
+- **Colours close to a skin are not allowed** for clothes: `walnut`, `sand`, `bone`, `rose` and
+  `rust`. Only the sleeves of a dress may be `bone`.
+- They stand, walk, run and sit in one pose. `wave` and `sleep` are there too, and nothing asks for
+  them yet. There are no pictures of fighting, being hurt or falling, on purpose.
+
+[Children and teens in the converted world](WORLD_AGES.md) says who they are.
 
 ## What players can choose
 
@@ -399,12 +436,19 @@ form. The renderer refuses a figure file that breaks the others.
 `python3 tools/validate_bodies.py --check` is part of it too. It fails on
 
 - a folder with a body that `bodies.json` does not have, or the other way round
-- a pose without a way or a next pose, or one that nobody can get to
+- a pose without a way or that `next` does not name, or one that nobody can get to
 - an action that one of the two sizes does not have, or pictures outside it
 - a way that does not end with the last picture of an action into its pose
 - a change without pictures in either direction
 
 A test keeps the man and the woman as they are.
+
+`python3 tools/validate_people.py --check` is part of it too. It fails on
+
+- a figure, body, hair or colour of `people.json` that is not there, or a body for another age
+- clothes in a colour that is close to a skin
+- a child or teen in `choices.json`
+- an animation that the art does not have, without an old `image`, or an `image` where it has one
 
 `python3 tools/validate_looks.py --check` is part of it too. It fails on
 

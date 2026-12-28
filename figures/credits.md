@@ -1,9 +1,10 @@
 # Figures
 
-A man, a woman, a dwarf man, a thelra man and woman, children, teens and 47 figures of creatures: 12726 pictures and 140 figure files.
+A man, a woman, a dwarf man, a thelra man and woman, children, teens and 47 figures of creatures: 16162 pictures and 140 figure files.
 
 | Part | Source | Author | Licence | Address |
 | --- | --- | --- | --- | --- |
+| 43 clothes, underclothes, bare skin under the clothes, and eleven pieces of jewellery for man and woman | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
 | Armour, helmets, hat, crown, cloak, robe, amulet, weapons and shields, all but the head of the pickaxe | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
 | Movements of sitting down, resting and changing the pose. They start from standing still in the library below | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
 | Nine hair styles for each adult body: all but the short parted hair of the men, and the shoulder-long hair of the women | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |

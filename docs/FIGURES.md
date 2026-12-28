@@ -110,7 +110,9 @@ sit on is written nowhere yet.
 - **They may lack pieces.** `shapes` and `parts` of the figure file name all that it has. If somebody wears one
   thing that is not there, take the whole person from the figure file for standing, and never mix the two.
   With a bow, the weapon and the shield don't count: the bow takes the place of the one and hides the other.
-  `.shoot` lacks only the other weapons, the shields and the pickaxe, and `.seat` lacks nothing.
+  `.shoot` lacks the other weapons, the shields and the pickaxe, and both lack [the newer clothes](#clothes-of-man-and-woman).
+- **On a seat, show plain clothes instead of a newer piece,** since nobody can sit on a chair in the figure file for
+  standing.
 - **What they have is the same** as in the figure file for standing: areas for dyes and rules, but not `points`. All places are
   there, even those that no piece of the set uses. Only `plain` is missing where the set lacks that piece, and
   `wears` of a body names only pieces that the set has.
@@ -181,6 +183,8 @@ name of the folder. So a new body needs no change of the client. Its form is
 | `sits.first` | The poses that somebody may sit down in |
 | `sits.next` | For each pose those that it can change to. With an empty list the pose never changes |
 | `sits.ways` | For each pose the pictures on the way down to it |
+| `sits.barefoot` | How much lower somebody without shoes is drawn while sitting on the ground. Only man and woman have it |
+| `pieces` | `"whole": true` for a piece that [dresses the whole body](#clothes-of-man-and-woman) |
 
 - **The order of `first` and `next` counts.** Clients draw lots from these lists, and with another
   order somebody would sit differently on each of them.
@@ -192,12 +196,40 @@ name of the folder. So a new body needs no change of the client. Its form is
 - **A change** from 1 to 3 is `turn_1_3`. Where only `turn_3_1` is there, it is shown backwards. It
   takes 6 ticks of the server (0.3 seconds) for each of its pictures, in both directions, and not
   their own lengths.
+- **`barefoot` counts when nothing is worn at the feet.** Socks and stockings are no shoes. For an action it
+  has one number for each picture, in pixels of the whole size and the same for all sides. For the half size, halve and
+  round it. An action that is not there needs nothing.
+
+## Clothes of man and woman
+
+Under all clothes, the bodies of man and woman wear plain, opaque underclothes: the pieces `upper` (only hers) and
+`lower`. Bare arms, legs, feet and her hands are pieces of their own too, such as `legs_bare`. They all are in `wears`
+of the body, so the renderer always draws them, and `takes` and `hides` of a piece say what it covers.
+
+43 newer clothes and eleven pieces of jewellery are cut for man and woman. **No item shows them yet.** They are for grown
+people only, so no body of a child or teen can have them. Dwarves and thelra do not have them either.
+
+A client puts plain clothes on wherever somebody wears nothing, and has to know two things for that:
+
+- **A piece that is `whole` in `bodies.json` dresses the whole body**, as a dress, a coat or swimwear. While it shows, add no
+  plain clothes: no shirt, sleeves or trousers. Shoes, and whatever else is really worn, stay.
+- **Underclothes** are at the place `under_low`. Show them only while nothing is worn at the body and nothing at the
+  legs. As soon as there is something at one of them, leave the underclothes out of the look, and add plain clothes as
+  always. Otherwise they would show on top of the trousers.
+
+Some rules keep everybody decent. Keep them when you add pieces:
+
+- A piece takes `upper` or `lower` away only if it covers the same itself. Never add that to a piece that does not have it.
+- Thin cloth, as a net or a veil, is in one picture with the opaque cloth under it, never in a piece of its own.
+- A name with `_boots` is the version of a piece for boots. As the one with `_low` for hair, it is an `instead` and never
+  stands in a list of what somebody wears.
+- Jewellery has places of its own: `wrists`, `ear_piece`, `hair_piece`, `hat_piece`, and `neck` for the long chain. What is
+  at `hat_piece` needs a hat, or it would float.
 
 ## Points of weapons
 
 Eleven weapons say where they are held and where they end, for effects such as a burning blade:
-`points` in their art has `grip` and `tip` for every action, facing and frame. Only on a seat (`.seat`) they
-have none yet, so show no such effect there. The renderer gives
+`points` in their art has `grip` and `tip` for every action, facing and frame. The renderer gives
 them as `weapon.grip` and `weapon.tip`, and those of the bow as `bow.grip` and `bow.tip`, because
 the bow has a place of its own.
 
@@ -603,6 +635,11 @@ form. The renderer refuses a figure file that breaks the others.
 - an action that one of the two sizes does not have, or pictures outside it
 - a way that does not end with the last picture of an action into its pose
 - a change without pictures in either direction
+- `barefoot` for an action that is not there, or with more or fewer numbers than that has pictures. A loop that stands still in
+  the half size needs the same number for all
+- a piece that is `whole` and does not dress the whole body, or the other way round: it is at `shirt` or `under_low`, and
+  takes `lower` away
+- one of these two on the body of a child or teen
 
 A test keeps the man and the woman as they are.
 

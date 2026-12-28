@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 
 from tools.content_contracts.contracts import load_json
-from tools.validate_bodies import BODIES, FIGURES, ROOT, SCHEMA, _read_counts, check, main, validate
+from tools.validate_bodies import BODIES, FIGURES, ROOT, SCHEMA, _read_counts, check, check_clothes, main, validate
 
 
 class ValidateBodiesTest(unittest.TestCase):
@@ -74,11 +74,56 @@ class ValidateBodiesTest(unittest.TestCase):
             self.assertEqual(self.codes(), {code}, stretch)
 
     def test_both_sizes_have_the_actions(self):
+        self.man.pop("barefoot")
         for action, code in (("rest_2", "unknown-action"), ("turn_3_2", "change-without-pictures")):
             for file in self.figures["man"]:
                 self.figures = copy.deepcopy(self.counts)
                 self.figures["man"][file].pop(action)
                 self.assertEqual([(one["code"], one["file"]) for one in check(self.bodies, self.figures)][0], (code, file))
+
+    def test_who_is_barefoot_has_a_number_for_each_picture(self):
+        barefoot = self.man["barefoot"]
+        for pictures, codes in (
+            ([1] * 7, {"barefoot-for-other-pictures"}),
+            ([1], {"barefoot-for-other-pictures"}),
+            ([0] * 8, set()),
+        ):
+            barefoot["sit_1"] = pictures
+            self.assertEqual(self.codes(), codes, pictures)
+        # The half size shows only one picture of this loop.
+        barefoot["rest_2"] = [2, 2, 2, 1]
+        self.assertEqual(self.codes(), {"barefoot-for-other-pictures"})
+        self.man["barefoot"] = {"sit_7": [1]}
+        self.assertEqual(self.codes(), {"unknown-action"})
+
+    def test_what_dresses_the_whole_body_is_named(self):
+        def shape(place, takes=(), **more):
+            return {"place": place, "takes": list(takes), **more}
+
+        figure = {
+            "bodies": {"man": {}},
+            "shapes": {
+                "gown": shape("shirt", ["upper", "lower", "sleeves"]),
+                "vest": shape("shirt", ["upper", "sleeves"]),
+                "skirt": shape("trousers", ["lower"]),
+                "drawers": shape("under_low", ["lower"], instead="drawers_boots"),
+                "drawers_boots": shape("under_low", ["lower"]),
+            },
+        }
+
+        def codes(*names):
+            about = {"sits": {}, "pieces": {name: {"whole": True} for name in names}}
+            return [(found["code"], found.get("piece")) for found in check_clothes(about, figure)]
+
+        self.assertEqual(codes("gown", "drawers"), [])
+        self.assertEqual(codes("gown"), [("whole-is-missing", "drawers")])
+        for wrong in ("vest", "skirt", "drawers_boots", "hat"):
+            self.assertEqual(codes("gown", "drawers", wrong), [("not-whole", wrong)])
+
+    def test_children_and_teens_get_none_of_it(self):
+        figure = {"bodies": {"child_shirt": {"playable": False}}, "shapes": {}}
+        self.assertEqual(list(check_clothes({"sits": {}}, figure)), [])
+        self.assertEqual([one["code"] for one in check_clothes({"sits": {"barefoot": {}}}, figure)], ["clothes-of-the-young"])
 
     def test_a_change_needs_pictures_in_one_direction(self):
         self.man["next"]["1"] = [3, 2]
@@ -115,8 +160,8 @@ class ValidateBodiesTest(unittest.TestCase):
             shutil.copy(ROOT / SCHEMA, root / SCHEMA)
             for body in self.counts:
                 (root / FIGURES / body).mkdir(parents=True)
-                for file in self.counts[body]:
-                    shutil.copy(ROOT / FIGURES / body / file, root / FIGURES / body / file)
+                for file in (ROOT / FIGURES / body).glob("*.json"):
+                    shutil.copy(file, root / FIGURES / body / file.name)
             good = {"version": 1, "bodies": self.real}
             (root / BODIES).write_text(json.dumps(good), encoding="utf-8")
             self.assertEqual(main(["--root", folder, "--check"]), 0)
@@ -125,6 +170,7 @@ class ValidateBodiesTest(unittest.TestCase):
                 {**good, "more": 1},
                 {**good, "bodies": {**self.real, "man": {"head": 33}}},
                 {**good, "bodies": {**self.real, "man": {**self.real["man"], "head": 33.5}}},
+                {**good, "bodies": {**self.real, "man": {**self.real["man"], "pieces": {"trunks": {"whole": False}}}}},
                 [],
             ):
                 (root / BODIES).write_text(json.dumps(bad), encoding="utf-8")

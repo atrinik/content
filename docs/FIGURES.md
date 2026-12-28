@@ -113,7 +113,8 @@ sit on is written nowhere yet.
   `.shoot` lacks only the other weapons, the shields and the pickaxe. On a seat, child and teen have two of
   their hairs so far.
 - **What they have is the same** as in the figure file for standing: areas for dyes and rules. All places are
-  there, even those that no piece of the set uses. Only `plain` is missing where the set lacks that piece.
+  there, even those that no piece of the set uses. Only `plain` is missing where the set lacks that piece, and
+  `wears` of a body names only pieces that the set has.
 - **The box and `feet` are their own,** since a drawn bow is wide.
 - **The arrow flies off** at the point `arrow` of `bow`, in the first picture of `shoot`. In the other
   pictures of `shoot` the point is `null`, and the other actions don't have it.

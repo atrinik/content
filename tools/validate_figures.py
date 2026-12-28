@@ -233,7 +233,8 @@ def _some_of(first: Mapping[str, Any], pieces: Mapping[str, Any]) -> dict[str, A
     """Return how the pieces of a smaller set have to be: as in the first set of the body.
 
     Whoever wears something that a smaller set lacks is not drawn from it at all. But all places are
-    there, since `takes` and `hides` name them, and only the `plain` of one can be missing.
+    there, since `takes` and `hides` name them, and only the `plain` of one can be missing. A body
+    `wears` what the set has of the things that it wears in the first set, such as layers of skin.
     """
 
     shapes = {name: first["shapes"].get(name) for name in pieces["shapes"]}
@@ -241,7 +242,14 @@ def _some_of(first: Mapping[str, Any], pieces: Mapping[str, Any]) -> dict[str, A
         {key: value for key, value in place.items() if key != "plain" or value in shapes}
         for place in first["places"]
     ]
-    return {"places": places, "bodies": first["bodies"], "shapes": shapes}
+    bodies = {
+        name: {
+            key: [piece for piece in value if piece in shapes] if key == "wears" else value
+            for key, value in body.items()
+        }
+        for name, body in first["bodies"].items()
+    }
+    return {"places": places, "bodies": bodies, "shapes": shapes}
 
 
 def _sets(folder: Path) -> list[str]:

@@ -60,6 +60,19 @@ class ValidateModelsTest(unittest.TestCase):
         table.write_text(text.replace("\tbed\t", "\tcradle\t", 1), encoding="utf-8")
         self.assertEqual(self.messages(), ["models.tsv, line 2 (bed_1a.111): no such model"])
 
+    def test_finds_lines_that_cannot_be_read(self):
+        table = self.folder / "models.tsv"
+        first, line, *others = table.read_text(encoding="utf-8").split("\n")
+        fields = line.split("\t")
+        for changed, message in (
+            (fields[:-1], "too many or too few columns"),
+            ([*fields, "more"], "too many or too few columns"),
+            ([*fields[:8], "-1", *fields[9:]], "no such pose"),
+            ([*fields[:8], "x", *fields[9:]], "no such pose"),
+        ):
+            table.write_text("\n".join([first, "\t".join(changed), *others]), encoding="utf-8")
+            self.assertEqual(self.messages(), [f"models.tsv, line 2 ({fields[0]}): {message}"])
+
     def test_the_names_are_those_of_the_repository(self):
         lines = [
             {"picture": "chair.111", "archetypes": "chair"},

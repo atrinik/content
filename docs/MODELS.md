@@ -1,9 +1,9 @@
 # 3D models of things
 
 `models3d/` has 91 models of furniture, doors, chests, lights, plants, stones, bones and parts of
-ships, and a table that says which of today's pictures each one stands for. **Nothing in the game draws them yet.** They
-are for the web client. Tilewright's renderer (`tilewright-renderer`) reads all of them from 1.88.0
-on; older versions refuse 22.
+ships, and a table that says which of today's pictures each one stands for. **Nothing in the game
+draws them yet.** They are for the web client. Tilewright's renderer (`tilewright-renderer`) reads
+all of them from 1.88.0 on; older versions refuse 22.
 
 ## Files
 

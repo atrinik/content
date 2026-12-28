@@ -453,14 +453,17 @@ class ValidateWallKindsTest(unittest.TestCase):
         self.things(sheet={"sheets": {"full": size, "half": size}})
         self.assertEqual(self.codes(), ["size-of-picture"])
 
-    def objects(self, pictures=None, kinds=("bed", "tree"), place=None) -> None:
+    def objects(self, pictures=None, kinds=("bed", "tree", "bow", "stairs"), nothing=None, place=None) -> None:
         """Write a piece of furniture, a plant, their table and their record."""
 
         self.draw("indoors/bed.101")
         self.draw("outdoors/tree.101")
+        self.draw("ship/bow.101")
+        self.draw("ship/bow_end.101")
+        self.draw("stairs/stairs.101")
         folder = self.root / "materials" / "objects"
         folder.mkdir(exist_ok=True)
-        for name, kind in zip(("indoors", "outdoors"), kinds):
+        for name, kind in zip(("indoors", "outdoors", "ship-and-more", "stairs-and-bridges"), kinds):
             size = {"size": [8, 8], "color": f"{name}.png", "relief": f"{name}-relief.png"}
             whole = [1, 1, 4, 5, 2, 5]
             about = {
@@ -477,7 +480,9 @@ class ValidateWallKindsTest(unittest.TestCase):
             for path in folder.iterdir() if path.name not in ("COPYING", "materials.provenance.json")
         }
         (folder / "materials.provenance.json").write_text(json.dumps({"outputs": outputs}), encoding="utf-8")
-        table = {"version": 1, "pictures": pictures or {"bed.101": {"kind": "bed"}, "tree.101": {"kind": "tree"}}}
+        pictures = pictures or {"bed.101": {"kind": "bed"}, "tree.101": {"kind": "tree"}}
+        pictures = {"bow.101": {"kind": "bow"}, "stairs.101": {"kind": "stairs"}, **pictures}
+        table = {"version": 1, "pictures": pictures, **({} if nothing is None else {"shows_nothing": nothing})}
         (self.root / "materials" / "object-kinds.json").write_text(json.dumps(table), encoding="utf-8")
 
     def test_objects_replace_old_pictures(self):
@@ -494,8 +499,15 @@ class ValidateWallKindsTest(unittest.TestCase):
         ):
             self.objects({**bed, **more})
             self.assertEqual(self.codes(), [code], more)
-        self.objects({"bed.101": {"kind": "bed"}}, kinds=("bed", "bed"))
-        self.assertEqual(self.codes(), ["object-in-both-sheets"])
+        self.objects({"bed.101": {"kind": "bed"}}, kinds=("bed", "bed", "bow", "stairs"))
+        self.assertEqual(self.codes(), ["object-in-two-sheets"])
+
+    def test_some_old_pictures_show_nothing(self):
+        self.objects(nothing=["bow_end.101"])
+        self.assertEqual(self.codes(), [])
+        for nothing, code in ((["gone.101"], "no-such-picture"), (["bow.101"], "shows-something"), ([1], "object-schema")):
+            self.objects(nothing=nothing)
+            self.assertEqual(self.codes(), [code], nothing)
 
     def test_the_files_of_objects_are_whole(self):
         folder = self.root / "materials" / "objects"

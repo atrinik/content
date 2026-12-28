@@ -1,0 +1,738 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [929, 936],
+   "color": "stairs-and-bridges.png",
+   "relief": "stairs-and-bridges-relief.png"
+  },
+  "half": {
+   "size": [494, 499],
+   "color": "stairs-and-bridges-half.png",
+   "relief": "stairs-and-bridges-half-relief.png"
+  }
+ },
+ "kinds": {
+  "bridge-bit-with-post": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [2, 831, 59, 51, 29, 51],
+     "half": [392, 410, 33, 28, 16, 27]
+    }
+   ]
+  },
+  "bridge-corner-a": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [130, 704, 125, 65, 63, 32],
+     "half": [323, 330, 65, 35, 33, 17]
+    }
+   ]
+  },
+  "bridge-corner-b": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [2, 704, 126, 65, 64, 32],
+     "half": [69, 373, 65, 35, 33, 17]
+    }
+   ]
+  },
+  "bridge-corner-c": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [609, 625, 126, 65, 64, 32],
+     "half": [390, 330, 65, 35, 33, 17]
+    }
+   ]
+  },
+  "bridge-corner-d": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [737, 625, 126, 65, 64, 32],
+     "half": [2, 373, 65, 35, 33, 17]
+    }
+   ]
+  },
+  "bridge-ew-edge-and-edge-rail-corner": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [477, 625, 130, 70, 63, 54],
+     "half": [254, 330, 67, 37, 33, 28]
+    }
+   ]
+  },
+  "bridge-ew-edge-end-east-rail-end": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [686, 771, 88, 54, 24, 38],
+     "half": [344, 410, 46, 29, 13, 20]
+    }
+   ]
+  },
+  "bridge-ew-edge-end-west-rail-end": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [453, 704, 88, 63, 29, 50],
+     "half": [240, 373, 47, 34, 16, 26]
+    }
+   ]
+  },
+  "bridge-ew-edge-rail-north": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [357, 704, 94, 65, 30, 49],
+     "half": [189, 373, 49, 35, 16, 26]
+    }
+   ]
+  },
+  "bridge-ew-end-east": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [2, 771, 111, 58, 48, 25],
+     "half": [396, 373, 58, 31, 25, 13]
+    }
+   ]
+  },
+  "bridge-ew-end-east-rail-end": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [359, 625, 116, 71, 49, 39],
+     "half": [191, 330, 61, 38, 26, 21]
+    }
+   ]
+  },
+  "bridge-ew-end-west": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [365, 771, 111, 57, 63, 32],
+     "half": [336, 373, 58, 31, 33, 17]
+    }
+   ]
+  },
+  "bridge-ew-end-west-rail-end": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [2, 625, 124, 77, 63, 51],
+     "half": [2, 330, 65, 41, 33, 27]
+    }
+   ]
+  },
+  "bridge-ew-rail-corner": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [131, 535, 130, 87, 63, 54],
+     "half": [420, 224, 67, 46, 33, 28]
+    }
+   ]
+  },
+  "bridge-ew-rail-north": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [395, 535, 130, 83, 63, 51],
+     "half": [207, 282, 68, 44, 33, 27]
+    }
+   ]
+  },
+  "bridge-ew-rail-west": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [659, 535, 125, 83, 63, 51],
+     "half": [347, 282, 65, 44, 33, 27]
+    }
+   ]
+  },
+  "bridge-ns-edge-end-north-rail-end": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [543, 704, 85, 63, 51, 50],
+     "half": [289, 373, 45, 34, 26, 26]
+    }
+   ]
+  },
+  "bridge-ns-edge-end-south-rail-end": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [591, 771, 93, 54, 63, 38],
+     "half": [293, 410, 49, 29, 33, 20]
+    }
+   ]
+  },
+  "bridge-ns-edge-rail-west": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [257, 704, 98, 65, 63, 49],
+     "half": [136, 373, 51, 35, 33, 26]
+    }
+   ]
+  },
+  "bridge-ns-end-north": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [251, 771, 112, 57, 49, 32],
+     "half": [2, 410, 58, 31, 25, 17]
+    }
+   ]
+  },
+  "bridge-ns-end-north-rail-end": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [128, 625, 116, 76, 54, 51],
+     "half": [69, 330, 60, 41, 28, 27]
+    }
+   ]
+  },
+  "bridge-ns-end-south": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [478, 771, 111, 57, 63, 25],
+     "half": [62, 410, 58, 30, 33, 13]
+    }
+   ]
+  },
+  "bridge-ns-end-south-rail-end": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [246, 625, 111, 72, 63, 39],
+     "half": [131, 330, 58, 39, 33, 21]
+    }
+   ]
+  },
+  "bridge-ns-rail-corner": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [263, 535, 130, 87, 63, 54],
+     "half": [2, 282, 67, 46, 33, 28]
+    }
+   ]
+  },
+  "bridge-ns-rail-north": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [527, 535, 130, 83, 63, 51],
+     "half": [277, 282, 68, 44, 33, 27]
+    }
+   ]
+  },
+  "bridge-ns-rail-west": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [786, 535, 125, 83, 63, 51],
+     "half": [414, 282, 65, 44, 33, 27]
+    }
+   ]
+  },
+  "bridge-post": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [776, 771, 50, 54, 20, 54],
+     "half": [427, 410, 28, 28, 11, 28]
+    }
+   ]
+  },
+  "hole-large": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [651, 884, 66, 35, 33, 18],
+     "half": [326, 471, 34, 18, 17, 9]
+    }
+   ]
+  },
+  "hole-small": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [785, 884, 56, 31, 27, 15],
+     "half": [362, 471, 29, 17, 14, 8]
+    }
+   ]
+  },
+  "hole-with-ladder-north": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [115, 771, 66, 58, 33, 41],
+     "half": [222, 410, 34, 30, 17, 21]
+    }
+   ]
+  },
+  "hole-with-ladder-west": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [183, 771, 66, 58, 32, 41],
+     "half": [258, 410, 33, 30, 16, 21]
+    }
+   ]
+  },
+  "ladder-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [131, 426, 59, 92, 24, 79],
+     "half": [70, 224, 32, 49, 13, 41]
+    }
+   ]
+  },
+  "ladder-tall-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [810, 2, 59, 141, 6, 137],
+     "half": [430, 2, 32, 73, 4, 70]
+    }
+   ]
+  },
+  "ladder-tall-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 162, 59, 141, 40, 136],
+     "half": [2, 85, 32, 73, 21, 69]
+    }
+   ]
+  },
+  "ladder-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [192, 426, 59, 92, 24, 79],
+     "half": [104, 224, 32, 49, 13, 41]
+    }
+   ]
+  },
+  "rope-hanging": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [99, 305, 67, 113, 24, 102],
+     "half": [54, 160, 36, 59, 13, 52]
+    }
+   ]
+  },
+  "shaft-round": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [719, 884, 64, 35, 32, 18],
+     "half": [290, 471, 34, 19, 17, 10]
+    }
+   ]
+  },
+  "shaft-round-ladder-north": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [828, 771, 64, 51, 32, 34],
+     "half": [457, 410, 34, 27, 17, 18]
+    }
+   ]
+  },
+  "shaft-round-with-lid": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [580, 884, 69, 35, 32, 18],
+     "half": [252, 471, 36, 19, 17, 10]
+    }
+   ]
+  },
+  "shaft-square-ladder-north": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [630, 704, 92, 59, 46, 35],
+     "half": [122, 410, 48, 30, 24, 18]
+    }
+   ]
+  },
+  "shaft-square-ladder-north-low": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [402, 884, 92, 48, 46, 24],
+     "half": [158, 471, 48, 25, 24, 13]
+    }
+   ]
+  },
+  "shaft-square-ladder-west": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [724, 704, 92, 59, 46, 35],
+     "half": [172, 410, 48, 30, 24, 18]
+    }
+   ]
+  },
+  "stairs-carpet-down-east": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [363, 831, 98, 50, 49, 25],
+     "half": [158, 443, 50, 26, 25, 13]
+    }
+   ]
+  },
+  "stairs-carpet-down-north": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [63, 831, 98, 50, 49, 25],
+     "half": [2, 443, 50, 26, 25, 13]
+    }
+   ]
+  },
+  "stairs-carpet-down-south": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [163, 831, 98, 50, 49, 25],
+     "half": [54, 443, 50, 26, 25, 13]
+    }
+   ]
+  },
+  "stairs-carpet-down-west": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [263, 831, 98, 50, 49, 25],
+     "half": [106, 443, 50, 26, 25, 13]
+    }
+   ]
+  },
+  "stairs-carpet-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [702, 305, 127, 107, 61, 76],
+     "half": [374, 160, 66, 56, 32, 39]
+    }
+   ]
+  },
+  "stairs-carpet-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [784, 426, 127, 88, 61, 56],
+     "half": [71, 282, 66, 46, 32, 29]
+    }
+   ]
+  },
+  "stairs-carpet-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [168, 305, 133, 107, 61, 76],
+     "half": [92, 160, 69, 56, 32, 39]
+    }
+   ]
+  },
+  "stairs-carpet-upper-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [137, 2, 133, 158, 61, 126],
+     "half": [2, 2, 70, 81, 32, 64]
+    }
+   ]
+  },
+  "stairs-carpet-upper-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [332, 162, 133, 138, 61, 106],
+     "half": [178, 85, 69, 71, 32, 54]
+    }
+   ]
+  },
+  "stairs-carpet-upper-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 133, 158, 61, 126],
+     "half": [146, 2, 69, 81, 32, 64]
+    }
+   ]
+  },
+  "stairs-carpet-upper-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [467, 162, 133, 138, 61, 106],
+     "half": [249, 85, 69, 71, 32, 54]
+    }
+   ]
+  },
+  "stairs-carpet-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [516, 426, 132, 88, 60, 56],
+     "half": [278, 224, 69, 46, 31, 29]
+    }
+   ]
+  },
+  "stairs-spiral": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 305, 95, 119, 35, 96],
+     "half": [2, 160, 50, 62, 19, 49]
+    }
+   ]
+  },
+  "stairs-spiral-down": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [496, 884, 82, 46, 41, 25],
+     "half": [208, 471, 42, 24, 21, 13]
+    }
+   ]
+  },
+  "stairs-stone-down-east": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [763, 831, 98, 50, 49, 25],
+     "half": [366, 443, 50, 26, 25, 13]
+    }
+   ]
+  },
+  "stairs-stone-down-north": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [463, 831, 98, 50, 49, 25],
+     "half": [210, 443, 50, 26, 25, 13]
+    }
+   ]
+  },
+  "stairs-stone-down-south": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [563, 831, 98, 50, 49, 25],
+     "half": [262, 443, 50, 26, 25, 13]
+    }
+   ]
+  },
+  "stairs-stone-down-west": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [663, 831, 98, 50, 49, 25],
+     "half": [314, 443, 50, 26, 25, 13]
+    }
+   ]
+  },
+  "stairs-stone-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 426, 127, 107, 61, 76],
+     "half": [2, 224, 66, 56, 32, 39]
+    }
+   ]
+  },
+  "stairs-stone-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 535, 127, 88, 61, 56],
+     "half": [139, 282, 66, 46, 32, 29]
+    }
+   ]
+  },
+  "stairs-stone-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [303, 305, 133, 107, 61, 76],
+     "half": [163, 160, 69, 56, 32, 39]
+    }
+   ]
+  },
+  "stairs-stone-upper-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [407, 2, 133, 158, 61, 126],
+     "half": [74, 2, 70, 81, 32, 64]
+    }
+   ]
+  },
+  "stairs-stone-upper-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [602, 162, 133, 138, 61, 106],
+     "half": [320, 85, 69, 71, 32, 54]
+    }
+   ]
+  },
+  "stairs-stone-upper-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [272, 2, 133, 158, 61, 126],
+     "half": [217, 2, 69, 81, 32, 64]
+    }
+   ]
+  },
+  "stairs-stone-upper-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [737, 162, 133, 138, 61, 106],
+     "half": [391, 85, 69, 71, 32, 54]
+    }
+   ]
+  },
+  "stairs-stone-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [650, 426, 132, 88, 60, 56],
+     "half": [349, 224, 69, 46, 31, 29]
+    }
+   ]
+  },
+  "stairs-wood-down-east": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [302, 884, 98, 50, 49, 25],
+     "half": [106, 471, 50, 26, 25, 13]
+    }
+   ]
+  },
+  "stairs-wood-down-north": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [2, 884, 98, 50, 49, 25],
+     "half": [418, 443, 50, 26, 25, 13]
+    }
+   ]
+  },
+  "stairs-wood-down-south": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [102, 884, 98, 50, 49, 25],
+     "half": [2, 471, 50, 26, 25, 13]
+    }
+   ]
+  },
+  "stairs-wood-down-west": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [202, 884, 98, 50, 49, 25],
+     "half": [54, 471, 50, 26, 25, 13]
+    }
+   ]
+  },
+  "stairs-wood-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [572, 305, 128, 107, 61, 76],
+     "half": [305, 160, 67, 56, 32, 39]
+    }
+   ]
+  },
+  "stairs-wood-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [386, 426, 128, 89, 61, 57],
+     "half": [209, 224, 67, 47, 32, 30]
+    }
+   ]
+  },
+  "stairs-wood-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [438, 305, 132, 107, 61, 76],
+     "half": [234, 160, 69, 56, 32, 39]
+    }
+   ]
+  },
+  "stairs-wood-upper-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [676, 2, 132, 158, 61, 126],
+     "half": [359, 2, 69, 81, 32, 64]
+    }
+   ]
+  },
+  "stairs-wood-upper-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [63, 162, 133, 139, 61, 107],
+     "half": [36, 85, 69, 72, 32, 55]
+    }
+   ]
+  },
+  "stairs-wood-upper-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [542, 2, 132, 158, 61, 126],
+     "half": [288, 2, 69, 81, 32, 64]
+    }
+   ]
+  },
+  "stairs-wood-upper-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [198, 162, 132, 139, 61, 107],
+     "half": [107, 85, 69, 72, 31, 55]
+    }
+   ]
+  },
+  "stairs-wood-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [253, 426, 131, 89, 60, 57],
+     "half": [138, 224, 69, 47, 31, 30]
+    }
+   ]
+  }
+ }
+}

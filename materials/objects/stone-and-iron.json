@@ -258,7 +258,7 @@
    ]
   },
   "stone-cylinder-lowered": {
-   "lies": false,
+   "lies": true,
    "variants": [
     {
      "full": [2, 506, 77, 40, 38, 20],

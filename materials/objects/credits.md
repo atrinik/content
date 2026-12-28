@@ -1,6 +1,6 @@
 # Furniture, carpets, flags, wall pictures, goods, pots, doors, fences, gates, signs, statues, portals, edges, force fields, plants, trees, rocks, ice, crystals, columns, altars, graves, fountains, lamps, bones, ships, carts and stairs
 
-2155 pictures, drawn by Seraphina Studios from its own 3D models.
+2159 pictures, drawn by Seraphina Studios from its own 3D models.
 
 Author: Seraphina Studios. Licence: CC-BY-4.0.
 
@@ -292,6 +292,7 @@ No old picture of the game was used as a source.
 | broken-boards-2 | own work | - | - |
 | broken-boards-few | own work | - | - |
 | broken-boards-few-2 | own work | - | - |
+| broken-stone-golem | own work | - | Rock Face 03 |
 | brook-over-rock-east | own work | - | Rock Face 03 |
 | brook-over-rock-east-2 | own work | - | Rock Face 03 |
 | brook-over-rock-east-3 | own work | - | Rock Face 03 |
@@ -756,6 +757,7 @@ No old picture of the game was used as a source.
 | dwarven-sphere-7 | own work | - | - |
 | dwarven-sphere-8 | own work | - | - |
 | dwarven-sphere-9 | own work | - | - |
+| empty-insect-shell | own work | - | - |
 | exit-green | own work | - | - |
 | exit-green-2 | own work | - | - |
 | exit-violet | own work | - | - |
@@ -1858,10 +1860,12 @@ No old picture of the game was used as a source.
 | sign-post-two-boards-opposite-north | own work | - | Planks 037 A |
 | signs-that-point-the-way-east | own work | - | Planks 037 A |
 | signs-that-point-the-way-south | own work | - | Planks 037 A |
-| skeleton-animal | own work | - | - |
 | skeleton-hanging-east | own work | - | - |
 | skeleton-hanging-south | own work | - | - |
-| skeleton-lying | own work | - | - |
+| skeleton-in-a-cloak | own work | - | - |
+| skeleton-of-a-goblin | own work | - | - |
+| skeleton-of-a-person | own work | - | - |
+| skeleton-of-an-animal | own work | - | - |
 | skull | own work | - | - |
 | slab-border-east | own work | - | - |
 | slab-border-north | own work | - | - |

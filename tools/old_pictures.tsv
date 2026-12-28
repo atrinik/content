@@ -710,11 +710,11 @@ constr_remove.101	All else	waits	1	0
 cookie.101	All else	waits	0	0
 coppercoin.101	All else	waits	2	0
 corpse_default.101	Bones and graves	waits	3	0
-corpse_goblinoid.101	Bones and graves	old	0	0
-corpse_golem.101	Bones and graves	old	0	0
+corpse_goblinoid.101	Bones and graves	waits	0	0
+corpse_golem.101	Bones and graves	waits	0	0
 corpse_human.101	Bones and graves	waits	39	0
-corpse_insect.101	Bones and graves	old	0	0
-corpse_pl.101	Bones and graves	old	0	0
+corpse_insect.101	Bones and graves	waits	0	0
+corpse_pl.101	Bones and graves	waits	0	0
 couch1a.111	Furniture, chests and pottery	waits	2	0
 couch1a.171	Furniture, chests and pottery	waits	10	2
 couch1b.111	Furniture, chests and pottery	waits	2	0
@@ -1928,7 +1928,7 @@ lychee.101	All else	waits	0	0
 mace_spiked.101	All else	waits	0	0
 mace_spiked_war.101	All else	waits	0	0
 mace_war.101	All else	waits	0	0
-mage_old	Creatures and people	old	37	3
+mage_old	Creatures and people	old	36	3
 magic_missile.111	Effects	old	0	0
 magic_portal.111	Stairs, ladders and bridges	waits	0	0
 magic_wall.111	All else	old	2	0

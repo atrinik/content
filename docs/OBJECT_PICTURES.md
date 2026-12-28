@@ -7,7 +7,7 @@ draw the world from pictures. Some come from changed copies of the models, so th
 
 ## The table
 
-`pictures` has the whole names of 1,998 old pictures, such as `bed_1a.111`. Each says
+`pictures` has the whole names of 2,002 old pictures, such as `bed_1a.111`. Each says
 
 - `kind`: the new picture, a name in one of the lists in `materials/objects/`, such as `indoors.json`.
   Each name is in only one of them.
@@ -82,7 +82,7 @@ Values to test with, for seed 7 and the weights 34, 33, 33:
 
 ## The pictures
 
-2,155 pictures of 2,147 kinds are in 57 sheets:
+2,159 pictures of 2,151 kinds are in 59 sheets:
 
 | Sheet | What is in it |
 |---|---|
@@ -109,7 +109,9 @@ Values to test with, for seed 7 and the weights 34, 33, 33:
 | `mushrooms-and-desert-plants` | Giant mushrooms, palms, cacti and rosettes |
 | `columns-and-altars`, `fountain` | Columns, ruins, altars, shrines, ice and dripstone; fountains and their water |
 | `boulders-and-crags` | Boulders, rocks, blue cave crags and rocks in snow |
-| `crystals-graves-bones` | Crystals, rubble in caves, graves, bowls of fire and skeletons |
+| `crystals-graves-bones` | Crystals, rubble in caves, graves, bowls of fire, bones and hanging skeletons |
+| `fallen-creatures` | What is left of people, animals, goblins, golems and insects after a fight |
+| `corrected-again` | A barrel, a keg, reeds, two anvils, a stone table and a coffin |
 | `ship-and-more` | Rails, bows and ropes of ships, lamps, bones, branches and flowers |
 | `ship-hull-and-masts` | Hull, deck, masts, sails, rigging, rudders and wheels of ships, and carts |
 | `stairs-and-bridges` | Stairs, ladders, shafts and bridges |
@@ -123,8 +125,8 @@ and all rules there hold here too, such as never to mirror a picture.
   has it in the right place already. An old picture ends 12 pixels below that middle.
 - **A kind with several `variants`**, the large rock, the climbers and the twigs on walls: choose by the
   place on the map, so that a square looks the same each time.
-- **`lies` is true for 378 kinds:** holes, shafts, stairs that go down, hull and deck of ships, carpets, stains, rails,
-  the edges of pools, lava and the abyss, and all planks of bridges, also those with a ladder, a rail or a post. People walk on them, so draw them right after the ground. Drawn
+- **`lies` is true for 396 kinds:** holes, shafts, stairs that go down, hull and deck of ships, carpets, stains, rails,
+  the edges of pools, lava and the abyss, loose bones and fallen creatures, small ruins, and all planks of bridges, also those with a ladder, a rail or a post. People walk on them, so draw them right after the ground. Drawn
   as standing things, they would cut off the feet of somebody who comes in from the north or west.
 - **A soft shadow at the foot is part of the picture.** The long shadow of the sun, which the old trees
   have painted in, is not.

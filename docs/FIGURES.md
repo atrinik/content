@@ -368,7 +368,7 @@ nobody has chosen is missing, and then the look follows from gender and name as 
 | --- | --- |
 | `options` | What can be chosen: `number`, `name`, `kind`, and all `values`, also those that nobody is offered |
 | `values` | `number`, `name`, and what the kind needs |
-| `peoples` | `number`, `name`, and the `race` of the characters that belong to it |
+| `peoples` | `number`, `name`, and the `race` of the characters that belong to it. `description` is a short text about the people |
 | `bodies` of a people | For the values of the option `body` the folder with its `figure`, and its `own` shapes, which it has where nothing was chosen. One that is not drawn yet is missing |
 | `animations` of a people | The body that goes with an animation where none was chosen |
 | `offers` of a people | For each option the values that it can choose, in the order on the screen |
@@ -382,6 +382,11 @@ The kinds of options:
 | `shape` | `shape`: the name of the piece in the figure files. It can have [`areas`](#more-than-one-colour) | `coloured_by`: the option with its colour. It can have `also_coloured_by` for [more areas](#more-than-one-colour), and `layers`: see [below](#streaks-tips-and-shadows) |
 
 More kinds may come. A reader skips an option of a kind that it does not know.
+
+The `description` of a people is for whoever makes a character. It is one paragraph of plain English, and a
+client shows it word for word. A people can be without one. The server does not send the descriptions:
+a client reads them in this file, by the number of the people. Classic keeps its own texts in
+`arch/server_settings`.
 
 - **0 is none, and chosen**: a bald head, a shaven face, or no streaks. It is no
   value of the list, but an offer can have it.

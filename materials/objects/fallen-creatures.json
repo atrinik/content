@@ -1,0 +1,72 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [235, 148],
+   "color": "fallen-creatures.png",
+   "relief": "fallen-creatures-relief.png"
+  },
+  "half": {
+   "size": [126, 84],
+   "color": "fallen-creatures-half.png",
+   "relief": "fallen-creatures-half-relief.png"
+  }
+ },
+ "kinds": {
+  "broken-stone-golem": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [113, 2, 119, 47, 61, 24],
+     "half": [60, 2, 62, 26, 32, 13]
+    }
+   ]
+  },
+  "empty-insect-shell": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [2, 57, 90, 46, 44, 24],
+     "half": [2, 32, 47, 25, 23, 13]
+    }
+   ]
+  },
+  "skeleton-in-a-cloak": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [2, 2, 109, 53, 55, 28],
+     "half": [2, 2, 56, 28, 28, 14]
+    }
+   ]
+  },
+  "skeleton-of-a-goblin": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [102, 105, 101, 39, 50, 19],
+     "half": [55, 59, 52, 21, 26, 10]
+    }
+   ]
+  },
+  "skeleton-of-a-person": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [94, 57, 117, 41, 60, 17],
+     "half": [51, 32, 61, 23, 31, 10]
+    }
+   ]
+  },
+  "skeleton-of-an-animal": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [2, 105, 98, 41, 46, 18],
+     "half": [2, 59, 51, 23, 24, 10]
+    }
+   ]
+  }
+ }
+}

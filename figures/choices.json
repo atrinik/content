@@ -288,7 +288,9 @@
     ]}
   ],
   "peoples": [
-    {"number": 1, "name": "human", "race": "human", "bodies": [
+    {"number": 1, "name": "human", "race": "human",
+     "description": "Humans live almost everywhere and can turn their hand to anything. Most learn a skill from their parents before they start an apprenticeship and learn a craft. No other race is so evenly gifted: humans have no weakness, and no path is closed to them.",
+     "bodies": [
       {"body": 1, "figure": "man", "own": [{"option": 4, "shape": "hair"}]},
       {"body": 2, "figure": "woman", "own": [{"option": 4, "shape": "hair"}]}
     ], "animations": [
@@ -305,7 +307,9 @@
       {"option": 8, "values": [1, 2, 3, 4, 5, 6, 7, 0]},
       {"option": 9, "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]}
     ]},
-    {"number": 2, "name": "half_elf", "race": "half-elf", "bodies": [
+    {"number": 2, "name": "half_elf", "race": "half-elf",
+     "description": "Half-elves are humans with elves among their grandparents or great-grandparents. Whoever has an elf as mother or father is counted among the elves. Half-elves look and live much like humans, but they are a little stronger and more nimble. Magic comes to them a little less easily.",
+     "bodies": [
       {"body": 1, "figure": "man", "own": [{"option": 4, "shape": "hair"}]},
       {"body": 2, "figure": "woman", "own": [{"option": 4, "shape": "hair"}]}
     ], "animations": [
@@ -322,12 +326,16 @@
       {"option": 8, "values": [1, 2, 3, 4, 5, 6, 7, 0]},
       {"option": 9, "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]}
     ]},
-    {"number": 3, "name": "dwarf", "race": "dwarf", "bodies": [
+    {"number": 3, "name": "dwarf", "race": "dwarf",
+     "description": "Dwarves are short, broad and hard to knock over. Some of them joined the humans in the fight against Zechna, and their skills proved very valuable. Many now live in human lands, but there are rumors of hidden dwarf cities deep below the ground. Ask a dwarf about them, and you won't hear much.",
+     "bodies": [
       {"body": 1, "figure": "dwarf_man", "own": [
         {"option": 4, "shape": "hair_parted"}, {"option": 8, "shape": "beard_long"}, {"option": 10, "shape": "ears_round_l"}
       ]}
     ], "animations": [], "offers": []},
-    {"number": 4, "name": "thelra", "race": "thelra", "bodies": [
+    {"number": 4, "name": "thelra", "race": "thelra",
+     "description": "The Thelra are a tall, powerful and fierce race from the cold North. Most have large, upright ears covered in fur, which keep out the frost. Some also have horns, a tail, or skin in colours that no other race has. They decided to help fight alongside the chronomancers of Thraal in the war against Zechna. They excel as wizards, but can take on most other skills quite well.",
+     "bodies": [
       {"body": 1, "figure": "thelra_man", "own": [{"option": 4, "shape": "hair_parted"}, {"option": 10, "shape": "ears_upright_l"}]},
       {"body": 2, "figure": "thelra_woman", "own": [{"option": 4, "shape": "hair_shoulder"}, {"option": 10, "shape": "ears_upright_l"}]}
     ], "animations": [

@@ -188,6 +188,12 @@
           "type": "string",
           "minLength": 1
         },
+        "description": {
+          "description": "What to tell somebody who makes a character: one paragraph of plain text.",
+          "type": "string",
+          "pattern": "^[^\\s<>](?:[^\\r\\n\\t<>]*[^\\s<>])?$",
+          "maxLength": 600
+        },
         "bodies": {
           "type": "array",
           "items": {

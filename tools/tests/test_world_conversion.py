@@ -1,3 +1,4 @@
+import copy
 import json
 from pathlib import Path
 import re
@@ -624,7 +625,9 @@ class WorldConversionTests(unittest.TestCase):
             fields["looks"], [{"look": "dwarf_male", "people": 3}, {"look": "half_elf", "people": 2}]
         )
         real = json.loads(REAL_CHOICES.read_text(encoding="utf-8"))
-        self.assertEqual([fields["options"], fields["peoples"]], [real["options"], real["peoples"]])
+        peoples = copy.deepcopy(real["peoples"])
+        self.assertTrue(all(people.pop("description") for people in peoples))
+        self.assertEqual([fields["options"], fields["peoples"]], [real["options"], peoples])
 
         path = output / "defs/look_choices/look_choices.jsonc"
         good = path.read_text(encoding="utf-8")

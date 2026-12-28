@@ -561,6 +561,10 @@ class ValidateChoicesTest(unittest.TestCase):
             lambda: self.option(EARS)["values"][0].update(areas=0),
             lambda: self.option(TAIL_TIP).update(usual="white"),
             lambda: self.choices["peoples"][0].update(words="Humans"),
+            lambda: self.choices["peoples"][0].update(description=""),
+            lambda: self.choices["peoples"][0].update(description="Two\nlines"),
+            lambda: self.choices["peoples"][0].update(description="Some <b>bold</b> words"),
+            lambda: self.choices["peoples"][0].update(description="w" * 601),
         ):
             self.choices = copy.deepcopy(self.real)
             wrong()

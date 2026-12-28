@@ -537,7 +537,11 @@ def _looks(original: Source, found: Mapping[str, Any]) -> None:
 def _look_choices(source: Source, values: Values, found: Mapping[str, Any]) -> None:
     """Compare what players can choose, and the people of each look of a new character."""
 
-    if any(found[key] != source.choices[key] for key in ("options", "peoples")):
+    # Only clients need the descriptions, so the world is without them.
+    peoples = [dict(people) for people in source.choices["peoples"]]
+    for people in peoples:
+        people.pop("description", None)
+    if found["options"] != source.choices["options"] or found["peoples"] != peoples:
         raise ConversionError("what players can choose differs from figures/choices.json")
     races = {people["number"]: people["race"] for people in source.choices["peoples"]}
     written = {row["look"]: races.get(row["people"]) for row in found["looks"]}

@@ -1,0 +1,188 @@
+# Furniture, doors, plants, trees and rocks
+
+170 pictures, drawn by Seraphina Studios from its own 3D models.
+
+Author: Seraphina Studios. Licence: CC-BY-4.0.
+
+## What the models are made from
+
+- Fantasy Props MegaKit, Stylized Nature MegaKit and Medieval Village MegaKit by Quaternius, CC0 1.0, https://quaternius.com. The models were reshaped and coloured anew.
+- Wood: the photograph Planks 037 A by ambientCG, CC0 1.0, https://ambientcg.com/view?id=Planks037A
+- Rock: the photograph Rock Face 03 by Dario Barresi and Rico Cilliers, Poly Haven, CC0 1.0, https://polyhaven.com/a/rock_face_03
+- Everything else is own work, also where the table names a pack: flames, candle poles, flasks, cups and flower heads.
+
+No old picture of the game was used as a source.
+
+| kind | pack | models of the pack | photographs |
+|---|---|---|---|
+| barrel | Fantasy Props MegaKit | Barrel | Planks 037 A |
+| barrel-lying | Fantasy Props MegaKit | Barrel | Planks 037 A |
+| bed-east | Fantasy Props MegaKit | Bed_Twin2 | Planks 037 A |
+| bed-east-blue | Fantasy Props MegaKit | Bed_Twin2 | Planks 037 A |
+| bed-east-blue-part-2 | Fantasy Props MegaKit | Bed_Twin2 | Planks 037 A |
+| bed-east-ochre | Fantasy Props MegaKit | Bed_Twin2 | Planks 037 A |
+| bed-east-ochre-part-2 | Fantasy Props MegaKit | Bed_Twin2 | Planks 037 A |
+| bed-east-part-2 | Fantasy Props MegaKit | Bed_Twin2 | Planks 037 A |
+| bed-east-teal | Fantasy Props MegaKit | Bed_Twin2 | Planks 037 A |
+| bed-east-teal-part-2 | Fantasy Props MegaKit | Bed_Twin2 | Planks 037 A |
+| bed-south | Fantasy Props MegaKit | Bed_Twin2 | Planks 037 A |
+| bed-south-blue | Fantasy Props MegaKit | Bed_Twin2 | Planks 037 A |
+| bed-south-blue-part-2 | Fantasy Props MegaKit | Bed_Twin2 | Planks 037 A |
+| bed-south-ochre | Fantasy Props MegaKit | Bed_Twin2 | Planks 037 A |
+| bed-south-ochre-part-2 | Fantasy Props MegaKit | Bed_Twin2 | Planks 037 A |
+| bed-south-part-2 | Fantasy Props MegaKit | Bed_Twin2 | Planks 037 A |
+| bed-south-teal | Fantasy Props MegaKit | Bed_Twin2 | Planks 037 A |
+| bed-south-teal-part-2 | Fantasy Props MegaKit | Bed_Twin2 | Planks 037 A |
+| bench-back-long-east | Fantasy Props MegaKit | Bench, Chair_1 | Planks 037 A |
+| bench-back-long-east-part-2 | Fantasy Props MegaKit | Bench, Chair_1 | Planks 037 A |
+| bench-back-long-south | Fantasy Props MegaKit | Bench, Chair_1 | Planks 037 A |
+| bench-back-long-south-part-2 | Fantasy Props MegaKit | Bench, Chair_1 | Planks 037 A |
+| bench-padded-east | own work | - | - |
+| bench-padded-east-brown | own work | - | - |
+| bench-padded-north | own work | - | - |
+| bench-padded-north-brown | own work | - | - |
+| bench-padded-south | own work | - | - |
+| bench-padded-south-brown | own work | - | - |
+| bench-padded-west | own work | - | - |
+| bench-padded-west-brown | own work | - | - |
+| bookcase-bottles-east | Fantasy Props MegaKit | Bookcase_2, Bottle_1, Mug, Potion_1, Potion_2, Potion_4, Table_Plate, Vase_2, Vase_4 | Planks 037 A |
+| bookcase-bottles-south | Fantasy Props MegaKit | Bookcase_2, Bottle_1, Mug, Potion_1, Potion_2, Potion_4, Table_Plate, Vase_2, Vase_4 | Planks 037 A |
+| bookcase-east | Fantasy Props MegaKit | BookGroup_Medium_1, BookGroup_Medium_2, BookGroup_Medium_3, Bookcase_2 | Planks 037 A |
+| bookcase-empty-east | Fantasy Props MegaKit | Bookcase_2 | Planks 037 A |
+| bookcase-empty-south | Fantasy Props MegaKit | Bookcase_2 | Planks 037 A |
+| bookcase-north | Fantasy Props MegaKit | BookGroup_Medium_1, BookGroup_Medium_2, BookGroup_Medium_3, Bookcase_2 | Planks 037 A |
+| bookcase-south | Fantasy Props MegaKit | BookGroup_Medium_1, BookGroup_Medium_2, BookGroup_Medium_3, Bookcase_2 | Planks 037 A |
+| bookcase-west | Fantasy Props MegaKit | BookGroup_Medium_1, BookGroup_Medium_2, BookGroup_Medium_3, Bookcase_2 | Planks 037 A |
+| bush-1 | Stylized Nature MegaKit | Bush_Common_Flowers | - |
+| bush-2 | Stylized Nature MegaKit | Bush_Common_Flowers | - |
+| bush-3 | Stylized Nature MegaKit | Bush_Common_Flowers | - |
+| candlestick-lit | Fantasy Props MegaKit | CandleStick_Triple | - |
+| candlestick-tall-lit | Fantasy Props MegaKit | CandleStick_Triple | - |
+| chair-east | Fantasy Props MegaKit | Chair_1 | Planks 037 A |
+| chair-north | Fantasy Props MegaKit | Chair_1 | Planks 037 A |
+| chair-south | Fantasy Props MegaKit | Chair_1 | Planks 037 A |
+| chair-west | Fantasy Props MegaKit | Chair_1 | Planks 037 A |
+| chest-iron-dark-east | Fantasy Props MegaKit | Chest_Wood | - |
+| chest-iron-dark-east-open | Fantasy Props MegaKit | Chest_Wood | - |
+| chest-iron-dark-south | Fantasy Props MegaKit | Chest_Wood | - |
+| chest-iron-dark-south-open | Fantasy Props MegaKit | Chest_Wood | - |
+| chest-iron-large-east | Fantasy Props MegaKit | Chest_Wood | - |
+| chest-iron-large-east-open | Fantasy Props MegaKit | Chest_Wood | - |
+| chest-iron-large-south | Fantasy Props MegaKit | Chest_Wood | - |
+| chest-iron-large-south-open | Fantasy Props MegaKit | Chest_Wood | - |
+| chest-iron-medium-east | Fantasy Props MegaKit | Chest_Wood | - |
+| chest-iron-medium-east-open | Fantasy Props MegaKit | Chest_Wood | - |
+| chest-iron-medium-south | Fantasy Props MegaKit | Chest_Wood | - |
+| chest-iron-medium-south-open | Fantasy Props MegaKit | Chest_Wood | - |
+| chest-iron-small-east | Fantasy Props MegaKit | Chest_Wood | - |
+| chest-iron-small-east-open | Fantasy Props MegaKit | Chest_Wood | - |
+| chest-iron-small-south | Fantasy Props MegaKit | Chest_Wood | - |
+| chest-iron-small-south-open | Fantasy Props MegaKit | Chest_Wood | - |
+| chest-large-east | Fantasy Props MegaKit | Chest_Wood | Planks 037 A |
+| chest-large-east-open | Fantasy Props MegaKit | Chest_Wood | Planks 037 A |
+| chest-large-south | Fantasy Props MegaKit | Chest_Wood | Planks 037 A |
+| chest-large-south-open | Fantasy Props MegaKit | Chest_Wood | Planks 037 A |
+| chest-medium-east | Fantasy Props MegaKit | Chest_Wood | Planks 037 A |
+| chest-medium-east-open | Fantasy Props MegaKit | Chest_Wood | Planks 037 A |
+| chest-medium-south | Fantasy Props MegaKit | Chest_Wood | Planks 037 A |
+| chest-medium-south-open | Fantasy Props MegaKit | Chest_Wood | Planks 037 A |
+| chest-small-east | Fantasy Props MegaKit | Chest_Wood | Planks 037 A |
+| chest-small-east-open | Fantasy Props MegaKit | Chest_Wood | Planks 037 A |
+| chest-small-south | Fantasy Props MegaKit | Chest_Wood | Planks 037 A |
+| chest-small-south-open | Fantasy Props MegaKit | Chest_Wood | Planks 037 A |
+| climber-east | Medieval Village MegaKit | Prop_Vine1, Prop_Vine2 | - |
+| climber-east | Medieval Village MegaKit | Prop_Vine2, Prop_Vine4 | - |
+| climber-south | Medieval Village MegaKit | Prop_Vine1, Prop_Vine2 | - |
+| climber-south | Medieval Village MegaKit | Prop_Vine2, Prop_Vine4 | - |
+| crate | Fantasy Props MegaKit | Crate_Wooden | Planks 037 A |
+| door-iron-east-edge-looks-east | Medieval Village MegaKit | Door_2_Round | - |
+| door-iron-east-edge-looks-west | Medieval Village MegaKit | Door_2_Round | - |
+| door-iron-north-edge-looks-north | Medieval Village MegaKit | Door_2_Round | - |
+| door-iron-south-edge-looks-north | Medieval Village MegaKit | Door_2_Round | - |
+| door-iron-south-edge-looks-south | Medieval Village MegaKit | Door_2_Round | - |
+| door-iron-west-edge-looks-east | Medieval Village MegaKit | Door_2_Round | - |
+| door-wood-east-edge-looks-east | Medieval Village MegaKit | Door_2_Flat | Planks 037 A |
+| door-wood-east-edge-looks-west | Medieval Village MegaKit | Door_2_Flat | Planks 037 A |
+| door-wood-north-edge-looks-north | Medieval Village MegaKit | Door_2_Flat | Planks 037 A |
+| door-wood-south-edge-looks-north | Medieval Village MegaKit | Door_2_Flat | Planks 037 A |
+| door-wood-south-edge-looks-south | Medieval Village MegaKit | Door_2_Flat | Planks 037 A |
+| door-wood-west-edge-looks-east | Medieval Village MegaKit | Door_2_Flat | Planks 037 A |
+| fence-iron-corner-east-north | Medieval Village MegaKit | Prop_MetalFence_Simple | - |
+| fence-iron-corner-east-south | Medieval Village MegaKit | Prop_MetalFence_Simple | - |
+| fence-iron-corner-south-west | Medieval Village MegaKit | Prop_MetalFence_Simple | - |
+| fence-iron-east | Medieval Village MegaKit | Prop_MetalFence_Simple | - |
+| fence-iron-south | Medieval Village MegaKit | Prop_MetalFence_Simple | - |
+| fern-middle | Stylized Nature MegaKit | Fern_1 | - |
+| fern-small | Stylized Nature MegaKit | Fern_1 | - |
+| fern-tall | Stylized Nature MegaKit | Fern_1 | - |
+| fern-wide | Stylized Nature MegaKit | Fern_1 | - |
+| flower-high-orange | own work | - | - |
+| flower-high-violet | own work | - | - |
+| flower-low-yellow | own work | - | - |
+| flower-middle-violet | own work | - | - |
+| flower-spike-blue | Stylized Nature MegaKit | Flower_4_Single, Grass_Wispy_Short | - |
+| flower-spike-purple | Stylized Nature MegaKit | Flower_4_Single, Grass_Wispy_Short | - |
+| flower-spike-violet | Stylized Nature MegaKit | Flower_4_Single, Grass_Wispy_Short | - |
+| flower-tiny-orange | own work | - | - |
+| grate-iron-corner-post | Medieval Village MegaKit | Prop_MetalFence_Ornament | - |
+| grate-iron-corner-post | own work | - | Rock Face 03 |
+| grate-iron-east | Medieval Village MegaKit | Prop_MetalFence_Ornament | - |
+| grate-iron-east-post | Medieval Village MegaKit | Prop_MetalFence_Ornament | - |
+| grate-iron-east-post | own work | - | Rock Face 03 |
+| grate-iron-south | Medieval Village MegaKit | Prop_MetalFence_Ornament | - |
+| grate-iron-south-post | Medieval Village MegaKit | Prop_MetalFence_Ornament | - |
+| grate-iron-south-post | own work | - | Rock Face 03 |
+| mushroom-large-brown | Stylized Nature MegaKit | Mushroom_Common | - |
+| mushrooms-patch-blue | Stylized Nature MegaKit | Mushroom_Common | - |
+| mushrooms-patch-red | Stylized Nature MegaKit | Mushroom_Common | - |
+| mushrooms-small | Stylized Nature MegaKit | Mushroom_Common | - |
+| mushrooms-small-brown | Stylized Nature MegaKit | Mushroom_Common | - |
+| mushrooms-small-orange | Stylized Nature MegaKit | Mushroom_Common | - |
+| pebble-1 | Stylized Nature MegaKit | Pebble_Round_1 | Rock Face 03 |
+| pebble-2 | Stylized Nature MegaKit | Pebble_Round_4 | Rock Face 03 |
+| pebble-3 | Stylized Nature MegaKit | Pebble_Square_6 | Rock Face 03 |
+| rock | Stylized Nature MegaKit | Rock_Medium_1, Rock_Medium_2 | Rock Face 03 |
+| rock | Stylized Nature MegaKit | Rock_Medium_1, Rock_Medium_3 | Rock Face 03 |
+| rock | Stylized Nature MegaKit | Rock_Medium_2, Rock_Medium_3 | Rock Face 03 |
+| rock-heap-1 | Stylized Nature MegaKit | Rock_Medium_1, Rock_Medium_2, Rock_Medium_3 | Rock Face 03 |
+| rock-heap-2 | Stylized Nature MegaKit | Rock_Medium_1, Rock_Medium_2, Rock_Medium_3 | Rock Face 03 |
+| shelf-books-east | Fantasy Props MegaKit | BookGroup_Medium_2, Candle_2, Shelf_Simple | Planks 037 A |
+| shelf-books-south | Fantasy Props MegaKit | BookGroup_Medium_2, Candle_2, Shelf_Simple | Planks 037 A |
+| shelf-bottles-east | Fantasy Props MegaKit | Bottle_1, Mug, Potion_1, Potion_2, Shelf_Simple, Table_Plate | Planks 037 A |
+| shelf-bottles-south | Fantasy Props MegaKit | Bottle_1, Mug, Potion_1, Potion_2, Shelf_Simple, Table_Plate | Planks 037 A |
+| shelf-wall-east | Fantasy Props MegaKit | Shelf_Simple | Planks 037 A |
+| shelf-wall-south | Fantasy Props MegaKit | Shelf_Simple | Planks 037 A |
+| stones-strewn | Stylized Nature MegaKit | Pebble_Round_2, Pebble_Round_5, Pebble_Square_1, Pebble_Square_5 | Rock Face 03 |
+| stool | Fantasy Props MegaKit | Stool | Planks 037 A |
+| table-lab-brew-east | Fantasy Props MegaKit | Book_5, Cauldron, Potion_1, Potion_2, SmallBottles_1, Table_Large | Planks 037 A |
+| table-lab-brew-north | Fantasy Props MegaKit | Book_5, Cauldron, Potion_1, Potion_2, SmallBottles_1, Table_Large | Planks 037 A |
+| table-lab-write-east | Fantasy Props MegaKit | Candle_2, Potion_4, Scroll_1, Table_Large | Planks 037 A |
+| table-lab-write-south | Fantasy Props MegaKit | Candle_2, Potion_4, Scroll_1, Table_Large | Planks 037 A |
+| table-small-east | Fantasy Props MegaKit | Workbench | Planks 037 A |
+| table-small-east-cup | Fantasy Props MegaKit | Workbench | Planks 037 A |
+| table-small-east-flask | Fantasy Props MegaKit | Workbench | Planks 037 A |
+| table-small-south | Fantasy Props MegaKit | Workbench | Planks 037 A |
+| table-small-south-cup | Fantasy Props MegaKit | Workbench | Planks 037 A |
+| table-small-south-flask | Fantasy Props MegaKit | Workbench | Planks 037 A |
+| torch-wall-east | Fantasy Props MegaKit | Torch_Metal | - |
+| torch-wall-east-burning-1 | Fantasy Props MegaKit | Torch_Metal | - |
+| torch-wall-east-burning-2 | Fantasy Props MegaKit | Torch_Metal | - |
+| torch-wall-east-burning-3 | Fantasy Props MegaKit | Torch_Metal | - |
+| torch-wall-south | Fantasy Props MegaKit | Torch_Metal | - |
+| torch-wall-south-burning-1 | Fantasy Props MegaKit | Torch_Metal | - |
+| torch-wall-south-burning-2 | Fantasy Props MegaKit | Torch_Metal | - |
+| torch-wall-south-burning-3 | Fantasy Props MegaKit | Torch_Metal | - |
+| tree-1 | Stylized Nature MegaKit | CommonTree_1 | - |
+| tree-2 | Stylized Nature MegaKit | CommonTree_3 | - |
+| tree-point-green | Stylized Nature MegaKit | CommonTree_2 | - |
+| tree-point-ochre | Stylized Nature MegaKit | CommonTree_2 | - |
+| tree-round-green | Stylized Nature MegaKit | CommonTree_1 | - |
+| tree-round-yellow | Stylized Nature MegaKit | CommonTree_1 | - |
+| tuft-a | Stylized Nature MegaKit | Grass_Common_Tall | - |
+| tuft-b | Stylized Nature MegaKit | Grass_Common_Tall | - |
+| tuft-broad | Stylized Nature MegaKit | Grass_Common_Tall | - |
+| tuft-broad-2 | Stylized Nature MegaKit | Grass_Common_Tall | - |
+| tuft-c | Stylized Nature MegaKit | Grass_Common_Tall | - |
+| tuft-small-1 | Stylized Nature MegaKit | Grass_Common_Tall | - |
+| tuft-small-2 | Stylized Nature MegaKit | Grass_Common_Tall | - |
+| tuft-tall | Stylized Nature MegaKit | Grass_Common_Tall | - |

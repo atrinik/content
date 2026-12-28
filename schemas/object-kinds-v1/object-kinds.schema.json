@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atrinik.org/schema/content/object-kinds-v1/object-kinds.schema.json",
+  "title": "Which new picture an old one of furniture, a door, a plant, a tree or a rock gets",
+  "description": "materials/object-kinds.json. docs/OBJECT_PICTURES.md explains the fields. tools/validate_wall_kinds.py checks what a schema cannot.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "pictures"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "pictures": {
+      "description": "By the whole name of the old picture.",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/look"
+      }
+    }
+  },
+  "$defs": {
+    "look": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "description": "The new picture, a name in one of the lists in materials/objects.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+        },
+        "raised": {
+          "description": "The one for a thing that stands higher than the ground, such as on a table.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+        }
+      }
+    }
+  }
+}

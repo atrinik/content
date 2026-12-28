@@ -6,6 +6,8 @@ docs/WALL_KINDS.md explains the table. `materials/ground-kinds.json` does the sa
 floors, with the pictures in `materials/ground/`; docs/GROUND_MATERIALS.md explains
 both, and they are checked here too. So are the plants, leaves and stones on some floors, in
 `materials/thing-kinds.json` and `materials/things/`; docs/GROUND_THINGS.md explains these.
+The pictures of furniture, doors, plants, trees and rocks in `materials/objects/` and their table
+`materials/object-kinds.json` are checked as well; docs/OBJECT_PICTURES.md explains them.
 The new pictures of items in `materials/items/` are in no table, but their files are checked
 here as well; docs/ITEM_PICTURES.md explains them.
 """
@@ -43,6 +45,8 @@ GROUND_SCHEMA = Path("schemas/ground-kinds-v1/ground-kinds.schema.json")
 THING_TABLE = Path("materials/thing-kinds.json")
 THING_SCHEMA = Path("schemas/thing-kinds-v1/thing-kinds.schema.json")
 SHEET_SCHEMA = Path("schemas/thing-kinds-v1/things.schema.json")
+OBJECT_TABLE = Path("materials/object-kinds.json")
+OBJECT_SCHEMA = Path("schemas/object-kinds-v1/object-kinds.schema.json")
 ITEM_SCHEMA = Path("schemas/item-pictures-v1/items.schema.json")
 # Files beside the table that belong to all materials.
 CREDITS = "credits.md"
@@ -53,6 +57,9 @@ GROUND = "ground"
 # The folder with the pictures of things on the ground, and the file that describes them.
 THINGS = "things"
 SHEET = "ground-things.json"
+# The folder with the pictures of furniture, doors, plants, trees and rocks, and what describes them.
+OBJECTS = "objects"
+OBJECT_SHEETS = ("indoors.json", "outdoors.json")
 # The folder with the new pictures of items, and the file that describes them.
 ITEMS = "items"
 ITEM_LIST = "items.json"
@@ -390,23 +397,49 @@ def _check_things(
     return len(floors)
 
 
-def _check_sheets(folder: Path, sheet: Mapping[str, Any], report: Report) -> set[str]:
+def _check_objects(root: Path, sheets: Mapping[str, Mapping[str, Any]], schema: Mapping[str, Any], report: Report) -> int:
+    """Check the table of furniture, doors, plants, trees and rocks against the art and the pictures."""
+
+    try:
+        table = load_json(root / OBJECT_TABLE)
+        validate_instance(table, schema)
+    except ContractError as error:
+        report.add("object-schema", message=str(error))
+        return 0
+    kinds = [kind for sheet in sheets.values() for kind in sheet["kinds"]]
+    for kind in sorted({kind for kind in kinds if kinds.count(kind) > 1}):
+        report.add("object-in-both-sheets", kind=kind)
+    pictures = {path.stem for path in (root / "arch").rglob("*.png")}
+    used = set()
+    for picture, look in table["pictures"].items():
+        if picture not in pictures:
+            report.add("no-such-picture", picture=picture)
+        for kind in look.values():
+            used.add(kind)
+            if kind not in kinds:
+                report.add("unknown-object", picture=picture, kind=kind)
+    for kind in sorted(set(kinds) - used):
+        report.add("unused", kind="object", name=kind)
+    return len(table["pictures"])
+
+
+def _check_sheets(folder: Path, about: str, sheet: Mapping[str, Any], report: Report) -> set[str]:
     """Check the pictures of things and where they are, and return the names of the files."""
 
-    files = {SHEET}
+    files = {about}
     for size, facts in sheet.get("sheets", {}).items():
         for use in ("color", "relief"):
             file = facts[use]
             files.add(file)
             path = folder / file
             if Path(file).name != file or path.is_symlink() or not path.is_file():
-                report.add("missing-file", file=f"{THINGS}/{file}")
+                report.add("missing-file", file=f"{folder.name}/{file}")
                 continue
             data = path.read_bytes()
             if _png_size(data) != tuple(facts["size"]):
-                report.add("size-of-picture", file=f"{THINGS}/{file}")
+                report.add("size-of-picture", file=f"{folder.name}/{file}")
             elif use == "color" and data[24:26] != RGBA:
-                report.add("picture-without-alpha", file=f"{THINGS}/{file}")
+                report.add("picture-without-alpha", file=f"{folder.name}/{file}")
         for kind, look in sheet["kinds"].items():
             for number, variant in enumerate(look["variants"]):
                 x, y, width, height, foot_x, foot_y = variant[size]
@@ -457,7 +490,8 @@ def _check_items(folder: Path, schema: Mapping[str, Any], report: Report) -> set
 
 
 def _check_files(
-    root: Path, table: Mapping[str, Any], sheet: Mapping[str, Any], schema: Mapping[str, Any],
+    root: Path, table: Mapping[str, Any], sheet: Mapping[str, Any],
+    objects: Mapping[str, Mapping[str, Any]], schema: Mapping[str, Any],
     item_schema: Mapping[str, Any], report: Report,
 ) -> tuple[int, int]:
     """Check that materials are there, or planned, and that all files are whole.
@@ -493,12 +527,24 @@ def _check_files(
     things = folder / THINGS
     if things.is_dir():
         if sheet:
-            files = _check_sheets(things, sheet, report)
+            files = _check_sheets(things, SHEET, sheet, report)
             _check_record(things, f"{THINGS}/", files | {CREDITS}, report)
         else:  # Already a finding; which files belong to it is not known.
             files = {path.name for path in things.iterdir()}
         expected |= {f"{THINGS}/{file}" for file in files | set(SHARED_FILES)}
         expected.add(THING_TABLE.name)
+
+    pictured = folder / OBJECTS
+    if pictured.is_dir():
+        files = set()
+        for about, described in objects.items():
+            files |= _check_sheets(pictured, about, described, report)
+        if len(objects) < len(OBJECT_SHEETS):  # Already a finding, as above.
+            files = {path.name for path in pictured.iterdir()} - set(SHARED_FILES)
+        else:
+            _check_record(pictured, f"{OBJECTS}/", files | {CREDITS}, report)
+        expected |= {f"{OBJECTS}/{file}" for file in files | set(SHARED_FILES)}
+        expected.add(OBJECT_TABLE.name)
 
     items = folder / ITEMS
     if items.is_dir():
@@ -612,9 +658,9 @@ def validate(root: Path, schema_root: Path = ROOT) -> dict[str, Any]:
     scan: dict[str, int] = {}
     try:
         schemas = [load_json(schema_root / path) for path in (
-            SCHEMA, MATERIAL_SCHEMA, GROUND_SCHEMA, THING_SCHEMA, SHEET_SCHEMA, ITEM_SCHEMA,
+            SCHEMA, MATERIAL_SCHEMA, GROUND_SCHEMA, THING_SCHEMA, SHEET_SCHEMA, ITEM_SCHEMA, OBJECT_SCHEMA,
         )]
-        schema, material_schema, ground_schema, thing_schema, sheet_schema, item_schema = schemas
+        schema, material_schema, ground_schema, thing_schema, sheet_schema, item_schema, object_schema = schemas
         unsupported = set().union(*map(_unsupported, schemas))
         if unsupported:
             raise ContractError(f"unsupported schema keywords: {sorted(unsupported)}")
@@ -636,9 +682,20 @@ def validate(root: Path, schema_root: Path = ROOT) -> dict[str, Any]:
                 sheet = described
             except ContractError as error:
                 report.add("sheet-schema", message=str(error))
+        objects: dict[str, dict[str, Any]] = {}
+        pictured = root / TABLE.parent / OBJECTS
+        for about in OBJECT_SHEETS if pictured.is_dir() else ():
+            try:
+                described = load_json(pictured / about)
+                validate_instance(described, sheet_schema)
+                objects[about] = described
+            except ContractError as error:
+                report.add("sheet-schema", file=f"{OBJECTS}/{about}", message=str(error))
         scan["materials_ready"], scan["ground"] = _check_files(
-            root, table, sheet, material_schema, item_schema, report
+            root, table, sheet, objects, material_schema, item_schema, report
         )
+        if len(objects) == len(OBJECT_SHEETS):
+            scan["objects"] = _check_objects(root, objects, object_schema, report)
         if (root / TABLE.parent / GROUND).is_dir():
             grounds = _check_floors(root, table, ground_schema, report)
             scan["floors"] = len(grounds or {})

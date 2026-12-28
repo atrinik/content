@@ -21,6 +21,10 @@
       "shirt": [["shirt", 0, 1], ["sleeves", 0]],
       "gloves": [["hands", 0]]
     },
+    "dwarf_man": {
+      "shirt": [["shirt", 0, 1], ["sleeves", 0]],
+      "gloves": [["hands", 0]]
+    },
     "woman": {
       "shirt": [["shirt", 0, 0, 1], ["sleeves", 0, 1]],
       "gloves": [["gloves", 0]]

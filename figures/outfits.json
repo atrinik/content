@@ -58,5 +58,8 @@
       {"shirt": ["rust", "rust", "charcoal"], "sleeves": ["sand", "charcoal"], "trousers": ["slate"], "boots": ["charcoal"], "gloves": ["charcoal"]},
       {"shirt": ["sand", "sand", "walnut"], "sleeves": ["sand", "walnut"], "trousers": ["teal"], "boots": ["walnut"], "gloves": ["walnut"]}
     ]
+  },
+  "bodies": {
+    "dwarf_man": {"outfits": "man"}
   }
 }

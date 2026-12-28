@@ -191,6 +191,12 @@
       {"number": 26, "name": "ash_blue", "colour": "#9db2c0"},
       {"number": 27, "name": "deep_teal", "colour": "#2f6b68"},
       {"number": 28, "name": "moss", "colour": "#6f7a45"}
+    ]},
+    {"number": 10, "name": "ears", "kind": "shape", "coloured_by": 2, "values": [
+      {"number": 1, "name": "round_medium", "shape": "ears_round_m"},
+      {"number": 2, "name": "round_large", "shape": "ears_round_l"},
+      {"number": 3, "name": "round_very_large", "shape": "ears_round_xl"},
+      {"number": 4, "name": "slightly_pointed_medium", "shape": "ears_leaf_m"}
     ]}
   ],
   "peoples": [
@@ -228,7 +234,11 @@
       {"option": 8, "values": [1, 2, 3, 4, 5, 6, 7, 0]},
       {"option": 9, "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]}
     ]},
-    {"number": 3, "name": "dwarf", "race": "dwarf", "bodies": [], "animations": [], "offers": []},
+    {"number": 3, "name": "dwarf", "race": "dwarf", "bodies": [
+      {"body": 1, "figure": "dwarf_man", "own": [
+        {"option": 4, "shape": "hair_parted"}, {"option": 8, "shape": "beard_long"}, {"option": 10, "shape": "ears_round_l"}
+      ]}
+    ], "animations": [], "offers": []},
     {"number": 4, "name": "thelra", "race": "thelra", "bodies": [], "animations": [], "offers": []}
   ]
 }

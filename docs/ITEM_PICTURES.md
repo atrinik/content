@@ -49,7 +49,7 @@ The new name is one in `pictures` of `items.json`. Its form is
   table has the barrel that stands there, and this one its icon for bags and lists.
 - **`god_hammer` is the only one that moved.** All eight pictures of its animation lead to the same icon,
   so the hammer lies still now.
-- **The pick axe and the mattock** are pickaxes here, but people still hold an axe.
+- **The pick axe and the mattock** are pickaxes here, and people hold one in the hand.
 
 What is not in the table has no new picture yet: most food, powders, belts, crossbows, wands and others.
 

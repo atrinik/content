@@ -38,10 +38,9 @@ and all rules there hold here too, such as never to mirror a picture.
   has it in the right place already. An old picture ends 12 pixels below that middle.
 - **A kind with several `variants`**, the large rock, the climbers and the twigs on walls: choose by the
   place on the map, so that a square looks the same each time.
-- **`lies` is true for 24 kinds:** holes, stairs that go down, shafts without a ladder, and bridge planks
-  without a rail. People walk over them, so draw them right after the ground, below everybody's feet.
-  For what stands, such as a ladder or a rail, it is false, and also for the shaft whose
-  lid is pushed aside.
+- **`lies` is true for 49 kinds:** holes, shafts, stairs that go down, and all planks of bridges, also
+  those with a ladder, a rail or a post. People walk on them, so draw them right after the ground. Drawn
+  as standing things, they would cut off the feet of somebody who comes in from the north or west.
 - **A soft shadow at the foot is part of the picture.** The long shadow of the sun, which the old trees
   have painted in, is not.
 

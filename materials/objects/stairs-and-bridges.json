@@ -15,7 +15,7 @@
  },
  "kinds": {
   "bridge-bit-with-post": {
-   "lies": false,
+   "lies": true,
    "variants": [
     {
      "full": [2, 831, 59, 51, 29, 51],
@@ -60,7 +60,7 @@
    ]
   },
   "bridge-ew-edge-and-edge-rail-corner": {
-   "lies": false,
+   "lies": true,
    "variants": [
     {
      "full": [477, 625, 130, 70, 63, 54],
@@ -69,7 +69,7 @@
    ]
   },
   "bridge-ew-edge-end-east-rail-end": {
-   "lies": false,
+   "lies": true,
    "variants": [
     {
      "full": [686, 771, 88, 54, 24, 38],
@@ -78,7 +78,7 @@
    ]
   },
   "bridge-ew-edge-end-west-rail-end": {
-   "lies": false,
+   "lies": true,
    "variants": [
     {
      "full": [453, 704, 88, 63, 29, 50],
@@ -87,7 +87,7 @@
    ]
   },
   "bridge-ew-edge-rail-north": {
-   "lies": false,
+   "lies": true,
    "variants": [
     {
      "full": [357, 704, 94, 65, 30, 49],
@@ -105,7 +105,7 @@
    ]
   },
   "bridge-ew-end-east-rail-end": {
-   "lies": false,
+   "lies": true,
    "variants": [
     {
      "full": [359, 625, 116, 71, 49, 39],
@@ -123,7 +123,7 @@
    ]
   },
   "bridge-ew-end-west-rail-end": {
-   "lies": false,
+   "lies": true,
    "variants": [
     {
      "full": [2, 625, 124, 77, 63, 51],
@@ -132,7 +132,7 @@
    ]
   },
   "bridge-ew-rail-corner": {
-   "lies": false,
+   "lies": true,
    "variants": [
     {
      "full": [131, 535, 130, 87, 63, 54],
@@ -141,7 +141,7 @@
    ]
   },
   "bridge-ew-rail-north": {
-   "lies": false,
+   "lies": true,
    "variants": [
     {
      "full": [395, 535, 130, 83, 63, 51],
@@ -150,7 +150,7 @@
    ]
   },
   "bridge-ew-rail-west": {
-   "lies": false,
+   "lies": true,
    "variants": [
     {
      "full": [659, 535, 125, 83, 63, 51],
@@ -159,7 +159,7 @@
    ]
   },
   "bridge-ns-edge-end-north-rail-end": {
-   "lies": false,
+   "lies": true,
    "variants": [
     {
      "full": [543, 704, 85, 63, 51, 50],
@@ -168,7 +168,7 @@
    ]
   },
   "bridge-ns-edge-end-south-rail-end": {
-   "lies": false,
+   "lies": true,
    "variants": [
     {
      "full": [591, 771, 93, 54, 63, 38],
@@ -177,7 +177,7 @@
    ]
   },
   "bridge-ns-edge-rail-west": {
-   "lies": false,
+   "lies": true,
    "variants": [
     {
      "full": [257, 704, 98, 65, 63, 49],
@@ -195,7 +195,7 @@
    ]
   },
   "bridge-ns-end-north-rail-end": {
-   "lies": false,
+   "lies": true,
    "variants": [
     {
      "full": [128, 625, 116, 76, 54, 51],
@@ -213,7 +213,7 @@
    ]
   },
   "bridge-ns-end-south-rail-end": {
-   "lies": false,
+   "lies": true,
    "variants": [
     {
      "full": [246, 625, 111, 72, 63, 39],
@@ -222,7 +222,7 @@
    ]
   },
   "bridge-ns-rail-corner": {
-   "lies": false,
+   "lies": true,
    "variants": [
     {
      "full": [263, 535, 130, 87, 63, 54],
@@ -231,7 +231,7 @@
    ]
   },
   "bridge-ns-rail-north": {
-   "lies": false,
+   "lies": true,
    "variants": [
     {
      "full": [527, 535, 130, 83, 63, 51],
@@ -240,7 +240,7 @@
    ]
   },
   "bridge-ns-rail-west": {
-   "lies": false,
+   "lies": true,
    "variants": [
     {
      "full": [786, 535, 125, 83, 63, 51],
@@ -276,7 +276,7 @@
    ]
   },
   "hole-with-ladder-north": {
-   "lies": false,
+   "lies": true,
    "variants": [
     {
      "full": [115, 771, 66, 58, 33, 41],
@@ -285,7 +285,7 @@
    ]
   },
   "hole-with-ladder-west": {
-   "lies": false,
+   "lies": true,
    "variants": [
     {
      "full": [183, 771, 66, 58, 32, 41],
@@ -348,7 +348,7 @@
    ]
   },
   "shaft-round-ladder-north": {
-   "lies": false,
+   "lies": true,
    "variants": [
     {
      "full": [828, 771, 64, 51, 32, 34],
@@ -357,7 +357,7 @@
    ]
   },
   "shaft-round-with-lid": {
-   "lies": false,
+   "lies": true,
    "variants": [
     {
      "full": [580, 884, 69, 35, 32, 18],
@@ -366,7 +366,7 @@
    ]
   },
   "shaft-square-ladder-north": {
-   "lies": false,
+   "lies": true,
    "variants": [
     {
      "full": [630, 704, 92, 59, 46, 35],
@@ -375,7 +375,7 @@
    ]
   },
   "shaft-square-ladder-north-low": {
-   "lies": false,
+   "lies": true,
    "variants": [
     {
      "full": [402, 884, 92, 48, 46, 24],
@@ -384,7 +384,7 @@
    ]
   },
   "shaft-square-ladder-west": {
-   "lies": false,
+   "lies": true,
    "variants": [
     {
      "full": [724, 704, 92, 59, 46, 35],

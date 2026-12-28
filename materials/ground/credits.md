@@ -1,14 +1,14 @@
 # Materials
 
-20 materials, 80 pictures, 26,308,500 bytes. Made with `sprite-material` 1, a tool of Seraphina Studios.
+53 materials, 212 pictures, 62,490,684 bytes. Made with `sprite-material` 1 and, for the 33 coloured and patterned floors, `floors` 1, tools of Seraphina Studios.
 Authors: ambientCG, Dario Barresi, Rico Cilliers. Licences of the sources: CC0-1.0.
-Drawn by the tool, without a source: dirt, field, granite, grass, gravel, ice, marble, mud, sand, snow, swamp.
+Drawn by the tools, without a source: dirt, field, fur1, fur2, granite, grass, gravel, ice, marble, mud, sand, snow, swamp, white3a, white3b, white3c, white3d.
 The grass was made fresher afterwards: red times 1.12, green times 1.38, blue times 1.10.
 
 | Source | Author | Licence | Address | Used for |
 | --- | --- | --- | --- | --- |
 | Planks 037 A (Planks037A) | ambientCG | CC0-1.0 | https://ambientcg.com/view?id=Planks037A | planks |
-| Rock Face 03 (rock_face_03) | Dario Barresi, Rico Cilliers | CC0-1.0 | https://polyhaven.com/a/rock_face_03 | cave, cobbles, paving, sandstone, setts, slabs-long, slabs, slate |
+| Rock Face 03 (rock_face_03) | Dario Barresi, Rico Cilliers | CC0-1.0 | https://polyhaven.com/a/rock_face_03 | blue1, blue2, blue3, brown1, brown2, brown3, cave, cobbles, green, orange, ostone1, ostone10, ostone11, ostone12, ostone13, ostone14, ostone2, ostone3, ostone4, ostone5, ostone6, ostone7, ostone8, ostone9, paving, red, sandstone, setts, slabs, slabs-long, slate, triangles, triangles-b, yellow1, yellow2 |
 
 Source files (sha256):
 

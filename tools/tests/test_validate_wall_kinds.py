@@ -326,12 +326,13 @@ class ValidateWallKindsTest(unittest.TestCase):
         self.assertEqual(self.codes(), [])
         self.table["materials"]["rock"]["planned"] = True
         self.assertEqual(self.codes(), [], "Its files may be there before a client draws them.")
-        del self.table["materials"]["rock"]["planned"]
-        self.table["materials"]["rock"]["planned"] = True
         (folder / "rock.png").write_bytes(ROCK[:-1] + b"\x09")
         (folder / "old").mkdir()
         (folder / "old" / "other.webp").write_bytes(b"")
-        self.assertEqual(self.codes(), ["changed-file", "file-of-no-material", "record-of-another-file"])
+        damaged = ["changed-file", "file-of-no-material", "record-of-another-file"]
+        self.assertEqual(self.codes(), damaged)
+        del self.table["materials"]["rock"]["planned"]
+        self.assertEqual(self.codes(), damaged)
         (folder / "rock.png").unlink()
         self.assertEqual(self.codes(), ["file-of-no-material", "missing-file", "record-of-another-file"])
 
@@ -766,14 +767,17 @@ class ValidateWallKindsTest(unittest.TestCase):
 
     def test_the_pictures_of_lava_and_its_light_are_whole(self):
         self.ground()
+        (self.root / "materials" / "rock.png").write_bytes(ROCK)
+        self.describe()
 
-        def codes(name="rock", place="ground", side=8, half=4, colours=6) -> list[str]:
-            """Write lava, and a light over the ground, which has 8 x 8 pixels."""
+        def codes(name="rock", place="ground", side=8, half=4, colours=6, **lights) -> list[str]:
+            """Write lava, and lights over the ground and the wall, which have 8 x 8 pixels."""
 
             def draw(*facts) -> dict:
                 return self.listed("lava", *facts)
 
             light = {"full": draw("light.png", side, side, colours), "half": draw("light-half.png", half, half, 6)}
+            other = {"full": draw("other.png", 8, 8, 6), "half": draw("other-half.png", 4, 4, 6)}
             self.write_list("lava", {
                 "version": 1,
                 "kinds": {"lava": [
@@ -781,13 +785,16 @@ class ValidateWallKindsTest(unittest.TestCase):
                     for n in (1, 2, 3)
                 ]},
                 "waves": {**draw("waves.png", 8, 8, 6), "moment": [4, 2], "columns": 2, "moments": 8},
-                "light": {"ground": {}, "walls": {}, place: {name: light}},
+                "light": {"ground": {"rock": other}, "walls": {"rock": other}, place: {name: light}, **lights},
             })
             return self.codes()
 
         self.assertEqual(codes(), [])
         self.assertEqual(codes(name="moss"), ["light-that-fits-no-picture"])
-        self.assertEqual(codes(place="walls"), ["light-that-fits-no-picture"])
+        self.assertEqual(codes(place="walls"), [])
+        self.assertEqual(codes(place="walls", name="moss"), ["light-that-fits-no-picture"])
+        self.assertEqual(codes(name="../rock"), ["bad-name"])
+        self.assertEqual(codes(walls={}), ["empty-list", "file-of-no-material"])
         self.assertEqual(codes(side=16, half=8), ["light-that-fits-no-picture"])
         self.assertEqual(codes(half=8), ["half-of-another-size"])
         self.assertEqual(codes(colours=2), ["picture-with-other-colours"])
@@ -812,6 +819,10 @@ class ValidateWallKindsTest(unittest.TestCase):
         self.assertEqual(codes(of="moss", edges=["north"]), ["ground-without-stones", "unused-stones"])
         self.assertEqual(codes(ground="moss", of="moss", edges=["north"]), ["stones-that-fit-no-ground"])
         self.assertEqual(codes(side=16), ["stones-that-fit-no-ground"])
+        self.assertEqual(codes(ground="../rock", of="rock", edges=["north"]), ["bad-name", "ground-without-stones", "unused-stones"])
+        self.write_list("slabs", {"version": 1, "stones": {}, "frays": {}})
+        (self.root / "materials" / "slabs" / "stones.png").unlink()
+        self.assertEqual(self.codes(), ["empty-list"])
         self.assertEqual(codes(colours=2), ["picture-with-other-colours"])
         (self.root / "materials" / "slabs" / "stones.png").write_bytes(ROCK)
         self.assertEqual(self.codes(), ["changed-file"])

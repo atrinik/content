@@ -8,7 +8,7 @@ old pictures stay.
 |---|---|---|
 | Moving lava | `materials/lava/` | `ground-kinds.json` will name the kind `lava`, once a client can draw it |
 | Cooled lava | `cooled-lava` in `materials/ground/` | The same, with `cooled-lava` |
-| Lava rock and hedges | `lava` and `hedge` in `materials/` | `kinds.json` names both already. They are [`planned`](WALL_KINDS.md#materials-and-dyes) until a client can draw them |
+| Lava rock and hedges | `lava` and `hedge` in `materials/` | `kinds.json` names both already. They are [`planned`](WALL_KINDS.md#materials-and-dyes) until a client can draw them. So a client leaves out what is `planned`, even where it has the files |
 | Loose slabs | `materials/slabs/` | `slabs.json` there names 12 old pictures |
 
 ## Moving lava
@@ -19,7 +19,16 @@ moments. Draw it in the same way, by how far the land is. But it is no water:
 - no foam or pale line at the shore, no rings of rain, no glitter and no mirrored sky
 - no wet strip on the land beside it, and neither snow nor ice on it
 
-The crust is in the still pictures, so with movement turned off it still looks like lava.
+The crust is in the still pictures, so with movement turned off it still looks like lava. Some lava lies
+higher than the ground; it works like water at a height.
+
+## Snow and rain
+
+| | Snow | Ice | Puddles and rings of rain |
+|---|---|---|---|
+| Lava, cooled lava, lava rock and the stones at the shore (`border_lava_…`) | none, also none that reaches over from the next square | none | none |
+| Hedges | on top, as on other plants | none | none |
+| Loose slabs | like the road | like the road | like the road |
 
 ## Light that the night does not darken
 
@@ -37,7 +46,9 @@ its material, with the same size, repeat and margin.
 
 **It shows nothing that players should not see.** It is a colour in a picture, not a lamp: it lights
 nothing around it. A square that the server did not send, or sent as wholly dark, gets none. The light
-around lava and lava rock comes from the game, as before. Cooled lava has no light of its own.
+around lava and lava rock comes from the game, as before. Cooled lava has no light of its own. If the shape
+of a creature shows too clearly on a square that is almost dark, let the light fade to zero with the last
+bit of its brightness.
 
 ## Loose slabs
 
@@ -87,7 +98,8 @@ are part of `atrinik-content-<version>-materials.tar.gz`.
 `python3 tools/validate_wall_kinds.py --check`, part of `tools/validate.py`, checks the files of both lists
 as it does for water. It also fails if
 
-- a light has another size than the picture of its ground or material, or there is none
+- a light has another size than the picture of its ground or material, or that is not there
+- `light`, `stones` or `frays` is empty
 - `stones` has another size than the picture of its ground, or no old picture uses it
 - `frays` names an old picture that is not in the art, a ground without `stones`, or two edges that do not
   meet

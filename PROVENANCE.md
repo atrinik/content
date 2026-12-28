@@ -27,7 +27,8 @@ The pictures of items in `materials/items/` were drawn from 3D models that are n
 Its `credits.md` names the CC0 1.0 packs behind some of them; the others are Atrinik's own.
 The pictures of water in `materials/water/` and of lava in `materials/lava/` were drawn by code, without a
 source. The picture in `materials/slabs/` was calculated from the ground `cobbles`. The materials `lava` and
-`hedge` and the puddles in `materials/objects/` were drawn by code, too.
+`hedge`, the puddles, the marks in the floor, the eyes and the stones that shoot in `materials/objects/` were
+drawn by code, too. The sides of those stones come from the material `grey-blocks`.
 
 ## Clean-room M1 evidence
 

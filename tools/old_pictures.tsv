@@ -800,10 +800,10 @@ dia_icor.101	All else	waits	0	0
 dice.101	All else	waits	0	0
 diploma.101	All else	waits	0	0
 dir_signs.111	Lamps, fences, doors and signs	waits	0	0
-director.111	Edges and stains on the ground	old	1	0
-director.131	Edges and stains on the ground	old	1	0
-director.151	Edges and stains on the ground	old	1	0
-director.171	Edges and stains on the ground	old	1	0
+director.111	Edges and stains on the ground	waits	1	0
+director.131	Edges and stains on the ground	waits	1	0
+director.151	Edges and stains on the ground	waits	1	0
+director.171	Edges and stains on the ground	waits	1	0
 dirt.101	All else	waits	0	0
 dirt_floor1.101	Edges and stains on the ground	waits	992	172
 dirt_floor2.101	Edges and stains on the ground	waits	905	203
@@ -923,7 +923,7 @@ exit_green.101	Stairs, ladders and bridges	waits	13	1
 eye.101	All else	waits	0	0
 eye_gazer.101	All else	waits	1	0
 eye_newt.101	All else	waits	3	0
-eyes.101	All else	old	2	0
+eyes.101	All else	waits	2	0
 fairy	Creatures and people	old	2	0
 fairy2	Creatures and people	old	2	0
 falchion.101	All else	waits	0	0
@@ -1304,7 +1304,7 @@ fmask_ruin1_s3.101	Edges and stains on the ground	waits	145	4
 fmask_ruin1_s4.101	Edges and stains on the ground	waits	141	9
 fmask_ruin1a.111	Edges and stains on the ground	waits	15	0
 fmask_ruin1a.131	Edges and stains on the ground	waits	16	0
-fmask_snowflake.101	Edges and stains on the ground	old	0	0
+fmask_snowflake.101	Edges and stains on the ground	waits	0	0
 fog.111	Edges and stains on the ground	waits	20	0
 food.101	All else	waits	0	0
 food_fish.101	All else	waits	2	0
@@ -1907,7 +1907,7 @@ mace_spiked_war.101	All else	waits	0	0
 mace_war.101	All else	waits	0	0
 magic_missile.111	Effects	old	0	0
 magic_portal.111	Stairs, ladders and bridges	waits	0	0
-magic_wall.111	All else	old	2	0
+magic_wall.111	All else	waits	2	0
 mailbox.101	All else	waits	21	4
 mandragora	Creatures and people	old	0	0
 marker.111	All else	waits	2	0
@@ -2822,10 +2822,10 @@ spetum.101	All else	waits	0	0
 spider	Creatures and people	waits	13	0
 spider_web.111	Plants and litter	waits	135	0
 spider_widow	Creatures and people	waits	13	0
-spinner.121	Edges and stains on the ground	old	1	0
-spinner.131	Edges and stains on the ground	old	1	0
-spinner.151	Edges and stains on the ground	old	1	0
-spinner.161	Edges and stains on the ground	old	1	0
+spinner.121	Edges and stains on the ground	waits	1	0
+spinner.131	Edges and stains on the ground	waits	1	0
+spinner.151	Edges and stains on the ground	waits	1	0
+spinner.161	Edges and stains on the ground	waits	1	0
 splint_mail.101	All else	waits	0	0
 sr_ring1.101	All else	waits	0	0
 sstone.101	All else	waits	0	0

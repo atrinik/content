@@ -594,8 +594,13 @@ def _check_liquid(folder: Path, schema: Mapping[str, Any], report: Report) -> se
     pairs = [(depth, RGB) for depths in described["kinds"].values() for depth in depths]
     # What shines on ground and walls lies exactly over their pictures.
     for place, lights in described.get("light", {}).items():
+        if not lights:
+            report.add("empty-list", file=f"{folder.name}/{about}", list=place)
         for name, light in lights.items():
             pairs.append((light, RGBA))
+            if not NAME.fullmatch(name):
+                report.add("bad-name", file=f"{folder.name}/{about}", name=name)
+                continue
             material = folder.parent / (GROUND if place == "ground" else "") / f"{name}.json"
             if light["full"]["size"] != _size_of_material(material):
                 report.add("light-that-fits-no-picture", file=f"{folder.name}/{light['full']['file']}", material=name)
@@ -624,8 +629,13 @@ def _check_slabs(root: Path, folder: Path, schema: Mapping[str, Any], report: Re
     if described is None:
         return {path.name for path in folder.iterdir()}
     stones = described["stones"]
+    for name in ("stones", "frays"):
+        if not described[name]:
+            report.add("empty-list", file=f"{folder.name}/{about}", list=name)
     for ground, picture in stones.items():
-        if picture["size"] != _size_of_material(folder.parent / GROUND / f"{ground}.json"):
+        if not NAME.fullmatch(ground):
+            report.add("bad-name", file=f"{folder.name}/{about}", name=ground)
+        elif picture["size"] != _size_of_material(folder.parent / GROUND / f"{ground}.json"):
             report.add("stones-that-fit-no-ground", ground=ground)
     pictures = {path.stem for path in (root / "arch").rglob("*.png")}
     for name, fray in described["frays"].items():

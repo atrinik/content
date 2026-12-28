@@ -9,7 +9,7 @@ Author: Seraphina Studios. Licence: CC-BY-4.0.
 - Fantasy Props MegaKit, Stylized Nature MegaKit and Medieval Village MegaKit by Quaternius, CC0 1.0, https://quaternius.com. The models were reshaped and coloured anew.
 - Wood: the photograph Planks 037 A by ambientCG, CC0 1.0, https://ambientcg.com/view?id=Planks037A
 - Rock: the photograph Rock Face 03 by Dario Barresi and Rico Cilliers, Poly Haven, CC0 1.0, https://polyhaven.com/a/rock_face_03
-- Everything else is own work, also where the table names a pack: flames, candle poles, flasks, cups and flower heads.
+- Everything else is own work, also where the table names a pack: flames, candle poles, flasks and cups; for the five flowers with petals from the pack also their leaves and stems.
 
 No old picture of the game was used as a source.
 
@@ -116,14 +116,14 @@ No old picture of the game was used as a source.
 | fern-small | Stylized Nature MegaKit | Fern_1 | - |
 | fern-tall | Stylized Nature MegaKit | Fern_1 | - |
 | fern-wide | Stylized Nature MegaKit | Fern_1 | - |
-| flower-high-orange | own work | - | - |
-| flower-high-violet | own work | - | - |
-| flower-low-yellow | own work | - | - |
-| flower-middle-violet | own work | - | - |
+| flower-high-orange | Stylized Nature MegaKit | petals from its picture Flowers.png | - |
+| flower-high-violet | Stylized Nature MegaKit | petals from its picture Flowers.png | - |
+| flower-low-yellow | Stylized Nature MegaKit | petals from its picture Flowers.png | - |
+| flower-middle-violet | Stylized Nature MegaKit | petals from its picture Flowers.png | - |
 | flower-spike-blue | Stylized Nature MegaKit | Flower_4_Single, Grass_Wispy_Short | - |
 | flower-spike-purple | Stylized Nature MegaKit | Flower_4_Single, Grass_Wispy_Short | - |
 | flower-spike-violet | Stylized Nature MegaKit | Flower_4_Single, Grass_Wispy_Short | - |
-| flower-tiny-orange | own work | - | - |
+| flower-tiny-orange | Stylized Nature MegaKit | petals from its picture Flowers.png | - |
 | grate-iron-corner-post | Medieval Village MegaKit | Prop_MetalFence_Ornament | - |
 | grate-iron-corner-post | own work | - | Rock Face 03 |
 | grate-iron-east | Medieval Village MegaKit | Prop_MetalFence_Ornament | - |

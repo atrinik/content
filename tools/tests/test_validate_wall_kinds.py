@@ -453,6 +453,70 @@ class ValidateWallKindsTest(unittest.TestCase):
         self.things(sheet={"sheets": {"full": size, "half": size}})
         self.assertEqual(self.codes(), ["size-of-picture"])
 
+    def objects(self, pictures=None, kinds=("bed", "tree"), place=None) -> None:
+        """Write a piece of furniture, a plant, their table and their record."""
+
+        self.draw("indoors/bed.101")
+        self.draw("outdoors/tree.101")
+        folder = self.root / "materials" / "objects"
+        folder.mkdir(exist_ok=True)
+        for name, kind in zip(("indoors", "outdoors"), kinds):
+            size = {"size": [8, 8], "color": f"{name}.png", "relief": f"{name}-relief.png"}
+            whole = [1, 1, 4, 5, 2, 5]
+            about = {
+                "format": 1, "detail": 2, "sheets": {"full": size, "half": size},
+                "kinds": {kind: {"lies": False, "variants": [{"full": place or whole, "half": whole}]}},
+            }
+            (folder / f"{name}.json").write_text(json.dumps(about), encoding="utf-8")
+            (folder / f"{name}.png").write_bytes(RELIEF)
+            (folder / f"{name}-relief.png").write_bytes(ROCK)
+        for file in ("COPYING", "credits.md"):
+            (folder / file).write_text("Free.", encoding="utf-8")
+        outputs = {
+            path.name: hashlib.sha256(path.read_bytes()).hexdigest()
+            for path in folder.iterdir() if path.name not in ("COPYING", "materials.provenance.json")
+        }
+        (folder / "materials.provenance.json").write_text(json.dumps({"outputs": outputs}), encoding="utf-8")
+        table = {"version": 1, "pictures": pictures or {"bed.101": {"kind": "bed"}, "tree.101": {"kind": "tree"}}}
+        (self.root / "materials" / "object-kinds.json").write_text(json.dumps(table), encoding="utf-8")
+
+    def test_objects_replace_old_pictures(self):
+        self.objects()
+        self.assertEqual(self.codes(), [])
+        self.objects({"bed.101": {"kind": "bed", "raised": "tree", "lowers": 8}})
+        self.assertEqual(self.codes(), [])
+        bed = {"bed.101": {"kind": "bed"}}
+        for more, code in (
+            ({"gone.101": {"kind": "tree"}}, "no-such-picture"),
+            ({"tree.101": {"kind": "tree", "raised": "gone"}}, "unknown-object"),
+            ({}, "unused"),
+            ({"tree.101": {"raised": "tree"}}, "object-schema"),
+        ):
+            self.objects({**bed, **more})
+            self.assertEqual(self.codes(), [code], more)
+        self.objects({"bed.101": {"kind": "bed"}}, kinds=("bed", "bed"))
+        self.assertEqual(self.codes(), ["object-in-both-sheets"])
+
+    def test_the_files_of_objects_are_whole(self):
+        folder = self.root / "materials" / "objects"
+        self.objects(place=[5, 1, 4, 5, 2, 2])
+        self.assertEqual(self.codes(), ["place-of-thing"])
+        self.objects()
+        (folder / "outdoors.png").write_bytes(ROCK)
+        found = validate(self.root)["diagnostics"]
+        self.assertIn("objects/outdoors.png", [one.get("file") for one in found if one["code"] == "picture-without-alpha"])
+        (folder / "outdoors.png").unlink()
+        self.assertEqual(self.codes(), ["missing-file", "record-of-another-file"])
+        self.objects()
+        (folder / "old.png").write_bytes(ROCK)
+        self.assertEqual(self.codes(), ["file-of-no-material"])
+        (folder / "old.png").unlink()
+        (folder / "outdoors.json").unlink()
+        self.assertEqual(self.codes(), ["sheet-schema"])
+        self.objects()
+        (self.root / "materials" / "object-kinds.json").unlink()
+        self.assertEqual(self.codes(), ["object-schema"])
+
     def items(self, **changes) -> None:
         """Write one item, what it was coloured from, and their record."""
 

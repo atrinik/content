@@ -1,4 +1,4 @@
-# Pictures of furniture, plants, rocks, lamps, ships, stairs and more
+# Pictures of furniture, plants, rocks, lamps, ships, carts, stairs and more
 
 `materials/objects/` has new pictures of what stands in the world, and `materials/object-kinds.json`
 says which old picture gets which. Most were drawn from the [3D models](MODELS.md), for clients that
@@ -7,10 +7,10 @@ draw the world from pictures. Some come from changed copies of the models, so th
 
 ## The table
 
-`pictures` has the whole names of 396 old pictures, such as `bed_1a.111`. Each says
+`pictures` has the whole names of 522 old pictures, such as `bed_1a.111`. Each says
 
 - `kind`: the new picture, a name in `indoors.json`, `outdoors.json`, `ship-and-more.json`,
-  `stairs-and-bridges.json` or `firs.json`. Each name is in only one.
+  `ship-hull-and-masts.json`, `stairs-and-bridges.json` or `firs.json`. Each name is in only one.
 - `raised`: another one for a thing that stands higher than the ground, with `z` above 0. Only candles
   have it: the tall candlestick stands on the floor, the short one on a table.
 - `lowers`: how many pixels lower the top of the new picture is than that of the old one. Only the
@@ -82,9 +82,10 @@ Values to test with, for seed 7 and the weights 34, 33, 33:
 
 ## The pictures
 
-356 pictures of 348 kinds are in five sheets: `indoors.png` with furniture, chests, doors, torches and
+482 pictures of 474 kinds are in six sheets: `indoors.png` with furniture, chests, doors, torches and
 candles, `outdoors.png` with trees, bushes, plants, mushrooms, rocks, fences and grates,
-`ship-and-more.png` with parts of ships, lamps, bones, branches and flowers,
+`ship-and-more.png` with rails, bows and ropes of ships, lamps, bones, branches and flowers,
+`ship-hull-and-masts.png` with hull, deck, masts, sails, rigging, rudders and wheels of ships, and carts,
 `stairs-and-bridges.png` with stairs, ladders, shafts and bridges, and `firs.png` with firs and spruces.
 All have a relief and a half size. The lists have the same form as the one for [plants on the ground](GROUND_THINGS.md#the-pictures), `schemas/thing-kinds-v1/things.schema.json`,
 and all rules there hold here too, such as never to mirror a picture.
@@ -94,8 +95,8 @@ and all rules there hold here too, such as never to mirror a picture.
   has it in the right place already. An old picture ends 12 pixels below that middle.
 - **A kind with several `variants`**, the large rock, the climbers and the twigs on walls: choose by the
   place on the map, so that a square looks the same each time.
-- **`lies` is true for 49 kinds:** holes, shafts, stairs that go down, and all planks of bridges, also
-  those with a ladder, a rail or a post. People walk on them, so draw them right after the ground. Drawn
+- **`lies` is true for 126 kinds:** holes, shafts, stairs that go down, hull and deck of ships, and all
+  planks of bridges, also those with a ladder, a rail or a post. People walk on them, so draw them right after the ground. Drawn
   as standing things, they would cut off the feet of somebody who comes in from the north or west.
 - **A soft shadow at the foot is part of the picture.** The long shadow of the sun, which the old trees
   have painted in, is not.
@@ -114,9 +115,11 @@ and all rules there hold here too, such as never to mirror a picture.
   draws the tables has to draw these things lower, by `lowers`, whatever their `sub_layer`. What hangs
   on a wall in the same square stays where it is. None of these things is in the area where new
   characters begin. The maps stay as they are, because Classic uses them too.
-- **Ships are not complete yet.** Rails, bow, furled sails, bollards and ropes are new. Hull, deck,
-  masts, short sails, steering wheels and rigging keep their old pictures. They fit in shape and place,
-  but the new wood is a calmer brown, and `tackelage_*_low` still has a piece of the old rail in it.
+- **Ships are complete, so change them as a whole.** Hull and deck, the kinds that begin with `hull-`, are one
+  model cut along the squares: the planks run on from one square to the next, and new pieces do not fit
+  beside old ones. The wood of rails, masts and rigging goes with it.
+- **The two large carts**, `wagon_big.131` and `.151`, stand on 2 by 2 squares and are one picture. Draw it from
+  the one square that has the cart in the map; the cart is then in the middle of its four squares.
 - **A rope to the land** takes three squares: the bollard with the rope (`bollard_tied_*_1`), the rope,
   and the open rail.
 - **Stairs that go up** have two halves on two squares: `stairs_stone_up` is the lower one, and

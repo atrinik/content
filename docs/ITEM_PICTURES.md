@@ -48,6 +48,7 @@ The new name is one in `pictures` of `items.json`. Its form is
 - **`only_in_bags` names icons that must not stand on a map.** `pillar_blue10.101` and `tree_branch1.101`
   are the pictures of two items for quests, and also of a pillar and of twigs on the ground, which look
   different. There they keep the old picture, or get the one of `materials/object-kinds.json`.
+  `broom.111` and `broom.171` lean on walls, to the left or right, and the icon lies slanted.
 - **`materials/object-kinds.json` goes first for what is on a map.** `barrel2.101` and `tree_branch1.101`
   are in both: that table has the barrel and the twigs that are there, and this one the icons for bags
   and lists.

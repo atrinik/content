@@ -9,7 +9,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from tools.validate_wall_kinds import _unsupported, looks, main, validate
+from tools.validate_wall_kinds import ROOT, _unsupported, looks, main, validate
 
 
 ARCHETYPES = """Object stone
@@ -77,6 +77,114 @@ TABLE = {
             "height": 24, "eave": 3, "material": "stone",
         },
     ],
+}
+
+# The looks of mixed trees, rocks and other things, in the order that decides which one stands where.
+KEPT = {
+    "au_tree1.101": ("tree-ball", "tree-ball-b", "tree-ball-2"),
+    "au_tree2.101": ("tree-airy-big", "tree-airy-big-b", "tree-airy-big-2"),
+    "au_tree3.101": ("autumn-fir-boughs", "autumn-fir-needles", "autumn-fir-dense"),
+    "crystal_purple.101": ("crystals-purple", "crystals-purple-2"),
+    "crystal_purple_s.101": ("crystals-small-purple", "crystals-small-purple-2"),
+    "crystal_red.101": ("crystals-red", "crystals-red-2"),
+    "crystal_red_s.101": ("crystals-small-red", "crystals-small-red-2"),
+    "lo_tree1.101": ("tree-old-round", "tree-old-round-2"),
+    "lo_tree2.101": ("tree-old-bent", "tree-old-bent-2"),
+    "lo_tree3.101": ("tree-old-slim", "tree-old-slim-2"),
+    "lo_tree4.101": ("willow-with-roots", "willow-with-roots-b", "willow-with-roots-c"),
+    "lo_tree5.101": ("tree-ancient-moss", "tree-ancient-moss-2", "tree-ancient-moss-3"),
+    "lo_tree6.101": ("tree-ancient-rocks", "tree-ancient-rocks-2", "tree-ancient-rocks-3"),
+    "lo_tree7.101": ("tree-giant", "tree-giant-2", "tree-giant-3"),
+    "pillar_blue7.101": ("ice-slim", "ice-slim-2", "ice-slim-3"),
+    "reed_small_m1.101": ("reeds-1", "reeds-2", "reeds-3", "reeds-4", "reeds-5", "reeds-6"),
+    "reed_small_m10.101": ("reeds-side-1", "reeds-side-2", "reeds-side-3"),
+    "reed_small_m11.101": ("reeds-side-1-4", "reeds-side-2-4", "reeds-side-3-4"),
+    "reed_small_m2.101": ("reeds-corner-1", "reeds-corner-2", "reeds-corner-3"),
+    "reed_small_m3.101": ("reeds-corner-1-4", "reeds-corner-2-4", "reeds-corner-3-4"),
+    "reed_small_m4.101": ("reeds-corner-1-3", "reeds-corner-2-3", "reeds-corner-3-3"),
+    "reed_small_m5.101": ("reeds-corner-1-2", "reeds-corner-2-2", "reeds-corner-3-2"),
+    "reed_small_m6.101": ("reeds-few-1", "reeds-few-2"),
+    "reed_small_m7.101": ("reeds-few-2-2", "reeds-few-1-2"),
+    "reed_small_m8.101": ("reeds-side-1-3", "reeds-side-2-3", "reeds-side-3-3"),
+    "reed_small_m9.101": ("reeds-side-1-2", "reeds-side-2-2", "reeds-side-3-2"),
+    "rock1.101": ("rock-low", "rock-low-2"),
+    "rock2.101": ("rock-in-dry-grass", "rock-in-dry-grass-2"),
+    "rock_big1.101": ("boulder-1", "boulder-2", "boulder-3", "boulder-1-2"),
+    "rock_big1_snow.101": ("boulder-1-snow-half", "boulder-2-snow-half"),
+    "rock_big1_snow2.101": ("boulder-1-snow-deep", "boulder-2-snow-deep"),
+    "rock_big1_snow3.101": ("boulder-2-snow-half-2", "boulder-1-snow-half-2"),
+    "rock_big3.101": ("boulder-2-2", "boulder-3-2", "boulder-1-3", "boulder-2-3"),
+    "rock_big3_snow.101": ("boulder-1-snow-half-3", "boulder-2-snow-half-3"),
+    "rock_big3_snow2.101": ("boulder-2-snow-little", "boulder-1-snow-little"),
+    "rock_big3_snow3.101": ("boulder-2-snow-deep-2", "boulder-1-snow-deep-2"),
+    "rock_wall1.101": ("spire-blue", "spire-blue-2", "spire-blue-3"),
+    "rock_wall6.101": ("crag-blue-1", "crag-blue-2", "crag-blue-3"),
+    "rock_wall7.101": ("crag-blue-2-2", "crag-blue-3-2", "crag-blue-1-2"),
+    "rock_wall8.101": ("crag-blue-3-3", "crag-blue-1-3", "crag-blue-2-3"),
+    "snowy_autree2.101": ("tree-ball-snow", "tree-ball-snow-2"),
+    "snowy_burnedtree1.101": ("burnt-tree-snow-1", "burnt-tree-snow-2", "burnt-tree-snow-3"),
+    "snowy_burnedtree2.101": ("burnt-tree-white-1", "burnt-tree-white-2", "burnt-tree-white-3"),
+    "snowy_pinetree1.101": ("snowy-fir-boughs-narrow", "snowy-fir-needles-narrow", "snowy-fir-dense"),
+    "snowy_pinetree2.101": (
+        "snowy-fir-boughs-narrow-white", "snowy-fir-needles-narrow-white", "snowy-fir-dense-white",
+    ),
+    "snowy_tree1.101": ("tree-leafy-snow", "tree-leafy-snow-2"),
+    "snowy_tree2.101": ("tree-leafy-snow-3", "tree-leafy-snow-4"),
+    "snowy_tree_big1.101": ("snowy-fir-boughs", "snowy-fir-needles", "snowy-fir-dense-wide"),
+    "snowy_tree_big2.101": ("snowy-fir-boughs-white", "snowy-fir-needles-white", "snowy-fir-dense-wide-white"),
+    "snowy_treeb1.101": ("snowy-blue-fir-boughs-small", "snowy-blue-fir-needles-small"),
+    "trash_wood1.101": ("broken-boards", "broken-boards-2"),
+    "trash_wood2.101": ("broken-boards-few", "broken-boards-few-2"),
+    "tree20.101": ("tree-loose-yellow", "tree-loose-b-yellow"),
+    "tree21.101": ("tree-loose-orange", "tree-loose-b-orange"),
+    "tree22.101": ("tree-loose-lime", "tree-loose-b-lime"),
+    "tree23.101": ("tree-loose-green", "tree-loose-b-green"),
+    "tree24.101": ("tree-loose-copper", "tree-loose-b-copper"),
+    "tree25.101": ("tree-loose-gold", "tree-loose-b-gold"),
+    "tree26.101": ("tree-leafy-thin", "tree-leafy-thin-2"),
+    "tree27.101": ("tree-bare", "tree-bare-2"),
+    "tree28.101": ("tree-leafy-green", "tree-leafy-b-green", "tree-leafy-green-2"),
+    "tree29.101": ("tree-leafy-gold", "tree-leafy-b-gold", "tree-leafy-gold-2"),
+    "tree31.101": ("tree-leafy-lime", "tree-leafy-b-lime", "tree-leafy-lime-2"),
+    "tree32.101": ("blue-fir-boughs-dark", "blue-fir-needles-dark", "blue-fir-dense-dark"),
+    "tree33.101": ("spruce-needles-dark", "spruce-boughs-dark", "spruce-dense-dark"),
+    "tree34.101": ("tree-red", "tree-red-2"),
+    "tree35.101": ("spruce-needles-small", "spruce-boughs-small", "spruce-dense-small"),
+    "tree39.101": ("shrub-tree-orange", "shrub-tree-b-orange"),
+    "tree40.101": ("shrub-tree-yellow", "shrub-tree-b-yellow"),
+    "tree41.101": ("shrub-tree-pale", "shrub-tree-b-pale"),
+    "tree42.101": ("shrub-tree-pale-2", "shrub-tree-b-pale-2"),
+    "tree44.101": ("blue-fir-boughs-green", "blue-fir-needles-green", "blue-fir-dense-green"),
+    "tree45.101": ("spruce-needles", "spruce-boughs", "spruce-dense"),
+    "tree47.101": ("palm", "palm-2"),
+    "tree48.101": ("blue-fir-boughs-small", "blue-fir-needles-small"),
+    "tree_a_03.101": ("cypress-green", "cypress-b-green"),
+    "tree_a_03.102": ("cypress-green", "cypress-b-green"),
+    "tree_a_03.103": ("cypress-green", "cypress-b-green"),
+    "tree_a_03.104": ("cypress-green", "cypress-b-green"),
+    "tree_a_04.101": ("birch-small-green", "birch-small-b-green"),
+    "tree_a_04.102": ("birch-small-green", "birch-small-b-green"),
+    "tree_a_04.103": ("birch-small-green", "birch-small-b-green"),
+    "tree_a_04.104": ("birch-small-green", "birch-small-b-green"),
+    "tree_a_07.101": ("cypress-olive", "cypress-b-olive"),
+    "tree_a_07.102": ("cypress-olive", "cypress-b-olive"),
+    "tree_a_07.103": ("cypress-olive", "cypress-b-olive"),
+    "tree_a_07.104": ("cypress-olive", "cypress-b-olive"),
+    "tree_a_08.101": ("birch-small-blue", "birch-small-b-blue"),
+    "tree_a_08.102": ("birch-small-blue", "birch-small-b-blue"),
+    "tree_a_08.103": ("birch-small-blue", "birch-small-b-blue"),
+    "tree_a_08.104": ("birch-small-blue", "birch-small-b-blue"),
+    "tree_b.101": ("sapling", "sapling-2"),
+    "tree_big2.101": ("tree-airy", "tree-airy-b", "tree-airy-2"),
+    "tree_big4.101": ("fir-needles-small", "fir-boughs-small", "fir-dense-small"),
+    "tree_big4b.101": ("fir-needles", "fir-boughs", "fir-dense-wide"),
+    "tree_big5.101": ("fir-needles-small-2", "fir-boughs-small-2", "fir-dense-small-2"),
+    "tree_big5b.101": ("fir-needles-narrow", "fir-boughs-narrow", "fir-dense"),
+    "tree_big7.101": ("poplar", "poplar-b"),
+    "tree_big7b.101": ("poplar-2", "poplar-b-2"),
+    "tree_burned4.101": ("burnt-tree-1", "burnt-tree-2", "burnt-tree-3"),
+    "tree_huge.101": ("tree-huge", "tree-huge-2"),
+    "tree_huge2.101": ("tree-huge-3", "tree-huge-4"),
 }
 
 
@@ -453,6 +561,139 @@ class ValidateWallKindsTest(unittest.TestCase):
         self.things(sheet={"sheets": {"full": size, "half": size}})
         self.assertEqual(self.codes(), ["size-of-picture"])
 
+    def objects(self, pictures=None, kinds=("bed", "tree", "bow", "fir"), nothing=None, place=None, mixes=None) -> None:
+        """Write a piece of furniture, a plant, their table and their record."""
+
+        self.draw("indoors/bed.101")
+        self.draw("outdoors/tree.101")
+        self.draw("ship/bow.101")
+        self.draw("ship/bow_end.101")
+        self.draw("trees/fir.101")
+        folder = self.root / "materials" / "objects"
+        folder.mkdir(exist_ok=True)
+        for name, kind in zip(("indoors", "outdoors", "ship-and-more", "firs"), kinds, strict=True):
+            size = {"size": [8, 8], "color": f"{name}.png", "relief": f"{name}-relief.png"}
+            whole = [1, 1, 4, 5, 2, 5]
+            about = {
+                "format": 1, "detail": 2, "sheets": {"full": size, "half": size},
+                "kinds": {kind: {"lies": False, "variants": [{"full": place or whole, "half": whole}]}},
+            }
+            (folder / f"{name}.json").write_text(json.dumps(about), encoding="utf-8")
+            (folder / f"{name}.png").write_bytes(RELIEF)
+            (folder / f"{name}-relief.png").write_bytes(ROCK)
+        for file in ("COPYING", "credits.md"):
+            (folder / file).write_text("Free.", encoding="utf-8")
+        outputs = {
+            path.name: hashlib.sha256(path.read_bytes()).hexdigest()
+            for path in folder.iterdir() if path.name not in ("COPYING", "materials.provenance.json")
+        }
+        (folder / "materials.provenance.json").write_text(json.dumps({"outputs": outputs}), encoding="utf-8")
+        pictures = pictures or {"bed.101": {"kind": "bed"}, "tree.101": {"kind": "tree"}}
+        pictures = {"bow.101": {"kind": "bow"}, **pictures}
+        table = {"version": 1, "pictures": pictures, **({} if nothing is None else {"shows_nothing": nothing})}
+        (self.root / "materials" / "object-kinds.json").write_text(json.dumps(table), encoding="utf-8")
+        mixes = mixes or {"fir.101": self.mix(("fir", 60), ("bow", 40))}
+        table = {"version": 1, "pictures": mixes}
+        (self.root / "materials" / "object-mixes.json").write_text(json.dumps(table), encoding="utf-8")
+
+    @staticmethod
+    def mix(*looks) -> dict:
+        return {"seed": 7, "of": [{"look": look, "weight": weight} for look, weight in looks]}
+
+    def test_some_old_pictures_get_several_looks(self):
+        good = self.mix(("fir", 60), ("tree", 40))
+        for mixes, code in (
+            ({"fir.101": good, "gone.101": good}, "no-such-picture"),
+            ({"fir.101": good, "bow.101": good}, "picture-in-two-tables"),
+            ({"fir.101": self.mix(("fir", 60), ("tree", 41))}, "weights-not-100"),
+            ({"fir.101": self.mix(("fir", 60), ("tree", 20), ("gone", 20))}, "unknown-object"),
+            ({"fir.101": self.mix(("fir", 60), ("fir", 40))}, "look-twice"),
+            ({"fir.101": self.mix(("fir", 100))}, "object-schema"),
+            ({"fir.101": self.mix(("fir", 100), ("tree", 0))}, "object-schema"),
+            ({"fir.101": {**good, "seed": 2**53}}, "object-schema"),
+            ({"bow_end.101": good}, "picture-in-two-tables"),
+        ):
+            self.objects(mixes=mixes, nothing=["bow_end.101"])
+            self.assertEqual(self.codes(), [code], mixes)
+
+    def test_trees_keep_their_looks(self):
+        """A tree must never change, so neither may the seeds, the weights and the order of the looks."""
+
+        def mix(z):
+            z = (z ^ z >> 30) * 0xBF58476D1CE4E5B9 % 2**64
+            z = (z ^ z >> 27) * 0x94D049BB133111EB % 2**64
+            return z ^ z >> 31
+
+        def pick(entry, level, x, y):
+            value = mix(entry["seed"])
+            for part in (level, x, y):
+                value = mix(value ^ part % 2**64)
+            rest = value % sum(part["weight"] for part in entry["of"])
+            for part in entry["of"]:
+                rest -= part["weight"]
+                if rest < 0:
+                    return part["look"]
+
+        # The squares of the table in docs/OBJECT_PICTURES.md.
+        squares = [(0, 0, 0), (0, 1, 0), (0, 0, 1), (0, -1, -1), (0, 24, 0), (0, 1000, 2000), (1, 48, 1656), (-1, 48, 1656)]
+        mixes = json.loads((ROOT / "materials" / "object-mixes.json").read_text(encoding="utf-8"))["pictures"]
+        for picture, looks in KEPT.items():
+            weights, picks = {
+                2: ((50, 50), "01010100"), 3: ((34, 33, 33), "11120200"), 4: ((25, 25, 25, 25), "12121310"),
+                6: ((17, 17, 17, 17, 16, 16), "23241411"),
+            }[len(looks)]
+            self.assertEqual(
+                [(part["look"], part["weight"]) for part in mixes[picture]["of"]], [*zip(looks, weights, strict=True)]
+            )
+            self.assertEqual([pick(mixes[picture], *square) for square in squares], [looks[int(at)] for at in picks])
+        self.assertEqual(sorted(KEPT), sorted(mixes), "Add a new mix here, too.")
+
+    def test_objects_replace_old_pictures(self):
+        self.objects()
+        self.assertEqual(self.codes(), [])
+        self.objects({"bed.101": {"kind": "bed", "raised": "tree", "lowers": 8}})
+        self.assertEqual(self.codes(), [])
+        bed = {"bed.101": {"kind": "bed"}}
+        for more, code in (
+            ({"gone.101": {"kind": "tree"}}, "no-such-picture"),
+            ({"tree.101": {"kind": "tree", "raised": "gone"}}, "unknown-object"),
+            ({}, "unused"),
+            ({"tree.101": {"raised": "tree"}}, "object-schema"),
+        ):
+            self.objects({**bed, **more})
+            self.assertEqual(self.codes(), [code], more)
+        self.objects({"bed.101": {"kind": "bed"}}, kinds=("bed", "bed", "bow", "fir"))
+        self.assertEqual(self.codes(), ["object-in-two-sheets"])
+
+    def test_some_old_pictures_show_nothing(self):
+        self.objects(nothing=["bow_end.101"])
+        self.assertEqual(self.codes(), [])
+        for nothing, code in ((["gone.101"], "no-such-picture"), (["bow.101"], "shows-something"), ([1], "object-schema")):
+            self.objects(nothing=nothing)
+            self.assertEqual(self.codes(), [code], nothing)
+
+    def test_the_files_of_objects_are_whole(self):
+        folder = self.root / "materials" / "objects"
+        self.objects(place=[5, 1, 4, 5, 2, 2])
+        self.assertEqual(self.codes(), ["place-of-thing"])
+        self.objects()
+        (folder / "outdoors.png").write_bytes(ROCK)
+        found = validate(self.root)["diagnostics"]
+        self.assertIn("objects/outdoors.png", [one.get("file") for one in found if one["code"] == "picture-without-alpha"])
+        (folder / "outdoors.png").unlink()
+        self.assertEqual(self.codes(), ["missing-file", "record-of-another-file"])
+        self.objects()
+        (folder / "old.png").write_bytes(ROCK)
+        self.assertEqual(self.codes(), ["file-of-no-material"])
+        (folder / "old.png").unlink()
+        (folder / "outdoors.json").unlink()
+        self.assertEqual(self.codes(), ["file-of-no-material", "record-of-another-file", "unknown-object"])
+        (folder / "outdoors.json").write_text("{}", encoding="utf-8")
+        self.assertEqual(self.codes(), ["sheet-schema"])
+        self.objects()
+        (self.root / "materials" / "object-kinds.json").unlink()
+        self.assertEqual(self.codes(), ["object-schema"])
+
     def items(self, **changes) -> None:
         """Write one item, what it was coloured from, and their record."""
 
@@ -465,6 +706,7 @@ class ValidateWallKindsTest(unittest.TestCase):
             **changes,
         }
         (folder / "items.json").write_text(json.dumps(about), encoding="utf-8")
+        self.icons({"wall_stone.d.111": "pot_red"})
         for name in ("pot", "pot-half", *(name + end for name in about["pictures"] for end in ("", "-half"))):
             (folder / f"{name}.png").write_bytes(RELIEF)
         for name in ("pot-guide", "pot-half-guide"):
@@ -476,6 +718,119 @@ class ValidateWallKindsTest(unittest.TestCase):
             for path in folder.iterdir() if path.name not in ("COPYING", "materials.provenance.json")
         }
         (folder / "materials.provenance.json").write_text(json.dumps({"outputs": outputs}), encoding="utf-8")
+
+    def water(self) -> dict:
+        """Write water of one pixel for each side of a tile, and return its list."""
+
+        folder = self.root / "materials" / "water"
+        folder.mkdir(exist_ok=True)
+
+        def draw(file: str, width: int, height: int, colours: int) -> dict:
+            data = ROCK[:16] + width.to_bytes(4, "big") + height.to_bytes(4, "big") + bytes((8, colours)) + ROCK[26:]
+            (folder / file).write_bytes(data)
+            return {
+                "file": file, "size": [width, height], "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(),
+            }
+
+        about = {
+            "version": 1,
+            "kinds": {
+                kind: [
+                    {
+                        "map_color": "#4a9094",
+                        "full": draw(f"{kind}-{depth}.png", 4, 2, 2), "half": draw(f"{kind}-{depth}-half.png", 2, 1, 2),
+                    }
+                    for depth in (1, 2, 3)
+                ]
+                for kind in ("lively", "calm", "dark")
+            },
+            "waves": {**draw("waves.png", 8, 8, 6), "moment": [4, 2], "columns": 2, "moments": 8},
+            "rings": {**draw("rings.png", 2, 8, 6), "moment": [2, 1], "columns": 1, "moments": 8},
+        }
+        for file in ("COPYING", "credits.md"):
+            (folder / file).write_text("Free.", encoding="utf-8")
+        (folder / "water.json").write_text(json.dumps(about), encoding="utf-8")
+        return about
+
+    def test_the_pictures_of_water_are_whole(self):
+        folder = self.root / "materials" / "water"
+        self.water()
+        self.assertEqual(self.codes(), [])
+        (folder / "waves.png").write_bytes(b"version https://git-lfs.github.com/spec/v1\n")
+        (folder / "calm-1.png").unlink()
+        rings = (folder / "rings.png").read_bytes()
+        (folder / "rings.png").write_bytes(rings[:-1] + bytes((rings[-1] ^ 1,)))
+        for file in ("COPYING", "credits.md"):
+            (folder / file).unlink()
+        (folder / "old.png").write_bytes(ROCK)
+        self.assertEqual(
+            [(one["code"], one["file"]) for one in self.report()["diagnostics"]],
+            [
+                ("missing-file", "water/COPYING"), ("missing-file", "water/credits.md"),
+                ("missing-file", "water/calm-1.png"), ("changed-file", "water/waves.png"),
+                ("changed-file", "water/rings.png"), ("file-of-no-material", "water/old.png"),
+            ],
+        )
+
+    def test_the_list_of_water_fits_its_pictures(self):
+        def of(about: dict, *keys) -> dict:
+            for key in keys:
+                about = about[key]
+            return about
+
+        calm = ("kinds", "calm", 0)
+        for keys, change, code in (
+            ((*calm, "half"), {"size": [2, 2]}, ["half-of-another-size", "size-of-picture"]),
+            ((*calm, "full"), {"file": "calm-2.png"}, ["file-of-no-material", "picture-twice"]),
+            ((*calm, "full"), {"file": "../rock.png"}, ["water-schema"]),
+            (calm, {"map_color": "blue"}, ["water-schema"]),
+            (("kinds",), {"frozen": []}, ["water-schema"]),
+            (("kinds",), {"calm": []}, ["water-schema"]),
+            (("waves",), {"columns": 3}, ["moments-outside-the-picture"]),
+            (("waves",), {"moments": 6}, ["moments-outside-the-picture"]),
+            (("waves",), {"moments": 9}, ["moments-outside-the-picture"]),
+            ((), {"version": 2}, ["water-schema"]),
+        ):
+            with self.subTest(keys=keys, change=change):
+                about = self.water()
+                of(about, *keys).update(change)
+                (self.root / "materials" / "water" / "water.json").write_text(json.dumps(about), encoding="utf-8")
+                self.assertEqual(self.codes(), code)
+        # Water is opaque, and what moves on it is not.
+        about = self.water()
+        waves = self.root / "materials" / "water" / "waves.png"
+        data = waves.read_bytes()[:25] + bytes((2,)) + waves.read_bytes()[26:]
+        waves.write_bytes(data)
+        about["waves"].update(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
+        (waves.parent / "water.json").write_text(json.dumps(about), encoding="utf-8")
+        self.assertEqual(self.codes(), ["picture-with-other-colours"])
+
+    def icons(self, pictures: dict, **more) -> None:
+        table = {"version": 1, "pictures": pictures, **more}
+        (self.root / "materials" / "item-kinds.json").write_text(json.dumps(table), encoding="utf-8")
+
+    def test_an_old_picture_of_an_item_gets_a_new_one(self):
+        self.items()
+        self.assertEqual(self.codes(), [])
+        for pictures, found in (
+            ({"gone.101": "pot_red"}, "no-such-picture"), ({"wall_stone.d.111": "gone"}, "unknown-item"),
+            ({"wall_stone.d.111": {"kind": "pot_red"}}, "icon-schema"), ({"wall_stone.d.111": "pot"}, "unknown-item"),
+        ):
+            with self.subTest(found):
+                self.icons(pictures)
+                self.assertEqual(self.codes(), [found])
+        for names, found in ((["wall_stone.d.111"], []), (["bed.101"], ["no-icon-for-the-bag"]), ([1], ["icon-schema"])):
+            with self.subTest(only_in_bags=names):
+                self.icons({"wall_stone.d.111": "pot_red"}, only_in_bags=names)
+                self.assertEqual(self.codes(), found)
+        self.icons({"wall_stone.d.111": "pot_red"})
+        path = self.root / "materials" / "items" / "items.json"
+        whole = path.read_text(encoding="utf-8")
+        path.write_text('{"version": 1, "pictures": null}', encoding="utf-8")
+        self.assertIn("icon-schema", self.codes())
+        path.write_text(whole, encoding="utf-8")
+        (self.root / "materials" / "item-kinds.json").unlink()
+        self.assertEqual(self.codes(), ["icon-schema"])
 
     def test_items_have_both_sizes_and_a_foot(self):
         folder = self.root / "materials" / "items"

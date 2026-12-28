@@ -75,6 +75,7 @@ class FigureFilesTest(unittest.TestCase):
         self.folder.mkdir(parents=True)
         for name in SHARED_FILES:
             (self.root / "figures" / name).write_text("Ann", encoding="utf-8")
+        self.has_of_its_own()
         self.files = {}
         for size in ("", ".half"):
             figure = whole(size)
@@ -85,6 +86,11 @@ class FigureFilesTest(unittest.TestCase):
             self.files |= {f"man{size}.figure.json": small, **parts}
         self.path = self.folder / "man.figure.json"
         self.write()
+
+    def has_of_its_own(self, *shapes: str) -> None:
+        own = [{"option": 4, "shape": name} for name in shapes]
+        peoples = [{"bodies": [{"figure": "man", "own": own}, {"figure": "woman", "own": [{"shape": "robe"}]}]}]
+        (self.root / "figures" / "choices.json").write_text(json.dumps({"peoples": peoples}), encoding="utf-8")
 
     def write(self) -> None:
         for name, value in self.files.items():
@@ -244,6 +250,26 @@ class FigureFilesTest(unittest.TestCase):
         before = {path.name: path.read_bytes() for path in self.folder.iterdir()}
         self.assertIn("3 parts", self.split_again())
         self.assertEqual({path.name: path.read_bytes() for path in self.folder.iterdir()}, before)
+
+    def test_what_a_body_has_of_its_own_stays_in_the_figure_file(self):
+        self.has_of_its_own("cloak", "hair_braid")
+        self.assertIn("2 parts", self.split_again())
+        small = json.loads(self.path.read_text(encoding="utf-8"))
+        # The stand-in comes along, and the tips are only for those who choose them.
+        self.assertEqual(set(small["shapes"]), {"skin", "hair", "hair_braid", "cloak", "cloak_over"})
+        self.assertEqual(list(small["parts"]), ["hair_braid", "robe"])
+        self.assertEqual(added_places(whole(), read_figure(self.path)[0]), [])
+
+    def test_the_real_bodies_have_their_own_pieces_in_the_figure_file(self):
+        figures = Path(__file__).resolve().parents[2] / "figures"
+        choices = json.loads((figures / "choices.json").read_text(encoding="utf-8"))
+        # A body that belongs to no people, such as that of a child, has nothing there.
+        bodies = {row["figure"] for people in choices["peoples"] for row in people["bodies"]}
+        self.assertLessEqual({"man", "woman", "dwarf_man"}, bodies)
+        for path in sorted(path for body in bodies for path in figures.glob(f"{body}/*.figure.json")):
+            own = figure_files.own_shapes(figures, path.parent.name)
+            self.assertTrue(own, path.name)
+            self.assertLessEqual(own, json.loads(path.read_text(encoding="utf-8"))["shapes"].keys(), path.name)
 
     def test_splitting_removes_a_part_that_is_gone(self):
         figure = whole()

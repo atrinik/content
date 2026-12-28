@@ -1,0 +1,528 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [807, 696],
+   "color": "outdoors.png",
+   "relief": "outdoors-relief.png"
+  },
+  "half": {
+   "size": [384, 421],
+   "color": "outdoors-half.png",
+   "relief": "outdoors-half-relief.png"
+  }
+ },
+ "kinds": {
+  "bush-1": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [110, 414, 116, 81, 47, 56],
+     "half": [231, 228, 61, 42, 25, 29]
+    }
+   ]
+  },
+  "bush-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [423, 498, 112, 70, 46, 44],
+     "half": [65, 317, 58, 37, 24, 23]
+    }
+   ]
+  },
+  "bush-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [360, 574, 109, 60, 45, 39],
+     "half": [27, 356, 56, 33, 23, 21]
+    }
+   ]
+  },
+  "climber-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [89, 498, 45, 72, 0, 56],
+     "half": [285, 275, 23, 38, 0, 29]
+    },
+    {
+     "full": [136, 498, 45, 71, 0, 57],
+     "half": [125, 317, 23, 37, 0, 29]
+    },
+    {
+     "full": [140, 643, 43, 50, 0, 36],
+     "half": [92, 392, 22, 27, 0, 19]
+    }
+   ]
+  },
+  "climber-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [72, 574, 45, 67, 45, 54],
+     "half": [2, 356, 23, 34, 23, 27]
+    },
+    {
+     "full": [537, 498, 45, 68, 45, 53],
+     "half": [295, 317, 23, 35, 23, 27]
+    },
+    {
+     "full": [721, 574, 46, 54, 46, 40],
+     "half": [344, 356, 23, 28, 23, 20]
+    }
+   ]
+  },
+  "fence-iron-corner-east-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [90, 315, 86, 96, 15, 65],
+     "half": [148, 167, 46, 50, 9, 33]
+    }
+   ]
+  },
+  "fence-iron-corner-east-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [433, 414, 131, 75, 60, 44],
+     "half": [2, 275, 68, 40, 31, 23]
+    }
+   ]
+  },
+  "fence-iron-corner-south-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 315, 86, 97, 60, 66],
+     "half": [100, 167, 46, 51, 31, 34]
+    }
+   ]
+  },
+  "fence-iron-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 498, 85, 74, 14, 43],
+     "half": [238, 275, 45, 39, 8, 22]
+    }
+   ]
+  },
+  "fence-iron-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [688, 414, 86, 75, 60, 44],
+     "half": [190, 275, 46, 40, 31, 23]
+    }
+   ]
+  },
+  "fern-middle": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [331, 414, 100, 76, 41, 55],
+     "half": [136, 275, 52, 40, 22, 28]
+    }
+   ]
+  },
+  "fern-small": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [698, 498, 83, 67, 32, 49],
+     "half": [249, 317, 44, 35, 17, 25]
+    }
+   ]
+  },
+  "fern-tall": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [371, 186, 122, 119, 55, 96],
+     "half": [255, 98, 63, 61, 28, 48]
+    }
+   ]
+  },
+  "fern-wide": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 414, 106, 82, 43, 60],
+     "half": [174, 228, 55, 43, 22, 31]
+    }
+   ]
+  },
+  "flower-high-orange": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [403, 315, 78, 89, 28, 76],
+     "half": [315, 167, 41, 47, 15, 39]
+    }
+   ]
+  },
+  "flower-high-violet": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [483, 315, 70, 87, 20, 76],
+     "half": [2, 228, 39, 45, 12, 39]
+    }
+   ]
+  },
+  "flower-low-yellow": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [654, 574, 65, 54, 18, 43],
+     "half": [269, 356, 36, 29, 11, 22]
+    }
+   ]
+  },
+  "flower-middle-violet": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [119, 574, 63, 65, 21, 54],
+     "half": [134, 356, 34, 33, 12, 27]
+    }
+   ]
+  },
+  "flower-spike-blue": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [495, 186, 90, 115, 37, 99],
+     "half": [320, 98, 47, 59, 20, 50]
+    }
+   ]
+  },
+  "flower-spike-purple": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [587, 186, 90, 115, 37, 99],
+     "half": [2, 167, 47, 59, 20, 50]
+    }
+   ]
+  },
+  "flower-spike-violet": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [679, 186, 90, 115, 37, 99],
+     "half": [51, 167, 47, 59, 20, 50]
+    }
+   ]
+  },
+  "flower-tiny-orange": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [279, 643, 51, 49, 18, 38],
+     "half": [116, 392, 29, 25, 11, 19]
+    }
+   ]
+  },
+  "grate-iron-corner-post": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [267, 2, 129, 131, 59, 96],
+     "half": [141, 2, 68, 68, 31, 49]
+    }
+   ]
+  },
+  "grate-iron-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 186, 85, 127, 14, 96],
+     "half": [161, 98, 45, 66, 8, 49]
+    }
+   ]
+  },
+  "grate-iron-east-post": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [398, 2, 97, 131, 26, 96],
+     "half": [211, 2, 51, 68, 14, 49]
+    }
+   ]
+  },
+  "grate-iron-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [285, 186, 84, 126, 59, 95],
+     "half": [208, 98, 45, 65, 31, 48]
+    }
+   ]
+  },
+  "grate-iron-south-post": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [691, 2, 96, 130, 59, 95],
+     "half": [2, 98, 51, 67, 31, 48]
+    }
+   ]
+  },
+  "mushroom-large-brown": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [562, 574, 90, 59, 33, 46],
+     "half": [170, 356, 48, 32, 18, 24]
+    }
+   ]
+  },
+  "mushrooms-patch-blue": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [183, 498, 118, 70, 50, 44],
+     "half": [310, 275, 61, 37, 26, 23]
+    }
+   ]
+  },
+  "mushrooms-patch-red": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [303, 498, 118, 70, 50, 44],
+     "half": [2, 317, 61, 37, 26, 23]
+    }
+   ]
+  },
+  "mushrooms-small": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [404, 643, 59, 43, 25, 26],
+     "half": [187, 392, 31, 24, 13, 14]
+    }
+   ]
+  },
+  "mushrooms-small-brown": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [465, 643, 59, 43, 25, 26],
+     "half": [220, 392, 31, 24, 13, 14]
+    }
+   ]
+  },
+  "mushrooms-small-orange": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [526, 643, 59, 43, 25, 26],
+     "half": [253, 392, 31, 24, 13, 14]
+    }
+   ]
+  },
+  "pebble-1": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [332, 643, 70, 43, 33, 23],
+     "half": [147, 392, 38, 24, 18, 13]
+    }
+   ]
+  },
+  "pebble-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [587, 643, 61, 33, 29, 17],
+     "half": [286, 392, 33, 19, 16, 10]
+    }
+   ]
+  },
+  "pebble-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [650, 643, 55, 30, 27, 15],
+     "half": [321, 392, 30, 18, 15, 9]
+    }
+   ]
+  },
+  "rock": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [288, 315, 113, 91, 54, 59],
+     "half": [254, 167, 59, 48, 28, 31]
+    },
+    {
+     "full": [555, 315, 132, 83, 68, 48],
+     "half": [43, 228, 68, 43, 35, 25]
+    },
+    {
+     "full": [178, 315, 108, 95, 64, 63],
+     "half": [196, 167, 56, 49, 33, 32]
+    }
+   ]
+  },
+  "rock-heap-1": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [566, 414, 120, 75, 44, 47],
+     "half": [72, 275, 62, 40, 23, 25]
+    }
+   ]
+  },
+  "rock-heap-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [584, 498, 112, 67, 48, 41],
+     "half": [150, 317, 58, 36, 25, 22]
+    }
+   ]
+  },
+  "stones-strewn": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [185, 643, 92, 49, 41, 26],
+     "half": [2, 392, 48, 27, 21, 14]
+    }
+   ]
+  },
+  "tree-1": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [143, 2, 122, 161, 57, 142],
+     "half": [76, 2, 63, 83, 29, 72]
+    }
+   ]
+  },
+  "tree-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 139, 182, 63, 159],
+     "half": [2, 2, 72, 94, 33, 81]
+    }
+   ]
+  },
+  "tree-point-green": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [497, 2, 95, 131, 49, 118],
+     "half": [264, 2, 50, 68, 26, 60]
+    }
+   ]
+  },
+  "tree-point-ochre": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [594, 2, 95, 131, 49, 118],
+     "half": [316, 2, 50, 68, 26, 60]
+    }
+   ]
+  },
+  "tree-round-green": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [89, 186, 96, 126, 45, 113],
+     "half": [55, 98, 51, 66, 24, 58]
+    }
+   ]
+  },
+  "tree-round-yellow": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [187, 186, 96, 126, 45, 113],
+     "half": [108, 98, 51, 66, 24, 58]
+    }
+   ]
+  },
+  "tuft-a": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [184, 574, 84, 62, 35, 42],
+     "half": [320, 317, 45, 34, 19, 22]
+    }
+   ]
+  },
+  "tuft-b": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [270, 574, 88, 61, 36, 42],
+     "half": [220, 356, 47, 32, 19, 21]
+    }
+   ]
+  },
+  "tuft-broad": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [689, 315, 114, 83, 48, 57],
+     "half": [113, 228, 59, 43, 25, 29]
+    }
+   ]
+  },
+  "tuft-broad-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [228, 414, 101, 78, 42, 54],
+     "half": [294, 228, 53, 41, 22, 28]
+    }
+   ]
+  },
+  "tuft-c": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [471, 574, 89, 60, 38, 39],
+     "half": [85, 356, 47, 33, 20, 21]
+    }
+   ]
+  },
+  "tuft-small-1": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 643, 69, 51, 27, 36],
+     "half": [52, 392, 38, 27, 15, 18]
+    }
+   ]
+  },
+  "tuft-small-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [73, 643, 65, 50, 26, 35],
+     "half": [307, 356, 35, 28, 14, 19]
+    }
+   ]
+  },
+  "tuft-tall": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 574, 68, 67, 25, 52],
+     "half": [210, 317, 37, 36, 14, 27]
+    }
+   ]
+  }
+ }
+}

@@ -96,12 +96,19 @@ class Pictures:
         }
         self.items = set(_load(materials / "items" / "items.json")["pictures"])
         lines = (root / "models3d" / "models.tsv").read_text(encoding="utf-8").splitlines()
-        self.models = {line.split("\t")[0] for line in lines[1:]}
+        self.replaced = {line.split("\t")[0] for line in lines[1:]}
+        icons = _load(materials / "item-kinds.json")
+        self.replaced |= icons["pictures"].keys() - set(icons.get("only_in_bags", ()))
+        for table in ("object-kinds.json", "object-mixes.json"):
+            self.replaced |= _load(materials / table)["pictures"].keys()
+        # Adults, and children and teens.
         self.people = {
             look["animation"]
             for people in _load(root / "figures" / "choices.json")["peoples"]
             for look in people["animations"]
         }
+        self.people |= _load(root / "figures" / "people.json")["people"].keys()
+        self.creatures = _load(root / "figures" / "creatures.json")["creatures"].keys()
         self.animations = load_animations(root)
 
     def wall(self, picture: str) -> Optional[str]:
@@ -185,20 +192,29 @@ def shown(fields: Mapping[str, Any], layer: str, art: Pictures) -> Optional[Show
     # The kinds of water have names of their own, but no pictures.
     animation, image = plain(fields.get("animation", "")), plain(fields.get("image", ""))
     if layer == "living":
-        who = animation or image
-        return Shown(who, NEW if who in art.people else OLD, _kind(who, layer)) if who else None
-    frames = art.frames(animation, DIRECTIONS.index(fields.get("direction", "none")))
+        if animation and (fields.get("is_animated") or not image):
+            state = NEW if animation in art.people else WAITS if animation in art.creatures else OLD
+            return Shown(animation, state, _kind(animation, layer))
+        # Somebody who does not move, or a thing with a will of its own, such as branches in the way.
+        return _seen(image, fields, "item", art)
+    # A lamp that is out has an animation too, for when it burns. Players see its picture until then.
+    moves = fields.get("is_animated") or fields.get("has_directions") or not image
+    frames = art.frames(animation, DIRECTIONS.index(fields.get("direction", "none"))) if moves else []
     if frames:
         # The pictures of a gate go from open to shut.
         picture = frames[-1 if fields.get("kind") == "gate" else 0]
     else:
         picture = image or animation
+    return _seen(picture, fields, layer, art)
+
+
+def _seen(picture: str, fields: Mapping[str, Any], layer: str, art: Pictures) -> Optional[Shown]:
     if not picture or picture.startswith("trans."):
         return None
     kind, shape = _kind(picture, layer), art.wall(picture)
     if picture in art.items or (shape and _drawn_as(shape, fields, layer)):
         state = NEW
-    elif shape == "rock" or picture in art.models or (layer == "floor" and picture in art.floors):
+    elif shape == "rock" or picture in art.replaced or (layer == "floor" and picture in art.floors):
         state = WAITS
     else:
         state = OLD
@@ -309,8 +325,13 @@ class Count:
         for name in world.own:
             fields = world.fields(name)
             look = shown(fields, fields.get("layer", "sys"), art)
-            if look is not None and look not in everywhere:
-                everywhere[look] = 0
+            # Some items have another picture in a bag, and a lamp one for when it burns.
+            others = [fields.get("inventory_picture", "")]
+            if fields.get("kind") == "lamp":
+                others += art.frames(fields.get("animation", ""), 0)[:1]
+            for one in (look, *(_seen(other, {}, "item", art) for other in others)):
+                if one is not None and one not in everywhere:
+                    everywhere[one] = 0
         self.rows = {look: Row(everywhere[look], first[look]) for look in everywhere}
 
     @cached_property

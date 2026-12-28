@@ -1,17 +1,21 @@
 # 3D models of things
 
-`models3d/` has 91 models of furniture, doors, chests, lights, plants, stones, bones and parts of
-ships, and a table that says which of today's pictures each one stands for. **Nothing in the game
+`models3d/` has 119 models of furniture, doors, chests, lights, plants, stones, bones, parts of
+ships and creatures, and tables that say which of today's pictures each one stands for. **Nothing in the game
 draws them yet.** They are for the web client. Tilewright's renderer (`tilewright-renderer`) reads
 all of them from 1.88.0 on; older versions refuse 22.
+
+316 of the pictures in the table also have a new picture, drawn from these models or changed copies of them, in
+[`materials/objects/`](OBJECT_PICTURES.md). It is for clients that draw the world from pictures.
 
 ## Files
 
 | File | What it is |
 | --- | --- |
 | `models/NAME.twmodel` | The models |
-| `pictures/goods.png`, `pictures/plants.png`, `pictures/more.png` | The three pictures that they share |
+| `pictures/goods.png`, `pictures/plants.png`, `pictures/more.png`, `pictures/beasts.png` | The four pictures that they share. The last one is for creatures |
 | `models.tsv` | Which model stands for which picture |
+| `creatures.json` | Which model stands for which [creature](#creatures) |
 | `CREDITS.md` | The sources of every model, and what was changed |
 | `COPYING` | The licence, CC BY 4.0, and how to credit them |
 | `SHA256SUMS` | Checksums of the models, the pictures and `CREDITS.md` |
@@ -63,6 +67,23 @@ dye (`plant_flower14`), cream (`plant_flower11`) and blue (`plant_flower13`).
 - **Ropes** of a tied ship are three pictures: the bollard, the rope with its high end at the ship,
   and the rail with an opening. The part of the rope that lies over that rail is not there.
 
+## Creatures
+
+`creatures.json` says which creature is drawn as which model, by the name of its animation: 47
+creatures and 28 models so far. Its form is `schemas/model-creatures-v1/creatures.schema.json`.
+
+| Field | What it says |
+| --- | --- |
+| `model` | The name of the model |
+| `dyes` | Red, green and blue for each dye area: for the rat fur and eyes. Empty: no dye, the model has its own colours |
+
+- **Movements:** `idle`, `walk`, `strike` for an attack, `hurt`, and `fall` for a death. The rat, the
+  skeletons, the wolf, the dog, the deer and the horse also have `run`.
+  How far a round of walking or running goes is in the model itself.
+- **Two points** of each creature move with it: `head`, and `hit`, where a hit shows.
+- [Figures](FIGURES.md#creatures) have a list of their own. Its colours differ on purpose, because the
+  light is already in those pictures, while a model gets its light when it is drawn.
+
 ## Release
 
 Each release has the whole folder as `atrinik-content-<version>-models3d.tar.gz`. While nothing in
@@ -71,20 +92,25 @@ of tar or gzip.
 
 ## Changing it
 
-The models and the table are made elsewhere and come here finished, together with
-`tools/check_models.py`, which checks them. Copy all of them unchanged, and do not edit them here.
+The models and the table are made elsewhere and come here finished. Copy them unchanged, and do not edit
+them here. `tools/check_models.py` checks them. Its first version came with them; now it is changed here,
+for example when models are made from a new pack.
 
 `python3 tools/validate_models.py --check` is part of `tools/validate.py`. It runs that tool, and
 fails on
 
 - a file that is missing or not known, or a model, a picture or `CREDITS.md` that is changed
 - a model that is not whole, or whose picture is missing
-- a model with another licence, author or source than `CREDITS.md` says
+- a model with another licence, author or source than `CREDITS.md` says. A source that is not CC0 1.0 has
+  to be named there with its address
 - a picture that holds more than a picture
 - a line of the table whose model does not exist, whose dye, turn or pose does not fit it, or that
   has a place, `line` or `use` that cannot be read
 - a picture or an archetype in the table that `arch/` does not have, or an archetype that cannot
   show the picture
+
+`python3 tools/validate_creatures.py --check` is part of it too, and checks `creatures.json`: see
+[Pictures of people and creatures](FIGURES.md#changing-it).
 
 So whoever renames one of these pictures or archetypes needs a new table, too. The table itself has
 no checksum: the check does not notice a wrong place or a line that is gone. It also does not look

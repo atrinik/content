@@ -1,0 +1,72 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [290, 274],
+   "color": "wooden-doors.png",
+   "relief": "wooden-doors-relief.png"
+  },
+  "half": {
+   "size": [158, 144],
+   "color": "wooden-doors-half.png",
+   "relief": "wooden-doors-half-relief.png"
+  }
+ },
+ "kinds": {
+  "door-wood-east-edge-looks-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [192, 138, 93, 134, 21, 102],
+     "half": [106, 73, 50, 69, 12, 52]
+    }
+   ]
+  },
+  "door-wood-east-edge-looks-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [97, 138, 93, 134, 21, 102],
+     "half": [2, 73, 50, 69, 12, 52]
+    }
+   ]
+  },
+  "door-wood-north-edge-looks-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 138, 93, 134, 21, 122],
+     "half": [2, 2, 50, 69, 12, 62]
+    }
+   ]
+  },
+  "door-wood-south-edge-looks-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 94, 134, 62, 102],
+     "half": [54, 2, 50, 69, 32, 52]
+    }
+   ]
+  },
+  "door-wood-south-edge-looks-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [98, 2, 94, 134, 62, 102],
+     "half": [106, 2, 50, 69, 32, 52]
+    }
+   ]
+  },
+  "door-wood-west-edge-looks-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [194, 2, 94, 134, 62, 122],
+     "half": [54, 73, 50, 69, 32, 62]
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atrinik.org/schema/content/object-kinds-v1/object-kinds.schema.json",
+  "title": "Which new picture an old one of furniture, a plant, a rock, a lamp, a ship and other things gets",
+  "description": "materials/object-kinds.json. docs/OBJECT_PICTURES.md explains the fields. tools/validate_wall_kinds.py checks what a schema cannot.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "pictures"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "pictures": {
+      "description": "By the whole name of the old picture.",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/look"
+      }
+    },
+    "shows_nothing": {
+      "description": "Whole names of old pictures that a client leaves out where it draws the new ones around them.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "look": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "description": "The new picture, a name in one of the lists in materials/objects.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+        },
+        "raised": {
+          "description": "The one for a thing that stands higher than the ground, such as on a table.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+        },
+        "lowers": {
+          "description": "How many pixels of the world lower the top is than that of the old picture. What stands on it comes down by as much.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        }
+      }
+    }
+  }
+}

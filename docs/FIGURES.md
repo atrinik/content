@@ -1,13 +1,15 @@
-# Pictures of people
+# Pictures of people and creatures
 
-`figures/` has the finished pictures of a man and a woman, with ten hair styles, their streaks,
-tips and shadows, seven beards, plain clothes, armour and weapons. `looks.json` says which pieces
+`figures/` has the finished pictures of a man, a woman and a dwarf man, with ten hair styles, their
+streaks, tips and shadows, seven beards, plain clothes, armour and weapons. `looks.json` says which pieces
 show an item, and `outfits.json` which skin, hair and clothes a player has. The web client draws
-them. `choices.json` says what players can choose instead, and `bodies.json` how each body sits.
+them. [Children and teens](#children-and-teens) have pictures and a list of their own, and so have
+[creatures](#creatures). `choices.json` says what players can choose instead, and `bodies.json` how
+each body sits.
 
 ## Files
 
-Each body has a folder with four figure files: `<body>.figure.json` and
+Each body of a person has a folder with four figure files: `<body>.figure.json` and
 `<body>.half.figure.json`, and the same two for [sitting](#sitting) with `.sit` after the name
 of the body. A figure file says how the pieces go together: the actions and
 their timing, where each piece is worn, which parts of it can be dyed, and where each
@@ -29,8 +31,8 @@ half its size, and 1 in the half size, for a view from far away. Both have the s
 actions and pieces. Only a loop may show nothing but its first frame in the half size, for as
 long as the whole loop takes, because nobody sees somebody breathe from so far away.
 
-Three pieces are only in one of the bodies: the man has `forearms` and `hands`, the woman
-has `gloves`.
+Some pieces are not in all of the bodies: the man and the dwarf man have `forearms` and `hands`, the
+woman has `gloves`, and only the dwarf man has [ears](#ears) as pieces.
 
 Some pieces are stand-ins that the `instead` of another piece names. Most show the same
 pictures at another depth: `cloak_over` is a cloak that lies over a robe. `hair_low` has
@@ -40,7 +42,7 @@ renderer chooses stand-ins by itself, so a list of what somebody wears never nam
 
 ## Parts
 
-A figure file has the body, plain clothes and plain hair. All other pieces are in parts, so that a
+A figure file has the body, plain clothes, plain hair and what the body has of its own. All other pieces are in parts, so that a
 page loads what somebody wears and not the whole wardrobe. `parts` in the figure file has a line
 for each: its `file`, which lies beside it, and its `shapes` with their places. So a client knows
 every piece before it loads any part. A part has the form `tilewright.figure-part/1`: pieces as in
@@ -50,7 +52,8 @@ files.** Older ones refuse them.
 What goes where:
 
 - `forearms`, `hands`, `sleeves`, `shirt`, `trousers`, `boots`, `hair`, `hair_low` and what a body
-  `wears` stay in the figure file.
+  `wears` stay in the figure file. So does what `choices.json` says a body has of its own, with the
+  stand-ins of it: the dwarf man's `hair_parted`, `beard_long` and `ears_round_l`.
 - A hair style is one part with all that belongs to it: `hair_braid` has its streaks, tips and
   shadows, and those for under a helmet. The man's `hair_parted` itself is in the figure file,
   because it uses the sheets of his plain hair.
@@ -74,7 +77,8 @@ layer more places than it had. The tool looks into the picture and refuses that 
 completely clear there. A piece that lacks a whole side keeps its own numbers, so that the check
 still finds that. Run `python3 tools/validate_figures.py --check` before splitting as well.
 
-The tool can run again on files that are split already, and then changes nothing. A new piece with
+The tool can run again on files that are split already, and then changes nothing unless
+`choices.json` gives the body something else of its own. A new piece with
 sheets of its own can be added to a figure file as if that had no parts, and the tool moves it. If
 it shares a sheet with a piece in a part, or its `instead` is there, add it to that part and to the
 list in the figure file.
@@ -89,6 +93,9 @@ gets. The feet stand still on the ground if one round of the action covers this 
 | `walk` | 0.8 |
 | `run` | 3.4 |
 
+These are the steps of adults. Those of children and teens are shorter: multiply by `step` in
+`bodies.json`.
+
 So choose the frame by the way somebody has come, not by the time. At the same part of a
 round the same foot is in front in both actions. Keep that part when changing from one to
 the other.
@@ -100,6 +107,8 @@ files of their own so that nobody loads them where nobody sits. Each is complete
 all pieces of the other files at the same places and with the same areas for dyes. So the same
 list of what somebody wears fits both. What somebody holds goes down with them and then lies
 beside them on the ground.
+
+The dwarf man sits like the man.
 
 | Pose | What it looks like | Man | Woman |
 | --- | --- | --- | --- |
@@ -132,9 +141,10 @@ name of the folder. So a new body needs no change of the client. Its form is
 | Field | What it says |
 | --- | --- |
 | `head` | How high the head is above the feet when standing, in art pixels: those of the half size |
+| `step` | How long the steps are, compared with those of an adult. Without it they are as long |
 | `sits.lower` | How much lower the head is when sitting. It is the same for all poses, that of the highest one |
 | `sits.first` | The poses that somebody may sit down in |
-| `sits.next` | For each pose those that it can change to |
+| `sits.next` | For each pose those that it can change to. With an empty list the pose never changes |
 | `sits.ways` | For each pose the pictures on the way down to it |
 
 - **The order of `first` and `next` counts.** Clients draw lots from these lists, and with another
@@ -150,7 +160,7 @@ name of the folder. So a new body needs no change of the client. Its form is
 
 ## Points of weapons
 
-Ten weapons say where they are held and where they end, for effects such as a burning blade:
+Eleven weapons say where they are held and where they end, for effects such as a burning blade:
 `points` in their art has `grip` and `tip` for every action, facing and frame. The renderer gives
 them as `weapon.grip` and `weapon.tip`, and those of the bow as `bow.grip` and `bow.tip`, because
 the bow has a place of its own.
@@ -158,7 +168,7 @@ the bow has a place of its own.
 | Shape | `grip` | `tip` |
 | --- | --- | --- |
 | `sword`, `sword_great`, `dagger` | middle of the handle | point of the blade |
-| `axe`, `mace`, `hammer` | middle of the handle | top of the head, in line with the handle |
+| `axe`, `pickaxe`, `mace`, `hammer` | middle of the handle | top of the head, in line with the handle |
 | `staff` | middle of the handle | top end, not the foot |
 | `spear`, `halberd` | middle of the handle | the point |
 | `bow` | middle of the handle, in the left hand | end of the limb that is the upper one when standing |
@@ -230,7 +240,85 @@ All places count from 0. To test:
 **Never change the order or the length of these lists**, or players look like somebody
 else. A colour may change; it changes for everybody who has it.
 
+**Man and woman are under `outfits`, and all other bodies under `bodies`,** because clients before
+the dwarf man read only the first and would draw him without ears and beard.
+
+```json
+"bodies": {"dwarf_man": {"outfits": "man"}}
+```
+
+- `outfits` names a body whose list and `areas` count here as well. That one has a list itself.
+- A body can also have its own: then `outfits` is a list as above, and `areas` stands beside it.
+- What it has of its own, such as ears and a beard, is in `choices.json`, since one body can belong
+  to several peoples. So are the colours: where nothing is chosen, the option `skin` has the one
+  that the name gives, and so does `hair_colour`.
+
 In both files, a change of what a field means raises `version`.
+
+## Children and teens
+
+`figures/child/` and `figures/teen/` have the pictures of children and teens. **Players can never be
+one of them**, and no item shows on them. So neither is in `looks.json`, `outfits.json` or
+`choices.json`, and each body in their figure files says `"playable": false`. The web client
+draws them.
+
+`figures/people.json` says what each of them in the world looks like, by the name of the animation
+that the server sends. Neither the name of the person nor their gear changes anything. Its form is
+`schemas/figure-people-v1/people.schema.json`.
+
+```json
+"childm2": {"figure": "child", "body": "child_shirt", "skin": "fair",
+            "hair": "hair_coils", "hair_colour": "black", "clothes": ["slate", "charcoal", "charcoal"]}
+```
+
+| Field | What it says |
+| --- | --- |
+| `image` | Only for teens: the old picture of an adult. The art has no animation of this name, so a client shows this until it has the new pictures. The world has the same one |
+| `figure` | The folder, the start of the names of its figure files, and the name in `bodies.json` |
+| `body` | The body in these files: with shirt, tunic or dress. The three share a folder, and so the hair |
+| `skin` | The colour of area 1 of the body, a name of `skins` in `outfits.json` |
+| `clothes` | The colours of areas 2, 3 and 4, names of `dyes` there: shirt, tunic or dress; trousers, or the sleeves of a dress; shoes and belt |
+| `hair`, `hair_colour` | The piece, and a name of `hair` in `outfits.json` |
+
+- **The clothes are drawn into the body**, so nothing can take them off, and no missing file either.
+- **Colours close to a skin are not allowed** for clothes: `walnut`, `sand`, `bone`, `rose` and
+  `rust`. Only the sleeves of a dress may be `bone`.
+- They stand, walk, run and sit in one pose. `wave` and `sleep` are there too, and nothing asks for
+  them yet. There are no pictures of fighting, being hurt or falling, on purpose.
+
+[Children and teens in the converted world](WORLD_AGES.md) says who they are.
+
+## Creatures
+
+`figures/creatures.json` says which creature is drawn as which figure, by the name of the animation
+that the server sends: 47 creatures and 28 figures so far. A creature that is not in it stays as it is.
+The web client draws the rats, and the others only once it takes a release with them. The form is `schemas/figure-creatures-v1/creatures.schema.json`.
+
+```json
+"figures": {"rat": {"head": 19, "walk": 0.406}},
+"creatures": {"rat_b": {"figure": "rat", "colours": [[169, 107, 24], [36, 36, 36]]}}
+```
+
+| Field | What it says |
+| --- | --- |
+| `head` | As in `bodies.json`: how high the head is above the feet, in art pixels, for the name and the bars |
+| `walk` | How many tiles one round of `walk` covers, instead of the 0.8 of adults |
+| `figure` | The folder, the start of the names of its figure files, and its body |
+| `colours` | Red, green and blue for each area of the body: for the rat fur and eyes. Never leave them out: the four rats differ only by them. Empty for a figure whose colours are in its pictures |
+
+- **A creature has two figure files**, whole and half, and one body without any pieces.
+- **Movements:** `idle`, `walk`, `strike` for an attack, `hurt`, and `fall` for a death, after which the
+  last picture stays. There is no `run`, `cast` or sitting, so a client takes another movement there.
+- **How long** `strike`, `hurt` and `fall` take is in the figure file, as `millis` of each picture.
+- **Points:** `head`, and `hit`, where a hit shows.
+- **The giant snowman has one set of pictures** for both sizes, because it is so large. Both files are the
+  same, and `pixels` is 1 in both. So always take `pixels` from the file.
+- **The edge of the slime is see-through,** so draw it with its alpha.
+- **Jellies of one colour have two numbers** that differ a little, for body and spots. With them both look the
+  same, so do not make them equal.
+- **The two snowmen need a credit** to Asgart wherever they are shown: `figures/credits.md` has its words.
+
+[3D models](MODELS.md#creatures) have a list of their own, with other colours.
 
 ## What players can choose
 
@@ -248,7 +336,7 @@ nobody has chosen is missing, and then the look follows from gender and name as 
 | `options` | What can be chosen: `number`, `name`, `kind`, and all `values`, also those that nobody is offered |
 | `values` | `number`, `name`, and what the kind needs |
 | `peoples` | `number`, `name`, and the `race` of the characters that belong to it |
-| `bodies` of a people | For each value of the option `body` the folder with its `figure`, and its `own` shapes, which it has where nothing was chosen |
+| `bodies` of a people | For the values of the option `body` the folder with its `figure`, and its `own` shapes, which it has where nothing was chosen. One that is not drawn yet is missing |
 | `animations` of a people | The body that goes with an animation where none was chosen |
 | `offers` of a people | For each option the values that it can choose, in the order on the screen |
 
@@ -270,8 +358,13 @@ More kinds may come. A reader skips an option of a kind that it does not know.
 - **A hair style** replaces `hair` at the same place, and has one area, for the hair colour. The one
   for under a helmet has the name with `_low`: that is the `instead` of the style and no value.
   `hair_parted` is what the man has worn from the start, and `hair_shoulder` what the woman has,
-  only that hers lies a little better over a cloak. Whoever has chosen nothing still wears `hair`.
-- **Dwarves and thelra** have their numbers and are offered nothing until they have bodies.
+  only that hers lies a little better over a cloak. A man or woman who has
+  chosen nothing still wears `hair`, and a dwarf man `hair_parted`.
+- **Dwarves and thelra** have their numbers and are offered nothing until they have both bodies,
+  since the body itself is a choice.
+- **The dwarf man is there but not shown.** Men and women of a people get their new look together,
+  so its `animations` stay empty until both bodies are there. `dwarf_male` and `dwarf_female` keep
+  their old pictures until then.
 
 ### Streaks, tips and shadows
 
@@ -305,8 +398,8 @@ which there are:
 
 ### Beards
 
-- **Every body can have each of them.** No body has one of its own yet, so whoever has chosen
-  nothing has none.
+- **Every body can have each of them.** Only the dwarf man has one of his own, `beard_long`. Whoever
+  else has chosen nothing has none.
 - **`follows` names the option whose colour this one has while nothing is chosen here.**
   `beard_colour` follows `hair_colour`. So a beard has the colour that was chosen for the hair, or
   else the one that the name gives the hair, also on a bald head. Once a colour is chosen for the
@@ -315,6 +408,14 @@ which there are:
   offers.
 - **Under a closed helmet** only the two long ones show: `beard_long` and `beard_plaits` have an
   `instead`. The renderer does this by itself. Hats, crowns and open helmets change nothing.
+
+### Ears
+
+- **The dwarf man's head has no ears.** They are pieces with a place of their own, so always draw
+  some: those that were chosen, or else his own, `ears_round_l`. Nobody is offered 0 there.
+- **They have the colour of the skin.**
+- **Under a hat** the renderer takes the stand-in with `_low`, and under every helmet they are gone.
+- Man and woman have theirs on the head, and nobody chooses them yet.
 
 ### Numbers are for ever
 
@@ -350,12 +451,13 @@ release uses another version of tar or gzip.
   action
 - a point without all eight directions, with too many or too few frames, or with other
   numbers than a place and a `front` of 0 or 1
-- `pixels` that is not 2 in the whole size and 1 in the half size
+- `pixels` that is not 2 in the whole size and 1 in the half size. A creature may have 1 in both if the
+  two files are the same
 - a whole and a half figure file that differ in more than their pictures, sizes, the
   places of their frames and points, the `front` of points, and loops that stand still in the
   half size. Where such a layer shows may differ, too
-- a figure file for sitting with other pieces than the one for standing, or that only one of
-  the bodies has
+- a figure file for sitting with other pieces than the one for standing, or that only some of
+  the people have
 - a part that has other pieces, places, `pixels`, `frame` or `feet` than its figure file says, a
   piece or a sheet that is in two files, or an `instead` or `like` that leads into another part
 - a file that no figure file names
@@ -369,12 +471,27 @@ form. The renderer refuses a figure file that breaks the others.
 `python3 tools/validate_bodies.py --check` is part of it too. It fails on
 
 - a folder with a body that `bodies.json` does not have, or the other way round
-- a pose without a way or a next pose, or one that nobody can get to
+- a pose without a way or that `next` does not name, or one that nobody can get to
 - an action that one of the two sizes does not have, or pictures outside it
 - a way that does not end with the last picture of an action into its pose
 - a change without pictures in either direction
 
 A test keeps the man and the woman as they are.
+
+`python3 tools/validate_people.py --check` is part of it too. It fails on
+
+- a figure, body, hair or colour of `people.json` that is not there, or a body for another age
+- clothes in a colour that is close to a skin
+- a child or teen in `choices.json`
+- an animation that the art does not have, without an old `image`, or an `image` where it has one
+
+`python3 tools/validate_creatures.py --check` is part of it too. For the figures and the 3D models of
+creatures, it fails on
+
+- a figure, model or animation that is not there, or a figure that no creature uses
+- more or fewer colours than areas. Only a 3D model may have none, if no other creature with it has any
+- a figure or model without one of the movements above, or a figure with pieces
+- a creature that is also a person in `choices.json` or `people.json`
 
 `python3 tools/validate_looks.py --check` is part of it too. It fails on
 
@@ -383,6 +500,7 @@ A test keeps the man and the woman as they are.
 - a number of colours that does not fit the areas, or a colour that is not in the list
 - two pieces at one place, or a role or piece that differs between the bodies
 - an outfit that does not have exactly the pieces and areas that `areas` names
+- a body without clothes, or one that shares those of a body without a list or with other pieces
 
 A test keeps the lists for the players as they are.
 
@@ -400,6 +518,8 @@ A test keeps the lists for the players as they are.
   and streaks, tips or shadows that follow or are followed: there 0 is none
 - a piece for under a hat that only one of the bodies has
 - a colour that is offered although nothing shows it
+- a piece of its own under an option that it does not belong to, or with more than one colour area
+- a body with pieces for ears that has none of its own, or no ears as an offer
 - a bald head that is offered without any hair style, or streaks, tips, shadows or a
   colour for the beard without none
 - a layer that no offered style has, that only one of the bodies has, or that does not lie at the
@@ -408,5 +528,6 @@ A test keeps the lists for the players as they are.
 - a skin or hair colour of `outfits.json` that is missing, has another tone or is not offered
 - a look of a new character without a people, or with the body of the other gender, and an
   animation that does not exist
+- a people that is shown before both of its bodies are there, or not shown although they are
 
 `drawn_but_not_offered` in its report names the styles that could be offered now.

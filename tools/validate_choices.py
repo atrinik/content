@@ -22,7 +22,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from tools.content_contracts.contracts import ContractError, load_json, validate_instance
-from tools.figure_files import read_figure
+from tools.figure_files import folders_of_people, read_figure
 from tools.validate_wall_kinds import load_animations
 from tools.world_conversion import ConversionError
 from tools.world_conversion.choices import FILE, player_looks
@@ -46,6 +46,8 @@ OPTION_HOLDS = {
 OPTION_MAY_HOLD = {"colour": {"follows"}, "shape": {"layers"}}
 # Where a piece of its own is needed for under a hat. A beard may vanish under a helmet.
 NEEDS_LOW = {"hair"}
+# A body with such pieces has nothing there by itself: it always needs one of them.
+NEVER_NONE = {"ears"}
 HOLDS = {"body": set(), "colour": {"colour"}, "shape": {"shape"}}
 # Which options outfits.json gives by the name of a character, and where its colours are.
 SKIN, HAIR = "skin", "hair_colour"
@@ -195,6 +197,13 @@ def _is_shown(option: Mapping[str, Any], people: Mapping[str, Any], options: Map
     )
 
 
+def _is_own_of(option: Mapping[str, Any], shape: str, pieces: Shapes) -> bool:
+    """Say whether a chosen shape would take the place of this one, and whether one colour is enough."""
+
+    places = {pieces[value["shape"]]["place"] for value in option["values"] if value["shape"] in pieces}
+    return len(pieces[shape]["areas"]) == 1 and (not places or pieces[shape]["place"] in places)
+
+
 def _check_people(
     people: Mapping[str, Any], options: Mapping[int, Mapping[str, Any]], body: int, figures: Mapping[str, Shapes]
 ) -> Iterator[Finding]:
@@ -208,6 +217,9 @@ def _check_people(
     for row in people["animations"]:
         if row["body"] not in bodies:
             yield {"code": "animation-without-body", **where, "animation": row["animation"]}
+    # Men and women get their new look together. Until then the old pictures of both show.
+    if bodies and bool(people["animations"]) != (set(bodies) == known):
+        yield {"code": "animations-without-all-bodies", **where}
     own: dict[tuple[int, int], str] = {}
     for row in people["bodies"]:
         if row["figure"] not in figures:
@@ -218,7 +230,15 @@ def _check_people(
             if kind != "shape" or mine["shape"] not in figures[row["figure"]]:
                 yield {"code": "own-shape-is-not-drawn", **where, "shape": mine["shape"]}
                 return
+            if not _is_own_of(options[mine["option"]], mine["shape"], figures[row["figure"]]):
+                yield {"code": "own-shape-does-not-fit", **where, "shape": mine["shape"], "option": mine["option"]}
             own[row["body"], mine["option"]] = mine["shape"]
+        for number in _twice(mine["option"] for mine in row["own"]):
+            yield {"code": "there-twice", "in": row["figure"], "own": number}
+        places = {figures[row["figure"]][mine["shape"]]["place"] for mine in row["own"]}
+        drawn = {piece["place"] for piece in figures[row["figure"]].values()}
+        for place in sorted(NEVER_NONE & drawn - places):
+            yield {"code": "nothing-of-its-own", **where, "figure": row["figure"], "place": place}
     pieces = {row["figure"]: figures[row["figure"]] for row in people["bodies"]}
     offers = {row["option"]: row["values"] for row in people["offers"]}
     if len(offers) != len(people["offers"]):
@@ -267,6 +287,10 @@ def _check_people(
         # Two pieces at different places could be worn at once, and hide behind different things.
         if len({figures[row["figure"]][shape]["place"] for row in people["bodies"] for shape in shapes}) > 1:
             yield {"code": "shapes-at-other-places", **here}
+        if NONE in values and any(
+            figures[row["figure"]][shape]["place"] in NEVER_NONE for row in people["bodies"] for shape in shapes
+        ):
+            yield {"code": "none-does-not-fit", **here}
         for finding in _check_layers(option, shapes, pieces, offers) if shapes else ():
             yield {**finding, **here}
 
@@ -292,6 +316,7 @@ def _check_outfits(choices: Mapping[str, Any], outfits: Mapping[str, Any]) -> It
         HAIR: outfits["hair"],
     }
     options = {option["name"]: option for option in choices["options"]}
+    named = outfits["outfits"].keys() | outfits.get("bodies", {}).keys()
     for name, colours in given.items():
         option = options.get(name, {"number": NONE, "values": []})
         values = {value["name"]: value for value in option["values"]}
@@ -301,7 +326,7 @@ def _check_outfits(choices: Mapping[str, Any], outfits: Mapping[str, Any]) -> It
                 continue
             for people in choices["peoples"]:
                 # Other bodies get their colours by name from somewhere else.
-                if not all(row["figure"] in outfits["outfits"] for row in people["bodies"]):
+                if not all(row["figure"] in named for row in people["bodies"]):
                     continue
                 offers = {row["option"]: row["values"] for row in people["offers"]}
                 if offers and values[colour]["number"] not in offers.get(option["number"], ()):
@@ -324,9 +349,10 @@ def _check_players(choices: Mapping[str, Any], players: Mapping[str, Mapping[str
         people = peoples.get(fields.get("race", ""))
         if people is None:
             yield {"code": "look-without-people", "look": look}
-        elif people["bodies"]:
+        elif people["bodies"] and people["animations"]:
             bodies = {row["animation"]: names.get(row["body"]) for row in people["animations"]}
-            if bodies.get(fields.get("animation", "")) != ("man" if fields.get("is_male") == "1" else "woman"):
+            wanted = "man" if fields.get("is_male") == "1" else "woman"
+            if bodies.get(fields.get("animation", "")) != wanted:
                 yield {"code": "look-with-another-body", "look": look}
 
 
@@ -392,8 +418,11 @@ def read_shapes(root: Path) -> dict[str, dict[str, Any]]:
     """Return the pieces of each figure that all of its files have for its body."""
 
     found: dict[str, dict[str, Any]] = {}
-    for path in sorted((root / FIGURES).glob("*/*.figure.json")):
+    files = (path for folder in folders_of_people(root / FIGURES) for path in sorted(folder.glob("*.figure.json")))
+    for path in files:
         (figure, _), name = read_figure(path), path.parent.name
+        if name not in figure["bodies"]:
+            continue  # Children and teens, whom nobody can choose.
         build = figure["bodies"][name]["build"]
         pieces = {piece: shape for piece, shape in figure["shapes"].items() if build in shape["art"]}
         known = found.setdefault(name, pieces)
@@ -455,7 +484,7 @@ def validate(root: Path) -> dict[str, Any]:
             "peoples": len(choices["peoples"]),
             "offers": sum(bool(people["offers"]) for people in choices["peoples"]),
         }
-    except (ContractError, ConversionError, OSError, KeyError, TypeError, ValueError) as error:
+    except (ContractError, ConversionError, OSError, AttributeError, KeyError, TypeError, ValueError) as error:
         diagnostics.append({"code": "bad-file", "message": f"{type(error).__name__}: {error}"})
     return {"ok": not diagnostics, "diagnostics": diagnostics, "drawn_but_not_offered": waiting, "scan": scan}
 

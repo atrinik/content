@@ -14,7 +14,7 @@ from tools.world_conversion.source import Values, load_prototypes
 
 
 ROOT = Path(__file__).resolve().parents[2]
-BODY, SKIN, HAIR_COLOUR, HAIR_STYLE, STREAKS, TIPS, SHADOWS, BEARD, BEARD_COLOUR = range(1, 10)
+BODY, SKIN, HAIR_COLOUR, HAIR_STYLE, STREAKS, TIPS, SHADOWS, BEARD, BEARD_COLOUR, EARS = range(1, 11)
 LAYERS = {STREAKS: "_streaks", TIPS: "_tips", SHADOWS: "_shade"}
 
 
@@ -65,10 +65,63 @@ class ValidateChoicesTest(unittest.TestCase):
         }
         self.assertEqual(
             {animation: body["figure"] for animation, body in bodies.items()},
-            {"human_male": "man", "half_elf_male": "man", "human_female": "woman", "half_elf_female": "woman"},
+            {
+                "human_male": "man", "half_elf_male": "man", "human_female": "woman", "half_elf_female": "woman",
+            },
         )
         for body in bodies.values():
             self.assertEqual(body["own"], [{"option": HAIR_STYLE, "shape": "hair"}])
+        self.assertEqual(
+            {row["option"]: row["shape"] for row in self.dwarf["bodies"][0]["own"]},
+            {HAIR_STYLE: "hair_parted", BEARD: "beard_long", EARS: "ears_round_l"},
+        )
+
+    def test_dwarves_choose_only_once_both_bodies_are_there(self):
+        self.assertEqual(self.dwarf["offers"], [])
+        self.dwarf["offers"] = copy.deepcopy(self.human["offers"])
+        self.assertIn("offers-without-all-bodies", self.codes())
+        self.figures["dwarf_woman"] = self.figures["dwarf_man"]
+        self.dwarf["bodies"].append({**self.dwarf["bodies"][0], "body": 2, "figure": "dwarf_woman"})
+        self.dwarf["animations"] = [{"animation": "dwarf_male", "body": 1}, {"animation": "dwarf_female", "body": 2}]
+        self.offer(self.dwarf, EARS, [2, 1, 3, 4])
+        self.assertEqual(self.codes(), set())
+
+    def test_the_dwarf_man_waits_for_the_woman(self):
+        self.assertEqual([row["figure"] for row in self.dwarf["bodies"]], ["dwarf_man"])
+        self.assertEqual(self.dwarf["animations"], [])
+        self.dwarf["animations"] = [{"animation": "dwarf_male", "body": 1}]
+        self.assertIn("animations-without-all-bodies", self.codes())
+        self.figures["dwarf_woman"] = self.figures["dwarf_man"]
+        self.dwarf["bodies"].append({**self.dwarf["bodies"][0], "body": 2, "figure": "dwarf_woman"})
+        self.assertEqual(self.codes(), {"look-with-another-body"})
+        # Once she is there, nobody may forget to show them.
+        self.dwarf["animations"] = []
+        self.assertEqual(self.codes(), {"animations-without-all-bodies"})
+
+    def test_nobody_is_without_ears(self):
+        own = self.dwarf["bodies"][0]["own"]
+        self.dwarf["bodies"][0]["own"] = [row for row in own if row["option"] != EARS]
+        self.assertEqual(self.codes(), {"nothing-of-its-own"})
+        self.dwarf["bodies"][0]["own"] = own
+        self.offer(self.dwarf, EARS, [2, 1, 3, 4])
+        self.assertNotIn("none-does-not-fit", self.codes())
+        self.offer(self.dwarf, EARS, [2, 1, 3, 4, 0])
+        self.assertIn("none-does-not-fit", self.codes())
+
+    def test_what_a_body_has_of_its_own_belongs_to_its_option(self):
+        own = self.dwarf["bodies"][0]["own"]
+        ears = next(row for row in own if row["option"] == EARS)
+        beard = next(row for row in own if row["option"] == BEARD)
+        beard["shape"] = ears["shape"]
+        self.assertEqual(self.codes(), {"own-shape-does-not-fit"})
+        own.remove(beard)
+        own.append({"option": EARS, "shape": "ears_round_m"})
+        self.assertEqual(self.codes(), {"there-twice"})
+        own.pop()
+        self.assertEqual(self.codes(), set())
+        # Ears with hair on them need a second colour, and nothing says yet where it comes from.
+        self.figures["dwarf_man"][ears["shape"]]["areas"].append({})
+        self.assertEqual(self.codes(), {"own-shape-does-not-fit"})
 
     def test_all_styles_and_a_bald_head_are_offered(self):
         styles = [value["number"] for value in self.option(HAIR_STYLE)["values"]]
@@ -372,7 +425,7 @@ class ValidateChoicesTest(unittest.TestCase):
         rows[0]["body"], rows[1]["body"] = rows[1]["body"], rows[0]["body"]
         self.assertEqual(self.codes(), {"look-with-another-body"})
         self.choices["peoples"][0]["animations"] = []
-        self.assertEqual(self.codes(), {"look-with-another-body"})
+        self.assertEqual(self.codes(), {"animations-without-all-bodies"})
 
     def test_there_are_not_more_offers_than_the_server_can_send(self):
         values = self.option(SKIN)["values"]

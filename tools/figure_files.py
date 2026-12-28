@@ -31,6 +31,8 @@ PART_FIELDS = {"format", *SAME, "sheets", "shapes"}
 PLAIN = frozenset(
     {"forearms", "hands", "sleeves", "shirt", "trousers", "boots", "hair", "hair_low"}
 )
+CHOICES = "choices.json"  # Beside the folders of the bodies.
+CREATURES = "creatures.json"  # There too.
 # `hair_braid_tips` belongs to `hair_braid`. All other names are pieces of their own.
 STYLES = ("hair_",)
 
@@ -205,7 +207,40 @@ def _likeness(art: Json, other: Json, sheets: list[Json]) -> Optional[dict[int, 
     return found
 
 
-def _places(figure: Json) -> dict[str, str]:
+def is_playable(figure: Mapping[str, Any]) -> bool:
+    """Whether somebody who plays can have the bodies of a figure file. Those of the young say no."""
+
+    return all(body.get("playable", True) for body in figure.get("bodies", {}).values())
+
+
+def folders_of_people(figures: Path) -> list[Path]:
+    """Return the folders of adults, children and teens. Creatures follow other rules.
+
+    tools/validate_creatures.py says what is wrong with a list that cannot be read.
+    """
+
+    try:
+        creatures = set(load_json(figures / CREATURES)["figures"])
+    except (ContractError, OSError, KeyError, TypeError):
+        creatures = set()
+    return sorted(path for path in figures.glob("*") if path.is_dir() and path.name not in creatures)
+
+
+def own_shapes(figures: Path, body: str) -> frozenset[str]:
+    """Return what a body has where nothing was chosen, in any people that has it."""
+
+    path = figures / CHOICES
+    peoples = load_json(path)["peoples"] if path.exists() else []
+    return frozenset(
+        own["shape"]
+        for people in peoples
+        for row in people["bodies"]
+        if row["figure"] == body
+        for own in row["own"]
+    )
+
+
+def _places(figure: Json, own: frozenset[str]) -> dict[str, str]:
     """Return the part that each shape belongs to, or "" for the figure file."""
 
     shapes = figure["shapes"]
@@ -214,7 +249,7 @@ def _places(figure: Json) -> dict[str, str]:
     for name in shapes:
         style = next((start for start in STYLES if name.startswith(start)), None)
         kind = name if style is None else style + name[len(style):].split("_")[0]
-        part[name] = "" if name in PLAIN or name in worn else kind
+        part[name] = "" if name in PLAIN | own or name in worn else kind
 
     used = {
         name: {frame[0] for art in shape["art"].values() for frame in _rows(art)}
@@ -250,18 +285,19 @@ def _places(figure: Json) -> dict[str, str]:
     return part
 
 
-def split(figure: Json, name: str) -> tuple[Json, dict[str, Json]]:
+def split(figure: Json, name: str, own: frozenset[str] = frozenset()) -> tuple[Json, dict[str, Json]]:
     """Return the figure file and its parts by the name of their file.
 
-    `name` begins the names of the parts, such as `man.sit.half`.
+    `name` begins the names of the parts, such as `man.sit.half`. What is in `own` stays in the
+    figure file.
     """
 
-    part_of = _places(figure)
+    part_of = _places(figure, own)
 
     def write(owner: str) -> Json:
         used: dict[int, int] = {}
 
-        def own(art: Json) -> Json:
+        def moved(art: Json) -> Json:
             for sheet in (frame[0] for frame in _rows(art)):
                 used.setdefault(sheet, len(used))
             return _moved(art, used)
@@ -269,7 +305,7 @@ def split(figure: Json, name: str) -> tuple[Json, dict[str, Json]]:
         out: Json = {}
         if owner == "":
             out["bodies"] = {
-                body: {**about, "art": own(about["art"])} for body, about in figure["bodies"].items()
+                body: {**about, "art": moved(about["art"])} for body, about in figure["bodies"].items()
             }
         originals: list[tuple[str, str, Json]] = []
         shapes = {}
@@ -288,7 +324,7 @@ def split(figure: Json, name: str) -> tuple[Json, dict[str, Json]]:
                         break
                 else:
                     originals.append((shape, build, art))
-                    arts[build] = own(art)
+                    arts[build] = moved(art)
             shapes[shape] = {**about, "art": arts}
         return {"sheets": [figure["sheets"][sheet] for sheet in used], **out, "shapes": shapes}
 
@@ -375,7 +411,8 @@ def split_file(path: Path) -> tuple[int, int]:
     """
 
     figure, old = read_figure(path)
-    small, parts = split(figure, path.name.removesuffix(".figure.json"))
+    own = own_shapes(path.parent.parent, path.parent.name)
+    small, parts = split(figure, path.name.removesuffix(".figure.json"), own)
     texts = {
         file: json.dumps(value, ensure_ascii=False, separators=(",", ":"))
         for file, value in {path.name: small, **parts}.items()

@@ -1,6 +1,6 @@
 """Check the 3D models of things and the table that says which pictures they stand for.
 
-`tools/check_models.py` came with the models and checks everything inside `models3d/`. It
+`tools/check_models.py` checks everything inside `models3d/`. It
 knows nothing of the rest of this repository, so this adds what the table says about `arch/`:
 a renamed picture or archetype would only show in the game. docs/MODELS.md explains the files.
 """
@@ -31,7 +31,7 @@ COLUMNS = (
     "picture", "archetypes", "model", "dye", "turn", "east", "south", "up", "pose", "line", "use", "note",
 )
 NUMBER = re.compile(r"-?\d+(\.\d+)?")
-FILES = {"COPYING", "CREDITS.md", "SHA256SUMS", "models", "models.tsv", "pictures"}
+FILES = {"COPYING", "CREDITS.md", "SHA256SUMS", "creatures.json", "models", "models.tsv", "pictures"}
 
 
 def check_files(folder: Path) -> list[dict[str, Any]]:

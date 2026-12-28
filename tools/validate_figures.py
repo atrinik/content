@@ -1,4 +1,4 @@
-"""Check the pictures of people and the figure files that put them together.
+"""Check the pictures of people and creatures, and the figure files that put them together.
 
 A client finds each frame by its place in a sheet, so a slip would show only in
 the game. docs/FIGURES.md explains the files.
@@ -18,15 +18,15 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from tools.content_contracts.contracts import ContractError, load_json
-from tools.figure_files import read_figure
+from tools.figure_files import folders_of_people, read_figure
 
 
 FOLDER = Path("figures")
 FORMAT = "tilewright.figure/1"
 FACINGS = 8
 SHARED_FILES = (
-    "COPYING", "bodies.json", "choices.json", "choices_kept.json", "credits.md", "dyes_kept.json", "looks.json",
-    "outfits.json",
+    "COPYING", "bodies.json", "choices.json", "choices_kept.json", "creatures.json", "credits.md", "dyes_kept.json",
+    "looks.json", "outfits.json", "people.json",
 )
 # The figure files of each set of actions: the end of their name and their `pixels`.
 SIZES = ((".figure.json", 2), (".half.figure.json", 1))
@@ -203,6 +203,13 @@ def _sets(folder: Path) -> list[str]:
     return sorted({"", *(name.removesuffix(".half") for name in names)})
 
 
+def _one_size(folder: Path, name: str) -> bool:
+    """Return whether a creature has the pictures of the half size for both, since it is so large."""
+
+    whole, half = (folder / f"{name}{end}" for end, _ in SIZES)
+    return whole.is_file() and half.is_file() and whole.read_bytes() == half.read_bytes()
+
+
 def _check_figure(
     folder: Path, path: Path, pixels: int, endings: tuple[str, ...]
 ) -> tuple[list[dict[str, Any]], set[str], Any]:
@@ -249,22 +256,23 @@ def validate(root: Path) -> dict[str, Any]:
     if not bodies:
         diagnostics.append({"code": "no-figures"})
     sets = {body: _sets(folder / body) for body in bodies}
-    if any(found != sets[bodies[0]] for found in sets.values()):
-        diagnostics.append({"code": "bodies-with-other-sets-of-actions", "sets": sets})
+    people = {path.name: sets[path.name] for path in folders_of_people(folder)}
+    if len(set(map(tuple, people.values()))) > 1:
+        diagnostics.append({"code": "bodies-with-other-sets-of-actions", "sets": people})
     endings = _soft_endings(folder)
-    pictures = 0
     unread = set()
     for body in bodies:
         first = None
         for actions in sets[body]:
             both = []
+            one_size = body not in people and _one_size(folder / body, f"{body}{actions}")
             for end, pixels in SIZES:
+                pixels = 1 if one_size else pixels
                 file = f"{body}{actions}{end}"
                 expected.add(f"{body}/{file}")
                 found, files, shared = _check_figure(folder / body, folder / body / file, pixels, endings)
                 diagnostics += [{"file": f"{body}/{file}", **finding} for finding in found]
                 expected |= {f"{body}/{name}" for name in files}
-                pictures += sum(name.endswith(".png") for name in files)
                 both.append(shared)
             if None in both:
                 unread.add(body)
@@ -287,7 +295,7 @@ def validate(root: Path) -> dict[str, Any]:
     return {
         "ok": not diagnostics,
         "diagnostics": diagnostics,
-        "scan": {"bodies": len(bodies), "pictures": pictures},
+        "scan": {"bodies": len(bodies), "pictures": sum(name.endswith(".png") for name in expected)},
     }
 
 

@@ -1,16 +1,40 @@
 # Figures
 
-Two bodies, a man and a woman: 3128 pictures and 8 figure files.
+A man, a woman, a dwarf man, children, teens and 28 figures of creatures: 5102 pictures and 76 figure files.
 
 | Part | Source | Author | Licence | Address |
 | --- | --- | --- | --- | --- |
-| Armour, helmets, hat, crown, cloak, robe, amulet, weapons and shields | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
+| Armour, helmets, hat, crown, cloak, robe, amulet, weapons and shields, all but the head of the pickaxe | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
 | Movements of sitting down, resting and changing the pose. They start from standing still in the library below | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
-| Nine hair styles for each body: all but the short parted hair of the man and the shoulder-long hair of the woman | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
+| Nine hair styles for each adult body: all but the short parted hair of the man and the dwarf man, and the shoulder-long hair of the woman | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
 | Shadows, streaks and tips in the hair | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
-| Seven beards for each body | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
-| Bodies, and the hair that each has worn from the start | Universal Base Characters, Standard | Quaternius | CC0 1.0 | https://quaternius.com/packs/universalbasecharacters.html |
+| The dwarf man: the shape of his body and of the plain clothes on it, and four kinds of ears | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
+| Seven beards for each adult body | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
+| Bodies, and the hair that each has worn from the start. The dwarf man was made from it | Universal Base Characters, Standard | Quaternius | CC0 1.0 | https://quaternius.com/packs/universalbasecharacters.html |
 | Plain clothes | Modular Character Outfits - Fantasy, Standard | Quaternius | CC0 1.0 | https://quaternius.com/packs/modularcharacteroutfitsfantasy.html |
-| All other movements, changed for these figures | Universal Animation Library, Standard | Quaternius | CC0 1.0 | https://quaternius.com/packs/universalanimationlibrary.html |
+| All other movements of adults, changed for these figures | Universal Animation Library, Standard | Quaternius | CC0 1.0 | https://quaternius.com/packs/universalanimationlibrary.html |
+| Head of the pickaxe, made smaller | Fantasy Props MegaKit, Standard | Quaternius | CC0 1.0 | https://quaternius.com |
+| Children and teens: shape of the bodies, tunic and dress, hair, and the movements of sitting, sleeping and waving | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
+| What the bodies of children and teens and their hair `hair_parted` were made from | Universal Base Characters, Standard | Quaternius | CC0 1.0 | https://quaternius.com/packs/universalbasecharacters.html |
+| What their shirt, trousers and boots were made from | Modular Character Outfits - Fantasy, Standard | Quaternius | CC0 1.0 | https://quaternius.com/packs/modularcharacteroutfitsfantasy.html |
+| What their standing, walking and running were made from | Universal Animation Library, Standard | Quaternius | CC0 1.0 | https://quaternius.com/packs/universalanimationlibrary.html |
+| The rat: shape and movements, changed for these figures | Easy Enemy Pack | Quaternius | CC0 1.0 | https://quaternius.com/packs/easyenemy.html |
+| The rat: colours, surface and light | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
+| **The two snowmen:** shape and movements, changed for these figures | Living Snowman | Asgart | **CC BY 4.0** | https://www.fab.com/listings/d7a25487-9c9c-4000-a730-ec15e3d725d3 |
+| Frog, snake, spiders, wasp and bee: shape and movements, changed for these figures | Easy Enemy Pack | Quaternius | CC0 1.0 | https://quaternius.com/packs/easyenemy.html |
+| Bat and skeletons: shape and movements, changed for these figures | Animated Monster Pack | Quaternius | CC0 1.0 | https://quaternius.com/packs/animatedmonster.html |
+| Wolves, dog and deer: shape and movements, changed for these figures | Ultimate Animated Animals | Quaternius | CC0 1.0 | https://quaternius.com/packs/ultimateanimatedanimals.html |
+| Horse: skeleton and movements | Ultimate Animated Animals | Quaternius | CC0 1.0 | https://quaternius.com/packs/ultimateanimatedanimals.html |
+| Horse: body, colours, surfaces and light | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
+| Wraith: skull, ribs and arm bones | Animated Monster Pack | Quaternius | CC0 1.0 | https://quaternius.com/packs/animatedmonster.html |
+| Dragons and ants; the wraith's cloak, hands and movements; colours, surfaces and light of all | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
+| Puddings, blobs, cube, slimes and jellies; colours, surfaces and light of all these creatures; clothes and weapons of the skeletons | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
 
-The licence text in each of the three packs says CC0 1.0.
+The licence text in each of the four packs for people says CC0 1.0. The pages of the three packs for creatures say so, too.
+
+**The snowmen need this credit** wherever they are shown or passed on:
+
+> "Living Snowman" by Asgart (https://www.fab.com/listings/d7a25487-9c9c-4000-a730-ec15e3d725d3),
+> licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changed by Seraphina Studios.
+
+The page of the snowman says "Creative Commons (CC-BY)", with a link to version 4.0.

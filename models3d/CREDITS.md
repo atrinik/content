@@ -8,7 +8,12 @@ if you changed them.
 
 ## What they are made from
 
-All of these sources are dedicated to the public domain ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)).
+**The two snowmen need a credit of their own**, wherever they or pictures of them are shown or passed on:
+
+> "Living Snowman" by Asgart (https://www.fab.com/listings/d7a25487-9c9c-4000-a730-ec15e3d725d3),
+> licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changed by Seraphina Studios.
+
+All other sources are dedicated to the public domain ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)).
 They ask for no credit; we name them anyway.
 
 | Source | By | Used for |
@@ -16,6 +21,10 @@ They ask for no credit; we name them anyway.
 | Fantasy Props MegaKit, https://quaternius.com | Quaternius | Furniture, goods, lights and iron things |
 | Medieval Village MegaKit, https://quaternius.com | Quaternius | Doors, fences, climbing plants |
 | Stylized Nature MegaKit, https://quaternius.com | Quaternius | Trees, bushes, herbs, flowers, mushrooms, stones |
+| Easy Enemy Pack, https://quaternius.com/packs/easyenemy.html | Quaternius | Rat, frog, snake, spider, wasp |
+| Animated Monster Pack, https://quaternius.com/packs/animatedmonster.html | Quaternius | Bat, skeletons; skull, ribs and arm bones of the wraith |
+| Ultimate Animated Animals, https://quaternius.com/packs/ultimateanimatedanimals.html | Quaternius | Wolf, dog, deer; skeleton and movements of the horse |
+| Living Snowman, https://www.fab.com/listings/d7a25487-9c9c-4000-a730-ec15e3d725d3 | Asgart, **CC BY 4.0** | Snowmen |
 | Planks 037 A, https://ambientcg.com/view?id=Planks037A | ambientCG | The wood in `pictures/goods.png` |
 | Rock Face 03, https://polyhaven.com/a/rock_face_03 | Dario Barresi and Rico Cilliers, Poly Haven | The rock in `pictures/goods.png` |
 
@@ -27,11 +36,24 @@ The leaves, flowers, grass, mushrooms, bark and climbing plants in `pictures/pla
 Stylized Nature and Medieval Village packs. The iron, cloth, books and small colours in `pictures/goods.png` are our own.
 `pictures/more.png` (bones, dead bark, rope, lamp glass, small leaves and flowers) is all our own.
 
+The rat has another size than in its pack, is wider and has a shorter tail. Its eyes, its surface in
+`pictures/beasts.png` and its colours are our own. We made its movement for being hit from those of the pack.
+
+The other creatures have another size, a simple version for the distance, and our own surfaces, colours and shading. Also:
+
+- **Snowmen:** fewer triangles. Hopping, attacking, being hit and falling are partly made by us.
+- **Frog:** a tongue, and a lower seat. **Snake:** being hit and dying. **Spider and wasp:** being hit.
+- **Skeletons:** a smaller head, eye holes, clothes, the robe of the mage, swords and a shield.
+- **Wolf:** it stands with its head low. **Dog:** the Shiba Inu of the pack, in brown. **Deer:** the stag.
+  **Horse:** the skeleton and the movements are from the pack, in another size; the whole body is ours.
+- **Puddings, blobs, the cube, slimes and jellies** are our own, and so are the **dragons and ants**.
+- **Wraith:** skull, ribs and arm bones are from the pack, set anew. The cloak, the hands and all movements are ours.
+
 ## Each model
 
 The same is written inside each file. "own work" means that we built the shape ourselves, without a pack.
 
-| Model | Pack by Quaternius | Models of the pack | Photograph |
+| Model | Pack | Models of the pack | Photograph |
 |---|---|---|---|
 | bed | Fantasy Props MegaKit | Bed_Twin2 | Planks 037 A |
 | table_long | Fantasy Props MegaKit | Table_Large | Planks 037 A |
@@ -124,3 +146,31 @@ The same is written inside each file. "own work" means that we built the shape o
 | bollard_tied | own work | - | - |
 | rope_slack | own work | - | - |
 | sail_furled | own work | - | Planks 037 A |
+| rat | Easy Enemy Pack | Rat | - |
+| frog | Easy Enemy Pack | Frog | - |
+| snake | Easy Enemy Pack | Snake | - |
+| bat | Animated Monster Pack | Bat | - |
+| spider | Easy Enemy Pack | Spider | - |
+| wasp | Easy Enemy Pack | Wasp | - |
+| skeleton_1 | Animated Monster Pack | Skeleton | - |
+| skeleton_2 | Animated Monster Pack | Skeleton | - |
+| skeleton_3 | Animated Monster Pack | Skeleton | - |
+| skeleton_mage | Animated Monster Pack | Skeleton | - |
+| snowman | Living Snowman | - | - |
+| snowman_giant | Living Snowman | - | - |
+| slime | own work | - | - |
+| jelly | own work | - | - |
+| wolf | Ultimate Animated Animals | Wolf | - |
+| dog | Ultimate Animated Animals | ShibaInu | - |
+| deer | Ultimate Animated Animals | Stag | - |
+| horse | Ultimate Animated Animals | Horse | - |
+| pudding | own work | - | - |
+| blob | own work | - | - |
+| blob_veined | own work | - | - |
+| cube | own work | - | - |
+| dragon_fire | own work | - | - |
+| dragon_horned | own work | - | - |
+| dragon_green | own work | - | - |
+| ant | own work | - | - |
+| ant_queen | own work | - | - |
+| wraith | Animated Monster Pack | Skeleton | - |

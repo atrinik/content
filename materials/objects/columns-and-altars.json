@@ -1,0 +1,693 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [1113, 1112],
+   "color": "columns-and-altars.png",
+   "relief": "columns-and-altars-relief.png"
+  },
+  "half": {
+   "size": [592, 575],
+   "color": "columns-and-altars-half.png",
+   "relief": "columns-and-altars-half-relief.png"
+  }
+ },
+ "kinds": {
+  "altar-dalosha-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [566, 965, 92, 68, 37, 48],
+     "half": [361, 495, 49, 36, 20, 25]
+    }
+   ]
+  },
+  "altar-dalosha-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [472, 965, 92, 68, 37, 48],
+     "half": [310, 495, 49, 36, 20, 25]
+    }
+   ]
+  },
+  "altar-default-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [282, 965, 92, 74, 37, 54],
+     "half": [155, 495, 50, 39, 20, 28]
+    }
+   ]
+  },
+  "altar-default-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [188, 965, 92, 74, 37, 54],
+     "half": [207, 495, 49, 39, 20, 28]
+    }
+   ]
+  },
+  "altar-drolaxi-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [754, 965, 92, 68, 37, 48],
+     "half": [463, 495, 49, 36, 20, 25]
+    }
+   ]
+  },
+  "altar-drolaxi-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [660, 965, 92, 68, 37, 48],
+     "half": [412, 495, 49, 36, 20, 25]
+    }
+   ]
+  },
+  "altar-elathiel-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [918, 867, 92, 75, 37, 55],
+     "half": [2, 495, 49, 40, 20, 29]
+    }
+   ]
+  },
+  "altar-elathiel-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 965, 91, 75, 37, 55],
+     "half": [499, 443, 49, 40, 20, 29]
+    }
+   ]
+  },
+  "altar-grumthar-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [942, 965, 92, 68, 37, 48],
+     "half": [2, 537, 49, 36, 20, 25]
+    }
+   ]
+  },
+  "altar-grumthar-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [848, 965, 92, 68, 37, 48],
+     "half": [514, 495, 49, 36, 20, 25]
+    }
+   ]
+  },
+  "altar-grunhilde-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [550, 867, 92, 83, 37, 63],
+     "half": [300, 443, 49, 44, 20, 33]
+    }
+   ]
+  },
+  "altar-grunhilde-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [644, 867, 92, 82, 37, 60],
+     "half": [351, 443, 49, 43, 20, 31]
+    }
+   ]
+  },
+  "altar-jotarl-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [96, 1042, 92, 68, 37, 48],
+     "half": [104, 537, 49, 36, 20, 25]
+    }
+   ]
+  },
+  "altar-jotarl-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 1042, 92, 68, 37, 48],
+     "half": [53, 537, 49, 36, 20, 25]
+    }
+   ]
+  },
+  "altar-rashindel-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [1012, 867, 92, 75, 37, 55],
+     "half": [104, 495, 49, 40, 20, 29]
+    }
+   ]
+  },
+  "altar-rashindel-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [95, 965, 91, 75, 37, 55],
+     "half": [53, 495, 49, 40, 20, 29]
+    }
+   ]
+  },
+  "altar-rogroth-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [284, 1042, 92, 68, 37, 48],
+     "half": [206, 537, 49, 36, 20, 25]
+    }
+   ]
+  },
+  "altar-rogroth-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [190, 1042, 92, 68, 37, 48],
+     "half": [155, 537, 49, 36, 20, 25]
+    }
+   ]
+  },
+  "altar-shaligar-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [211, 867, 93, 89, 37, 69],
+     "half": [201, 443, 49, 47, 20, 36]
+    }
+   ]
+  },
+  "altar-shaligar-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [306, 867, 92, 89, 37, 69],
+     "half": [150, 443, 49, 47, 20, 36]
+    }
+   ]
+  },
+  "altar-terria-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [472, 1042, 92, 68, 37, 48],
+     "half": [308, 537, 49, 36, 20, 25]
+    }
+   ]
+  },
+  "altar-terria-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [378, 1042, 92, 68, 37, 48],
+     "half": [257, 537, 49, 36, 20, 25]
+    }
+   ]
+  },
+  "altar-tylowyn-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [660, 1042, 92, 68, 37, 48],
+     "half": [410, 537, 49, 36, 20, 25]
+    }
+   ]
+  },
+  "altar-tylowyn-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [566, 1042, 92, 68, 37, 48],
+     "half": [359, 537, 49, 36, 20, 25]
+    }
+   ]
+  },
+  "altar-zechna-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [848, 1042, 92, 68, 37, 48],
+     "half": [512, 537, 49, 36, 20, 25]
+    }
+   ]
+  },
+  "altar-zechna-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [754, 1042, 92, 68, 37, 48],
+     "half": [461, 537, 49, 36, 20, 25]
+    }
+   ]
+  },
+  "column-black": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [315, 2, 90, 253, 43, 230],
+     "half": [368, 2, 48, 128, 23, 116]
+    }
+   ]
+  },
+  "column-black-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [499, 2, 90, 253, 43, 230],
+     "half": [168, 2, 48, 129, 23, 116]
+    }
+   ]
+  },
+  "column-broken": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [740, 690, 90, 109, 43, 86],
+     "half": [351, 353, 47, 57, 23, 44]
+    }
+   ]
+  },
+  "column-fluted-black": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [683, 2, 90, 253, 43, 230],
+     "half": [468, 2, 48, 128, 23, 116]
+    }
+   ]
+  },
+  "column-fluted-black-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [867, 2, 90, 253, 43, 230],
+     "half": [268, 2, 48, 129, 23, 116]
+    }
+   ]
+  },
+  "column-fluted-low-black": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [399, 493, 90, 175, 43, 152],
+     "half": [361, 254, 48, 89, 23, 77]
+    }
+   ]
+  },
+  "column-fluted-low-black-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [583, 493, 90, 175, 43, 152],
+     "half": [161, 254, 48, 90, 23, 77]
+    }
+   ]
+  },
+  "column-fluted-low-white": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [307, 493, 90, 175, 43, 152],
+     "half": [311, 254, 48, 89, 23, 77]
+    }
+   ]
+  },
+  "column-fluted-low-white-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [491, 493, 90, 175, 43, 152],
+     "half": [111, 254, 48, 90, 23, 77]
+    }
+   ]
+  },
+  "column-fluted-white": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [591, 2, 90, 253, 43, 230],
+     "half": [418, 2, 48, 128, 23, 116]
+    }
+   ]
+  },
+  "column-fluted-white-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [775, 2, 90, 253, 43, 230],
+     "half": [218, 2, 48, 129, 23, 116]
+    }
+   ]
+  },
+  "column-low-black": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [767, 493, 90, 175, 43, 152],
+     "half": [461, 254, 48, 89, 23, 77]
+    }
+   ]
+  },
+  "column-low-black-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [951, 493, 90, 175, 43, 152],
+     "half": [261, 254, 48, 90, 23, 77]
+    }
+   ]
+  },
+  "column-low-white": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [675, 493, 90, 175, 43, 152],
+     "half": [411, 254, 48, 89, 23, 77]
+    }
+   ]
+  },
+  "column-low-white-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [859, 493, 90, 175, 43, 152],
+     "half": [211, 254, 48, 90, 23, 77]
+    }
+   ]
+  },
+  "column-white": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [223, 2, 90, 253, 43, 230],
+     "half": [318, 2, 48, 128, 23, 116]
+    }
+   ]
+  },
+  "column-white-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [407, 2, 90, 253, 43, 230],
+     "half": [118, 2, 48, 129, 23, 116]
+    }
+   ]
+  },
+  "dripstone-1": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [797, 259, 105, 209, 52, 180],
+     "half": [420, 134, 55, 106, 27, 91]
+    }
+   ]
+  },
+  "dripstone-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [695, 259, 100, 210, 53, 181],
+     "half": [366, 134, 52, 107, 27, 92]
+    }
+   ]
+  },
+  "dripstone-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [117, 2, 104, 254, 52, 225],
+     "half": [62, 2, 54, 130, 27, 114]
+    }
+   ]
+  },
+  "dripstone-4": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 113, 255, 59, 226],
+     "half": [2, 2, 58, 130, 30, 114]
+    }
+   ]
+  },
+  "dripstone-5": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [904, 259, 106, 204, 54, 175],
+     "half": [477, 134, 55, 105, 28, 89]
+    }
+   ]
+  },
+  "ice-cluster": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [923, 690, 66, 108, 25, 93],
+     "half": [449, 353, 36, 57, 14, 48]
+    }
+   ]
+  },
+  "ice-cluster-small": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [400, 867, 61, 89, 23, 76],
+     "half": [56, 443, 34, 48, 13, 40]
+    }
+   ]
+  },
+  "ice-cone": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [89, 690, 149, 174, 71, 111],
+     "half": [2, 353, 77, 88, 37, 56]
+    }
+   ]
+  },
+  "ice-crystal-head": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [460, 259, 120, 221, 49, 176],
+     "half": [241, 134, 63, 113, 26, 89]
+    }
+   ]
+  },
+  "ice-crystals": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [582, 259, 111, 213, 47, 166],
+     "half": [306, 134, 58, 109, 25, 84]
+    }
+   ]
+  },
+  "ice-mushroom": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [310, 259, 148, 225, 69, 163],
+     "half": [162, 134, 77, 115, 36, 83]
+    }
+   ]
+  },
+  "ice-slim": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 493, 102, 195, 47, 176],
+     "half": [534, 134, 54, 100, 24, 89]
+    }
+   ]
+  },
+  "ice-slim-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [214, 493, 91, 189, 40, 172],
+     "half": [61, 254, 48, 97, 21, 87]
+    }
+   ]
+  },
+  "ice-slim-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [106, 493, 106, 190, 49, 174],
+     "half": [2, 254, 57, 97, 26, 88]
+    }
+   ]
+  },
+  "ice-small": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [640, 690, 98, 115, 48, 91],
+     "half": [298, 353, 51, 60, 25, 47]
+    }
+   ]
+  },
+  "ice-tall": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 259, 147, 232, 72, 170],
+     "half": [2, 134, 76, 118, 37, 86]
+    }
+   ]
+  },
+  "ice-twin": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [959, 2, 135, 234, 71, 190],
+     "half": [518, 2, 69, 119, 36, 96]
+    }
+   ]
+  },
+  "ice-waist": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [151, 259, 157, 226, 75, 165],
+     "half": [80, 134, 80, 116, 38, 84]
+    }
+   ]
+  },
+  "obelisk": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [832, 690, 89, 108, 43, 85],
+     "half": [400, 353, 47, 57, 23, 44]
+    }
+   ]
+  },
+  "pillar-slim": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [571, 690, 67, 123, 29, 108],
+     "half": [261, 353, 35, 64, 15, 55]
+    }
+   ]
+  },
+  "ruin-hollow": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [376, 965, 94, 69, 41, 47],
+     "half": [258, 495, 50, 37, 22, 25]
+    }
+   ]
+  },
+  "ruin-leaning": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [829, 867, 87, 79, 39, 59],
+     "half": [451, 443, 46, 42, 21, 31]
+    }
+   ]
+  },
+  "ruin-low": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [738, 867, 89, 79, 40, 58],
+     "half": [402, 443, 47, 42, 21, 30]
+    }
+   ]
+  },
+  "ruin-tall": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [240, 690, 92, 170, 42, 148],
+     "half": [81, 353, 49, 87, 22, 75]
+    }
+   ]
+  },
+  "rune-horned": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [334, 690, 73, 170, 34, 153],
+     "half": [132, 353, 39, 87, 18, 78]
+    }
+   ]
+  },
+  "rune-horned-low": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [496, 690, 73, 126, 34, 109],
+     "half": [220, 353, 39, 66, 18, 56]
+    }
+   ]
+  },
+  "rune-low": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [463, 867, 85, 88, 39, 68],
+     "half": [252, 443, 46, 46, 21, 35]
+    }
+   ]
+  },
+  "rune-mid": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [409, 690, 85, 132, 38, 112],
+     "half": [173, 353, 45, 68, 20, 57]
+    }
+   ]
+  },
+  "rune-tall": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 690, 85, 175, 38, 155],
+     "half": [511, 254, 45, 89, 20, 78]
+    }
+   ]
+  },
+  "shrine-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [991, 690, 99, 96, 47, 72],
+     "half": [487, 353, 53, 50, 25, 37]
+    }
+   ]
+  },
+  "shrine-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 867, 98, 96, 46, 72],
+     "half": [2, 443, 52, 50, 24, 37]
+    }
+   ]
+  },
+  "stone-drum": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [102, 867, 107, 89, 48, 63],
+     "half": [92, 443, 56, 47, 25, 33]
+    }
+   ]
+  }
+ }
+}

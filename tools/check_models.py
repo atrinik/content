@@ -19,9 +19,14 @@ import sys
 from pathlib import Path
 
 LICENCE, AUTHOR = "CC-BY-4.0", "Seraphina Studios"
-PACKS = "Fantasy Props MegaKit|Medieval Village MegaKit|Stylized Nature MegaKit"
+PACKS = "|".join((
+    "Fantasy Props MegaKit", "Medieval Village MegaKit", "Stylized Nature MegaKit",
+    "Easy Enemy Pack", "Animated Monster Pack", "Ultimate Animated Animals",
+))
+# Models of other authors that are not in the public domain. Each has to be named with its address.
+OTHERS = r"Living Snowman by Asgart \(CC BY 4\.0\), https://www\.fab\.com/listings/d7a25487-9c9c-4000-a730-ec15e3d725d3, changed"
 SOURCE = re.compile(
-    rf"(?:(?P<pack>{PACKS}) by Quaternius \(CC0\): (?P<parts>\w+(?: \+ \w+)*)|own work)"
+    rf"(?:(?P<pack>{PACKS}) by Quaternius \(CC0\): (?P<parts>\w+(?: \+ \w+)*)|(?P<other>{OTHERS})|own work)"
     r"(?P<wood>; wood from the photograph Planks 037 A by ambientCG \(CC0\), \S+)?"
     r"(?P<rock>; rock from the photograph Rock Face 03 by [^;]+ \(CC0\), \S+)?"
 )
@@ -110,7 +115,8 @@ def credit_row(name, source):
     """The line that CREDITS.md must hold for this model."""
     photographs = [t for t, k in (("Planks 037 A", "wood"), ("Rock Face 03", "rock")) if source[k]]
     parts = (source["parts"] or "-").replace(" + ", ", ")
-    return f"| {name} | {source['pack'] or 'own work'} | {parts} | {', '.join(photographs) or '-'} |"
+    pack = source["pack"] or (source["other"] or "own work").split(" by ")[0]
+    return f"| {name} | {pack} | {parts} | {', '.join(photographs) or '-'} |"
 
 
 def check_png(data):
@@ -173,7 +179,8 @@ def main():
                 source = SOURCE.fullmatch(text)
                 if (licence, author) != (LICENCE, AUTHOR) or not source:
                     raise ValueError("licence, author or source is not as agreed")
-                if credit_row(name, source) not in credits:
+                address = source["other"].split(", ")[1] if source["other"] else ""
+                if credit_row(name, source) not in credits or not any(address in line for line in credits):
                     raise ValueError("CREDITS.md does not say the same")
                 lost = [p for p in sorted(model["pictures"]) if f"pictures/{p}.png" not in shown]
                 if lost:

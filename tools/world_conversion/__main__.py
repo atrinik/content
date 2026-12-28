@@ -11,7 +11,7 @@ import subprocess
 import sys
 from typing import Any, Mapping, Optional, Sequence
 
-from . import ConversionError, water, weather
+from . import ConversionError, ages, water, weather, young
 from .compare import compare
 from .changes import changes
 from .names import names
@@ -185,10 +185,10 @@ def convert(
     kinds = water.add({**world.documents, **added.documents, **sky.documents})
     report["water"] = kinds.report
     _write(output, report)
-    write(
-        world._replace(documents={**added.documents, **sky.documents, **kinds.documents}),
-        output / "world",
-    )
+    changed = {**added.documents, **sky.documents, **kinds.documents}
+    changed.update(young.add({**world.documents, **changed}))
+    changed.update(ages.add({**world.documents, **changed}))
+    write(world._replace(documents=changed), output / "world")
     if tilewright:
         (output / "pack").mkdir()
         for command in (

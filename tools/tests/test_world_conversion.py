@@ -6,7 +6,7 @@ import unittest
 from unittest import mock
 
 from tools.validate_looks import FORCE, WORN
-from tools.world_conversion import ConversionError, water, weather
+from tools.world_conversion import ConversionError, ages, water, weather, young
 from tools.world_conversion.__main__ import convert
 from tools.world_conversion.compare import compare
 from tools.world_conversion.looks import by_hand, magic
@@ -912,16 +912,31 @@ class WorldConversionTests(unittest.TestCase):
     def test_only_an_earlier_conversion_is_replaced(self):
         self.add_map("a", thing("gem"))
         output = self.root.parent / "output"
-        # The areas of the weather and the places with water are those of the real world.
-        nothing = water.Water({}, {"tiles": {}, "rivers": {}})
-        for step, result in ((weather, weather.Weather({}, {})), (water, nothing)):
-            without = mock.patch.object(step, "add", return_value=result)
-            without.start()
-            self.addCleanup(without.stop)
+        # The areas of the weather are those of the real world.
+        sky = {"defs/proto/gem.jsonc": {"type": "proto", "id": "gem", "fields": {"is_fire": True}}}
+        no_weather = mock.patch.object(weather, "add", return_value=weather.Weather(sky, {}))
+        no_weather.start()
+        self.addCleanup(no_weather.stop)
+        # So are the places with water,
+        no_water = mock.patch.object(water, "add", return_value=water.Water({}, {"tiles": {}, "rivers": {}}))
+        no_water.start()
+        self.addCleanup(no_water.stop)
+        # the children, and the places of the teens.
+        nobody_new = mock.patch.object(young, "add", return_value={})
+        nobody_new.start()
+        self.addCleanup(nobody_new.stop)
+        marked = {"defs/proto/gem.jsonc": {"type": "proto", "id": "gem", "fields": {"age_group": "child"}}}
+        no_children = mock.patch.object(ages, "add", return_value=marked)
+        children = no_children.start()
+        self.addCleanup(no_children.stop)
         convert(self.root, output, None)
         (output / "world" / "stale").touch()
         convert(self.root, output, None)
         self.assertFalse((output / "world" / "stale").exists())
+        # The ages come last: they see what the weather changed, and are written.
+        path = "defs/proto/gem.jsonc"
+        self.assertEqual(children.call_args.args[0][path], sky[path])
+        self.assertIn("age_group", (output / "world" / path).read_text(encoding="utf-8"))
         (output / "report.json").write_text("{}", encoding="utf-8")
         with self.assertRaisesRegex(ConversionError, "not a conversion"):
             convert(self.root, output, None)

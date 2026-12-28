@@ -15,13 +15,13 @@ shows the table in its summary.
 
 ## How it counts
 
-A picture is one name with its number, such as `tree_big2.101`. Creatures count by their
-animation, whatever its number of pictures. Every picture is in one of three states:
+A picture is one name with its number, such as `tree_big2.101`. Creatures that move count by
+their animation, whatever its number of pictures. Every picture is in one of three states:
 
 | State | Meaning |
 | --- | --- |
-| `new` | Players see something else: a wall, block, slope or roof of a material in `materials/kinds.json`, a picture of `materials/items/`, or a figure of `figures/`. These are not in the list |
-| `waits` | There is a replacement, but the web client does not draw it yet: rock, a floor of `ground-kinds.json` or `thing-kinds.json`, or a line in `models3d/models.tsv` |
+| `new` | Players see something else: a wall, block, slope or roof of a material in `materials/kinds.json`, a picture of `materials/items/` that the world names itself, or a figure of a person in `figures/`. These are not in the list |
+| `waits` | There is a replacement, but the web client does not draw it yet: rock, a floor of `ground-kinds.json` or `thing-kinds.json`, a line in `models3d/models.tsv`, a name in `object-kinds.json`, `object-mixes.json` or `item-kinds.json`, or a creature of `figures/creatures.json` |
 | `old` | There is no replacement |
 
 - **The same picture can be in two states.** The web client keeps the old picture of a wall that
@@ -34,9 +34,12 @@ animation, whatever its number of pictures. Every picture is in one of three sta
 - **Only the first picture of an animation counts**, or the last one of a gate. A new picture
   further on in it goes unnoticed.
 - **The first area** is the region of Brynknot and the island where new characters begin.
-- **Icons in windows are not told apart** from the same picture in the world. The pictures of
-  things that are on no map, such as loot and spells, are in the list with the number 0, but
-  the first line does not count them.
+- **A thing shows its animation** only if it is animated or has directions, and a creature only if it is
+  animated, as in the server. A lamp
+  that is out shows its own picture, and the burning one is in the list with the number 0.
+- **Icons in windows are not told apart** from the same picture in the world. The pictures that
+  items have only in a bag, and those of things that are on no map, such as loot and spells, are in
+  the list with the number 0, but the first line does not count them.
 
 When the web client draws one of the waiting replacements, change `Pictures` or `shown` in
 `tools/old_pictures.py` so that these become `new`.

@@ -20,8 +20,12 @@ the tools and of the pictures. `materials/COPYING` has the licence.
 `materials/ground/` has the same files for the pictures of ground. Eleven of its 20
 kinds were drawn without a source; its `credits.md` names them. All pictures of plants, leaves
 and stones in `materials/things/` were drawn by code, without a source.
-The pictures of items in `materials/items/` were drawn from models that Seraphina Studios made
-by code. The models are not in this repository.
+The pictures of furniture, plants, rocks, lamps, ships and more in `materials/objects/` were drawn
+from 3D models of Seraphina Studios. Its `credits.md` names the CC0 1.0 models and photographs
+behind them.
+The pictures of items in `materials/items/` were drawn from 3D models that are not in this repository.
+Its `credits.md` names the CC0 1.0 packs behind some of them; the others are Atrinik's own.
+The pictures of water in `materials/water/` were drawn by code, without a source.
 
 ## Clean-room M1 evidence
 
@@ -41,13 +45,15 @@ other mixed content.
 
 ## Pictures of people
 
-The pictures in `figures/` were made for this repository. The gear, the movements of
-sitting and all but two of the hair styles are Atrinik's own; the bodies, those two styles,
-plain clothes and other movements come from the CC0 1.0 packs that `figures/credits.md`
-lists. `figures/COPYING` has the licence.
+The pictures in `figures/` were made for this repository. The gear except the head of the
+pickaxe, the movements of sitting and most hair styles are Atrinik's own; the bodies, that
+head, some hair styles, plain clothes and most other movements come from the CC0 1.0 packs.
+The creatures come from CC0 1.0 packs or
+are our own, except the two snowmen: they were made from a work by Asgart that is CC BY 4.0.
+`figures/credits.md` says which. `figures/COPYING` has the licence.
 
 ## 3D models of things
 
-The models in `models3d/` were made for the game by Seraphina Studios. Of the 91, 59 were made from
-models that are CC0 1.0, and 32 are our own shapes. Some of both use parts of two photographs that
+The models in `models3d/` were made for the game by Seraphina Studios. Of the 119, 74 were made
+from models that are CC0 1.0, two snowmen from one by Asgart that is CC BY 4.0, and 43 are our own shapes. Some of both use parts of two photographs that
 are CC0 1.0, too. `models3d/CREDITS.md` lists the sources of each. `models3d/COPYING` has the licence.

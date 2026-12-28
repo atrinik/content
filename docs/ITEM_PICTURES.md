@@ -1,7 +1,11 @@
 # New pictures of items
 
-`materials/items/` has pictures of items that Classic does not have. All are for
-[dyes](WORLD_DYES.md) so far, and no client draws them yet:
+`materials/items/` has two groups of pictures:
+
+- **Items that Classic does not have.** All are for [dyes](WORLD_DYES.md) so far.
+- **New icons for old items,** such as swords, rings, potions, books, food and tools. No client draws these yet.
+
+## For dyes
 
 | Pictures | What they show |
 |---|---|
@@ -15,6 +19,46 @@ In the converted world, the `image` of an item is the name of its picture. If th
 `pictures` of `materials/items/items.json`, the picture is here. All other names, such as
 `sack.101`, are those of the old pictures in `arch/`. The new ones are not in there, so that
 the files for Classic servers and clients stay as they are.
+
+## New icons for old items
+
+An old item keeps the name of its old picture in the world, such as `axe.101`, since the maps are for
+Classic as well. `materials/item-kinds.json` says which new picture stands for it:
+
+```json
+"axe.101": "axe"
+```
+
+The new name is one in `pictures` of `items.json`. Its form is
+`schemas/item-kinds-v1/item-kinds.schema.json`. A client that sees an old name
+
+1. looks it up in this table, and keeps the old picture if it is not there,
+2. shows that picture on the ground, unless the name is in `only_in_bags`,
+3. shows the one of its `in_bag` in bags, trade windows and lists, or the same one without `in_bag`.
+
+- **An icon is 64 x 64**, and 32 x 32 at half the size. The thing is in the middle, so put the middle of
+  the picture on the middle of the slot.
+- **`in_bag` keeps things on the ground as large as they were.** An icon that would lie there too large
+  has a smaller picture beside it: `crown` for the ground, and `crown_bag` for the bag.
+- **A few old names stand for a picture that is only for the bag:** nine scrolls, such as
+  `scroll_fire.101`. They are the `inventory_picture` of an item, which has another picture on the ground, mostly
+  `scroll.101`.
+- **Icons show what people wear.** Shape and colours come from `figures/looks.json`. If a look changes
+  there, its icon has to be drawn anew. No check notices that.
+- **`only_in_bags` names icons that must not stand on a map.** `pillar_blue10.101` and `tree_branch1.101`
+  are the pictures of two items for quests, and also of a pillar and of twigs on the ground, which look
+  different. There they get the one of `materials/object-kinds.json`. `broom.111` and `broom.171` lean on
+  walls, to the left or right, and the icon lies slanted.
+- **`materials/object-kinds.json` goes first for what is on a map.** `barrel2.101`, `tree_branch1.101`,
+  `pillar_blue10.101` and the two brooms are in both: that table has the thing that is there, and this one the
+  icon for bags and lists.
+- **Nothing moves or sparkles.** All eight pictures of the animation of `god_hammer` lead to the same icon,
+  and so do those of the crystal ball, the wand, the lit torch and others. The light around a torch
+  comes from the game.
+- **`kettle.101` is a teapot,** so its icon is `teapot`. The picture `kettle` is the one of a dyer.
+- **The pick axe and the mattock** are pickaxes here, and people hold one in the hand.
+
+What is not in the table has no new picture yet: arrows in flight, spells and skills, items that show a thing of the world, such as a chest, and pictures that no item uses.
 
 ## The files
 
@@ -49,11 +93,13 @@ new to make dyes from needs a picture too.
 
 ## Credit and release
 
-The pictures were drawn from models of our own, which are not in this repository.
-`materials/items/COPYING` says how to credit them. They are part of
+The pictures were drawn from models that are not in this repository. Some of these come from CC0 1.0
+packs; `materials/items/credits.md` names them. `materials/items/COPYING` says how to credit the pictures. They are part of
 `atrinik-content-<version>-materials.tar.gz`.
 
 `python3 tools/validate_wall_kinds.py --check`, part of `tools/validate.py`, fails if a file is
 missing, left over or of another size, if a picture has no alpha or its foot is outside, if an
-`in_bag` does not name a picture without one, or if a hash in `materials.provenance.json` does not fit. `python3 tools/validate_dyes.py --check` fails if a pot
+`in_bag` does not name a picture without one, if a hash in
+`materials.provenance.json` does not fit, or if `item-kinds.json` has an old or a new name that does
+not exist, or one in `only_in_bags` that has no icon. `python3 tools/validate_dyes.py --check` fails if a pot
 or something it is made from has no picture here.

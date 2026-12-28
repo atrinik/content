@@ -6,8 +6,12 @@ docs/WALL_KINDS.md explains the table. `materials/ground-kinds.json` does the sa
 floors, with the pictures in `materials/ground/`; docs/GROUND_MATERIALS.md explains
 both, and they are checked here too. So are the plants, leaves and stones on some floors, in
 `materials/thing-kinds.json` and `materials/things/`; docs/GROUND_THINGS.md explains these.
-The new pictures of items in `materials/items/` are in no table, but their files are checked
-here as well; docs/ITEM_PICTURES.md explains them.
+The pictures of furniture, plants, rocks, lamps, ships and more in `materials/objects/` and their tables
+`materials/object-kinds.json` and `materials/object-mixes.json` are checked as well;
+docs/OBJECT_PICTURES.md explains them.
+So are those of items, `materials/items/` and `materials/item-kinds.json`; docs/ITEM_PICTURES.md
+explains these.
+The pictures of water in `materials/water/` have no table; docs/WATER_PICTURES.md explains them.
 """
 
 from __future__ import annotations
@@ -43,7 +47,14 @@ GROUND_SCHEMA = Path("schemas/ground-kinds-v1/ground-kinds.schema.json")
 THING_TABLE = Path("materials/thing-kinds.json")
 THING_SCHEMA = Path("schemas/thing-kinds-v1/thing-kinds.schema.json")
 SHEET_SCHEMA = Path("schemas/thing-kinds-v1/things.schema.json")
+OBJECT_TABLE = Path("materials/object-kinds.json")
+OBJECT_SCHEMA = Path("schemas/object-kinds-v1/object-kinds.schema.json")
+MIX_TABLE = Path("materials/object-mixes.json")
+MIX_SCHEMA = Path("schemas/object-mixes-v1/object-mixes.schema.json")
+ICON_TABLE = Path("materials/item-kinds.json")
+ICON_SCHEMA = Path("schemas/item-kinds-v1/item-kinds.schema.json")
 ITEM_SCHEMA = Path("schemas/item-pictures-v1/items.schema.json")
+WATER_SCHEMA = Path("schemas/water-pictures-v1/water.schema.json")
 # Files beside the table that belong to all materials.
 CREDITS = "credits.md"
 RECORD = "materials.provenance.json"
@@ -53,9 +64,15 @@ GROUND = "ground"
 # The folder with the pictures of things on the ground, and the file that describes them.
 THINGS = "things"
 SHEET = "ground-things.json"
+# The folder with the pictures of furniture, plants, lamps, ships, stairs and more. Every list in it but the
+# record describes a sheet.
+OBJECTS = "objects"
 # The folder with the new pictures of items, and the file that describes them.
 ITEMS = "items"
 ITEM_LIST = "items.json"
+# The folder with the pictures of water, and the file that describes them.
+WATER = "water"
+WATER_LIST = "water.json"
 # Folders below arch/ with walls, rocks and roofs. The table has to name every
 # picture in them that a map uses, also those that stay pictures.
 FOLDERS = (
@@ -96,6 +113,7 @@ ONLY_FOR: Mapping[str, tuple[str, ...]] = {
 CAPS = ("own", "none")
 # Bits and colour type of a PNG file with red, green, blue and alpha.
 RGBA = bytes((8, 6))
+RGB = bytes((8, 2))
 
 
 class Report:
@@ -390,23 +408,86 @@ def _check_things(
     return len(floors)
 
 
-def _check_sheets(folder: Path, sheet: Mapping[str, Any], report: Report) -> set[str]:
+def _check_objects(
+    root: Path, sheets: Mapping[str, Mapping[str, Any]], schema: Mapping[str, Any],
+    mix_schema: Mapping[str, Any], report: Report,
+) -> tuple[int, int]:
+    """Check the tables of furniture, plants, lamps, ships and more against the art and the pictures.
+
+    Return how many old pictures get a new one, and how many get several.
+    """
+
+    tables = []
+    for path, form in ((OBJECT_TABLE, schema), (MIX_TABLE, mix_schema)):
+        try:
+            loaded = load_json(root / path)
+            validate_instance(loaded, form)
+            tables.append(loaded)
+        except ContractError as error:
+            report.add("object-schema", file=path.name, message=str(error))
+    if len(tables) < 2:
+        return 0, 0
+    table, mixes = tables
+    kinds = [kind for sheet in sheets.values() for kind in sheet["kinds"]]
+    for kind in sorted({kind for kind in kinds if kinds.count(kind) > 1}):
+        report.add("object-in-two-sheets", kind=kind)
+    pictures = {path.stem for path in (root / "arch").rglob("*.png")}
+    used = set()
+    for picture, look in table["pictures"].items():
+        if picture not in pictures:
+            report.add("no-such-picture", picture=picture)
+        for kind in (look[field] for field in ("kind", "raised") if field in look):
+            used.add(kind)
+            if kind not in kinds:
+                report.add("unknown-object", picture=picture, kind=kind)
+    for picture in table.get("shows_nothing", ()):
+        if picture not in pictures:
+            report.add("no-such-picture", picture=picture)
+        if picture in table["pictures"]:
+            report.add("shows-something", picture=picture)
+    for picture, mix in mixes["pictures"].items():
+        if picture not in pictures:
+            report.add("no-such-picture", picture=picture)
+        if picture in table["pictures"] or picture in table.get("shows_nothing", ()):
+            report.add("picture-in-two-tables", picture=picture)
+        if sum(part["weight"] for part in mix["of"]) != 100:
+            report.add("weights-not-100", picture=picture)
+        looks = [part["look"] for part in mix["of"]]
+        for look in sorted(set(looks)):
+            used.add(look)
+            if look not in kinds:
+                report.add("unknown-object", picture=picture, kind=look)
+            if looks.count(look) > 1:
+                report.add("look-twice", picture=picture, kind=look)
+    for kind in sorted(set(kinds) - used):
+        report.add("unused", kind="object", name=kind)
+    return len(table["pictures"]), len(mixes["pictures"])
+
+
+def _object_lists(root: Path) -> list[str]:
+    """Return the names of the lists that describe the sheets of objects."""
+
+    folder = root / TABLE.parent / OBJECTS
+    return sorted(path.name for path in folder.glob("*.json") if path.name != RECORD)
+
+
+def _check_sheets(folder: Path, about: str, sheet: Mapping[str, Any], report: Report) -> set[str]:
     """Check the pictures of things and where they are, and return the names of the files."""
 
-    files = {SHEET}
+    files = {about}
     for size, facts in sheet.get("sheets", {}).items():
         for use in ("color", "relief"):
             file = facts[use]
             files.add(file)
             path = folder / file
             if Path(file).name != file or path.is_symlink() or not path.is_file():
-                report.add("missing-file", file=f"{THINGS}/{file}")
+                report.add("missing-file", file=f"{folder.name}/{file}")
                 continue
             data = path.read_bytes()
             if _png_size(data) != tuple(facts["size"]):
-                report.add("size-of-picture", file=f"{THINGS}/{file}")
+                report.add("size-of-picture", file=f"{folder.name}/{file}")
             elif use == "color" and data[24:26] != RGBA:
-                report.add("picture-without-alpha", file=f"{THINGS}/{file}")
+                report.add("picture-without-alpha", file=f"{folder.name}/{file}")
         for kind, look in sheet["kinds"].items():
             for number, variant in enumerate(look["variants"]):
                 x, y, width, height, foot_x, foot_y = variant[size]
@@ -456,9 +537,79 @@ def _check_items(folder: Path, schema: Mapping[str, Any], report: Report) -> set
     return files
 
 
+def _check_water(folder: Path, schema: Mapping[str, Any], report: Report) -> set[str]:
+    """Check the pictures of water, and return the names of the files. The list has their hashes itself."""
+
+    for file in ("COPYING", CREDITS):
+        if not (folder / file).is_file():
+            report.add("missing-file", file=f"{WATER}/{file}")
+    try:
+        described = load_json(folder / WATER_LIST)
+        validate_instance(described, schema)
+    except ContractError as error:
+        report.add("water-schema", message=str(error))
+        # Which files belong to it is not known.
+        return {path.name for path in folder.iterdir()}
+    pictures = []
+    for depths in described["kinds"].values():
+        for depth in depths:
+            full, half = depth["full"], depth["half"]
+            pictures += [(full, RGB), (half, RGB)]
+            if full["size"] != [2 * side for side in half["size"]]:
+                report.add("half-of-another-size", file=f"{WATER}/{half['file']}")
+    for name in ("waves", "rings"):
+        moving = described[name]
+        pictures.append((moving, RGBA))
+        (width, height), columns = moving["moment"], moving["columns"]
+        rows, left = divmod(moving["moments"], columns)
+        if left or moving["size"] != [width * columns, height * rows]:
+            report.add("moments-outside-the-picture", file=f"{WATER}/{moving['file']}")
+    files = {"COPYING", CREDITS, WATER_LIST}
+    for picture, colours in pictures:
+        file = picture["file"]
+        if file in files:
+            report.add("picture-twice", file=f"{WATER}/{file}")
+        files.add(file)
+        path = folder / file
+        if path.is_symlink() or not path.is_file():
+            report.add("missing-file", file=f"{WATER}/{file}")
+            continue
+        data = path.read_bytes()
+        if len(data) != picture["bytes"] or hashlib.sha256(data).hexdigest() != picture["sha256"]:
+            report.add("changed-file", file=f"{WATER}/{file}")
+        elif list(_png_size(data)) != picture["size"]:
+            report.add("size-of-picture", file=f"{WATER}/{file}")
+        elif data[24:26] != colours:
+            report.add("picture-with-other-colours", file=f"{WATER}/{file}")
+    return files
+
+
+def _check_icons(root: Path, schema: Mapping[str, Any], report: Report) -> int:
+    """Check which new picture each old one of an item gets."""
+
+    try:
+        table = load_json(root / ICON_TABLE)
+        validate_instance(table, schema)
+        there = load_json(root / TABLE.parent / ITEMS / ITEM_LIST)["pictures"].keys()
+    except (AttributeError, ContractError, KeyError, TypeError) as error:
+        report.add("icon-schema", message=str(error))
+        return 0
+    old = {path.stem for path in (root / "arch").rglob("*.png")}
+    for picture, new in table["pictures"].items():
+        if picture not in old:
+            report.add("no-such-picture", picture=picture)
+        if new not in there:
+            report.add("unknown-item", picture=picture, item=new)
+    for picture in table.get("only_in_bags", ()):
+        if picture not in table["pictures"]:
+            report.add("no-icon-for-the-bag", picture=picture)
+    return len(table["pictures"])
+
+
 def _check_files(
-    root: Path, table: Mapping[str, Any], sheet: Mapping[str, Any], schema: Mapping[str, Any],
-    item_schema: Mapping[str, Any], report: Report,
+    root: Path, table: Mapping[str, Any], sheet: Mapping[str, Any],
+    objects: Mapping[str, Mapping[str, Any]], schema: Mapping[str, Any],
+    item_schema: Mapping[str, Any], water_schema: Mapping[str, Any], report: Report,
 ) -> tuple[int, int]:
     """Check that materials are there, or planned, and that all files are whole.
 
@@ -493,18 +644,35 @@ def _check_files(
     things = folder / THINGS
     if things.is_dir():
         if sheet:
-            files = _check_sheets(things, sheet, report)
+            files = _check_sheets(things, SHEET, sheet, report)
             _check_record(things, f"{THINGS}/", files | {CREDITS}, report)
         else:  # Already a finding; which files belong to it is not known.
             files = {path.name for path in things.iterdir()}
         expected |= {f"{THINGS}/{file}" for file in files | set(SHARED_FILES)}
         expected.add(THING_TABLE.name)
 
+    pictured = folder / OBJECTS
+    if pictured.is_dir():
+        files = set()
+        for about, described in objects.items():
+            files |= _check_sheets(pictured, about, described, report)
+        if len(objects) < len(_object_lists(root)):  # Already a finding, as above.
+            files = {path.name for path in pictured.iterdir()} - set(SHARED_FILES)
+        else:
+            _check_record(pictured, f"{OBJECTS}/", files | {CREDITS}, report)
+        expected |= {f"{OBJECTS}/{file}" for file in files | set(SHARED_FILES)}
+        expected |= {OBJECT_TABLE.name, MIX_TABLE.name}
+
     items = folder / ITEMS
     if items.is_dir():
         files = _check_items(items, item_schema, report)
         _check_record(items, f"{ITEMS}/", files | {CREDITS}, report)
         expected |= {f"{ITEMS}/{file}" for file in files | set(SHARED_FILES)}
+        expected.add(ICON_TABLE.name)
+
+    water = folder / WATER
+    if water.is_dir():
+        expected |= {f"{WATER}/{file}" for file in _check_water(water, water_schema, report)}
 
     for path in sorted(folder.rglob("*")):
         file = path.relative_to(folder).as_posix()
@@ -612,9 +780,13 @@ def validate(root: Path, schema_root: Path = ROOT) -> dict[str, Any]:
     scan: dict[str, int] = {}
     try:
         schemas = [load_json(schema_root / path) for path in (
-            SCHEMA, MATERIAL_SCHEMA, GROUND_SCHEMA, THING_SCHEMA, SHEET_SCHEMA, ITEM_SCHEMA,
+            SCHEMA, MATERIAL_SCHEMA, GROUND_SCHEMA, THING_SCHEMA, SHEET_SCHEMA, ITEM_SCHEMA, OBJECT_SCHEMA,
+            ICON_SCHEMA, MIX_SCHEMA, WATER_SCHEMA,
         )]
-        schema, material_schema, ground_schema, thing_schema, sheet_schema, item_schema = schemas
+        (
+            schema, material_schema, ground_schema, thing_schema, sheet_schema, item_schema, object_schema,
+            icon_schema, mix_schema, water_schema,
+        ) = schemas
         unsupported = set().union(*map(_unsupported, schemas))
         if unsupported:
             raise ContractError(f"unsupported schema keywords: {sorted(unsupported)}")
@@ -636,9 +808,22 @@ def validate(root: Path, schema_root: Path = ROOT) -> dict[str, Any]:
                 sheet = described
             except ContractError as error:
                 report.add("sheet-schema", message=str(error))
+        objects: dict[str, dict[str, Any]] = {}
+        pictured = root / TABLE.parent / OBJECTS
+        for about in _object_lists(root):
+            try:
+                described = load_json(pictured / about)
+                validate_instance(described, sheet_schema)
+                objects[about] = described
+            except ContractError as error:
+                report.add("sheet-schema", file=f"{OBJECTS}/{about}", message=str(error))
         scan["materials_ready"], scan["ground"] = _check_files(
-            root, table, sheet, material_schema, item_schema, report
+            root, table, sheet, objects, material_schema, item_schema, water_schema, report
         )
+        if pictured.is_dir() and len(objects) == len(_object_lists(root)):
+            scan["objects"], scan["mixes"] = _check_objects(root, objects, object_schema, mix_schema, report)
+        if (root / TABLE.parent / ITEMS).is_dir():
+            scan["icons"] = _check_icons(root, icon_schema, report)
         if (root / TABLE.parent / GROUND).is_dir():
             grounds = _check_floors(root, table, ground_schema, report)
             scan["floors"] = len(grounds or {})

@@ -3791,7 +3791,7 @@
       "rationale": "Rendered Portu Baserrian in the berri_lur batch; neutral map-local fill preserves the outdoor ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "e0450d6ac7039e8a1211108f2311900f02bec6015b49b0650de9c9e44dc62847"
+      "semantic_sha256": "d77d59df8904162f4e662469d871d47aabe8648f0fe32b4fbf5fc2def03e651f"
     },
     "maps/shattered_islands/world_13_64": {
       "uncolored_disposition": "neutral",
@@ -3878,7 +3878,7 @@
         "tree40": "Map-local visible emitter intentionally retains neutral light after rendered contextual review."
       },
       "art_overrides": {},
-      "semantic_sha256": "439416f1b381b743cce19ef02785dfe6749798681a8df9463be50d52e1088b92"
+      "semantic_sha256": "35cab32a0ae2b410d7b92b2261c24a3a0accbc3eefb356f331c394061ea74a3f"
     },
     "maps/shattered_islands/world_16_73": {
       "uncolored_disposition": "neutral",
@@ -3897,7 +3897,7 @@
         "tree_huge": "Map-local visible emitter intentionally retains neutral light after rendered contextual review."
       },
       "art_overrides": {},
-      "semantic_sha256": "8fa69cb2996b11e4139ab9eba519938d4332acd6da579e5e00819187a1a08c28"
+      "semantic_sha256": "5f0134e66e3f5bb468a1de6364cbe61e541786526523631029ce57697dfc24a7"
     },
     "maps/shattered_islands/world_17_2": {
       "uncolored_disposition": "neutral",

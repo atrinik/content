@@ -660,13 +660,17 @@ class ValidateWallKindsTest(unittest.TestCase):
         self.assertEqual(self.codes(), [])
         (folder / "waves.png").write_bytes(b"version https://git-lfs.github.com/spec/v1\n")
         (folder / "calm-1.png").unlink()
-        (folder / "COPYING").unlink()
+        rings = (folder / "rings.png").read_bytes()
+        (folder / "rings.png").write_bytes(rings[:-1] + bytes((rings[-1] ^ 1,)))
+        for file in ("COPYING", "credits.md"):
+            (folder / file).unlink()
         (folder / "old.png").write_bytes(ROCK)
         self.assertEqual(
             [(one["code"], one["file"]) for one in self.report()["diagnostics"]],
             [
-                ("missing-file", "water/COPYING"), ("missing-file", "water/calm-1.png"),
-                ("changed-file", "water/waves.png"), ("file-of-no-material", "water/old.png"),
+                ("missing-file", "water/COPYING"), ("missing-file", "water/credits.md"),
+                ("missing-file", "water/calm-1.png"), ("changed-file", "water/waves.png"),
+                ("changed-file", "water/rings.png"), ("file-of-no-material", "water/old.png"),
             ],
         )
 
@@ -686,6 +690,7 @@ class ValidateWallKindsTest(unittest.TestCase):
             (("kinds",), {"calm": []}, ["water-schema"]),
             (("waves",), {"columns": 3}, ["moments-outside-the-picture"]),
             (("waves",), {"moments": 6}, ["moments-outside-the-picture"]),
+            (("waves",), {"moments": 9}, ["moments-outside-the-picture"]),
             ((), {"version": 2}, ["water-schema"]),
         ):
             with self.subTest(keys=keys, change=change):

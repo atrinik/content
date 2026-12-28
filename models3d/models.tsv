@@ -180,7 +180,7 @@ plant_flower4.101	plant_flower4	flower_open	120 66 152	0	0.00	0.00	0.00	-	no	-	t
 plant_flower5.101	plant_flower5	flower_open	200 160 66	0	0.00	0.00	0.00	-	no	-	-
 plant_flower7.101	plant_flower7	flower_open	120 66 152	0	0.00	0.00	0.00	-	no	-	-
 plant_flower8.101	plant_flower8	flower_spike	124 50 122	0	0.00	0.00	0.00	-	no	-	-
-plant_flower9.101	plant_flower9	flower_spike	52 92 140	0	0.00	0.00	0.00	-	no	-	this blue is our proposal; nobody has approved it yet
+plant_flower9.101	plant_flower9	flower_spike	44 112 178	0	0.00	0.00	0.00	-	no	-	-
 plant_flower10.101	plant_flower10	flower_spike	84 56 136	0	0.00	0.00	0.00	-	no	-	-
 tree_big.101	seethrough_tree_big tree_big	tree_1	-	0	0.00	0.00	0.00	-	yes	-	-
 tree_big3.101	seethrough_tree_big3 tree_big3	tree_2	-	0	0.00	0.00	0.00	-	yes	-	-
@@ -228,3 +228,144 @@ plant2_wall.131	plant2_wall.151	vine_3	-	90	0.50	0.00	0.00	-	no	one of	on the ou
 plant2_wall.151	plant2_wall.151	vine_1	-	180	0.00	0.50	0.00	-	no	one of	on the outer face of the wall in the same square; choose by the place, so that neighbours differ
 plant2_wall.151	plant2_wall.151	vine_2	-	180	0.00	0.50	0.00	-	no	one of	on the outer face of the wall in the same square; choose by the place, so that neighbours differ
 plant2_wall.151	plant2_wall.151	vine_3	-	180	0.00	0.50	0.00	-	no	one of	on the outer face of the wall in the same square; choose by the place, so that neighbours differ
+bones1.101	bones1	bones_scattered	-	180	0.00	0.00	0.00	-	yes	-	-
+bone_skull.101	bone_skull	skull	-	90	0.00	0.00	0.00	-	yes	-	-
+bone_broken.101	bone_broken	bone_broken	-	180	0.00	0.00	0.00	-	yes	-	-
+bones2.101	bones2	bones_heap	-	180	0.00	0.00	0.00	-	yes	-	-
+bones3.101	bones3	bones_heap_high	-	180	0.00	0.00	0.00	-	yes	-	-
+tree_branch1.101	silmedsen_branches tree_branch1	branch_1	-	0	0.00	0.00	0.00	-	yes	-	-
+tree_branch2.101	tree_branch2	branch_2	-	0	0.00	0.00	0.00	-	yes	-	-
+tree_branch3.101	tree_branch3	branch_3	-	180	0.24	0.34	0.00	-	yes	-	-
+plant_flower2.101	plant_flower2	flower_cups	-	0	0.00	0.00	0.00	-	no	-	-
+plant_flower6.101	plant_flower6	flower_cup	-	0	0.00	0.00	0.00	-	no	-	-
+plant_flower11.101	plant_flower11	flower_cushion	226 214 140	0	0.00	0.00	0.00	-	no	-	-
+plant_flower12.101	plant_flower12	flower_cushion_daisies	-	0	0.00	0.00	0.00	-	no	-	-
+plant_flower13.101	plant_flower13	flower_cushion	70 150 190	0	0.00	0.00	0.00	-	no	-	-
+plant_flower14.101	plant_flower14	flower_cushion	-	0	0.00	0.00	0.00	-	no	-	the red one: the model as it is, no dye
+plant1_wall.131	plant1_wall.151	twigs_wall_1	-	90	0.50	0.00	0.00	-	no	one of	on the outer face of the wall in the same square; choose by the place, so that neighbours differ
+plant1_wall.131	plant1_wall.151	twigs_wall_2	-	90	0.50	0.00	0.00	-	no	one of	on the outer face of the wall in the same square; choose by the place, so that neighbours differ
+plant1_wall.151	plant1_wall.151	twigs_wall_1	-	180	0.00	0.50	0.00	-	no	one of	on the outer face of the wall in the same square; choose by the place, so that neighbours differ
+plant1_wall.151	plant1_wall.151	twigs_wall_2	-	180	0.00	0.50	0.00	-	no	one of	on the outer face of the wall in the same square; choose by the place, so that neighbours differ
+lantern_magic.111	lantern_magic.131	lamp_post_round	-	270	0.00	0.00	0.00	-	yes	-	the arm points this way
+lantern_magic.131	lantern_magic.131	lamp_post_round	-	180	0.00	0.00	0.00	-	yes	-	the arm points this way
+lantern_magic.151	lantern_magic.131	lamp_post_round	-	90	0.00	0.00	0.00	-	yes	-	the arm points this way
+lantern_magic.171	lantern_magic.131	lamp_post_round	-	0	0.00	0.00	0.00	-	yes	-	the arm points this way
+lantern_black.101	lantern_black	lamp_post_panes	-	90	0.00	0.00	0.00	-	yes	-	no arm and no direction today; the arm points this way
+lantern2_magic.131	lantern2_magic.131	lamp_hanging_round	-	180	0.00	-0.50	0.78	-	yes	-	on the wall behind it
+lantern2_magic.151	lantern2_magic.131	lamp_hanging_round	-	90	-0.50	0.00	0.78	-	yes	-	on the wall behind it
+lamp_wall.110	lamp_wall_1_unlit	lamp_wall_panes	-	180	0.00	-0.50	0.92	-	yes	-	on the wall behind it; not burning today, but the glass of the model is always bright
+lamp_wall.111	lamp_wall	lamp_wall_panes	-	180	0.00	-0.50	0.92	-	yes	-	on the wall behind it
+lamp_wall.170	lamp_wall_1_unlit	lamp_wall_panes	-	90	-0.50	0.00	0.92	-	yes	-	on the wall behind it; not burning today, but the glass of the model is always bright
+lamp_wall.171	lamp_wall	lamp_wall_panes	-	90	-0.50	0.00	0.92	-	yes	-	on the wall behind it
+ship_rail_n.101	ship_rail_n	ship_rail	-	0	0.00	-0.46	0.00	-	yes	-	-
+ship_rail_e.101	ship_rail_e	ship_rail	-	90	0.46	0.00	0.00	-	yes	-	-
+ship_rail_s.101	ship_rail_s	ship_rail	-	180	0.00	0.46	0.00	-	yes	-	-
+ship_rail_w.101	ship_rail_w	ship_rail	-	270	-0.46	0.00	0.00	-	yes	-	-
+ship_rail_n_high.101	ship_rail_n_high	ship_rail_high	-	0	0.00	-0.46	0.00	-	yes	-	-
+ship_rail_e_high.101	celestial_ship_rail_e_high ship_rail_e_high	ship_rail_high	-	90	0.46	0.00	0.00	-	yes	-	-
+ship_rail_s_high.101	ship_rail_s_high	ship_rail_high	-	180	0.00	0.46	0.00	-	yes	-	-
+ship_rail_w_high.101	ship_rail_w_high	ship_rail_high	-	270	-0.46	0.00	0.00	-	yes	-	-
+ship_rail_n_hole.101	ship_rail_n_hole	ship_rail_open	-	0	0.00	-0.46	0.00	-	yes	-	-
+ship_rail_e_hole.101	ship_rail_e_hole	ship_rail_open	-	90	0.46	0.00	0.00	-	yes	-	-
+ship_rail_s_hole.101	ship_rail_s_hole	ship_rail_open	-	180	0.00	0.46	0.00	-	yes	-	-
+ship_rail_w_hole.101	ship_rail_w_hole	ship_rail_open	-	270	-0.46	0.00	0.00	-	yes	-	-
+ship_rail_n_high.d.101	ship_rail_n_high_double	ship_rail_high	-	0	0.00	-0.46	0.00	-	yes	-	-
+ship_rail_e_high.d.101	ship_rail_e_high_double	ship_rail_high	-	90	0.46	0.00	0.00	-	yes	-	-
+ship_rail_s_high.d.101	ship_rail_s_high_double	ship_rail_high	-	180	0.00	0.46	0.00	-	yes	-	-
+ship_rail_w_high.d.101	ship_rail_w_high_double	ship_rail_high	-	270	-0.46	0.00	0.00	-	yes	-	-
+ship_rail_ne.101	ship_rail_ne	ship_rail	-	0	0.00	-0.46	0.00	-	yes	both	corner: two rails and a post
+ship_rail_ne.101	ship_rail_ne	ship_rail	-	90	0.46	0.00	0.00	-	yes	both	corner: two rails and a post
+ship_rail_ne.101	ship_rail_ne	ship_corner	-	0	0.46	-0.46	0.00	-	yes	both	corner: two rails and a post
+ship_rail_se.101	ship_rail_se	ship_rail	-	180	0.00	0.46	0.00	-	yes	both	corner: two rails and a post
+ship_rail_se.101	ship_rail_se	ship_rail	-	90	0.46	0.00	0.00	-	yes	both	corner: two rails and a post
+ship_rail_se.101	ship_rail_se	ship_corner	-	0	0.46	0.46	0.00	-	yes	both	corner: two rails and a post
+ship_rail_sw.101	ship_rail_sw	ship_rail	-	180	0.00	0.46	0.00	-	yes	both	corner: two rails and a post
+ship_rail_sw.101	ship_rail_sw	ship_rail	-	270	-0.46	0.00	0.00	-	yes	both	corner: two rails and a post
+ship_rail_sw.101	ship_rail_sw	ship_corner	-	0	-0.46	0.46	0.00	-	yes	both	corner: two rails and a post
+ship_rail_nw.101	ship_rail_nw	ship_rail	-	0	0.00	-0.46	0.00	-	yes	both	corner: two rails and a post
+ship_rail_nw.101	ship_rail_nw	ship_rail	-	270	-0.46	0.00	0.00	-	yes	both	corner: two rails and a post
+ship_rail_nw.101	ship_rail_nw	ship_corner	-	0	-0.46	-0.46	0.00	-	yes	both	corner: two rails and a post
+ship_rail_ne_high.101	celestial_ship_rail_ne_high ship_rail_ne_high	ship_rail_high	-	0	0.00	-0.46	0.00	-	yes	both	corner: two rails and a post
+ship_rail_ne_high.101	celestial_ship_rail_ne_high ship_rail_ne_high	ship_rail_high	-	90	0.46	0.00	0.00	-	yes	both	corner: two rails and a post
+ship_rail_ne_high.101	celestial_ship_rail_ne_high ship_rail_ne_high	ship_corner_high	-	0	0.46	-0.46	0.00	-	yes	both	corner: two rails and a post
+ship_rail_se_high.101	ship_rail_se_high	ship_rail_high	-	180	0.00	0.46	0.00	-	yes	both	corner: two rails and a post
+ship_rail_se_high.101	ship_rail_se_high	ship_rail_high	-	90	0.46	0.00	0.00	-	yes	both	corner: two rails and a post
+ship_rail_se_high.101	ship_rail_se_high	ship_corner_high	-	0	0.46	0.46	0.00	-	yes	both	corner: two rails and a post
+ship_rail_sw_high.101	ship_rail_sw_high	ship_rail_high	-	180	0.00	0.46	0.00	-	yes	both	corner: two rails and a post
+ship_rail_sw_high.101	ship_rail_sw_high	ship_rail_high	-	270	-0.46	0.00	0.00	-	yes	both	corner: two rails and a post
+ship_rail_sw_high.101	ship_rail_sw_high	ship_corner_high	-	0	-0.46	0.46	0.00	-	yes	both	corner: two rails and a post
+ship_rail_nw_high.101	ship_rail_nw_high	ship_rail_high	-	0	0.00	-0.46	0.00	-	yes	both	corner: two rails and a post
+ship_rail_nw_high.101	ship_rail_nw_high	ship_rail_high	-	270	-0.46	0.00	0.00	-	yes	both	corner: two rails and a post
+ship_rail_nw_high.101	ship_rail_nw_high	ship_corner_high	-	0	-0.46	-0.46	0.00	-	yes	both	corner: two rails and a post
+ship_rail_ne_high.d.101	ship_rail_ne_high_double	ship_rail_high	-	0	0.00	-0.46	0.00	-	yes	both	corner: two rails and a post
+ship_rail_ne_high.d.101	ship_rail_ne_high_double	ship_rail_high	-	90	0.46	0.00	0.00	-	yes	both	corner: two rails and a post
+ship_rail_ne_high.d.101	ship_rail_ne_high_double	ship_corner_high	-	0	0.46	-0.46	0.00	-	yes	both	corner: two rails and a post
+ship_rail_se_high.d.101	ship_rail_se_high_double	ship_rail_high	-	180	0.00	0.46	0.00	-	yes	both	corner: two rails and a post
+ship_rail_se_high.d.101	ship_rail_se_high_double	ship_rail_high	-	90	0.46	0.00	0.00	-	yes	both	corner: two rails and a post
+ship_rail_se_high.d.101	ship_rail_se_high_double	ship_corner_high	-	0	0.46	0.46	0.00	-	yes	both	corner: two rails and a post
+ship_rail_sw_high.d.101	ship_rail_sw_high_double	ship_rail_high	-	180	0.00	0.46	0.00	-	yes	both	corner: two rails and a post
+ship_rail_sw_high.d.101	ship_rail_sw_high_double	ship_rail_high	-	270	-0.46	0.00	0.00	-	yes	both	corner: two rails and a post
+ship_rail_sw_high.d.101	ship_rail_sw_high_double	ship_corner_high	-	0	-0.46	0.46	0.00	-	yes	both	corner: two rails and a post
+ship_rail_nw_high.d.101	ship_rail_nw_high_double	ship_rail_high	-	0	0.00	-0.46	0.00	-	yes	both	corner: two rails and a post
+ship_rail_nw_high.d.101	ship_rail_nw_high_double	ship_rail_high	-	270	-0.46	0.00	0.00	-	yes	both	corner: two rails and a post
+ship_rail_nw_high.d.101	ship_rail_nw_high_double	ship_corner_high	-	0	-0.46	-0.46	0.00	-	yes	both	corner: two rails and a post
+ship_prow_n.101	ship_prow_n	ship_stem	-	0	0.00	0.50	0.00	-	yes	-	today it is shorter and has no raised tip
+ship_prow_n_long.101	ship_prow_n_long	ship_stem	-	0	0.00	0.50	0.00	-	yes	-	-
+ship_prow_n_starboard_a.101	ship_prow_n_starboard_a	ship_bow_side_2	-	90	0.23	0.00	0.00	-	yes	-	-
+ship_prow_n_strokeside_a.101	ship_prow_n_strokeside_a	ship_bow_side	-	270	-0.23	0.00	0.00	-	yes	-	-
+ship_prow_n_starboard_b.101	ship_prow_n_starboard_b	ship_bow_side_2	-	90	-0.27	0.00	0.00	-	yes	-	-
+ship_prow_n_strokeside_b.101	ship_prow_n_strokeside_b	ship_bow_side	-	270	0.27	0.00	0.00	-	yes	-	-
+ship_prow_n_midship.101	ship_prow_n_midship	-	-	-	-	-	-	-	-	-	only the end of the board beside it: the models of ship_prow_..._b and ship_prow_..._long meet without it
+ship_prow_n_starboard_c.101	ship_prow_n_starboard_c	-	-	-	-	-	-	-	-	-	only the end of the board beside it: the models of ship_prow_..._b and ship_prow_..._long meet without it
+ship_prow_n_strokeside_c.101	ship_prow_n_strokeside_c	-	-	-	-	-	-	-	-	-	only the end of the board beside it: the models of ship_prow_..._b and ship_prow_..._long meet without it
+ship_prow_e.101	ship_prow_e	ship_stem	-	90	-0.50	0.00	0.00	-	yes	-	today it is shorter and has no raised tip
+ship_prow_e_long.101	ship_prow_e_long	ship_stem	-	90	-0.50	0.00	0.00	-	yes	-	-
+ship_prow_e_starboard_a.101	ship_prow_e_starboard_a	ship_bow_side_2	-	180	0.00	0.23	0.00	-	yes	-	-
+ship_prow_e_strokeside_a.101	ship_prow_e_strokeside_a	ship_bow_side	-	0	0.00	-0.23	0.00	-	yes	-	-
+ship_prow_e_starboard_b.101	ship_prow_e_starboard_b	ship_bow_side_2	-	180	0.00	-0.27	0.00	-	yes	-	-
+ship_prow_e_strokeside_b.101	ship_prow_e_strokeside_b	ship_bow_side	-	0	0.00	0.27	0.00	-	yes	-	-
+ship_prow_e_midship.101	ship_prow_e_midship	-	-	-	-	-	-	-	-	-	only the end of the board beside it: the models of ship_prow_..._b and ship_prow_..._long meet without it
+ship_prow_e_starboard_c.101	ship_prow_e_starboard_c	-	-	-	-	-	-	-	-	-	only the end of the board beside it: the models of ship_prow_..._b and ship_prow_..._long meet without it
+ship_prow_e_strokeside_c.101	ship_prow_e_strokeside_c	-	-	-	-	-	-	-	-	-	only the end of the board beside it: the models of ship_prow_..._b and ship_prow_..._long meet without it
+ship_prow_s.101	ship_prow_s	ship_stem	-	180	0.00	-0.50	0.00	-	yes	-	today it is shorter and has no raised tip
+ship_prow_s_long.101	ship_prow_s_long	ship_stem	-	180	0.00	-0.50	0.00	-	yes	-	-
+ship_prow_s_starboard_a.101	ship_prow_s_starboard_a	ship_bow_side_2	-	270	-0.23	0.00	0.00	-	yes	-	-
+ship_prow_s_strokeside_a.101	ship_prow_s_strokeside_a	ship_bow_side	-	90	0.23	0.00	0.00	-	yes	-	-
+ship_prow_s_starboard_b.101	ship_prow_s_starboard_b	ship_bow_side_2	-	270	0.27	0.00	0.00	-	yes	-	-
+ship_prow_s_strokeside_b.101	ship_prow_s_strokeside_b	ship_bow_side	-	90	-0.27	0.00	0.00	-	yes	-	-
+ship_prow_s_midship.101	ship_prow_s_midship	-	-	-	-	-	-	-	-	-	only the end of the board beside it: the models of ship_prow_..._b and ship_prow_..._long meet without it
+ship_prow_s_starboard_c.101	ship_prow_s_starboard_c	-	-	-	-	-	-	-	-	-	only the end of the board beside it: the models of ship_prow_..._b and ship_prow_..._long meet without it
+ship_prow_s_strokeside_c.101	ship_prow_s_strokeside_c	-	-	-	-	-	-	-	-	-	only the end of the board beside it: the models of ship_prow_..._b and ship_prow_..._long meet without it
+ship_prow_w.101	ship_prow_w	ship_stem	-	270	0.50	0.00	0.00	-	yes	-	today it is shorter and has no raised tip
+ship_prow_w_long.101	ship_prow_w_long	ship_stem	-	270	0.50	0.00	0.00	-	yes	-	-
+ship_prow_w_starboard_a.101	ship_prow_w_starboard_a	ship_bow_side_2	-	0	0.00	-0.23	0.00	-	yes	-	-
+ship_prow_w_strokeside_a.101	ship_prow_w_strokeside_a	ship_bow_side	-	180	0.00	0.23	0.00	-	yes	-	-
+ship_prow_w_starboard_b.101	ship_prow_w_starboard_b	ship_bow_side_2	-	0	0.00	0.27	0.00	-	yes	-	-
+ship_prow_w_strokeside_b.101	ship_prow_w_strokeside_b	ship_bow_side	-	180	0.00	-0.27	0.00	-	yes	-	-
+ship_prow_w_midship.101	ship_prow_w_midship	-	-	-	-	-	-	-	-	-	only the end of the board beside it: the models of ship_prow_..._b and ship_prow_..._long meet without it
+ship_prow_w_starboard_c.101	ship_prow_w_starboard_c	-	-	-	-	-	-	-	-	-	only the end of the board beside it: the models of ship_prow_..._b and ship_prow_..._long meet without it
+ship_prow_w_strokeside_c.101	ship_prow_w_strokeside_c	-	-	-	-	-	-	-	-	-	only the end of the board beside it: the models of ship_prow_..._b and ship_prow_..._long meet without it
+bollard_tied_n_1.101	bollard_tied_n_1	bollard_tied	-	270	0.00	0.00	0.00	-	yes	-	-
+bollard_tied_n_2.101	bollard_tied_n_2	rope_slack	-	270	0.00	0.00	0.00	-	yes	-	its high end is at the ship
+bollard_tied_n_3.101	bollard_tied_n_3	ship_rail_open	-	0	0.00	-0.46	0.00	-	yes	-	the rope over the rail is not in the model
+bollard_tied_e_1.101	bollard_tied_e_1	bollard_tied	-	0	0.00	0.00	0.00	-	yes	-	-
+bollard_tied_e_2.101	bollard_tied_e_2	rope_slack	-	0	0.00	0.00	0.00	-	yes	-	its high end is at the ship
+bollard_tied_e_3.101	bollard_tied_e_3	ship_rail_open	-	90	0.46	0.00	0.00	-	yes	-	the rope over the rail is not in the model
+bollard_tied_s_1.101	bollard_tied_s_1	bollard_tied	-	90	0.00	0.00	0.00	-	yes	-	-
+bollard_tied_s_2.101	bollard_tied_s_2	rope_slack	-	90	0.00	0.00	0.00	-	yes	-	its high end is at the ship
+bollard_tied_s_3.101	bollard_tied_s_3	ship_rail_open	-	180	0.00	0.46	0.00	-	yes	-	the rope over the rail is not in the model
+bollard_tied_w_1.101	bollard_tied_w_1	bollard_tied	-	180	0.00	0.00	0.00	-	yes	-	-
+bollard_tied_w_2.101	bollard_tied_w_2	rope_slack	-	180	0.00	0.00	0.00	-	yes	-	its high end is at the ship
+bollard_tied_w_3.101	bollard_tied_w_3	ship_rail_open	-	270	-0.46	0.00	0.00	-	yes	-	the rope over the rail is not in the model
+sail_reffed_n.101	sail_reffed_n	sail_furled	-	0	0.00	-0.19	4.18	-	yes	-	hangs high above its square, between the masts
+sail_reffed_n_over_rail.101	sail_reffed_n_over_rail	sail_furled	-	0	0.00	-0.19	4.18	-	yes	both	hangs high above its square, between the masts
+sail_reffed_n_over_rail.101	sail_reffed_n_over_rail	ship_rail	-	270	-0.46	0.00	0.00	-	yes	both	the rail below the sail
+sail_reffed_e.101	sail_reffed_e	sail_furled	-	90	0.06	0.00	5.77	-	yes	-	hangs high above its square, between the masts
+sail_reffed_e_over_rail.101	sail_reffed_e_over_rail	sail_furled	-	90	0.06	0.00	5.77	-	yes	both	hangs high above its square, between the masts
+sail_reffed_e_over_rail.101	sail_reffed_e_over_rail	ship_rail	-	180	0.00	0.46	0.00	-	yes	both	the rail below the sail
+sail_reffed_s.101	sail_reffed_s	sail_furled	-	180	0.00	0.07	5.77	-	yes	-	hangs high above its square, between the masts
+sail_reffed_s_over_rail.101	sail_reffed_s_over_rail	sail_furled	-	180	0.00	0.07	5.77	-	yes	both	hangs high above its square, between the masts
+sail_reffed_s_over_rail.101	sail_reffed_s_over_rail	ship_rail	-	90	0.46	0.00	0.00	-	yes	both	the rail below the sail
+sail_reffed_w.101	sail_reffed_w	sail_furled	-	270	-0.18	0.00	4.18	-	yes	-	hangs high above its square, between the masts
+sail_reffed_w_over_rail.101	sail_reffed_w_over_rail	sail_furled	-	270	-0.18	0.00	4.18	-	yes	both	hangs high above its square, between the masts
+sail_reffed_w_over_rail.101	sail_reffed_w_over_rail	ship_rail	-	0	0.00	-0.46	0.00	-	yes	both	the rail below the sail

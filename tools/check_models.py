@@ -127,6 +127,8 @@ def check_png(data):
 
 def check_line(line, models):
     """One line of models.tsv."""
+    if None in line or None in line.values():
+        return "too many or too few columns"
     if line["model"] == "-":
         return None
     model = models.get(line["model"])
@@ -139,7 +141,7 @@ def check_line(line, models):
             return "this model has nothing to dye"
     if line["turn"] not in ("0", "90", "180", "270"):
         return "an unknown turn"
-    if line["pose"] != "-" and not 0 <= int(line["pose"]) < max(model["poses"], 1):
+    if line["pose"] != "-" and not (re.fullmatch("[0-9]+", line["pose"]) and int(line["pose"]) < max(model["poses"], 1)):
         return "no such pose"
     return None
 

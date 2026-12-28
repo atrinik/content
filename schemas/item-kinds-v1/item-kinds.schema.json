@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atrinik.org/schema/content/item-kinds-v1/item-kinds.schema.json",
+  "title": "Which new picture an old one of an item gets",
+  "description": "materials/item-kinds.json. docs/ITEM_PICTURES.md explains it. tools/validate_wall_kinds.py checks what a schema cannot.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "pictures"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "pictures": {
+      "description": "By the whole name of the old picture: a name in `pictures` of materials/items/items.json.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      }
+    }
+  }
+}

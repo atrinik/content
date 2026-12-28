@@ -40,7 +40,8 @@ and all rules there hold here too, such as never to mirror a picture.
   place on the map, so that a square looks the same each time.
 - **`lies` is true for 24 kinds:** holes, stairs that go down, shafts without a ladder, and bridge planks
   without a rail. People walk over them, so draw them right after the ground, below everybody's feet.
-  For what stands, such as a ladder or a rail, it is false.
+  For what stands, such as a ladder or a rail, it is false, and also for the shaft whose
+  lid is pushed aside.
 - **A soft shadow at the foot is part of the picture.** The long shadow of the sun, which the old trees
   have painted in, is not.
 

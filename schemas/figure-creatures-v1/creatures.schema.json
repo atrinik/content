@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atrinik.org/schema/content/figure-creatures-v1/creatures.schema.json",
+  "title": "Which creature is drawn as which figure",
+  "description": "figures/creatures.json. docs/FIGURES.md explains the fields. tools/validate_creatures.py checks what a schema cannot.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "figures",
+    "creatures"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "figures": {
+      "description": "By the name of the folder with the pictures.",
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "head",
+          "walk"
+        ],
+        "properties": {
+          "head": {
+            "description": "How high the head is above the feet when standing, in art pixels.",
+            "type": "integer",
+            "minimum": 1
+          },
+          "walk": {
+            "description": "How many tiles one round of walking covers.",
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      }
+    },
+    "creatures": {
+      "description": "By the name of the animation, as the server sends it.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "figure",
+          "colours"
+        ],
+        "properties": {
+          "figure": {
+            "type": "string"
+          },
+          "colours": {
+            "description": "Red, green and blue for each area of the body, in their order.",
+            "type": "array",
+            "items": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 255
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

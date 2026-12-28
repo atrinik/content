@@ -1,9 +1,11 @@
-# Pictures of people
+# Pictures of people and creatures
 
 `figures/` has the finished pictures of a man, a woman and a dwarf man, with ten hair styles, their
 streaks, tips and shadows, seven beards, plain clothes, armour and weapons. `looks.json` says which pieces
 show an item, and `outfits.json` which skin, hair and clothes a player has. The web client draws
-them. [Children and teens](#children-and-teens) have pictures and a list of their own. `choices.json` says what players can choose instead, and `bodies.json` how each body sits.
+them. [Children and teens](#children-and-teens) have pictures and a list of their own, and so have
+[creatures](#creatures). `choices.json` says what players can choose instead, and `bodies.json` how
+each body sits.
 
 ## Files
 
@@ -257,8 +259,8 @@ In both files, a change of what a field means raises `version`.
 
 `figures/child/` and `figures/teen/` have the pictures of children and teens. **Players can never be
 one of them**, and no item shows on them. So neither is in `looks.json`, `outfits.json` or
-`choices.json`, and each body in their figure files says `"playable": false`. No client draws them
-yet.
+`choices.json`, and each body in their figure files says `"playable": false`. The web client
+draws them.
 
 `figures/people.json` says what each of them in the world looks like, by the name of the animation
 that the server sends. Neither the name of the person nor their gear changes anything. Its form is
@@ -285,6 +287,32 @@ that the server sends. Neither the name of the person nor their gear changes any
   them yet. There are no pictures of fighting, being hurt or falling, on purpose.
 
 [Children and teens in the converted world](WORLD_AGES.md) says who they are.
+
+## Creatures
+
+`figures/creatures.json` says which creature is drawn as which figure, by the name of the animation
+that the server sends. The rat is the only one so far. A creature that is not in it stays as it is. No
+client draws them yet. Its form is `schemas/figure-creatures-v1/creatures.schema.json`.
+
+```json
+"figures": {"rat": {"head": 19, "walk": 0.406}},
+"creatures": {"rat_b": {"figure": "rat", "colours": [[169, 107, 24], [36, 36, 36]]}}
+```
+
+| Field | What it says |
+| --- | --- |
+| `head` | As in `bodies.json`: how high the head is above the feet, in art pixels, for the name and the bars |
+| `walk` | How many tiles one round of `walk` covers, instead of the 0.8 of adults |
+| `figure` | The folder, the start of the names of its figure files, and its body |
+| `colours` | Red, green and blue for each area of the body: for the rat fur and eyes. Never leave them out: the four rats differ only by them |
+
+- **A creature has two figure files**, whole and half, and one body without any pieces.
+- **Movements:** `idle`, `walk`, `strike` for an attack, `hurt`, and `fall` for a death, after which the
+  last picture stays. There is no `run`, `cast` or sitting, so a client takes another movement there.
+- **How long** `strike`, `hurt` and `fall` take is in the figure file, as `millis` of each picture.
+- **Points:** `head` between the ears, and `hit` on the chest, where a hit shows.
+
+[3D models](MODELS.md#creatures) have a list of their own, with other colours.
 
 ## What players can choose
 
@@ -421,8 +449,8 @@ release uses another version of tar or gzip.
 - a whole and a half figure file that differ in more than their pictures, sizes, the
   places of their frames and points, the `front` of points, and loops that stand still in the
   half size. Where such a layer shows may differ, too
-- a figure file for sitting with other pieces than the one for standing, or that only one of
-  the bodies has
+- a figure file for sitting with other pieces than the one for standing, or that only some of
+  the people have
 - a part that has other pieces, places, `pixels`, `frame` or `feet` than its figure file says, a
   piece or a sheet that is in two files, or an `instead` or `like` that leads into another part
 - a file that no figure file names
@@ -449,6 +477,14 @@ A test keeps the man and the woman as they are.
 - clothes in a colour that is close to a skin
 - a child or teen in `choices.json`
 - an animation that the art does not have, without an old `image`, or an `image` where it has one
+
+`python3 tools/validate_creatures.py --check` is part of it too. For the figures and the 3D models of
+creatures, it fails on
+
+- a figure, model or animation that is not there, or one that no creature uses
+- more or fewer colours than areas
+- a figure or model without one of the movements above
+- a creature that is also a person in `choices.json` or `people.json`
 
 `python3 tools/validate_looks.py --check` is part of it too. It fails on
 

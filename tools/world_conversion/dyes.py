@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 from typing import Any, Iterable, Iterator, Mapping, Optional, Sequence
 
-from tools.figure_files import is_playable, read_figure
+from tools.figure_files import folders_of_people, is_playable, read_figure
 
 from . import ConversionError
 
@@ -63,8 +63,7 @@ def read_figures(root: Path) -> dict[str, dict[str, list[str]]]:
 
     figures = {
         path.name: read_figure(path / f"{path.name}.figure.json")[0]
-        for path in sorted((root / "figures").glob("*"))
-        if path.is_dir()
+        for path in folders_of_people(root / "figures")
     }
     return {
         name: {

@@ -32,6 +32,7 @@ PLAIN = frozenset(
     {"forearms", "hands", "sleeves", "shirt", "trousers", "boots", "hair", "hair_low"}
 )
 CHOICES = "choices.json"  # Beside the folders of the bodies.
+CREATURES = "creatures.json"  # There too.
 # `hair_braid_tips` belongs to `hair_braid`. All other names are pieces of their own.
 STYLES = ("hair_",)
 
@@ -210,6 +211,19 @@ def is_playable(figure: Mapping[str, Any]) -> bool:
     """Whether somebody who plays can have the bodies of a figure file. Those of the young say no."""
 
     return all(body.get("playable", True) for body in figure.get("bodies", {}).values())
+
+
+def folders_of_people(figures: Path) -> list[Path]:
+    """Return the folders of adults, children and teens. Creatures follow other rules.
+
+    tools/validate_creatures.py says what is wrong with a list that cannot be read.
+    """
+
+    try:
+        creatures = set(load_json(figures / CREATURES)["figures"])
+    except (ContractError, OSError, KeyError, TypeError):
+        creatures = set()
+    return sorted(path for path in figures.glob("*") if path.is_dir() and path.name not in creatures)
 
 
 def own_shapes(figures: Path, body: str) -> frozenset[str]:

@@ -27,6 +27,7 @@ from tools.validate_models import validate as validate_models
 from tools.validate_floors import validate as validate_floors
 from tools.validate_bodies import validate as validate_bodies
 from tools.validate_choices import validate as validate_choices
+from tools.validate_creatures import validate as validate_creatures
 from tools.validate_dyes import validate as validate_dyes
 from tools.validate_looks import validate as validate_looks
 from tools.validate_people import validate as validate_people
@@ -92,6 +93,7 @@ def main() -> int:
             "tools.tests.test_status_icons",
             "tools.tests.test_validate_bodies",
             "tools.tests.test_validate_choices",
+            "tools.tests.test_validate_creatures",
             "tools.tests.test_validate_dyes",
             "tools.tests.test_validate_exits",
             "tools.tests.test_validate_figures",
@@ -176,7 +178,7 @@ def main() -> int:
     figures_report = validate_figures(ROOT)
     if not figures_report["ok"]:
         raise ValueError(
-            "the pictures of people do not fit their figure files: {}".format(
+            "the pictures of people or creatures do not fit their figure files: {}".format(
                 json.dumps(figures_report["diagnostics"], sort_keys=True)
             )
         )
@@ -231,6 +233,17 @@ def main() -> int:
             )
         )
     print("Children and teens: {people} looks can be drawn.".format(**people_report["scan"]), flush=True)
+    creatures_report = validate_creatures(ROOT)
+    if not creatures_report["ok"]:
+        raise ValueError(
+            "a list of creatures does not fit the figure files, the 3D models or the art: {}".format(
+                json.dumps(creatures_report["diagnostics"], sort_keys=True)
+            )
+        )
+    print(
+        "Creatures: {figures} can be drawn as figures, {models} as 3D models.".format(**creatures_report["scan"]),
+        flush=True,
+    )
     choices_report = validate_choices(ROOT)
     if not choices_report["ok"]:
         raise ValueError(

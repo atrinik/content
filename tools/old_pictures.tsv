@@ -212,7 +212,7 @@ bench3.171	Furniture, chests and pottery	waits	6	0
 bill_guisarme.101	All else	waits	0	0
 blackroot.101	All else	waits	2	0
 blade_stopper.101	All else	waits	0	0
-blindness.101	All else	old	0	0
+blindness.101	All else	waits	0	0
 blob_acid	Creatures and people	waits	7	0
 blob_poison	Creatures and people	waits	3	0
 blob_quivering	Creatures and people	waits	5	0
@@ -697,7 +697,7 @@ coif_chain.101	All else	waits	0	0
 coif_scale.101	All else	waits	0	0
 combat_boots.101	All else	waits	0	0
 compass.101	All else	waits	1	0
-confusion.101	All else	old	0	0
+confusion.101	All else	waits	0	0
 constr_build.101	All else	waits	1	0
 constr_remove.101	All else	waits	1	0
 cookie.101	All else	waits	0	0
@@ -768,7 +768,7 @@ demon_goat	Creatures and people	old	0	0
 demon_green	Creatures and people	old	27	0
 demon_lord	Creatures and people	old	0	0
 demon_red	Creatures and people	old	1	0
-depletion.101	All else	old	0	0
+depletion.101	All else	waits	0	0
 depositbox.101	All else	waits	12	4
 desert.101	Ground	waits	2490	0
 desert.102	Ground	waits	2304	0
@@ -1631,64 +1631,64 @@ icefloor_cave6.101	Ground	waits	596	0
 icegolem	Creatures and people	old	34	0
 icestorm.101	Effects	old	0	0
 icon_7soul1_i_ink.101	All else	waits	0	0
-icon_asteroid.101	All else	old	0	0
-icon_bow_archery.101	All else	old	0	0
-icon_bullet_storm.101	All else	old	0	0
-icon_bullet_swarm.101	All else	old	0	0
-icon_cause_light_wounds.101	All else	old	0	0
-icon_cleave_weapons.101	All else	old	0	0
-icon_consecrate.101	Furniture, chests and pottery	old	0	0
-icon_construction.101	All else	old	0	0
-icon_create_bomb.101	All else	old	0	0
-icon_create_food.101	All else	old	0	0
-icon_crossbow_archery.101	All else	old	0	0
-icon_cure_disease.101	All else	old	0	0
-icon_cure_poison.101	All else	old	0	0
-icon_destruction.101	All else	old	0	0
-icon_find_traps.101	All else	old	0	0
-icon_finger_of_death.101	All else	old	0	0
-icon_firebolt.101	All else	old	0	0
-icon_firestorm.101	All else	old	0	0
-icon_forked_lightning.101	All else	old	0	0
-icon_frost_nova.101	All else	old	0	0
-icon_frostbolt.101	All else	old	0	0
-icon_greater_healing.101	All else	old	0	0
-icon_holy_word.101	All else	old	0	0
-icon_icestorm.101	All else	old	0	0
-icon_identify.101	All else	old	0	0
-icon_impact_weapons.101	All else	old	0	0
-icon_inscription.101	All else	old	0	0
-icon_lightning.101	All else	old	0	0
-icon_literacy.101	All else	old	0	0
-icon_magic_bullet.101	All else	old	0	0
-icon_magic_devices.101	All else	old	0	0
-icon_magic_missile.101	All else	old	0	0
-icon_meditation.101	All else	old	0	0
-icon_meteor.101	All else	old	0	0
-icon_meteor_swarm.101	All else	old	0	0
-icon_minor_healing.101	All else	old	0	0
-icon_negabolt.101	All else	old	0	0
-icon_party_heal.101	All else	old	0	0
-icon_pierce_weapons.101	All else	old	0	0
-icon_probe.101	All else	old	0	0
-icon_prot_cold.101	All else	old	0	0
-icon_prot_elec.101	All else	old	0	0
-icon_prot_fire.101	All else	old	0	0
-icon_prot_poison.101	All else	old	0	0
-icon_rain_of_healing.101	All else	old	0	0
-icon_remove_curse.101	All else	old	0	0
-icon_remove_damnation.101	All else	old	0	0
-icon_remove_depletion.101	All else	old	0	0
-icon_remove_traps.101	All else	old	0	0
-icon_slash_weapons.101	All else	old	0	0
-icon_sling_archery.101	All else	old	0	0
-icon_strength_self.101	All else	old	0	0
-icon_throwing.101	All else	old	0	0
-icon_town_portal.101	Stairs, ladders and bridges	old	0	0
-icon_transform_wealth.101	All else	old	0	0
-icon_unarmed.101	All else	old	0	0
-icon_wizardry_spells.101	All else	old	0	0
-icon_word_of_recall.101	All else	old	0	0
+icon_asteroid.101	All else	waits	0	0
+icon_bow_archery.101	All else	waits	0	0
+icon_bullet_storm.101	All else	waits	0	0
+icon_bullet_swarm.101	All else	waits	0	0
+icon_cause_light_wounds.101	All else	waits	0	0
+icon_cleave_weapons.101	All else	waits	0	0
+icon_consecrate.101	Furniture, chests and pottery	waits	0	0
+icon_construction.101	All else	waits	0	0
+icon_create_bomb.101	All else	waits	0	0
+icon_create_food.101	All else	waits	0	0
+icon_crossbow_archery.101	All else	waits	0	0
+icon_cure_disease.101	All else	waits	0	0
+icon_cure_poison.101	All else	waits	0	0
+icon_destruction.101	All else	waits	0	0
+icon_find_traps.101	All else	waits	0	0
+icon_finger_of_death.101	All else	waits	0	0
+icon_firebolt.101	All else	waits	0	0
+icon_firestorm.101	All else	waits	0	0
+icon_forked_lightning.101	All else	waits	0	0
+icon_frost_nova.101	All else	waits	0	0
+icon_frostbolt.101	All else	waits	0	0
+icon_greater_healing.101	All else	waits	0	0
+icon_holy_word.101	All else	waits	0	0
+icon_icestorm.101	All else	waits	0	0
+icon_identify.101	All else	waits	0	0
+icon_impact_weapons.101	All else	waits	0	0
+icon_inscription.101	All else	waits	0	0
+icon_lightning.101	All else	waits	0	0
+icon_literacy.101	All else	waits	0	0
+icon_magic_bullet.101	All else	waits	0	0
+icon_magic_devices.101	All else	waits	0	0
+icon_magic_missile.101	All else	waits	0	0
+icon_meditation.101	All else	waits	0	0
+icon_meteor.101	All else	waits	0	0
+icon_meteor_swarm.101	All else	waits	0	0
+icon_minor_healing.101	All else	waits	0	0
+icon_negabolt.101	All else	waits	0	0
+icon_party_heal.101	All else	waits	0	0
+icon_pierce_weapons.101	All else	waits	0	0
+icon_probe.101	All else	waits	0	0
+icon_prot_cold.101	All else	waits	0	0
+icon_prot_elec.101	All else	waits	0	0
+icon_prot_fire.101	All else	waits	0	0
+icon_prot_poison.101	All else	waits	0	0
+icon_rain_of_healing.101	All else	waits	0	0
+icon_remove_curse.101	All else	waits	0	0
+icon_remove_damnation.101	All else	waits	0	0
+icon_remove_depletion.101	All else	waits	0	0
+icon_remove_traps.101	All else	waits	0	0
+icon_slash_weapons.101	All else	waits	0	0
+icon_sling_archery.101	All else	waits	0	0
+icon_strength_self.101	All else	waits	0	0
+icon_throwing.101	All else	waits	0	0
+icon_town_portal.101	Stairs, ladders and bridges	waits	0	0
+icon_transform_wealth.101	All else	waits	0	0
+icon_unarmed.101	All else	waits	0	0
+icon_wizardry_spells.101	All else	waits	0	0
+icon_word_of_recall.101	All else	waits	0	0
 igloo.131	All else	waits	0	0
 igloo.151	All else	waits	0	0
 imp	Creatures and people	old	0	0
@@ -2213,7 +2213,7 @@ plant_scarlet_pimpernel.101	Plants and litter	waits	0	0
 plate_field.101	All else	waits	0	0
 plate_full.101	All else	waits	0	0
 plate_mail.101	All else	waits	0	0
-poisoning.101	All else	old	0	0
+poisoning.101	All else	waits	0	0
 pool_acid.101	Water and lava	waits	1	0
 pool_blood.101	Water and lava	waits	2	0
 pool_ember.101	Water and lava	waits	1	0
@@ -2751,7 +2751,7 @@ slime_blue	Creatures and people	waits	16	15
 sling.101	All else	waits	0	0
 sling_heavy.101	All else	waits	0	0
 sling_small.101	All else	waits	0	0
-slowness.101	All else	old	0	0
+slowness.101	All else	waits	0	0
 slug_giant	Creatures and people	waits	23	0
 small_shie.101	All else	waits	0	0
 small_stones.101	Loose rock and crystals	waits	1418	77
@@ -2814,7 +2814,7 @@ snowy_tree_bigb1.101	Trees	waits	59	0
 snowy_tree_bigb2.101	Trees	waits	48	0
 snowy_treeb1.101	Trees	waits	32	0
 snozzcumber.101	All else	waits	0	0
-soul_depletion.101	All else	old	0	0
+soul_depletion.101	All else	waits	0	0
 sparkle_lup.101	Effects	old	0	0
 spear.101	All else	waits	0	0
 spear_black.101	All else	waits	0	0

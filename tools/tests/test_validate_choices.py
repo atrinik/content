@@ -14,6 +14,30 @@ from tools.world_conversion.source import Values, load_prototypes
 
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def figure_file(*pieces: str) -> str:
+    """Return a figure file with these pieces, as far as `read_shapes` reads it."""
+
+    return json.dumps({
+        "bodies": {"man": {"build": "person"}},
+        "shapes": {piece: {"art": {"person": {}}} for piece in pieces},
+    })
+
+
+class ReadShapesTest(unittest.TestCase):
+    def test_smaller_sets_take_no_piece_away(self):
+        with tempfile.TemporaryDirectory() as name:
+            folder = Path(name) / "figures" / "man"
+            folder.mkdir(parents=True)
+            for end, pieces in (
+                ("", ("hat", "sword", "cap")), (".half", ("hat", "sword", "cap")), (".sit", ("hat", "sword")),
+                (".shoot", ("hat",)), (".shoot.half", ("hat",)), (".seat", ()), (".seat.half", ()),
+            ):
+                (folder / f"man{end}.figure.json").write_text(figure_file(*pieces), encoding="utf-8")
+            self.assertEqual(read_shapes(Path(name))["man"].keys(), {"hat", "sword"})
+
+
 BODY, SKIN, HAIR_COLOUR, HAIR_STYLE, STREAKS, TIPS, SHADOWS, BEARD, BEARD_COLOUR, EARS = range(1, 11)
 HORNS, HORN_COLOUR, TAIL, TAIL_COLOUR, TAIL_TIP = range(11, 16)
 LAYERS = {STREAKS: "_streaks", TIPS: "_tips", SHADOWS: "_shade"}

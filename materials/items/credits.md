@@ -12,6 +12,10 @@ The pot of dye in 22 colours and undyed, three plants and their bunches, walnut 
 
 605 icons, 257 of them with a smaller picture for the ground, drawn from 3D shapes.
 
+## Icons for spells, prayers, conditions and skills
+
+75 icons, drawn from 3D shapes: 20 spells, 21 prayers, 17 conditions and 17 skills. All shapes were made by Seraphina Studios by rule. No work by others is in them, and no old picture of the game was used as a source.
+
 ## Works by others that the shapes come from
 
 | Work | Author | Licence | Address |

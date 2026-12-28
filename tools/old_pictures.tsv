@@ -3044,12 +3044,12 @@ wall_palace_34.111	Walls	old	4	0
 wall_palace_35.111	Walls	old	5	0
 wall_palace_36.111	Walls	old	2	0
 wall_palace_37.111	Walls	old	12	0
-wall_ruin_c1.111	Walls	old	198	0
-wall_ruin_c1.131	Walls	old	164	0
-wall_ruin_c2.111	Walls	old	12	0
-wall_ruin_c2.131	Walls	old	98	0
-wall_ruin_c3.111	Walls	old	102	0
-wall_ruin_c3.131	Walls	old	42	0
+wall_ruin_c1.111	Walls	waits	198	0
+wall_ruin_c1.131	Walls	waits	164	0
+wall_ruin_c2.111	Walls	waits	12	0
+wall_ruin_c2.131	Walls	waits	98	0
+wall_ruin_c3.111	Walls	waits	102	0
+wall_ruin_c3.131	Walls	waits	42	0
 wall_stone_fence.111	Lamps, fences, doors and signs	waits	9	3
 wall_stone_fence.131	Lamps, fences, doors and signs	waits	10	4
 wall_well.131	Walls	waits	15	2

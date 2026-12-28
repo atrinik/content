@@ -26,7 +26,7 @@ change of what a field means raises `version`. The form is
 
 ## Which look a mixed thing gets
 
-`materials/object-mixes.json` gives 107 old pictures of trees, rocks, reeds, ice, puddles, rims of pools and more two to six looks each. The names in `of` are
+`materials/object-mixes.json` gives 113 old pictures of trees, rocks, reeds, ice, puddles, rims of pools, broken walls and more two to six looks each. The names in `of` are
 kinds, as in `object-kinds.json`, and no old picture is in both tables. The form is
 `schemas/object-mixes-v1/object-mixes.schema.json`. **No client uses it yet.**
 
@@ -82,7 +82,7 @@ Values to test with, for seed 7 and the weights 34, 33, 33:
 
 ## The pictures
 
-2,190 pictures of 2,182 kinds are in 61 sheets:
+2,212 pictures of 2,204 kinds are in 62 sheets:
 
 | Sheet | What is in it |
 |---|---|
@@ -111,6 +111,7 @@ Values to test with, for seed 7 and the weights 34, 33, 33:
 | `boulders-and-crags` | Boulders, rocks, blue cave crags and rocks in snow |
 | `puddles` | Puddles that a map has laid down. They stay in dry weather. The ground shows through them |
 | `marks-and-eyes` | Arrows, wheels and a snowflake in the floor, stones that shoot, and eyes in the dark. On most maps the arrows and stones are hidden parts of traps, and hidden they stay. The old `.101` of these three have no direction; on purpose they show the picture of `.111` |
+| `broken-walls` | Broken walls between the whole walls of ruins. They stand, and a client draws them as pictures, as `materials/kinds.json` says |
 | `crystals-graves-bones` | Crystals, rubble in caves, graves, bowls of fire, bones and hanging skeletons |
 | `fallen-creatures` | What is left of people, animals, goblins, golems and insects after a fight |
 | `corrected-again` | A barrel, a keg, reeds, two anvils, a stone table and a coffin |

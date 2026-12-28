@@ -1,6 +1,6 @@
-# Furniture, carpets, flags, wall pictures, goods, pots, doors, fences, gates, signs, statues, portals, edges, force fields, plants, trees, rocks, ice, crystals, columns, altars, graves, fountains, puddles, marks in the floor, eyes, lamps, bones, ships, carts and stairs
+# Furniture, carpets, flags, wall pictures, goods, pots, doors, fences, gates, signs, statues, portals, edges, force fields, plants, trees, rocks, ice, crystals, columns, altars, graves, fountains, puddles, marks in the floor, eyes, lamps, bones, ships, carts, stairs and broken walls
 
-2190 pictures, drawn by Seraphina Studios: the puddles, the marks in the floor, the eyes and the stones that shoot by code, all others from its own 3D models.
+2212 pictures, drawn by Seraphina Studios: the puddles, the marks in the floor, the eyes, the stones that shoot and the broken walls by code, all others from its own 3D models.
 
 Author: Seraphina Studios. Licence: CC-BY-4.0.
 
@@ -12,6 +12,7 @@ Author: Seraphina Studios. Licence: CC-BY-4.0.
 - Rock: the photograph Rock Face 03 by Dario Barresi and Rico Cilliers, Poly Haven, CC0 1.0, https://polyhaven.com/a/rock_face_03
 - The 15 wall pictures, the signs on the flags, the notice and the patterns of the carpets: our own paintings, made for this set. None of them copies a painting by somebody else.
 - The sides of the stones that shoot: the material `grey-blocks` in `materials/`, made from the 3TD Fantasy Ruins Pack by Ron Kapaun/3TD Studios, CC0 1.0, https://opengameart.org/node/30813
+- The stone of the broken walls: the material `cut-stone` in `materials/`, made from the 3TD Fantasy Ruins Pack by Ron Kapaun/3TD Studios, CC0 1.0, https://opengameart.org/node/30813
 - Everything else is own work, also where the table names a pack: flames, candle poles, flasks and cups; for the five flowers with petals from the pack also their leaves and stems.
 
 No old picture of the game was used as a source.
@@ -301,6 +302,28 @@ No old picture of the game was used as a source.
 | broken-boards-2 | own work | - | - |
 | broken-boards-few | own work | - | - |
 | broken-boards-few-2 | own work | - | - |
+| broken-ruin-1-111-1 | 3TD Fantasy Ruins Pack | the material `cut-stone`, for the stone | - |
+| broken-ruin-1-111-2 | 3TD Fantasy Ruins Pack | the material `cut-stone`, for the stone | - |
+| broken-ruin-1-111-3 | 3TD Fantasy Ruins Pack | the material `cut-stone`, for the stone | - |
+| broken-ruin-1-111-4 | 3TD Fantasy Ruins Pack | the material `cut-stone`, for the stone | - |
+| broken-ruin-1-111-5 | 3TD Fantasy Ruins Pack | the material `cut-stone`, for the stone | - |
+| broken-ruin-1-131-1 | 3TD Fantasy Ruins Pack | the material `cut-stone`, for the stone | - |
+| broken-ruin-1-131-2 | 3TD Fantasy Ruins Pack | the material `cut-stone`, for the stone | - |
+| broken-ruin-1-131-3 | 3TD Fantasy Ruins Pack | the material `cut-stone`, for the stone | - |
+| broken-ruin-1-131-4 | 3TD Fantasy Ruins Pack | the material `cut-stone`, for the stone | - |
+| broken-ruin-1-131-5 | 3TD Fantasy Ruins Pack | the material `cut-stone`, for the stone | - |
+| broken-ruin-2-111-1 | 3TD Fantasy Ruins Pack | the material `cut-stone`, for the stone | - |
+| broken-ruin-2-111-2 | 3TD Fantasy Ruins Pack | the material `cut-stone`, for the stone | - |
+| broken-ruin-2-111-3 | 3TD Fantasy Ruins Pack | the material `cut-stone`, for the stone | - |
+| broken-ruin-2-131-1 | 3TD Fantasy Ruins Pack | the material `cut-stone`, for the stone | - |
+| broken-ruin-2-131-2 | 3TD Fantasy Ruins Pack | the material `cut-stone`, for the stone | - |
+| broken-ruin-2-131-3 | 3TD Fantasy Ruins Pack | the material `cut-stone`, for the stone | - |
+| broken-ruin-3-111-1 | 3TD Fantasy Ruins Pack | the material `cut-stone`, for the stone | - |
+| broken-ruin-3-111-2 | 3TD Fantasy Ruins Pack | the material `cut-stone`, for the stone | - |
+| broken-ruin-3-111-3 | 3TD Fantasy Ruins Pack | the material `cut-stone`, for the stone | - |
+| broken-ruin-3-131-1 | 3TD Fantasy Ruins Pack | the material `cut-stone`, for the stone | - |
+| broken-ruin-3-131-2 | 3TD Fantasy Ruins Pack | the material `cut-stone`, for the stone | - |
+| broken-ruin-3-131-3 | 3TD Fantasy Ruins Pack | the material `cut-stone`, for the stone | - |
 | broken-stone-golem | own work | - | Rock Face 03 |
 | brook-over-rock-east | own work | - | Rock Face 03 |
 | brook-over-rock-east-2 | own work | - | Rock Face 03 |

@@ -190,6 +190,7 @@ each kind. They are part of `atrinik-content-<version>-materials.tar.gz`.
 - a name in `shows_nothing` is not in the art, or gets a picture as well
 - an old picture is in both tables, a mix has the same look twice, or its weights are not
   100 together
+- some looks of a mix lie and others stand
 - a picture lies outside its sheet, or its foot outside the picture
 - a sheet is missing or has another size, a colour sheet has no alpha, or a hash in
   `materials.provenance.json` does not fit

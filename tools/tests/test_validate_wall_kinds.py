@@ -578,7 +578,9 @@ class ValidateWallKindsTest(unittest.TestCase):
         self.things(sheet={"sheets": {"full": size, "half": size}})
         self.assertEqual(self.codes(), ["size-of-picture"])
 
-    def objects(self, pictures=None, kinds=("bed", "tree", "bow", "fir"), nothing=None, place=None, mixes=None) -> None:
+    def objects(
+        self, pictures=None, kinds=("bed", "tree", "bow", "fir"), nothing=None, place=None, mixes=None, lying=(),
+    ) -> None:
         """Write a piece of furniture, a plant, their table and their record."""
 
         self.draw("indoors/bed.101")
@@ -593,7 +595,7 @@ class ValidateWallKindsTest(unittest.TestCase):
             whole = [1, 1, 4, 5, 2, 5]
             about = {
                 "format": 1, "detail": 2, "sheets": {"full": size, "half": size},
-                "kinds": {kind: {"lies": False, "variants": [{"full": place or whole, "half": whole}]}},
+                "kinds": {kind: {"lies": kind in lying, "variants": [{"full": place or whole, "half": whole}]}},
             }
             (folder / f"{name}.json").write_text(json.dumps(about), encoding="utf-8")
             (folder / f"{name}.png").write_bytes(RELIEF)
@@ -632,6 +634,10 @@ class ValidateWallKindsTest(unittest.TestCase):
         ):
             self.objects(mixes=mixes, nothing=["bow_end.101"])
             self.assertEqual(self.codes(), [code], mixes)
+        self.objects(lying=("fir",))
+        self.assertEqual(self.codes(), ["some-looks-lie"])
+        self.objects(lying=("fir", "bow"))
+        self.assertEqual(self.codes(), [])
 
     def test_trees_keep_their_looks(self):
         """A tree must never change, so neither may the seeds, the weights and the order of the looks."""

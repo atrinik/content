@@ -1860,7 +1860,7 @@ lamp_wall.171	Lamps, fences, doors and signs	waits	162	5
 lance.101	All else	old	0	0
 lantern2_magic.131	Lamps, fences, doors and signs	waits	62	18
 lantern2_magic.151	Lamps, fences, doors and signs	waits	55	14
-lantern_black.101	Lamps, fences, doors and signs	old	455	0
+lantern_black.101	Lamps, fences, doors and signs	waits	455	0
 lantern_blue.101	Lamps, fences, doors and signs	old	12	0
 lantern_magic.111	Lamps, fences, doors and signs	waits	71	35
 lantern_magic.131	Lamps, fences, doors and signs	waits	74	27

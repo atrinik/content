@@ -250,6 +250,7 @@ lantern_magic.111	lantern_magic.131	lamp_post_round	-	270	0.00	0.00	0.00	-	yes	-
 lantern_magic.131	lantern_magic.131	lamp_post_round	-	180	0.00	0.00	0.00	-	yes	-	the arm points this way
 lantern_magic.151	lantern_magic.131	lamp_post_round	-	90	0.00	0.00	0.00	-	yes	-	the arm points this way
 lantern_magic.171	lantern_magic.131	lamp_post_round	-	0	0.00	0.00	0.00	-	yes	-	the arm points this way
+lantern_black.101	lantern_black	lamp_post_panes	-	90	0.00	0.00	0.00	-	yes	-	no arm and no direction today; the arm points this way
 lantern2_magic.131	lantern2_magic.131	lamp_hanging_round	-	180	0.00	-0.50	0.78	-	yes	-	on the wall behind it
 lantern2_magic.151	lantern2_magic.131	lamp_hanging_round	-	90	-0.50	0.00	0.78	-	yes	-	on the wall behind it
 lamp_wall.110	lamp_wall_1_unlit	lamp_wall_panes	-	180	0.00	-0.50	0.92	-	yes	-	on the wall behind it; not burning today, but the glass of the model is always bright

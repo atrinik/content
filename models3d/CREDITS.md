@@ -47,6 +47,7 @@ The other creatures have another size, a simple version for the distance, and ou
 - **Wolf:** it stands with its head low. **Dog:** the Shiba Inu of the pack, in brown. **Deer:** the stag.
   **Horse:** the skeleton and the movements are from the pack, in another size; the whole body is ours.
 - **Puddings, blobs, the cube, slimes and jellies** are our own, and so are the **dragons and ants**.
+- **Evil trees, dragon of bones, oty, lost soul, crocodile, bears, mud hand and giant slug** are our own.
 - **Wraith:** skull, ribs and arm bones are from the pack, set anew. The cloak, the hands and all movements are ours.
 
 ## Each model
@@ -174,3 +175,13 @@ The same is written inside each file. "own work" means that we built the shape o
 | ant | own work | - | - |
 | ant_queen | own work | - | - |
 | wraith | Animated Monster Pack | Skeleton | - |
+| treant_evil | own work | - | - |
+| quickwood | own work | - | - |
+| dragon_skeletal_winged | own work | - | - |
+| oty | own work | - | - |
+| lost_soul | own work | - | - |
+| crocodile | own work | - | - |
+| bear_grey | own work | - | - |
+| bear_polar | own work | - | - |
+| mud_hand | own work | - | - |
+| slug_giant | own work | - | - |

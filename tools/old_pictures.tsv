@@ -155,9 +155,9 @@ bath_tub2.101	Furniture, chests and pottery	waits	6	1
 bath_tub3.101	Furniture, chests and pottery	waits	4	1
 bath_tub_big1.101	Furniture, chests and pottery	waits	8	1
 bath_tub_big2.101	Furniture, chests and pottery	waits	1	0
-bear_brown	Creatures and people	old	0	0
-bear_grey	Creatures and people	old	43	0
-bear_polar	Creatures and people	old	0	0
+bear_brown	Creatures and people	waits	0	0
+bear_grey	Creatures and people	waits	43	0
+bear_polar	Creatures and people	waits	0	0
 bec_de_corbin.101	All else	waits	0	0
 bed_10a.111	Furniture, chests and pottery	old	0	0
 bed_10b.111	Furniture, chests and pottery	old	0	0
@@ -729,7 +729,7 @@ couch1a.171	Furniture, chests and pottery	old	10	2
 couch1b.111	Furniture, chests and pottery	old	2	0
 couch1b.171	Furniture, chests and pottery	old	10	2
 cow	Creatures and people	old	0	0
-crocodile	Creatures and people	old	44	1
+crocodile	Creatures and people	waits	44	1
 crossbow.101	All else	waits	0	0
 crossbow_large.101	All else	waits	0	0
 crossbow_small.101	All else	waits	0	0
@@ -852,7 +852,7 @@ dragon_blue	Creatures and people	waits	16	0
 dragon_demonic	Creatures and people	old	1	0
 dragon_fire	Creatures and people	waits	20	0
 dragon_green	Creatures and people	waits	19	0
-dragon_skeletal	Creatures and people	old	8	0
+dragon_skeletal	Creatures and people	waits	8	0
 dragon_water_small	Creatures and people	old	2	1
 drawers1.111	Furniture, chests and pottery	old	12	0
 drawers1.171	Furniture, chests and pottery	old	12	3
@@ -1929,7 +1929,7 @@ locker5.112	Furniture, chests and pottery	old	0	0
 locker5.171	Furniture, chests and pottery	old	6	2
 lom_lobon	Creatures and people	old	44	0
 longsword.101	All else	waits	0	0
-lost_soul	Creatures and people	old	54	0
+lost_soul	Creatures and people	waits	54	0
 low_boots.101	All else	waits	0	0
 lucern_hammer.101	All else	waits	0	0
 luggage.101	Furniture, chests and pottery	waits	4	3
@@ -1992,7 +1992,7 @@ mstar.101	All else	waits	0	0
 mstar_2h.101	All else	waits	0	0
 mstar_large.101	All else	waits	0	0
 mstar_small.101	All else	waits	0	0
-mud_hand	Creatures and people	old	42	0
+mud_hand	Creatures and people	waits	42	0
 mushroom1.101	Plants and litter	waits	17	12
 mushroom2.101	Plants and litter	waits	2	0
 mushroom3.101	Plants and litter	waits	0	0
@@ -2055,7 +2055,7 @@ orc_priest	Creatures and people	old	6	0
 orc_sorcerer	Creatures and people	old	8	0
 orc_warlord	Creatures and people	old	8	0
 orc_warrior	Creatures and people	old	43	0
-oty	Creatures and people	old	55	55
+oty	Creatures and people	waits	55	55
 otyough	Creatures and people	old	0	0
 otyough_big	Creatures and people	old	0	0
 painting.101	All else	waits	0	0
@@ -2322,7 +2322,7 @@ pyrite.101	All else	waits	0	0
 quaterstaff.101	All else	waits	0	0
 queen	Creatures and people	old	1	0
 quicksilver_pool.101	Ground	old	0	0
-quickwood	Creatures and people	old	104	0
+quickwood	Creatures and people	waits	104	0
 quill_pen.101	All else	waits	2	0
 quiver.101	All else	waits	0	0
 quiver_b.101	All else	waits	0	0
@@ -2795,7 +2795,7 @@ sling.101	All else	waits	0	0
 sling_heavy.101	All else	waits	0	0
 sling_small.101	All else	waits	0	0
 slowness.101	All else	old	0	0
-slug_giant	Creatures and people	old	23	0
+slug_giant	Creatures and people	waits	23	0
 small_shie.101	All else	waits	0	0
 small_stones.101	Loose rock and crystals	waits	1418	77
 smith	Creatures and people	old	15	2
@@ -3059,7 +3059,7 @@ trash_wood1.101	Plants and litter	waits	179	13
 trash_wood2.101	Plants and litter	waits	162	10
 traveller_parka	Creatures and people	old	7	1
 traveller_wife	Creatures and people	old	8	0
-treant_evil	Creatures and people	old	138	0
+treant_evil	Creatures and people	waits	138	0
 tree20.101	Trees	waits	1	0
 tree21.101	Trees	waits	2	0
 tree22.101	Trees	waits	3	0

@@ -16,6 +16,22 @@
       {"look": "autumn-fir-needles", "weight": 33},
       {"look": "autumn-fir-dense", "weight": 33}
     ]},
+    "border_top_e1.101": {"seed": 7, "of": [
+      {"look": "pool-rim-east-side", "weight": 50},
+      {"look": "pool-rim-east-side-b", "weight": 50}
+    ]},
+    "border_top_n1.101": {"seed": 7, "of": [
+      {"look": "pool-rim-north-side", "weight": 50},
+      {"look": "pool-rim-north-side-b", "weight": 50}
+    ]},
+    "border_top_s1.101": {"seed": 7, "of": [
+      {"look": "pool-rim-south-side", "weight": 50},
+      {"look": "pool-rim-south-side-b", "weight": 50}
+    ]},
+    "border_top_w1.101": {"seed": 7, "of": [
+      {"look": "pool-rim-west-side", "weight": 50},
+      {"look": "pool-rim-west-side-b", "weight": 50}
+    ]},
     "crystal_purple.101": {"seed": 7, "of": [
       {"look": "crystals-purple", "weight": 50},
       {"look": "crystals-purple-2", "weight": 50}

@@ -1,0 +1,279 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [543, 538],
+   "color": "fences.png",
+   "relief": "fences-relief.png"
+  },
+  "half": {
+   "size": [296, 288],
+   "color": "fences-half.png",
+   "relief": "fences-half-relief.png"
+  }
+ },
+ "kinds": {
+  "fence-iron-post": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [449, 454, 44, 59, 17, 26],
+     "half": [243, 243, 25, 32, 10, 14]
+    }
+   ]
+  },
+  "fence-wood-corner-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 365, 124, 87, 56, 56],
+     "half": [148, 139, 64, 46, 29, 29]
+    }
+   ]
+  },
+  "fence-wood-corner-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [154, 139, 83, 104, 12, 75],
+     "half": [86, 74, 44, 55, 7, 39]
+    }
+   ]
+  },
+  "fence-wood-corner-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [66, 139, 86, 104, 60, 75],
+     "half": [38, 74, 46, 55, 31, 39]
+    }
+   ]
+  },
+  "fence-wood-corner-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [91, 261, 125, 101, 56, 94],
+     "half": [49, 139, 65, 53, 29, 48]
+    }
+   ]
+  },
+  "fence-wood-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [87, 454, 81, 82, 13, 52],
+     "half": [93, 243, 43, 43, 7, 27]
+    }
+   ]
+  },
+  "fence-wood-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [170, 454, 80, 81, 12, 74],
+     "half": [48, 243, 43, 43, 7, 38]
+    }
+   ]
+  },
+  "fence-wood-post-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [352, 365, 54, 87, 22, 56],
+     "half": [170, 195, 30, 46, 12, 29]
+    }
+   ]
+  },
+  "fence-wood-post-left-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [360, 261, 90, 88, 21, 55],
+     "half": [214, 139, 48, 46, 12, 28]
+    }
+   ]
+  },
+  "fence-wood-post-left-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [274, 261, 84, 89, 12, 77],
+     "half": [51, 195, 45, 46, 7, 39]
+    }
+   ]
+  },
+  "fence-wood-post-left-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [239, 139, 90, 103, 63, 74],
+     "half": [182, 74, 47, 54, 32, 38]
+    }
+   ]
+  },
+  "fence-wood-post-left-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 261, 87, 102, 55, 95],
+     "half": [231, 74, 47, 54, 29, 49]
+    }
+   ]
+  },
+  "fence-wood-post-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [217, 365, 71, 87, 0, 75],
+     "half": [98, 195, 37, 46, 0, 39]
+    }
+   ]
+  },
+  "fence-wood-post-right-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [331, 139, 84, 103, 12, 74],
+     "half": [2, 139, 45, 54, 7, 38]
+    }
+   ]
+  },
+  "fence-wood-post-right-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [417, 139, 90, 102, 21, 95],
+     "half": [132, 74, 48, 54, 12, 49]
+    }
+   ]
+  },
+  "fence-wood-post-right-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [128, 365, 87, 87, 56, 55],
+     "half": [202, 195, 46, 45, 29, 28]
+    }
+   ]
+  },
+  "fence-wood-post-right-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [452, 261, 89, 88, 63, 76],
+     "half": [2, 195, 47, 46, 32, 39]
+    }
+   ]
+  },
+  "fence-wood-post-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [290, 365, 60, 87, 60, 75],
+     "half": [137, 195, 31, 46, 31, 39]
+    }
+   ]
+  },
+  "fence-wood-post-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [218, 261, 54, 94, 22, 94],
+     "half": [116, 139, 30, 48, 12, 48]
+    }
+   ]
+  },
+  "fence-wood-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 454, 83, 82, 57, 53],
+     "half": [2, 243, 44, 43, 30, 27]
+    }
+   ]
+  },
+  "fence-wood-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [408, 365, 82, 83, 57, 75],
+     "half": [250, 195, 43, 44, 29, 39]
+    }
+   ]
+  },
+  "grate-iron-post": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 139, 62, 120, 26, 85],
+     "half": [2, 74, 34, 63, 14, 44]
+    }
+   ]
+  },
+  "grate-iron-thin-corner-post": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 131, 135, 60, 100],
+     "half": [2, 2, 68, 70, 31, 51]
+    }
+   ]
+  },
+  "grate-iron-thin-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [423, 2, 88, 131, 16, 100],
+     "half": [226, 2, 46, 68, 9, 51]
+    }
+   ]
+  },
+  "grate-iron-thin-east-post": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [135, 2, 98, 135, 26, 100],
+     "half": [125, 2, 51, 70, 14, 51]
+    }
+   ]
+  },
+  "grate-iron-thin-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [333, 2, 88, 131, 60, 100],
+     "half": [178, 2, 46, 68, 31, 51]
+    }
+   ]
+  },
+  "grate-iron-thin-south-post": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [235, 2, 96, 135, 60, 100],
+     "half": [72, 2, 51, 70, 31, 51]
+    }
+   ]
+  },
+  "wall-low-arch-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [252, 454, 97, 80, 25, 48],
+     "half": [191, 243, 50, 42, 13, 25]
+    }
+   ]
+  },
+  "wall-low-arch-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [351, 454, 96, 80, 61, 48],
+     "half": [138, 243, 51, 42, 32, 25]
+    }
+   ]
+  }
+ }
+}

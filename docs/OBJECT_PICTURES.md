@@ -7,7 +7,7 @@ draw the world from pictures. Some come from changed copies of the models, so th
 
 ## The table
 
-`pictures` has the whole names of 801 old pictures, such as `bed_1a.111`. Each says
+`pictures` has the whole names of 1,998 old pictures, such as `bed_1a.111`. Each says
 
 - `kind`: the new picture, a name in one of the lists in `materials/objects/`, such as `indoors.json`.
   Each name is in only one of them.
@@ -26,7 +26,7 @@ change of what a field means raises `version`. The form is
 
 ## Which look a mixed thing gets
 
-`materials/object-mixes.json` gives 102 old pictures of trees, rocks, reeds, ice and more two to six looks each. The names in `of` are
+`materials/object-mixes.json` gives 106 old pictures of trees, rocks, reeds, ice, rims of pools and more two to six looks each. The names in `of` are
 kinds, as in `object-kinds.json`, and no old picture is in both tables. The form is
 `schemas/object-mixes-v1/object-mixes.schema.json`. **No client uses it yet.**
 
@@ -82,16 +82,26 @@ Values to test with, for seed 7 and the weights 34, 33, 33:
 
 ## The pictures
 
-962 pictures of 954 kinds are in 21 sheets:
+2,155 pictures of 2,147 kinds are in 57 sheets:
 
 | Sheet | What is in it |
 |---|---|
 | `indoors` | Furniture, chests, doors, torches and candles |
+| `tables-and-seats`, `cupboards-and-desks`, `bookcases`, `beds-and-hearths` | More furniture: tables, chairs, couches, cupboards, desks, lockers, shelves, beds, hearths and kettles |
+| `walls-and-kitchen`, `lights`, `ground-and-lava`, `pools-and-water-plants` | Counters, kitchen things and drains; fire bowls and torches; blood, ash, rubbish and lava; ponds and water plants |
+| `carpets`, `carpet-ends` | Carpets and mats |
+| `flags`, `wall-pictures`, `chains-fireplaces-floor` | What hangs on walls; dirt and signs on the floor; the wall of ponds |
 | `wood-straw-barrels` | Straw, sacks, wood, barrels, crates, buckets, small chests, brooms and spider webs |
 | `pots-and-tubs` | Jars, baskets, tubs, bowls, basins and cauldrons |
 | `plants-and-shells` | Plants in pots, daffodils, thorns, bushes, pumpkins, shells and grey mushrooms |
+| `fences`, `gates`, `doorways`, `signs`, `sign-posts` | Wooden fences, tall iron grates, gates, door frames, curtains and signs |
+| `yard-and-camp`, `mine-and-lava`, `stone-and-iron` | Wells, tents, camp fires; mines and rails; forges, cells, levers and lids of sewers |
+| `statues`, `busts`, `guns`, `wheel-sphere-arch` | Statues and busts, cannons, water wheels and arches |
+| `portals`, `sparks`, `force-fields`, `water-fog` | Portals, exits, sparks, lightning and force fields; waterfalls and fog |
+| `pool-edges`, `abyss-lava-edges`, `slabs-knots-rings-windows` | Rims of pools, edges of the abyss and of lava, slabs, patterns on floors, iron rings and windows |
+| `large-stones-houses-statue`, `pillars-and-steps`, `bottles-and-dishes`, `graves-bones-lights` | Things that no map uses yet |
 | `wooden-doors` | Shut wooden doors and the same doors open |
-| `outdoors` | Trees, bushes, plants, mushrooms, rocks, fences and grates |
+| `outdoors` | Trees, bushes, plants, mushrooms, rocks and fences |
 | `firs`, `firs-and-snowy-trees` | Firs and spruces; autumn and blue firs, firs and trees under snow |
 | `trees-leafy`, `trees-small-bare-old` | Trees with leaves; small, bare, dead and very old trees, stumps |
 | `willow-and-burnt-trees` | Willows by the water, burnt trees and stumps, some under snow |
@@ -113,18 +123,27 @@ and all rules there hold here too, such as never to mirror a picture.
   has it in the right place already. An old picture ends 12 pixels below that middle.
 - **A kind with several `variants`**, the large rock, the climbers and the twigs on walls: choose by the
   place on the map, so that a square looks the same each time.
-- **`lies` is true for 126 kinds:** holes, shafts, stairs that go down, hull and deck of ships, and all
-  planks of bridges, also those with a ladder, a rail or a post. People walk on them, so draw them right after the ground. Drawn
+- **`lies` is true for 378 kinds:** holes, shafts, stairs that go down, hull and deck of ships, carpets, stains, rails,
+  the edges of pools, lava and the abyss, and all planks of bridges, also those with a ladder, a rail or a post. People walk on them, so draw them right after the ground. Drawn
   as standing things, they would cut off the feet of somebody who comes in from the north or west.
 - **A soft shadow at the foot is part of the picture.** The long shadow of the sun, which the old trees
   have painted in, is not.
 
 ## What belongs together
 
-- **Beds and long benches** take two squares, and each half is a picture of its own. The second one ends
-  in `-part-2`.
+- **Beds, couches, long benches, the hammock and the statue of the hero** take two squares, and each half is a picture
+  of its own. The second one of most ends in `-part-2`.
 - **Chests and doors:** change the closed and the open picture together or neither. In the name of a
   door is first the edge where its leaf stands, then where it looks.
+- **Counters** and their flap (`door_bar1`) have the same wood, and **tall grates** (`grate1…`) the same thin bars.
+- **Carpets are 1.6 % larger than their square,** so that no floor shows between two of them. Edges that lie flat end
+  exactly at the border of theirs. So neither move nor trim them.
+- **Light without a body:** portals, exits, sparks, lightning, force fields and fog are half see-through, and their
+  relief is flat.
+- **Not every movement goes round.** Gates, levers and the portcullis go one way and back, and `burnout` and `fire_trail`
+  run once and stop.
+- **The low wall of ponds,** `flagwall_short_brick1`, is in `materials/kinds.json` too, as `low-stone-edge`. A client that
+  draws it as a wall keeps doing so, and takes the picture only where it could not.
 - **Burning wall torches** have three moments. The old names `.111` to `.114` show the first, second,
   third and second, and so do `.171` to `.174`, so the animation keeps its speed. The flame is in the
   picture, and its light comes from the game.
@@ -136,7 +155,8 @@ and all rules there hold here too, such as never to mirror a picture.
 - **Ships are complete, so change them as a whole.** Hull and deck, the kinds that begin with `hull-`, are one
   model cut along the squares: the planks run on from one square to the next, and new pieces do not fit
   beside old ones. The wood of rails, masts and rigging goes with it.
-- **Things on several squares** are one picture: the large cart, the large ice pillars, fountains, large rocks and some trees.
+- **Things on several squares** are one picture: the large cart, the large ice pillars, fountains, large rocks, some trees, wide
+  beds, hearths, tents, cannons, water wheels, crossed hammers and the high waterfall, for example.
   Draw it from the one square that has the thing in the map; it is then in the middle of all its squares.
 - **What moves has a picture for each moment**, so change all of them together. The water of the fountain has ten,
   `fountain_stream.101` to `.109` and `.10A`. The fire of a grave has two, `grave_fire_on.101` and `.102`. The trees `tree_a_03`, `_04`, `_07` and `_08`

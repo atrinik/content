@@ -1,0 +1,324 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [387, 389],
+   "color": "wall-pictures.png",
+   "relief": "wall-pictures-relief.png"
+  },
+  "half": {
+   "size": [208, 207],
+   "color": "wall-pictures-half.png",
+   "relief": "wall-pictures-half-relief.png"
+  }
+ },
+ "kinds": {
+  "mirror-oval-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [206, 177, 38, 73, 0, 73],
+     "half": [118, 95, 20, 38, 0, 38]
+    }
+   ]
+  },
+  "mirror-oval-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [321, 177, 32, 70, 32, 70],
+     "half": [182, 95, 17, 36, 17, 36]
+    }
+   ]
+  },
+  "notice-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [246, 177, 37, 72, 0, 72],
+     "half": [140, 95, 20, 37, 0, 37]
+    }
+   ]
+  },
+  "notice-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [285, 177, 34, 71, 34, 71],
+     "half": [162, 95, 18, 36, 18, 36]
+    }
+   ]
+  },
+  "picture-autumn-wood-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [267, 253, 51, 66, 0, 66],
+     "half": [92, 135, 28, 34, 1, 34]
+    }
+   ]
+  },
+  "picture-autumn-wood-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [214, 253, 51, 66, 51, 66],
+     "half": [62, 135, 28, 34, 27, 34]
+    }
+   ]
+  },
+  "picture-boat-at-sea-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [55, 253, 51, 66, 0, 66],
+     "half": [32, 135, 28, 34, 1, 34]
+    }
+   ]
+  },
+  "picture-boat-at-sea-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 253, 51, 66, 51, 66],
+     "half": [2, 135, 28, 34, 27, 34]
+    }
+   ]
+  },
+  "picture-castle-by-moonlight-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 101, 49, 74, 0, 74],
+     "half": [2, 55, 27, 38, 1, 38]
+    }
+   ]
+  },
+  "picture-castle-by-moonlight-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [308, 2, 49, 74, 49, 74],
+     "half": [176, 2, 27, 38, 26, 38]
+    }
+   ]
+  },
+  "picture-cottage-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [214, 321, 51, 66, 0, 66],
+     "half": [147, 171, 27, 34, 0, 34]
+    }
+   ]
+  },
+  "picture-cottage-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [161, 321, 51, 66, 51, 66],
+     "half": [118, 171, 27, 34, 27, 34]
+    }
+   ]
+  },
+  "picture-flowers-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 321, 51, 66, 0, 66],
+     "half": [89, 171, 27, 34, 0, 34]
+    }
+   ]
+  },
+  "picture-flowers-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [320, 253, 51, 66, 51, 66],
+     "half": [60, 171, 27, 34, 27, 34]
+    }
+   ]
+  },
+  "picture-four-at-table-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [104, 101, 49, 74, 0, 74],
+     "half": [60, 55, 27, 38, 1, 38]
+    }
+   ]
+  },
+  "picture-four-at-table-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [53, 101, 49, 74, 49, 74],
+     "half": [31, 55, 27, 38, 26, 38]
+    }
+   ]
+  },
+  "picture-great-hall-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [257, 2, 49, 97, 0, 79],
+     "half": [147, 2, 27, 51, 1, 41]
+    }
+   ]
+  },
+  "picture-great-hall-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [206, 2, 49, 97, 49, 79],
+     "half": [118, 2, 27, 51, 26, 41]
+    }
+   ]
+  },
+  "picture-green-hills-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [108, 321, 51, 66, 0, 66],
+     "half": [152, 135, 28, 34, 1, 34]
+    }
+   ]
+  },
+  "picture-green-hills-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [55, 321, 51, 66, 51, 66],
+     "half": [122, 135, 28, 34, 27, 34]
+    }
+   ]
+  },
+  "picture-knight-at-gate-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [53, 2, 49, 97, 0, 79],
+     "half": [31, 2, 27, 51, 1, 41]
+    }
+   ]
+  },
+  "picture-knight-at-gate-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 49, 97, 49, 79],
+     "half": [2, 2, 27, 51, 26, 41]
+    }
+   ]
+  },
+  "picture-old-king-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [155, 2, 49, 97, 0, 79],
+     "half": [89, 2, 27, 51, 1, 41]
+    }
+   ]
+  },
+  "picture-old-king-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [104, 2, 49, 97, 49, 79],
+     "half": [60, 2, 27, 51, 26, 41]
+    }
+   ]
+  },
+  "picture-ships-at-sunset-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [155, 177, 49, 74, 0, 74],
+     "half": [89, 95, 27, 38, 1, 38]
+    }
+   ]
+  },
+  "picture-ships-at-sunset-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [104, 177, 49, 74, 49, 74],
+     "half": [60, 95, 27, 38, 26, 38]
+    }
+   ]
+  },
+  "picture-stag-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [53, 177, 49, 74, 0, 74],
+     "half": [31, 95, 27, 38, 1, 38]
+    }
+   ]
+  },
+  "picture-stag-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 177, 49, 74, 49, 74],
+     "half": [2, 95, 27, 38, 26, 38]
+    }
+   ]
+  },
+  "picture-swan-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [308, 101, 49, 74, 0, 74],
+     "half": [176, 55, 27, 38, 1, 38]
+    }
+   ]
+  },
+  "picture-swan-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [257, 101, 49, 74, 49, 74],
+     "half": [147, 55, 27, 38, 26, 38]
+    }
+   ]
+  },
+  "picture-waterfall-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [161, 253, 51, 66, 0, 66],
+     "half": [31, 171, 27, 34, 0, 34]
+    }
+   ]
+  },
+  "picture-waterfall-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [108, 253, 51, 66, 51, 66],
+     "half": [2, 171, 27, 34, 27, 34]
+    }
+   ]
+  },
+  "picture-wide-valley-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [206, 101, 49, 74, 0, 74],
+     "half": [118, 55, 27, 38, 1, 38]
+    }
+   ]
+  },
+  "picture-wide-valley-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [155, 101, 49, 74, 49, 74],
+     "half": [89, 55, 27, 38, 26, 38]
+    }
+   ]
+  }
+ }
+}

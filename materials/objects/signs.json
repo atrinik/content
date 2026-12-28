@@ -1,0 +1,207 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [365, 454],
+   "color": "signs.png",
+   "relief": "signs-relief.png"
+  },
+  "half": {
+   "size": [206, 238],
+   "color": "signs-half.png",
+   "relief": "signs-half-relief.png"
+  }
+ },
+ "kinds": {
+  "notice-on-wall-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [162, 348, 37, 89, 37, 89],
+     "half": [92, 183, 20, 46, 20, 46]
+    }
+   ]
+  },
+  "notice-on-wall-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [122, 348, 38, 89, 0, 89],
+     "half": [70, 183, 20, 46, 0, 46]
+    }
+   ]
+  },
+  "sign-hanging-ale-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [206, 2, 60, 122, 21, 110],
+     "half": [117, 2, 33, 63, 12, 56]
+    }
+   ]
+  },
+  "sign-hanging-ale-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [73, 2, 69, 122, 39, 110],
+     "half": [42, 2, 38, 63, 21, 56]
+    }
+   ]
+  },
+  "sign-hanging-ale-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [136, 126, 61, 114, 22, 102],
+     "half": [77, 67, 33, 59, 12, 52]
+    }
+   ]
+  },
+  "sign-hanging-ale-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 126, 69, 114, 39, 102],
+     "half": [2, 67, 38, 59, 21, 52]
+    }
+   ]
+  },
+  "sign-hanging-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [144, 2, 60, 122, 21, 110],
+     "half": [82, 2, 33, 63, 12, 56]
+    }
+   ]
+  },
+  "sign-hanging-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 69, 122, 39, 110],
+     "half": [2, 2, 38, 63, 21, 56]
+    }
+   ]
+  },
+  "sign-hanging-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [73, 126, 61, 114, 22, 102],
+     "half": [42, 67, 33, 59, 12, 52]
+    }
+   ]
+  },
+  "sign-hanging-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [268, 2, 69, 114, 39, 102],
+     "half": [152, 2, 38, 59, 21, 52]
+    }
+   ]
+  },
+  "sign-on-post": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [201, 348, 51, 86, 23, 76],
+     "half": [114, 183, 28, 45, 13, 39]
+    }
+   ]
+  },
+  "sign-on-wall-ale": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 242, 58, 104, 17, 104],
+     "half": [2, 128, 32, 53, 10, 53]
+    }
+   ]
+  },
+  "sign-on-wall-ale-mirrored": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [62, 242, 58, 104, 41, 104],
+     "half": [36, 128, 32, 53, 22, 53]
+    }
+   ]
+  },
+  "sign-on-wall-cross": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [122, 242, 58, 104, 17, 104],
+     "half": [70, 128, 32, 53, 10, 53]
+    }
+   ]
+  },
+  "sign-on-wall-cross-mirrored": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [182, 242, 58, 104, 41, 104],
+     "half": [104, 128, 32, 53, 22, 53]
+    }
+   ]
+  },
+  "sign-on-wall-potion": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [242, 242, 58, 104, 17, 104],
+     "half": [138, 128, 32, 53, 10, 53]
+    }
+   ]
+  },
+  "sign-on-wall-potion-mirrored": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [302, 242, 58, 104, 41, 104],
+     "half": [172, 128, 32, 53, 22, 53]
+    }
+   ]
+  },
+  "sign-on-wall-sword": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 348, 58, 104, 17, 104],
+     "half": [2, 183, 32, 53, 10, 53]
+    }
+   ]
+  },
+  "sign-on-wall-sword-mirrored": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [62, 348, 58, 104, 41, 104],
+     "half": [36, 183, 32, 53, 22, 53]
+    }
+   ]
+  },
+  "sign-on-wall-text": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [199, 126, 58, 110, 17, 110],
+     "half": [112, 67, 32, 56, 10, 56]
+    }
+   ]
+  },
+  "sign-on-wall-text-mirrored": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [259, 126, 58, 110, 41, 110],
+     "half": [146, 67, 32, 56, 22, 56]
+    }
+   ]
+  }
+ }
+}

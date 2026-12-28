@@ -1,0 +1,189 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [486, 487],
+   "color": "pools-and-water-plants.png",
+   "relief": "pools-and-water-plants-relief.png"
+  },
+  "half": {
+   "size": [249, 270],
+   "color": "pools-and-water-plants-half.png",
+   "relief": "pools-and-water-plants-half-relief.png"
+  }
+ },
+ "kinds": {
+  "cattails": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 366, 106, 78, 48, 62],
+     "half": [45, 198, 56, 42, 25, 33]
+    }
+   ]
+  },
+  "cattails-few": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [110, 366, 99, 73, 41, 60],
+     "half": [103, 198, 52, 39, 22, 31]
+    }
+   ]
+  },
+  "cattails-young": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [83, 446, 56, 39, 24, 27],
+     "half": [86, 244, 31, 22, 13, 15]
+    }
+   ]
+  },
+  "cattails-young-b": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [367, 366, 73, 44, 33, 30],
+     "half": [2, 244, 39, 24, 18, 16]
+    }
+   ]
+  },
+  "plume-grass": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [370, 98, 71, 88, 27, 67],
+     "half": [192, 54, 38, 47, 15, 35]
+    }
+   ]
+  },
+  "plume-grass-narrow": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 194, 74, 85, 25, 64],
+     "half": [2, 198, 41, 44, 14, 33]
+    }
+   ]
+  },
+  "pond-overgrown": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [186, 98, 182, 94, 88, 69],
+     "half": [97, 54, 93, 50, 45, 36]
+    }
+   ]
+  },
+  "pond-shining": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 182, 94, 88, 69],
+     "half": [2, 2, 93, 50, 45, 36]
+    }
+   ]
+  },
+  "pond-shining-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [186, 2, 182, 94, 88, 69],
+     "half": [97, 2, 93, 50, 45, 36]
+    }
+   ]
+  },
+  "pond-shining-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 98, 182, 94, 88, 69],
+     "half": [2, 54, 93, 50, 45, 36]
+    }
+   ]
+  },
+  "pool-acid": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [78, 194, 132, 83, 60, 55],
+     "half": [2, 106, 68, 44, 31, 29]
+    }
+   ]
+  },
+  "pool-blood": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [212, 194, 132, 83, 60, 55],
+     "half": [72, 106, 68, 44, 31, 29]
+    }
+   ]
+  },
+  "pool-ember": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [346, 194, 132, 83, 60, 55],
+     "half": [142, 106, 68, 44, 31, 29]
+    }
+   ]
+  },
+  "pool-murky": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 281, 132, 83, 60, 55],
+     "half": [2, 152, 68, 44, 31, 29]
+    }
+   ]
+  },
+  "pool-poison": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [136, 281, 132, 83, 60, 55],
+     "half": [72, 152, 68, 44, 31, 29]
+    }
+   ]
+  },
+  "pool-water": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [270, 281, 132, 83, 60, 55],
+     "half": [142, 152, 68, 44, 31, 29]
+    }
+   ]
+  },
+  "water-lilies-pink": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [211, 366, 154, 65, 64, 52],
+     "half": [157, 198, 79, 35, 33, 27]
+    }
+   ]
+  },
+  "water-lilies-yellow": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 446, 79, 39, 39, 22],
+     "half": [43, 244, 41, 22, 20, 12]
+    }
+   ]
+  },
+  "water-lily-leaves": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [141, 446, 83, 37, 40, 17],
+     "half": [119, 244, 43, 20, 21, 9]
+    }
+   ]
+  }
+ }
+}

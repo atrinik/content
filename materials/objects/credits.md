@@ -1,6 +1,6 @@
-# Furniture, carpets, flags, wall pictures, goods, pots, doors, fences, gates, signs, statues, portals, edges, force fields, plants, trees, rocks, ice, crystals, columns, altars, graves, fountains, lamps, bones, ships, carts and stairs
+# Furniture, carpets, flags, wall pictures, goods, pots, doors, fences, gates, signs, statues, portals, edges, force fields, plants, trees, rocks, ice, crystals, columns, altars, graves, fountains, puddles, marks in the floor, eyes, lamps, bones, ships, carts and stairs
 
-2159 pictures, drawn by Seraphina Studios from its own 3D models.
+2190 pictures, drawn by Seraphina Studios: the puddles, the marks in the floor, the eyes and the stones that shoot by code, all others from its own 3D models.
 
 Author: Seraphina Studios. Licence: CC-BY-4.0.
 
@@ -11,6 +11,7 @@ Author: Seraphina Studios. Licence: CC-BY-4.0.
 - The planks of the deck: the ground `planks` in `materials/ground/`, by Seraphina Studios, so that the deck looks like the floor beside it. It is made from the same photograph Planks 037 A.
 - Rock: the photograph Rock Face 03 by Dario Barresi and Rico Cilliers, Poly Haven, CC0 1.0, https://polyhaven.com/a/rock_face_03
 - The 15 wall pictures, the signs on the flags, the notice and the patterns of the carpets: our own paintings, made for this set. None of them copies a painting by somebody else.
+- The sides of the stones that shoot: the material `grey-blocks` in `materials/`, made from the 3TD Fantasy Ruins Pack by Ron Kapaun/3TD Studios, CC0 1.0, https://opengameart.org/node/30813
 - Everything else is own work, also where the table names a pack: flames, candle poles, flasks and cups; for the five flowers with petals from the pack also their leaves and stems.
 
 No old picture of the game was used as a source.
@@ -72,6 +73,14 @@ No old picture of the game was used as a source.
 | apple-tree | Stylized Nature MegaKit | CommonTree_1 | - |
 | archery-target-east | own work | - | Planks 037 A, Rock Face 03 |
 | archery-target-south | own work | - | Planks 037 A, Rock Face 03 |
+| arrow-in-the-floor-1 | own work | - | - |
+| arrow-in-the-floor-2 | own work | - | - |
+| arrow-in-the-floor-3 | own work | - | - |
+| arrow-in-the-floor-4 | own work | - | - |
+| arrow-in-the-floor-5 | own work | - | - |
+| arrow-in-the-floor-6 | own work | - | - |
+| arrow-in-the-floor-7 | own work | - | - |
+| arrow-in-the-floor-8 | own work | - | - |
 | autumn-fir-boughs | own work | - | - |
 | autumn-fir-dense | own work | - | - |
 | autumn-fir-needles | own work | - | - |
@@ -762,6 +771,7 @@ No old picture of the game was used as a source.
 | exit-green-2 | own work | - | - |
 | exit-violet | own work | - | - |
 | exit-violet-2 | own work | - | - |
+| eyes-in-the-dark | own work | - | - |
 | fence-iron-corner-east-north | Medieval Village MegaKit | Prop_MetalFence_Simple | - |
 | fence-iron-corner-east-south | Medieval Village MegaKit | Prop_MetalFence_Simple | - |
 | fence-iron-corner-south-west | Medieval Village MegaKit | Prop_MetalFence_Simple | - |
@@ -1530,6 +1540,11 @@ No old picture of the game was used as a source.
 | potted-plant-2 | Stylized Nature MegaKit | Fern_1 | Rock Face 03 |
 | potted-plant-3 | Stylized Nature MegaKit | Fern_1, Plant_1 | Rock Face 03 |
 | potted-plant-large | Stylized Nature MegaKit | Plant_1 | Rock Face 03 |
+| puddle-1 | own work | - | - |
+| puddle-2 | own work | - | - |
+| puddle-3 | own work | - | - |
+| puddle-4 | own work | - | - |
+| puddle-5 | own work | - | - |
 | puddle-green | own work | - | - |
 | pumpkin | own work | - | - |
 | pumpkin-vine | own work | - | - |
@@ -1881,6 +1896,7 @@ No old picture of the game was used as a source.
 | slab-border-west | own work | - | - |
 | snow-house-east | own work | - | - |
 | snow-house-south | own work | - | - |
+| snowflake-in-the-floor | own work | - | - |
 | snowy-blue-fir-boughs-small | own work | - | - |
 | snowy-blue-fir-needles-small | own work | - | - |
 | snowy-fir-boughs | own work | - | - |
@@ -2033,6 +2049,14 @@ No old picture of the game was used as a source.
 | stone-table-end-b-west | own work | - | Rock Face 03 |
 | stone-table-middle-south | own work | - | Rock Face 03 |
 | stone-table-middle-west | own work | - | Rock Face 03 |
+| stone-that-shoots-1 | 3TD Fantasy Ruins Pack | the material `grey-blocks`, for the sides | - |
+| stone-that-shoots-2 | 3TD Fantasy Ruins Pack | the material `grey-blocks`, for the sides | - |
+| stone-that-shoots-3 | 3TD Fantasy Ruins Pack | the material `grey-blocks`, for the sides | - |
+| stone-that-shoots-4 | 3TD Fantasy Ruins Pack | the material `grey-blocks`, for the sides | - |
+| stone-that-shoots-5 | 3TD Fantasy Ruins Pack | the material `grey-blocks`, for the sides | - |
+| stone-that-shoots-6 | 3TD Fantasy Ruins Pack | the material `grey-blocks`, for the sides | - |
+| stone-that-shoots-7 | 3TD Fantasy Ruins Pack | the material `grey-blocks`, for the sides | - |
+| stone-that-shoots-8 | 3TD Fantasy Ruins Pack | the material `grey-blocks`, for the sides | - |
 | stones-strewn | Stylized Nature MegaKit | Pebble_Round_2, Pebble_Round_5, Pebble_Square_1, Pebble_Square_5 | Rock Face 03 |
 | stool | Fantasy Props MegaKit | Stool | Planks 037 A |
 | stool-iron-red | own work | - | - |
@@ -2202,6 +2226,14 @@ No old picture of the game was used as a source.
 | waterfall-high-rock-2 | own work | - | Rock Face 03 |
 | waterfall-high-rock-3 | own work | - | Rock Face 03 |
 | well-with-winch | own work | - | Planks 037 A, Rock Face 03 |
+| wheel-in-the-floor-1 | own work | - | - |
+| wheel-in-the-floor-2 | own work | - | - |
+| wheel-in-the-floor-3 | own work | - | - |
+| wheel-in-the-floor-4 | own work | - | - |
+| wheel-in-the-floor-5 | own work | - | - |
+| wheel-in-the-floor-6 | own work | - | - |
+| wheel-in-the-floor-7 | own work | - | - |
+| wheel-in-the-floor-8 | own work | - | - |
 | willow | Stylized Nature MegaKit | CommonTree_5 | - |
 | willow-with-roots | own work | - | - |
 | willow-with-roots-b | own work | - | - |

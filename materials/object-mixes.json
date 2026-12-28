@@ -472,6 +472,13 @@
     "tree_huge2.101": {"seed": 7, "of": [
       {"look": "tree-huge-3", "weight": 50},
       {"look": "tree-huge-4", "weight": 50}
+    ]},
+    "water_floor.101": {"seed": 7, "of": [
+      {"look": "puddle-1", "weight": 20},
+      {"look": "puddle-2", "weight": 20},
+      {"look": "puddle-3", "weight": 20},
+      {"look": "puddle-4", "weight": 20},
+      {"look": "puddle-5", "weight": 20}
     ]}
   }
 }

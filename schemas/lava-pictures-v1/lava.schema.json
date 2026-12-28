@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atrinik.org/schema/content/lava-pictures-v1/lava.schema.json",
+  "title": "The pictures of lava, and the light of things that glow",
+  "description": "materials/lava/lava.json. docs/LAVA_AND_SLABS.md explains the fields. tools/validate_wall_kinds.py checks what a schema cannot.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "kinds",
+    "waves",
+    "light"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "kinds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lava"
+      ],
+      "properties": {
+        "lava": {
+          "$ref": "#/$defs/kind"
+        }
+      }
+    },
+    "waves": {
+      "$ref": "#/$defs/moving"
+    },
+    "light": {
+      "description": "What the night does not darken. Alpha is how much of the colour shines. The picture repeats like that of its material.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ground",
+        "walls"
+      ],
+      "properties": {
+        "ground": {
+          "description": "By the name of a ground in materials/ground.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "full",
+              "half"
+            ],
+            "properties": {
+              "full": {
+                "$ref": "#/$defs/picture"
+              },
+              "half": {
+                "$ref": "#/$defs/picture"
+              }
+            }
+          }
+        },
+        "walls": {
+          "description": "By the name of a material in materials.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "full",
+              "half"
+            ],
+            "properties": {
+              "full": {
+                "$ref": "#/$defs/picture"
+              },
+              "half": {
+                "$ref": "#/$defs/picture"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "size": {
+      "description": "Width and height in pixels.",
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "picture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file",
+        "size",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "file": {
+          "description": "A file beside the list.",
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*\\.png$"
+        },
+        "size": {
+          "$ref": "#/$defs/size"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "kind": {
+      "description": "Shallow, middle and deep.",
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "$ref": "#/$defs/depth"
+      }
+    },
+    "depth": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "map_color",
+        "full",
+        "half"
+      ],
+      "properties": {
+        "map_color": {
+          "description": "The mean colour.",
+          "type": "string",
+          "pattern": "^#[0-9a-f]{6}$"
+        },
+        "full": {
+          "$ref": "#/$defs/picture"
+        },
+        "half": {
+          "$ref": "#/$defs/picture"
+        }
+      }
+    },
+    "moving": {
+      "description": "One picture with all moments of a movement.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file",
+        "size",
+        "bytes",
+        "sha256",
+        "moment",
+        "columns",
+        "moments"
+      ],
+      "properties": {
+        "file": {
+          "description": "A file beside the list.",
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*\\.png$"
+        },
+        "size": {
+          "$ref": "#/$defs/size"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "moment": {
+          "$ref": "#/$defs/size"
+        },
+        "columns": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "moments": {
+          "description": "Row by row, from the left.",
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

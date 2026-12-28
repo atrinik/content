@@ -45,6 +45,7 @@
     "wasp": {"head": 33, "walk": 0.699},
     "wolf": {"head": 29, "walk": 0.66},
     "worm_purple": {"head": 99, "walk": 0.859},
+    "wose_ancient": {"head": 66, "walk": 0.277},
     "wraith": {"head": 38, "walk": 0.621},
     "wyvern": {"head": 97, "walk": 0.852}
   },
@@ -116,6 +117,7 @@
     "wolf": {"figure": "wolf", "colours": [[102, 102, 102], [161, 161, 157], [204, 166, 60]]},
     "wolf_winter": {"figure": "wolf", "colours": [[167, 167, 171], [203, 203, 203], [203, 22, 22]]},
     "worm_purple": {"figure": "worm_purple", "colours": [[129, 53, 137], [170, 127, 156]]},
+    "wose_ancient": {"figure": "wose_ancient", "colours": [[147, 101, 54], [70, 116, 43], [255, 90, 175], [196, 205, 82]]},
     "wraith": {"figure": "wraith", "colours": [[72, 72, 80]]},
     "wyvern": {"figure": "wyvern", "colours": [[140, 91, 39], [62, 122, 52], [170, 135, 76], [169, 46, 26]]}
   }

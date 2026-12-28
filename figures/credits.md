@@ -1,6 +1,6 @@
 # Figures
 
-A man, a woman, a dwarf man, a thelra man and woman, children, teens and 46 figures of creatures: 10586 pictures and 132 figure files.
+A man, a woman, a dwarf man, a thelra man and woman, children, teens and 47 figures of creatures: 10590 pictures and 134 figure files.
 
 | Part | Source | Author | Licence | Address |
 | --- | --- | --- | --- | --- |
@@ -30,7 +30,7 @@ A man, a woman, a dwarf man, a thelra man and woman, children, teens and 46 figu
 | Wraith: skull, ribs and arm bones | Animated Monster Pack | Quaternius | CC0 1.0 | https://quaternius.com/packs/animatedmonster.html |
 | Dragons and ants; the wraith's cloak, hands and movements; colours, surfaces and light of all | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
 | Evil trees, dragon of bones, oty, lost soul, crocodile, bears, mud hand and giant slug: shape, movements, colours, surfaces and light | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
-| Golems, wyvern, purple worm, water dragon, tiger and cats: shape, colours, surfaces and light | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
+| Golems, wyvern, purple worm, water dragon, tiger, cats and ancient tree: shape, colours, surfaces and light | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
 | Orc warrior and ghoul: clothes, weapon, colours, surfaces and light | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
 | Orc warrior and ghoul: the bodies, changed for these figures | Universal Base Characters, Standard | Quaternius | CC0 1.0 | https://quaternius.com/packs/universalbasecharacters.html |
 | Orc warrior, ghoul and golems: movements, changed for these figures | Universal Animation Library, Standard | Quaternius | CC0 1.0 | https://quaternius.com/packs/universalanimationlibrary.html |

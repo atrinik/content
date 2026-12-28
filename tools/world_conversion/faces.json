@@ -45,6 +45,7 @@
    "faces": ["guard", "guard_2", "guard_3", "guard_4", "guard_5"],
    "women": ["guard_2", "guard_5"],
    "men": ["bank guard Motela", "bank guard Ergelak", "Captain Ferrel", "Galsteen", "Hubert Kohls", "Targomik", "Tortwald Howell"],
+   "nameless": ["Asterian Guard", "Fortress Guard", "bank guard", "forest guard", "jail guard"],
    "instead": {"guard_2": "guard", "guard_5": "guard_4"}
   }
  ]

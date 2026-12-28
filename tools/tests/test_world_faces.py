@@ -9,7 +9,7 @@ TABLE = {
     "groups": [
         {
             "proto": "guard", "faces": ["guard", "guard_2", "guard_3"], "women": ["guard_2"],
-            "men": ["Captain Tom"], "instead": {"guard_2": "guard_3"},
+            "men": ["Captain Tom"], "nameless": ["Guard"], "instead": {"guard_2": "guard_3"},
         }
     ],
 }
@@ -83,6 +83,10 @@ class FacesTest(unittest.TestCase):
         self.objects.pop()
         self.objects.pop()
         self.refuses("not there: .'Captain Tom'")
+
+    def test_a_new_name_has_to_be_looked_at(self):
+        self.objects.append(spawns(6, 2, "guard", name="Bob Smith"))
+        self.refuses("Bob Smith is new")
 
     def test_a_look_has_to_exist_and_belongs_to_one(self):
         self.table["own"].append({**self.table["own"][0], "at": [9, 9]})

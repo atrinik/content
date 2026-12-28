@@ -925,8 +925,9 @@ class WorldConversionTests(unittest.TestCase):
         nobody_new.start()
         self.addCleanup(nobody_new.stop)
         # And whoever has a look of their own.
-        no_faces = mock.patch.object(faces, "add", return_value=faces.Added({}, {}))
-        no_faces.start()
+        face = {"defs/proto/face.jsonc": {"type": "proto", "id": "face", "fields": {}}}
+        no_faces = mock.patch.object(faces, "add", return_value=faces.Added(face, {"guard": 1}))
+        given = no_faces.start()
         self.addCleanup(no_faces.stop)
         marked = {"defs/proto/gem.jsonc": {"type": "proto", "id": "gem", "fields": {"age_group": "child"}}}
         no_children = mock.patch.object(ages, "add", return_value=marked)
@@ -940,6 +941,12 @@ class WorldConversionTests(unittest.TestCase):
         path = "defs/proto/gem.jsonc"
         self.assertEqual(children.call_args.args[0][path], sky[path])
         self.assertIn("age_group", (output / "world" / path).read_text(encoding="utf-8"))
+        # The looks come before the ages, and are written and counted.
+        self.assertEqual(given.call_args.args[0][path], sky[path])
+        self.assertIn("defs/proto/face.jsonc", children.call_args.args[0])
+        self.assertTrue((output / "world" / "defs/proto/face.jsonc").is_file())
+        report = json.loads((output / "report.json").read_text(encoding="utf-8"))
+        self.assertEqual(report["faces"], {"guard": 1})
         (output / "report.json").write_text("{}", encoding="utf-8")
         with self.assertRaisesRegex(ConversionError, "not a conversion"):
             convert(self.root, output, None)

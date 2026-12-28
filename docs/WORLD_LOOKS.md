@@ -86,13 +86,15 @@ repository don't change.
 
 - **37 thelra** (`own`) have an animation each, such as `thelra_teldach`. The table names their
   map, the square on it, the definition and the name there, which is empty if they have none.
-- **Guards** (`groups`) have five faces: `guard` as always, and `guard_2` to `guard_5`. The number of the
+- **Guards** (`groups`), but only those of the definition `guard`, have five faces: `guard` as always, and `guard_2` to `guard_5`. The number of the
   face in the list, counted from 0, is `(x + y) mod 5`, with the square on their old map. So a guard keeps the
-  face as long as the place stays, and guards side by side look different.
+  face as long as the place stays, and two guards beside each other in a row look different.
 - **`women`** says which faces are those of women. Whoever gets one has `is_female`, and not `is_male`.
 - **`men`** are guards with a name whom talks call "he" or who have the name of a man. `instead` says which
   face they get if their place gives that of a woman.
-- Somebody whose map gives an animation already keeps it.
+- **`nameless`** are the names that any guard can have. A guard with a name that is in neither list stops
+  the conversion, so that nobody becomes a woman by accident.
+- A guard whose map gives an animation already keeps it. A thelra in the table gets the look of the table.
 
 `image` is the old picture, the same as in `people.json`, for clients that do not have the new ones.
 The conversion stops if somebody in the table is no longer there, is there twice, or has a look that is not in

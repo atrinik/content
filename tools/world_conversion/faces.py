@@ -86,8 +86,11 @@ def _face(group: Fields, person: Fields, x: int, y: int) -> str:
 
     faces = group["faces"]
     face = faces[(x + y) % len(faces)]
-    if person.get("fields", {}).get("name") in group["men"]:
+    name = person.get("fields", {}).get("name")
+    if name in group["men"]:
         return group["instead"].get(face, face)
+    if name is not None and name not in group["nameless"]:
+        raise _wrong(f"{name} is new: a man goes into men, a name that anybody can have into nameless")
     return face
 
 

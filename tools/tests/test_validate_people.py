@@ -215,6 +215,12 @@ class AdultsTest(unittest.TestCase):
         self.assertEqual(self.codes(), set())
         self.look["wears"] = [["dress_summer", "sky", "gold"]]
         self.assertEqual(self.codes(), set())
+        self.looks = {**self.looks, "items": {**self.looks["items"], "dress": [["dress_summer", "sky", "gold"]]}}
+        self.look["wears"] = ["dress"]
+        self.assertEqual(self.codes(), set())
+        # The first piece at a place shows, so here the dress does not.
+        self.look["wears"].insert(0, ["shirt", "madder", "walnut"])
+        self.assertEqual(self.codes(), {"without-clothes"})
         # Nobody goes out in underclothes, or with a skirt alone.
         for line in (["underclothes_soft", "sky", "bone"], ["skirt_long", "madder", "rust"]):
             self.look["wears"] = [line]

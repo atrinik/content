@@ -125,6 +125,14 @@ def _places(line: Any, body: Body, roles: Mapping[str, Any], looks: Mapping[str,
             yield from wrong or body.places([name])
 
 
+def _pieces(wears: Sequence[Any], roles: Mapping[str, Any], looks: Mapping[str, Any]) -> Iterator[str]:
+    """Yield the names of all pieces that somebody wears, in their order."""
+
+    for line in wears:
+        for name, *_ in looks["items"].get(line, []) if isinstance(line, str) else [line]:
+            yield from (piece for piece, *_ in roles[name]) if name in roles else (name,)
+
+
 def _check_chosen(chosen: Mapping[str, str], shapes: Mapping[str, Any], choices: Mapping[str, Any]) -> Iterator[Finding]:
     offered = [row for people in choices["peoples"] for row in people["offers"]]
     options = {option["name"]: option for option in choices["options"] if option["kind"] != "body"}
@@ -215,12 +223,9 @@ def check_adults(
         missing = {shapes[piece]["place"] for piece in plain} - shown
         if any(shape["place"] == BARE_HANDS for shape in shapes.values()):
             missing.discard(GLOVES)
-        # A dress is enough by itself. Underclothes are not: nobody in the world wears only those.
-        if any(
-            shapes[line[0]]["place"] == CLOTHES_AT
-            for line in look["wears"]
-            if line[0] in bodies.get(look["figure"], {}).get("pieces", {}) and line[0] in shapes
-        ):
+        # A dress is enough by itself, if nothing before it takes its place. Underclothes are not: nobody wears only those.
+        whole = bodies.get(look["figure"], {}).get("pieces", {})
+        if next((name for name in _pieces(look["wears"], roles, looks) if shapes.get(name, {}).get("place") == CLOTHES_AT), None) in whole:
             missing = set()
         if missing:
             wrong.append({"code": "without-clothes", "places": sorted(missing)})

@@ -554,8 +554,8 @@ class ValidateWallKindsTest(unittest.TestCase):
         }
         (folder / "materials.provenance.json").write_text(json.dumps({"outputs": outputs}), encoding="utf-8")
 
-    def icons(self, pictures: dict) -> None:
-        table = {"version": 1, "pictures": pictures}
+    def icons(self, pictures: dict, **more) -> None:
+        table = {"version": 1, "pictures": pictures, **more}
         (self.root / "materials" / "item-kinds.json").write_text(json.dumps(table), encoding="utf-8")
 
     def test_an_old_picture_of_an_item_gets_a_new_one(self):
@@ -568,6 +568,10 @@ class ValidateWallKindsTest(unittest.TestCase):
             with self.subTest(found):
                 self.icons(pictures)
                 self.assertEqual(self.codes(), [found])
+        for names, found in ((["wall_stone.d.111"], []), (["bed.101"], ["no-icon-for-the-bag"]), ([1], ["icon-schema"])):
+            with self.subTest(only_in_bags=names):
+                self.icons({"wall_stone.d.111": "pot_red"}, only_in_bags=names)
+                self.assertEqual(self.codes(), found)
         self.icons({"wall_stone.d.111": "pot_red"})
         path = self.root / "materials" / "items" / "items.json"
         whole = path.read_text(encoding="utf-8")

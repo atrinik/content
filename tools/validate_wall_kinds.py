@@ -512,6 +512,9 @@ def _check_icons(root: Path, schema: Mapping[str, Any], report: Report) -> int:
             report.add("no-such-picture", picture=picture)
         if new not in there:
             report.add("unknown-item", picture=picture, item=new)
+    for picture in table.get("only_in_bags", ()):
+        if picture not in table["pictures"]:
+            report.add("no-icon-for-the-bag", picture=picture)
     return len(table["pictures"])
 
 

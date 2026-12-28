@@ -473,6 +473,40 @@
       {"look": "tree-huge-3", "weight": 50},
       {"look": "tree-huge-4", "weight": 50}
     ]},
+    "wall_ruin_c1.111": {"seed": 7, "of": [
+      {"look": "broken-ruin-1-111-1", "weight": 20},
+      {"look": "broken-ruin-1-111-2", "weight": 20},
+      {"look": "broken-ruin-1-111-3", "weight": 20},
+      {"look": "broken-ruin-1-111-4", "weight": 20},
+      {"look": "broken-ruin-1-111-5", "weight": 20}
+    ]},
+    "wall_ruin_c1.131": {"seed": 7, "of": [
+      {"look": "broken-ruin-1-131-1", "weight": 20},
+      {"look": "broken-ruin-1-131-2", "weight": 20},
+      {"look": "broken-ruin-1-131-3", "weight": 20},
+      {"look": "broken-ruin-1-131-4", "weight": 20},
+      {"look": "broken-ruin-1-131-5", "weight": 20}
+    ]},
+    "wall_ruin_c2.111": {"seed": 7, "of": [
+      {"look": "broken-ruin-2-111-1", "weight": 34},
+      {"look": "broken-ruin-2-111-2", "weight": 33},
+      {"look": "broken-ruin-2-111-3", "weight": 33}
+    ]},
+    "wall_ruin_c2.131": {"seed": 7, "of": [
+      {"look": "broken-ruin-2-131-1", "weight": 34},
+      {"look": "broken-ruin-2-131-2", "weight": 33},
+      {"look": "broken-ruin-2-131-3", "weight": 33}
+    ]},
+    "wall_ruin_c3.111": {"seed": 7, "of": [
+      {"look": "broken-ruin-3-111-1", "weight": 34},
+      {"look": "broken-ruin-3-111-2", "weight": 33},
+      {"look": "broken-ruin-3-111-3", "weight": 33}
+    ]},
+    "wall_ruin_c3.131": {"seed": 7, "of": [
+      {"look": "broken-ruin-3-131-1", "weight": 34},
+      {"look": "broken-ruin-3-131-2", "weight": 33},
+      {"look": "broken-ruin-3-131-3", "weight": 33}
+    ]},
     "water_floor.101": {"seed": 7, "of": [
       {"look": "puddle-1", "weight": 20},
       {"look": "puddle-2", "weight": 20},

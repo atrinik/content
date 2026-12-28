@@ -1309,7 +1309,6 @@ fwall_grit1b.d.101	Rock and slopes	waits	109	0
 fwall_grit1c.d.101	Rock and slopes	waits	195	0
 fwall_grit2a.d.101	Rock and slopes	waits	401	0
 fwall_grit2b.d.101	Rock and slopes	waits	386	0
-fwall_ice.101	Rock and slopes	old	156	0
 fwall_lava1a.d.101	Rock and slopes	old	38	0
 fwall_lava1b.d.101	Rock and slopes	old	48	0
 fwall_lava1c.d.101	Rock and slopes	old	46	0
@@ -2958,12 +2957,6 @@ wall_blood3.u.131	Walls	waits	5	0
 wall_blood3.u.151	Walls	waits	11	0
 wall_blood4.u.131	Walls	waits	13	0
 wall_blood4.u.151	Walls	waits	9	0
-wall_blue1.d.111	Walls	old	62	0
-wall_blue1.d.131	Walls	old	108	0
-wall_blue1.d.141	Walls	old	8	0
-wall_blue1.d.181	Walls	old	9	0
-wall_blue1_w.111	Walls	old	12	0
-wall_blue1_w.131	Walls	old	7	0
 wall_cave1.101	Walls	old	6	0
 wall_cave1.111	Walls	old	11	0
 wall_cave1.121	Walls	old	11	0
@@ -3051,51 +3044,16 @@ wall_palace_34.111	Walls	old	4	0
 wall_palace_35.111	Walls	old	5	0
 wall_palace_36.111	Walls	old	2	0
 wall_palace_37.111	Walls	old	12	0
-wall_pattern1.d.111	Walls	old	168	0
-wall_pattern1.d.131	Walls	old	124	0
-wall_pattern1.d.141	Walls	old	19	0
-wall_pattern1.d.181	Walls	old	12	0
-wall_pattern1_w.111	Walls	old	9	0
-wall_pattern1_w.131	Walls	old	6	0
-wall_pattern2.d.111	Walls	old	22	0
-wall_pattern2.d.131	Walls	old	31	0
-wall_pattern2.d.141	Walls	old	4	0
-wall_pattern2.d.181	Walls	old	3	0
-wall_pattern2_w.131	Walls	old	2	0
-wall_pattern3.d.111	Walls	old	19	0
-wall_pattern3.d.131	Walls	old	16	0
-wall_pattern3.d.141	Walls	old	4	0
-wall_pattern3.d.181	Walls	old	4	0
-wall_pattern3_w.111	Walls	old	1	0
-wall_pattern3_w.131	Walls	old	1	0
-wall_pattern4.d.111	Walls	old	32	10
-wall_pattern4.d.131	Walls	old	55	21
-wall_pattern4.d.141	Walls	old	5	2
-wall_pattern4.d.181	Walls	old	3	1
-wall_pattern4_w.111	Walls	old	3	0
-wall_pattern4_w.131	Walls	old	4	2
-wall_ruin_c1.111	Walls	old	198	0
-wall_ruin_c1.131	Walls	old	164	0
-wall_ruin_c2.111	Walls	old	12	0
-wall_ruin_c2.131	Walls	old	98	0
-wall_ruin_c3.111	Walls	old	102	0
-wall_ruin_c3.131	Walls	old	42	0
+wall_ruin_c1.111	Walls	waits	198	0
+wall_ruin_c1.131	Walls	waits	164	0
+wall_ruin_c2.111	Walls	waits	12	0
+wall_ruin_c2.131	Walls	waits	98	0
+wall_ruin_c3.111	Walls	waits	102	0
+wall_ruin_c3.131	Walls	waits	42	0
 wall_stone_fence.111	Lamps, fences, doors and signs	waits	9	3
 wall_stone_fence.131	Lamps, fences, doors and signs	waits	10	4
 wall_well.131	Walls	waits	15	2
 wall_well.151	Walls	waits	12	2
-wall_white1.d.111	Walls	old	36	0
-wall_white1.d.131	Walls	old	37	0
-wall_white1.d.141	Walls	old	5	0
-wall_white1.d.181	Walls	old	3	0
-wall_white1_w.111	Walls	old	2	0
-wall_white1_w.131	Walls	old	2	0
-wall_white2.d.111	Walls	old	92	0
-wall_white2.d.131	Walls	old	139	0
-wall_white2.d.141	Walls	old	27	0
-wall_white2.d.181	Walls	old	11	0
-wall_white2_w.111	Walls	old	4	0
-wall_white2_w.131	Walls	old	7	0
 wall_window.111	Walls	waits	19	0
 wall_window.131	Walls	waits	18	0
 wallsign_cross.131	Lamps, fences, doors and signs	waits	0	0

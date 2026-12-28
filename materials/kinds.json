@@ -15,9 +15,11 @@
     "shingle": {"cap": "none", "hip": [10, 0.86]},
     "thatch": {"cap": "none", "hip": [10, 0.86]},
     "field-stone": {"cap": "coping", "planned": true},
-    "plaster": {"cap": "coping", "planned": true},
-    "patterned-stone": {"cap": "coping", "planned": true},
-    "ice": {"cap": "own", "planned": true},
+    "plaster": {"cap": "coping"},
+    "plaster-vines": {"cap": "coping"},
+    "patterned-stone": {"cap": "coping"},
+    "carved-stone": {"cap": "coping"},
+    "ice": {"cap": "own"},
     "lava": {"cap": "none", "planned": true},
     "hedge": {"cap": "own", "planned": true}
   },
@@ -31,9 +33,7 @@
     "deep-slate": [0.68, 0.67, 0.66],
     "neutral-grey": [0.9, 0.92, 0.98],
     "sandstone": [1, 0.86, 0.76],
-    "cream": [0.84, 0.76, 0.56],
-    "dark-blue": [0.05, 0.37, 0.46],
-    "brown": [0.79, 0.68, 0.48],
+    "dark-blue": [0.09, 0.42, 0.6],
     "sand": [1, 0.85, 0.6],
     "blue": [0.68, 0.89, 1],
     "green": [0.84, 1, 0.62],
@@ -183,14 +183,22 @@
     },
     {
       "family": "plaster-wall",
-      "pictures": ["wall_white1.d", "wall_white2.d", "wall_pattern3.d"],
+      "pictures": ["wall_white1.d", "wall_white2.d"],
       "shape": "wall", "sides": "usual", "thickness": 0.25, "height": 24, "material": "plaster",
       "except": [
-        {"pictures": ["wall_white1_w", "wall_white2_w", "wall_pattern3_w"], "opening": "window", "height": 50},
+        {"pictures": ["wall_white1_w", "wall_white2_w"], "opening": "window", "height": 50},
         {"pictures": ["wall_blue1.d"], "dye": "dark-blue"},
-        {"pictures": ["wall_blue1_w"], "opening": "window", "height": 50, "dye": "dark-blue"},
-        {"pictures": ["wall_pattern2.d"], "dye": "cream"},
-        {"pictures": ["wall_pattern2_w"], "opening": "window", "height": 50, "dye": "cream"}
+        {"pictures": ["wall_blue1_w"], "opening": "window", "height": 50, "dye": "dark-blue"}
+      ]
+    },
+    {
+      "family": "painted-wall",
+      "pictures": ["wall_pattern3.d"],
+      "shape": "wall", "sides": "usual", "thickness": 0.25, "height": 24, "material": "plaster-vines",
+      "except": [
+        {"pictures": ["wall_pattern3_w"], "opening": "window", "height": 50},
+        {"pictures": ["wall_pattern2.d"], "dye": "sandstone"},
+        {"pictures": ["wall_pattern2_w"], "opening": "window", "height": 50, "dye": "sandstone"}
       ]
     },
     {
@@ -198,9 +206,15 @@
       "pictures": ["wall_pattern1.d"],
       "shape": "wall", "sides": "usual", "thickness": 0.25, "height": 24, "material": "patterned-stone",
       "except": [
-        {"pictures": ["wall_pattern1_w"], "opening": "window", "height": 50},
-        {"pictures": ["wall_pattern4.d"], "dye": "brown"},
-        {"pictures": ["wall_pattern4_w"], "opening": "window", "height": 50, "dye": "brown"}
+        {"pictures": ["wall_pattern1_w"], "opening": "window", "height": 50}
+      ]
+    },
+    {
+      "family": "carved-wall",
+      "pictures": ["wall_pattern4.d"],
+      "shape": "wall", "sides": "usual", "thickness": 0.25, "height": 24, "material": "carved-stone",
+      "except": [
+        {"pictures": ["wall_pattern4_w"], "opening": "window", "height": 50}
       ]
     },
     {

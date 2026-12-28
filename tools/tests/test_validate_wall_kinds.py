@@ -189,6 +189,16 @@ KEPT = {
     "tree_burned4.101": ("burnt-tree-1", "burnt-tree-2", "burnt-tree-3"),
     "tree_huge.101": ("tree-huge", "tree-huge-2"),
     "tree_huge2.101": ("tree-huge-3", "tree-huge-4"),
+    "wall_ruin_c1.111": (
+        "broken-ruin-1-111-1", "broken-ruin-1-111-2", "broken-ruin-1-111-3", "broken-ruin-1-111-4", "broken-ruin-1-111-5",
+    ),
+    "wall_ruin_c1.131": (
+        "broken-ruin-1-131-1", "broken-ruin-1-131-2", "broken-ruin-1-131-3", "broken-ruin-1-131-4", "broken-ruin-1-131-5",
+    ),
+    "wall_ruin_c2.111": ("broken-ruin-2-111-1", "broken-ruin-2-111-2", "broken-ruin-2-111-3"),
+    "wall_ruin_c2.131": ("broken-ruin-2-131-1", "broken-ruin-2-131-2", "broken-ruin-2-131-3"),
+    "wall_ruin_c3.111": ("broken-ruin-3-111-1", "broken-ruin-3-111-2", "broken-ruin-3-111-3"),
+    "wall_ruin_c3.131": ("broken-ruin-3-131-1", "broken-ruin-3-131-2", "broken-ruin-3-131-3"),
     "water_floor.101": ("puddle-1", "puddle-2", "puddle-3", "puddle-4", "puddle-5"),
 }
 

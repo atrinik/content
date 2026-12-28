@@ -84,7 +84,7 @@
   `figures/bodies.json` says how each body sits; `tools/validate_bodies.py` checks it.
   `figures/people.json` says what each child and teen looks like; `tools/validate_people.py`
   checks it. Players can never be one of them.
-  `figures/creatures.json` says which creature is drawn as which figure, such as the rat, and
+  `figures/creatures.json` says which creature is drawn as which figure, such as a rat, and
   `models3d/creatures.json` the same for 3D models; `tools/validate_creatures.py` checks both.
 - `materials/kinds.json` says for each old wall, rock and roof picture which shape and
   material clients draw instead; `docs/WALL_KINDS.md` explains it and

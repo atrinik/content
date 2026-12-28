@@ -24,7 +24,7 @@ class ValidateCreaturesTest(unittest.TestCase):
         return [one["code"] for one in found]
 
     def test_the_real_lists_fit(self):
-        self.assertEqual(validate(ROOT), {"ok": True, "diagnostics": [], "scan": {"figures": 4, "models": 4}})
+        self.assertEqual(validate(ROOT), {"ok": True, "diagnostics": [], "scan": {"figures": 26, "models": 26}})
         self.assertEqual(main(["--check"]), 0)
 
     def test_finds_what_does_not_fit(self):
@@ -46,7 +46,7 @@ class ValidateCreaturesTest(unittest.TestCase):
         found = [*check_figures(files)]
         self.assertEqual([one["code"] for one in found], ["other-body", "pieces-of-a-creature", "missing-actions"])
         self.assertEqual({one["file"] for one in found}, {"rat.half.figure.json"})
-        moves = dict.fromkeys(("idle", "walk", "run", "strike", "fall"), 1)
+        moves = dict.fromkeys(("idle", "walk", "strike", "fall"), 1)
         self.assertEqual(
             [*check_models({"rat": {"moves": moves}})],
             [{"code": "missing-actions", "actions": ["hurt"], "model": "rat"}],

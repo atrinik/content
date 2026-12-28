@@ -1,7 +1,7 @@
 # 3D models of things
 
-`models3d/` has 92 models of furniture, doors, chests, lights, plants, stones, bones, parts of
-ships and a rat, and tables that say which of today's pictures each one stands for. **Nothing in the game
+`models3d/` has 107 models of furniture, doors, chests, lights, plants, stones, bones, parts of
+ships and creatures, and tables that say which of today's pictures each one stands for. **Nothing in the game
 draws them yet.** They are for the web client. Tilewright's renderer (`tilewright-renderer`) reads
 all of them from 1.88.0 on; older versions refuse 22.
 
@@ -69,17 +69,18 @@ dye (`plant_flower14`), cream (`plant_flower11`) and blue (`plant_flower13`).
 
 ## Creatures
 
-`creatures.json` says which creature is drawn as which model, by the name of its animation. The rat
-is the only one so far. Its form is `schemas/model-creatures-v1/creatures.schema.json`.
+`creatures.json` says which creature is drawn as which model, by the name of its animation: 26
+creatures and 16 models so far. Its form is `schemas/model-creatures-v1/creatures.schema.json`.
 
 | Field | What it says |
 | --- | --- |
 | `model` | The name of the model |
-| `dyes` | Red, green and blue for each dye area: for the rat fur and eyes |
+| `dyes` | Red, green and blue for each dye area: for the rat fur and eyes. Empty if a model has none |
 
-- **Movements:** `idle`, `walk`, `run`, `strike` for an attack, `hurt`, and `fall` for a death.
+- **Movements:** `idle`, `walk`, `strike` for an attack, `hurt`, and `fall` for a death. The rat and the
+  skeletons also have `run`.
   How far a round of walking or running goes is in the model itself.
-- **Two points** of the rat move with it: `head` between the ears, and `hit` on the chest, where a hit shows.
+- **Two points** of each creature move with it: `head`, and `hit`, where a hit shows.
 - [Figures](FIGURES.md#creatures) have a list of their own. Its colours are lighter, because the light is
   already in those pictures, while a model gets its light when it is drawn.
 
@@ -99,7 +100,8 @@ fails on
 
 - a file that is missing or not known, or a model, a picture or `CREDITS.md` that is changed
 - a model that is not whole, or whose picture is missing
-- a model with another licence, author or source than `CREDITS.md` says
+- a model with another licence, author or source than `CREDITS.md` says. A source that is not CC0 1.0 has
+  to be named there with its address
 - a picture that holds more than a picture
 - a line of the table whose model does not exist, whose dye, turn or pose does not fit it, or that
   has a place, `line` or `use` that cannot be read

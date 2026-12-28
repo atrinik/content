@@ -1,9 +1,31 @@
 {
   "version": 1,
   "creatures": {
+    "bat_brown": {"model": "bat", "dyes": []},
+    "bee_killer": {"model": "wasp", "dyes": [[176, 124, 0], [62, 42, 8]]},
+    "blob_acid": {"model": "blob", "dyes": [[0, 112, 224]]},
+    "blob_poison": {"model": "blob", "dyes": [[0, 216, 108]]},
+    "blob_quivering": {"model": "blob_veined", "dyes": []},
+    "cube_gel": {"model": "cube", "dyes": [[140, 140, 142]]},
+    "frog": {"model": "frog", "dyes": []},
+    "pudding_black": {"model": "pudding", "dyes": [[34, 32, 32], [96, 48, 0]]},
+    "pudding_blue": {"model": "pudding", "dyes": [[0, 64, 128], [170, 0, 0]]},
+    "pudding_brown": {"model": "pudding", "dyes": [[132, 66, 0], [170, 0, 0]]},
+    "pudding_green": {"model": "pudding", "dyes": [[64, 128, 0], [0, 190, 0]]},
+    "pudding_red": {"model": "pudding", "dyes": [[184, 0, 92], [230, 0, 0]]},
     "rat_a": {"model": "rat", "dyes": [[108, 108, 112], [225, 225, 225]]},
     "rat_b": {"model": "rat", "dyes": [[150, 95, 20], [16, 16, 16]]},
     "rat_c": {"model": "rat", "dyes": [[86, 53, 14], [16, 16, 16]]},
-    "rat_d": {"model": "rat", "dyes": [[226, 224, 220], [196, 20, 20]]}
+    "rat_d": {"model": "rat", "dyes": [[226, 224, 220], [196, 20, 20]]},
+    "skel_fighter1": {"model": "skeleton_1", "dyes": []},
+    "skel_fighter2": {"model": "skeleton_2", "dyes": []},
+    "skel_fighter3": {"model": "skeleton_3", "dyes": []},
+    "skel_mage": {"model": "skeleton_mage", "dyes": []},
+    "snake": {"model": "snake", "dyes": []},
+    "snowman_evil": {"model": "snowman", "dyes": []},
+    "snowman_evil2": {"model": "snowman_giant", "dyes": []},
+    "spider": {"model": "spider", "dyes": [[124, 62, 0], [44, 20, 6], [240, 200, 40]]},
+    "spider_widow": {"model": "spider", "dyes": [[66, 63, 64], [176, 40, 4], [240, 50, 10]]},
+    "wasp_giant": {"model": "wasp", "dyes": [[232, 174, 0], [24, 22, 20]]}
   }
 }

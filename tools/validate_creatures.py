@@ -32,8 +32,7 @@ FIGURE_SCHEMA = Path("schemas/figure-creatures-v1/creatures.schema.json")
 MODEL_SCHEMA = Path("schemas/model-creatures-v1/creatures.schema.json")
 SIZES = (".figure.json", ".half.figure.json")
 # Every creature can stand, walk, attack, be hit and die. A client has something else for the rest.
-FIGURE_ACTIONS = frozenset({"idle", "walk", "strike", "hurt", "fall"})
-MODEL_ACTIONS = FIGURE_ACTIONS | {"run"}
+ACTIONS = frozenset({"idle", "walk", "strike", "hurt", "fall"})
 
 Finding = dict[str, Any]
 
@@ -55,13 +54,13 @@ def check_figures(files: Mapping[str, Mapping[str, Any]]) -> Iterator[Finding]:
                 yield {"code": "other-body", **where}
             if figure["shapes"]:
                 yield {"code": "pieces-of-a-creature", "pieces": sorted(figure["shapes"]), **where}
-            if missing := FIGURE_ACTIONS - set(figure["actions"]):
+            if missing := ACTIONS - set(figure["actions"]):
                 yield {"code": "missing-actions", "actions": sorted(missing), **where}
 
 
 def check_models(files: Mapping[str, Mapping[str, Any]]) -> Iterator[Finding]:
     for name, model in sorted(files.items()):
-        if missing := MODEL_ACTIONS - set(model["moves"]):
+        if missing := ACTIONS - set(model["moves"]):
             yield {"code": "missing-actions", "actions": sorted(missing), "model": name}
 
 

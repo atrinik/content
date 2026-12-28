@@ -291,8 +291,8 @@ that the server sends. Neither the name of the person nor their gear changes any
 ## Creatures
 
 `figures/creatures.json` says which creature is drawn as which figure, by the name of the animation
-that the server sends. The rat is the only one so far. A creature that is not in it stays as it is. No
-client draws them yet. Its form is `schemas/figure-creatures-v1/creatures.schema.json`.
+that the server sends: 26 creatures and 16 figures so far. A creature that is not in it stays as it is.
+No client draws them yet. Its form is `schemas/figure-creatures-v1/creatures.schema.json`.
 
 ```json
 "figures": {"rat": {"head": 19, "walk": 0.406}},
@@ -304,13 +304,16 @@ client draws them yet. Its form is `schemas/figure-creatures-v1/creatures.schema
 | `head` | As in `bodies.json`: how high the head is above the feet, in art pixels, for the name and the bars |
 | `walk` | How many tiles one round of `walk` covers, instead of the 0.8 of adults |
 | `figure` | The folder, the start of the names of its figure files, and its body |
-| `colours` | Red, green and blue for each area of the body: for the rat fur and eyes. Never leave them out: the four rats differ only by them |
+| `colours` | Red, green and blue for each area of the body: for the rat fur and eyes. Never leave them out: the four rats differ only by them. Empty for a figure whose colours are in its pictures |
 
 - **A creature has two figure files**, whole and half, and one body without any pieces.
 - **Movements:** `idle`, `walk`, `strike` for an attack, `hurt`, and `fall` for a death, after which the
   last picture stays. There is no `run`, `cast` or sitting, so a client takes another movement there.
 - **How long** `strike`, `hurt` and `fall` take is in the figure file, as `millis` of each picture.
-- **Points:** `head` between the ears, and `hit` on the chest, where a hit shows.
+- **Points:** `head`, and `hit`, where a hit shows.
+- **The giant snowman has one set of pictures** for both sizes, because it is so large. Both files are the
+  same, and `pixels` is 1 in both. So always take `pixels` from the file.
+- **The two snowmen need a credit** to Asgart wherever they are shown: `figures/credits.md` has its words.
 
 [3D models](MODELS.md#creatures) have a list of their own, with other colours.
 
@@ -445,7 +448,8 @@ release uses another version of tar or gzip.
   action
 - a point without all eight directions, with too many or too few frames, or with other
   numbers than a place and a `front` of 0 or 1
-- `pixels` that is not 2 in the whole size and 1 in the half size
+- `pixels` that is not 2 in the whole size and 1 in the half size. A creature may have 1 in both if the
+  two files are the same
 - a whole and a half figure file that differ in more than their pictures, sizes, the
   places of their frames and points, the `front` of points, and loops that stand still in the
   half size. Where such a layer shows may differ, too

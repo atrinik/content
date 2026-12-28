@@ -47,10 +47,12 @@ other mixed content.
 The pictures in `figures/` were made for this repository. The gear except the head of the
 pickaxe, the movements of sitting and most hair styles are Atrinik's own; the bodies, that
 head, some hair styles, plain clothes and most other movements come from the CC0 1.0 packs.
+The creatures come from CC0 1.0 packs or
+are our own, except the two snowmen: they were made from a work by Asgart that is CC BY 4.0.
 `figures/credits.md` says which. `figures/COPYING` has the licence.
 
 ## 3D models of things
 
-The models in `models3d/` were made for the game by Seraphina Studios. Of the 91, 59 were made from
-models that are CC0 1.0, and 32 are our own shapes. Some of both use parts of two photographs that
+The models in `models3d/` were made for the game by Seraphina Studios. Of the 107, 69 were made
+from models that are CC0 1.0, two snowmen from one by Asgart that is CC BY 4.0, and 36 are our own shapes. Some of both use parts of two photographs that
 are CC0 1.0, too. `models3d/CREDITS.md` lists the sources of each. `models3d/COPYING` has the licence.

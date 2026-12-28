@@ -1,0 +1,504 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [736, 731],
+   "color": "crystals-graves-bones.png",
+   "relief": "crystals-graves-bones-relief.png"
+  },
+  "half": {
+   "size": [399, 398],
+   "color": "crystals-graves-bones-half.png",
+   "relief": "crystals-graves-bones-half-relief.png"
+  }
+ },
+ "kinds": {
+  "bones-spread-1": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [105, 688, 81, 41, 39, 22],
+     "half": [164, 366, 43, 23, 21, 12]
+    }
+   ]
+  },
+  "bones-spread-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [188, 688, 76, 38, 34, 20],
+     "half": [209, 366, 40, 22, 18, 11]
+    }
+   ]
+  },
+  "cave-dripstones-1": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 304, 110, 89, 57, 63],
+     "half": [2, 159, 57, 46, 30, 32]
+    }
+   ]
+  },
+  "cave-dripstones-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [609, 395, 103, 76, 56, 49],
+     "half": [331, 207, 54, 40, 29, 26]
+    }
+   ]
+  },
+  "cave-dripstones-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [185, 395, 105, 81, 53, 52],
+     "half": [102, 207, 55, 43, 28, 27]
+    }
+   ]
+  },
+  "cave-dripstones-4": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [495, 159, 101, 95, 49, 65],
+     "half": [263, 84, 53, 50, 26, 34]
+    }
+   ]
+  },
+  "cave-rubble-1": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [508, 559, 112, 62, 53, 33],
+     "half": [2, 295, 58, 34, 27, 18]
+    }
+   ]
+  },
+  "cave-rubble-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [500, 481, 107, 68, 54, 37],
+     "half": [266, 253, 56, 37, 28, 20]
+    }
+   ]
+  },
+  "cave-rubble-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [114, 304, 120, 87, 59, 59],
+     "half": [199, 159, 62, 45, 30, 30]
+    }
+   ]
+  },
+  "cave-rubble-4": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [106, 625, 114, 60, 61, 32],
+     "half": [174, 331, 60, 32, 32, 17]
+    }
+   ]
+  },
+  "coffin-stone-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [631, 625, 99, 56, 46, 32],
+     "half": [56, 366, 52, 30, 24, 17]
+    }
+   ]
+  },
+  "coffin-stone-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [530, 625, 99, 56, 45, 32],
+     "half": [2, 366, 52, 30, 24, 17]
+    }
+   ]
+  },
+  "crystals-blue": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [139, 159, 135, 143, 58, 120],
+     "half": [74, 84, 70, 73, 30, 61]
+    }
+   ]
+  },
+  "crystals-green": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [276, 159, 135, 143, 58, 120],
+     "half": [146, 84, 70, 73, 30, 61]
+    }
+   ]
+  },
+  "crystals-on-stone-blue": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [350, 559, 85, 64, 34, 44],
+     "half": [254, 295, 46, 34, 19, 23]
+    }
+   ]
+  },
+  "crystals-on-stone-green": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [263, 559, 85, 64, 34, 44],
+     "half": [206, 295, 46, 34, 19, 23]
+    }
+   ]
+  },
+  "crystals-on-stone-pink": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 559, 85, 64, 34, 44],
+     "half": [62, 295, 46, 34, 19, 23]
+    }
+   ]
+  },
+  "crystals-on-stone-red": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [89, 559, 85, 64, 34, 44],
+     "half": [110, 295, 46, 34, 19, 23]
+    }
+   ]
+  },
+  "crystals-on-stone-white": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [176, 559, 85, 64, 34, 44],
+     "half": [158, 295, 46, 34, 19, 23]
+    }
+   ]
+  },
+  "crystals-purple": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [244, 2, 135, 143, 58, 120],
+     "half": [130, 2, 70, 73, 30, 61]
+    }
+   ]
+  },
+  "crystals-purple-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 119, 155, 51, 130],
+     "half": [2, 2, 62, 80, 27, 66]
+    }
+   ]
+  },
+  "crystals-red": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [518, 2, 135, 143, 58, 120],
+     "half": [274, 2, 70, 73, 30, 61]
+    }
+   ]
+  },
+  "crystals-red-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [123, 2, 119, 155, 51, 130],
+     "half": [66, 2, 62, 80, 27, 66]
+    }
+   ]
+  },
+  "crystals-small-blue": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [334, 481, 81, 76, 33, 58],
+     "half": [178, 253, 42, 40, 17, 30]
+    }
+   ]
+  },
+  "crystals-small-green": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [417, 481, 81, 76, 33, 58],
+     "half": [222, 253, 42, 40, 17, 30]
+    }
+   ]
+  },
+  "crystals-small-purple": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 481, 81, 76, 33, 58],
+     "half": [2, 253, 42, 40, 17, 30]
+    }
+   ]
+  },
+  "crystals-small-purple-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [292, 395, 80, 79, 30, 65],
+     "half": [243, 207, 42, 41, 16, 33]
+    }
+   ]
+  },
+  "crystals-small-red": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [168, 481, 81, 76, 33, 58],
+     "half": [90, 253, 42, 40, 17, 30]
+    }
+   ]
+  },
+  "crystals-small-red-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [374, 395, 80, 79, 30, 65],
+     "half": [287, 207, 42, 41, 16, 33]
+    }
+   ]
+  },
+  "crystals-small-white": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [251, 481, 81, 76, 33, 58],
+     "half": [134, 253, 42, 40, 17, 30]
+    }
+   ]
+  },
+  "crystals-small-yellow": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [85, 481, 81, 76, 33, 58],
+     "half": [46, 253, 42, 40, 17, 30]
+    }
+   ]
+  },
+  "crystals-white": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 159, 135, 143, 58, 120],
+     "half": [2, 84, 70, 73, 30, 61]
+    }
+   ]
+  },
+  "crystals-yellow": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [381, 2, 135, 143, 58, 120],
+     "half": [202, 2, 70, 73, 30, 61]
+    }
+   ]
+  },
+  "fire-bowl": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [437, 559, 69, 63, 29, 48],
+     "half": [302, 295, 38, 34, 16, 25]
+    }
+   ]
+  },
+  "fire-bowl-lit": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [664, 159, 69, 92, 29, 76],
+     "half": [355, 84, 37, 48, 16, 39]
+    }
+   ]
+  },
+  "fire-bowl-lit-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [328, 304, 69, 86, 29, 70],
+     "half": [313, 159, 37, 45, 16, 36]
+    }
+   ]
+  },
+  "grave-cross-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [456, 395, 75, 79, 36, 60],
+     "half": [201, 207, 40, 42, 19, 31]
+    }
+   ]
+  },
+  "grave-cross-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [533, 395, 74, 79, 36, 60],
+     "half": [159, 207, 40, 42, 19, 31]
+    }
+   ]
+  },
+  "grave-cross-steps-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 395, 90, 84, 43, 61],
+     "half": [52, 207, 48, 44, 23, 31]
+    }
+   ]
+  },
+  "grave-cross-steps-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [94, 395, 89, 84, 43, 61],
+     "half": [2, 207, 48, 44, 23, 31]
+    }
+   ]
+  },
+  "grave-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 625, 102, 61, 45, 37],
+     "half": [63, 331, 54, 33, 24, 20]
+    }
+   ]
+  },
+  "grave-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [222, 625, 101, 60, 45, 37],
+     "half": [119, 331, 53, 33, 24, 20]
+    }
+   ]
+  },
+  "grave-open-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [622, 559, 112, 62, 46, 38],
+     "half": [2, 331, 59, 33, 24, 20]
+    }
+   ]
+  },
+  "grave-open-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [609, 481, 105, 66, 46, 42],
+     "half": [324, 253, 55, 35, 24, 22]
+    }
+   ]
+  },
+  "grave-with-cross-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [325, 625, 101, 59, 45, 35],
+     "half": [291, 331, 53, 32, 24, 19]
+    }
+   ]
+  },
+  "grave-with-cross-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [428, 625, 100, 58, 45, 35],
+     "half": [236, 331, 53, 32, 24, 19]
+    }
+   ]
+  },
+  "ribs-big-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [541, 304, 122, 85, 58, 55],
+     "half": [134, 159, 63, 45, 30, 29]
+    }
+   ]
+  },
+  "ribs-big-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [399, 304, 140, 85, 59, 55],
+     "half": [61, 159, 71, 45, 30, 29]
+    }
+   ]
+  },
+  "rune-crystal": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [598, 159, 64, 95, 29, 79],
+     "half": [318, 84, 35, 50, 16, 41]
+    }
+   ]
+  },
+  "skeleton-animal": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [266, 688, 77, 31, 38, 16],
+     "half": [251, 366, 40, 18, 20, 9]
+    }
+   ]
+  },
+  "skeleton-hanging-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [413, 159, 39, 113, 39, 113],
+     "half": [241, 84, 20, 57, 20, 57]
+    }
+   ]
+  },
+  "skeleton-hanging-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [454, 159, 39, 112, 0, 112],
+     "half": [218, 84, 21, 57, 0, 57]
+    }
+   ]
+  },
+  "skeleton-lying": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 688, 101, 41, 58, 22],
+     "half": [110, 366, 52, 23, 30, 12]
+    }
+   ]
+  },
+  "tusks-skulls": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [236, 304, 90, 86, 36, 66],
+     "half": [263, 159, 48, 45, 19, 34]
+    }
+   ]
+  }
+ }
+}

@@ -79,11 +79,15 @@ TABLE = {
     ],
 }
 
-# The looks of mixed trees and pillars, in the order that decides which one stands where.
+# The looks of mixed trees, rocks and other things, in the order that decides which one stands where.
 KEPT = {
     "au_tree1.101": ("tree-ball", "tree-ball-b", "tree-ball-2"),
     "au_tree2.101": ("tree-airy-big", "tree-airy-big-b", "tree-airy-big-2"),
     "au_tree3.101": ("autumn-fir-boughs", "autumn-fir-needles", "autumn-fir-dense"),
+    "crystal_purple.101": ("crystals-purple", "crystals-purple-2"),
+    "crystal_purple_s.101": ("crystals-small-purple", "crystals-small-purple-2"),
+    "crystal_red.101": ("crystals-red", "crystals-red-2"),
+    "crystal_red_s.101": ("crystals-small-red", "crystals-small-red-2"),
     "lo_tree1.101": ("tree-old-round", "tree-old-round-2"),
     "lo_tree2.101": ("tree-old-bent", "tree-old-bent-2"),
     "lo_tree3.101": ("tree-old-slim", "tree-old-slim-2"),
@@ -91,6 +95,20 @@ KEPT = {
     "lo_tree6.101": ("tree-ancient-rocks", "tree-ancient-rocks-2", "tree-ancient-rocks-3"),
     "lo_tree7.101": ("tree-giant", "tree-giant-2", "tree-giant-3"),
     "pillar_blue7.101": ("ice-slim", "ice-slim-2", "ice-slim-3"),
+    "rock1.101": ("rock-low", "rock-low-2"),
+    "rock2.101": ("rock-in-dry-grass", "rock-in-dry-grass-2"),
+    "rock_big1.101": ("boulder-1", "boulder-2", "boulder-3", "boulder-1-2"),
+    "rock_big1_snow.101": ("boulder-1-snow-half", "boulder-2-snow-half"),
+    "rock_big1_snow2.101": ("boulder-1-snow-deep", "boulder-2-snow-deep"),
+    "rock_big1_snow3.101": ("boulder-2-snow-half-2", "boulder-1-snow-half-2"),
+    "rock_big3.101": ("boulder-2-2", "boulder-3-2", "boulder-1-3", "boulder-2-3"),
+    "rock_big3_snow.101": ("boulder-1-snow-half-3", "boulder-2-snow-half-3"),
+    "rock_big3_snow2.101": ("boulder-2-snow-little", "boulder-1-snow-little"),
+    "rock_big3_snow3.101": ("boulder-2-snow-deep-2", "boulder-1-snow-deep-2"),
+    "rock_wall1.101": ("spire-blue", "spire-blue-2", "spire-blue-3"),
+    "rock_wall6.101": ("crag-blue-1", "crag-blue-2", "crag-blue-3"),
+    "rock_wall7.101": ("crag-blue-2-2", "crag-blue-3-2", "crag-blue-1-2"),
+    "rock_wall8.101": ("crag-blue-3-3", "crag-blue-1-3", "crag-blue-2-3"),
     "snowy_autree2.101": ("tree-ball-snow", "tree-ball-snow-2"),
     "snowy_pinetree1.101": ("snowy-fir-boughs-narrow", "snowy-fir-needles-narrow", "snowy-fir-dense"),
     "snowy_pinetree2.101": (
@@ -603,7 +621,9 @@ class ValidateWallKindsTest(unittest.TestCase):
         squares = [(0, 0, 0), (0, 1, 0), (0, 0, 1), (0, -1, -1), (0, 24, 0), (0, 1000, 2000), (1, 48, 1656), (-1, 48, 1656)]
         mixes = json.loads((ROOT / "materials" / "object-mixes.json").read_text(encoding="utf-8"))["pictures"]
         for picture, looks in KEPT.items():
-            weights, picks = {2: ((50, 50), "01010100"), 3: ((34, 33, 33), "11120200")}[len(looks)]
+            weights, picks = {
+                2: ((50, 50), "01010100"), 3: ((34, 33, 33), "11120200"), 4: ((25, 25, 25, 25), "12121310"),
+            }[len(looks)]
             self.assertEqual(
                 [(part["look"], part["weight"]) for part in mixes[picture]["of"]], [*zip(looks, weights, strict=True)]
             )

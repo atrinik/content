@@ -7,7 +7,7 @@ draw the world from pictures. Some come from changed copies of the models, so th
 
 ## The table
 
-`pictures` has the whole names of 647 old pictures, such as `bed_1a.111`. Each says
+`pictures` has the whole names of 718 old pictures, such as `bed_1a.111`. Each says
 
 - `kind`: the new picture, a name in one of the lists in `materials/objects/`, such as `indoors.json`.
   Each name is in only one of them.
@@ -26,7 +26,7 @@ change of what a field means raises `version`. The form is
 
 ## Which look a mixed thing gets
 
-`materials/object-mixes.json` gives 66 old pictures of trees and one of ice two or three looks each. The names in `of` are
+`materials/object-mixes.json` gives 85 old pictures of trees, rocks, ice and more two to four looks each. The names in `of` are
 kinds, as in `object-kinds.json`, and no old picture is in both tables. The form is
 `schemas/object-mixes-v1/object-mixes.schema.json`. **No client uses it yet.**
 
@@ -82,7 +82,7 @@ Values to test with, for seed 7 and the weights 34, 33, 33:
 
 ## The pictures
 
-719 pictures of 711 kinds are in 13 sheets:
+829 pictures of 821 kinds are in 16 sheets:
 
 | Sheet | What is in it |
 |---|---|
@@ -93,9 +93,12 @@ Values to test with, for seed 7 and the weights 34, 33, 33:
 | `trees-leafy`, `trees-small-bare-old` | Trees with leaves; small, bare, dead and very old trees, stumps |
 | `mushrooms-and-desert-plants` | Giant mushrooms, palms, cacti and rosettes |
 | `columns-and-altars`, `fountain` | Columns, ruins, altars, shrines, ice and dripstone; fountains and their water |
+| `boulders-and-crags` | Boulders, rocks, blue cave crags and rocks in snow |
+| `crystals-graves-bones` | Crystals, rubble in caves, graves, bowls of fire and skeletons |
 | `ship-and-more` | Rails, bows and ropes of ships, lamps, bones, branches and flowers |
 | `ship-hull-and-masts` | Hull, deck, masts, sails, rigging, rudders and wheels of ships, and carts |
 | `stairs-and-bridges` | Stairs, ladders, shafts and bridges |
+| `ladders-down` | Ladders in shafts, turned |
 
 More sheets will come, so read every list in the folder but `materials.provenance.json`. All have a relief and a half size. The lists have the same form as the one for [plants on the ground](GROUND_THINGS.md#the-pictures), `schemas/thing-kinds-v1/things.schema.json`,
 and all rules there hold here too, such as never to mirror a picture.
@@ -128,11 +131,11 @@ and all rules there hold here too, such as never to mirror a picture.
 - **Ships are complete, so change them as a whole.** Hull and deck, the kinds that begin with `hull-`, are one
   model cut along the squares: the planks run on from one square to the next, and new pieces do not fit
   beside old ones. The wood of rails, masts and rigging goes with it.
-- **Things on several squares** are one picture: the large cart, the large ice pillars, fountains and some trees.
+- **Things on several squares** are one picture: the large cart, the large ice pillars, fountains, large rocks and some trees.
   Draw it from the one square that has the thing in the map; it is then in the middle of all its squares.
 - **What moves has a picture for each moment**, so change all of them together. The water of the fountain has ten,
-  `fountain_stream.101` to `.109` and `.10A`. The trees `tree_a_03`, `_04`, `_07` and `_08` have four that
-  look the same, and stand still.
+  `fountain_stream.101` to `.109` and `.10A`. The fire of a grave has two, `grave_fire_on.101` and `.102`. The trees `tree_a_03`, `_04`, `_07` and `_08`
+  have four that look the same, the crystal `crystal_rune` has six, and they stand still.
 - **A rope to the land** takes three squares: the bollard with the rope (`bollard_tied_*_1`), the rope,
   and the open rail.
 - **Stairs that go up** have two halves on two squares: `stairs_stone_up` is the lower one, and

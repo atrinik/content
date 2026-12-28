@@ -1,7 +1,7 @@
 {
   "name": "grass",
   "kind": "ground",
-  "map_color": "#394b21",
+  "map_color": "#406724",
   "repeat": {
     "width": 768,
     "height": 384
@@ -17,15 +17,15 @@
     "flat": 128,
     "steps_per_pixel": 12
   },
-  "bytes": 1459373,
+  "bytes": 1602389,
   "files": {
     "grass.png": {
       "use": "color",
       "scale": 1.0,
       "width": 768,
       "height": 384,
-      "bytes": 425705,
-      "sha256": "8dd823ce9d9f098d27fcf655189326d2d07a52a84e69ac3fbbb0961910be517a"
+      "bytes": 544137,
+      "sha256": "e8df06ec795d234b235bcbaf681477b92262576460d3e937d783179ac2412eb7"
     },
     "grass-relief.png": {
       "use": "relief",
@@ -40,8 +40,8 @@
       "scale": 0.5,
       "width": 384,
       "height": 192,
-      "bytes": 93968,
-      "sha256": "41c7edb75b20e6483a29d424af93590acfdbe4af638eca4739769a68b46b1856"
+      "bytes": 118552,
+      "sha256": "e647c6154c7ea7ca972558db835ce53c64006fa029e4070eae0a788a6c74c8e6"
     },
     "grass-half-relief.png": {
       "use": "relief",
@@ -116,6 +116,14 @@
         "margin": 0
       }
     }
+  },
+  "recolored": {
+    "note": "Made fresher after the recipe: each pixel of the colour pictures times these factors for red, green and blue. look and measured are from before.",
+    "factors": [
+      1.12,
+      1.38,
+      1.1
+    ]
   },
   "tools": {
     "sprite-material": {

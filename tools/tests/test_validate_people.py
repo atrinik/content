@@ -141,9 +141,11 @@ class AdultsTest(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertEqual(look["chosen"]["skin"] in drow, name.startswith("drow_"))
         # Five faces in one uniform. Women have gloves as well.
-        guards = [self.real[name]["wears"] for name in ("guard", "guard_2", "guard_3", "guard_4", "guard_5")]
+        guards = [self.real[name] for name in ("guard", "guard_2", "guard_3", "guard_4", "guard_5")]
+        self.assertEqual(len({str(guard["chosen"]) for guard in guards}), 5)
         for guard in guards:
-            self.assertEqual([line for line in guard if line[0] != "gloves"], guards[0])
+            self.assertEqual([line for line in guard["wears"] if line[0] != "gloves"], guards[0]["wears"])
+            self.assertEqual(guard["weapon"], guards[0]["weapon"])
 
     def test_only_a_player_can_look_like_an_adult(self):
         for figure in ("teen", "rat", "nobody"):

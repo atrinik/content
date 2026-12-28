@@ -319,8 +319,11 @@ shows says nothing about what one can win from them.
   the people is not offered.
 
 So far these are 37 thelra, 42 humans and 6 drow. The thelra, and the guards from `guard_2` to `guard_5`,
-have names that the converted world does not have yet, so nothing shows them. All others go by the names
-that they have today. A client shows them as soon as it reads the list, on Classic's servers as well.
+have names that the converted world does not have yet, so nothing shows these looks. All others go by the
+names that they have today. A client shows them as soon as it reads the list, on Classic's servers as well.
+Whoever has such a name looks like that, as with the old pictures: until the thelra have their own names,
+those with `mage_old` or `woman_old` look like that human. On Classic's servers three people whom the new
+world makes teens still go by `female1` and `female3`, so there they look grown up, as they always have.
 
 The skins `drow_ash`, `drow_dusk` and `drow_night` are only for the drow of the world. No people is offered
 them. The drow have round ears until there are pictures of their own ones.

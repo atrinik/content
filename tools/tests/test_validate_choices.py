@@ -122,9 +122,44 @@ class ValidateChoicesTest(unittest.TestCase):
         self.assertEqual(self.codes(), set())
         # Ears may have hair on them, but nothing says which colour a third area has.
         self.figures["dwarf_man"][ears["shape"]]["areas"].append({})
-        self.assertEqual(self.codes(), set())
+        self.assertEqual(self.codes(), {"number-of-areas"})
         self.figures["dwarf_man"][ears["shape"]]["areas"].append({})
-        self.assertEqual(self.codes(), {"own-shape-does-not-fit"})
+        self.assertEqual(self.codes(), {"own-shape-does-not-fit", "number-of-areas"})
+
+    def test_a_shape_says_when_it_has_fewer_areas(self):
+        ears = {value["shape"]: value for value in self.option(EARS)["values"]}
+        self.assertEqual({name for name in ears if "areas" not in ears[name]}, {"ears_upright_m", "ears_upright_l"})
+        for name, areas in (
+            ("ears_broad_l", 2), ("ears_broad_l", None), ("ears_round_m", 3), ("ears_upright_l", 1), ("ears_upright_l", 2),
+        ):
+            self.choices = copy.deepcopy(self.real)
+            value = next(value for value in self.option(EARS)["values"] if value["shape"] == name)
+            value.pop("areas", None)
+            if areas:
+                value["areas"] = areas
+            self.assertEqual(self.codes(), {"number-of-areas"}, (name, areas))
+        # With one colour there is nothing to say, and colours have no areas.
+        for number, code in ((HORNS, "number-of-areas"), (SKIN, "value-of-another-kind")):
+            self.choices = copy.deepcopy(self.real)
+            self.option(number)["values"][0]["areas"] = 1
+            self.assertEqual(self.codes(), {code})
+        # Nobody is offered a colour for fur without ears that have some.
+        self.choices = copy.deepcopy(self.real)
+        self.thelra = self.choices["peoples"][3]
+        self.offer_the_thelra_everything()
+        self.thelra["offers"] = [row for row in self.thelra["offers"] if row["option"] == BODY]
+        for row in self.thelra["bodies"]:
+            row["own"] = [{"option": EARS, "shape": "ears_broad_l"}]
+        self.offer(self.thelra, HAIR_COLOUR, [*range(1, 29)])
+        self.assertIn("offered-but-nothing-shows-it", self.codes())
+        self.offer(self.thelra, EARS, [6, 5])
+        self.assertIn("offered-but-nothing-shows-it", self.codes())
+        self.offer(self.thelra, EARS, [6, 5, 8])
+        self.assertNotIn("offered-but-nothing-shows-it", self.codes())
+        # All bodies need the same, since the list has one number for all.
+        self.choices = copy.deepcopy(self.real)
+        self.figures["dwarf_man"]["ears_round_m"]["areas"].append({})
+        self.assertEqual(self.codes(), {"number-of-areas"})
 
     def offer_the_thelra_everything(self) -> None:
         """Do what comes with the release that shows them."""
@@ -188,6 +223,12 @@ class ValidateChoicesTest(unittest.TestCase):
             self.choices = copy.deepcopy(self.real)
             self.option(number)["usual"] = value
             self.assertEqual(self.codes(), {code}, number)
+        # A tone of the hair that changes has to change at the tip, too.
+        self.assertEqual(self.option(TAIL_TIP)["values"], self.option(HAIR_COLOUR)["values"])
+        for number in (HORN_COLOUR, TAIL_TIP):
+            self.choices = copy.deepcopy(self.real)
+            self.option(number).pop("usual")
+            self.assertEqual(self.codes(), {"no-usual-colour"})
 
     def test_all_styles_and_a_bald_head_are_offered(self):
         # Only thelra have a mane.
@@ -516,6 +557,7 @@ class ValidateChoicesTest(unittest.TestCase):
             lambda: self.option(BEARD_COLOUR).update(follows="hair_colour"),
             lambda: self.option(TAIL).update(also_coloured_by=TAIL_TIP),
             lambda: self.option(TAIL).update(also_coloured_by=[]),
+            lambda: self.option(EARS)["values"][0].update(areas=0),
             lambda: self.option(TAIL_TIP).update(usual="white"),
             lambda: self.choices["peoples"][0].update(words="Humans"),
         ):
@@ -586,7 +628,7 @@ class KeptNumbersTest(unittest.TestCase):
         self.assertEqual(self.codes(), ["number-means-something-else"])
 
     def test_a_kept_file_of_another_form_is_a_finding(self):
-        for text in ("[]", '{"version": 1, "peoples": {}, "options": {}, "areas": {}, "layers": {}, "values": null}'):
+        for text in ("[]", '{"version": 1, "peoples": {}, "options": {}, "more_colours": {}, "layers": {}, "values": null}'):
             (self.root / KEPT).write_text(text, encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "unknown form"):
                 add(self.root)

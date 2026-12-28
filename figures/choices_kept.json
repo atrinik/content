@@ -23,7 +23,7 @@
     "14": ["tail_colour", "colour", {"follows": 3}],
     "15": ["tail_tip", "colour", {"usual": 12}]
   },
-  "areas": {
+  "more_colours": {
     "10.2": 3,
     "13.2": 15
   },

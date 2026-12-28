@@ -69,6 +69,7 @@ def schema() -> dict[str, Any]:
                         **named,
                         "colour": {"type": "string"},
                         "shape": {"type": "string"},
+                        "areas": {"type": "integer"},
                     }
                 ),
             }

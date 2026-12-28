@@ -154,6 +154,11 @@
           "description": "Only for the kind shape: the name of the piece in the figure files.",
           "type": "string",
           "pattern": "^[a-z][a-z0-9_]{0,39}$"
+        },
+        "areas": {
+          "description": "Only for the kind shape, and only if it has fewer areas for colours than its option has: how many.",
+          "type": "integer",
+          "minimum": 1
         }
       }
     },

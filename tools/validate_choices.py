@@ -35,7 +35,7 @@ KEPT = FIGURES / "choices_kept.json"
 OUTFITS = FIGURES / "outfits.json"
 SCHEMA = Path("schemas/look-choices-v1/choices.schema.json")
 VERSION = 1
-KINDS = ("peoples", "options", "areas", "layers", "values")
+KINDS = ("peoples", "options", "more_colours", "layers", "values")
 NONE = 0
 # What an option of each kind has besides number, name, kind and values, and what its values have.
 OPTION_HOLDS = {
@@ -49,6 +49,7 @@ NEEDS_LOW = {"hair"}
 # A body with such pieces has nothing there by itself: it always needs one of them.
 NEVER_NONE = {"ears"}
 HOLDS = {"body": set(), "colour": {"colour"}, "shape": {"shape"}}
+MAY_HOLD = {"shape": {"areas"}}
 # Which options outfits.json gives by the name of a character, and where its colours are.
 SKIN, HAIR = "skin", "hair_colour"
 # The server and the page refuse more, see decision 0011 of the server.
@@ -97,7 +98,7 @@ def _check_names(choices: Mapping[str, Any]) -> Iterator[Finding]:
         elif not option["values"] and not option.get("free_colours"):
             yield {"code": "option-without-values", **here}
         for value in option["values"]:
-            if value.keys() - {"number", "name"} != HOLDS[option["kind"]]:
+            if value.keys() - {"number", "name"} - MAY_HOLD.get(option["kind"], set()) != HOLDS[option["kind"]]:
                 yield {"code": "value-of-another-kind", "option": option["name"], "value": value["name"]}
     if sum(option["kind"] == "body" for option in choices["options"]) != 1:
         yield {"code": "not-one-option-for-the-body"}
@@ -116,6 +117,9 @@ def _check_names(choices: Mapping[str, Any]) -> Iterator[Finding]:
                 yield {"code": "usual-does-not-fit", **here}
             elif option["usual"] not in [value["number"] for value in option["values"]]:
                 yield {"code": "unknown-value", **here, "value": option["usual"]}
+        elif option["kind"] == "colour" and not option.keys() & {"follows", "usual"} and option["name"] not in (SKIN, HAIR):
+            if any(option["number"] in _colours_of(other) for other in choices["options"]):
+                yield {"code": "no-usual-colour", **here}
         if option["kind"] == "colour" and "follows" in option:
             followed = options.get(option["follows"], {})
             if followed.get("kind") != "colour" or "follows" in followed:
@@ -206,13 +210,21 @@ def _is_for_layers(option: Mapping[str, Any], options: Mapping[int, Mapping[str,
 def _is_shown(option: Mapping[str, Any], people: Mapping[str, Any], options: Mapping[int, Mapping[str, Any]]) -> bool:
     """Say whether somebody of the people can see a difference when this option is chosen."""
 
-    offered = {row["option"] for row in people["offers"]}
+    offered = {row["option"]: row["values"] for row in people["offers"]}
     if option["kind"] != "colour":
         return True
-    has = {mine["option"] for row in people["bodies"] for mine in row["own"]}
+    has = {(mine["option"], mine["shape"]) for row in people["bodies"] for mine in row["own"]}
+
+    def can_have(other: Mapping[str, Any], area: int) -> bool:
+        """Say whether somebody can have such a shape with this area, the first one being 0."""
+
+        few = {value["shape"] for value in other["values"] if value.get("areas", area + 1) <= area}
+        shapes = {value["shape"] for value in other["values"] if value["number"] in offered.get(other["number"], ())}
+        return bool((shapes | {shape for number, shape in has if number == other["number"]}) - few)
+
     return any(
-        other["kind"] == "body" or number in offered or number in has
-        for number, other in options.items()
+        other["kind"] == "body" or can_have(other, _colours_of(other).index(option["number"]))
+        for other in options.values()
         if option["number"] in _colours_of(other)
     ) or any(
         # Only what is chosen has layers, and not what a body has of its own.
@@ -322,6 +334,18 @@ def _check_people(
             yield {**finding, **here}
 
 
+def _check_areas(choices: Mapping[str, Any], figures: Mapping[str, Shapes]) -> Iterator[Finding]:
+    """Check that a shape says how many areas it has where that is fewer than its option has colours."""
+
+    for option in choices["options"]:
+        for value in option["values"] if option["kind"] == "shape" else ():
+            drawn = {len(pieces[value["shape"]]["areas"]) for pieces in figures.values() if value["shape"] in pieces}
+            drawn.discard(0)  # That is wrong anyway, wherever the shape is offered.
+            said = {value["areas"]} if "areas" in value else set()
+            if said != (drawn if min(drawn, default=0) < len(_colours_of(option)) else set()):
+                yield {"code": "number-of-areas", "option": option["name"], "shape": value["shape"], "drawn": sorted(drawn)}
+
+
 def _check_limits(choices: Mapping[str, Any]) -> Iterator[Finding]:
     """Check that the server can send all offers. No number needs more than 4 bytes."""
 
@@ -401,7 +425,7 @@ def lines_now(choices: Mapping[str, Any]) -> dict[str, dict[str, Any]]:
             for option in choices["options"]
         },
         # Which colour a second area has. That of the first one is with the option itself.
-        "areas": {
+        "more_colours": {
             f"{option['number']}.{area}": number
             for option in choices["options"]
             for area, number in enumerate(option.get("also_coloured_by", ()), 2)
@@ -494,6 +518,7 @@ def check(
         found += _check_people(people, options, _body_option(choices)["number"], figures)
     return [
         *found,
+        *_check_areas(choices, figures),
         *_check_limits(choices),
         *_check_outfits(choices, outfits),
         *_check_players(choices, players),

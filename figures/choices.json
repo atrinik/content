@@ -202,12 +202,12 @@
       {"number": 28, "name": "moss", "colour": "#6f7a45"}
     ]},
     {"number": 10, "name": "ears", "kind": "shape", "coloured_by": 2, "also_coloured_by": [3], "values": [
-      {"number": 1, "name": "round_medium", "shape": "ears_round_m"},
-      {"number": 2, "name": "round_large", "shape": "ears_round_l"},
-      {"number": 3, "name": "round_very_large", "shape": "ears_round_xl"},
-      {"number": 4, "name": "slightly_pointed_medium", "shape": "ears_leaf_m"},
-      {"number": 5, "name": "swept_very_large", "shape": "ears_swept_xl"},
-      {"number": 6, "name": "broad_large", "shape": "ears_broad_l"},
+      {"number": 1, "name": "round_medium", "shape": "ears_round_m", "areas": 1},
+      {"number": 2, "name": "round_large", "shape": "ears_round_l", "areas": 1},
+      {"number": 3, "name": "round_very_large", "shape": "ears_round_xl", "areas": 1},
+      {"number": 4, "name": "slightly_pointed_medium", "shape": "ears_leaf_m", "areas": 1},
+      {"number": 5, "name": "swept_very_large", "shape": "ears_swept_xl", "areas": 1},
+      {"number": 6, "name": "broad_large", "shape": "ears_broad_l", "areas": 1},
       {"number": 7, "name": "upright_medium", "shape": "ears_upright_m"},
       {"number": 8, "name": "upright_large", "shape": "ears_upright_l"}
     ]},

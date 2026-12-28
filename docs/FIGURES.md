@@ -347,7 +347,7 @@ The kinds of options:
 | --- | --- | --- |
 | `body` | nothing more | `coloured_by`: the option with the colour of the body |
 | `colour` | `colour` | `free_colours`: whether any other colour can be taken as well. Only then it may have no values. It can have `follows` or `usual`: see [below](#where-nothing-is-chosen) |
-| `shape` | `shape`: the name of the piece in the figure files | `coloured_by`: the option with its colour. It can have `also_coloured_by` for [more areas](#more-than-one-colour), and `layers`: see [below](#streaks-tips-and-shadows) |
+| `shape` | `shape`: the name of the piece in the figure files. It can have [`areas`](#more-than-one-colour) | `coloured_by`: the option with its colour. It can have `also_coloured_by` for [more areas](#more-than-one-colour), and `layers`: see [below](#streaks-tips-and-shadows) |
 
 More kinds may come. A reader skips an option of a kind that it does not know.
 
@@ -362,8 +362,8 @@ More kinds may come. A reader skips an option of a kind that it does not know.
   `hair_parted` is what the man has worn from the start, and `hair_shoulder` what the woman has,
   only that hers lies a little better over a cloak. A man or woman who has
   chosen nothing still wears `hair`, and a dwarf man `hair_parted`.
-- **Dwarves and thelra** have their numbers and are offered nothing until they have both bodies,
-  since the body itself is a choice.
+- **Dwarves** have their numbers and are offered nothing until they have both bodies, since the body
+  itself is a choice.
 - **The dwarf man is there but not shown.** Men and women of a people get their new look together,
   so its `animations` stay empty until both bodies are there. `dwarf_male` and `dwarf_female` keep
   their old pictures until then.
@@ -384,7 +384,10 @@ third and so on:
 ```
 
 - **A piece with fewer areas needs only the first ones.** Most ears have one, for the skin.
-- The renderer needs a colour for each area that the figure file has for a piece, so count them there.
+- **`areas` on a value says how many it has,** but only where that is fewer than the option has colours. So ears
+  without fur have `"areas": 1`, and nobody with them is offered a colour for fur. A client can read this
+  before it has loaded the [part](#parts) with the piece.
+- The renderer needs a colour for each area that the figure file has for a piece.
 - A client that does not know the field must not draw pieces with more than one area.
 
 ### Where nothing is chosen
@@ -418,7 +421,7 @@ which there are:
   it. They also say what shows under a hat: a layer without `instead` vanishes there.
 - **The hat covers five styles and their colours**: `hair_parted`, `hair_shaved`, `hair_coils`,
   `hair_rows` and `hair_mohawk`. Apart from a few pixels, mostly while somebody falls, nothing of
-  them can be seen. The other five show below the brim. So let players choose their hair without
+  them can be seen. The others show below the brim. So let players choose their hair without
   the hat.
 - **Take the colour as it is in the list.** The pictures of the shadows are darker by themselves.
 - **They belong to a style that was chosen.** `hair`, which a body has of its own, has none, and neither
@@ -460,7 +463,7 @@ which there are:
 
 `figures/choices_kept.json` has every people, option and value that was once released: peoples
 with their race, options with their kind, what colours them, what they follow and what is usual,
-areas from the second one on as `option.area` with the option of their colour, layers as
+colours of a second area and more as `option.area` with the option of their colour, layers as
 `option.colour` with their ending, and values as `option.value` with their shape. A number that is gone or means something else would change
 characters, so the check stops. After adding something, run
 
@@ -558,6 +561,9 @@ A test keeps the lists for the players as they are.
   and streaks, tips or shadows that follow or are followed: there 0 is none
 - a piece for under a hat that only one of the bodies has
 - a colour that is offered although nothing shows it
+- `areas` that differs from a figure file, or is missing where a shape has fewer areas than its option has
+  colours, or is there where it has as many
+- a colour of a shape that has neither `follows` nor `usual`, unless it is the skin or the hair
 - a usual colour that is not in the list, not offered, or on an option that follows another one or
   colours only layers
 - a piece of its own under an option that it does not belong to, or with more areas than that has colours

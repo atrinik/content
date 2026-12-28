@@ -98,7 +98,8 @@ class Pictures:
         self.replaced = {line.split("\t")[0] for line in lines[1:]}
         icons = _load(materials / "item-kinds.json")
         self.replaced |= icons["pictures"].keys() - set(icons.get("only_in_bags", ()))
-        self.replaced |= _load(materials / "object-kinds.json")["pictures"].keys()
+        for table in ("object-kinds.json", "object-mixes.json"):
+            self.replaced |= _load(materials / table)["pictures"].keys()
         # Adults, and children and teens.
         self.people = {
             look["animation"]

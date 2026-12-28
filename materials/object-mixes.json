@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "pictures": {
+    "tree33.101": {"seed": 7, "of": [
+      {"look": "spruce-needles-dark", "weight": 34},
+      {"look": "spruce-boughs-dark", "weight": 33},
+      {"look": "spruce-dense-dark", "weight": 33}
+    ]},
+    "tree35.101": {"seed": 7, "of": [
+      {"look": "spruce-needles-small", "weight": 34},
+      {"look": "spruce-boughs-small", "weight": 33},
+      {"look": "spruce-dense-small", "weight": 33}
+    ]},
+    "tree45.101": {"seed": 7, "of": [
+      {"look": "spruce-needles", "weight": 34},
+      {"look": "spruce-boughs", "weight": 33},
+      {"look": "spruce-dense", "weight": 33}
+    ]},
+    "tree_big4.101": {"seed": 7, "of": [
+      {"look": "fir-needles-small", "weight": 34},
+      {"look": "fir-boughs-small", "weight": 33},
+      {"look": "fir-dense-small", "weight": 33}
+    ]},
+    "tree_big4b.101": {"seed": 7, "of": [
+      {"look": "fir-needles", "weight": 34},
+      {"look": "fir-boughs", "weight": 33},
+      {"look": "fir-dense-wide", "weight": 33}
+    ]},
+    "tree_big5.101": {"seed": 7, "of": [
+      {"look": "fir-needles-small-2", "weight": 34},
+      {"look": "fir-boughs-small-2", "weight": 33},
+      {"look": "fir-dense-small-2", "weight": 33}
+    ]},
+    "tree_big5b.101": {"seed": 7, "of": [
+      {"look": "fir-needles-narrow", "weight": 34},
+      {"look": "fir-boughs-narrow", "weight": 33},
+      {"look": "fir-dense", "weight": 33}
+    ]}
+  }
+}

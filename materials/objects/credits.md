@@ -1,6 +1,6 @@
 # Furniture, doors, plants, trees, rocks, lamps, bones, ships and stairs
 
-335 pictures, drawn by Seraphina Studios from its own 3D models.
+356 pictures, drawn by Seraphina Studios from its own 3D models.
 
 Author: Seraphina Studios. Licence: CC-BY-4.0.
 
@@ -150,6 +150,18 @@ No old picture of the game was used as a source.
 | fern-small | Stylized Nature MegaKit | Fern_1 | - |
 | fern-tall | Stylized Nature MegaKit | Fern_1 | - |
 | fern-wide | Stylized Nature MegaKit | Fern_1 | - |
+| fir-boughs | own work | - | - |
+| fir-boughs-narrow | own work | - | - |
+| fir-boughs-small | own work | - | - |
+| fir-boughs-small-2 | own work | - | - |
+| fir-dense | own work | - | - |
+| fir-dense-small | own work | - | - |
+| fir-dense-small-2 | own work | - | - |
+| fir-dense-wide | own work | - | - |
+| fir-needles | own work | - | - |
+| fir-needles-narrow | own work | - | - |
+| fir-needles-small | own work | - | - |
+| fir-needles-small-2 | own work | - | - |
 | flower-cup | own work | - | - |
 | flower-cups | own work | - | - |
 | flower-cushion-blue | own work | - | - |
@@ -282,6 +294,15 @@ No old picture of the game was used as a source.
 | ship-stem-south | own work | - | Planks 037 A |
 | ship-stem-west | own work | - | Planks 037 A |
 | skull | own work | - | - |
+| spruce-boughs | own work | - | - |
+| spruce-boughs-dark | own work | - | - |
+| spruce-boughs-small | own work | - | - |
+| spruce-dense | own work | - | - |
+| spruce-dense-dark | own work | - | - |
+| spruce-dense-small | own work | - | - |
+| spruce-needles | own work | - | - |
+| spruce-needles-dark | own work | - | - |
+| spruce-needles-small | own work | - | - |
 | stairs-carpet-down-east | own work | - | Rock Face 03 |
 | stairs-carpet-down-north | own work | - | Rock Face 03 |
 | stairs-carpet-down-south | own work | - | Rock Face 03 |

@@ -318,8 +318,12 @@ shows says nothing about what one can win from them.
 - The check compares shapes with what the body has. Any colour in `choices.json` is allowed, also one that
   the people is not offered.
 
-The 37 thelra of the world are the first. The converted world does not have these animations yet, so
-nothing shows them.
+So far these are 37 thelra, 42 humans and 6 drow. The thelra, and the guards from `guard_2` to `guard_5`,
+have names that the converted world does not have yet, so nothing shows them. All others go by the names
+that they have today. A client shows them as soon as it reads the list, on Classic's servers as well.
+
+The skins `drow_ash`, `drow_dusk` and `drow_night` are only for the drow of the world. No people is offered
+them. The drow have round ears until there are pictures of their own ones.
 
 ## Creatures
 
@@ -408,7 +412,7 @@ a client reads them in this file, by the number of the people. Classic keeps its
   `hair_shoulder` and `ears_upright_l` until they choose something else.
   23 thelra who live in the world have the animations `thelra_male` and `thelra_female` as well, so they
   get the new bodies too, in plain clothes.
-- **What only thelra get:** the skins from 11 on, `hair_mane`, horns and a tail.
+- **What only thelra get:** the skins from 11 to 18, `hair_mane`, horns and a tail.
 
 ### More than one colour
 

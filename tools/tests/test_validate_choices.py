@@ -308,7 +308,7 @@ class ValidateChoicesTest(unittest.TestCase):
         self.assertIn("offers-without-all-bodies", self.codes())
 
     def test_finds_what_is_not_there(self):
-        self.offer(self.human, SKIN, [*range(1, 20)])
+        self.offer(self.human, SKIN, [*range(1, 23)])
         self.assertEqual(self.codes(), {"unknown-value"})
         self.offer(self.human, SKIN, [*range(1, 11)])
         self.offer(self.human, 99, [1])
@@ -538,7 +538,7 @@ class ValidateChoicesTest(unittest.TestCase):
 
     def test_there_are_not_more_offers_than_the_server_can_send(self):
         values = self.option(SKIN)["values"]
-        values += [{"number": n, "name": f"skin_{n}", "colour": "#000000"} for n in range(19, 1100)]
+        values += [{"number": n, "name": f"skin_{n}", "colour": "#000000"} for n in range(22, 1100)]
         others = sum(len(row["values"]) for row in self.human["offers"] if row["option"] != SKIN)
         self.offer(self.human, SKIN, [*range(1, 1025 - others)])
         self.assertEqual(self.codes(), set())

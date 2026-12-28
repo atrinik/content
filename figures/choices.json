@@ -23,7 +23,10 @@
       {"number": 15, "name": "sage", "colour": "#87a06c"},
       {"number": 16, "name": "slate", "colour": "#6b8299"},
       {"number": 17, "name": "mist", "colour": "#a9c4d2"},
-      {"number": 18, "name": "violet", "colour": "#806a9c"}
+      {"number": 18, "name": "violet", "colour": "#806a9c"},
+      {"number": 19, "name": "drow_ash", "colour": "#9a95ac"},
+      {"number": 20, "name": "drow_dusk", "colour": "#767089"},
+      {"number": 21, "name": "drow_night", "colour": "#575070"}
     ]},
     {"number": 3, "name": "hair_colour", "kind": "colour", "free_colours": false, "values": [
       {"number": 1, "name": "raven", "colour": "#1c1f2b"},

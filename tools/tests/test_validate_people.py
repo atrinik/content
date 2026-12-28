@@ -32,7 +32,7 @@ class ValidatePeopleTest(unittest.TestCase):
         return {found["code"] for found in check(self.people, self.files, self.outfits, self.choices)}
 
     def test_the_real_file_fits(self):
-        self.assertEqual(validate(ROOT), {"ok": True, "diagnostics": [], "scan": {"people": 15, "adults": 37}})
+        self.assertEqual(validate(ROOT), {"ok": True, "diagnostics": [], "scan": {"people": 15, "adults": 85}})
         self.assertEqual(self.codes(), set())
         self.assertEqual(main(["--check"]), 0)
 
@@ -127,9 +127,23 @@ class AdultsTest(unittest.TestCase):
 
     def test_the_thelra_of_the_world(self):
         # As the owner has chosen them: the usual ears, a tail for about half of them, and no horns.
-        self.assertEqual({look["chosen"]["ears"] for look in self.real.values()}, {"upright_large"})
-        self.assertEqual(sum("tail" in look["chosen"] for look in self.real.values()), 19)
-        self.assertFalse([name for name, look in self.real.items() if "horns" in look["chosen"]])
+        thelra = [look["chosen"] for look in self.real.values() if look["figure"].startswith("thelra_")]
+        self.assertEqual(len(thelra), 37)
+        self.assertEqual({chosen["ears"] for chosen in thelra}, {"upright_large"})
+        self.assertEqual(sum("tail" in chosen for chosen in thelra), 19)
+        self.assertFalse([chosen for chosen in thelra if "horns" in chosen])
+
+    def test_the_humans_and_drow_of_the_world(self):
+        skins = next(option["values"] for option in self.choices["options"] if option["name"] == "skin")
+        drow = {value["name"] for value in skins if value["name"].startswith("drow_")}
+        self.assertEqual(len(drow), 3)
+        for name, look in self.real.items():
+            with self.subTest(name=name):
+                self.assertEqual(look["chosen"]["skin"] in drow, name.startswith("drow_"))
+        # Five faces in one uniform. Women have gloves as well.
+        guards = [self.real[name]["wears"] for name in ("guard", "guard_2", "guard_3", "guard_4", "guard_5")]
+        for guard in guards:
+            self.assertEqual([line for line in guard if line[0] != "gloves"], guards[0])
 
     def test_only_a_player_can_look_like_an_adult(self):
         for figure in ("teen", "rat", "nobody"):

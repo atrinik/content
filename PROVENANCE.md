@@ -29,9 +29,8 @@ The pictures of water in `materials/water/` and of lava in `materials/lava/` wer
 source. The picture in `materials/slabs/` was calculated from the ground `cobbles`. The materials `lava`,
 `hedge`, `plaster`, `plaster-vines`, `patterned-stone`, `carved-stone` and `ice` were drawn by code, too, and so
 were the puddles, the marks in the floor, the eyes, the stones that shoot, the broken walls, the dark
-broken walls, the walls of the palace and the passages through the ruins in `materials/objects/`. The sides of
-those stones and the dark broken walls come from the material `grey-blocks`, the stone of the other broken walls
-from `cut-stone`, and that of the passages from `cut-stone` and `coping`.
+broken walls and the walls of the palace in `materials/objects/`. The sides of those stones and the dark broken
+walls come from the material `grey-blocks`, the stone of the other broken walls from `cut-stone`.
 
 ## Clean-room M1 evidence
 

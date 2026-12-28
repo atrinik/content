@@ -935,8 +935,6 @@
     "fountain_stream.108": {"kind": "fountain-water-8"},
     "fountain_stream.109": {"kind": "fountain-water-9"},
     "fountain_stream.10A": {"kind": "fountain-water-10"},
-    "fwall_ruin1a.d.101": {"kind": "ruin-passage-1"},
-    "fwall_ruin1b.d.101": {"kind": "ruin-passage-2"},
     "gate_door1.111": {"kind": "iron-gate-sinking-south"},
     "gate_door1.112": {"kind": "iron-gate-sinking-2-south"},
     "gate_door1.113": {"kind": "iron-gate-sinking-3-south"},

@@ -1319,8 +1319,8 @@ fwall_plant.d.101	Walls	old	426	0
 fwall_rock1.d.101	Rock and slopes	waits	2639	0
 fwall_rock2.d.101	Rock and slopes	waits	1527	0
 fwall_rock3.d.101	Rock and slopes	waits	1729	0
-fwall_ruin1a.d.101	Walls	waits	2	0
-fwall_ruin1b.d.101	Walls	waits	2	0
+fwall_ruin1a.d.101	Walls	old	2	0
+fwall_ruin1b.d.101	Walls	old	2	0
 fwall_sand1a.d.101	Rock and slopes	waits	1246	761
 fwall_sand1b.d.101	Rock and slopes	waits	1237	740
 gate_door1.111	Lamps, fences, doors and signs	waits	8	0

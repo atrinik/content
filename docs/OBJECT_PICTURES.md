@@ -7,7 +7,7 @@ draw the world from pictures. Some come from changed copies of the models, so th
 
 ## The table
 
-`pictures` has the whole names of 2,071 old pictures, such as `bed_1a.111`. Each says
+`pictures` has the whole names of 2,069 old pictures, such as `bed_1a.111`. Each says
 
 - `kind`: the new picture, a name in one of the lists in `materials/objects/`, such as `indoors.json`.
   Each name is in only one of them.
@@ -89,7 +89,7 @@ Values to test with, for seed 7 and the weights 34, 33, 33:
 
 ## The pictures
 
-2,260 pictures of 2,252 kinds are in 66 sheets:
+2,258 pictures of 2,250 kinds are in 65 sheets:
 
 | Sheet | What is in it |
 |---|---|
@@ -122,7 +122,6 @@ Values to test with, for seed 7 and the weights 34, 33, 33:
 | `broken-dark-walls` | The same between the whole dark walls |
 | `palace-walls` | Walls, columns, corners, a low block and stained glass of the palace, in warm stone. They stand in the middle of their squares, not on the edges, so a client draws them as pictures too |
 | `telescope-bird-angel` | A telescope, statues of a red bird, and the statue of an angel in white marble |
-| `ruin-passages` | Two low blocks of cut stone in ruins that one can walk through, as the ones beside them |
 | `crystals-graves-bones` | Crystals, rubble in caves, graves, bowls of fire, bones and hanging skeletons |
 | `fallen-creatures` | What is left of people, animals, goblins, golems and insects after a fight |
 | `corrected-again` | A barrel, a keg, reeds, two anvils, a stone table and a coffin |
@@ -160,8 +159,6 @@ and all rules there hold here too, such as never to mirror a picture.
   run once and stop.
 - **The statue of the angel** goes by pictures of a creature, `angel_warrior.211` and `.251`. If the creature gets
   a look of its own some day, the statue has to keep this one.
-- **The two blocks of `ruin-passages`** are in `materials/kinds.json` too, as `ruin-block`. The same holds for them as
-  for the low wall of ponds.
 - **The low wall of ponds,** `flagwall_short_brick1`, is in `materials/kinds.json` too, as `low-stone-edge`. A client that
   draws it as a wall keeps doing so, and takes the picture only where it could not.
 - **Burning wall torches** have three moments. The old names `.111` to `.114` show the first, second,

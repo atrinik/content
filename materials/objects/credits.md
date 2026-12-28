@@ -1,6 +1,6 @@
-# Furniture, carpets, flags, wall pictures, goods, pots, doors, fences, gates, signs, statues, portals, edges, force fields, plants, trees, rocks, ice, crystals, columns, altars, graves, fountains, puddles, marks in the floor, eyes, lamps, bones, ships, carts, stairs, broken walls, dark broken walls, walls of the palace, passages through the ruins and a telescope
+# Furniture, carpets, flags, wall pictures, goods, pots, doors, fences, gates, signs, statues, portals, edges, force fields, plants, trees, rocks, ice, crystals, columns, altars, graves, fountains, puddles, marks in the floor, eyes, lamps, bones, ships, carts, stairs, broken walls, dark broken walls, walls of the palace and a telescope
 
-2260 pictures, drawn by Seraphina Studios: the puddles, the marks in the floor, the eyes, the stones that shoot, the broken walls, the dark broken walls, the walls of the palace and the passages through the ruins by code, all others from its own 3D models.
+2258 pictures, drawn by Seraphina Studios: the puddles, the marks in the floor, the eyes, the stones that shoot, the broken walls, the dark broken walls and the walls of the palace by code, all others from its own 3D models.
 
 Author: Seraphina Studios. Licence: CC-BY-4.0.
 
@@ -14,7 +14,6 @@ Author: Seraphina Studios. Licence: CC-BY-4.0.
 - The sides of the stones that shoot: the material `grey-blocks` in `materials/`, made from the 3TD Fantasy Ruins Pack by Ron Kapaun/3TD Studios, CC0 1.0, https://opengameart.org/node/30813
 - The stone of the broken walls: the material `cut-stone` in `materials/`, made from the 3TD Fantasy Ruins Pack by Ron Kapaun/3TD Studios, CC0 1.0, https://opengameart.org/node/30813
 - The stone of the dark broken walls: the material `grey-blocks` in `materials/`, darkened; made from the 3TD Fantasy Ruins Pack by Ron Kapaun/3TD Studios, CC0 1.0, https://opengameart.org/node/30813
-- The stone of the passages through the ruins: the materials `cut-stone` and `coping` in `materials/`, made from the 3TD Fantasy Ruins Pack by Ron Kapaun/3TD Studios, CC0 1.0, https://opengameart.org/node/30813
 - Everything else is own work, also where the table names a pack: flames, candle poles, flasks and cups; for the five flowers with petals from the pack also their leaves and stems.
 
 No old picture of the game was used as a source.
@@ -1731,8 +1730,6 @@ No old picture of the game was used as a source.
 | ruin-hollow | own work | - | Rock Face 03 |
 | ruin-leaning | own work | - | Rock Face 03 |
 | ruin-low | own work | - | Rock Face 03 |
-| ruin-passage-1 | 3TD Fantasy Ruins Pack | the materials `cut-stone` and `coping`, for the stone | - |
-| ruin-passage-2 | 3TD Fantasy Ruins Pack | the materials `cut-stone` and `coping`, for the stone | - |
 | ruin-slab-east | own work | - | Rock Face 03 |
 | ruin-slab-north | own work | - | Rock Face 03 |
 | ruin-stones-one-block | own work | - | Rock Face 03 |

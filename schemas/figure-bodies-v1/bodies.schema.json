@@ -40,6 +40,12 @@
           "type": "integer",
           "minimum": 1
         },
+        "step": {
+          "description": "How long the steps are, compared with those of an adult. Without it they are as long.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 1
+        },
         "sits": {
           "$ref": "#/$defs/sits"
         }
@@ -70,7 +76,7 @@
           }
         },
         "next": {
-          "description": "For each pose those that it can change to. The order counts.",
+          "description": "For each pose those that it can change to, or none. The order counts.",
           "type": "object",
           "minProperties": 1,
           "propertyNames": {
@@ -78,7 +84,6 @@
           },
           "additionalProperties": {
             "type": "array",
-            "minItems": 1,
             "uniqueItems": true,
             "items": {
               "$ref": "#/$defs/pose"

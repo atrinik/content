@@ -21,7 +21,7 @@ animation, whatever its number of pictures. Every picture is in one of three sta
 | State | Meaning |
 | --- | --- |
 | `new` | Players see something else: a wall, block, slope or roof of a material in `materials/kinds.json`, a picture of `materials/items/`, or a figure of `figures/`. These are not in the list |
-| `waits` | There is a replacement, but the web client does not draw it yet: rock, a floor of `ground-kinds.json` or `thing-kinds.json`, or a line in `models3d/models.tsv` |
+| `waits` | There is a replacement, but the web client does not draw it yet: rock, a floor of `ground-kinds.json` or `thing-kinds.json`, a line in `models3d/models.tsv`, or a child or teen of `figures/people.json` |
 | `old` | There is no replacement |
 
 - **The same picture can be in two states.** The web client keeps the old picture of a wall that

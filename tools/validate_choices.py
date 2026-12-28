@@ -420,6 +420,8 @@ def read_shapes(root: Path) -> dict[str, dict[str, Any]]:
     found: dict[str, dict[str, Any]] = {}
     for path in sorted((root / FIGURES).glob("*/*.figure.json")):
         (figure, _), name = read_figure(path), path.parent.name
+        if name not in figure["bodies"]:
+            continue  # Children and teens, whom nobody can choose.
         build = figure["bodies"][name]["build"]
         pieces = {piece: shape for piece, shape in figure["shapes"].items() if build in shape["art"]}
         known = found.setdefault(name, pieces)

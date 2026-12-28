@@ -26,7 +26,7 @@ class ValidateBodiesTest(unittest.TestCase):
         return {found["code"] for found in check(self.bodies, self.figures)}
 
     def test_the_real_file_fits(self):
-        self.assertEqual(validate(ROOT), {"ok": True, "diagnostics": [], "scan": {"bodies": 3, "poses": 10}})
+        self.assertEqual(validate(ROOT), {"ok": True, "diagnostics": [], "scan": {"bodies": 5, "poses": 12}})
 
     def test_the_man_and_the_woman_sit_as_before(self):
         # Every client draws lots from `first` and `next`, so another order would show other poses.

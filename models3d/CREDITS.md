@@ -22,7 +22,7 @@ They ask for no credit; we name them anyway.
 | Medieval Village MegaKit, https://quaternius.com | Quaternius | Doors, fences, climbing plants |
 | Stylized Nature MegaKit, https://quaternius.com | Quaternius | Trees, bushes, herbs, flowers, mushrooms, stones |
 | Easy Enemy Pack, https://quaternius.com/packs/easyenemy.html | Quaternius | Rat, frog, snake, spider, wasp |
-| Animated Monster Pack, https://quaternius.com/packs/animatedmonster.html | Quaternius | Bat, skeletons |
+| Animated Monster Pack, https://quaternius.com/packs/animatedmonster.html | Quaternius | Bat, skeletons; skull, ribs and arm bones of the wraith |
 | Ultimate Animated Animals, https://quaternius.com/packs/ultimateanimatedanimals.html | Quaternius | Wolf, dog, deer; skeleton and movements of the horse |
 | Living Snowman, https://www.fab.com/listings/d7a25487-9c9c-4000-a730-ec15e3d725d3 | Asgart, **CC BY 4.0** | Snowmen |
 | Planks 037 A, https://ambientcg.com/view?id=Planks037A | ambientCG | The wood in `pictures/goods.png` |
@@ -46,7 +46,8 @@ The other creatures have another size, a simple version for the distance, and ou
 - **Skeletons:** a smaller head, eye holes, clothes, the robe of the mage, swords and a shield.
 - **Wolf:** it stands with its head low. **Dog:** the Shiba Inu of the pack, in brown. **Deer:** the stag.
   **Horse:** the skeleton and the movements are from the pack, in another size; the whole body is ours.
-- **Puddings, blobs, the cube, slimes and jellies** are our own.
+- **Puddings, blobs, the cube, slimes and jellies** are our own, and so are the **dragons and ants**.
+- **Wraith:** skull, ribs and arm bones are from the pack, set anew. The cloak, the hands and all movements are ours.
 
 ## Each model
 
@@ -167,3 +168,9 @@ The same is written inside each file. "own work" means that we built the shape o
 | blob | own work | - | - |
 | blob_veined | own work | - | - |
 | cube | own work | - | - |
+| dragon_fire | own work | - | - |
+| dragon_horned | own work | - | - |
+| dragon_green | own work | - | - |
+| ant | own work | - | - |
+| ant_queen | own work | - | - |
+| wraith | Animated Monster Pack | Skeleton | - |

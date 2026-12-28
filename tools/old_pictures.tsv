@@ -224,7 +224,7 @@ blocked.111	Black squares	old	5250	1338
 blood.101	All else	waits	0	0
 blood_floor1.101	Edges and stains on the ground	old	726	34
 blood_floor2.101	Edges and stains on the ground	old	780	31
-bollard.101	Ships and wagons	old	6	0
+bollard.101	Ships and wagons	waits	6	0
 bollard_tied_e_1.101	Ships and wagons	waits	4	2
 bollard_tied_e_2.101	Ships and wagons	waits	6	4
 bollard_tied_e_3.101	Ships and wagons	waits	4	2
@@ -375,8 +375,8 @@ bridge_wood_corner.161	Ground	waits	6	0
 bridge_wood_corner.181	Ground	waits	21	0
 brigandine.101	All else	waits	0	0
 broadsword.101	All else	waits	0	0
-broom.111	All else	waits	30	0
-broom.171	All else	waits	26	1
+broom.111	All else	old	30	0
+broom.171	All else	old	26	1
 bucket_water.101	Furniture, chests and pottery	old	6	0
 buckler.101	All else	waits	0	0
 bullet.101	All else	waits	0	0
@@ -1957,14 +1957,14 @@ marker3.151	All else	old	4	0
 marker3.171	All else	old	5	0
 marker4.101	All else	old	5	0
 marker_empty.101	All else	old	6	0
-mast_e_long.101	Ships and wagons	old	4	0
-mast_e_short.101	Ships and wagons	old	3	0
-mast_n_long.101	Ships and wagons	old	0	0
-mast_n_short.101	Ships and wagons	old	2	1
-mast_s_long.101	Ships and wagons	old	12	2
-mast_s_short.101	Ships and wagons	old	1	1
-mast_w_long.101	Ships and wagons	old	0	0
-mast_w_short.101	Ships and wagons	old	0	0
+mast_e_long.101	Ships and wagons	waits	4	0
+mast_e_short.101	Ships and wagons	waits	3	0
+mast_n_long.101	Ships and wagons	waits	0	0
+mast_n_short.101	Ships and wagons	waits	2	1
+mast_s_long.101	Ships and wagons	waits	12	2
+mast_s_short.101	Ships and wagons	waits	1	1
+mast_w_long.101	Ships and wagons	waits	0	0
+mast_w_short.101	Ships and wagons	waits	0	0
 mattock.101	All else	waits	0	0
 melon.101	All else	waits	1	0
 mercury.101	All else	waits	0	0
@@ -2436,10 +2436,10 @@ root_mandrake.101	All else	waits	3	0
 rope_up.101	All else	waits	7	1
 rows.101	All else	old	3	1
 rubbish.101	All else	old	22	5
-rudder_e.101	Ships and wagons	old	1	0
-rudder_e_small.101	Ships and wagons	old	0	0
-rudder_s.101	Ships and wagons	old	1	0
-rudder_s_small.101	Ships and wagons	old	0	0
+rudder_e.101	Ships and wagons	waits	1	0
+rudder_e_small.101	Ships and wagons	waits	0	0
+rudder_s.101	Ships and wagons	waits	1	0
+rudder_s_small.101	Ships and wagons	waits	0	0
 rune_glass.101	All else	waits	0	0
 saber.101	All else	waits	0	0
 saber2.101	All else	waits	0	0
@@ -2453,18 +2453,18 @@ sail_reffed_s.101	Ships and wagons	waits	56	11
 sail_reffed_s_over_rail.101	Ships and wagons	waits	6	1
 sail_reffed_w.101	Ships and wagons	waits	0	0
 sail_reffed_w_over_rail.101	Ships and wagons	waits	0	0
-sail_short_mast_e_1.101	Ships and wagons	old	7	1
-sail_short_mast_e_2.101	Ships and wagons	old	7	1
-sail_short_mast_e_3.101	Ships and wagons	old	7	1
-sail_short_mast_n_1.101	Ships and wagons	old	2	1
-sail_short_mast_n_2.101	Ships and wagons	old	2	1
-sail_short_mast_n_3.101	Ships and wagons	old	2	1
-sail_short_mast_s_1.101	Ships and wagons	old	11	2
-sail_short_mast_s_2.101	Ships and wagons	old	10	1
-sail_short_mast_s_3.101	Ships and wagons	old	11	2
-sail_short_mast_w_1.101	Ships and wagons	old	1	0
-sail_short_mast_w_2.101	Ships and wagons	old	1	0
-sail_short_mast_w_3.101	Ships and wagons	old	1	0
+sail_short_mast_e_1.101	Ships and wagons	waits	7	1
+sail_short_mast_e_2.101	Ships and wagons	waits	7	1
+sail_short_mast_e_3.101	Ships and wagons	waits	7	1
+sail_short_mast_n_1.101	Ships and wagons	waits	2	1
+sail_short_mast_n_2.101	Ships and wagons	waits	2	1
+sail_short_mast_n_3.101	Ships and wagons	waits	2	1
+sail_short_mast_s_1.101	Ships and wagons	waits	11	2
+sail_short_mast_s_2.101	Ships and wagons	waits	10	1
+sail_short_mast_s_3.101	Ships and wagons	waits	11	2
+sail_short_mast_w_1.101	Ships and wagons	waits	1	0
+sail_short_mast_w_2.101	Ships and wagons	waits	1	0
+sail_short_mast_w_3.101	Ships and wagons	waits	1	0
 salad.101	All else	waits	1	0
 salt.101	All else	waits	0	0
 salt_phil.101	All else	waits	0	0
@@ -2612,85 +2612,85 @@ ship_floor_we_light_1.101	Ground	old	0	0
 ship_floor_we_light_2.101	Ground	old	0	0
 ship_floor_we_light_3.101	Ground	old	0	0
 ship_floor_we_light_4.101	Ground	old	0	0
-ship_hull_e_high.101	Ships and wagons	old	96	21
-ship_hull_e_high_corner_n.101	Ships and wagons	old	10	2
-ship_hull_e_low.101	Ships and wagons	old	2	0
-ship_hull_e_low_corner_n.101	Ships and wagons	old	1	0
-ship_hull_prow_e_front_1.101	Ships and wagons	old	5	1
-ship_hull_prow_e_front_2.101	Ships and wagons	old	3	0
-ship_hull_prow_e_front_3.101	Ships and wagons	old	3	0
-ship_hull_prow_e_front_3_dark.101	Ships and wagons	old	5	1
-ship_hull_prow_e_front_3_light.101	Ships and wagons	old	0	0
-ship_hull_prow_e_front_strokeside_1.101	Ships and wagons	old	9	0
-ship_hull_prow_e_front_strokeside_1_dark.101	Ships and wagons	old	5	1
-ship_hull_prow_e_front_strokeside_1_light.101	Ships and wagons	old	0	0
-ship_hull_prow_e_front_strokeside_2.101	Ships and wagons	old	10	0
-ship_hull_prow_e_front_strokeside_2_dark.101	Ships and wagons	old	5	1
-ship_hull_prow_e_front_strokeside_2_light.101	Ships and wagons	old	0	0
-ship_hull_prow_e_rear_1.101	Ships and wagons	old	7	1
-ship_hull_prow_e_rear_2.101	Ships and wagons	old	10	1
-ship_hull_prow_e_rear_3.101	Ships and wagons	old	10	1
-ship_hull_prow_e_rear_4.101	Ships and wagons	old	10	1
-ship_hull_prow_e_rear_5.101	Ships and wagons	old	10	1
-ship_hull_prow_e_rear_6.101	Ships and wagons	old	10	1
-ship_hull_prow_n_front_1.101	Ships and wagons	old	0	0
-ship_hull_prow_n_front_1_dark.101	Ships and wagons	old	2	1
-ship_hull_prow_n_front_1_light.101	Ships and wagons	old	0	0
-ship_hull_prow_n_front_2.101	Ships and wagons	old	4	2
-ship_hull_prow_n_front_3.101	Ships and wagons	old	0	0
-ship_hull_prow_n_front_3_dark.101	Ships and wagons	old	2	1
-ship_hull_prow_n_front_3_light.101	Ships and wagons	old	0	0
-ship_hull_prow_n_front_strokeside.101	Ships and wagons	old	1	0
-ship_hull_prow_n_front_strokeside_dark.101	Ships and wagons	old	2	1
-ship_hull_prow_n_front_strokeside_light.101	Ships and wagons	old	0	0
-ship_hull_prow_n_rear_1.101	Ships and wagons	old	2	1
-ship_hull_prow_n_rear_2.101	Ships and wagons	old	2	1
-ship_hull_prow_n_rear_3.101	Ships and wagons	old	2	1
-ship_hull_prow_n_rear_4.101	Ships and wagons	old	2	0
-ship_hull_prow_n_rear_4_dark.101	Ships and wagons	old	0	0
-ship_hull_prow_n_rear_4_light.101	Ships and wagons	old	0	0
-ship_hull_prow_s_front_1.101	Ships and wagons	old	10	1
-ship_hull_prow_s_front_2.101	Ships and wagons	old	10	1
-ship_hull_prow_s_front_3.101	Ships and wagons	old	0	0
-ship_hull_prow_s_front_3_dark.101	Ships and wagons	old	8	1
-ship_hull_prow_s_front_3_light.101	Ships and wagons	old	2	0
-ship_hull_prow_s_front_starboard_1.101	Ships and wagons	old	2	2
-ship_hull_prow_s_front_starboard_1_dark.101	Ships and wagons	old	12	3
-ship_hull_prow_s_front_starboard_1_light.101	Ships and wagons	old	4	0
-ship_hull_prow_s_front_starboard_2.101	Ships and wagons	old	2	2
-ship_hull_prow_s_front_starboard_2_dark.101	Ships and wagons	old	12	3
-ship_hull_prow_s_front_starboard_2_light.101	Ships and wagons	old	4	0
-ship_hull_prow_s_rear_1.101	Ships and wagons	old	10	2
-ship_hull_prow_s_rear_2.101	Ships and wagons	old	16	3
-ship_hull_prow_s_rear_3.101	Ships and wagons	old	16	3
-ship_hull_prow_s_rear_4.101	Ships and wagons	old	16	3
-ship_hull_prow_s_rear_5.101	Ships and wagons	old	16	2
-ship_hull_prow_s_rear_6.101	Ships and wagons	old	16	2
-ship_hull_prow_w_front_1.101	Ships and wagons	old	0	0
-ship_hull_prow_w_front_1_dark.101	Ships and wagons	old	1	0
-ship_hull_prow_w_front_1_light.101	Ships and wagons	old	0	0
-ship_hull_prow_w_front_2.101	Ships and wagons	old	1	0
-ship_hull_prow_w_front_3.101	Ships and wagons	old	0	0
-ship_hull_prow_w_front_3_dark.101	Ships and wagons	old	1	0
-ship_hull_prow_w_front_3_light.101	Ships and wagons	old	0	0
-ship_hull_prow_w_front_starboard.101	Ships and wagons	old	0	0
-ship_hull_prow_w_front_starboard_dark.101	Ships and wagons	old	1	0
-ship_hull_prow_w_front_starboard_light.101	Ships and wagons	old	0	0
-ship_hull_prow_w_rear_1.101	Ships and wagons	old	1	0
-ship_hull_prow_w_rear_2.101	Ships and wagons	old	1	0
-ship_hull_prow_w_rear_3.101	Ships and wagons	old	1	0
-ship_hull_prow_w_rear_4.101	Ships and wagons	old	0	0
-ship_hull_prow_w_rear_4_dark.101	Ships and wagons	old	0	0
-ship_hull_prow_w_rear_4_light.101	Ships and wagons	old	0	0
-ship_hull_s_high.101	Ships and wagons	old	44	3
-ship_hull_s_high_corner_w.101	Ships and wagons	old	10	1
-ship_hull_s_low.101	Ships and wagons	old	4	2
-ship_hull_s_low_corner_w.101	Ships and wagons	old	2	1
-ship_hull_se_high.101	Ships and wagons	old	1	0
-ship_hull_se_low_astern_e.101	Ships and wagons	old	1	0
-ship_hull_se_low_astern_s.101	Ships and wagons	old	2	1
-ship_n_steering_wheel.101	Ships and wagons	old	3	2
-ship_n_steering_wheel_double.101	Ships and wagons	old	9	1
+ship_hull_e_high.101	Ships and wagons	waits	96	21
+ship_hull_e_high_corner_n.101	Ships and wagons	waits	10	2
+ship_hull_e_low.101	Ships and wagons	waits	2	0
+ship_hull_e_low_corner_n.101	Ships and wagons	waits	1	0
+ship_hull_prow_e_front_1.101	Ships and wagons	waits	5	1
+ship_hull_prow_e_front_2.101	Ships and wagons	waits	3	0
+ship_hull_prow_e_front_3.101	Ships and wagons	waits	3	0
+ship_hull_prow_e_front_3_dark.101	Ships and wagons	waits	5	1
+ship_hull_prow_e_front_3_light.101	Ships and wagons	waits	0	0
+ship_hull_prow_e_front_strokeside_1.101	Ships and wagons	waits	9	0
+ship_hull_prow_e_front_strokeside_1_dark.101	Ships and wagons	waits	5	1
+ship_hull_prow_e_front_strokeside_1_light.101	Ships and wagons	waits	0	0
+ship_hull_prow_e_front_strokeside_2.101	Ships and wagons	waits	10	0
+ship_hull_prow_e_front_strokeside_2_dark.101	Ships and wagons	waits	5	1
+ship_hull_prow_e_front_strokeside_2_light.101	Ships and wagons	waits	0	0
+ship_hull_prow_e_rear_1.101	Ships and wagons	waits	7	1
+ship_hull_prow_e_rear_2.101	Ships and wagons	waits	10	1
+ship_hull_prow_e_rear_3.101	Ships and wagons	waits	10	1
+ship_hull_prow_e_rear_4.101	Ships and wagons	waits	10	1
+ship_hull_prow_e_rear_5.101	Ships and wagons	waits	10	1
+ship_hull_prow_e_rear_6.101	Ships and wagons	waits	10	1
+ship_hull_prow_n_front_1.101	Ships and wagons	waits	0	0
+ship_hull_prow_n_front_1_dark.101	Ships and wagons	waits	2	1
+ship_hull_prow_n_front_1_light.101	Ships and wagons	waits	0	0
+ship_hull_prow_n_front_2.101	Ships and wagons	waits	4	2
+ship_hull_prow_n_front_3.101	Ships and wagons	waits	0	0
+ship_hull_prow_n_front_3_dark.101	Ships and wagons	waits	2	1
+ship_hull_prow_n_front_3_light.101	Ships and wagons	waits	0	0
+ship_hull_prow_n_front_strokeside.101	Ships and wagons	waits	1	0
+ship_hull_prow_n_front_strokeside_dark.101	Ships and wagons	waits	2	1
+ship_hull_prow_n_front_strokeside_light.101	Ships and wagons	waits	0	0
+ship_hull_prow_n_rear_1.101	Ships and wagons	waits	2	1
+ship_hull_prow_n_rear_2.101	Ships and wagons	waits	2	1
+ship_hull_prow_n_rear_3.101	Ships and wagons	waits	2	1
+ship_hull_prow_n_rear_4.101	Ships and wagons	waits	2	0
+ship_hull_prow_n_rear_4_dark.101	Ships and wagons	waits	0	0
+ship_hull_prow_n_rear_4_light.101	Ships and wagons	waits	0	0
+ship_hull_prow_s_front_1.101	Ships and wagons	waits	10	1
+ship_hull_prow_s_front_2.101	Ships and wagons	waits	10	1
+ship_hull_prow_s_front_3.101	Ships and wagons	waits	0	0
+ship_hull_prow_s_front_3_dark.101	Ships and wagons	waits	8	1
+ship_hull_prow_s_front_3_light.101	Ships and wagons	waits	2	0
+ship_hull_prow_s_front_starboard_1.101	Ships and wagons	waits	2	2
+ship_hull_prow_s_front_starboard_1_dark.101	Ships and wagons	waits	12	3
+ship_hull_prow_s_front_starboard_1_light.101	Ships and wagons	waits	4	0
+ship_hull_prow_s_front_starboard_2.101	Ships and wagons	waits	2	2
+ship_hull_prow_s_front_starboard_2_dark.101	Ships and wagons	waits	12	3
+ship_hull_prow_s_front_starboard_2_light.101	Ships and wagons	waits	4	0
+ship_hull_prow_s_rear_1.101	Ships and wagons	waits	10	2
+ship_hull_prow_s_rear_2.101	Ships and wagons	waits	16	3
+ship_hull_prow_s_rear_3.101	Ships and wagons	waits	16	3
+ship_hull_prow_s_rear_4.101	Ships and wagons	waits	16	3
+ship_hull_prow_s_rear_5.101	Ships and wagons	waits	16	2
+ship_hull_prow_s_rear_6.101	Ships and wagons	waits	16	2
+ship_hull_prow_w_front_1.101	Ships and wagons	waits	0	0
+ship_hull_prow_w_front_1_dark.101	Ships and wagons	waits	1	0
+ship_hull_prow_w_front_1_light.101	Ships and wagons	waits	0	0
+ship_hull_prow_w_front_2.101	Ships and wagons	waits	1	0
+ship_hull_prow_w_front_3.101	Ships and wagons	waits	0	0
+ship_hull_prow_w_front_3_dark.101	Ships and wagons	waits	1	0
+ship_hull_prow_w_front_3_light.101	Ships and wagons	waits	0	0
+ship_hull_prow_w_front_starboard.101	Ships and wagons	waits	0	0
+ship_hull_prow_w_front_starboard_dark.101	Ships and wagons	waits	1	0
+ship_hull_prow_w_front_starboard_light.101	Ships and wagons	waits	0	0
+ship_hull_prow_w_rear_1.101	Ships and wagons	waits	1	0
+ship_hull_prow_w_rear_2.101	Ships and wagons	waits	1	0
+ship_hull_prow_w_rear_3.101	Ships and wagons	waits	1	0
+ship_hull_prow_w_rear_4.101	Ships and wagons	waits	0	0
+ship_hull_prow_w_rear_4_dark.101	Ships and wagons	waits	0	0
+ship_hull_prow_w_rear_4_light.101	Ships and wagons	waits	0	0
+ship_hull_s_high.101	Ships and wagons	waits	44	3
+ship_hull_s_high_corner_w.101	Ships and wagons	waits	10	1
+ship_hull_s_low.101	Ships and wagons	waits	4	2
+ship_hull_s_low_corner_w.101	Ships and wagons	waits	2	1
+ship_hull_se_high.101	Ships and wagons	waits	1	0
+ship_hull_se_low_astern_e.101	Ships and wagons	waits	1	0
+ship_hull_se_low_astern_s.101	Ships and wagons	waits	2	1
+ship_n_steering_wheel.101	Ships and wagons	waits	3	2
+ship_n_steering_wheel_double.101	Ships and wagons	waits	9	1
 ship_prow_e.101	Ships and wagons	waits	2	0
 ship_prow_e_long.101	Ships and wagons	waits	10	1
 ship_prow_e_midship.101	Ships and wagons	waits	12	1
@@ -2728,14 +2728,14 @@ ship_prow_w_strokeside_a.101	Ships and wagons	waits	1	0
 ship_prow_w_strokeside_b.101	Ships and wagons	waits	1	0
 ship_prow_w_strokeside_c.101	Ships and wagons	waits	0	0
 ship_rail_e.101	Ships and wagons	waits	74	14
-ship_rail_e_bow_1.101	Ships and wagons	old	0	0
-ship_rail_e_bow_2.101	Ships and wagons	old	0	0
+ship_rail_e_bow_1.101	Ships and wagons	waits	0	0
+ship_rail_e_bow_2.101	Ships and wagons	waits	0	0
 ship_rail_e_high.101	Ships and wagons	waits	32	7
 ship_rail_e_high.d.101	Ships and wagons	waits	0	0
 ship_rail_e_hole.101	Ships and wagons	waits	40	8
 ship_rail_n.101	Ships and wagons	waits	25	5
-ship_rail_n_bow_1.101	Ships and wagons	old	0	0
-ship_rail_n_bow_2.101	Ships and wagons	old	0	0
+ship_rail_n_bow_1.101	Ships and wagons	waits	0	0
+ship_rail_n_bow_2.101	Ships and wagons	waits	0	0
 ship_rail_n_high.101	Ships and wagons	waits	16	1
 ship_rail_n_high.d.101	Ships and wagons	waits	0	0
 ship_rail_n_hole.101	Ships and wagons	waits	25	1
@@ -2746,8 +2746,8 @@ ship_rail_nw.101	Ships and wagons	waits	7	1
 ship_rail_nw_high.101	Ships and wagons	waits	0	0
 ship_rail_nw_high.d.101	Ships and wagons	waits	0	0
 ship_rail_s.101	Ships and wagons	waits	58	11
-ship_rail_s_bow_1.101	Ships and wagons	old	0	0
-ship_rail_s_bow_2.101	Ships and wagons	old	0	0
+ship_rail_s_bow_1.101	Ships and wagons	waits	0	0
+ship_rail_s_bow_2.101	Ships and wagons	waits	0	0
 ship_rail_s_high.101	Ships and wagons	waits	24	8
 ship_rail_s_high.d.101	Ships and wagons	waits	0	0
 ship_rail_s_hole.101	Ships and wagons	waits	33	1
@@ -2758,13 +2758,13 @@ ship_rail_sw.101	Ships and wagons	waits	7	1
 ship_rail_sw_high.101	Ships and wagons	waits	4	2
 ship_rail_sw_high.d.101	Ships and wagons	waits	0	0
 ship_rail_w.101	Ships and wagons	waits	58	11
-ship_rail_w_bow_1.101	Ships and wagons	old	0	0
-ship_rail_w_bow_2.101	Ships and wagons	old	0	0
+ship_rail_w_bow_1.101	Ships and wagons	waits	0	0
+ship_rail_w_bow_2.101	Ships and wagons	waits	0	0
 ship_rail_w_high.101	Ships and wagons	waits	13	6
 ship_rail_w_high.d.101	Ships and wagons	waits	0	0
 ship_rail_w_hole.101	Ships and wagons	waits	41	11
-ship_w_steering_wheel.101	Ships and wagons	old	6	1
-ship_w_steering_wheel_double.101	Ships and wagons	old	2	0
+ship_w_steering_wheel.101	Ships and wagons	waits	6	1
+ship_w_steering_wheel_double.101	Ships and wagons	waits	2	0
 shootingstar.101	All else	waits	0	0
 shop_empty.111	Ground	waits	560	110
 shorts_brown.101	All else	waits	0	0
@@ -2994,14 +2994,14 @@ table_wood5.111	Furniture, chests and pottery	waits	19	0
 table_wood5.171	Furniture, chests and pottery	waits	5	0
 table_wood6.111	Furniture, chests and pottery	waits	6	1
 table_wood6.171	Furniture, chests and pottery	waits	3	1
-tackelage_e_high.101	Ships and wagons	old	12	2
-tackelage_e_low.101	Ships and wagons	old	14	3
-tackelage_n_high.101	Ships and wagons	old	4	0
-tackelage_n_low.101	Ships and wagons	old	7	0
-tackelage_s_high.101	Ships and wagons	old	4	0
-tackelage_s_low.101	Ships and wagons	old	7	0
-tackelage_w_high.101	Ships and wagons	old	12	2
-tackelage_w_low.101	Ships and wagons	old	15	4
+tackelage_e_high.101	Ships and wagons	waits	12	2
+tackelage_e_low.101	Ships and wagons	waits	14	3
+tackelage_n_high.101	Ships and wagons	waits	4	0
+tackelage_n_low.101	Ships and wagons	waits	7	0
+tackelage_s_high.101	Ships and wagons	waits	4	0
+tackelage_s_low.101	Ships and wagons	waits	7	0
+tackelage_w_high.101	Ships and wagons	waits	12	2
+tackelage_w_low.101	Ships and wagons	waits	15	4
 tail_rat.101	All else	waits	0	0
 tailor	Creatures and people	old	1	0
 talisman_great_blue_crystal.101	All else	waits	0	0
@@ -3153,10 +3153,10 @@ vampire	Creatures and people	old	3	0
 vampire_lord	Creatures and people	old	2	0
 vial_yellow.101	All else	waits	0	0
 voulge.101	All else	waits	0	0
-wagon_big.131	Ships and wagons	old	9	1
-wagon_big.151	Ships and wagons	old	1	0
-wagon_small.111	Ships and wagons	old	5	0
-wagon_small.131	Ships and wagons	old	6	0
+wagon_big.131	Ships and wagons	waits	9	1
+wagon_big.151	Ships and wagons	waits	1	0
+wagon_small.111	Ships and wagons	waits	5	0
+wagon_small.131	Ships and wagons	waits	6	0
 wakizashi.101	All else	waits	0	0
 wall_black1_d1.111	Walls	old	11	1
 wall_black1_d1.131	Walls	old	12	0

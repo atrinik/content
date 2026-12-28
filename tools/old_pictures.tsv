@@ -2627,7 +2627,7 @@ ship_hull_prow_e_front_strokeside_1_light.101	Ships and wagons	waits	0	0
 ship_hull_prow_e_front_strokeside_2.101	Ships and wagons	waits	10	0
 ship_hull_prow_e_front_strokeside_2_dark.101	Ships and wagons	waits	5	1
 ship_hull_prow_e_front_strokeside_2_light.101	Ships and wagons	waits	0	0
-ship_hull_prow_e_rear_1.101	Ships and wagons	waits	7	1
+ship_hull_prow_e_rear_1.101	Ships and wagons	waits	8	1
 ship_hull_prow_e_rear_2.101	Ships and wagons	waits	10	1
 ship_hull_prow_e_rear_3.101	Ships and wagons	waits	10	1
 ship_hull_prow_e_rear_4.101	Ships and wagons	waits	10	1
@@ -2686,7 +2686,7 @@ ship_hull_s_high.101	Ships and wagons	waits	44	3
 ship_hull_s_high_corner_w.101	Ships and wagons	waits	10	1
 ship_hull_s_low.101	Ships and wagons	waits	4	2
 ship_hull_s_low_corner_w.101	Ships and wagons	waits	2	1
-ship_hull_se_high.101	Ships and wagons	waits	1	0
+ship_hull_se_high.101	Ships and wagons	waits	0	0
 ship_hull_se_low_astern_e.101	Ships and wagons	waits	1	0
 ship_hull_se_low_astern_s.101	Ships and wagons	waits	2	1
 ship_n_steering_wheel.101	Ships and wagons	waits	3	2

@@ -15,7 +15,7 @@
  },
  "kinds": {
   "bone-broken": {
-   "lies": false,
+   "lies": true,
    "variants": [
     {
      "full": [770, 927, 64, 31, 32, 15],
@@ -42,7 +42,7 @@
    ]
   },
   "bones-scattered": {
-   "lies": false,
+   "lies": true,
    "variants": [
     {
      "full": [164, 927, 67, 37, 28, 20],
@@ -735,7 +735,7 @@
    ]
   },
   "skull": {
-   "lies": false,
+   "lies": true,
    "variants": [
     {
      "full": [836, 927, 44, 27, 19, 16],

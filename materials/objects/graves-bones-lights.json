@@ -15,7 +15,7 @@
  },
  "kinds": {
   "bones-of-a-leg": {
-   "lies": false,
+   "lies": true,
    "variants": [
     {
      "full": [2, 419, 89, 32, 43, 15],
@@ -24,7 +24,7 @@
    ]
   },
   "bones-of-a-snake": {
-   "lies": false,
+   "lies": true,
    "variants": [
     {
      "full": [301, 356, 89, 45, 42, 25],
@@ -33,7 +33,7 @@
    ]
   },
   "bones-of-an-arm": {
-   "lies": false,
+   "lies": true,
    "variants": [
     {
      "full": [289, 419, 89, 25, 49, 13],
@@ -42,7 +42,7 @@
    ]
   },
   "bones-strewn": {
-   "lies": false,
+   "lies": true,
    "variants": [
     {
      "full": [392, 356, 91, 40, 43, 21],
@@ -74,15 +74,6 @@
     {
      "full": [2, 356, 102, 61, 48, 36],
      "half": [2, 187, 53, 33, 25, 19]
-    }
-   ]
-  },
-  "coffin-wood-north": {
-   "lies": false,
-   "variants": [
-    {
-     "full": [106, 356, 108, 57, 52, 32],
-     "half": [93, 187, 56, 31, 27, 17]
     }
    ]
   },

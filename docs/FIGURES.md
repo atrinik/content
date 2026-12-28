@@ -318,8 +318,15 @@ shows says nothing about what one can win from them.
 - The check compares shapes with what the body has. Any colour in `choices.json` is allowed, also one that
   the people is not offered.
 
-The 37 thelra of the world are the first. The converted world does not have these animations yet, so
-nothing shows them.
+So far these are 37 thelra, 42 humans and 6 drow. The thelra, and the guards from `guard_2` to `guard_5`,
+have names that the converted world does not have yet, so nothing shows these looks. All others go by the
+names that they have today. A client shows them as soon as it reads the list, on Classic's servers as well.
+Whoever has such a name looks like that, as with the old pictures: until the thelra have their own names,
+those with `mage_old` or `woman_old` look like that human. On Classic's servers three people whom the new
+world makes teens still go by `female1` and `female3`, so there they look grown up, as they always have.
+
+The skins `drow_ash`, `drow_dusk` and `drow_night` are only for the drow of the world. No people is offered
+them. The drow have round ears until there are pictures of their own ones.
 
 ## Creatures
 
@@ -368,7 +375,7 @@ nobody has chosen is missing, and then the look follows from gender and name as 
 | --- | --- |
 | `options` | What can be chosen: `number`, `name`, `kind`, and all `values`, also those that nobody is offered |
 | `values` | `number`, `name`, and what the kind needs |
-| `peoples` | `number`, `name`, and the `race` of the characters that belong to it |
+| `peoples` | `number`, `name`, and the `race` of the characters that belong to it. `description` is a short text about the people |
 | `bodies` of a people | For the values of the option `body` the folder with its `figure`, and its `own` shapes, which it has where nothing was chosen. One that is not drawn yet is missing |
 | `animations` of a people | The body that goes with an animation where none was chosen |
 | `offers` of a people | For each option the values that it can choose, in the order on the screen |
@@ -382,6 +389,11 @@ The kinds of options:
 | `shape` | `shape`: the name of the piece in the figure files. It can have [`areas`](#more-than-one-colour) | `coloured_by`: the option with its colour. It can have `also_coloured_by` for [more areas](#more-than-one-colour), and `layers`: see [below](#streaks-tips-and-shadows) |
 
 More kinds may come. A reader skips an option of a kind that it does not know.
+
+The `description` of a people is for whoever makes a character. It is one paragraph of plain English, and a
+client shows it word for word. A people can be without one. The server does not send the descriptions:
+a client reads them in this file, by the number of the people. Classic keeps its own texts in
+`arch/server_settings`.
 
 - **0 is none, and chosen**: a bald head, a shaven face, or no streaks. It is no
   value of the list, but an offer can have it.
@@ -403,7 +415,7 @@ More kinds may come. A reader skips an option of a kind that it does not know.
   `hair_shoulder` and `ears_upright_l` until they choose something else.
   23 thelra who live in the world have the animations `thelra_male` and `thelra_female` as well, so they
   get the new bodies too, in plain clothes.
-- **What only thelra get:** the skins from 11 on, `hair_mane`, horns and a tail.
+- **What only thelra get:** the skins from 11 to 18, `hair_mane`, horns and a tail.
 
 ### More than one colour
 

@@ -1,0 +1,99 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [254, 278],
+   "color": "corrected-again.png",
+   "relief": "corrected-again-relief.png"
+  },
+  "half": {
+   "size": [136, 154],
+   "color": "corrected-again-half.png",
+   "relief": "corrected-again-half-relief.png"
+  }
+ },
+ "kinds": {
+  "anvil-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [171, 224, 70, 48, 26, 34],
+     "half": [93, 124, 37, 26, 14, 18]
+    }
+   ]
+  },
+  "anvil-on-stone-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [87, 86, 78, 71, 36, 52],
+     "half": [48, 47, 41, 38, 19, 27]
+    }
+   ]
+  },
+  "beer-barrel-on-legs": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 86, 83, 73, 34, 55],
+     "half": [2, 47, 44, 40, 18, 29]
+    }
+   ]
+  },
+  "coffin-wood-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 161, 103, 61, 47, 36],
+     "half": [2, 89, 54, 33, 25, 19]
+    }
+   ]
+  },
+  "keg-with-tap": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [107, 161, 83, 57, 34, 39],
+     "half": [58, 89, 44, 31, 18, 21]
+    }
+   ]
+  },
+  "reeds-few-1": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [92, 224, 77, 52, 34, 29],
+     "half": [2, 124, 41, 28, 18, 15]
+    }
+   ]
+  },
+  "reeds-few-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 224, 88, 52, 40, 28],
+     "half": [45, 124, 46, 27, 21, 14]
+    }
+   ]
+  },
+  "stone-table-end-b-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 114, 82, 54, 64],
+     "half": [2, 2, 60, 43, 28, 33]
+    }
+   ]
+  },
+  "stone-table-end-b-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [118, 2, 113, 82, 47, 64],
+     "half": [64, 2, 60, 43, 25, 33]
+    }
+   ]
+  }
+ }
+}

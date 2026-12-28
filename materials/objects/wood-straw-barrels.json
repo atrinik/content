@@ -14,15 +14,6 @@
   }
  },
  "kinds": {
-  "beer-barrel-on-legs": {
-   "lies": false,
-   "variants": [
-    {
-     "full": [99, 106, 84, 74, 35, 55],
-     "half": [2, 58, 44, 40, 18, 29]
-    }
-   ]
-  },
   "branch-in-snow-1": {
    "lies": false,
    "variants": [
@@ -173,15 +164,6 @@
     {
      "full": [91, 369, 75, 49, 32, 25],
      "half": [55, 201, 40, 26, 17, 13]
-    }
-   ]
-  },
-  "keg-with-tap": {
-   "lies": false,
-   "variants": [
-    {
-     "full": [174, 253, 82, 57, 34, 39],
-     "half": [2, 137, 43, 31, 18, 21]
     }
    ]
   },

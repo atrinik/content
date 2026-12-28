@@ -15,7 +15,7 @@
  },
  "kinds": {
   "bones-spread-1": {
-   "lies": false,
+   "lies": true,
    "variants": [
     {
      "full": [105, 688, 81, 41, 39, 22],
@@ -24,7 +24,7 @@
    ]
   },
   "bones-spread-2": {
-   "lies": false,
+   "lies": true,
    "variants": [
     {
      "full": [188, 688, 76, 38, 34, 20],
@@ -455,15 +455,6 @@
     }
    ]
   },
-  "skeleton-animal": {
-   "lies": false,
-   "variants": [
-    {
-     "full": [266, 688, 77, 31, 38, 16],
-     "half": [251, 366, 40, 18, 20, 9]
-    }
-   ]
-  },
   "skeleton-hanging-east": {
    "lies": false,
    "variants": [
@@ -479,15 +470,6 @@
     {
      "full": [454, 159, 39, 112, 0, 112],
      "half": [218, 84, 21, 57, 0, 57]
-    }
-   ]
-  },
-  "skeleton-lying": {
-   "lies": false,
-   "variants": [
-    {
-     "full": [2, 688, 101, 41, 58, 22],
-     "half": [110, 366, 52, 23, 30, 12]
     }
    ]
   },

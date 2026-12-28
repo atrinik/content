@@ -311,24 +311,6 @@
     }
    ]
   },
-  "stone-table-end-b-south": {
-   "lies": false,
-   "variants": [
-    {
-     "full": [355, 109, 113, 91, 47, 63],
-     "half": [128, 59, 60, 48, 25, 32]
-    }
-   ]
-  },
-  "stone-table-end-b-west": {
-   "lies": false,
-   "variants": [
-    {
-     "full": [238, 109, 115, 91, 54, 63],
-     "half": [190, 59, 60, 48, 28, 32]
-    }
-   ]
-  },
   "stone-table-middle-south": {
    "lies": false,
    "variants": [

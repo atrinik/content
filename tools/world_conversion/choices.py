@@ -35,7 +35,9 @@ def fields_of(choices: Mapping[str, Any], values: Values) -> dict[str, Any]:
         if race not in peoples:
             raise ConversionError(f"{name}: {FILE} has no people for the race {race!r}")
         looks.append({"look": name.lower(), "people": peoples[race]})
-    return {"options": choices["options"], "peoples": choices["peoples"], "looks": looks}
+    # Clients read the descriptions in the file itself. The server has no use for them.
+    shown = [{key: value for key, value in people.items() if key != "description"} for people in choices["peoples"]]
+    return {"options": choices["options"], "peoples": shown, "looks": looks}
 
 
 def schema() -> dict[str, Any]:

@@ -132,7 +132,7 @@
    ]
   },
   "ruin-stones-one-block": {
-   "lies": false,
+   "lies": true,
    "variants": [
     {
      "full": [204, 147, 74, 44, 28, 28],
@@ -141,7 +141,7 @@
    ]
   },
   "ruin-stones-small": {
-   "lies": false,
+   "lies": true,
    "variants": [
     {
      "full": [2, 244, 87, 37, 40, 15],
@@ -150,7 +150,7 @@
    ]
   },
   "ruin-stones-three": {
-   "lies": false,
+   "lies": true,
    "variants": [
     {
      "full": [89, 199, 85, 40, 39, 24],
@@ -159,7 +159,7 @@
    ]
   },
   "ruin-stones-two-blocks": {
-   "lies": false,
+   "lies": true,
    "variants": [
     {
      "full": [102, 147, 100, 45, 46, 25],

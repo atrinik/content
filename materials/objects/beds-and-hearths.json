@@ -14,24 +14,6 @@
   }
  },
  "kinds": {
-  "anvil-east": {
-   "lies": false,
-   "variants": [
-    {
-     "full": [626, 792, 71, 47, 30, 31],
-     "half": [285, 418, 38, 26, 16, 17]
-    }
-   ]
-  },
-  "anvil-on-stone-east": {
-   "lies": false,
-   "variants": [
-    {
-     "full": [316, 655, 78, 69, 35, 49],
-     "half": [54, 343, 42, 37, 19, 26]
-    }
-   ]
-  },
   "anvil-on-stone-south": {
    "lies": false,
    "variants": [

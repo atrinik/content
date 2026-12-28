@@ -78,7 +78,7 @@
    ]
   },
   "crossed-hammers-iron": {
-   "lies": false,
+   "lies": true,
    "variants": [
     {
      "full": [323, 301, 34, 31, 17, 15],

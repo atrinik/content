@@ -650,6 +650,8 @@
     "xmas_present_yellow_open.101": "xmas_present_yellow_open"
   },
   "only_in_bags": [
+    "broom.111",
+    "broom.171",
     "pillar_blue10.101",
     "tree_branch1.101"
   ]

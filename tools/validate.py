@@ -175,6 +175,17 @@ def main() -> int:
         ),
         flush=True,
     )
+    creatures_report = validate_creatures(ROOT)
+    if not creatures_report["ok"]:
+        raise ValueError(
+            "a list of creatures does not fit the figure files, the 3D models or the art: {}".format(
+                json.dumps(creatures_report["diagnostics"], sort_keys=True)
+            )
+        )
+    print(
+        "Creatures: {figures} can be drawn as figures, {models} as 3D models.".format(**creatures_report["scan"]),
+        flush=True,
+    )
     figures_report = validate_figures(ROOT)
     if not figures_report["ok"]:
         raise ValueError(
@@ -233,17 +244,6 @@ def main() -> int:
             )
         )
     print("Children and teens: {people} looks can be drawn.".format(**people_report["scan"]), flush=True)
-    creatures_report = validate_creatures(ROOT)
-    if not creatures_report["ok"]:
-        raise ValueError(
-            "a list of creatures does not fit the figure files, the 3D models or the art: {}".format(
-                json.dumps(creatures_report["diagnostics"], sort_keys=True)
-            )
-        )
-    print(
-        "Creatures: {figures} can be drawn as figures, {models} as 3D models.".format(**creatures_report["scan"]),
-        flush=True,
-    )
     choices_report = validate_choices(ROOT)
     if not choices_report["ok"]:
         raise ValueError(

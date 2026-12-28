@@ -7,37 +7,11 @@
   "additionalProperties": false,
   "required": [
     "version",
-    "models",
     "creatures"
   ],
   "properties": {
     "version": {
       "const": 1
-    },
-    "models": {
-      "description": "By the name of the model.",
-      "type": "object",
-      "minProperties": 1,
-      "additionalProperties": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "walk",
-          "run"
-        ],
-        "properties": {
-          "walk": {
-            "description": "How many tiles one round of walking covers.",
-            "type": "number",
-            "exclusiveMinimum": 0
-          },
-          "run": {
-            "description": "How many tiles one round of running covers.",
-            "type": "number",
-            "exclusiveMinimum": 0
-          }
-        }
-      }
     },
     "creatures": {
       "description": "By the name of the animation, as the server sends it.",

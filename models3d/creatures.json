@@ -1,8 +1,5 @@
 {
   "version": 1,
-  "models": {
-    "rat": {"walk": 0.406, "run": 0.934}
-  },
   "creatures": {
     "rat_a": {"model": "rat", "dyes": [[108, 108, 112], [225, 225, 225]]},
     "rat_b": {"model": "rat", "dyes": [[150, 95, 20], [16, 16, 16]]},

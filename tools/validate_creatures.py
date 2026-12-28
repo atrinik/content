@@ -45,21 +45,23 @@ def _figure_areas(name: str, figure: Mapping[str, Any]) -> Optional[int]:
     return None if body is None else len(body["areas"])
 
 
-def check_figures(figures: Collection[str], files: Mapping[str, Mapping[str, Any]]) -> Iterator[Finding]:
-    """Check that each figure has one body, and pictures for all that happens to a creature."""
+def check_figures(files: Mapping[str, Mapping[str, Any]]) -> Iterator[Finding]:
+    """Check that each figure has one body without pieces, and pictures for all that happens to a creature."""
 
-    for name in sorted(figures):
-        for end, figure in files[name].items():
+    for name, sizes in sorted(files.items()):
+        for end, figure in sizes.items():
             where = {"figure": name, "file": name + end}
             if set(figure["bodies"]) != {name}:
                 yield {"code": "other-body", **where}
+            if figure["shapes"]:
+                yield {"code": "pieces-of-a-creature", "pieces": sorted(figure["shapes"]), **where}
             if missing := FIGURE_ACTIONS - set(figure["actions"]):
                 yield {"code": "missing-actions", "actions": sorted(missing), **where}
 
 
-def check_models(models: Collection[str], files: Mapping[str, Mapping[str, Any]]) -> Iterator[Finding]:
-    for name in sorted(models):
-        if missing := MODEL_ACTIONS - set(files[name]["moves"]):
+def check_models(files: Mapping[str, Mapping[str, Any]]) -> Iterator[Finding]:
+    for name, model in sorted(files.items()):
+        if missing := MODEL_ACTIONS - set(model["moves"]):
             yield {"code": "missing-actions", "actions": sorted(missing), "model": name}
 
 
@@ -106,7 +108,7 @@ def validate(root: Path) -> dict[str, Any]:
             for name in table["figures"]
         }
         areas = {name: _figure_areas(name, sizes[SIZES[0]]) for name, sizes in files.items()}
-        found = [*check_figures(table["figures"], files)]
+        found = [*check_figures(files)]
         found += check_creatures(table["creatures"], "figure", "colours", areas, animations, people)
         diagnostics += [{"file": str(file), **one} for one in found]
         scan["figures"] = len(table["creatures"])
@@ -115,10 +117,11 @@ def validate(root: Path) -> dict[str, Any]:
         table = load_json(root / file)
         validate_instance(table, load_json(root / MODEL_SCHEMA))
         models = {
-            name: read_model((root / MODELS / "models" / f"{name}.twmodel").read_bytes()) for name in table["models"]
+            name: read_model((root / MODELS / "models" / f"{name}.twmodel").read_bytes())
+            for name in {look["model"] for look in table["creatures"].values()}
         }
         areas = {name: len(model["areas"]) for name, model in models.items()}
-        found = [*check_models(table["models"], models)]
+        found = [*check_models(models)]
         found += check_creatures(table["creatures"], "model", "dyes", areas, animations, people)
         diagnostics += [{"file": str(file), **one} for one in found]
         scan["models"] = len(table["creatures"])

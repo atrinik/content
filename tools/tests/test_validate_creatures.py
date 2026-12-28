@@ -38,16 +38,17 @@ class ValidateCreaturesTest(unittest.TestCase):
 
     def test_a_creature_can_do_all_that_happens_to_it(self):
         files = {"rat": {end: read_figure(ROOT / FIGURES / "rat" / ("rat" + end))[0] for end in SIZES}}
-        self.assertEqual([*check_figures({"rat"}, files)], [])
+        self.assertEqual([*check_figures(files)], [])
         half = files["rat"][SIZES[1]]
         del half["actions"]["fall"]
         half["bodies"]["mouse"] = half["bodies"]["rat"]
-        found = [*check_figures({"rat"}, files)]
-        self.assertEqual([one["code"] for one in found], ["other-body", "missing-actions"])
+        half["shapes"]["hat"] = {}
+        found = [*check_figures(files)]
+        self.assertEqual([one["code"] for one in found], ["other-body", "pieces-of-a-creature", "missing-actions"])
         self.assertEqual({one["file"] for one in found}, {"rat.half.figure.json"})
         moves = dict.fromkeys(("idle", "walk", "run", "strike", "fall"), 1)
         self.assertEqual(
-            [*check_models({"rat"}, {"rat": {"moves": moves}})],
+            [*check_models({"rat": {"moves": moves}})],
             [{"code": "missing-actions", "actions": ["hurt"], "model": "rat"}],
         )
 
@@ -71,6 +72,11 @@ class ValidateCreaturesTest(unittest.TestCase):
                 table["creatures"]["rat_a"][colours] = value
                 with self.subTest(folder=folder, value=value), self.assertRaises(ContractError):
                     validate_instance(table, load_json(ROOT / schema))
+
+        table = load_json(ROOT / FIGURES / LIST)
+        table["figures"]["rat"]["walk"] = 0
+        with self.assertRaises(ContractError):
+            validate_instance(table, load_json(ROOT / FIGURE_SCHEMA))
 
 
 if __name__ == "__main__":

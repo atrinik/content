@@ -34,7 +34,7 @@
           "walk": {
             "description": "How many tiles one round of walking covers.",
             "type": "number",
-            "exclusiveMinimum": 0
+            "minimum": 0.01
           }
         }
       }

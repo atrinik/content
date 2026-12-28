@@ -74,10 +74,11 @@ is the only one so far. Its form is `schemas/model-creatures-v1/creatures.schema
 
 | Field | What it says |
 | --- | --- |
-| `models` | For each model how many tiles one round of `walk` and of `run` covers |
-| `creatures` | For each creature its `model`, and in `dyes` red, green and blue for each dye area: for the rat fur and eyes |
+| `model` | The name of the model |
+| `dyes` | Red, green and blue for each dye area: for the rat fur and eyes |
 
 - **Movements:** `idle`, `walk`, `run`, `strike` for an attack, `hurt`, and `fall` for a death.
+  How far a round of walking or running goes is in the model itself.
 - **Two points** of the rat move with it: `head` between the ears, and `hit` on the chest, where a hit shows.
 - [Figures](FIGURES.md#creatures) have a list of their own. Its colours are lighter, because the light is
   already in those pictures, while a model gets its light when it is drawn.

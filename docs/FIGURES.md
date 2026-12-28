@@ -9,7 +9,7 @@ each body sits.
 
 ## Files
 
-Each body has a folder with four figure files: `<body>.figure.json` and
+Each body of a person has a folder with four figure files: `<body>.figure.json` and
 `<body>.half.figure.json`, and the same two for [sitting](#sitting) with `.sit` after the name
 of the body. A figure file says how the pieces go together: the actions and
 their timing, where each piece is worn, which parts of it can be dyed, and where each
@@ -160,7 +160,7 @@ name of the folder. So a new body needs no change of the client. Its form is
 
 ## Points of weapons
 
-Ten weapons say where they are held and where they end, for effects such as a burning blade:
+Eleven weapons say where they are held and where they end, for effects such as a burning blade:
 `points` in their art has `grip` and `tip` for every action, facing and frame. The renderer gives
 them as `weapon.grip` and `weapon.tip`, and those of the bow as `bow.grip` and `bow.tip`, because
 the bow has a place of its own.
@@ -168,7 +168,7 @@ the bow has a place of its own.
 | Shape | `grip` | `tip` |
 | --- | --- | --- |
 | `sword`, `sword_great`, `dagger` | middle of the handle | point of the blade |
-| `axe`, `mace`, `hammer` | middle of the handle | top of the head, in line with the handle |
+| `axe`, `pickaxe`, `mace`, `hammer` | middle of the handle | top of the head, in line with the handle |
 | `staff` | middle of the handle | top end, not the foot |
 | `spear`, `halberd` | middle of the handle | the point |
 | `bow` | middle of the handle, in the left hand | end of the limb that is the upper one when standing |
@@ -483,7 +483,7 @@ creatures, it fails on
 
 - a figure, model or animation that is not there, or one that no creature uses
 - more or fewer colours than areas
-- a figure or model without one of the movements above
+- a figure or model without one of the movements above, or a figure with pieces
 - a creature that is also a person in `choices.json` or `people.json`
 
 `python3 tools/validate_looks.py --check` is part of it too. It fails on

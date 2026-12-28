@@ -21,7 +21,7 @@ animation, whatever its number of pictures. Every picture is in one of three sta
 | State | Meaning |
 | --- | --- |
 | `new` | Players see something else: a wall, block, slope or roof of a material in `materials/kinds.json`, a picture of `materials/items/`, or a figure of `figures/`. These are not in the list |
-| `waits` | There is a replacement, but the web client does not draw it yet: rock, a floor of `ground-kinds.json` or `thing-kinds.json`, or a line in `models3d/models.tsv` |
+| `waits` | There is a replacement, but the web client does not draw it yet: rock, a floor of `ground-kinds.json` or `thing-kinds.json`, a line in `models3d/models.tsv`, or a name in `object-kinds.json` or `item-kinds.json` |
 | `old` | There is no replacement |
 
 - **The same picture can be in two states.** The web client keeps the old picture of a wall that
@@ -32,8 +32,10 @@ animation, whatever its number of pictures. Every picture is in one of three sta
 - **Only the first picture of an animation counts**, or the last one of a gate. A new picture
   further on in it goes unnoticed.
 - **The first area** is the region of Brynknot and the island where new characters begin.
-- **Icons in windows are not told apart** from the same picture in the world. The pictures of
-  things that are on no map, such as loot and spells, are in the list with the number 0, but
+- **A thing shows its animation** only if it is animated or has directions, as in the server. A lamp
+  that is out shows its own picture.
+- **Icons in windows are not told apart** from the same picture in the world. The pictures that
+  items have only in a bag, and those of things that are on no map, such as loot and spells, are in the list with the number 0, but
   the first line does not count them.
 
 When the web client draws one of the waiting replacements, change `Pictures` or `shown` in

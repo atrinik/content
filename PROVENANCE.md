@@ -22,8 +22,8 @@ kinds were drawn without a source; its `credits.md` names them. All pictures of 
 and stones in `materials/things/` were drawn by code, without a source.
 The pictures of furniture, doors, plants, trees and rocks in `materials/objects/` were drawn from 3D
 models of Seraphina Studios. Its `credits.md` names the CC0 1.0 models and photographs behind them.
-The pictures of items in `materials/items/` were drawn from models that Seraphina Studios made
-by code. The models are not in this repository.
+The pictures of items in `materials/items/` were drawn from 3D models that are not in this repository.
+Its `credits.md` names the CC0 1.0 packs behind some of them; the others are Atrinik's own.
 
 ## Clean-room M1 evidence
 

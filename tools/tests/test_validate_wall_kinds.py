@@ -529,6 +529,7 @@ class ValidateWallKindsTest(unittest.TestCase):
             **changes,
         }
         (folder / "items.json").write_text(json.dumps(about), encoding="utf-8")
+        self.icons({"bed.101": "pot_red"})
         for name in ("pot", "pot-half", *(name + end for name in about["pictures"] for end in ("", "-half"))):
             (folder / f"{name}.png").write_bytes(RELIEF)
         for name in ("pot-guide", "pot-half-guide"):
@@ -540,6 +541,23 @@ class ValidateWallKindsTest(unittest.TestCase):
             for path in folder.iterdir() if path.name not in ("COPYING", "materials.provenance.json")
         }
         (folder / "materials.provenance.json").write_text(json.dumps({"outputs": outputs}), encoding="utf-8")
+
+    def icons(self, pictures: dict) -> None:
+        table = {"version": 1, "pictures": pictures}
+        (self.root / "materials" / "item-kinds.json").write_text(json.dumps(table), encoding="utf-8")
+
+    def test_an_old_picture_of_an_item_gets_a_new_one(self):
+        self.items()
+        self.assertEqual(self.codes(), [])
+        for pictures, found in (
+            ({"gone.101": "pot_red"}, "no-such-picture"), ({"bed.101": "gone"}, "unknown-item"),
+            ({"bed.101": {"kind": "pot_red"}}, "icon-schema"), ({"bed.101": "pot"}, "unknown-item"),
+        ):
+            with self.subTest(found):
+                self.icons(pictures)
+                self.assertEqual(self.codes(), [found])
+        (self.root / "materials" / "item-kinds.json").unlink()
+        self.assertEqual(self.codes(), ["icon-schema"])
 
     def test_items_have_both_sizes_and_a_foot(self):
         folder = self.root / "materials" / "items"

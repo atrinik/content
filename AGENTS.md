@@ -93,8 +93,9 @@
   leaves and stones from `materials/things/` a floor gets; `docs/GROUND_THINGS.md` explains it.
   `materials/object-kinds.json` says which picture from `materials/objects/` stands for an old one
   of furniture, a door, a plant, a tree or a rock (`docs/OBJECT_PICTURES.md`).
-  `materials/items/` has the pictures of items that Classic does not have
-  (`docs/ITEM_PICTURES.md`); never put those into `arch/`.
+  `materials/items/` has the pictures of items that Classic does not have, and new icons for old
+  items; `materials/item-kinds.json` says which old picture gets which
+  (`docs/ITEM_PICTURES.md`). Never put any of them into `arch/`.
 - `models3d/` has 3D models of things and `models3d/models.tsv`, which says which pictures
   they stand for; `docs/MODELS.md` explains them. `tools/validate_models.py`, part of the
   aggregate validator, checks them. They come here finished: never edit the models, the

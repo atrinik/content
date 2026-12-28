@@ -95,7 +95,9 @@ class Pictures:
         }
         self.items = set(_load(materials / "items" / "items.json")["pictures"])
         lines = (root / "models3d" / "models.tsv").read_text(encoding="utf-8").splitlines()
-        self.models = {line.split("\t")[0] for line in lines[1:]}
+        self.replaced = {line.split("\t")[0] for line in lines[1:]}
+        for table in ("object-kinds.json", "item-kinds.json"):
+            self.replaced |= _load(materials / table)["pictures"].keys()
         self.people = {
             look["animation"]
             for people in _load(root / "figures" / "choices.json")["peoples"]
@@ -185,18 +187,24 @@ def shown(fields: Mapping[str, Any], layer: str, art: Pictures) -> Optional[Show
     if layer == "living":
         who = animation or image
         return Shown(who, NEW if who in art.people else OLD, _kind(who, layer)) if who else None
-    frames = art.frames(animation, DIRECTIONS.index(fields.get("direction", "none")))
+    # A lamp that is out has an animation too, for when it burns. Players see its picture until then.
+    moves = fields.get("is_animated") or fields.get("has_directions") or not image
+    frames = art.frames(animation, DIRECTIONS.index(fields.get("direction", "none"))) if moves else []
     if frames:
         # The pictures of a gate go from open to shut.
         picture = frames[-1 if fields.get("kind") == "gate" else 0]
     else:
         picture = image or animation
+    return _seen(picture, fields, layer, art)
+
+
+def _seen(picture: str, fields: Mapping[str, Any], layer: str, art: Pictures) -> Optional[Shown]:
     if not picture or picture.startswith("trans."):
         return None
     kind, shape = _kind(picture, layer), art.wall(picture)
     if picture in art.items or (shape and _drawn_as(shape, fields, layer)):
         state = NEW
-    elif shape == "rock" or picture in art.models or (layer == "floor" and picture in art.floors):
+    elif shape == "rock" or picture in art.replaced or (layer == "floor" and picture in art.floors):
         state = WAITS
     else:
         state = OLD
@@ -307,8 +315,11 @@ class Count:
         for name in world.own:
             fields = world.fields(name)
             look = shown(fields, fields.get("layer", "sys"), art)
-            if look is not None and look not in everywhere:
-                everywhere[look] = 0
+            # Some items have another picture in a bag, which nobody sees on a map.
+            bag = _seen(fields.get("inventory_picture", ""), {}, "item", art)
+            for one in (look, bag):
+                if one is not None and one not in everywhere:
+                    everywhere[one] = 0
         self.rows = {look: Row(everywhere[look], first[look]) for look in everywhere}
 
     @cached_property

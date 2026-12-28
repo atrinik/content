@@ -8,6 +8,8 @@ both, and they are checked here too. So are the plants, leaves and stones on som
 `materials/thing-kinds.json` and `materials/things/`; docs/GROUND_THINGS.md explains these.
 The pictures of furniture, doors, plants, trees and rocks in `materials/objects/` and their table
 `materials/object-kinds.json` are checked as well; docs/OBJECT_PICTURES.md explains them.
+So are those of items, `materials/items/` and `materials/item-kinds.json`; docs/ITEM_PICTURES.md
+explains these.
 The new pictures of items in `materials/items/` are in no table, but their files are checked
 here as well; docs/ITEM_PICTURES.md explains them.
 """
@@ -47,6 +49,8 @@ THING_SCHEMA = Path("schemas/thing-kinds-v1/thing-kinds.schema.json")
 SHEET_SCHEMA = Path("schemas/thing-kinds-v1/things.schema.json")
 OBJECT_TABLE = Path("materials/object-kinds.json")
 OBJECT_SCHEMA = Path("schemas/object-kinds-v1/object-kinds.schema.json")
+ICON_TABLE = Path("materials/item-kinds.json")
+ICON_SCHEMA = Path("schemas/item-kinds-v1/item-kinds.schema.json")
 ITEM_SCHEMA = Path("schemas/item-pictures-v1/items.schema.json")
 # Files beside the table that belong to all materials.
 CREDITS = "credits.md"
@@ -489,6 +493,25 @@ def _check_items(folder: Path, schema: Mapping[str, Any], report: Report) -> set
     return files
 
 
+def _check_icons(root: Path, schema: Mapping[str, Any], report: Report) -> int:
+    """Check which new picture each old one of an item gets."""
+
+    try:
+        table = load_json(root / ICON_TABLE)
+        validate_instance(table, schema)
+        there = load_json(root / TABLE.parent / ITEMS / ITEM_LIST)["pictures"]
+    except (ContractError, KeyError, TypeError) as error:
+        report.add("icon-schema", message=str(error))
+        return 0
+    old = {path.stem for path in (root / "arch").rglob("*.png")}
+    for picture, new in table["pictures"].items():
+        if picture not in old:
+            report.add("no-such-picture", picture=picture)
+        if new not in there:
+            report.add("unknown-item", picture=picture, item=new)
+    return len(table["pictures"])
+
+
 def _check_files(
     root: Path, table: Mapping[str, Any], sheet: Mapping[str, Any],
     objects: Mapping[str, Mapping[str, Any]], schema: Mapping[str, Any],
@@ -551,6 +574,7 @@ def _check_files(
         files = _check_items(items, item_schema, report)
         _check_record(items, f"{ITEMS}/", files | {CREDITS}, report)
         expected |= {f"{ITEMS}/{file}" for file in files | set(SHARED_FILES)}
+        expected.add(ICON_TABLE.name)
 
     for path in sorted(folder.rglob("*")):
         file = path.relative_to(folder).as_posix()
@@ -659,8 +683,9 @@ def validate(root: Path, schema_root: Path = ROOT) -> dict[str, Any]:
     try:
         schemas = [load_json(schema_root / path) for path in (
             SCHEMA, MATERIAL_SCHEMA, GROUND_SCHEMA, THING_SCHEMA, SHEET_SCHEMA, ITEM_SCHEMA, OBJECT_SCHEMA,
+            ICON_SCHEMA,
         )]
-        schema, material_schema, ground_schema, thing_schema, sheet_schema, item_schema, object_schema = schemas
+        schema, material_schema, ground_schema, thing_schema, sheet_schema, item_schema, object_schema, icon_schema = schemas
         unsupported = set().union(*map(_unsupported, schemas))
         if unsupported:
             raise ContractError(f"unsupported schema keywords: {sorted(unsupported)}")
@@ -696,6 +721,8 @@ def validate(root: Path, schema_root: Path = ROOT) -> dict[str, Any]:
         )
         if len(objects) == len(OBJECT_SHEETS):
             scan["objects"] = _check_objects(root, objects, object_schema, report)
+        if (root / TABLE.parent / ITEMS).is_dir():
+            scan["icons"] = _check_icons(root, icon_schema, report)
         if (root / TABLE.parent / GROUND).is_dir():
             grounds = _check_floors(root, table, ground_schema, report)
             scan["floors"] = len(grounds or {})

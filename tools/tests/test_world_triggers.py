@@ -343,7 +343,7 @@ class ChangeTests(SmallWorld):
                 else:
                     with self.assertRaises(ConversionError):
                         changes.changed(b"one or", "a.xml")
-        # Findings name no lines of maps.
+        # Findings of talks name no lines of maps.
         change = {"file": "maps/a", "old": "one\n", "new": "one\ntwo\n"}
         with mock.patch.object(changes, "changes", lambda: [change]):
             self.assertEqual(changes.changed(b"one\n", "maps/a"), b"one\ntwo\n")

@@ -31,7 +31,7 @@ def changed(text: bytes, file: str) -> bytes:
             old, new = (change[key].encode() for key in ("old", "new"))
             if text.count(old) != 1:
                 raise ConversionError(f"{CHANGES_FILE.name}: not once in {file}: {old!r}")
-            # Findings name lines of talks, so those must stay where they are.
+            # Findings name lines of talks, so those must stay where they are. Lines of maps are only in errors.
             if file.endswith(".xml") and old.count(b"\n") != new.count(b"\n"):
                 raise ConversionError(f"{CHANGES_FILE.name}: other lines in {file}: {old!r}")
             text = text.replace(old, new)

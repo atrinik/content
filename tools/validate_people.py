@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Check figures/people.json, which says what people of the world look like.
 
-`people` has the children and teens, on whom no item shows, and `adults` grown people. Nobody can
-choose any of these looks. docs/FIGURES.md explains the file.
+`people` has the children and teens, on whom no item shows, and `adults` grown people. Players
+never have the animations of either. docs/FIGURES.md explains the file.
 """
 
 from __future__ import annotations
@@ -35,8 +35,7 @@ CLOTHES = 3
 LIKE_SKIN = frozenset({"walnut", "sand", "bone", "rose", "rust"})
 # The sleeves of a dress lie beside its own colour, so they may be light.
 SLEEVES, LIGHT = 1, "bone"
-# What every adult wears, and what goes into the hands instead.
-ALWAYS = frozenset({"shirt", "trousers", "boots"})
+# What goes into the hands, and where it shows.
 HELD = {"weapon": "weapon", "ranged": "bow"}
 # How much of one person a client draws, with the body.
 MOST_PARTS = 20
@@ -133,7 +132,10 @@ def _check_chosen(chosen: Mapping[str, str], shapes: Mapping[str, Any], choices:
         option = options[name]
         found = next((one for one in option["values"] if one["name"] == value), None)
         if value == "none":
-            if not any(row["option"] == option["number"] and 0 in row["values"] for row in offered):
+            # A colour that is not chosen is simply not in the list.
+            if option["kind"] != "shape" or not any(
+                row["option"] == option["number"] and 0 in row["values"] for row in offered
+            ):
                 yield {"code": "none-does-not-fit", "option": name}
         elif found is None:
             yield {"code": "unknown-value", "option": name, "value": value}
@@ -150,8 +152,7 @@ def _count_chosen(chosen: Mapping[str, str], own: Collection[int], choices: Mapp
         value = chosen.get(option["name"])
         if option["kind"] != "shape" or value == "none" or (value is None and option["number"] not in own):
             continue
-        layers = (chosen.get(names[layer["coloured_by"]], "none") for layer in option.get("layers", ()))
-        count += 1 + sum(layer != "none" for layer in layers)
+        count += 1 + sum(names[layer["coloured_by"]] in chosen for layer in option.get("layers", ()))
     return count
 
 
@@ -160,6 +161,8 @@ def check_adults(
     figures: Mapping[str, Mapping[str, Any]],
     looks: Mapping[str, Any],
     choices: Mapping[str, Any],
+    outfits: Mapping[str, Any],
+    sitting: Collection[str],
     others: Collection[str],
 ) -> list[Finding]:
     """Compare grown people with the pieces of their bodies, what players choose and what items look like."""
@@ -171,21 +174,35 @@ def check_adults(
         if look["figure"] not in figures or look["figure"] not in looks["bodies"]:
             found += [{**one, "who": who} for one in [*wrong, {"code": "unknown-figure"}]]
             continue
+        if look["figure"] not in sitting:
+            wrong.append({"code": "cannot-sit"})
         shapes = figures[look["figure"]]
         body, roles = Body({"shapes": shapes}), looks["bodies"][look["figure"]]
         wrong += _check_chosen(look["chosen"], shapes, choices)
+        # Hair, beard, ears, horns and tail are chosen, not worn.
+        grown = {
+            shapes[value["shape"]]["place"]
+            for option in choices["options"] if option["kind"] == "shape"
+            for value in option["values"] if value["shape"] in shapes
+        }
         shown: set[str] = set()
         for field, lines in (("wears", look["wears"]), *((held, [look[held]]) for held in HELD if held in look)):
             for line in lines:
-                for place in _places(line, body, roles, looks):
+                places = list(_places(line, body, roles, looks))
+                if not places:
+                    wrong.append({"code": "shows-nothing", "field": field, "line": line})
+                for place in places:
                     if not isinstance(place, str):
                         wrong.append(place)
                         continue
-                    if place != HELD[field] if field in HELD else place in HELD.values():
+                    if place != HELD[field] if field in HELD else place in {*HELD.values(), *grown}:
                         wrong.append({"code": "not-for-this-place", "field": field, "place": place})
                     shown.add(place)
-        if ALWAYS - shown:
-            wrong.append({"code": "without-clothes", "places": sorted(ALWAYS - shown)})
+        # As many pieces as the plain clothes of this body have, which leave no gap.
+        plain = outfits["areas"][outfits["bodies"].get(look["figure"], {"outfits": look["figure"]})["outfits"]]
+        missing = {shapes[piece]["place"] for piece in plain} - shown
+        if missing:
+            wrong.append({"code": "without-clothes", "places": sorted(missing)})
         parts = 1 + len(shown) + _count_chosen(look["chosen"], own.get(look["figure"], ()), choices)
         if parts > MOST_PARTS:
             wrong.append({"code": "too-many-parts", "parts": parts})
@@ -214,13 +231,13 @@ def validate(root: Path) -> dict[str, Any]:
         table = load_json(root / PEOPLE)
         validate_instance(table, load_json(root / SCHEMA))
         folder = root / FIGURES
-        choices = load_json(folder / "choices.json")
+        choices, outfits = (load_json(folder / name) for name in ("choices.json", "outfits.json"))
         figures = {
             path.name: {end: read_figure(path / (path.name + end))[0] for end in SIZES}
             for path in folders_of_people(folder)
         }
         diagnostics += check(
-            table["people"], figures, load_json(folder / "outfits.json"), choices
+            table["people"], figures, outfits, choices
         )
         adults = table.get("adults", {})
         others = {
@@ -228,7 +245,9 @@ def validate(root: Path) -> dict[str, Any]:
             *load_json(folder / "creatures.json")["creatures"],
             *(row["animation"] for one in choices["peoples"] for row in one["animations"]),
         }
-        diagnostics += check_adults(adults, read_shapes(root), load_json(folder / "looks.json"), choices, others)
+        looks = load_json(folder / "looks.json")
+        sitting = {name for name, body in load_json(folder / "bodies.json")["bodies"].items() if "sits" in body}
+        diagnostics += check_adults(adults, read_shapes(root), looks, choices, outfits, sitting, others)
         pictures = {path.stem for path in (root / "arch").rglob("*.png")}
         diagnostics += check_images({**table["people"], **adults}, load_animations(root), pictures)
         scan.update(people=len(table["people"]), adults=len(adults))

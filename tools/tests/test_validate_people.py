@@ -101,10 +101,13 @@ class AdultsTest(unittest.TestCase):
     def setUpClass(cls):
         folder = ROOT / FIGURES
         cls.shapes = read_shapes(ROOT)
-        cls.looks, cls.choices = (load_json(folder / name) for name in ("looks.json", "choices.json"))
+        cls.looks, cls.choices, cls.outfits = (
+            load_json(folder / name) for name in ("looks.json", "choices.json", "outfits.json")
+        )
         cls.real = load_json(ROOT / PEOPLE)["adults"]
 
     def setUp(self):
+        self.sitting = {"thelra_man", "thelra_woman"}
         self.look = {
             "figure": "thelra_man",
             "chosen": {"skin": "fawn", "hair_style": "long", "hair_colour": "white", "tail": "long"},
@@ -113,11 +116,14 @@ class AdultsTest(unittest.TestCase):
         }
 
     def codes(self, others=()) -> set[str]:
-        return {found["code"] for found in check_adults({"bo": self.look}, self.shapes, self.looks, self.choices, others)}
+        found = check_adults({"bo": self.look}, self.shapes, self.looks, self.choices, self.outfits, self.sitting, others)
+        return {one["code"] for one in found}
 
     def test_a_look_that_fits(self):
         self.assertEqual(self.codes(), set())
         self.assertEqual(self.codes({"bo"}), {"in-another-list-as-well"})
+        self.sitting.remove("thelra_man")
+        self.assertEqual(self.codes(), {"cannot-sit"})
 
     def test_the_thelra_of_the_world(self):
         # As the owner has chosen them: the usual ears, a tail for about half of them, and no horns.
@@ -139,6 +145,7 @@ class AdultsTest(unittest.TestCase):
             ("ears", "round_large", "unknown-piece"),
             ("ears", "none", "none-does-not-fit"),
             ("skin", "none", "none-does-not-fit"),
+            ("streaks", "none", "none-does-not-fit"),
         ):
             with self.subTest(option=option, value=value):
                 before = dict(self.look["chosen"])
@@ -156,6 +163,9 @@ class AdultsTest(unittest.TestCase):
             (["gloves", "woad", "woad"], "number-of-colours"),
             (["gloves", "green"], "unknown-colour"),
             (["staff", "walnut", "walnut", "gold"], "not-for-this-place"),
+            (["hair_long", "woad"], "not-for-this-place"),
+            (["tail", "woad", "woad"], "not-for-this-place"),
+            ("crossbow", "shows-nothing"),
         ):
             with self.subTest(line=line):
                 self.look["wears"].append(line)
@@ -175,6 +185,11 @@ class AdultsTest(unittest.TestCase):
             taken = self.look["wears"].pop(number)
             self.assertEqual(self.codes(), {"without-clothes"})
             self.look["wears"].insert(number, taken)
+        # The arms of a woman end where her gloves begin.
+        self.look["figure"] = "thelra_woman"
+        self.assertEqual(self.codes(), {"without-clothes"})
+        self.look["wears"].append(["gloves", "walnut"])
+        self.assertEqual(self.codes(), set())
 
     def test_nobody_has_more_parts_than_a_client_draws(self):
         # The body, four pieces of clothes, a staff, hair, ears and a tail are nine. Then two layers, a beard and horns.

@@ -306,14 +306,17 @@ shows says nothing about what one can win from them.
 | Field | What it says |
 | --- | --- |
 | `image` | The old picture, for an animation that the art does not have |
-| `figure` | The body of a player |
-| `chosen` | What a player could [choose](#what-players-can-choose): the names of options in `choices.json`, each with the name of one of its values, or `none`. What is not there is as for a player who has chosen nothing. Skin, hair style and its colour are always there. The body is not, because `figure` says it |
+| `figure` | The body of a player, which can sit |
+| `chosen` | What a player could [choose](#what-players-can-choose): the names of options in `choices.json`, each with the name of one of its values. A shape can also be `none`. What is not there is as for a player who has chosen nothing. Skin, hair style and its colour are always there. The body is not, because `figure` says it |
 | `wears` | The name of an item in `looks.json`, or a line as there: a role or piece, and then its colours. The first at a place shows |
 | `weapon`, `ranged` | What is in the hands, in the same way |
 
-- **Everybody wears shirt, trousers and boots,** so nobody is ever without clothes.
+- **Everybody wears what the plain clothes of the body have:** shirt, trousers and boots, and women gloves as
+  well. So nobody is ever without clothes, and no gap shows.
 - **One animation is one look.** Whoever should look different needs an animation of their own.
-- Nobody can look like this by choice, and an animation is only in one of the lists.
+- **Players never have these animations,** and an animation is only in one of the lists.
+- The check compares shapes with what the body has. Any colour in `choices.json` is allowed, also one that
+  the people is not offered.
 
 The 37 thelra of the world are the first. The converted world does not have these animations yet, so
 nothing shows them.
@@ -556,7 +559,8 @@ A test keeps the man and the woman as they are.
 - clothes in a colour that is close to a skin
 - a child or teen in `choices.json`
 - a name in `adults` that is not there, or a value, item, piece or number of colours that does not fit
-- an adult without shirt, trousers or boots, with more than 20 parts, or with another list that has them too
+- hair, ears or a tail among the clothes, or an item that has no picture on a figure
+- an adult without a piece that the plain clothes of the body have, with more than 20 parts, or with another list that has them too
 - an animation that the art does not have, without an old `image`, or an `image` where it has one
 
 `python3 tools/validate_creatures.py --check` is part of it too. For the figures and the 3D models of

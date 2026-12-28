@@ -64,12 +64,9 @@ GROUND = "ground"
 # The folder with the pictures of things on the ground, and the file that describes them.
 THINGS = "things"
 SHEET = "ground-things.json"
-# The folder with the pictures of furniture, plants, lamps, ships, stairs and more, and what describes them.
+# The folder with the pictures of furniture, plants, lamps, ships, stairs and more. Every list in it but the
+# record describes a sheet.
 OBJECTS = "objects"
-OBJECT_SHEETS = (
-    "indoors.json", "outdoors.json", "ship-and-more.json", "ship-hull-and-masts.json", "stairs-and-bridges.json",
-    "firs.json",
-)
 # The folder with the new pictures of items, and the file that describes them.
 ITEMS = "items"
 ITEM_LIST = "items.json"
@@ -467,6 +464,13 @@ def _check_objects(
     return len(table["pictures"]), len(mixes["pictures"])
 
 
+def _object_lists(root: Path) -> list[str]:
+    """Return the names of the lists that describe the sheets of objects."""
+
+    folder = root / TABLE.parent / OBJECTS
+    return sorted(path.name for path in folder.glob("*.json") if path.name != RECORD)
+
+
 def _check_sheets(folder: Path, about: str, sheet: Mapping[str, Any], report: Report) -> set[str]:
     """Check the pictures of things and where they are, and return the names of the files."""
 
@@ -652,7 +656,7 @@ def _check_files(
         files = set()
         for about, described in objects.items():
             files |= _check_sheets(pictured, about, described, report)
-        if len(objects) < len(OBJECT_SHEETS):  # Already a finding, as above.
+        if len(objects) < len(_object_lists(root)):  # Already a finding, as above.
             files = {path.name for path in pictured.iterdir()} - set(SHARED_FILES)
         else:
             _check_record(pictured, f"{OBJECTS}/", files | {CREDITS}, report)
@@ -806,7 +810,7 @@ def validate(root: Path, schema_root: Path = ROOT) -> dict[str, Any]:
                 report.add("sheet-schema", message=str(error))
         objects: dict[str, dict[str, Any]] = {}
         pictured = root / TABLE.parent / OBJECTS
-        for about in OBJECT_SHEETS if pictured.is_dir() else ():
+        for about in _object_lists(root):
             try:
                 described = load_json(pictured / about)
                 validate_instance(described, sheet_schema)
@@ -816,7 +820,7 @@ def validate(root: Path, schema_root: Path = ROOT) -> dict[str, Any]:
         scan["materials_ready"], scan["ground"] = _check_files(
             root, table, sheet, objects, material_schema, item_schema, water_schema, report
         )
-        if len(objects) == len(OBJECT_SHEETS):
+        if pictured.is_dir() and len(objects) == len(_object_lists(root)):
             scan["objects"], scan["mixes"] = _check_objects(root, objects, object_schema, mix_schema, report)
         if (root / TABLE.parent / ITEMS).is_dir():
             scan["icons"] = _check_icons(root, icon_schema, report)

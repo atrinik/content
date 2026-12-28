@@ -3791,7 +3791,7 @@
       "rationale": "Rendered Portu Baserrian in the berri_lur batch; neutral map-local fill preserves the outdoor ambient hierarchy while explicit emitters carry the scene's art cues.",
       "visible_neutral": {},
       "art_overrides": {},
-      "semantic_sha256": "e0450d6ac7039e8a1211108f2311900f02bec6015b49b0650de9c9e44dc62847"
+      "semantic_sha256": "d77d59df8904162f4e662469d871d47aabe8648f0fe32b4fbf5fc2def03e651f"
     },
     "maps/shattered_islands/world_13_64": {
       "uncolored_disposition": "neutral",

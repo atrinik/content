@@ -725,60 +725,6 @@
     }
    ]
   },
-  "door-wood-east-edge-looks-east": {
-   "lies": false,
-   "variants": [
-    {
-     "full": [194, 2, 94, 134, 21, 102],
-     "half": [210, 2, 50, 69, 12, 52]
-    }
-   ]
-  },
-  "door-wood-east-edge-looks-west": {
-   "lies": false,
-   "variants": [
-    {
-     "full": [290, 2, 93, 134, 21, 102],
-     "half": [158, 2, 50, 69, 12, 52]
-    }
-   ]
-  },
-  "door-wood-north-edge-looks-north": {
-   "lies": false,
-   "variants": [
-    {
-     "full": [480, 2, 93, 133, 21, 122],
-     "half": [2, 2, 50, 69, 12, 62]
-    }
-   ]
-  },
-  "door-wood-south-edge-looks-north": {
-   "lies": false,
-   "variants": [
-    {
-     "full": [2, 2, 94, 134, 62, 102],
-     "half": [54, 2, 50, 69, 32, 52]
-    }
-   ]
-  },
-  "door-wood-south-edge-looks-south": {
-   "lies": false,
-   "variants": [
-    {
-     "full": [98, 2, 94, 134, 62, 102],
-     "half": [106, 2, 50, 69, 32, 52]
-    }
-   ]
-  },
-  "door-wood-west-edge-looks-east": {
-   "lies": false,
-   "variants": [
-    {
-     "full": [385, 2, 93, 134, 62, 122],
-     "half": [262, 2, 50, 69, 32, 62]
-    }
-   ]
-  },
   "shelf-books-east": {
    "lies": false,
    "variants": [

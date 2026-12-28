@@ -1,0 +1,162 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [777, 772],
+   "color": "willow-and-burnt-trees.png",
+   "relief": "willow-and-burnt-trees-relief.png"
+  },
+  "half": {
+   "size": [411, 397],
+   "color": "willow-and-burnt-trees-half.png",
+   "relief": "willow-and-burnt-trees-half-relief.png"
+  }
+ },
+ "kinds": {
+  "burnt-stump-in-snow": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [682, 524, 91, 98, 44, 74],
+     "half": [359, 270, 48, 51, 23, 38]
+    }
+   ]
+  },
+  "burnt-stump-low": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [589, 524, 91, 98, 44, 74],
+     "half": [309, 270, 48, 51, 23, 38]
+    }
+   ]
+  },
+  "burnt-stump-with-roots": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [461, 524, 126, 101, 64, 72],
+     "half": [242, 270, 65, 53, 33, 37]
+    }
+   ]
+  },
+  "burnt-tree-1": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 141, 259, 62, 229],
+     "half": [2, 2, 73, 132, 32, 116]
+    }
+   ]
+  },
+  "burnt-tree-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [295, 263, 117, 256, 61, 223],
+     "half": [155, 136, 61, 131, 32, 113]
+    }
+   ]
+  },
+  "burnt-tree-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [431, 2, 124, 259, 61, 226],
+     "half": [227, 2, 65, 132, 32, 114]
+    }
+   ]
+  },
+  "burnt-tree-snow-1": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [145, 2, 141, 259, 62, 229],
+     "half": [77, 2, 73, 132, 32, 116]
+    }
+   ]
+  },
+  "burnt-tree-snow-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [414, 263, 117, 256, 61, 223],
+     "half": [218, 136, 61, 131, 32, 113]
+    }
+   ]
+  },
+  "burnt-tree-snow-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [557, 2, 124, 259, 61, 226],
+     "half": [294, 2, 65, 132, 32, 114]
+    }
+   ]
+  },
+  "burnt-tree-white-1": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [288, 2, 141, 259, 62, 229],
+     "half": [152, 2, 73, 132, 32, 116]
+    }
+   ]
+  },
+  "burnt-tree-white-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [533, 263, 117, 256, 61, 223],
+     "half": [281, 136, 61, 131, 32, 113]
+    }
+   ]
+  },
+  "burnt-tree-white-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 263, 124, 259, 61, 226],
+     "half": [2, 136, 65, 132, 32, 114]
+    }
+   ]
+  },
+  "burnt-trunk-ivy": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [370, 524, 89, 179, 43, 154],
+     "half": [193, 270, 47, 91, 23, 78]
+    }
+   ]
+  },
+  "willow-with-roots": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 524, 171, 246, 91, 216],
+     "half": [2, 270, 88, 125, 47, 109]
+    }
+   ]
+  },
+  "willow-with-roots-b": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [128, 263, 165, 258, 87, 220],
+     "half": [69, 136, 84, 131, 44, 111]
+    }
+   ]
+  },
+  "willow-with-roots-c": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [175, 524, 193, 239, 88, 203],
+     "half": [92, 270, 99, 122, 45, 103]
+    }
+   ]
+  }
+ }
+}

@@ -2092,7 +2092,7 @@ arch water_lt
 x 15
 y 6
 end
-arch ship_hull_se_high
+arch ship_hull_prow_e_rear_1
 x 15
 y 6
 end

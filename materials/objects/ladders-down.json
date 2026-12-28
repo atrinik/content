@@ -1,0 +1,54 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [164, 94],
+   "color": "ladders-down.png",
+   "relief": "ladders-down-relief.png"
+  },
+  "half": {
+   "size": [88, 52],
+   "color": "ladders-down-half.png",
+   "relief": "ladders-down-half-relief.png"
+  }
+ },
+ "kinds": {
+  "shaft-round-ladder-north-low": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 55, 64, 37, 32, 20],
+     "half": [2, 31, 34, 19, 17, 10]
+    }
+   ]
+  },
+  "shaft-round-ladder-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 64, 51, 32, 34],
+     "half": [2, 2, 34, 27, 17, 18]
+    }
+   ]
+  },
+  "shaft-round-ladder-west-low": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [68, 55, 64, 37, 32, 20],
+     "half": [38, 31, 34, 19, 17, 10]
+    }
+   ]
+  },
+  "shaft-square-ladder-west-low": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [68, 2, 92, 48, 46, 24],
+     "half": [38, 2, 48, 25, 24, 13]
+    }
+   ]
+  }
+ }
+}

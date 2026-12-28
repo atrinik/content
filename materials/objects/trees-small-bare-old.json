@@ -1,0 +1,342 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [1305, 1265],
+   "color": "trees-small-bare-old.png",
+   "relief": "trees-small-bare-old-relief.png"
+  },
+  "half": {
+   "size": [667, 653],
+   "color": "trees-small-bare-old-half.png",
+   "relief": "trees-small-bare-old-half-relief.png"
+  }
+ },
+ "kinds": {
+  "apple-tree": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [437, 937, 117, 155, 53, 137],
+     "half": [293, 480, 61, 80, 28, 70]
+    }
+   ]
+  },
+  "birch-small-b-blue": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [675, 937, 83, 151, 44, 135],
+     "half": [405, 480, 44, 77, 23, 68]
+    }
+   ]
+  },
+  "birch-small-b-green": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [1195, 937, 84, 143, 39, 127],
+     "half": [2, 578, 44, 73, 21, 64]
+    }
+   ]
+  },
+  "birch-small-blue": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [1111, 937, 82, 144, 43, 128],
+     "half": [587, 480, 44, 74, 23, 65]
+    }
+   ]
+  },
+  "birch-small-green": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 1125, 79, 138, 33, 122],
+     "half": [48, 578, 42, 71, 18, 62]
+    }
+   ]
+  },
+  "cypress-b-green": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [938, 937, 83, 148, 36, 128],
+     "half": [542, 480, 43, 76, 19, 65]
+    }
+   ]
+  },
+  "cypress-b-olive": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [1023, 937, 86, 147, 38, 128],
+     "half": [496, 480, 44, 76, 19, 65]
+    }
+   ]
+  },
+  "cypress-green": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [760, 937, 91, 149, 40, 129],
+     "half": [356, 480, 47, 77, 21, 65]
+    }
+   ]
+  },
+  "cypress-olive": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [853, 937, 83, 148, 35, 129],
+     "half": [451, 480, 43, 77, 18, 66]
+    }
+   ]
+  },
+  "orange-tree": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [556, 937, 117, 155, 53, 137],
+     "half": [229, 480, 62, 80, 28, 70]
+    }
+   ]
+  },
+  "sapling": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [152, 1125, 59, 95, 26, 82],
+     "half": [130, 578, 32, 50, 14, 42]
+    }
+   ]
+  },
+  "sapling-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [83, 1125, 67, 102, 32, 88],
+     "half": [92, 578, 36, 53, 17, 45]
+    }
+   ]
+  },
+  "sapling-flat": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [213, 1125, 74, 70, 29, 57],
+     "half": [164, 578, 41, 38, 16, 30]
+    }
+   ]
+  },
+  "sapling-small": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [366, 1125, 69, 67, 24, 54],
+     "half": [249, 578, 37, 35, 13, 28]
+    }
+   ]
+  },
+  "shrub-tree-b-orange": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [1124, 712, 135, 189, 57, 174],
+     "half": [587, 364, 70, 97, 30, 88]
+    }
+   ]
+  },
+  "shrub-tree-b-pale": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [162, 937, 139, 184, 72, 168],
+     "half": [85, 480, 72, 94, 37, 85]
+    }
+   ]
+  },
+  "shrub-tree-b-pale-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 937, 158, 186, 83, 171],
+     "half": [2, 480, 81, 96, 42, 87]
+    }
+   ]
+  },
+  "shrub-tree-b-yellow": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [331, 712, 151, 196, 83, 178],
+     "half": [173, 364, 78, 101, 43, 90]
+    }
+   ]
+  },
+  "shrub-tree-orange": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [484, 712, 166, 191, 81, 177],
+     "half": [253, 364, 86, 97, 42, 89]
+    }
+   ]
+  },
+  "shrub-tree-pale": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [819, 712, 154, 190, 81, 176],
+     "half": [428, 364, 79, 97, 41, 89]
+    }
+   ]
+  },
+  "shrub-tree-pale-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [652, 712, 165, 190, 86, 176],
+     "half": [341, 364, 85, 97, 44, 89]
+    }
+   ]
+  },
+  "shrub-tree-yellow": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [975, 712, 147, 189, 71, 175],
+     "half": [509, 364, 76, 97, 37, 89]
+    }
+   ]
+  },
+  "tree-ancient-moss": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [1033, 2, 270, 357, 113, 287],
+     "half": [528, 2, 137, 182, 58, 145]
+    }
+   ]
+  },
+  "tree-ancient-moss-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [272, 396, 263, 300, 124, 277],
+     "half": [141, 202, 134, 152, 63, 139]
+    }
+   ]
+  },
+  "tree-ancient-moss-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 396, 268, 314, 116, 291],
+     "half": [2, 202, 137, 160, 59, 147]
+    }
+   ]
+  },
+  "tree-ancient-rocks": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [537, 396, 172, 264, 80, 217],
+     "half": [277, 202, 88, 134, 41, 109]
+    }
+   ]
+  },
+  "tree-ancient-rocks-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [884, 396, 185, 228, 91, 209],
+     "half": [456, 202, 95, 117, 47, 106]
+    }
+   ]
+  },
+  "tree-ancient-rocks-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [711, 396, 171, 264, 76, 220],
+     "half": [367, 202, 87, 134, 39, 111]
+    }
+   ]
+  },
+  "tree-bare": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [169, 712, 160, 223, 86, 202],
+     "half": [89, 364, 82, 114, 44, 102]
+    }
+   ]
+  },
+  "tree-bare-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 712, 165, 223, 84, 205],
+     "half": [2, 364, 85, 114, 44, 104]
+    }
+   ]
+  },
+  "tree-bare-small": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [289, 1125, 75, 67, 29, 54],
+     "half": [207, 578, 40, 35, 16, 28]
+    }
+   ]
+  },
+  "tree-blossom": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [1071, 396, 167, 225, 91, 204],
+     "half": [553, 202, 86, 115, 47, 103]
+    }
+   ]
+  },
+  "tree-giant": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 385, 392, 222, 365],
+     "half": [2, 2, 195, 198, 112, 184]
+    }
+   ]
+  },
+  "tree-giant-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [389, 2, 323, 384, 145, 352],
+     "half": [199, 2, 164, 194, 74, 177]
+    }
+   ]
+  },
+  "tree-giant-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [714, 2, 317, 383, 171, 354],
+     "half": [365, 2, 161, 193, 87, 178]
+    }
+   ]
+  },
+  "twig-bush": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [303, 937, 132, 171, 70, 157],
+     "half": [159, 480, 68, 87, 36, 79]
+    }
+   ]
+  }
+ }
+}

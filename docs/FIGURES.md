@@ -96,7 +96,8 @@ Two more sets of actions can stand beside those for standing and [sitting](#sitt
 - **They may lack pieces.** `shapes` and `parts` of the figure file name all that it has. If somebody wears one
   thing that is not there, take the whole person from the figure file for standing, and never mix the two.
   With a bow, the weapon and the shield don't count: the bow takes the place of the one and hides the other.
-- **What they have is the same** as in the figure file for standing: places, areas for dyes and rules.
+- **What they have is the same** as in the figure file for standing: areas for dyes and rules. All places are
+  there, even those that no piece of the set uses. Only `plain` is missing where the set lacks that piece.
 - **The box and `feet` are their own,** since a drawn bow is wide.
 - **The arrow flies off** at the point `arrow` of `bow`, in the first picture of `shoot`. In the other
   pictures of `shoot` the point is `null`, and the other actions don't have it.
@@ -564,6 +565,7 @@ release uses another version of tar or gzip.
   the people have
 - a [smaller set](#smaller-sets) in which a piece, place or body is not as in the figure file for standing. It
   may lack pieces, and not everybody needs one
+- a smaller set in which `wears` or `instead` names a piece that it lacks
 - a set with a bow of a child or teen, with other actions, without a bow, or in which the point `arrow` is not
   there in exactly the first picture of `shoot`, from all sides
 - a part that has other pieces, places, `pixels`, `frame` or `feet` than its figure file says, a

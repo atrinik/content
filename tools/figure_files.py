@@ -33,6 +33,8 @@ PLAIN = frozenset(
 )
 CHOICES = "choices.json"  # Beside the folders of the bodies.
 CREATURES = "creatures.json"  # There too.
+# Sets of actions that may lack pieces: somebody on a seat, and with a bow ready.
+SEAT, BOW = SMALLER_SETS = (".seat", ".shoot")
 # `hair_braid_tips` belongs to `hair_braid`. All other names are pieces of their own.
 STYLES = ("hair_",)
 
@@ -224,6 +226,13 @@ def folders_of_people(figures: Path) -> list[Path]:
     except (ContractError, OSError, KeyError, TypeError):
         creatures = set()
     return sorted(path for path in figures.glob("*") if path.is_dir() and path.name not in creatures)
+
+
+def is_smaller_set(path: Path) -> bool:
+    """Whether a figure file may lack pieces that the other ones of its body have."""
+
+    actions = path.name.removeprefix(path.parent.name).removesuffix(".figure.json").removesuffix(".half")
+    return actions in SMALLER_SETS
 
 
 def own_shapes(figures: Path, body: str) -> frozenset[str]:

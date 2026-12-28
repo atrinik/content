@@ -1,0 +1,198 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [408, 327],
+   "color": "flags.png",
+   "relief": "flags-relief.png"
+  },
+  "half": {
+   "size": [227, 176],
+   "color": "flags-half.png",
+   "relief": "flags-half-relief.png"
+  }
+ },
+ "kinds": {
+  "flag-brown-narrow-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [116, 220, 46, 103, 0, 86],
+     "half": [124, 119, 24, 53, 0, 44]
+    }
+   ]
+  },
+  "flag-brown-narrow-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [164, 220, 45, 103, 45, 86],
+     "half": [98, 119, 24, 53, 24, 44]
+    }
+   ]
+  },
+  "flag-eagle-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [269, 220, 55, 99, 2, 90],
+     "half": [183, 119, 30, 52, 2, 46]
+    }
+   ]
+  },
+  "flag-eagle-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [211, 220, 56, 99, 53, 90],
+     "half": [150, 119, 31, 52, 28, 46]
+    }
+   ]
+  },
+  "flag-eye-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 56, 109, 0, 91],
+     "half": [2, 2, 30, 58, 1, 47]
+    }
+   ]
+  },
+  "flag-eye-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [60, 2, 55, 109, 55, 91],
+     "half": [34, 2, 30, 57, 29, 47]
+    }
+   ]
+  },
+  "flag-flame-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [117, 2, 56, 108, 0, 91],
+     "half": [66, 2, 30, 57, 1, 47]
+    }
+   ]
+  },
+  "flag-flame-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [233, 2, 55, 108, 53, 90],
+     "half": [98, 2, 30, 56, 28, 46]
+    }
+   ]
+  },
+  "flag-hammer-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [175, 2, 56, 108, 2, 90],
+     "half": [162, 2, 30, 56, 2, 46]
+    }
+   ]
+  },
+  "flag-hammer-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [290, 2, 55, 108, 53, 90],
+     "half": [130, 2, 30, 56, 28, 46]
+    }
+   ]
+  },
+  "flag-serpent-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [234, 113, 55, 105, 2, 90],
+     "half": [134, 62, 30, 55, 2, 46]
+    }
+   ]
+  },
+  "flag-serpent-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [347, 2, 56, 105, 53, 90],
+     "half": [194, 2, 31, 55, 28, 46]
+    }
+   ]
+  },
+  "flag-tree-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [348, 113, 55, 105, 2, 90],
+     "half": [2, 119, 30, 55, 2, 46]
+    }
+   ]
+  },
+  "flag-tree-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [60, 113, 56, 105, 53, 90],
+     "half": [35, 62, 31, 55, 28, 46]
+    }
+   ]
+  },
+  "flag-violet-red-stripe-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [291, 113, 55, 105, 2, 90],
+     "half": [166, 62, 30, 55, 2, 46]
+    }
+   ]
+  },
+  "flag-violet-red-stripe-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 113, 56, 105, 53, 90],
+     "half": [2, 62, 31, 55, 28, 46]
+    }
+   ]
+  },
+  "flag-volcano-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 220, 55, 105, 2, 90],
+     "half": [34, 119, 30, 55, 2, 46]
+    }
+   ]
+  },
+  "flag-volcano-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [118, 113, 56, 105, 53, 90],
+     "half": [68, 62, 31, 55, 28, 46]
+    }
+   ]
+  },
+  "flag-waves-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [59, 220, 55, 105, 2, 90],
+     "half": [66, 119, 30, 55, 2, 46]
+    }
+   ]
+  },
+  "flag-waves-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [176, 113, 56, 105, 53, 90],
+     "half": [101, 62, 31, 55, 28, 46]
+    }
+   ]
+  }
+ }
+}

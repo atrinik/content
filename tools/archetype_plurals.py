@@ -33,6 +33,12 @@ RECOVERY_JOURNAL_PENDING_PATH = Path(
     "build/archetype-plural-migration-recovery-v1.pending"
 )
 REVIEWED_MANIFEST_SHA256 = "8d8f68c7e46787f5142f54d83afab77f10b5e1119ca71080031ce6eeabd7fe67"
+# Archetypes of the reviewed catalog that were deleted on purpose. No map used them.
+REMOVED = frozenset((
+    "cactus", "cactus6", "cactus7", "cactus8", "cactus9", "cactus10", "cactus11", "cactus12", "cactus13",
+    "tree30", "tree_a_09", "tree_a_10", "tree_a_11", "tree_a_12", "tree_a_13", "tree_a_14", "tree_a_15",
+    "tree_a_16", "tree_big5_winter", "tree_big6", "tree_big8", "tree_big8b", "tree_huge3",
+))
 LINES = {
     "1.x": {
         "baseline_sha": "b8cbdbf42eab4321ee63069b8702c2b83de10c6c",
@@ -489,10 +495,14 @@ def _checked_rows(
     by_id = {row["archetype_id"]: row for row in rows}
     actual_ids = set(entries)
     expected_ids = set(by_id)
-    if expected_ids - actual_ids or (not allow_new and actual_ids - expected_ids):
+    unexpected = actual_ids - expected_ids
+    if allow_new:
+        expected_ids -= REMOVED
+        unexpected = actual_ids & REMOVED
+    if expected_ids - actual_ids or unexpected:
         raise PluralMigrationError(
             "catalog ID drift: missing={}, unexpected={}".format(
-                sorted(expected_ids - actual_ids), sorted(actual_ids - expected_ids)
+                sorted(expected_ids - actual_ids), sorted(unexpected)
             )
         )
     for archetype_id, entry in entries.items():

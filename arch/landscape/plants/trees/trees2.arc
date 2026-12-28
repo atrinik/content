@@ -108,17 +108,6 @@ blocksview 1
 name_pl trees
 end
 
-Object tree30
-name tree
-layer 5
-face tree30.101
-no_pick 1
-type 79
-no_pass 1
-blocksview 1
-name_pl trees
-end
-
 Object tree31
 name tree
 layer 5

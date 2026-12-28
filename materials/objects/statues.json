@@ -1,0 +1,189 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [668, 660],
+   "color": "statues.png",
+   "relief": "statues-relief.png"
+  },
+  "half": {
+   "size": [357, 341],
+   "color": "statues-half.png",
+   "relief": "statues-half-relief.png"
+  }
+ },
+ "kinds": {
+  "statue-dwarf-golden-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [238, 2, 132, 246, 62, 214],
+     "half": [126, 2, 68, 125, 32, 108]
+    }
+   ]
+  },
+  "statue-dwarf-golden-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [372, 2, 132, 232, 62, 200],
+     "half": [196, 2, 69, 118, 32, 101]
+    }
+   ]
+  },
+  "statue-fire-black": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [300, 326, 90, 152, 40, 130],
+     "half": [62, 167, 47, 78, 21, 66]
+    }
+   ]
+  },
+  "statue-fire-black-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [116, 326, 90, 153, 40, 131],
+     "half": [111, 167, 47, 78, 21, 66]
+    }
+   ]
+  },
+  "statue-fire-black-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [392, 326, 90, 152, 40, 130],
+     "half": [160, 167, 47, 78, 21, 66]
+    }
+   ]
+  },
+  "statue-fire-white": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [484, 326, 90, 152, 40, 130],
+     "half": [209, 167, 47, 78, 21, 66]
+    }
+   ]
+  },
+  "statue-fire-white-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [208, 326, 90, 153, 40, 131],
+     "half": [258, 167, 47, 78, 21, 66]
+    }
+   ]
+  },
+  "statue-fire-white-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [576, 326, 90, 152, 40, 130],
+     "half": [307, 167, 47, 78, 21, 66]
+    }
+   ]
+  },
+  "statue-hero": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [125, 2, 111, 287, 62, 255],
+     "half": [67, 2, 57, 146, 32, 129]
+    }
+   ]
+  },
+  "statue-hero-part-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 121, 322, 51, 290],
+     "half": [2, 2, 63, 163, 27, 146]
+    }
+   ]
+  },
+  "statue-player-black": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [571, 510, 69, 101, 31, 84],
+     "half": [307, 262, 37, 53, 17, 43]
+    }
+   ]
+  },
+  "statue-player-white-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [361, 510, 74, 139, 35, 119],
+     "half": [152, 262, 40, 72, 19, 61]
+    }
+   ]
+  },
+  "statue-player-white-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [284, 510, 75, 139, 36, 119],
+     "half": [194, 262, 40, 72, 19, 61]
+    }
+   ]
+  },
+  "statue-sage-black": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 510, 92, 148, 44, 125],
+     "half": [2, 262, 48, 77, 23, 64]
+    }
+   ]
+  },
+  "statue-sage-white-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [96, 510, 92, 148, 44, 125],
+     "half": [52, 262, 48, 77, 23, 64]
+    }
+   ]
+  },
+  "statue-sage-white-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [190, 510, 92, 148, 44, 125],
+     "half": [102, 262, 48, 77, 23, 64]
+    }
+   ]
+  },
+  "statue-three-black": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [506, 2, 112, 182, 54, 154],
+     "half": [267, 2, 58, 93, 28, 78]
+    }
+   ]
+  },
+  "statue-three-white": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 326, 112, 182, 54, 154],
+     "half": [2, 167, 58, 93, 28, 78]
+    }
+   ]
+  },
+  "stone-block": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [437, 510, 132, 103, 62, 71],
+     "half": [236, 262, 69, 54, 32, 37]
+    }
+   ]
+  }
+ }
+}

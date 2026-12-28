@@ -1,0 +1,252 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [276, 251],
+   "color": "pool-edges.png",
+   "relief": "pool-edges-relief.png"
+  },
+  "half": {
+   "size": [152, 151],
+   "color": "pool-edges-half.png",
+   "relief": "pool-edges-half-relief.png"
+  }
+ },
+ "kinds": {
+  "pool-rim-east-side": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [213, 134, 58, 33, 10, 7],
+     "half": [53, 75, 31, 18, 6, 4]
+    }
+   ]
+  },
+  "pool-rim-east-side-b": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [101, 98, 58, 34, 10, 8],
+     "half": [86, 75, 31, 18, 6, 4]
+    }
+   ]
+  },
+  "pool-rim-north-and-east-sides": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [62, 2, 57, 52, 9, 27],
+     "half": [35, 2, 30, 27, 5, 14]
+    }
+   ]
+  },
+  "pool-rim-north-and-west-sides": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [115, 134, 96, 33, 48, 27],
+     "half": [60, 54, 50, 18, 25, 14]
+    }
+   ]
+  },
+  "pool-rim-north-side": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [2, 170, 58, 33, 10, 27],
+     "half": [119, 75, 31, 18, 6, 14]
+    }
+   ]
+  },
+  "pool-rim-north-side-b": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [62, 170, 57, 33, 9, 27],
+     "half": [68, 95, 30, 18, 5, 14]
+    }
+   ]
+  },
+  "pool-rim-northeast-corner-stone": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [2, 235, 48, 14, 0, 8],
+     "half": [30, 135, 25, 9, 0, 5]
+    }
+   ]
+  },
+  "pool-rim-northwest-corner-stone": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [156, 205, 20, 28, 10, 28],
+     "half": [2, 135, 12, 14, 6, 14]
+    }
+   ]
+  },
+  "pool-rim-south-and-east-sides": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [2, 98, 97, 34, 48, 8],
+     "half": [2, 75, 49, 18, 24, 4]
+    }
+   ]
+  },
+  "pool-rim-south-and-west-sides": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [2, 2, 58, 53, 48, 27],
+     "half": [2, 2, 31, 27, 25, 14]
+    }
+   ]
+  },
+  "pool-rim-south-side": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [161, 98, 58, 34, 48, 8],
+     "half": [2, 95, 31, 18, 25, 4]
+    }
+   ]
+  },
+  "pool-rim-south-side-b": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [180, 170, 57, 32, 48, 7],
+     "half": [100, 95, 30, 18, 25, 4]
+    }
+   ]
+  },
+  "pool-rim-southeast-corner-stone": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [229, 205, 20, 25, 10, 0],
+     "half": [16, 135, 12, 13, 6, 0]
+    }
+   ]
+  },
+  "pool-rim-southwest-corner-stone": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [52, 235, 48, 14, 48, 8],
+     "half": [57, 135, 25, 9, 25, 5]
+    }
+   ]
+  },
+  "pool-rim-west-side": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [121, 170, 57, 33, 47, 27],
+     "half": [2, 115, 30, 18, 24, 14]
+    }
+   ]
+  },
+  "pool-rim-west-side-b": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [2, 134, 58, 34, 48, 27],
+     "half": [35, 95, 31, 18, 25, 14]
+    }
+   ]
+  },
+  "pool-wall-inner-corner": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [55, 57, 100, 38, 50, 25],
+     "half": [67, 2, 52, 21, 26, 14]
+    }
+   ]
+  },
+  "pool-wall-north": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [121, 2, 75, 39, 25, 26],
+     "half": [44, 31, 39, 21, 13, 14]
+    }
+   ]
+  },
+  "pool-wall-north-from-corner": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [157, 57, 51, 38, 1, 25],
+     "half": [85, 31, 27, 21, 1, 13]
+    }
+   ]
+  },
+  "pool-wall-north-from-corner-runs-out": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [62, 134, 51, 34, 1, 25],
+     "half": [2, 54, 27, 19, 1, 13]
+    }
+   ]
+  },
+  "pool-wall-north-runs-out": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [2, 205, 75, 28, 26, 26],
+     "half": [34, 115, 40, 15, 14, 14]
+    }
+   ]
+  },
+  "pool-wall-outer-corner": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [178, 205, 49, 26, 25, 26],
+     "half": [117, 115, 28, 15, 14, 14]
+    }
+   ]
+  },
+  "pool-wall-west": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [198, 2, 75, 39, 50, 26],
+     "half": [2, 31, 40, 21, 26, 14]
+    }
+   ]
+  },
+  "pool-wall-west-runs-out": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [79, 205, 75, 28, 49, 26],
+     "half": [76, 115, 39, 15, 25, 14]
+    }
+   ]
+  },
+  "pool-wall-west-to-corner": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [2, 57, 51, 39, 50, 25],
+     "half": [114, 31, 27, 21, 26, 13]
+    }
+   ]
+  },
+  "pool-wall-west-to-corner-runs-out": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [210, 57, 51, 35, 50, 25],
+     "half": [31, 54, 27, 19, 26, 13]
+    }
+   ]
+  }
+ }
+}

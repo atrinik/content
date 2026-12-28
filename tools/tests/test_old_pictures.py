@@ -16,7 +16,7 @@ PROTOS = {
     "grass": {"layer": "floor", "image": "grassd_1.101"},
     "deep": {"layer": "floor", "image": "water_dk.101"},
     "tree": {"layer": "wall", "image": "tree_big.101"},
-    "statue": {"layer": "wall", "image": "statue_hero_c.101"},
+    "statue": {"layer": "wall", "image": "statue_of_nobody.101"},
     "small_statue": {"base": "statue", "layer": "wall"},
     "wall": {"layer": "wall", "kind": "wall", "image": "wall_stone1.d.111"},
     "kobold": {"layer": "living", "kind": "monster", "animation": "kobold", "image": "kobold.131",
@@ -150,7 +150,7 @@ class OldPicturesTests(unittest.TestCase):
 
     def test_a_definition_has_the_picture_of_its_base(self) -> None:
         self.objects.append(thing("small_statue", 0, 0))
-        self.assertEqual(self.count().kept["statue_hero_c.101", OLD][1], Row(2, 1))
+        self.assertEqual(self.count().kept["statue_of_nobody.101", OLD][1], Row(2, 1))
 
     def test_the_list_need_not_follow_the_numbers(self) -> None:
         listed = self.listed()

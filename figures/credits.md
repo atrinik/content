@@ -1,16 +1,17 @@
 # Figures
 
-A man, a woman, a dwarf man, children, teens and 28 figures of creatures: 5102 pictures and 76 figure files.
+A man, a woman, a dwarf man, a thelra man and woman, children, teens and 38 figures of creatures: 8630 pictures and 104 figure files.
 
 | Part | Source | Author | Licence | Address |
 | --- | --- | --- | --- | --- |
 | Armour, helmets, hat, crown, cloak, robe, amulet, weapons and shields, all but the head of the pickaxe | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
 | Movements of sitting down, resting and changing the pose. They start from standing still in the library below | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
-| Nine hair styles for each adult body: all but the short parted hair of the man and the dwarf man, and the shoulder-long hair of the woman | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
+| Nine hair styles for each adult body: all but the short parted hair of the men, and the shoulder-long hair of the women | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
 | Shadows, streaks and tips in the hair | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
 | The dwarf man: the shape of his body and of the plain clothes on it, and four kinds of ears | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
+| The thelra man and woman: the shape of their bodies and of the plain clothes on them, four kinds of ears, horns, tail and mane | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
 | Seven beards for each adult body | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
-| Bodies, and the hair that each has worn from the start. The dwarf man was made from it | Universal Base Characters, Standard | Quaternius | CC0 1.0 | https://quaternius.com/packs/universalbasecharacters.html |
+| Bodies, and the hair that each has worn from the start. The dwarf man and the thelra were made from them | Universal Base Characters, Standard | Quaternius | CC0 1.0 | https://quaternius.com/packs/universalbasecharacters.html |
 | Plain clothes | Modular Character Outfits - Fantasy, Standard | Quaternius | CC0 1.0 | https://quaternius.com/packs/modularcharacteroutfitsfantasy.html |
 | All other movements of adults, changed for these figures | Universal Animation Library, Standard | Quaternius | CC0 1.0 | https://quaternius.com/packs/universalanimationlibrary.html |
 | Head of the pickaxe, made smaller | Fantasy Props MegaKit, Standard | Quaternius | CC0 1.0 | https://quaternius.com |
@@ -28,6 +29,7 @@ A man, a woman, a dwarf man, children, teens and 28 figures of creatures: 5102 p
 | Horse: body, colours, surfaces and light | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
 | Wraith: skull, ribs and arm bones | Animated Monster Pack | Quaternius | CC0 1.0 | https://quaternius.com/packs/animatedmonster.html |
 | Dragons and ants; the wraith's cloak, hands and movements; colours, surfaces and light of all | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
+| Evil trees, dragon of bones, oty, lost soul, crocodile, bears, mud hand and giant slug: shape, movements, colours, surfaces and light | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
 | Puddings, blobs, cube, slimes and jellies; colours, surfaces and light of all these creatures; clothes and weapons of the skeletons | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
 
 The licence text in each of the four packs for people says CC0 1.0. The pages of the three packs for creatures say so, too.

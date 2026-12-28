@@ -1,0 +1,180 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [563, 421],
+   "color": "busts.png",
+   "relief": "busts-relief.png"
+  },
+  "half": {
+   "size": [304, 222],
+   "color": "busts-half.png",
+   "relief": "busts-half-relief.png"
+  }
+ },
+ "kinds": {
+  "short-column-black": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [374, 286, 91, 96, 44, 73],
+     "half": [202, 151, 48, 50, 23, 37]
+    }
+   ]
+  },
+  "short-column-black-bust-man-black-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 91, 140, 44, 117],
+     "half": [2, 2, 48, 73, 23, 60]
+    }
+   ]
+  },
+  "short-column-black-bust-man-black-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [95, 2, 91, 140, 44, 117],
+     "half": [202, 2, 48, 72, 23, 59]
+    }
+   ]
+  },
+  "short-column-black-bust-man-white-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [188, 2, 91, 140, 44, 117],
+     "half": [52, 2, 48, 73, 23, 60]
+    }
+   ]
+  },
+  "short-column-black-bust-man-white-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [281, 2, 91, 140, 44, 117],
+     "half": [252, 2, 48, 72, 23, 59]
+    }
+   ]
+  },
+  "short-column-black-bust-woman-black-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [188, 144, 91, 133, 44, 110],
+     "half": [102, 77, 48, 69, 23, 56]
+    }
+   ]
+  },
+  "short-column-black-bust-woman-black-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [281, 144, 91, 133, 44, 110],
+     "half": [152, 77, 48, 69, 23, 56]
+    }
+   ]
+  },
+  "short-column-black-bust-woman-white-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [374, 144, 91, 133, 44, 110],
+     "half": [202, 77, 48, 69, 23, 56]
+    }
+   ]
+  },
+  "short-column-black-bust-woman-white-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [467, 144, 91, 133, 44, 110],
+     "half": [252, 77, 48, 69, 23, 56]
+    }
+   ]
+  },
+  "short-column-white": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [467, 286, 91, 96, 44, 73],
+     "half": [252, 151, 48, 50, 23, 37]
+    }
+   ]
+  },
+  "short-column-white-bust-man-black-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [374, 2, 91, 140, 44, 117],
+     "half": [102, 2, 48, 73, 23, 60]
+    }
+   ]
+  },
+  "short-column-white-bust-man-black-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [467, 2, 91, 140, 44, 117],
+     "half": [2, 77, 48, 72, 23, 59]
+    }
+   ]
+  },
+  "short-column-white-bust-man-white-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 144, 91, 140, 44, 117],
+     "half": [152, 2, 48, 73, 23, 60]
+    }
+   ]
+  },
+  "short-column-white-bust-man-white-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [95, 144, 91, 140, 44, 117],
+     "half": [52, 77, 48, 72, 23, 59]
+    }
+   ]
+  },
+  "short-column-white-bust-woman-black-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 286, 91, 133, 44, 110],
+     "half": [2, 151, 48, 69, 23, 56]
+    }
+   ]
+  },
+  "short-column-white-bust-woman-black-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [95, 286, 91, 133, 44, 110],
+     "half": [52, 151, 48, 69, 23, 56]
+    }
+   ]
+  },
+  "short-column-white-bust-woman-white-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [188, 286, 91, 133, 44, 110],
+     "half": [102, 151, 48, 69, 23, 56]
+    }
+   ]
+  },
+  "short-column-white-bust-woman-white-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [281, 286, 91, 133, 44, 110],
+     "half": [152, 151, 48, 69, 23, 56]
+    }
+   ]
+  }
+ }
+}

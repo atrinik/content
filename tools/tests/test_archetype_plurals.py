@@ -123,6 +123,13 @@ class ArchetypePluralTest(unittest.TestCase):
         )
         with self.assertRaisesRegex(PluralMigrationError, "catalog ID drift"):
             audit(self.root, self.manifest)
+        with mock.patch("tools.archetype_plurals.REMOVED", frozenset(("fallback",))):
+            self.assertEqual(1, audit(self.root, self.manifest)["canonical_name_pl"])
+            with self.assertRaisesRegex(PluralMigrationError, "catalog ID drift"):
+                migrate(self.root, self.manifest, check_git=False)
+        with mock.patch("tools.archetype_plurals.REMOVED", frozenset(("torch",))):
+            with self.assertRaisesRegex(PluralMigrationError, r"missing=\['fallback'\], unexpected=\['torch'\]"):
+                audit(self.root, self.manifest)
 
     def test_inventory_selects_canonical_definitions_only(self) -> None:
         report = inventory(self.root)

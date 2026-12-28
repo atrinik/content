@@ -141,17 +141,6 @@ no_pass 1
 name_pl trees
 end
 
-Object tree_big6
-layer 5
-name tree
-face tree_big6.101
-type 79
-no_pick 1
-no_pass 1
-blocksview 1
-name_pl trees
-end
-
 Object tree_big7
 layer 5
 name tree
@@ -174,28 +163,6 @@ blocksview 1
 name_pl trees
 end
 
-Object tree_big8
-layer 5
-name tree
-face tree_big8.101
-type 79
-no_pick 1
-no_pass 1
-blocksview 1
-name_pl trees
-end
-
-Object tree_big8b
-layer 5
-name tree
-face tree_big8b.101
-type 79
-no_pick 1
-no_pass 1
-blocksview 1
-name_pl trees
-end
-
 Object tree_huge
 layer 5
 name tree
@@ -211,17 +178,6 @@ Object tree_huge2
 layer 5
 name tree
 face tree_huge2.101
-type 79
-no_pick 1
-no_pass 1
-blocksview 1
-name_pl trees
-end
-
-Object tree_huge3
-layer 5
-name tree
-face tree_huge3.101
 type 79
 no_pick 1
 no_pass 1

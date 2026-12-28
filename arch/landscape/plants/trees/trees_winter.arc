@@ -20,17 +20,6 @@ blocksview 1
 name_pl trees
 end
 
-Object tree_big5_winter
-layer 5
-name tree
-face tree_big5_winter.101
-type 79
-no_pick 1
-no_pass 1
-blocksview 1
-name_pl trees
-end
-
 Object snowy_autree2
 layer 5
 name tree

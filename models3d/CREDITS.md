@@ -50,7 +50,7 @@ The other creatures have another size, a simple version for the distance, and ou
   **Horse:** the skeleton and the movements are from the pack, in another size; the whole body is ours.
 - **Puddings, blobs, the cube, slimes and jellies** are our own, and so are the **dragons and ants**.
 - **Evil trees, dragon of bones, oty, lost soul, crocodile, bears, mud hand and giant slug** are our own.
-- **Wyvern, purple worm, water dragon, tiger and cats** are our own.
+- **Wyvern, purple worm, water dragon, tiger, cats and ancient tree** are our own.
 - **Golem:** the body and the strike are ours. The bones and the other movements are from the Universal Animation Library,
   carried over to the golem's size and made slower.
 - **Orc warrior and ghoul:** the man of the Universal Base Characters with other proportions, another face and fewer
@@ -200,3 +200,4 @@ The same is written inside each file. "own work" means that we built the shape o
 | cat | own work | - | - |
 | orc_warrior | Universal Base Characters, Universal Animation Library | The man, reshaped; clothes and weapon are ours | - |
 | ghoul | Universal Base Characters, Universal Animation Library | The man, reshaped; clothes are ours | - |
+| wose_ancient | own work | - | - |

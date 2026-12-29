@@ -24,8 +24,8 @@ They ask for no credit; we name them anyway.
 | Easy Enemy Pack, https://quaternius.com/packs/easyenemy.html | Quaternius | Rat, frog, snake, spider, wasp |
 | Animated Monster Pack, https://quaternius.com/packs/animatedmonster.html | Quaternius | Bat, skeletons; skull, ribs and arm bones of the wraith |
 | Ultimate Animated Animals, https://quaternius.com/packs/ultimateanimatedanimals.html | Quaternius | Wolf, dog, deer; skeleton and movements of the horse |
-| Universal Base Characters, https://quaternius.com/packs/universalbasecharacters.html | Quaternius | Bodies of the orc warrior and the ghoul |
-| Universal Animation Library, https://quaternius.com/packs/universalanimationlibrary.html | Quaternius | Bones and movements of the orc warrior and the ghoul; bones and most movements of the golem |
+| Universal Base Characters, https://quaternius.com/packs/universalbasecharacters.html | Quaternius | Bodies of the orcs, the ghoul, the hobgoblin, the ogre, the giants, the ettin, the minotaur, the cyclops and the demon in armour; hair of the ogre, the giants and the ettin |
+| Universal Animation Library, https://quaternius.com/packs/universalanimationlibrary.html | Quaternius | Bones and movements of the same creatures; bones and most movements of the golem |
 | Living Snowman, https://www.fab.com/listings/d7a25487-9c9c-4000-a730-ec15e3d725d3 | Asgart, **CC BY 4.0** | Snowmen |
 | Planks 037 A, https://ambientcg.com/view?id=Planks037A | ambientCG | The wood in `pictures/goods.png` |
 | Rock Face 03, https://polyhaven.com/a/rock_face_03 | Dario Barresi and Rico Cilliers, Poly Haven | The rock in `pictures/goods.png` |
@@ -56,6 +56,10 @@ The other creatures have another size, a simple version for the distance, and ou
 - **Orc warrior and ghoul:** the man of the Universal Base Characters with other proportions, another face and fewer
   triangles. Clothes, ears, tusks, claws and the weapon are ours. The movements were changed for these bodies.
 - **Wraith:** skull, ribs and arm bones are from the pack, set anew. The cloak, the hands and all movements are ours.
+- **Orcs, hobgoblin, ogre, giants, ettin, minotaur, cyclops and demon in armour:** the same man with other proportions and
+  other faces, and fewer triangles. The ettin has two heads. Clothes, armour, weapons, shields, ears, tusks, horns and the head of
+  the minotaur are ours. Hair and beards are from the Universal Base Characters, made larger. The movements were changed
+  for these bodies and are slower for the large ones; the spell of the sorcerer and the priest is mostly our own.
 
 ## Each model
 
@@ -200,4 +204,21 @@ The same is written inside each file. "own work" means that we built the shape o
 | cat | own work | - | - |
 | orc_warrior | Universal Base Characters, Universal Animation Library | The man, reshaped; clothes and weapon are ours | - |
 | ghoul | Universal Base Characters, Universal Animation Library | The man, reshaped; clothes are ours | - |
+| orc_outlaw | Universal Base Characters, Universal Animation Library | The man, reshaped; clothes and weapon are ours | - |
+| orc_fighter | Universal Base Characters, Universal Animation Library | The man, reshaped; clothes and weapon are ours | - |
+| orc_berserker | Universal Base Characters, Universal Animation Library | The man, reshaped; clothes and weapon are ours | - |
+| orc_captain | Universal Base Characters, Universal Animation Library | The man, reshaped; clothes and weapon are ours | - |
+| orc_warlord | Universal Base Characters, Universal Animation Library | The man, reshaped; clothes and weapon are ours | - |
+| orc_sorcerer | Universal Base Characters, Universal Animation Library | The man, reshaped; clothes and weapon are ours | - |
+| orc_priest | Universal Base Characters, Universal Animation Library | The man, reshaped; clothes and weapon are ours | - |
+| hobgoblin | Universal Base Characters, Universal Animation Library | The man, reshaped; clothes and weapon are ours | - |
+| ogre | Universal Base Characters, Universal Animation Library | The man, reshaped; clothes and weapon are ours | - |
+| giant_hill | Universal Base Characters, Universal Animation Library | The man, reshaped; clothes and weapon are ours | - |
+| giant_stone | Universal Base Characters, Universal Animation Library | The man, reshaped; clothes and weapon are ours | - |
+| giant_ice | Universal Base Characters, Universal Animation Library | The man, reshaped; clothes and weapon are ours | - |
+| giant_fire | Universal Base Characters, Universal Animation Library | The man, reshaped; clothes and weapon are ours | - |
+| ettin | Universal Base Characters, Universal Animation Library | The man, reshaped; clothes and weapon are ours | - |
+| minotaur | Universal Base Characters, Universal Animation Library | The man, reshaped; clothes and weapon are ours | - |
+| cyclops | Universal Base Characters, Universal Animation Library | The man, reshaped; clothes and weapon are ours | - |
+| demon_armour | Universal Base Characters, Universal Animation Library | The man, reshaped; clothes and weapon are ours | - |
 | wose_ancient | own work | - | - |

@@ -366,7 +366,7 @@ them. The drow have round ears until there are pictures of their own ones.
 ## Creatures
 
 `figures/creatures.json` says which creature is drawn as which figure, by the name of the animation
-that the server sends: 70 creatures and 47 figures so far. A creature that is not in it stays as it is.
+that the server sends: 87 creatures and 64 figures so far. A creature that is not in it stays as it is.
 The web client draws the rats, and the others only once it takes a release with them. The form is `schemas/figure-creatures-v1/creatures.schema.json`.
 
 ```json
@@ -388,6 +388,8 @@ The web client draws the rats, and the others only once it takes a release with 
 - **Points:** `head`, and `hit`, where a hit shows.
 - **The giant snowman has one set of pictures** for both sizes, because it is so large. Both files are the
   same, and `pixels` is 1 in both. So always take `pixels` from the file.
+- **Something held up can be higher than `head`:** an axe or a staff stands up to 14 pixels above it, so the name may lie across
+  its tip.
 - **The edge of the slime is see-through,** so draw it with its alpha.
 - **Jellies of one colour have two numbers** that differ a little, for body and spots. With them both look the
   same, so do not make them equal.

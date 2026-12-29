@@ -752,7 +752,7 @@ cupid	Creatures and people	old	0	0
 curtain1.111	Lamps, fences, doors and signs	waits	32	2
 curtain1.131	Lamps, fences, doors and signs	waits	34	5
 cutlass.101	All else	waits	0	0
-cyclops	Creatures and people	old	0	0
+cyclops	Creatures and people	waits	0	0
 dagger.101	All else	waits	0	0
 dagger2.101	All else	waits	0	0
 dagger_large.101	All else	waits	0	0
@@ -760,7 +760,7 @@ dagger_small.101	All else	waits	0	0
 deer	Creatures and people	waits	31	0
 degen.101	All else	waits	0	0
 demilich	Creatures and people	old	18	0
-demon_armour	Creatures and people	old	0	0
+demon_armour	Creatures and people	waits	0	0
 demon_fire	Creatures and people	old	47	0
 demon_goat	Creatures and people	old	0	0
 demon_green	Creatures and people	old	27	0
@@ -908,7 +908,7 @@ elvish_shaman	Creatures and people	old	1	0
 elvish_sharpshooter	Creatures and people	old	1	0
 elvish_shyde	Creatures and people	old	1	0
 elvish_sylph	Creatures and people	old	0	0
-ettin	Creatures and people	old	16	0
+ettin	Creatures and people	waits	16	0
 exit.101	Stairs, ladders and bridges	waits	46	2
 exit_green.101	Stairs, ladders and bridges	waits	13	1
 eye.101	All else	waits	0	0
@@ -1344,10 +1344,10 @@ gem_green.101	All else	waits	1	0
 gem_purple.101	All else	waits	0	0
 gem_red.101	All else	waits	1	0
 ghoul	Creatures and people	waits	100	47
-giant_fire	Creatures and people	old	8	0
-giant_hill	Creatures and people	old	29	0
-giant_ice	Creatures and people	old	13	0
-giant_stone	Creatures and people	old	51	0
+giant_fire	Creatures and people	waits	8	0
+giant_hill	Creatures and people	waits	29	0
+giant_ice	Creatures and people	waits	13	0
+giant_stone	Creatures and people	waits	51	0
 gift_closed.111	All else	waits	0	0
 gift_open.111	All else	waits	0	0
 girdle.101	All else	waits	0	0
@@ -1497,7 +1497,7 @@ helm_leather.101	All else	waits	0	0
 helm_plate.101	All else	waits	0	0
 helm_war.101	All else	waits	0	0
 high_boots.101	All else	waits	0	0
-hobgoblin	Creatures and people	old	1	0
+hobgoblin	Creatures and people	waits	1	0
 hole1.101	Stairs, ladders and bridges	waits	27	6
 hole2.101	Stairs, ladders and bridges	waits	11	8
 holyword.101	Effects	old	0	0
@@ -1823,7 +1823,7 @@ minecart_track.131	All else	waits	21	0
 miniskirt_magenta.101	All else	waits	0	0
 miniskirt_red.101	All else	waits	0	0
 miniskirt_yellow.101	All else	waits	0	0
-minotaur	Creatures and people	old	0	0
+minotaur	Creatures and people	waits	0	0
 mint.101	All else	waits	1	0
 mirror_big.111	Furniture, chests and pottery	waits	19	1
 mirror_big.171	Furniture, chests and pottery	waits	13	3
@@ -1883,19 +1883,19 @@ obstacle_volcano_4.101	All else	waits	3	0
 obstacle_volcano_5.101	All else	waits	4	0
 obstacle_volcano_6.101	All else	waits	5	0
 oclunus	Creatures and people	old	9	0
-ogre	Creatures and people	old	55	0
+ogre	Creatures and people	waits	55	0
 oil_lamp.101	Lamps, fences, doors and signs	waits	0	0
 oil_mineral.101	All else	waits	1	0
 olive_oil.101	All else	waits	0	0
 orange.101	All else	waits	0	0
 orange_tree.101	Trees	waits	1	0
-orc_berserker	Creatures and people	old	20	0
-orc_captain	Creatures and people	old	18	0
-orc_fighter	Creatures and people	old	27	0
-orc_outlaw	Creatures and people	old	30	0
-orc_priest	Creatures and people	old	6	0
-orc_sorcerer	Creatures and people	old	8	0
-orc_warlord	Creatures and people	old	8	0
+orc_berserker	Creatures and people	waits	20	0
+orc_captain	Creatures and people	waits	18	0
+orc_fighter	Creatures and people	waits	27	0
+orc_outlaw	Creatures and people	waits	30	0
+orc_priest	Creatures and people	waits	6	0
+orc_sorcerer	Creatures and people	waits	8	0
+orc_warlord	Creatures and people	waits	8	0
 orc_warrior	Creatures and people	waits	43	0
 oty	Creatures and people	waits	55	55
 otyough	Creatures and people	old	0	0

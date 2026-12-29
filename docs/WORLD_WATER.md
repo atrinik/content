@@ -11,9 +11,9 @@ and `tools/world_conversion/water.py` does it. The maps of this repository don't
 | dark | Caves, sewers, mines and other water under the ground, and the stream in the great swamp | `water_lt_dark.101` |
 
 The kind is the last word of a name, before its number. Definition, picture and animation all
-get it. **There are no old pictures with these names.** The [new water](WATER_PICTURES.md) has a look for each kind. The client decides how a kind looks, and
-takes one that it doesn't know as the name without that word. A further kind, such as ice, is
-one more word.
+get it. **There are no old pictures with these names.** The [new water](WATER_PICTURES.md) has a
+look for each kind. The client decides how a kind looks, and takes one that it doesn't know as
+the name without that word. A further kind, such as ice, is one more word.
 
 A new definition has the old one as its `base`, so it stops walkers and takes the weather
 as before. Only what shows it differs.

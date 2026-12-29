@@ -265,7 +265,7 @@ class FigureFilesTest(unittest.TestCase):
         choices = json.loads((figures / "choices.json").read_text(encoding="utf-8"))
         # A body that belongs to no people, such as that of a child, has nothing there.
         bodies = {row["figure"] for people in choices["peoples"] for row in people["bodies"]}
-        self.assertLessEqual({"man", "woman", "dwarf_man", "thelra_man", "thelra_woman"}, bodies)
+        self.assertLessEqual({"man", "woman", "dwarf_man", "dwarf_woman", "thelra_man", "thelra_woman"}, bodies)
         for path in sorted(path for body in bodies for path in figures.glob(f"{body}/*.figure.json")):
             own = figure_files.own_shapes(figures, path.parent.name)
             self.assertTrue(own, path.name)

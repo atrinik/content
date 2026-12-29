@@ -1,0 +1,162 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [
+    300,
+    161
+   ],
+   "color": "traps.png",
+   "relief": "traps-relief.png"
+  },
+  "half": {
+   "size": [
+    160,
+    86
+   ],
+   "color": "traps-half.png",
+   "relief": "traps-half-relief.png"
+  }
+ },
+ "kinds": {
+  "rune-fire": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [
+      232,
+      95,
+      52,
+      35,
+      26,
+      16
+     ],
+     "half": [
+      124,
+      50,
+      26,
+      18,
+      13,
+      8
+     ]
+    }
+   ]
+  },
+  "rune-fire-burning": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      2,
+      2,
+      158,
+      91,
+      79,
+      49
+     ],
+     "half": [
+      2,
+      2,
+      78,
+      46,
+      39,
+      25
+     ]
+    }
+   ]
+  },
+  "trap-blades": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      2,
+      95,
+      74,
+      64,
+      31,
+      48
+     ],
+     "half": [
+      2,
+      50,
+      38,
+      34,
+      16,
+      25
+     ]
+    }
+   ]
+  },
+  "trap-jaws": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      78,
+      95,
+      82,
+      43,
+      40,
+      26
+     ],
+     "half": [
+      42,
+      50,
+      42,
+      22,
+      21,
+      13
+     ]
+    }
+   ]
+  },
+  "trap-needle": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      162,
+      95,
+      68,
+      41,
+      26,
+      34
+     ],
+     "half": [
+      86,
+      50,
+      36,
+      22,
+      14,
+      18
+     ]
+    }
+   ]
+  },
+  "trap-rocks": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [
+      162,
+      2,
+      71,
+      71,
+      37,
+      47
+     ],
+     "half": [
+      82,
+      2,
+      37,
+      37,
+      19,
+      24
+     ]
+    }
+   ]
+  }
+ }
+}

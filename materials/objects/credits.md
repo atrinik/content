@@ -1,6 +1,6 @@
-# Furniture, carpets, flags, wall pictures, goods, pots, doors, fences, gates, signs, statues, portals, edges, force fields, plants, trees, rocks, ice, crystals, columns, altars, graves, fountains, puddles, marks in the floor, eyes, lamps, bones, ships, carts, stairs, broken walls, dark broken walls, walls of the palace and a telescope
+# Furniture, carpets, flags, wall pictures, goods, pots, doors, fences, gates, signs, statues, portals, edges, force fields, plants, trees, rocks, ice, crystals, columns, altars, graves, fountains, puddles, marks in the floor, eyes, lamps, bones, ships, carts, stairs, broken walls, dark broken walls, walls of the palace, a telescope and traps
 
-2258 pictures, drawn by Seraphina Studios: the puddles, the marks in the floor, the eyes, the stones that shoot, the broken walls, the dark broken walls and the walls of the palace by code, all others from its own 3D models.
+2264 pictures, drawn by Seraphina Studios: the puddles, the marks in the floor, the eyes, the stones that shoot, the broken walls, the dark broken walls and the walls of the palace by code, all others from its own 3D models.
 
 Author: Seraphina Studios. Licence: CC-BY-4.0.
 
@@ -1740,6 +1740,8 @@ No old picture of the game was used as a source.
 | ruined-arch-east-west | own work | - | Rock Face 03 |
 | ruined-arch-north-south | own work | - | Rock Face 03 |
 | rune-crystal | own work | - | Rock Face 03 |
+| rune-fire | own work | - | - |
+| rune-fire-burning | own work | - | - |
 | rune-horned | own work | - | Rock Face 03 |
 | rune-horned-low | own work | - | Rock Face 03 |
 | rune-low | own work | - | Rock Face 03 |
@@ -2171,6 +2173,10 @@ No old picture of the game was used as a source.
 | torch-wall-south-burning-1 | Fantasy Props MegaKit | Torch_Metal | - |
 | torch-wall-south-burning-2 | Fantasy Props MegaKit | Torch_Metal | - |
 | torch-wall-south-burning-3 | Fantasy Props MegaKit | Torch_Metal | - |
+| trap-blades | own work | - | - |
+| trap-jaws | own work | - | - |
+| trap-needle | own work | - | - |
+| trap-rocks | own work | - | Rock Face 03 |
 | travel-case | own work | - | Planks 037 A |
 | tree-1 | Stylized Nature MegaKit | CommonTree_1 | - |
 | tree-2 | Stylized Nature MegaKit | CommonTree_3 | - |

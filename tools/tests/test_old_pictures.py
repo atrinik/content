@@ -112,7 +112,7 @@ class OldPicturesTests(unittest.TestCase):
         self.objects.append(thing("kobold", 0, 0, fields=still))
         shown = {(look.picture, look.state) for look, row in self.count().rows.items() if row.everywhere}
         self.assertIn(("axe.101", WAITS), shown)
-        self.assertNotIn(("kobold", OLD), shown)
+        self.assertNotIn(("kobold", WAITS), shown)
 
     def test_children_are_new_and_creatures_with_a_figure_wait(self) -> None:
         living = {"layer": "living", "kind": "monster", "is_animated": True}
@@ -124,7 +124,7 @@ class OldPicturesTests(unittest.TestCase):
             {"proto": "kobold", "count": 3}, {"proto": "somebody"}, {"proto": "loot"},
         ]))
         count = self.count()
-        self.assertEqual(count.kept["kobold", OLD], ("Creatures and people", Row(3, 3)))
+        self.assertEqual(count.kept["kobold", WAITS], ("Creatures and people", Row(3, 3)))
         self.assertEqual(count.kept["some_item.101", OLD][1], Row(0, 0))
         self.assertEqual({look.state for look in count.rows if look.picture == "human_male"}, {NEW})
 

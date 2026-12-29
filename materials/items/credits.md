@@ -16,6 +16,10 @@ The pot of dye in 22 colours and undyed, three plants and their bunches, walnut 
 
 75 icons, drawn from 3D shapes: 20 spells, 21 prayers, 17 conditions and 17 skills. All shapes were made by Seraphina Studios by rule. No work by others is in them, and no old picture of the game was used as a source.
 
+## Building materials, the stone throne, the region map and shots in flight
+
+18 icons for bags, and 88 pictures of arrows, bolts, daggers, hammers, stones, axes and stars in flight, drawn from 3D shapes. Two photographs give wood and rock to some of the icons.
+
 ## Works by others that the shapes come from
 
 | Work | Author | Licence | Address |
@@ -25,6 +29,8 @@ The pot of dye in 22 colours and undyed, three plants and their bunches, walnut 
 | Ultimate RPG Items Pack | Quaternius | CC0 1.0 | https://quaternius.com |
 | Modular Character Outfits - Fantasy, Standard | Quaternius | CC0 1.0 | https://quaternius.com/packs/modularcharacteroutfitsfantasy.html |
 | Universal Base Characters, Standard | Quaternius | CC0 1.0 | https://quaternius.com/packs/universalbasecharacters.html |
+| Planks 037 A, a photograph | ambientCG | CC0 1.0 | https://ambientcg.com/view?id=Planks037A |
+| Rock Face 03, a photograph | Dario Barresi and Rico Cilliers, Poly Haven | CC0 1.0 | https://polyhaven.com/a/rock_face_03 |
 
 All other shapes were made by Seraphina Studios. No old picture of the game was used as a source.
 
@@ -245,3 +251,16 @@ All other shapes were made by Seraphina Studios. No old picture of the game was 
 | wolf_pelt | own work: the shape pelt |
 | wrench | own work: the shape wrench |
 | writing_pen | own work: the shape pen |
+| arrow_elven_fly_1, arrow_elven_fly_2, arrow_elven_fly_3, arrow_elven_fly_4, arrow_elven_fly_5, arrow_elven_fly_6, arrow_elven_fly_7, arrow_elven_fly_8, arrow_fey_fly_1, arrow_fey_fly_2, arrow_fey_fly_3, arrow_fey_fly_4, arrow_fey_fly_5, arrow_fey_fly_6, arrow_fey_fly_7, arrow_fey_fly_8, arrow_fly_1, arrow_fly_2, arrow_fly_3, arrow_fly_4, arrow_fly_5, arrow_fly_6, arrow_fly_7, arrow_fly_8, arrow_woodlanders_fly_1, arrow_woodlanders_fly_2, arrow_woodlanders_fly_3, arrow_woodlanders_fly_4, arrow_woodlanders_fly_5, arrow_woodlanders_fly_6, arrow_woodlanders_fly_7, arrow_woodlanders_fly_8 | Ultimate RPG Items Pack: Arrow |
+| bolt_dwarven_fly_1, bolt_dwarven_fly_2, bolt_dwarven_fly_3, bolt_dwarven_fly_4, bolt_dwarven_fly_5, bolt_dwarven_fly_6, bolt_dwarven_fly_7, bolt_dwarven_fly_8, bolt_fey_fly_1, bolt_fey_fly_2, bolt_fey_fly_3, bolt_fey_fly_4, bolt_fey_fly_5, bolt_fey_fly_6, bolt_fey_fly_7, bolt_fey_fly_8, bolt_fly_1, bolt_fly_2, bolt_fly_3, bolt_fly_4, bolt_fly_5, bolt_fly_6, bolt_fly_7, bolt_fly_8, bolt_woodlanders_fly_1, bolt_woodlanders_fly_2, bolt_woodlanders_fly_3, bolt_woodlanders_fly_4, bolt_woodlanders_fly_5, bolt_woodlanders_fly_6, bolt_woodlanders_fly_7, bolt_woodlanders_fly_8 | Ultimate RPG Items Pack: Dart |
+| material_altar, material_fireplace, throne_stone | own work, Rock Face 03 |
+| material_bookcase | Fantasy Props MegaKit: Bookcase_2, BookGroup_Medium_1, BookGroup_Medium_2, BookGroup_Medium_3, and Planks 037 A |
+| material_carpet | own work |
+| material_chest | Fantasy Props MegaKit: Chest_Wood |
+| material_desk, material_flag_flame, material_flag_volcano, material_floor, material_picture_hills, material_picture_sea, material_picture_wood, material_rack, material_sign, material_wall, material_window | own work, Planks 037 A |
+| region_map | own work: the shape region map |
+| sstone_fey_fly, sstone_fly, sstone_iron_fly, sstone_woodlanders_fly | Stylized Nature MegaKit: Pebble_Round_1 |
+| starsdavid_fly, starsofdavid_fly, t_star_fly | own work: the shape star |
+| t_axe_fly | own work: the axe of the figures |
+| t_dagger_fly_1, t_dagger_fly_2, t_dagger_fly_3, t_dagger_fly_4, t_dagger_fly_5, t_dagger_fly_6, t_dagger_fly_7, t_dagger_fly_8 | own work: the dagger of the figures |
+| t_hammer_fly_1, t_hammer_fly_2, t_hammer_fly_3, t_hammer_fly_4, t_hammer_fly_5, t_hammer_fly_6, t_hammer_fly_7, t_hammer_fly_8 | own work: the hammer of the figures |

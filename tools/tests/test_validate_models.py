@@ -67,6 +67,7 @@ class ValidateModelsTest(unittest.TestCase):
         for source, row in (
             (people + "clothes own work", "The man, reshaped; clothes are ours"),
             (people + "clothes and weapon own work", "The man, reshaped; clothes and weapon are ours"),
+            (people + "clothes and wings own work", "The woman, reshaped; clothes and wings are ours"),
             (f"own work; the bones and the movements idle, walk and fall after the {end}",
              "Bones, idle, walk and fall; the rest is ours"),
             ("own work", "-"),

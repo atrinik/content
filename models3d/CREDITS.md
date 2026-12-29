@@ -24,7 +24,7 @@ They ask for no credit; we name them anyway.
 | Easy Enemy Pack, https://quaternius.com/packs/easyenemy.html | Quaternius | Rat, frog, snake, spider, wasp |
 | Animated Monster Pack, https://quaternius.com/packs/animatedmonster.html | Quaternius | Bat, skeletons; skull, ribs and arm bones of the wraith |
 | Ultimate Animated Animals, https://quaternius.com/packs/ultimateanimatedanimals.html | Quaternius | Wolf, dog, deer; skeleton and movements of the horse |
-| Universal Base Characters, https://quaternius.com/packs/universalbasecharacters.html | Quaternius | Bodies of the orcs, the ghoul, the hobgoblin, the ogre, the giants, the ettin, the minotaur, the cyclops and the demon in armour; hair of the ogre, the giants and the ettin |
+| Universal Base Characters, https://quaternius.com/packs/universalbasecharacters.html | Quaternius | Bodies of the orcs, the ghoul, the hobgoblin, the ogre, the giants, the ettin, the minotaur, the cyclops, the demon in armour, the kobolds, the goblin, the gnoll, the imp and the fairy; hair of the ogre, the giants, the ettin, the goblin and the fairy |
 | Universal Animation Library, https://quaternius.com/packs/universalanimationlibrary.html | Quaternius | Bones and movements of the same creatures; bones and most movements of the golem |
 | Living Snowman, https://www.fab.com/listings/d7a25487-9c9c-4000-a730-ec15e3d725d3 | Asgart, **CC BY 4.0** | Snowmen |
 | Planks 037 A, https://ambientcg.com/view?id=Planks037A | ambientCG | The wood in `pictures/goods.png` |
@@ -60,6 +60,10 @@ The other creatures have another size, a simple version for the distance, and ou
   other faces, and fewer triangles. The ettin has two heads. Clothes, armour, weapons, shields, ears, tusks, horns and the head of
   the minotaur are ours. Hair and beards are from the Universal Base Characters, made larger. The movements were changed
   for these bodies and are slower for the large ones; the spell of the sorcerer and the priest is mostly our own.
+- **Kobolds, goblin, gnoll, imp and fairy:** the same man, for the fairy the woman, with other proportions and fewer triangles.
+  Snouts, ears, horns, tails, wings, clothes, weapons and shields are ours. The beard of the goblin and the hair of the fairy
+  are from the Universal Base Characters. The movements were changed for these bodies; the beating of the wings, the swinging
+  of the tails and the floating of the fairy are ours.
 
 ## Each model
 
@@ -221,4 +225,13 @@ The same is written inside each file. "own work" means that we built the shape o
 | minotaur | Universal Base Characters, Universal Animation Library | The man, reshaped; clothes and weapon are ours | - |
 | cyclops | Universal Base Characters, Universal Animation Library | The man, reshaped; clothes and weapon are ours | - |
 | demon_armour | Universal Base Characters, Universal Animation Library | The man, reshaped; clothes and weapon are ours | - |
+| kobold | Universal Base Characters, Universal Animation Library | The man, reshaped; clothes and weapon are ours | - |
+| kobold_guard | Universal Base Characters, Universal Animation Library | The man, reshaped; clothes and weapon are ours | - |
+| kobold_fighter | Universal Base Characters, Universal Animation Library | The man, reshaped; clothes and weapon are ours | - |
+| kobold_shaman | Universal Base Characters, Universal Animation Library | The man, reshaped; clothes and weapon are ours | - |
+| kobold_big | Universal Base Characters, Universal Animation Library | The man, reshaped; clothes and weapon are ours | - |
+| goblin | Universal Base Characters, Universal Animation Library | The man, reshaped; clothes and weapon are ours | - |
+| gnoll | Universal Base Characters, Universal Animation Library | The man, reshaped; clothes and weapon are ours | - |
+| imp | Universal Base Characters, Universal Animation Library | The man, reshaped; clothes and weapon are ours | - |
+| fairy | Universal Base Characters, Universal Animation Library | The woman, reshaped; clothes and wings are ours | - |
 | wose_ancient | own work | - | - |

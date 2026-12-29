@@ -915,8 +915,8 @@ eye.101	All else	waits	0	0
 eye_gazer.101	All else	waits	1	0
 eye_newt.101	All else	waits	3	0
 eyes.101	All else	waits	2	0
-fairy	Creatures and people	old	2	0
-fairy2	Creatures and people	old	2	0
+fairy	Creatures and people	waits	2	0
+fairy2	Creatures and people	waits	2	0
 falchion.101	All else	waits	0	0
 fauchard.101	All else	waits	0	0
 feather.101	All else	waits	0	0
@@ -952,7 +952,7 @@ fighting_boots.101	All else	waits	0	0
 figpud.101	All else	waits	0	0
 figpud2.101	All else	waits	0	0
 finger.111	All else	waits	0	0
-fire.101	Effects	old	0	0
+fire.101	Effects	waits	0	0
 fire_cauld.131	Furniture, chests and pottery	waits	11	1
 fire_cauld.151	Furniture, chests and pottery	waits	7	0
 firebolt.111	Effects	old	0	0
@@ -1359,9 +1359,9 @@ gloves.101	All else	waits	0	0
 gloves_red.101	All else	waits	0	0
 glower.101	All else	waits	26	4
 glue.101	All else	waits	0	0
-gnoll	Creatures and people	old	4	0
+gnoll	Creatures and people	waits	4	0
 gnome_wizard	Creatures and people	old	0	0
-goblin	Creatures and people	old	3	0
+goblin	Creatures and people	waits	3	0
 god_hammer.101	All else	waits	1	0
 goldcoin.101	All else	waits	3	0
 golem	Creatures and people	old	0	0
@@ -1577,8 +1577,8 @@ icon_wizardry_spells.101	All else	waits	0	0
 icon_word_of_recall.101	All else	waits	0	0
 igloo.131	All else	waits	0	0
 igloo.151	All else	waits	0	0
-imp	Creatures and people	old	0	0
-info.101	All else	old	0	0
+imp	Creatures and people	waits	0	0
+info.101	All else	waits	0	0
 inv_s_generic.101	All else	waits	0	0
 jackolantern.101	Lamps, fences, doors and signs	waits	0	0
 jackolantern_unlit.101	Lamps, fences, doors and signs	waits	0	0
@@ -1688,11 +1688,11 @@ knot_4a.111	Edges and stains on the ground	waits	1	0
 knot_4b.111	Edges and stains on the ground	waits	1	0
 knot_4c.111	Edges and stains on the ground	waits	1	0
 knot_4d.111	Edges and stains on the ground	waits	1	0
-kobold	Creatures and people	old	23	0
-kobold_big	Creatures and people	old	2	0
-kobold_fighter	Creatures and people	old	14	0
-kobold_guard	Creatures and people	old	20	0
-kobold_shaman	Creatures and people	old	3	0
+kobold	Creatures and people	waits	23	0
+kobold_big	Creatures and people	waits	2	0
+kobold_fighter	Creatures and people	waits	14	0
+kobold_guard	Creatures and people	waits	20	0
+kobold_shaman	Creatures and people	waits	3	0
 lab_cauld_brk.101	Furniture, chests and pottery	waits	25	2
 ladder_down.111	Stairs, ladders and bridges	waits	17	0
 ladder_down.171	Stairs, ladders and bridges	waits	3	0

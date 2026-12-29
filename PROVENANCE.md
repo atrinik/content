@@ -59,6 +59,6 @@ are our own, except the two snowmen: they were made from a work by Asgart that i
 
 ## 3D models of things
 
-The models in `models3d/` were made for the game by Seraphina Studios. Of the 155, 94 were made
+The models in `models3d/` were made for the game by Seraphina Studios. Of the 164, 103 were made
 from models or movements that are CC0 1.0, two snowmen from one by Asgart that is CC BY 4.0, and 59 are all our own. Some of both use parts of two photographs that
 are CC0 1.0, too. `models3d/CREDITS.md` lists the sources of each. `models3d/COPYING` has the licence.

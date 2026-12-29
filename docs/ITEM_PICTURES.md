@@ -1,10 +1,11 @@
 # New pictures of items
 
-`materials/items/` has three groups of pictures:
+`materials/items/` has four groups of pictures:
 
 - **Items that Classic does not have.** All are for [dyes](WORLD_DYES.md) so far.
 - **New icons for old items,** such as swords, rings, potions, books, food and tools. No client draws these yet.
 - **Icons for spells, prayers, conditions and skills,** which no client draws yet either.
+- **Things in flight,** such as arrows and thrown axes. No client draws these yet.
 
 ## For dyes
 
@@ -48,7 +49,8 @@ The new name is one in `pictures` of `items.json`. Its form is
   there, its icon has to be drawn anew. No check notices that.
 - **`only_in_bags` names icons that must not stand on a map.** `pillar_blue10.101` and `tree_branch1.101`
   are the pictures of two items for quests, and also of a pillar and of twigs on the ground, which look
-  different. There they get the one of `materials/object-kinds.json`. `broom.111` and `broom.171` lean on
+  different. There they get the one of `materials/object-kinds.json`. 17 more are building materials on a grey tile, and
+  two are the stone throne: on maps, these names are walls, floors and furniture. `broom.111` and `broom.171` lean on
   walls, to the left or right, and the icon lies slanted.
 - **`materials/object-kinds.json` goes first for what is on a map.** `barrel2.101`, `tree_branch1.101`,
   `pillar_blue10.101` and the two brooms are in both: that table has the thing that is there, and this one the
@@ -59,7 +61,7 @@ The new name is one in `pictures` of `items.json`. Its form is
 - **`kettle.101` is a teapot,** so its icon is `teapot`. The picture `kettle` is the one of a dyer.
 - **The pick axe and the mattock** are pickaxes here, and people hold one in the hand.
 
-What is not in the table has no new picture yet: arrows in flight, spells that fly or burn in the world, items that show a thing of the world, such as a chest, and pictures that no item uses.
+What is not in the table has no new picture yet: spells that fly or burn in the world, items that show a thing of the world, such as a chest, and pictures that no item uses.
 
 ## Icons for spells, prayers, conditions and skills
 
@@ -71,6 +73,17 @@ What is not in the table has no new picture yet: arrows in flight, spells that f
 - **They are only for windows and lists.** Nothing on a map has them, so their foot means nothing.
 - **`atheletes_foot`** is spelled like that in the game.
 - **Players never see** `icon_default.101`, `force.101` and `power.101`, so these have no new icon.
+
+## Things in flight
+
+88 names in `item-kinds.json` are of arrows, bolts, daggers, hammers, stones, axes and stars that fly, such as
+`arrow.131`. A client looks them up in the same way.
+
+- **The number says where it flies** on the screen: `.111` up right, `.121` right, `.131` down right, `.141` down,
+  `.151` down left, `.161` left, `.171` up left, `.181` up. Four stones, the axe and three stars have one picture for all.
+- **One that flies up or down is shorter,** because it is seen as the world is seen. That is meant.
+- **Its foot is its middle.** The client adds the height at which it flies.
+- **Draw a shot only when the server sends one,** never earlier and never from the place of a hidden trap on the map.
 
 ## The files
 

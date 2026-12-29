@@ -29,7 +29,7 @@ OTHERS = r"Living Snowman by Asgart \(CC BY 4\.0\), https://www\.fab\.com/listin
 PEOPLE, MOVEMENTS = "Universal Base Characters", "Universal Animation Library"
 SOURCE = re.compile(
     rf"(?:(?P<pack>{PACKS}) by Quaternius \(CC0\): (?P<parts>\w+(?: \+ \w+)*)|(?P<other>{OTHERS})"
-    rf"|{PEOPLE} and {MOVEMENTS} by Quaternius \(CC0\), reshaped; (?P<ours>clothes(?: and weapon)?) own work"
+    rf"|{PEOPLE} and {MOVEMENTS} by Quaternius \(CC0\), reshaped; (?P<ours>clothes(?: and (?:weapon|wings))?) own work"
     rf"|own work(?:; the bones and the movements (?P<moved>\w+(?:, \w+)* and \w+) after the {MOVEMENTS} by Quaternius \(CC0\))?)"
     r"(?P<wood>; wood from the photograph Planks 037 A by ambientCG \(CC0\), \S+)?"
     r"(?P<rock>; rock from the photograph Rock Face 03 by [^;]+ \(CC0\), \S+)?"
@@ -121,7 +121,9 @@ def credit_row(name, source):
     parts = (source["parts"] or "-").replace(" + ", ", ")
     pack = source["pack"] or (source["other"] or "own work").split(" by ")[0]
     if source["ours"]:
-        pack, parts = f"{PEOPLE}, {MOVEMENTS}", f"The man, reshaped; {source['ours']} are ours"
+        # Only the fairy, who has wings beside her clothes, was made from the woman.
+        body = "woman" if source["ours"].endswith("wings") else "man"
+        pack, parts = f"{PEOPLE}, {MOVEMENTS}", f"The {body}, reshaped; {source['ours']} are ours"
     elif source["moved"]:
         pack, parts = MOVEMENTS, f"Bones, {source['moved']}; the rest is ours"
     return f"| {name} | {pack} | {parts} | {', '.join(photographs) or '-'} |"

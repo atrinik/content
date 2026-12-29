@@ -1,6 +1,6 @@
 # Figures
 
-Men and women of the humans, dwarves and thelra, children, teens and 64 figures of creatures: 14894 pictures and 180 figure files.
+Men and women of the humans, dwarves and thelra, children, teens and 73 figures of creatures: 14930 pictures and 198 figure files.
 
 | Part | Source | Author | Licence | Address |
 | --- | --- | --- | --- | --- |
@@ -36,6 +36,9 @@ Men and women of the humans, dwarves and thelra, children, teens and 64 figures 
 | Orc warrior, ghoul and golems: movements, changed for these figures | Universal Animation Library, Standard | Quaternius | CC0 1.0 | https://quaternius.com/packs/universalanimationlibrary.html |
 | Orcs, hobgoblin, ogre, giants, ettin, minotaur, cyclops and demon in armour: clothes, armour, weapons, colours, surfaces and light | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
 | The same: the bodies and the hair, changed for these figures | Universal Base Characters, Standard | Quaternius | CC0 1.0 | https://quaternius.com/packs/universalbasecharacters.html |
+| The same: movements, changed for these figures | Universal Animation Library, Standard | Quaternius | CC0 1.0 | https://quaternius.com/packs/universalanimationlibrary.html |
+| Kobolds, goblin, gnoll, imp and fairies: clothes, weapons, heads, tails, wings, colours, surfaces and light | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
+| The same: the bodies, the beard and the hair, changed for these figures | Universal Base Characters, Standard | Quaternius | CC0 1.0 | https://quaternius.com/packs/universalbasecharacters.html |
 | The same: movements, changed for these figures | Universal Animation Library, Standard | Quaternius | CC0 1.0 | https://quaternius.com/packs/universalanimationlibrary.html |
 | Puddings, blobs, cube, slimes and jellies; colours, surfaces and light of all these creatures; clothes and weapons of the skeletons | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
 

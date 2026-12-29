@@ -89,7 +89,7 @@ Values to test with, for seed 7 and the weights 34, 33, 33:
 
 ## The pictures
 
-2,258 pictures of 2,250 kinds are in 65 sheets:
+2,264 pictures of 2,256 kinds are in 66 sheets:
 
 | Sheet | What is in it |
 |---|---|
@@ -118,6 +118,7 @@ Values to test with, for seed 7 and the weights 34, 33, 33:
 | `boulders-and-crags` | Boulders, rocks, blue cave crags and rocks in snow |
 | `puddles` | Puddles that a map has laid down. They stay in dry weather. The ground shows through them |
 | `marks-and-eyes` | Arrows, wheels and a snowflake in the floor, stones that shoot, and eyes in the dark. On most maps the arrows and stones are hidden parts of traps, and hidden they stay. The old `.101` of these three have no direction; on purpose they show the picture of `.111` |
+| `traps` | A saw, a needle, a bear trap, falling rocks, and the sign of a flame on the floor, faint and burning. See [below](#traps-stay-hard-to-see) |
 | `broken-walls` | Broken walls between the whole walls of ruins. They stand, and a client draws them as pictures, as `materials/kinds.json` says |
 | `broken-dark-walls` | The same between the whole dark walls |
 | `palace-walls` | Walls, columns, corners, a low block and stained glass of the palace, in warm stone. They stand in the middle of their squares, not on the edges, so a client draws them as pictures too |
@@ -132,6 +133,15 @@ Values to test with, for seed 7 and the weights 34, 33, 33:
 
 More sheets will come, so read every list in the folder but `materials.provenance.json`. All have a relief and a half size. The lists have the same form as the one for [plants on the ground](GROUND_THINGS.md#the-pictures), `schemas/thing-kinds-v1/things.schema.json`,
 and all rules there hold here too, such as never to mirror a picture.
+
+### Traps stay hard to see
+
+**Before a trap goes off, nobody may see it more easily than with its old picture.** That holds for every later change too:
+another picture, relief, light, outline, glow, a mark under the mouse, or a name on the map. A client draws a trap
+only when the server sends it. It never shows what a map file says about a hidden one.
+
+- `rune_fire.101` is the faint sign, and `fire.101` the same sign after it has gone off. That one may be easy to see.
+- The effect `firebreath` also starts with `fire.101`. Draw it as an effect, or the burning sign shows there.
 
 - **The foot stands on the middle of the thing's square**, at the height of the ground plus the `z` of
   the thing. This also holds for what hangs on a wall or stands at the edge of its square: the picture

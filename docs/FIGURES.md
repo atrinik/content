@@ -366,7 +366,7 @@ them. The drow have round ears until there are pictures of their own ones.
 ## Creatures
 
 `figures/creatures.json` says which creature is drawn as which figure, by the name of the animation
-that the server sends: 87 creatures and 64 figures so far. A creature that is not in it stays as it is.
+that the server sends: 97 creatures and 73 figures so far. A creature that is not in it stays as it is.
 The web client draws the rats, and the others only once it takes a release with them. The form is `schemas/figure-creatures-v1/creatures.schema.json`.
 
 ```json
@@ -390,6 +390,7 @@ The web client draws the rats, and the others only once it takes a release with 
   same, and `pixels` is 1 in both. So always take `pixels` from the file.
 - **A weapon can be higher than `head`:** with the large ones about 14 pixels standing, 28 walking and 39 striking. The name then
   lies beside or across it.
+- **The fairy floats in her pictures,** and `head` counts from the ground, so do not lift her.
 - **The edge of the slime is see-through,** so draw it with its alpha.
 - **Jellies of one colour have two numbers** that differ a little, for body and spots. With them both look the
   same, so do not make them equal.

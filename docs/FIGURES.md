@@ -1,6 +1,6 @@
 # Pictures of people and creatures
 
-`figures/` has the finished pictures of a man, a woman, a dwarf man, a thelra man and a thelra woman, with ten hair styles, their
+`figures/` has the finished pictures of a man and a woman of the humans, the dwarves and the thelra, with ten hair styles, their
 streaks, tips and shadows, seven beards, plain clothes, armour and weapons. `looks.json` says which pieces
 show an item, and `outfits.json` which skin, hair and clothes a player has. The web client draws
 them. [Children and teens](#children-and-teens) have pictures and a list of their own, and so have
@@ -32,7 +32,7 @@ actions and pieces. Only a loop may show nothing but its first frame in the half
 long as the whole loop takes, because nobody sees somebody breathe from so far away.
 
 Some pieces are not in all of the bodies: the men have `forearms` and `hands`, the women
-have `gloves`. Only the dwarf man and the thelra have [ears](#ears) as pieces, and only the thelra have
+have `gloves`. Only the dwarves and the thelra have [ears](#ears) as pieces, and only the thelra have
 `horn_…`, `tail` and `hair_mane`.
 
 Some pieces are stand-ins that the `instead` of another piece names. Most show the same
@@ -91,7 +91,7 @@ Two more sets of actions stand beside those for standing and [sitting](#sitting)
 
 | Set | What it shows | Who has it |
 | --- | --- | --- |
-| `.shoot` | somebody with a bow ready. Never a child or teen | man, woman, dwarf man, thelra man, thelra woman |
+| `.shoot` | somebody with a bow ready. Never a child or teen | all six bodies of grown people |
 | `.seat` | somebody on a chair or bench | man, woman, child, teen |
 
 | Action | What it shows |
@@ -143,7 +143,7 @@ all pieces of the other files at the same places and with the same areas for dye
 list of what somebody wears fits both. What somebody holds goes down with them and then lies
 beside them on the ground.
 
-The dwarf man and the thelra man sit like the man, the thelra woman like the woman.
+The men of the dwarves and thelra sit like the man, and their women like the woman.
 
 | Pose | What it looks like | Man | Woman |
 | --- | --- | --- | --- |
@@ -440,12 +440,11 @@ a client reads them in this file, by the number of the people. Classic keeps its
   for under a helmet has the name with `_low`: that is the `instead` of the style and no value.
   `hair_parted` is what the man has worn from the start, and `hair_shoulder` what the woman has,
   only that hers lies a little better over a cloak. A man or woman who has
-  chosen nothing still wears `hair`, and a dwarf man `hair_parted`.
-- **Dwarves** have their numbers and are offered nothing until they have both bodies, since the body
-  itself is a choice.
-- **The dwarf man is there but not shown.** Men and women of a people get their new look together,
-  so its `animations` stay empty until both bodies are there. `dwarf_male` and `dwarf_female` keep
-  their old pictures until then.
+  chosen nothing still wears `hair`.
+- **Men and women of a people get their new look together,** since the body itself is a choice. Until both bodies are
+  there, a people is offered nothing and its `animations` stay empty, so that everybody keeps the old pictures.
+- **Dwarves** can choose what humans can, and their ears. Until they do, they wear `hair_parted` or `hair_shoulder` and
+  `ears_round_l`, and the men a `beard_long`.
 - **The thelra** have everything that the others have, and more. They wear `hair_parted` or
   `hair_shoulder` and `ears_upright_l` until they choose something else.
   On Classic's servers, 22 thelra who live in the world have the animations `thelra_male` and `thelra_female`
@@ -526,8 +525,8 @@ which there are:
 
 ### Ears
 
-- **The dwarf man's head has no ears.** They are pieces with a place of their own, so always draw
-  some: those that were chosen, or else his own, `ears_round_l`. Nobody is offered 0 there.
+- **The heads of dwarves have no ears.** They are pieces with a place of their own, so always draw
+  some: those that were chosen, or else their own, `ears_round_l`. Nobody is offered 0 there.
 - **They have the colour of the skin,** and `ears_upright_l` and `ears_upright_m` have fur in the colour of the hair.
 - **Under a hat** the renderer takes the stand-in with `_low`, and under every helmet they are gone.
 - **The thelra have ears as pieces too,** and always need some: their own are `ears_upright_l`.

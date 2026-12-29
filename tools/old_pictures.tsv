@@ -844,12 +844,10 @@ dust_gen.101	All else	waits	0	0
 dwarf_arcanister	Creatures and people	old	1	0
 dwarf_berserker	Creatures and people	old	1	0
 dwarf_explorer	Creatures and people	old	2	0
-dwarf_female	Creatures and people	old	0	0
 dwarf_fighter	Creatures and people	old	3	0
 dwarf_fighter2	Creatures and people	old	3	0
 dwarf_guard	Creatures and people	old	4	0
 dwarf_lord	Creatures and people	old	4	0
-dwarf_male	Creatures and people	old	0	0
 dwarf_noble	Creatures and people	old	1	0
 dwarf_pathfinder	Creatures and people	old	1	0
 dwarf_pathfinder.151	All else	old	1	0

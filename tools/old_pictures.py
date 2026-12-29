@@ -23,6 +23,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from tools.validate_wall_kinds import load_animations, looks, split
+from tools.world_conversion.water import plain
 
 
 LIST = Path("tools/old_pictures.tsv")
@@ -189,7 +190,8 @@ def shown(fields: Mapping[str, Any], layer: str, art: Pictures) -> Optional[Show
     part = fields.get("part") or {}
     if part.get("shape") and part.get("number"):
         return None  # The first tile of a large thing has the picture of all.
-    animation, image = fields.get("animation", ""), fields.get("image", "")
+    # The kinds of water have names of their own, but no pictures.
+    animation, image = plain(fields.get("animation", "")), plain(fields.get("image", ""))
     if layer == "living":
         if animation and (fields.get("is_animated") or not image):
             state = NEW if animation in art.people else WAITS if animation in art.creatures else OLD

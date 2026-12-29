@@ -29,6 +29,8 @@ their animation, whatever its number of pictures. Every picture is in one of thr
   replaces nothing, except for slopes and two walls that the web client draws by itself.
 - **Players do not see everything.** Invisible, hidden and secret things are left out. What
   somebody carries counts as on no map.
+- **Kinds of water count as one.** `water_lt_calm.101` is `water_lt.101` here, because a
+  [kind](WORLD_WATER.md) is only a name.
 - **Only the first picture of an animation counts**, or the last one of a gate. A new picture
   further on in it goes unnoticed.
 - **The first area** is the region of Brynknot and the island where new characters begin.

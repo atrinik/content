@@ -7,7 +7,7 @@ import unittest
 from unittest import mock
 
 from tools.validate_looks import FORCE, WORN
-from tools.world_conversion import ConversionError, ages, faces, weather, young
+from tools.world_conversion import ConversionError, ages, faces, water, weather, young
 from tools.world_conversion.__main__ import convert
 from tools.world_conversion.compare import compare
 from tools.world_conversion.looks import by_hand, magic
@@ -920,7 +920,11 @@ class WorldConversionTests(unittest.TestCase):
         no_weather = mock.patch.object(weather, "add", return_value=weather.Weather(sky, {}))
         no_weather.start()
         self.addCleanup(no_weather.stop)
-        # So are the children, and the places of the teens.
+        # So are the places with water,
+        no_water = mock.patch.object(water, "add", return_value=water.Water({}, {"tiles": {}, "rivers": {}}))
+        no_water.start()
+        self.addCleanup(no_water.stop)
+        # the children, and the places of the teens.
         nobody_new = mock.patch.object(young, "add", return_value={})
         nobody_new.start()
         self.addCleanup(nobody_new.stop)

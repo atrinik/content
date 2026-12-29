@@ -25,7 +25,8 @@ the water and the ground beside it.
 
 No table says which old picture gets which water, because the name does: the last word before the number
 is the kind, as in `water_lt_calm.101` and `water_lt_dark.101`. Without such a word it is lively.
-**No map uses these two words yet, and no old picture has such a name.** The depth does not come from
+The converted world uses these two words ([Kinds of water](WORLD_WATER.md)). Classic's maps do not, and
+no old picture has such a name. The depth does not come from
 `lt`, `md` and `dk` in the name, but from how far the land is.
 
 ## What moves on it

@@ -1,0 +1,71 @@
+{
+  "name": "lava",
+  "kind": "rock",
+  "map_color": "#563d35",
+  "repeat": {
+    "width": 512,
+    "height": 512
+  },
+  "margin": 96,
+  "bytes": 1115871,
+  "files": {
+    "lava.png": {
+      "use": "color",
+      "scale": 1.0,
+      "width": 608,
+      "height": 608,
+      "bytes": 379667,
+      "sha256": "da307bfdead6419aec6d41ecb343fd3e21609dceeb19be46a1887099d025f1d4"
+    },
+    "lava-relief.png": {
+      "use": "relief",
+      "scale": 1.0,
+      "width": 608,
+      "height": 608,
+      "bytes": 465046,
+      "sha256": "30a24189720b2395fba7053271170020a80db1c2e1cb5fa8c9c0b856f77a1039"
+    },
+    "lava-half.png": {
+      "use": "color",
+      "scale": 0.5,
+      "width": 304,
+      "height": 304,
+      "bytes": 122706,
+      "sha256": "ebd3387db5771f12b5b5eadd2f17a02651f03ccf136f6179e76ceb3515efb402"
+    },
+    "lava-half-relief.png": {
+      "use": "relief",
+      "scale": 0.5,
+      "width": 304,
+      "height": 304,
+      "bytes": 148452,
+      "sha256": "c3c155267c14cac0ce76f434190c5be529ec4ffc832c999a29e2824a8edecebf"
+    }
+  },
+  "sources": {},
+  "measured": {
+    "relief": 0.34,
+    "brightness": 65.5,
+    "darkest": 0.452,
+    "lightest": 136.6,
+    "seam_side": 0.81,
+    "seam_top": 1.02,
+    "clear": false
+  },
+  "warnings": [],
+  "tools": {
+    "wall-materials": {
+      "version": "1",
+      "files": {
+        "wallmat.py": "33fc54b5018824e9f149011e7d7048a3361f3543b512e08b45afa3c0e62957b7",
+        "pack.py": "e2fbc68ab8db5bb94f8ba3261cc2b802cbf44dc50acef4e051a8019f6794fe30"
+      }
+    },
+    "blender": {
+      "version": "5.2.6",
+      "build_hash": "7ff2de0bb2c1",
+      "archive_sha256": "cb46b4a3f2cb033e4a1813d024ca5b184bd8738194e5aca8e6d313cd8a4cde4e",
+      "used for": "its Python, numpy and OpenImageIO"
+    }
+  }
+}

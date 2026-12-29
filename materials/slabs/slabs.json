@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "stones": {"cobbles": {"file": "cobbles-stones.png", "size": [768, 384], "bytes": 277644, "sha256": "c63f15f36166a1dd1a3951e50b35b81bcd59cfe588811191e0cb9f55caa05bdc"}},
+  "frays": {
+    "fstone1_m1.101": {"of": "cobbles", "edges": ["south", "west"]},
+    "fstone1_m2.101": {"of": "cobbles", "edges": ["east", "south"]},
+    "fstone1_m3.101": {"of": "cobbles", "edges": ["north", "west"]},
+    "fstone1_m4.101": {"of": "cobbles", "edges": ["north", "east"]},
+    "fstone1_m5.101": {"of": "cobbles", "corner": "back"},
+    "fstone1_m6.101": {"of": "cobbles", "corner": "front"},
+    "fstone1_m7.101": {"of": "cobbles", "corner": "left"},
+    "fstone1_m8.101": {"of": "cobbles", "edges": ["south"]},
+    "fstone1_m9.101": {"of": "cobbles", "edges": ["west"]},
+    "fstone1_m10.101": {"of": "cobbles", "corner": "right"},
+    "fstone1_m11.101": {"of": "cobbles", "edges": ["east"]},
+    "fstone1_m12.101": {"of": "cobbles", "edges": ["north"]}
+  }
+}

@@ -1,20 +1,25 @@
 {
-  "bytes": 5195776,
+  "bytes": 7836422,
   "materials": {
     "brown-stone": {
       "kind": "wall",
       "map_color": "#907d68",
       "bytes": 346914
     },
-    "clay-worn": {
-      "kind": "roof",
-      "map_color": "#95644a",
-      "bytes": 204966
+    "carved-stone": {
+      "kind": "wall",
+      "map_color": "#716453",
+      "bytes": 321973
     },
     "clay": {
       "kind": "roof",
       "map_color": "#95644a",
       "bytes": 203798
+    },
+    "clay-worn": {
+      "kind": "roof",
+      "map_color": "#95644a",
+      "bytes": 204966
     },
     "coping": {
       "kind": "cap",
@@ -31,15 +36,45 @@
       "map_color": "#948f85",
       "bytes": 337028
     },
+    "hedge": {
+      "kind": "wall",
+      "map_color": "#38541d",
+      "bytes": 361693
+    },
+    "ice": {
+      "kind": "wall",
+      "map_color": "#badbf0",
+      "bytes": 230985
+    },
+    "lava": {
+      "kind": "rock",
+      "map_color": "#563d35",
+      "bytes": 1115871
+    },
     "marble": {
       "kind": "smooth",
       "map_color": "#b6b3ab",
       "bytes": 319268
     },
+    "patterned-stone": {
+      "kind": "wall",
+      "map_color": "#716f6b",
+      "bytes": 285252
+    },
     "planks": {
       "kind": "wood",
       "map_color": "#705437",
       "bytes": 427585
+    },
+    "plaster": {
+      "kind": "wall",
+      "map_color": "#ece7dd",
+      "bytes": 126906
+    },
+    "plaster-vines": {
+      "kind": "wall",
+      "map_color": "#d4d6c1",
+      "bytes": 197966
     },
     "rock": {
       "kind": "rock",
@@ -237,6 +272,21 @@
       "build_hash": "7ff2de0bb2c1",
       "archive_sha256": "cb46b4a3f2cb033e4a1813d024ca5b184bd8738194e5aca8e6d313cd8a4cde4e",
       "used for": "its Python, numpy and OpenImageIO"
+    },
+    "wall-materials": {
+      "version": "1",
+      "files": {
+        "wallmat.py": "33fc54b5018824e9f149011e7d7048a3361f3543b512e08b45afa3c0e62957b7",
+        "pack.py": "e2fbc68ab8db5bb94f8ba3261cc2b802cbf44dc50acef4e051a8019f6794fe30"
+      }
+    },
+    "wall-paint": {
+      "version": "1",
+      "files": {
+        "wallnew.py": "56984a86ca53324157c55de805ebbb01314e5b176b71686636e024f105464eef",
+        "wallmat.py": "33fc54b5018824e9f149011e7d7048a3361f3543b512e08b45afa3c0e62957b7",
+        "pack.py": "e2fbc68ab8db5bb94f8ba3261cc2b802cbf44dc50acef4e051a8019f6794fe30"
+      }
     }
   },
   "outputs": {
@@ -245,6 +295,11 @@
     "brown-stone-relief.png": "dcc50f92d959c7c51edc4c3eb91169d5166718d679f6d3ade202d0c32d1286df",
     "brown-stone.json": "1c15367934661f67547fae65b995fdd92315839d331e6a3139b6f6b627f0fb84",
     "brown-stone.png": "9acae541323db93ecaf02997d83f246b23cecb7ddf750b7a5b6d4984ef486ec7",
+    "carved-stone-half-relief.png": "51b5a08a6d7b73ba10e72a89137e42092c430c434af49a8a6fbd19615608d2a6",
+    "carved-stone-half.png": "868484a2f174bdf4193643c4c56d4e3960d72c170d020155384cc623c3872dcd",
+    "carved-stone-relief.png": "06c13fd3787188845925344b626a0c33c4e19040ed678c558a57c36f370bcfc1",
+    "carved-stone.json": "45159f2f71b3258127550f24229f23910a0333eec709a0b0d03afd14b332da39",
+    "carved-stone.png": "f88bcf5852f636bc1b77ad4adba4bbe374d03fb1f38d81d7579ba472da036e28",
     "clay-half-relief.png": "7d2e6d0f6abc8cf4f4aa81f227d1b08bef31b6b2a90d2a0bd959a7e02c24c907",
     "clay-half.png": "46670a5f9e20ec3ddae898767e46fe1b7efd56a6acef8d56db49f91a12253319",
     "clay-relief.png": "426fe82d8b8cab029e1faf433ff3e65b423e20d2c5fc7644b07a6da5316de894",
@@ -260,7 +315,7 @@
     "coping-relief.png": "3d60d1cabc12338eb99ec4ee416832c42bfba107aa3817edabc74aea170a96cb",
     "coping.json": "755c0c7b486e289d1feaffdca9aa4511ed264601816c892b6a50004c4c302259",
     "coping.png": "a0c7f6312180cbb5c4e863d15638fd39abf6f1f70af9fe0f8c4b02889c2901da",
-    "credits.md": "eab954bd5fc851a150ab5f31169721cb417d3c9410ef65a78707263afe74024a",
+    "credits.md": "7ac5a183ec1ebf4b76a0b45b7827e4a6a7d8cf5b4ebcbf075f7f3d8b1c452779",
     "cut-stone-half-relief.png": "58fe7a3b7f48e7da6a9379331652e649b3abee2f4470e5f0086cbf7c20f0e8c4",
     "cut-stone-half.png": "c23f91c3565735c842cf66fb723105aabdeb4b8635fb49eb49259cc45c1130b0",
     "cut-stone-relief.png": "1cf316d7579da66e9d5743058b3802a5ce29fd41ec99b527946739a78edac72e",
@@ -271,16 +326,46 @@
     "grey-blocks-relief.png": "3cdf32e9b17adf1a0796267cd6e939a3deb3c43072e7e251465ba42a844c6c8d",
     "grey-blocks.json": "5f68ffc3cd2819e5fc4cadfc09ccbcc0f5656505682cd9628d9edc8302fada52",
     "grey-blocks.png": "4d3a0e1297531b57bf1045a2e60c884748007a3b4448f1c89ec7459297356b14",
+    "hedge-half-relief.png": "3f1a459792ea378c6d67922774b638f48225aca37c0bad317ba5483861c6eb1c",
+    "hedge-half.png": "d0863db0179379a739e5130211535b17ceb189e29d4e2ad661f774e8fc5ecaac",
+    "hedge-relief.png": "0550c4e0b8e08ec312df5e228555dc7a23fa093aefab72532a99f2b04854d803",
+    "hedge.json": "d927550f145be481eeee0b965428d19472e21df3a8716be92194f829411cff77",
+    "hedge.png": "c787cbcc9c913478abc561a9b6f2261277787df0f0c779e99fb03bf6687f894c",
+    "ice-half-relief.png": "763e418bdc250d8f5df257bb94238a028b4ea54b2fdc78dd3603f9d4c5ed5739",
+    "ice-half.png": "e0bd07d1084081a5f5e90f3802ac719993e7ced28a706e539a62331a8bd37146",
+    "ice-relief.png": "e37e46c6caa97e5b7c669b5563cbc74b356b0caf0145e140bbc2f9e4d302ba68",
+    "ice.json": "71729eefde94e80ef1d3c80fc95ad724cd2ef8a64a0853948b6a6e78c2e9d1d8",
+    "ice.png": "0af75c7cbaafdf50a22bb5cea1124245a8cfc351df8440ff5b8e01b621d35f24",
+    "lava-half-relief.png": "c3c155267c14cac0ce76f434190c5be529ec4ffc832c999a29e2824a8edecebf",
+    "lava-half.png": "ebd3387db5771f12b5b5eadd2f17a02651f03ccf136f6179e76ceb3515efb402",
+    "lava-relief.png": "30a24189720b2395fba7053271170020a80db1c2e1cb5fa8c9c0b856f77a1039",
+    "lava.json": "cd75e2b87fd0ae2da7b55fba658beba959f6aaf64fc03506900a7226dea8db2f",
+    "lava.png": "da307bfdead6419aec6d41ecb343fd3e21609dceeb19be46a1887099d025f1d4",
     "marble-half-relief.png": "28dc1996f3446e49b18c6818dccd417ea4b6c69dd80c7e23f391f7864101f4ba",
     "marble-half.png": "82173c4bc219675778ab26464b2c1cb28ab174bfdf798990e6dfedd8d7c7661c",
     "marble-relief.png": "b591a78423b4ef390a3a0d7444a73ab631c776f13bb345cdcdc147040b4d32c4",
     "marble.json": "1fa6343ebb66429daa87e8f5e90158223436fab9a5198aacd618d3d39bc9a6a3",
     "marble.png": "9e7dc5d62d274946bfdbcfc9f18b50c324e456beb697c3721326ee40b63db609",
+    "patterned-stone-half-relief.png": "dbb26bbec3398b2e0c469ce1a22863f37868fa9b7e4578de3736f18089ab7b9b",
+    "patterned-stone-half.png": "fc81a0b6c0e8a6ecbac776a3dcc155f492360a212f8763f36c1bf25ce7cfccae",
+    "patterned-stone-relief.png": "34599d12c504216f6d18cb7a6e77f87f7c9926c79bf3b31bf394e0b6e9744d49",
+    "patterned-stone.json": "d3c03daa2ab864b23c3a98efd363b6ff347eca3e7bb63fa70ba517b99ae50fdd",
+    "patterned-stone.png": "b5505ffc2b28d6fc8a98bbb6e7fba3dce081b0ff1b6be44fb4b07eb0c3357338",
     "planks-half-relief.png": "176f4c172021fb26de64efa05baeddf2f9837ab13e393fe0c414ff7631e7f340",
     "planks-half.png": "edd0d0a29e9e56e87ddeafdddc1282bce2a2e98ee6481e27c294766dfecebf4b",
     "planks-relief.png": "49881bb7b0a180e8a59e5e70f3cb46e5990a9f884704be75181c61e6d89b1a46",
     "planks.json": "fb226e60906c4b65fb42218893e65bcf9d5b433014df5952b43d406d41471c24",
     "planks.png": "87532ad7ad0757430c2d9bfc900b4a220496c3e212ea8ddcc4ce4c0f87dd0edd",
+    "plaster-half-relief.png": "85a22b5050246ef4de39b8923871018b0b851d704d835b3a4dc5fc9ec5927f02",
+    "plaster-half.png": "4cc0784736b95a8b676b8b52ce371eda5a42334e3f59ab621d0d2e98f47cc532",
+    "plaster-relief.png": "2d71f084ef659f79bcdfaa832779f58cd66a92390977a144676f657f08e518e3",
+    "plaster-vines-half-relief.png": "3fa75329964b57124dd1990eabb805fd23b553720c526bebbc1826068ecef364",
+    "plaster-vines-half.png": "571b568df30cf95a0b9b2487ab4f437897cb7f84175b80310283d2193d6801dc",
+    "plaster-vines-relief.png": "4444147c76e3b6bb233a7aa0c5f22d84b9e9065bb7888868e544e4d89d207722",
+    "plaster-vines.json": "7fbe405ac67c97f350d7425304866da5ca03c3a00ba4b477c13bbf9bd6fcd1f3",
+    "plaster-vines.png": "544ccdb03da1ac54fc732eb54b9db34c8c990cfe08bcb3d15ee78ec9246e9404",
+    "plaster.json": "ee014b301fc5213c4a1874b9ffd45165ccb0517d671a1e9a54ca9c1ac5ab7482",
+    "plaster.png": "9fd95b39e663148e0829b6c9aaa5b46dafc763c941755a26505bf9f0820d32d4",
     "rock-half-relief.png": "445801b0b903fd4e9ef77c89f8e8f1656f018ef7c933a0b277f285570041167c",
     "rock-half.png": "e2b92a60440a098df00e21657c20af068bd76c9eef8dbb22ac8610c7e1741e48",
     "rock-relief.png": "afa7d08b29a2972f01be3cd823b7e464d1396cffd3c9c65b942afbe3b4809eae",
@@ -306,5 +391,14 @@
     "thatch-relief.png": "3c143cd3cec37840a63640318e1b1d3aa88e939480021f3d20fb4ccf58ce7d61",
     "thatch.json": "e509baa83971a43c73377b55380cab89748c677e65e4e084c637cda8a3a3dd42",
     "thatch.png": "2cb8f52261b9595f805944b39f39671d3a0e88deb0995206b7ffd54d4acc9251"
-  }
+  },
+  "drawn": [
+    "carved-stone",
+    "hedge",
+    "ice",
+    "lava",
+    "patterned-stone",
+    "plaster",
+    "plaster-vines"
+  ]
 }

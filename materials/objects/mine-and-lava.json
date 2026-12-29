@@ -1,0 +1,144 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [380, 332],
+   "color": "mine-and-lava.png",
+   "relief": "mine-and-lava-relief.png"
+  },
+  "half": {
+   "size": [202, 181],
+   "color": "mine-and-lava-half.png",
+   "relief": "mine-and-lava-half-relief.png"
+  }
+ },
+ "kinds": {
+  "lava-stone-cone": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [189, 203, 86, 69, 42, 46],
+     "half": [102, 109, 45, 37, 22, 24]
+    }
+   ]
+  },
+  "lava-stone-crater": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [214, 276, 98, 51, 48, 25],
+     "half": [114, 149, 51, 28, 25, 14]
+    }
+   ]
+  },
+  "lava-stone-hot-mouth": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [281, 2, 97, 101, 49, 81],
+     "half": [149, 2, 50, 52, 25, 41]
+    }
+   ]
+  },
+  "lava-stone-needles": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [188, 2, 91, 107, 45, 84],
+     "half": [100, 2, 47, 56, 23, 43]
+    }
+   ]
+  },
+  "lava-stone-two-mouths": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [277, 203, 94, 67, 47, 47],
+     "half": [149, 109, 50, 36, 25, 25]
+    }
+   ]
+  },
+  "lava-stone-two-mouths-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [200, 124, 94, 71, 47, 51],
+     "half": [108, 66, 50, 38, 25, 27]
+    }
+   ]
+  },
+  "lava-stone-volcano": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [95, 2, 91, 116, 45, 93],
+     "half": [51, 2, 47, 60, 23, 47]
+    }
+   ]
+  },
+  "lava-stone-volcano-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 91, 120, 45, 97],
+     "half": [2, 2, 47, 62, 23, 49]
+    }
+   ]
+  },
+  "mine-cart-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [101, 124, 97, 76, 39, 56],
+     "half": [55, 66, 51, 40, 21, 29]
+    }
+   ]
+  },
+  "mine-cart-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 124, 97, 77, 39, 56],
+     "half": [2, 66, 51, 41, 21, 29]
+    }
+   ]
+  },
+  "mine-rails-east": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [108, 276, 104, 54, 51, 27],
+     "half": [58, 149, 54, 29, 27, 15]
+    }
+   ]
+  },
+  "mine-rails-north": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [2, 276, 104, 54, 51, 27],
+     "half": [2, 149, 54, 30, 27, 15]
+    }
+   ]
+  },
+  "mine-tipping-cart-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [95, 203, 92, 70, 38, 50],
+     "half": [52, 109, 48, 37, 20, 26]
+    }
+   ]
+  },
+  "mine-tipping-cart-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 203, 91, 71, 39, 50],
+     "half": [2, 109, 48, 38, 20, 26]
+    }
+   ]
+  }
+ }
+}

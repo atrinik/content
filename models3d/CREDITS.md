@@ -24,6 +24,8 @@ They ask for no credit; we name them anyway.
 | Easy Enemy Pack, https://quaternius.com/packs/easyenemy.html | Quaternius | Rat, frog, snake, spider, wasp |
 | Animated Monster Pack, https://quaternius.com/packs/animatedmonster.html | Quaternius | Bat, skeletons; skull, ribs and arm bones of the wraith |
 | Ultimate Animated Animals, https://quaternius.com/packs/ultimateanimatedanimals.html | Quaternius | Wolf, dog, deer; skeleton and movements of the horse |
+| Universal Base Characters, https://quaternius.com/packs/universalbasecharacters.html | Quaternius | Bodies of the orc warrior and the ghoul |
+| Universal Animation Library, https://quaternius.com/packs/universalanimationlibrary.html | Quaternius | Bones and movements of the orc warrior and the ghoul; bones and most movements of the golem |
 | Living Snowman, https://www.fab.com/listings/d7a25487-9c9c-4000-a730-ec15e3d725d3 | Asgart, **CC BY 4.0** | Snowmen |
 | Planks 037 A, https://ambientcg.com/view?id=Planks037A | ambientCG | The wood in `pictures/goods.png` |
 | Rock Face 03, https://polyhaven.com/a/rock_face_03 | Dario Barresi and Rico Cilliers, Poly Haven | The rock in `pictures/goods.png` |
@@ -47,6 +49,12 @@ The other creatures have another size, a simple version for the distance, and ou
 - **Wolf:** it stands with its head low. **Dog:** the Shiba Inu of the pack, in brown. **Deer:** the stag.
   **Horse:** the skeleton and the movements are from the pack, in another size; the whole body is ours.
 - **Puddings, blobs, the cube, slimes and jellies** are our own, and so are the **dragons and ants**.
+- **Evil trees, dragon of bones, oty, lost soul, crocodile, bears, mud hand and giant slug** are our own.
+- **Wyvern, purple worm, water dragon, tiger, cats and ancient tree** are our own.
+- **Golem:** the body and the strike are ours. The bones and the other movements are from the Universal Animation Library,
+  carried over to the golem's size and made slower.
+- **Orc warrior and ghoul:** the man of the Universal Base Characters with other proportions, another face and fewer
+  triangles. Clothes, ears, tusks, claws and the weapon are ours. The movements were changed for these bodies.
 - **Wraith:** skull, ribs and arm bones are from the pack, set anew. The cloak, the hands and all movements are ours.
 
 ## Each model
@@ -174,3 +182,22 @@ The same is written inside each file. "own work" means that we built the shape o
 | ant | own work | - | - |
 | ant_queen | own work | - | - |
 | wraith | Animated Monster Pack | Skeleton | - |
+| treant_evil | own work | - | - |
+| quickwood | own work | - | - |
+| dragon_skeletal_winged | own work | - | - |
+| oty | own work | - | - |
+| lost_soul | own work | - | - |
+| crocodile | own work | - | - |
+| bear_grey | own work | - | - |
+| bear_polar | own work | - | - |
+| mud_hand | own work | - | - |
+| slug_giant | own work | - | - |
+| golem | Universal Animation Library | Bones, idle, walk, hurt and fall; the rest is ours | - |
+| wyvern | own work | - | - |
+| worm_purple | own work | - | - |
+| dragon_water_small | own work | - | - |
+| tiger | own work | - | - |
+| cat | own work | - | - |
+| orc_warrior | Universal Base Characters, Universal Animation Library | The man, reshaped; clothes and weapon are ours | - |
+| ghoul | Universal Base Characters, Universal Animation Library | The man, reshaped; clothes are ours | - |
+| wose_ancient | own work | - | - |

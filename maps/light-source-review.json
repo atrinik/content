@@ -479,16 +479,6 @@
       "rationale": "fwall_lava1f uses the lava and open fire palette entry to match its visible art.",
       "semantic_sha256": "433174b5b8635ff6a492d76f1a272cf226aa8f315e8dcedc09284c224770488e"
     },
-    "fwall_lava1g": {
-      "uncolored_disposition": "neutral",
-      "rationale": "fwall_lava1g uses the lava and open fire palette entry to match its visible art.",
-      "semantic_sha256": "0d4c0de56cb03b27f54731b78bdb1c7d1b77511b772b83d02d328a41a63f380c"
-    },
-    "fwall_lava1h": {
-      "uncolored_disposition": "neutral",
-      "rationale": "fwall_lava1h uses the lava and open fire palette entry to match its visible art.",
-      "semantic_sha256": "71233180b6c519a2b76910f9823b2b049cae68666af8c7431c336fd34ea23c43"
-    },
     "grave_fire.101": {
       "uncolored_disposition": "neutral",
       "rationale": "The lit grave fire uses its authored orange flame tint; its extinguished state emits no light.",
@@ -548,11 +538,6 @@
       "rationale": "The source-only red-painted street lantern shares the same visible yellow aperture and reviewed radius-5 ffd080 golden-amber family default.",
       "semantic_sha256": "43470606c292b75fff0895480613eb98e65d76a7c5dd4cd0191c73bc446569b5",
       "uncolored_disposition": "neutral"
-    },
-    "lava": {
-      "uncolored_disposition": "neutral",
-      "rationale": "lava uses the lava and open fire palette entry to match its visible art.",
-      "semantic_sha256": "530fdccab09a5164aa3b7dc1e24fef5f5538efa2a22ac206ef476bf97549bb0b"
     },
     "lava_blob": {
       "uncolored_disposition": "neutral",
@@ -1219,14 +1204,6 @@
       "rationale": "The authored ff6030 tint matches the visible art for fwall_lava1f.",
       "semantic_sha256": "91eaf93eeb94fd98bb527a1f9dd09e2e62fd6a5689d35a0e03bc668954cd8a14"
     },
-    "fwall_lava1g": {
-      "rationale": "The authored ff6030 tint matches the visible art for fwall_lava1g.",
-      "semantic_sha256": "eb1e0a8c6466eed7d15e7d02da0d7dad3bedb0e1e36d5762fc492043ccab0805"
-    },
-    "fwall_lava1h": {
-      "rationale": "The authored ff6030 tint matches the visible art for fwall_lava1h.",
-      "semantic_sha256": "3fa52c830dc510eeaeba33180e5e8e8f9e87cb8f15ab72274184889f12d1ab34"
-    },
     "glower.101": {
       "rationale": "The authored ffd080 tint matches the warm gold visible glower fixture art.",
       "semantic_sha256": "a52ea70d35f6ec93875b98c8acbd532451e54fb4f2017df9b994829403235e3e"
@@ -1282,10 +1259,6 @@
     "lantern_red": {
       "rationale": "The authored ffd080 tint matches the visible yellow aperture and warm street-lantern art for lantern_red.",
       "semantic_sha256": "3aa890b3e819194190381eba7d1af49a8a56af812d5a70f79c5c0541def21843"
-    },
-    "lava": {
-      "rationale": "The authored ff6030 tint matches the visible art for lava.",
-      "semantic_sha256": "088114a34b70cd2be572317da338fe9fad4ae79cba4d610b45587f0feb1238aa"
     },
     "lava_blob": {
       "rationale": "The authored ff6030 tint matches the visible art for lava_blob.",
@@ -3878,7 +3851,7 @@
         "tree40": "Map-local visible emitter intentionally retains neutral light after rendered contextual review."
       },
       "art_overrides": {},
-      "semantic_sha256": "439416f1b381b743cce19ef02785dfe6749798681a8df9463be50d52e1088b92"
+      "semantic_sha256": "35cab32a0ae2b410d7b92b2261c24a3a0accbc3eefb356f331c394061ea74a3f"
     },
     "maps/shattered_islands/world_16_73": {
       "uncolored_disposition": "neutral",
@@ -3897,7 +3870,7 @@
         "tree_huge": "Map-local visible emitter intentionally retains neutral light after rendered contextual review."
       },
       "art_overrides": {},
-      "semantic_sha256": "8fa69cb2996b11e4139ab9eba519938d4332acd6da579e5e00819187a1a08c28"
+      "semantic_sha256": "5f0134e66e3f5bb468a1de6364cbe61e541786526523631029ce57697dfc24a7"
     },
     "maps/shattered_islands/world_17_2": {
       "uncolored_disposition": "neutral",
@@ -5175,7 +5148,7 @@
         "floor_wood2": "Map-local visible emitter intentionally retains neutral light after rendered contextual review."
       },
       "art_overrides": {},
-      "semantic_sha256": "ba18457d8a507d4e4d42f549830bce4148988a3b733d6c1def61e4251105b1f5"
+      "semantic_sha256": "65480f73a4534b558ae864abf0ec5abe549ba9748d0a941256359cedec886cbb"
     },
     "maps/shattered_islands/world_5_48_-1": {
       "uncolored_disposition": "neutral",
@@ -5194,7 +5167,7 @@
         "floor_wood2": "Map-local visible emitter intentionally retains neutral light after rendered contextual review."
       },
       "art_overrides": {},
-      "semantic_sha256": "710f39ffbf700285f616bee17894d151aa11b2e495a988d072bedbbc02dc26dc"
+      "semantic_sha256": "9d9bca42f9bb0f71ebf62e9e3a33a4eb9537e3162e969ac0cbd9d7f762b14c85"
     },
     "maps/shattered_islands/world_5_49": {
       "uncolored_disposition": "neutral",
@@ -5582,7 +5555,7 @@
         "floor_wood2_l1": "Map-local visible emitter intentionally retains neutral light after rendered contextual review."
       },
       "art_overrides": {},
-      "semantic_sha256": "a74fbe5e4dde340cf1d2f1c7d49387dfe3d5a8de89a7d76bf78f370802160cea"
+      "semantic_sha256": "2aa305b05c6cebd12b3a350001707324827b05d09a525a302084139406a5a893"
     },
     "maps/shattered_islands/world_6_48_-1": {
       "uncolored_disposition": "neutral",

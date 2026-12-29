@@ -1,0 +1,71 @@
+{
+  "name": "hedge",
+  "kind": "wall",
+  "map_color": "#38541d",
+  "repeat": {
+    "width": 384,
+    "height": 200
+  },
+  "margin": 0,
+  "bytes": 361693,
+  "files": {
+    "hedge.png": {
+      "use": "color",
+      "scale": 1.0,
+      "width": 384,
+      "height": 200,
+      "bytes": 124690,
+      "sha256": "c787cbcc9c913478abc561a9b6f2261277787df0f0c779e99fb03bf6687f894c"
+    },
+    "hedge-relief.png": {
+      "use": "relief",
+      "scale": 1.0,
+      "width": 384,
+      "height": 200,
+      "bytes": 158344,
+      "sha256": "0550c4e0b8e08ec312df5e228555dc7a23fa093aefab72532a99f2b04854d803"
+    },
+    "hedge-half.png": {
+      "use": "color",
+      "scale": 0.5,
+      "width": 192,
+      "height": 100,
+      "bytes": 34555,
+      "sha256": "d0863db0179379a739e5130211535b17ceb189e29d4e2ad661f774e8fc5ecaac"
+    },
+    "hedge-half-relief.png": {
+      "use": "relief",
+      "scale": 0.5,
+      "width": 192,
+      "height": 100,
+      "bytes": 44104,
+      "sha256": "3f1a459792ea378c6d67922774b638f48225aca37c0bad317ba5483861c6eb1c"
+    }
+  },
+  "sources": {},
+  "measured": {
+    "relief": 0.3,
+    "brightness": 73.9,
+    "darkest": 0.382,
+    "lightest": 126.5,
+    "seam_side": 1.03,
+    "seam_top": 0.9,
+    "clear": false
+  },
+  "warnings": [],
+  "tools": {
+    "wall-materials": {
+      "version": "1",
+      "files": {
+        "wallmat.py": "33fc54b5018824e9f149011e7d7048a3361f3543b512e08b45afa3c0e62957b7",
+        "pack.py": "e2fbc68ab8db5bb94f8ba3261cc2b802cbf44dc50acef4e051a8019f6794fe30"
+      }
+    },
+    "blender": {
+      "version": "5.2.6",
+      "build_hash": "7ff2de0bb2c1",
+      "archive_sha256": "cb46b4a3f2cb033e4a1813d024ca5b184bd8738194e5aca8e6d313cd8a4cde4e",
+      "used for": "its Python, numpy and OpenImageIO"
+    }
+  }
+}

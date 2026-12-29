@@ -19,8 +19,8 @@ Ground is not part of it; [`GROUND_MATERIALS.md`](GROUND_MATERIALS.md) explains 
 
 A client draws the old picture if the name, the number or the two digits of a dye are not
 in the table, if it cannot draw the shape or does not know the value of `opening`, `top`,
-`edges`, `high`, `without` or `fall`, or if the material is `planned`, which means that it has no files
-yet. It ignores fields that it does not know. A change of what a field means raises
+`edges`, `high`, `without` or `fall`, or if the material is `planned`, which means that it is not to be
+drawn yet, whether it has files or not. It ignores fields that it does not know. A change of what a field means raises
 `version`; a new shape or a new value does not.
 
 Objects that are turned, scaled, see-through or moved sideways (`align`) also stay
@@ -104,7 +104,8 @@ east side of marble and fortress walls, except for one marble window.
 `worn` is a second material to mix in. `hip` is the width in picture pixels and the
 brightness of the caps along the hips of a roof.
 
-A material that is not `planned` has a file `materials/<name>.json`, whose form is
+A material that is not `planned`, or that waits for a client like
+[`lava` and `hedge`](LAVA_AND_SLABS.md), has a file `materials/<name>.json`, whose form is
 `schemas/wall-kinds-v1/material.schema.json`: its pictures with their use, size and hash,
 when they repeat, and its colour on the map. `repeat` and `margin` count pixels of the
 full-size picture; a picture is `repeat` and `margin` together in both directions, times
@@ -128,7 +129,7 @@ A dye multiplies the colour of a material, and the material's colour on the map 
 - a name of a material, dye or `sides` that does not exist or is never used
 - a field that a shape needs and lacks, or `sides` that belong to another shape
 - an `eave` above the `height`, or a `bottom` that is not below it
-- a material without files that is not `planned`, a planned one with files, and files that
+- a material without files that is not `planned`, and files that
   are missing, changed, of another size, badly described or of no material
 - a hash in `materials/materials.provenance.json` that does not fit its file; it has those of
   the pictures, their descriptions and `credits.md`

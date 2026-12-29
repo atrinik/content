@@ -112,6 +112,7 @@ def main() -> int:
             "tools.tests.test_world_weather",
             "tools.tests.test_world_ages",
             "tools.tests.test_world_young",
+            "tools.tests.test_world_faces",
         ],
         cwd=ROOT,
         check=True,
@@ -244,7 +245,7 @@ def main() -> int:
                 json.dumps(people_report["diagnostics"], sort_keys=True)
             )
         )
-    print("Children and teens: {people} looks can be drawn.".format(**people_report["scan"]), flush=True)
+    print("People of the world: {people} children and teens and {adults} adults can be drawn.".format(**people_report["scan"]), flush=True)
     choices_report = validate_choices(ROOT)
     if not choices_report["ok"]:
         raise ValueError(

@@ -1,0 +1,207 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [519, 486],
+   "color": "bookcases.png",
+   "relief": "bookcases-relief.png"
+  },
+  "half": {
+   "size": [278, 256],
+   "color": "bookcases-half.png",
+   "relief": "bookcases-half-relief.png"
+  }
+ },
+ "kinds": {
+  "bookcase-broken-1": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 270, 96, 122, 26, 108],
+     "half": [2, 142, 51, 63, 14, 55]
+    }
+   ]
+  },
+  "bookcase-broken-1-b": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [100, 270, 94, 121, 60, 108],
+     "half": [55, 142, 49, 63, 31, 55]
+    }
+   ]
+  },
+  "bookcase-broken-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 394, 96, 90, 25, 74],
+     "half": [211, 142, 50, 47, 13, 38]
+    }
+   ]
+  },
+  "bookcase-broken-2-b": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [391, 270, 97, 90, 60, 74],
+     "half": [2, 207, 50, 47, 31, 38]
+    }
+   ]
+  },
+  "bookcase-broken-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [294, 270, 95, 106, 25, 92],
+     "half": [106, 142, 51, 55, 14, 47]
+    }
+   ]
+  },
+  "bookcase-broken-3-b": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [196, 270, 96, 106, 60, 92],
+     "half": [159, 142, 50, 55, 31, 47]
+    }
+   ]
+  },
+  "bookcase-corner-empty-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [131, 144, 126, 124, 60, 110],
+     "half": [70, 76, 66, 64, 31, 56]
+    }
+   ]
+  },
+  "bookcase-corner-empty-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [290, 2, 93, 140, 62, 109],
+     "half": [158, 2, 49, 72, 32, 55]
+    }
+   ]
+  },
+  "bookcase-corner-empty-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [194, 2, 94, 140, 25, 109],
+     "half": [106, 2, 50, 72, 14, 55]
+    }
+   ]
+  },
+  "bookcase-corner-full-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [385, 2, 127, 124, 60, 110],
+     "half": [2, 76, 66, 64, 31, 56]
+    }
+   ]
+  },
+  "bookcase-corner-full-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 94, 140, 62, 109],
+     "half": [2, 2, 50, 72, 32, 55]
+    }
+   ]
+  },
+  "bookcase-corner-full-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [98, 2, 94, 140, 25, 109],
+     "half": [54, 2, 50, 72, 14, 55]
+    }
+   ]
+  },
+  "bookcase-corner-full-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [387, 144, 127, 123, 60, 91],
+     "half": [209, 2, 66, 65, 31, 47]
+    }
+   ]
+  },
+  "bookcase-corner-half-full-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [259, 144, 126, 124, 60, 110],
+     "half": [206, 76, 66, 64, 31, 56]
+    }
+   ]
+  },
+  "bookcase-corner-other-books-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 144, 127, 124, 60, 110],
+     "half": [138, 76, 66, 64, 31, 56]
+    }
+   ]
+  },
+  "wall-shelf-broken-1": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [100, 394, 66, 65, 17, 65],
+     "half": [54, 207, 36, 34, 10, 34]
+    }
+   ]
+  },
+  "wall-shelf-broken-1-b": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [168, 394, 66, 65, 49, 65],
+     "half": [92, 207, 36, 34, 26, 34]
+    }
+   ]
+  },
+  "wall-shelf-broken-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [372, 394, 60, 59, 11, 59],
+     "half": [241, 207, 32, 31, 6, 31]
+    }
+   ]
+  },
+  "wall-shelf-broken-2-b": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [434, 394, 60, 59, 49, 59],
+     "half": [206, 207, 33, 31, 26, 31]
+    }
+   ]
+  },
+  "wall-shelf-broken-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [236, 394, 66, 65, 17, 65],
+     "half": [130, 207, 36, 34, 10, 34]
+    }
+   ]
+  },
+  "wall-shelf-broken-3-b": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [304, 394, 66, 65, 49, 65],
+     "half": [168, 207, 36, 34, 26, 34]
+    }
+   ]
+  }
+ }
+}

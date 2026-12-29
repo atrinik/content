@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "kinds": {
+    "lava": [
+      {
+        "map_color": "#863e1f",
+        "full": {
+          "file": "lava-1.png",
+          "size": [
+            768,
+            384
+          ],
+          "bytes": 313675,
+          "sha256": "603f591de1c6d6cb62517883319509a79853b100117c0f2b17b37855ff9b452d"
+        },
+        "half": {
+          "file": "lava-1-half.png",
+          "size": [
+            384,
+            192
+          ],
+          "bytes": 106215,
+          "sha256": "6b65ca1cd524bc839171689f80e9b6815ddf11260286e13b7b2bdccece4faefd"
+        }
+      },
+      {
+        "map_color": "#b9571d",
+        "full": {
+          "file": "lava-2.png",
+          "size": [
+            768,
+            384
+          ],
+          "bytes": 289302,
+          "sha256": "d29ee557f879585405b30951d345b6d70e34ce907bb2a44070d8425b2c9b7e45"
+        },
+        "half": {
+          "file": "lava-2-half.png",
+          "size": [
+            384,
+            192
+          ],
+          "bytes": 97963,
+          "sha256": "40db5b3a32670b64c025382deb2726f626b725450c166dee9166964257641341"
+        }
+      },
+      {
+        "map_color": "#db6d1f",
+        "full": {
+          "file": "lava-3.png",
+          "size": [
+            768,
+            384
+          ],
+          "bytes": 262607,
+          "sha256": "cc1f890197fdc67415c9a88417f4c04b18c0cfea07e764efa4dbc7fe69df0e86"
+        },
+        "half": {
+          "file": "lava-3-half.png",
+          "size": [
+            384,
+            192
+          ],
+          "bytes": 88963,
+          "sha256": "0453f8d2ca6b2830edcb6f38d889fb9e60624830c2575975ed030a135e5e2ca3"
+        }
+      }
+    ]
+  },
+  "waves": {
+    "file": "waves.png",
+    "size": [
+      1536,
+      1536
+    ],
+    "bytes": 909240,
+    "sha256": "47e25365aa2b24a12cf0a6f765ad0f639bdc2dfc358d986b944bafbd82106481",
+    "moment": [
+      768,
+      384
+    ],
+    "columns": 2,
+    "moments": 8
+  },
+  "light": {
+    "ground": {
+      "cooled-lava": {
+        "full": {
+          "file": "ground-light.png",
+          "size": [
+            768,
+            384
+          ],
+          "bytes": 235804,
+          "sha256": "fe3667586cf91cfaaa1e6a33d5fe04f4262a1901ad2177a5fc38d80ef43d86d3"
+        },
+        "half": {
+          "file": "ground-light-half.png",
+          "size": [
+            384,
+            192
+          ],
+          "bytes": 80924,
+          "sha256": "7f55678f2f80a10b8f5a847175f8e0e49792f4c382314629236064a294223fa2"
+        }
+      }
+    },
+    "walls": {
+      "lava": {
+        "full": {
+          "file": "wall-light.png",
+          "size": [
+            608,
+            608
+          ],
+          "bytes": 260118,
+          "sha256": "3cb12760e0fefbea289599459c3ecf51138057250e09c2181fd2cf7fc1841cea"
+        },
+        "half": {
+          "file": "wall-light-half.png",
+          "size": [
+            304,
+            304
+          ],
+          "bytes": 90479,
+          "sha256": "6617f608d4bdfa648e802c9f816c458af072b78046c7814641a0594dd9e53f5b"
+        }
+      }
+    }
+  }
+}

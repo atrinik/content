@@ -1,0 +1,180 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [859, 896],
+   "color": "large-stones-houses-statue.png",
+   "relief": "large-stones-houses-statue-relief.png"
+  },
+  "half": {
+   "size": [451, 461],
+   "color": "large-stones-houses-statue-half.png",
+   "relief": "large-stones-houses-statue-half-relief.png"
+  }
+ },
+ "kinds": {
+  "basin-with-fire": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [577, 747, 126, 82, 56, 53],
+     "half": [301, 384, 65, 43, 29, 28]
+    }
+   ]
+  },
+  "mine-frame-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [337, 561, 142, 167, 91, 121],
+     "half": [101, 288, 74, 87, 46, 62]
+    }
+   ]
+  },
+  "mine-frame-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [194, 561, 141, 168, 42, 121],
+     "half": [177, 288, 73, 87, 22, 62]
+    }
+   ]
+  },
+  "snow-house-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [213, 747, 180, 116, 81, 45],
+     "half": [111, 384, 93, 61, 42, 24]
+    }
+   ]
+  },
+  "snow-house-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [395, 747, 180, 115, 92, 44],
+     "half": [206, 384, 93, 60, 48, 23]
+    }
+   ]
+  },
+  "standing-stones-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [172, 342, 165, 215, 79, 151],
+     "half": [90, 175, 86, 110, 41, 77]
+    }
+   ]
+  },
+  "standing-stones-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [644, 2, 168, 217, 80, 152],
+     "half": [339, 2, 86, 111, 41, 77]
+    }
+   ]
+  },
+  "standing-stones-north-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [381, 2, 91, 225, 38, 155],
+     "half": [201, 2, 48, 115, 20, 79]
+    }
+   ]
+  },
+  "standing-stones-north-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [549, 342, 189, 185, 88, 140],
+     "half": [286, 175, 97, 94, 45, 71]
+    }
+   ]
+  },
+  "standing-stones-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [474, 2, 168, 217, 75, 154],
+     "half": [251, 2, 86, 111, 38, 78]
+    }
+   ]
+  },
+  "standing-stones-south-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 561, 190, 184, 90, 138],
+     "half": [2, 288, 97, 94, 46, 70]
+    }
+   ]
+  },
+  "standing-stones-south-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [284, 2, 95, 231, 43, 161],
+     "half": [150, 2, 49, 118, 22, 82]
+    }
+   ]
+  },
+  "standing-stones-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 342, 168, 217, 76, 152],
+     "half": [2, 175, 86, 111, 39, 77]
+    }
+   ]
+  },
+  "statue-rider-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 139, 338, 62, 306],
+     "half": [2, 2, 72, 171, 32, 154]
+    }
+   ]
+  },
+  "statue-rider-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [143, 2, 139, 320, 70, 288],
+     "half": [76, 2, 72, 162, 36, 145]
+    }
+   ]
+  },
+  "stone-table": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [339, 342, 208, 200, 79, 111],
+     "half": [178, 175, 106, 103, 41, 57]
+    }
+   ]
+  },
+  "tent-large-green-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 747, 209, 147, 101, 71],
+     "half": [2, 384, 107, 75, 52, 36]
+    }
+   ]
+  },
+  "tent-large-green-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [481, 561, 211, 147, 103, 71],
+     "half": [252, 288, 107, 75, 52, 36]
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,216 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [461, 463],
+   "color": "gates.png",
+   "relief": "gates-relief.png"
+  },
+  "half": {
+   "size": [249, 250],
+   "color": "gates-half.png",
+   "relief": "gates-half-relief.png"
+  }
+ },
+ "kinds": {
+  "barred-door-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [359, 130, 86, 122, 59, 113],
+     "half": [103, 2, 47, 64, 31, 58]
+    }
+   ]
+  },
+  "barred-door-east-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 130, 86, 123, 16, 92],
+     "half": [98, 70, 46, 64, 9, 47]
+    }
+   ]
+  },
+  "barred-door-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [270, 130, 87, 122, 16, 113],
+     "half": [152, 2, 46, 64, 9, 58]
+    }
+   ]
+  },
+  "barred-door-north-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [190, 2, 87, 123, 60, 92],
+     "half": [200, 2, 46, 64, 31, 47]
+    }
+   ]
+  },
+  "barred-door-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [279, 2, 86, 123, 59, 92],
+     "half": [2, 70, 46, 64, 31, 47]
+    }
+   ]
+  },
+  "barred-door-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [367, 2, 86, 123, 16, 92],
+     "half": [50, 70, 46, 64, 9, 47]
+    }
+   ]
+  },
+  "grate-sinking-2-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [189, 255, 88, 92, 19, 60],
+     "half": [151, 136, 46, 48, 10, 31]
+    }
+   ]
+  },
+  "grate-sinking-2-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [279, 255, 87, 92, 62, 60],
+     "half": [103, 136, 46, 48, 32, 31]
+    }
+   ]
+  },
+  "grate-sinking-3-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [281, 351, 88, 64, 19, 32],
+     "half": [104, 188, 47, 34, 11, 17]
+    }
+   ]
+  },
+  "grate-sinking-3-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [191, 351, 88, 64, 62, 32],
+     "half": [153, 188, 46, 34, 32, 17]
+    }
+   ]
+  },
+  "grate-sinking-4-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [170, 418, 81, 42, 19, 10],
+     "half": [47, 225, 43, 23, 11, 6]
+    }
+   ]
+  },
+  "grate-sinking-4-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [87, 418, 81, 42, 62, 10],
+     "half": [2, 225, 43, 23, 32, 6]
+    }
+   ]
+  },
+  "grate-sinking-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [180, 130, 88, 122, 19, 90],
+     "half": [194, 70, 46, 64, 11, 46]
+    }
+   ]
+  },
+  "grate-sinking-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [90, 130, 88, 122, 62, 90],
+     "half": [146, 70, 46, 64, 32, 46]
+    }
+   ]
+  },
+  "iron-gate-sinking-2-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [96, 255, 91, 94, 20, 62],
+     "half": [53, 136, 48, 50, 11, 32]
+    }
+   ]
+  },
+  "iron-gate-sinking-2-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 255, 92, 94, 63, 62],
+     "half": [2, 136, 49, 50, 33, 32]
+    }
+   ]
+  },
+  "iron-gate-sinking-3-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [97, 351, 92, 65, 19, 33],
+     "half": [53, 188, 49, 35, 11, 18]
+    }
+   ]
+  },
+  "iron-gate-sinking-3-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 351, 93, 65, 63, 33],
+     "half": [2, 188, 49, 35, 33, 18]
+    }
+   ]
+  },
+  "iron-gate-sinking-4-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 418, 83, 43, 20, 11],
+     "half": [201, 188, 44, 23, 11, 6]
+    }
+   ]
+  },
+  "iron-gate-sinking-4-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [371, 351, 83, 43, 63, 11],
+     "half": [92, 225, 43, 23, 32, 6]
+    }
+   ]
+  },
+  "iron-gate-sinking-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 92, 126, 20, 93],
+     "half": [53, 2, 48, 66, 11, 48]
+    }
+   ]
+  },
+  "iron-gate-sinking-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [96, 2, 92, 125, 63, 93],
+     "half": [2, 2, 49, 66, 33, 48]
+    }
+   ]
+  }
+ }
+}

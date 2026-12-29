@@ -1,0 +1,72 @@
+{
+  "name": "carved-stone",
+  "kind": "wall",
+  "map_color": "#716453",
+  "repeat": {
+    "width": 384,
+    "height": 200
+  },
+  "margin": 0,
+  "bytes": 321973,
+  "files": {
+    "carved-stone.png": {
+      "use": "color",
+      "scale": 1.0,
+      "width": 384,
+      "height": 200,
+      "bytes": 115420,
+      "sha256": "f88bcf5852f636bc1b77ad4adba4bbe374d03fb1f38d81d7579ba472da036e28"
+    },
+    "carved-stone-relief.png": {
+      "use": "relief",
+      "scale": 1.0,
+      "width": 384,
+      "height": 200,
+      "bytes": 138445,
+      "sha256": "06c13fd3787188845925344b626a0c33c4e19040ed678c558a57c36f370bcfc1"
+    },
+    "carved-stone-half.png": {
+      "use": "color",
+      "scale": 0.5,
+      "width": 192,
+      "height": 100,
+      "bytes": 31235,
+      "sha256": "868484a2f174bdf4193643c4c56d4e3960d72c170d020155384cc623c3872dcd"
+    },
+    "carved-stone-half-relief.png": {
+      "use": "relief",
+      "scale": 0.5,
+      "width": 192,
+      "height": 100,
+      "bytes": 36873,
+      "sha256": "51b5a08a6d7b73ba10e72a89137e42092c430c434af49a8a6fbd19615608d2a6"
+    }
+  },
+  "sources": {},
+  "measured": {
+    "relief": 0.32,
+    "brightness": 101.6,
+    "darkest": 0.592,
+    "lightest": 128.9,
+    "seam_side": 0.97,
+    "seam_top": 0.93,
+    "clear": false
+  },
+  "warnings": [],
+  "tools": {
+    "wall-paint": {
+      "version": "1",
+      "files": {
+        "wallnew.py": "56984a86ca53324157c55de805ebbb01314e5b176b71686636e024f105464eef",
+        "wallmat.py": "33fc54b5018824e9f149011e7d7048a3361f3543b512e08b45afa3c0e62957b7",
+        "pack.py": "e2fbc68ab8db5bb94f8ba3261cc2b802cbf44dc50acef4e051a8019f6794fe30"
+      }
+    },
+    "blender": {
+      "version": "5.2.6",
+      "build_hash": "7ff2de0bb2c1",
+      "archive_sha256": "cb46b4a3f2cb033e4a1813d024ca5b184bd8738194e5aca8e6d313cd8a4cde4e",
+      "used for": "its Python, numpy and OpenImageIO"
+    }
+  }
+}

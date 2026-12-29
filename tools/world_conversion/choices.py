@@ -35,7 +35,9 @@ def fields_of(choices: Mapping[str, Any], values: Values) -> dict[str, Any]:
         if race not in peoples:
             raise ConversionError(f"{name}: {FILE} has no people for the race {race!r}")
         looks.append({"look": name.lower(), "people": peoples[race]})
-    return {"options": choices["options"], "peoples": choices["peoples"], "looks": looks}
+    # Clients read the descriptions in the file itself. The server has no use for them.
+    shown = [{key: value for key, value in people.items() if key != "description"} for people in choices["peoples"]]
+    return {"options": choices["options"], "peoples": shown, "looks": looks}
 
 
 def schema() -> dict[str, Any]:
@@ -57,7 +59,9 @@ def schema() -> dict[str, Any]:
                 "kind": text,
                 "free_colours": {"type": "boolean"},
                 "coloured_by": {"type": "integer"},
+                "also_coloured_by": {"type": "list", "items": {"type": "integer"}},
                 "follows": {"type": "integer"},
+                "usual": {"type": "integer"},
                 "layers": {
                     "type": "list",
                     "items": {"type": "object", "fields": {"ending": text, "coloured_by": number}},
@@ -67,6 +71,7 @@ def schema() -> dict[str, Any]:
                         **named,
                         "colour": {"type": "string"},
                         "shape": {"type": "string"},
+                        "areas": {"type": "integer"},
                     }
                 ),
             }

@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atrinik.org/schema/content/loose-slabs-v1/slabs.schema.json",
+  "title": "Where a road frays out in loose slabs",
+  "description": "materials/slabs/slabs.json. docs/LAVA_AND_SLABS.md explains the fields. tools/validate_wall_kinds.py checks what a schema cannot.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "stones",
+    "frays"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "stones": {
+      "description": "By the name of a ground: the picture that says which point belongs to which stone.",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/picture"
+      }
+    },
+    "frays": {
+      "description": "By the whole name of an old picture.",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/fray"
+      }
+    }
+  },
+  "$defs": {
+    "picture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file",
+        "size",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "file": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*\\.png$"
+        },
+        "size": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "fray": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "of",
+            "edges"
+          ],
+          "properties": {
+            "of": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+            },
+            "edges": {
+              "description": "The edges of the square where the road lies.",
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 2,
+              "items": {
+                "enum": [
+                  "north",
+                  "east",
+                  "south",
+                  "west"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "of",
+            "corner"
+          ],
+          "properties": {
+            "of": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+            },
+            "corner": {
+              "description": "The corner of the square where the road lies, as the player sees it.",
+              "enum": [
+                "back",
+                "right",
+                "front",
+                "left"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

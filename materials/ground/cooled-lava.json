@@ -1,0 +1,81 @@
+{
+  "name": "cooled-lava",
+  "kind": "ground",
+  "map_color": "#483c36",
+  "repeat": {
+    "width": 768,
+    "height": 384
+  },
+  "margin": 0,
+  "tile": {
+    "width": 96,
+    "height": 48
+  },
+  "height": {
+    "file": "relief",
+    "channel": "alpha",
+    "flat": 128,
+    "steps_per_pixel": 12
+  },
+  "bytes": 1182806,
+  "files": {
+    "cooled-lava.png": {
+      "use": "color",
+      "scale": 1.0,
+      "width": 768,
+      "height": 384,
+      "bytes": 357486,
+      "sha256": "d370cafa082c36b4b9cab9835482db4715ded094c9e5fcc5da8118f2239aa4ca"
+    },
+    "cooled-lava-relief.png": {
+      "use": "relief",
+      "scale": 1.0,
+      "width": 768,
+      "height": 384,
+      "bytes": 552335,
+      "sha256": "c22afb29a5a4639b35d7d5f432820cf46f70b14550eb2c596c4c952177c53d5f"
+    },
+    "cooled-lava-half.png": {
+      "use": "color",
+      "scale": 0.5,
+      "width": 384,
+      "height": 192,
+      "bytes": 108949,
+      "sha256": "8f50183e6647eb23e7e71e1db4a58a935a14eca30875ed2eb50a4ac9cdb7553b"
+    },
+    "cooled-lava-half-relief.png": {
+      "use": "relief",
+      "scale": 0.5,
+      "width": 384,
+      "height": 192,
+      "bytes": 164036,
+      "sha256": "d972f63b271122e00317475b56d83c119c8f9448bf6f93a08045589c3d8607e3"
+    }
+  },
+  "sources": {},
+  "measured": {
+    "relief": 0.113,
+    "brightness": 62.2,
+    "darkest": 0.735,
+    "lightest": 105.7,
+    "seam_side": 0.71,
+    "seam_top": 0.89,
+    "clear": false
+  },
+  "warnings": [],
+  "tools": {
+    "lava": {
+      "version": "1",
+      "files": {
+        "lava.py": "9c5c20d013b0c687b830f4cfd40dd0275d4f41bb0bebf4751c813e761c1b2e99",
+        "pack.py": "e2fbc68ab8db5bb94f8ba3261cc2b802cbf44dc50acef4e051a8019f6794fe30"
+      }
+    },
+    "blender": {
+      "version": "5.2.6",
+      "build_hash": "7ff2de0bb2c1",
+      "archive_sha256": "cb46b4a3f2cb033e4a1813d024ca5b184bd8738194e5aca8e6d313cd8a4cde4e",
+      "used for": "its Python, numpy and OpenImageIO"
+    }
+  }
+}

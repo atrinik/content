@@ -14,7 +14,32 @@ from tools.world_conversion.source import Values, load_prototypes
 
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def figure_file(*pieces: str) -> str:
+    """Return a figure file with these pieces, as far as `read_shapes` reads it."""
+
+    return json.dumps({
+        "bodies": {"man": {"build": "person"}},
+        "shapes": {piece: {"art": {"person": {}}} for piece in pieces},
+    })
+
+
+class ReadShapesTest(unittest.TestCase):
+    def test_smaller_sets_take_no_piece_away(self):
+        with tempfile.TemporaryDirectory() as name:
+            folder = Path(name) / "figures" / "man"
+            folder.mkdir(parents=True)
+            for end, pieces in (
+                ("", ("hat", "sword", "cap")), (".half", ("hat", "sword", "cap")), (".sit", ("hat", "sword")),
+                (".shoot", ("hat",)), (".shoot.half", ("hat",)), (".seat", ()), (".seat.half", ()),
+            ):
+                (folder / f"man{end}.figure.json").write_text(figure_file(*pieces), encoding="utf-8")
+            self.assertEqual(read_shapes(Path(name))["man"].keys(), {"hat", "sword"})
+
+
 BODY, SKIN, HAIR_COLOUR, HAIR_STYLE, STREAKS, TIPS, SHADOWS, BEARD, BEARD_COLOUR, EARS = range(1, 11)
+HORNS, HORN_COLOUR, TAIL, TAIL_COLOUR, TAIL_TIP = range(11, 16)
 LAYERS = {STREAKS: "_streaks", TIPS: "_tips", SHADOWS: "_shade"}
 
 
@@ -47,7 +72,7 @@ class ValidateChoicesTest(unittest.TestCase):
     def without_layers(self) -> None:
         self.option(HAIR_STYLE).pop("layers")
         self.choices["options"] = [one for one in self.choices["options"] if one["number"] not in LAYERS]
-        for people in (self.human, self.half_elf):
+        for people in (self.human, self.half_elf, self.thelra):
             people["offers"] = [row for row in people["offers"] if row["option"] not in LAYERS]
 
     def codes(self) -> set[str]:
@@ -57,7 +82,7 @@ class ValidateChoicesTest(unittest.TestCase):
         self.assertEqual(self.codes(), set())
         self.assertEqual(list(compare(load_json(ROOT / KEPT), lines_now(self.choices))), [])
 
-    def test_who_has_chosen_nothing_looks_as_before(self):
+    def test_what_whoever_has_chosen_nothing_looks_like(self):
         bodies = {
             row["animation"]: next(body for body in people["bodies"] if body["body"] == row["body"])
             for people in self.choices["peoples"]
@@ -67,10 +92,19 @@ class ValidateChoicesTest(unittest.TestCase):
             {animation: body["figure"] for animation, body in bodies.items()},
             {
                 "human_male": "man", "half_elf_male": "man", "human_female": "woman", "half_elf_female": "woman",
+                "thelra_male": "thelra_man", "thelra_female": "thelra_woman",
             },
         )
-        for body in bodies.values():
-            self.assertEqual(body["own"], [{"option": HAIR_STYLE, "shape": "hair"}])
+        own = {body["figure"]: {row["option"]: row["shape"] for row in body["own"]} for body in bodies.values()}
+        self.assertEqual(
+            own,
+            {
+                "man": {HAIR_STYLE: "hair"},
+                "woman": {HAIR_STYLE: "hair"},
+                "thelra_man": {HAIR_STYLE: "hair_parted", EARS: "ears_upright_l"},
+                "thelra_woman": {HAIR_STYLE: "hair_shoulder", EARS: "ears_upright_l"},
+            },
+        )
         self.assertEqual(
             {row["option"]: row["shape"] for row in self.dwarf["bodies"][0]["own"]},
             {HAIR_STYLE: "hair_parted", BEARD: "beard_long", EARS: "ears_round_l"},
@@ -119,12 +153,111 @@ class ValidateChoicesTest(unittest.TestCase):
         self.assertEqual(self.codes(), {"there-twice"})
         own.pop()
         self.assertEqual(self.codes(), set())
-        # Ears with hair on them need a second colour, and nothing says yet where it comes from.
+        # Ears may have hair on them, but nothing says which colour a third area has.
         self.figures["dwarf_man"][ears["shape"]]["areas"].append({})
-        self.assertEqual(self.codes(), {"own-shape-does-not-fit"})
+        self.assertEqual(self.codes(), {"number-of-areas"})
+        self.figures["dwarf_man"][ears["shape"]]["areas"].append({})
+        self.assertEqual(self.codes(), {"own-shape-does-not-fit", "number-of-areas"})
+
+    def test_a_shape_says_when_it_has_fewer_areas(self):
+        ears = {value["shape"]: value for value in self.option(EARS)["values"]}
+        self.assertEqual({name for name in ears if "areas" not in ears[name]}, {"ears_upright_m", "ears_upright_l"})
+        for name, areas in (
+            ("ears_broad_l", 2), ("ears_broad_l", None), ("ears_round_m", 3), ("ears_upright_l", 1), ("ears_upright_l", 2),
+        ):
+            self.choices = copy.deepcopy(self.real)
+            value = next(value for value in self.option(EARS)["values"] if value["shape"] == name)
+            value.pop("areas", None)
+            if areas:
+                value["areas"] = areas
+            self.assertEqual(self.codes(), {"number-of-areas"}, (name, areas))
+        # With one colour there is nothing to say, and colours have no areas.
+        for number, code in ((HORNS, "number-of-areas"), (SKIN, "value-of-another-kind")):
+            self.choices = copy.deepcopy(self.real)
+            self.option(number)["values"][0]["areas"] = 1
+            self.assertEqual(self.codes(), {code})
+        # Nobody is offered a colour for fur without ears that have some.
+        self.choices = copy.deepcopy(self.real)
+        self.thelra = self.choices["peoples"][3]
+        self.thelra["offers"] = [row for row in self.thelra["offers"] if row["option"] == BODY]
+        for row in self.thelra["bodies"]:
+            row["own"] = [{"option": EARS, "shape": "ears_broad_l"}]
+        self.offer(self.thelra, HAIR_COLOUR, [*range(1, 29)])
+        self.assertIn("offered-but-nothing-shows-it", self.codes())
+        self.offer(self.thelra, EARS, [6, 5])
+        self.assertIn("offered-but-nothing-shows-it", self.codes())
+        self.offer(self.thelra, EARS, [6, 5, 8])
+        self.assertNotIn("offered-but-nothing-shows-it", self.codes())
+        # All bodies need the same, since the list has one number for all.
+        self.choices = copy.deepcopy(self.real)
+        self.figures["dwarf_man"]["ears_round_m"]["areas"].append({})
+        self.assertEqual(self.codes(), {"number-of-areas"})
+
+    def test_only_the_thelra_are_offered_what_is_theirs(self):
+        offers = {
+            people["name"]: {row["option"]: set(row["values"]) for row in people["offers"]}
+            for people in self.choices["peoples"]
+        }
+        self.assertEqual(offers["dwarf"], {})
+        # The first is what whoever makes a character sees first: no tail, and the ears of the body.
+        first = {row["option"]: row["values"][0] for row in self.thelra["offers"]}
+        self.assertEqual([first[number] for number in (EARS, HORNS, TAIL, TAIL_TIP)], [8, 0, 0, 12])
+        self.assertEqual(offers["human"], offers["half_elf"])
+        more = {number: values - offers["human"].get(number, set()) for number, values in offers["thelra"].items()}
+        self.assertEqual(
+            {number: values for number, values in more.items() if values},
+            {
+                SKIN: set(range(11, 19)), HAIR_STYLE: {11}, EARS: {5, 6, 7, 8}, HORNS: set(range(5)),
+                HORN_COLOUR: {1, 2, 3, 4}, TAIL: {0, 1}, TAIL_COLOUR: set(range(29)), TAIL_TIP: set(range(1, 29)),
+            },
+        )
+
+    def test_a_piece_has_a_colour_for_each_area(self):
+        self.assertEqual(
+            {number: self.option(number)["also_coloured_by"] for number in (EARS, TAIL)},
+            {EARS: [HAIR_COLOUR], TAIL: [TAIL_TIP]},
+        )
+        self.assertEqual({len(self.figures["thelra_man"][name]["areas"]) for name in ("ears_upright_l", "tail")}, {2})
+        self.option(TAIL).pop("also_coloured_by")
+        self.assertEqual(self.codes(), {"offered-without-picture", "offered-but-nothing-shows-it"})
+        for wrong, code in (([TAIL], "coloured-by-no-colour"), ([99], "coloured-by-no-colour"),
+                            ([TAIL_COLOUR], "there-twice"), ([TAIL_TIP, TAIL_TIP], "there-twice")):
+            self.option(TAIL)["also_coloured_by"] = wrong
+            self.assertEqual(self.codes(), {code}, wrong)
+        self.option(TAIL)["also_coloured_by"] = [TAIL_TIP]
+        self.option(BODY)["also_coloured_by"] = [HAIR_COLOUR]
+        self.assertEqual(self.codes(), {"option-of-another-kind"})
+        self.option(BODY).pop("also_coloured_by")
+        # Under a hat it has the same areas.
+        self.figures["thelra_man"]["ears_upright_m_low"]["areas"].pop()
+        self.assertEqual(self.codes(), {"offered-without-picture"})
+
+    def test_the_usual_colour_is_there_without_a_choice(self):
+        usual = {number: self.option(number).get("usual") for number in (HORN_COLOUR, TAIL_COLOUR, TAIL_TIP)}
+        self.assertEqual(usual, {HORN_COLOUR: 1, TAIL_COLOUR: None, TAIL_TIP: 12})
+        self.assertEqual(self.option(TAIL_COLOUR)["follows"], HAIR_COLOUR)
+        # It is the way back, so it is offered, and none would say nothing.
+        self.offer(self.thelra, HORN_COLOUR, [2, 3, 4])
+        self.assertEqual(self.codes(), {"usual-is-not-offered"})
+        self.offer(self.thelra, HORN_COLOUR, [0, 1, 2, 3, 4])
+        self.assertEqual(self.codes(), {"none-does-not-fit"})
+        for number, value, code in (
+            (HORN_COLOUR, 5, "unknown-value"), (TAIL_COLOUR, 1, "usual-does-not-fit"),
+            (STREAKS, 1, "usual-does-not-fit"), (HORNS, 1, "option-of-another-kind"),
+        ):
+            self.choices = copy.deepcopy(self.real)
+            self.option(number)["usual"] = value
+            self.assertEqual(self.codes(), {code}, number)
+        # A tone of the hair that changes has to change at the tip, too.
+        self.assertEqual(self.option(TAIL_TIP)["values"], self.option(HAIR_COLOUR)["values"])
+        for number in (HORN_COLOUR, TAIL_TIP):
+            self.choices = copy.deepcopy(self.real)
+            self.option(number).pop("usual")
+            self.assertEqual(self.codes(), {"no-usual-colour"})
 
     def test_all_styles_and_a_bald_head_are_offered(self):
-        styles = [value["number"] for value in self.option(HAIR_STYLE)["values"]]
+        # Only thelra have a mane.
+        styles = [value["number"] for value in self.option(HAIR_STYLE)["values"] if value["name"] != "mane"]
         for people in (self.human, self.half_elf):
             offered = next(row["values"] for row in people["offers"] if row["option"] == HAIR_STYLE)
             self.assertEqual(offered, [*styles, 0])
@@ -199,7 +332,7 @@ class ValidateChoicesTest(unittest.TestCase):
         self.assertIn("offers-without-all-bodies", self.codes())
 
     def test_finds_what_is_not_there(self):
-        self.offer(self.human, SKIN, [*range(1, 12)])
+        self.offer(self.human, SKIN, [*range(1, 23)])
         self.assertEqual(self.codes(), {"unknown-value"})
         self.offer(self.human, SKIN, [*range(1, 11)])
         self.offer(self.human, 99, [1])
@@ -219,7 +352,7 @@ class ValidateChoicesTest(unittest.TestCase):
     def test_names_are_unique_within_their_list_only(self):
         shared = {value["name"] for value in self.option(SKIN)["values"]}
         shared &= {value["name"] for value in self.option(HAIR_COLOUR)["values"]}
-        self.assertEqual(shared, {"brown", "honey"})
+        self.assertEqual(shared, {"brown", "honey", "violet"})
         for key, value in (("name", "ivory"), ("number", 1)):
             self.choices = copy.deepcopy(self.real)
             self.option(SKIN)["values"][1][key] = value
@@ -391,7 +524,7 @@ class ValidateChoicesTest(unittest.TestCase):
 
     def test_only_what_colours_nothing_else_can_be_none(self):
         self.option(HAIR_STYLE)["layers"][0]["coloured_by"] = HAIR_COLOUR
-        for people in (self.human, self.half_elf):
+        for people in (self.human, self.half_elf, self.thelra):
             people["offers"] = [row for row in people["offers"] if row["option"] != SHADOWS]
         self.assertEqual(self.codes(), set())
         self.offer(self.human, HAIR_COLOUR, [*range(1, 29), 0])
@@ -404,7 +537,7 @@ class ValidateChoicesTest(unittest.TestCase):
         self.assertEqual(self.codes(), set())
 
     def test_everybody_can_go_back_to_the_colours_of_the_name(self):
-        for number in (HAIR_COLOUR, *LAYERS, BEARD_COLOUR):
+        for number in (HAIR_COLOUR, *LAYERS, BEARD_COLOUR, TAIL_COLOUR):
             self.option(number)["values"][1]["colour"] = "#000000"
         self.assertEqual(self.codes(), {"colour-of-outfits-differs"})
         self.choices = copy.deepcopy(self.real)
@@ -429,7 +562,7 @@ class ValidateChoicesTest(unittest.TestCase):
 
     def test_there_are_not_more_offers_than_the_server_can_send(self):
         values = self.option(SKIN)["values"]
-        values += [{"number": n, "name": f"skin_{n}", "colour": "#000000"} for n in range(11, 1100)]
+        values += [{"number": n, "name": f"skin_{n}", "colour": "#000000"} for n in range(22, 1100)]
         others = sum(len(row["values"]) for row in self.human["offers"] if row["option"] != SKIN)
         self.offer(self.human, SKIN, [*range(1, 1025 - others)])
         self.assertEqual(self.codes(), set())
@@ -447,7 +580,17 @@ class ValidateChoicesTest(unittest.TestCase):
             lambda: self.option(HAIR_STYLE)["layers"][0].update(ending="tips"),
             lambda: self.option(HAIR_STYLE)["layers"][0].pop("coloured_by"),
             lambda: self.option(BEARD_COLOUR).update(follows="hair_colour"),
+            lambda: self.option(TAIL).update(also_coloured_by=TAIL_TIP),
+            lambda: self.option(TAIL).update(also_coloured_by=[]),
+            lambda: self.option(EARS)["values"][0].update(areas=0),
+            lambda: self.option(TAIL_TIP).update(usual="white"),
             lambda: self.choices["peoples"][0].update(words="Humans"),
+            lambda: self.choices["peoples"][0].update(description=""),
+            lambda: self.choices["peoples"][0].update(description="Two\nlines"),
+            lambda: self.choices["peoples"][0].update(description="Two\u2028lines"),
+            lambda: self.choices["peoples"][0].update(description="A line and its end\n"),
+            lambda: self.choices["peoples"][0].update(description="Some <b>bold</b> words"),
+            lambda: self.choices["peoples"][0].update(description="w" * 601),
         ):
             self.choices = copy.deepcopy(self.real)
             wrong()
@@ -503,8 +646,20 @@ class KeptNumbersTest(unittest.TestCase):
         self.choices["options"][8].pop("follows")
         self.assertEqual(self.codes(), ["number-means-something-else"])
 
+    def test_the_second_colour_and_the_usual_one_stay(self):
+        tail = self.choices["options"][12]
+        tail["also_coloured_by"].append(HAIR_COLOUR)
+        self.assertEqual(self.codes(), ["not-kept"])
+        tail["also_coloured_by"] = [HAIR_COLOUR]
+        self.assertEqual(self.codes(), ["number-means-something-else"])
+        tail.pop("also_coloured_by")
+        self.assertEqual(self.codes(), ["number-is-gone"])
+        self.choices = load_json(ROOT / CHOICES)
+        self.choices["options"][14]["usual"] = 1
+        self.assertEqual(self.codes(), ["number-means-something-else"])
+
     def test_a_kept_file_of_another_form_is_a_finding(self):
-        for text in ("[]", '{"version": 1, "peoples": {}, "options": {}, "layers": {}, "values": null}'):
+        for text in ("[]", '{"version": 1, "peoples": {}, "options": {}, "more_colours": {}, "layers": {}, "values": null}'):
             (self.root / KEPT).write_text(text, encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "unknown form"):
                 add(self.root)
@@ -519,16 +674,16 @@ class KeptNumbersTest(unittest.TestCase):
         before = (self.root / KEPT).read_bytes()
         self.assertEqual(add(self.root), 0)
         self.assertEqual((self.root / KEPT).read_bytes(), before)
-        self.choices["options"][3]["values"].append({"number": 11, "name": "fringe", "shape": "hair_fringe"})
+        self.choices["options"][3]["values"].append({"number": 12, "name": "fringe", "shape": "hair_fringe"})
         self.assertEqual(self.codes(), ["not-kept"])
         (self.root / CHOICES).write_text(json.dumps(self.choices), encoding="utf-8")
         self.assertEqual(add(self.root), 1)
         self.assertEqual(self.codes(), [])
         after = (self.root / KEPT).read_text(encoding="utf-8")
-        self.assertEqual(after.replace(',\n    "4.11": ["fringe", "hair_fringe"]', "").encode(), before)
+        self.assertEqual(after.replace(',\n    "4.12": ["fringe", "hair_fringe"]', "").encode(), before)
 
         self.choices["options"][3]["values"][0].update(name="curls", shape="hair_curls")
-        self.choices["options"][3]["values"].append({"number": 12, "name": "knot", "shape": "hair_knot"})
+        self.choices["options"][3]["values"].append({"number": 13, "name": "knot", "shape": "hair_knot"})
         (self.root / CHOICES).write_text(json.dumps(self.choices), encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "nothing was added"):
             add(self.root)

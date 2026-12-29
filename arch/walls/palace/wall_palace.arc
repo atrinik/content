@@ -70,21 +70,6 @@ draw_double 1
 name_pl walls
 end
 
-Object wall_palace_05
-name wall
-face wall_palace_14.111
-type 77
-animation wall_palace_05
-is_turnable 1
-direction 1
-layer 5
-blocksview 1
-no_pass 1
-no_pick 1
-draw_double 1
-name_pl walls
-end
-
 Object wall_palace_06
 name wall
 face wall_palace_18.111
@@ -107,18 +92,6 @@ type 77
 animation wall_palace_07
 is_turnable 1
 direction 1
-layer 5
-blocksview 1
-no_pass 1
-no_pick 1
-draw_double 1
-name_pl walls
-end
-
-Object wall_palace_08
-name wall
-face wall_palace_26.111
-type 77
 layer 5
 blocksview 1
 no_pass 1

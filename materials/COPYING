@@ -5,10 +5,11 @@ https://creativecommons.org/licenses/by/4.0/
 
 Please credit them as: Atrinik materials by Seraphina Studios, CC BY 4.0
 
-They were made from photographs and textures that are CC0 1.0
+Some were made from photographs and textures that are CC0 1.0
 (https://creativecommons.org/publicdomain/zero/1.0/). credits.md lists these
-with their authors. This licence changes nothing for those sources.
+with their authors, and the pictures that were drawn without a source. This
+licence changes nothing for those sources.
 
 It does not cover kinds.json, ground-kinds.json, thing-kinds.json, object-kinds.json,
 object-mixes.json or item-kinds.json. The directories ground, things, objects,
-items and water have a COPYING of their own.
+items, lava, slabs and water have a COPYING of their own.

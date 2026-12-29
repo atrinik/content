@@ -1,0 +1,513 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [881, 857],
+   "color": "beds-and-hearths.png",
+   "relief": "beds-and-hearths-relief.png"
+  },
+  "half": {
+   "size": [464, 454],
+   "color": "beds-and-hearths-half.png",
+   "relief": "beds-and-hearths-half-relief.png"
+  }
+ },
+ "kinds": {
+  "anvil-on-stone-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [293, 582, 77, 71, 34, 52],
+     "half": [239, 247, 41, 38, 18, 27]
+    }
+   ]
+  },
+  "anvil-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [553, 792, 71, 48, 30, 34],
+     "half": [246, 418, 37, 27, 16, 18]
+    }
+   ]
+  },
+  "bed-double-dark-red-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 347, 197, 124, 93, 53],
+     "half": [206, 180, 100, 65, 47, 28]
+    }
+   ]
+  },
+  "bed-double-dark-red-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [400, 347, 196, 124, 92, 53],
+     "half": [2, 180, 100, 65, 47, 28]
+    }
+   ]
+  },
+  "bed-double-purple-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [201, 347, 197, 124, 93, 53],
+     "half": [308, 180, 100, 65, 47, 28]
+    }
+   ]
+  },
+  "bed-double-purple-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [598, 347, 196, 124, 92, 53],
+     "half": [104, 180, 100, 65, 47, 28]
+    }
+   ]
+  },
+  "bed-dyed-dark-red-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [480, 582, 106, 70, 48, 44],
+     "half": [339, 247, 55, 37, 25, 23]
+    }
+   ]
+  },
+  "bed-dyed-dark-red-east-part-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [718, 655, 105, 63, 50, 38],
+     "half": [320, 343, 55, 34, 26, 20]
+    }
+   ]
+  },
+  "bed-dyed-dark-red-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [631, 473, 95, 71, 39, 44],
+     "half": [225, 304, 50, 37, 21, 23]
+    }
+   ]
+  },
+  "bed-dyed-dark-red-south-part-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [531, 727, 99, 63, 47, 38],
+     "half": [228, 382, 53, 34, 25, 20]
+    }
+   ]
+  },
+  "bed-dyed-dark-teal-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 655, 106, 70, 48, 44],
+     "half": [59, 304, 55, 37, 25, 23]
+    }
+   ]
+  },
+  "bed-dyed-dark-teal-east-part-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [216, 727, 105, 63, 50, 38],
+     "half": [59, 382, 55, 34, 26, 20]
+    }
+   ]
+  },
+  "bed-dyed-dark-teal-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [99, 582, 95, 71, 39, 44],
+     "half": [381, 304, 50, 37, 21, 23]
+    }
+   ]
+  },
+  "bed-dyed-dark-teal-south-part-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 792, 99, 63, 47, 38],
+     "half": [393, 382, 53, 34, 25, 20]
+    }
+   ]
+  },
+  "bed-dyed-green-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [110, 655, 106, 70, 48, 44],
+     "half": [116, 304, 55, 37, 25, 23]
+    }
+   ]
+  },
+  "bed-dyed-green-east-part-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [323, 727, 105, 63, 50, 38],
+     "half": [116, 382, 55, 34, 26, 20]
+    }
+   ]
+  },
+  "bed-dyed-green-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [196, 582, 95, 71, 39, 44],
+     "half": [2, 343, 50, 37, 21, 23]
+    }
+   ]
+  },
+  "bed-dyed-green-south-part-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [103, 792, 99, 63, 47, 38],
+     "half": [2, 418, 53, 34, 25, 20]
+    }
+   ]
+  },
+  "bed-dyed-magenta-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [588, 582, 106, 70, 48, 44],
+     "half": [396, 247, 55, 37, 25, 23]
+    }
+   ]
+  },
+  "bed-dyed-magenta-east-part-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 727, 105, 63, 50, 38],
+     "half": [377, 343, 55, 34, 26, 20]
+    }
+   ]
+  },
+  "bed-dyed-magenta-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [728, 473, 95, 71, 39, 44],
+     "half": [277, 304, 50, 37, 21, 23]
+    }
+   ]
+  },
+  "bed-dyed-magenta-south-part-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [632, 727, 99, 63, 47, 38],
+     "half": [283, 382, 53, 34, 25, 20]
+    }
+   ]
+  },
+  "bed-dyed-olive-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [372, 582, 106, 70, 48, 44],
+     "half": [282, 247, 55, 37, 25, 23]
+    }
+   ]
+  },
+  "bed-dyed-olive-east-part-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [611, 655, 105, 63, 50, 38],
+     "half": [263, 343, 55, 34, 26, 20]
+    }
+   ]
+  },
+  "bed-dyed-olive-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [534, 473, 95, 71, 39, 44],
+     "half": [173, 304, 50, 37, 21, 23]
+    }
+   ]
+  },
+  "bed-dyed-olive-south-part-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [430, 727, 99, 63, 47, 38],
+     "half": [173, 382, 53, 34, 25, 20]
+    }
+   ]
+  },
+  "bed-dyed-orange-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [696, 582, 106, 70, 48, 44],
+     "half": [2, 304, 55, 37, 25, 23]
+    }
+   ]
+  },
+  "bed-dyed-orange-east-part-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [109, 727, 105, 63, 50, 38],
+     "half": [2, 382, 55, 34, 26, 20]
+    }
+   ]
+  },
+  "bed-dyed-orange-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 582, 95, 71, 39, 44],
+     "half": [329, 304, 50, 37, 21, 23]
+    }
+   ]
+  },
+  "bed-dyed-orange-south-part-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [733, 727, 99, 63, 47, 38],
+     "half": [338, 382, 53, 34, 25, 20]
+    }
+   ]
+  },
+  "bed-small": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [396, 655, 106, 67, 49, 42],
+     "half": [98, 343, 55, 36, 26, 22]
+    }
+   ]
+  },
+  "bunk-posts-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [204, 792, 86, 59, 53, 45],
+     "half": [199, 418, 45, 32, 27, 24]
+    }
+   ]
+  },
+  "bunk-posts-east-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [466, 792, 85, 58, 25, 31],
+     "half": [57, 418, 46, 32, 14, 17]
+    }
+   ]
+  },
+  "bunk-posts-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [292, 792, 85, 59, 25, 45],
+     "half": [105, 418, 45, 32, 14, 24]
+    }
+   ]
+  },
+  "bunk-posts-south-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [379, 792, 85, 59, 53, 31],
+     "half": [152, 418, 45, 32, 28, 17]
+    }
+   ]
+  },
+  "hearth-with-hood-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [594, 2, 147, 170, 109, 130],
+     "half": [2, 2, 76, 87, 56, 66]
+    }
+   ]
+  },
+  "hearth-with-hood-east-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 175, 147, 170, 109, 130],
+     "half": [80, 2, 76, 87, 56, 66]
+    }
+   ]
+  },
+  "hearth-with-hood-east-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [151, 175, 147, 170, 109, 130],
+     "half": [158, 2, 76, 87, 56, 66]
+    }
+   ]
+  },
+  "hearth-with-hood-east-4": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [300, 175, 146, 170, 108, 130],
+     "half": [156, 91, 75, 87, 55, 66]
+    }
+   ]
+  },
+  "hearth-with-hood-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [150, 2, 146, 171, 29, 130],
+     "half": [313, 2, 75, 87, 15, 66]
+    }
+   ]
+  },
+  "hearth-with-hood-south-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [298, 2, 146, 171, 29, 130],
+     "half": [2, 91, 75, 87, 15, 66]
+    }
+   ]
+  },
+  "hearth-with-hood-south-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [446, 2, 146, 171, 29, 130],
+     "half": [79, 91, 75, 87, 15, 66]
+    }
+   ]
+  },
+  "hearth-with-hood-south-4": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 146, 171, 29, 130],
+     "half": [236, 2, 75, 87, 15, 66]
+    }
+   ]
+  },
+  "pendulum-clock-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [783, 175, 93, 138, 56, 120],
+     "half": [412, 91, 49, 71, 29, 61]
+    }
+   ]
+  },
+  "pendulum-clock-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [688, 175, 93, 138, 32, 120],
+     "half": [361, 91, 49, 71, 17, 61]
+    }
+   ]
+  },
+  "standing-mirror-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [264, 473, 80, 100, 49, 85],
+     "half": [94, 247, 42, 53, 26, 44]
+    }
+   ]
+  },
+  "standing-mirror-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [182, 473, 80, 100, 26, 85],
+     "half": [50, 247, 42, 53, 14, 44]
+    }
+   ]
+  },
+  "stone-couch-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [504, 655, 105, 67, 49, 44],
+     "half": [155, 343, 54, 36, 25, 23]
+    }
+   ]
+  },
+  "stone-couch-south-part-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [446, 473, 86, 81, 47, 56],
+     "half": [193, 247, 44, 43, 24, 29]
+    }
+   ]
+  },
+  "stone-couch-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [218, 655, 96, 69, 44, 45],
+     "half": [211, 343, 50, 36, 23, 23]
+    }
+   ]
+  },
+  "stone-couch-west-part-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [346, 473, 98, 83, 38, 56],
+     "half": [138, 247, 53, 43, 21, 29]
+    }
+   ]
+  },
+  "throne-golden-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [92, 473, 88, 107, 38, 86],
+     "half": [2, 247, 46, 55, 20, 44]
+    }
+   ]
+  },
+  "throne-golden-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 473, 88, 107, 39, 86],
+     "half": [410, 180, 46, 55, 20, 44]
+    }
+   ]
+  },
+  "throne-stone-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [568, 175, 118, 146, 55, 117],
+     "half": [297, 91, 62, 75, 29, 59]
+    }
+   ]
+  },
+  "throne-stone-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [448, 175, 118, 146, 55, 117],
+     "half": [233, 91, 62, 75, 29, 59]
+    }
+   ]
+  }
+ }
+}

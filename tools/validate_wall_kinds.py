@@ -12,6 +12,7 @@ docs/OBJECT_PICTURES.md explains them.
 So are those of items, `materials/items/` and `materials/item-kinds.json`; docs/ITEM_PICTURES.md
 explains these.
 The pictures of water in `materials/water/` have no table; docs/WATER_PICTURES.md explains them.
+docs/LAVA_AND_SLABS.md explains `materials/lava/` and `materials/slabs/`.
 """
 
 from __future__ import annotations
@@ -23,7 +24,7 @@ import json
 from pathlib import Path
 import re
 import sys
-from typing import Any, Iterator, Mapping, Optional
+from typing import Any, Iterable, Iterator, Mapping, Optional
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -54,7 +55,13 @@ MIX_SCHEMA = Path("schemas/object-mixes-v1/object-mixes.schema.json")
 ICON_TABLE = Path("materials/item-kinds.json")
 ICON_SCHEMA = Path("schemas/item-kinds-v1/item-kinds.schema.json")
 ITEM_SCHEMA = Path("schemas/item-pictures-v1/items.schema.json")
-WATER_SCHEMA = Path("schemas/water-pictures-v1/water.schema.json")
+# Folders whose list has the name of the folder and the hashes of the pictures.
+WATER, LAVA, SLABS = "water", "lava", "slabs"
+LISTED: Mapping[str, Path] = {
+    WATER: Path("schemas/water-pictures-v1/water.schema.json"),
+    LAVA: Path("schemas/lava-pictures-v1/lava.schema.json"),
+    SLABS: Path("schemas/loose-slabs-v1/slabs.schema.json"),
+}
 # Files beside the table that belong to all materials.
 CREDITS = "credits.md"
 RECORD = "materials.provenance.json"
@@ -70,9 +77,6 @@ OBJECTS = "objects"
 # The folder with the new pictures of items, and the file that describes them.
 ITEMS = "items"
 ITEM_LIST = "items.json"
-# The folder with the pictures of water, and the file that describes them.
-WATER = "water"
-WATER_LIST = "water.json"
 # Folders below arch/ with walls, rocks and roofs. The table has to name every
 # picture in them that a map uses, also those that stay pictures.
 FOLDERS = (
@@ -429,6 +433,7 @@ def _check_objects(
         return 0, 0
     table, mixes = tables
     kinds = [kind for sheet in sheets.values() for kind in sheet["kinds"]]
+    lies = {kind: about["lies"] for sheet in sheets.values() for kind, about in sheet["kinds"].items()}
     for kind in sorted({kind for kind in kinds if kinds.count(kind) > 1}):
         report.add("object-in-two-sheets", kind=kind)
     pictures = {path.stem for path in (root / "arch").rglob("*.png")}
@@ -436,7 +441,9 @@ def _check_objects(
     for picture, look in table["pictures"].items():
         if picture not in pictures:
             report.add("no-such-picture", picture=picture)
-        for kind in (look[field] for field in ("kind", "raised") if field in look):
+        if "raised" in look and "doubled" in look:
+            report.add("raised-and-doubled", picture=picture)
+        for kind in (look[field] for field in ("kind", "raised", "doubled") if field in look):
             used.add(kind)
             if kind not in kinds:
                 report.add("unknown-object", picture=picture, kind=kind)
@@ -459,6 +466,8 @@ def _check_objects(
                 report.add("unknown-object", picture=picture, kind=look)
             if looks.count(look) > 1:
                 report.add("look-twice", picture=picture, kind=look)
+        if len({lies[look] for look in looks if look in lies}) > 1:
+            report.add("some-looks-lie", picture=picture)
     for kind in sorted(set(kinds) - used):
         report.add("unused", kind="object", name=kind)
     return len(table["pictures"]), len(mixes["pictures"])
@@ -537,51 +546,125 @@ def _check_items(folder: Path, schema: Mapping[str, Any], report: Report) -> set
     return files
 
 
-def _check_water(folder: Path, schema: Mapping[str, Any], report: Report) -> set[str]:
-    """Check the pictures of water, and return the names of the files. The list has their hashes itself."""
+def _open_list(
+    folder: Path, about: str, schema: Mapping[str, Any], report: Report
+) -> Optional[dict[str, Any]]:
+    """Read a list of pictures that has their hashes itself. Return None if it does not have its form."""
 
     for file in ("COPYING", CREDITS):
         if not (folder / file).is_file():
-            report.add("missing-file", file=f"{WATER}/{file}")
+            report.add("missing-file", file=f"{folder.name}/{file}")
     try:
-        described = load_json(folder / WATER_LIST)
+        described = load_json(folder / about)
         validate_instance(described, schema)
     except ContractError as error:
-        report.add("water-schema", message=str(error))
-        # Which files belong to it is not known.
+        report.add(f"{folder.name}-schema", message=str(error))
+        return None
+    return described
+
+
+def _check_listed(
+    folder: Path, about: str, pictures: Iterable[tuple[Mapping[str, Any], bytes]], report: Report
+) -> set[str]:
+    """Check pictures against size and hash in their list, and return the names of all files of the folder."""
+
+    files = {"COPYING", CREDITS, about}
+    for picture, colours in pictures:
+        file = picture["file"]
+        if file in files:
+            report.add("picture-twice", file=f"{folder.name}/{file}")
+        files.add(file)
+        path = folder / file
+        if path.is_symlink() or not path.is_file():
+            report.add("missing-file", file=f"{folder.name}/{file}")
+            continue
+        data = path.read_bytes()
+        if len(data) != picture["bytes"] or hashlib.sha256(data).hexdigest() != picture["sha256"]:
+            report.add("changed-file", file=f"{folder.name}/{file}")
+        elif list(_png_size(data)) != picture["size"]:
+            report.add("size-of-picture", file=f"{folder.name}/{file}")
+        elif data[24:26] != colours:
+            report.add("picture-with-other-colours", file=f"{folder.name}/{file}")
+    return files
+
+
+def _check_liquid(folder: Path, schema: Mapping[str, Any], report: Report) -> set[str]:
+    """Check the pictures of water or lava, and return the names of the files."""
+
+    about = f"{folder.name}.json"
+    described = _open_list(folder, about, schema, report)
+    if described is None:  # Which files belong to it is not known.
         return {path.name for path in folder.iterdir()}
     pictures = []
-    for depths in described["kinds"].values():
-        for depth in depths:
-            full, half = depth["full"], depth["half"]
-            pictures += [(full, RGB), (half, RGB)]
-            if full["size"] != [2 * side for side in half["size"]]:
-                report.add("half-of-another-size", file=f"{WATER}/{half['file']}")
+    pairs = [(depth, RGB) for depths in described["kinds"].values() for depth in depths]
+    # What shines on ground and walls lies exactly over their pictures.
+    for place, lights in described.get("light", {}).items():
+        if not lights:
+            report.add("empty-list", file=f"{folder.name}/{about}", list=place)
+        for name, light in lights.items():
+            pairs.append((light, RGBA))
+            if not NAME.fullmatch(name):
+                report.add("bad-name", file=f"{folder.name}/{about}", name=name)
+                continue
+            material = folder.parent / (GROUND if place == "ground" else "") / f"{name}.json"
+            if light["full"]["size"] != _size_of_material(material):
+                report.add("light-that-fits-no-picture", file=f"{folder.name}/{light['full']['file']}", material=name)
+    for pair, colours in pairs:
+        full, half = pair["full"], pair["half"]
+        pictures += [(full, colours), (half, colours)]
+        if full["size"] != [2 * side for side in half["size"]]:
+            report.add("half-of-another-size", file=f"{folder.name}/{half['file']}")
     for name in ("waves", "rings"):
+        if name not in described:
+            continue
         moving = described[name]
         pictures.append((moving, RGBA))
         (width, height), columns = moving["moment"], moving["columns"]
         rows, left = divmod(moving["moments"], columns)
         if left or moving["size"] != [width * columns, height * rows]:
-            report.add("moments-outside-the-picture", file=f"{WATER}/{moving['file']}")
-    files = {"COPYING", CREDITS, WATER_LIST}
-    for picture, colours in pictures:
-        file = picture["file"]
-        if file in files:
-            report.add("picture-twice", file=f"{WATER}/{file}")
-        files.add(file)
-        path = folder / file
-        if path.is_symlink() or not path.is_file():
-            report.add("missing-file", file=f"{WATER}/{file}")
-            continue
-        data = path.read_bytes()
-        if len(data) != picture["bytes"] or hashlib.sha256(data).hexdigest() != picture["sha256"]:
-            report.add("changed-file", file=f"{WATER}/{file}")
-        elif list(_png_size(data)) != picture["size"]:
-            report.add("size-of-picture", file=f"{WATER}/{file}")
-        elif data[24:26] != colours:
-            report.add("picture-with-other-colours", file=f"{WATER}/{file}")
-    return files
+            report.add("moments-outside-the-picture", file=f"{folder.name}/{moving['file']}")
+    return _check_listed(folder, about, pictures, report)
+
+
+def _check_slabs(root: Path, folder: Path, schema: Mapping[str, Any], report: Report) -> set[str]:
+    """Check where roads fray out in loose slabs, and return the names of the files."""
+
+    about = f"{folder.name}.json"
+    described = _open_list(folder, about, schema, report)
+    if described is None:
+        return {path.name for path in folder.iterdir()}
+    stones = described["stones"]
+    for name in ("stones", "frays"):
+        if not described[name]:
+            report.add("empty-list", file=f"{folder.name}/{about}", list=name)
+    for ground, picture in stones.items():
+        if not NAME.fullmatch(ground):
+            report.add("bad-name", file=f"{folder.name}/{about}", name=ground)
+        elif picture["size"] != _size_of_material(folder.parent / GROUND / f"{ground}.json"):
+            report.add("stones-that-fit-no-ground", ground=ground)
+    pictures = {path.stem for path in (root / "arch").rglob("*.png")}
+    for name, fray in described["frays"].items():
+        if name not in pictures:
+            report.add("no-such-picture", picture=name)
+        if fray["of"] not in stones:
+            report.add("ground-without-stones", picture=name, ground=fray["of"])
+        if set(fray.get("edges", ())) in ({"north", "south"}, {"east", "west"}) or (
+            len(set(fray.get("edges", ()))) < len(fray.get("edges", ()))
+        ):
+            report.add("edges-that-do-not-meet", picture=name)
+    for ground in sorted(set(stones) - {fray["of"] for fray in described["frays"].values()}):
+        report.add("unused-stones", ground=ground)
+    return _check_listed(folder, about, [(picture, RGBA) for picture in stones.values()], report)
+
+
+def _size_of_material(path: Path) -> Optional[list[int]]:
+    """Return width and height of the full picture of a material, or None if there is none that can be read."""
+
+    try:
+        files = load_json(path)["files"].values()
+        return next([file["width"], file["height"]] for file in files if (file["use"], file["scale"]) == ("color", 1))
+    except (ContractError, LookupError, TypeError, AttributeError, StopIteration):
+        return None  # The check of the material says why.
 
 
 def _check_icons(root: Path, schema: Mapping[str, Any], report: Report) -> int:
@@ -609,9 +692,9 @@ def _check_icons(root: Path, schema: Mapping[str, Any], report: Report) -> int:
 def _check_files(
     root: Path, table: Mapping[str, Any], sheet: Mapping[str, Any],
     objects: Mapping[str, Mapping[str, Any]], schema: Mapping[str, Any],
-    item_schema: Mapping[str, Any], water_schema: Mapping[str, Any], report: Report,
+    item_schema: Mapping[str, Any], listed: Mapping[str, Mapping[str, Any]], report: Report,
 ) -> tuple[int, int]:
-    """Check that materials are there, or planned, and that all files are whole.
+    """Check that materials are there, or planned, and that all files are whole. A planned one may have files.
 
     Return how many materials of walls and of ground have files.
     """
@@ -625,8 +708,6 @@ def _check_files(
                 report.add("material-without-files", material=name)
             continue
         ready += 1
-        if "planned" in material:
-            report.add("planned-material-with-files", material=name)
         expected |= _check_material(folder, name, schema, report)
     if ready:
         _check_record(folder, "", expected - {TABLE.name, "COPYING", RECORD}, report)
@@ -670,9 +751,12 @@ def _check_files(
         expected |= {f"{ITEMS}/{file}" for file in files | set(SHARED_FILES)}
         expected.add(ICON_TABLE.name)
 
-    water = folder / WATER
-    if water.is_dir():
-        expected |= {f"{WATER}/{file}" for file in _check_water(water, water_schema, report)}
+    for name, form in listed.items():
+        if (folder / name).is_dir():
+            files = _check_slabs(root, folder / name, form, report) if name == SLABS else (
+                _check_liquid(folder / name, form, report)
+            )
+            expected |= {f"{name}/{file}" for file in files}
 
     for path in sorted(folder.rglob("*")):
         file = path.relative_to(folder).as_posix()
@@ -781,11 +865,11 @@ def validate(root: Path, schema_root: Path = ROOT) -> dict[str, Any]:
     try:
         schemas = [load_json(schema_root / path) for path in (
             SCHEMA, MATERIAL_SCHEMA, GROUND_SCHEMA, THING_SCHEMA, SHEET_SCHEMA, ITEM_SCHEMA, OBJECT_SCHEMA,
-            ICON_SCHEMA, MIX_SCHEMA, WATER_SCHEMA,
+            ICON_SCHEMA, MIX_SCHEMA, *LISTED.values(),
         )]
         (
             schema, material_schema, ground_schema, thing_schema, sheet_schema, item_schema, object_schema,
-            icon_schema, mix_schema, water_schema,
+            icon_schema, mix_schema, *listed_schemas,
         ) = schemas
         unsupported = set().union(*map(_unsupported, schemas))
         if unsupported:
@@ -818,7 +902,7 @@ def validate(root: Path, schema_root: Path = ROOT) -> dict[str, Any]:
             except ContractError as error:
                 report.add("sheet-schema", file=f"{OBJECTS}/{about}", message=str(error))
         scan["materials_ready"], scan["ground"] = _check_files(
-            root, table, sheet, objects, material_schema, item_schema, water_schema, report
+            root, table, sheet, objects, material_schema, item_schema, dict(zip(LISTED, listed_schemas)), report
         )
         if pictured.is_dir() and len(objects) == len(_object_lists(root)):
             scan["objects"], scan["mixes"] = _check_objects(root, objects, object_schema, mix_schema, report)

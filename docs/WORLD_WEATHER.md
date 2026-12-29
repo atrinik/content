@@ -130,10 +130,10 @@ foothills with a gap in its wall, and the edges of the courtyard of Fort Sether.
 |---|---|---|---|
 | `soil` | covers it | leaves puddles | Grass, fields, sand, earth |
 | `hard` | covers it, and slows half as much | leaves puddles | Stone, wood, roads, bridges |
-| `path` | none | leaves puddles | Paths through snow |
+| `path` | none | leaves puddles | Paths through snow. No ground of the game has it at the moment |
 | `snow` | always there | none | Snow and ice that Classic's maps have |
 | `water` | none | none | Water and swamp |
-| `none` | none | none | Lava, fire, oil, and what is not seen |
+| `none` | none | none | Lava, fire, and what is not seen |
 
 It comes from the name of the floor, or from `definitions` where the name says too little:
 earth is called "floor" in Classic. Floors with the same picture have the same value,
@@ -249,7 +249,7 @@ Nobody can reach it from the real world.
 |---|---|
 | 24 to 47, 1632 to 1655 | A mild meadow, `brynknot`. Players start at 36, 1651 |
 | 0 to 23, 1632 to 1655 | The edge of `giant_mountains`, with a brazier at 12, 1650 |
-| Both, 1632 to 1645 | Two rows of each: grass, stone, snow path, snow, water, lava, desert |
+| Both, 1632 to 1645 | Two rows of each: grass, stone, earth, snow, water, lava, desert |
 | 39 to 44, 1647 to 1652 | A house with a roof. Its door is at 39, 1650 |
 | 29 to 35, 1648 | A cape, a coat, a hat, gloves, boots, trousers and plate mail |
 | 29 and 30, 1650 | Five torches and a lamp |

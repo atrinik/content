@@ -1,0 +1,342 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [600, 601],
+   "color": "tables-and-seats.png",
+   "relief": "tables-and-seats-relief.png"
+  },
+  "half": {
+   "size": [324, 325],
+   "color": "tables-and-seats-half.png",
+   "relief": "tables-and-seats-half-relief.png"
+  }
+ },
+ "kinds": {
+  "bench-wooden-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [389, 457, 108, 69, 53, 48],
+     "half": [254, 246, 56, 37, 27, 25]
+    }
+   ]
+  },
+  "bench-wooden-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 530, 107, 69, 40, 48],
+     "half": [196, 246, 56, 37, 21, 25]
+    }
+   ]
+  },
+  "chair-fallen-back": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [423, 530, 81, 45, 40, 27],
+     "half": [173, 287, 43, 25, 21, 15]
+    }
+   ]
+  },
+  "chair-fallen-side": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [333, 530, 88, 46, 39, 33],
+     "half": [125, 287, 46, 26, 21, 18]
+    }
+   ]
+  },
+  "chair-iron-red-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [80, 288, 73, 83, 32, 65],
+     "half": [45, 155, 39, 44, 17, 34]
+    }
+   ]
+  },
+  "chair-iron-red-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [508, 373, 73, 72, 32, 54],
+     "half": [155, 246, 39, 38, 17, 28]
+    }
+   ]
+  },
+  "chair-iron-red-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 288, 76, 83, 33, 65],
+     "half": [2, 155, 41, 44, 18, 34]
+    }
+   ]
+  },
+  "chair-iron-red-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [202, 457, 76, 71, 33, 54],
+     "half": [112, 246, 41, 38, 18, 28]
+    }
+   ]
+  },
+  "counter-corner-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 203, 131, 83, 60, 65],
+     "half": [252, 59, 68, 45, 31, 34]
+    }
+   ]
+  },
+  "counter-corner-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [395, 2, 103, 96, 58, 65],
+     "half": [219, 2, 54, 50, 30, 33]
+    }
+   ]
+  },
+  "counter-corner-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [290, 2, 103, 97, 34, 65],
+     "half": [162, 2, 55, 50, 18, 33]
+    }
+   ]
+  },
+  "counter-corner-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [155, 288, 132, 82, 61, 52],
+     "half": [86, 155, 68, 43, 31, 27]
+    }
+   ]
+  },
+  "counter-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [471, 203, 105, 83, 34, 52],
+     "half": [182, 109, 55, 44, 18, 27]
+    }
+   ]
+  },
+  "counter-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [289, 288, 105, 82, 34, 64],
+     "half": [156, 155, 56, 43, 18, 33]
+    }
+   ]
+  },
+  "counter-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [363, 203, 106, 83, 60, 52],
+     "half": [125, 109, 55, 44, 31, 27]
+    }
+   ]
+  },
+  "counter-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [396, 288, 105, 82, 60, 64],
+     "half": [214, 155, 55, 43, 31, 33]
+    }
+   ]
+  },
+  "round-table": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [185, 530, 72, 67, 35, 51],
+     "half": [43, 287, 39, 36, 19, 27]
+    }
+   ]
+  },
+  "round-table-cards": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [111, 530, 72, 67, 35, 51],
+     "half": [2, 287, 39, 36, 19, 27]
+    }
+   ]
+  },
+  "round-table-cup-scroll": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [259, 530, 72, 67, 35, 51],
+     "half": [84, 287, 39, 36, 19, 27]
+    }
+   ]
+  },
+  "round-table-kettle": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [218, 2, 70, 99, 35, 80],
+     "half": [122, 2, 38, 52, 19, 41]
+    }
+   ]
+  },
+  "round-table-kettle-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [146, 2, 70, 101, 35, 82],
+     "half": [82, 2, 38, 53, 19, 42]
+    }
+   ]
+  },
+  "round-table-kettle-3": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [74, 2, 70, 103, 35, 84],
+     "half": [42, 2, 38, 54, 19, 43]
+    }
+   ]
+  },
+  "round-table-kettle-4": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 70, 105, 35, 86],
+     "half": [2, 2, 38, 55, 19, 44]
+    }
+   ]
+  },
+  "round-table-large": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [200, 373, 112, 73, 46, 49],
+     "half": [58, 201, 58, 40, 24, 26]
+    }
+   ]
+  },
+  "round-table-large-cards": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [280, 457, 107, 70, 41, 49],
+     "half": [54, 246, 56, 38, 22, 26]
+    }
+   ]
+  },
+  "stone-bench-end-a-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [105, 457, 95, 71, 50, 61],
+     "half": [2, 246, 50, 39, 26, 32]
+    }
+   ]
+  },
+  "stone-bench-end-a-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [104, 373, 94, 82, 29, 63],
+     "half": [239, 109, 49, 44, 15, 33]
+    }
+   ]
+  },
+  "stone-bench-end-b-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 373, 100, 82, 56, 63],
+     "half": [2, 201, 54, 43, 29, 33]
+    }
+   ]
+  },
+  "stone-bench-end-b-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 457, 101, 71, 35, 61],
+     "half": [118, 201, 54, 39, 19, 32]
+    }
+   ]
+  },
+  "stone-bench-middle-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [411, 373, 95, 73, 50, 63],
+     "half": [227, 201, 51, 39, 26, 32]
+    }
+   ]
+  },
+  "stone-bench-middle-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [314, 373, 95, 73, 29, 63],
+     "half": [174, 201, 51, 39, 16, 32]
+    }
+   ]
+  },
+  "stone-table-end-a-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [122, 109, 114, 92, 49, 64],
+     "half": [66, 59, 60, 48, 26, 33]
+    }
+   ]
+  },
+  "stone-table-end-a-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 109, 118, 92, 54, 64],
+     "half": [2, 59, 62, 48, 28, 33]
+    }
+   ]
+  },
+  "stone-table-middle-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [251, 203, 110, 83, 49, 64],
+     "half": [64, 109, 59, 44, 26, 33]
+    }
+   ]
+  },
+  "stone-table-middle-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [135, 203, 114, 83, 49, 64],
+     "half": [2, 109, 60, 44, 26, 33]
+    }
+   ]
+  },
+  "stool-iron-red": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [506, 530, 62, 44, 24, 31],
+     "half": [218, 287, 33, 25, 13, 17]
+    }
+   ]
+  }
+ }
+}

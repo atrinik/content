@@ -52,6 +52,7 @@ the Tilewright release pinned in `.github/workflows/check.yml`.
 | Nothing: calendar, climates, weather areas, and what snow does on each ground are new | Definitions, fields of definitions, and `weather_area` of zones. See [Weather](WORLD_WEATHER.md) |
 | Nothing: kinds of water are new | Definitions with another picture. See [Kinds of water](WORLD_WATER.md) |
 | Nothing: who is a child or a teen, five new teens and what teens say are new | The field `age_group` of definitions, definitions, dialogues, and objects in their chunks. See [Children and teens](WORLD_AGES.md) |
+| Nothing: 37 thelra and most guards look different from each other | `animation` and `image` of those who are spawned, and of women `is_female` and `is_male`. See [People with looks of their own](WORLD_LOOKS.md#people-with-looks-of-their-own) |
 | Simple scripts, now those of the Deserted Island | Definitions of the type `trigger`. See [Triggers](WORLD_TRIGGERS.md) |
 | Fields | Fields with clear names and plain units |
 | Exits | Portals to an exact tile |

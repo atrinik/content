@@ -1,6 +1,6 @@
 # Pictures of people and creatures
 
-`figures/` has the finished pictures of a man, a woman and a dwarf man, with ten hair styles, their
+`figures/` has the finished pictures of a man, a woman, a dwarf man, a thelra man and a thelra woman, with ten hair styles, their
 streaks, tips and shadows, seven beards, plain clothes, armour and weapons. `looks.json` says which pieces
 show an item, and `outfits.json` which skin, hair and clothes a player has. The web client draws
 them. [Children and teens](#children-and-teens) have pictures and a list of their own, and so have
@@ -11,7 +11,7 @@ each body sits.
 
 Each body of a person has a folder with four figure files: `<body>.figure.json` and
 `<body>.half.figure.json`, and the same two for [sitting](#sitting) with `.sit` after the name
-of the body. A figure file says how the pieces go together: the actions and
+of the body. Some have [smaller sets](#smaller-sets) too. A figure file says how the pieces go together: the actions and
 their timing, where each piece is worn, which parts of it can be dyed, and where each
 frame lies in the pictures. Its form is `tilewright.figure/1`, which the renderer
 describes in its own `docs/FIGURES.md`.
@@ -31,8 +31,9 @@ half its size, and 1 in the half size, for a view from far away. Both have the s
 actions and pieces. Only a loop may show nothing but its first frame in the half size, for as
 long as the whole loop takes, because nobody sees somebody breathe from so far away.
 
-Some pieces are not in all of the bodies: the man and the dwarf man have `forearms` and `hands`, the
-woman has `gloves`, and only the dwarf man has [ears](#ears) as pieces.
+Some pieces are not in all of the bodies: the men have `forearms` and `hands`, the women
+have `gloves`. Only the dwarf man and the thelra have [ears](#ears) as pieces, and only the thelra have
+`horn_…`, `tail` and `hair_mane`.
 
 Some pieces are stand-ins that the `instead` of another piece names. Most show the same
 pictures at another depth: `cloak_over` is a cloak that lies over a robe. `hair_low` has
@@ -83,6 +84,40 @@ sheets of its own can be added to a figure file as if that had no parts, and the
 it shares a sheet with a piece in a part, or its `instead` is there, add it to that part and to the
 list in the figure file.
 
+## Smaller sets
+
+Two more sets of actions stand beside those for standing and [sitting](#sitting), as files of their own:
+`<body>.shoot.figure.json`, `<body>.seat.figure.json` and the same with `.half`.
+
+| Set | What it shows | Who has it |
+| --- | --- | --- |
+| `.shoot` | somebody with a bow ready. Never a child or teen | man, woman, dwarf man, thelra man, thelra woman |
+| `.seat` | somebody on a chair or bench | man, woman, child, teen |
+
+| Action | What it shows |
+| --- | --- |
+| `idle`, `walk` of `.shoot` | the bow ready, the arrow on the string. The legs of `walk` move as in the figure file for standing |
+| `draw` | the bow comes up and is drawn, once. The last picture stays |
+| `shoot` | the arrow leaves, once, and `idle` follows. It can start without `draw` |
+| `lower` | from the drawn bow back to `idle` without a shot, once |
+| `seat_1` | upright, the hands on the thighs |
+| `seat_2` | leaning back a little, the hands in the lap. Only man and woman |
+
+For running, striking, casting, being hurt and falling, take the figure file for standing, with the bow too. A
+seat is 0.50 m high, and the foot point of the person lies on that of the chair. Which chairs somebody can
+sit on is written nowhere yet.
+
+- **They may lack pieces.** `shapes` and `parts` of the figure file name all that it has. If somebody wears one
+  thing that is not there, take the whole person from the figure file for standing, and never mix the two.
+  With a bow, the weapon and the shield don't count: the bow takes the place of the one and hides the other.
+  `.shoot` lacks only the other weapons, the shields and the pickaxe, and `.seat` lacks nothing.
+- **What they have is the same** as in the figure file for standing: areas for dyes and rules, but not `points`. All places are
+  there, even those that no piece of the set uses. Only `plain` is missing where the set lacks that piece, and
+  `wears` of a body names only pieces that the set has.
+- **The box and `feet` are their own,** since a drawn bow is wide.
+- **The arrow flies off** at the point `arrow` of `bow`, in the first picture of `shoot`. In the other
+  pictures of `shoot` the point is `null`, and the other actions don't have it.
+
 ## Walking and running
 
 The figure files say how long each frame of an action lasts, but not how far somebody
@@ -108,7 +143,7 @@ all pieces of the other files at the same places and with the same areas for dye
 list of what somebody wears fits both. What somebody holds goes down with them and then lies
 beside them on the ground.
 
-The dwarf man sits like the man.
+The dwarf man and the thelra man sit like the man, the thelra woman like the woman.
 
 | Pose | What it looks like | Man | Woman |
 | --- | --- | --- | --- |
@@ -161,7 +196,8 @@ name of the folder. So a new body needs no change of the client. Its form is
 ## Points of weapons
 
 Eleven weapons say where they are held and where they end, for effects such as a burning blade:
-`points` in their art has `grip` and `tip` for every action, facing and frame. The renderer gives
+`points` in their art has `grip` and `tip` for every action, facing and frame. Only on a seat (`.seat`) they
+have none yet, so show no such effect there. The renderer gives
 them as `weapon.grip` and `weapon.tip`, and those of the bow as `bow.grip` and `bow.tip`, because
 the bow has a place of its own.
 
@@ -288,10 +324,49 @@ that the server sends. Neither the name of the person nor their gear changes any
 
 [Children and teens in the converted world](WORLD_AGES.md) says who they are.
 
+## People of the world
+
+The list `adults` in `figures/people.json` says what grown people of the world look like, again by the name
+of the animation that the server sends. They are drawn like players and move like them. What such a person
+shows says nothing about what one can win from them.
+
+```json
+"thelra_teldach": {"image": "mage_old.131", "figure": "thelra_man",
+  "chosen": {"skin": "fawn", "hair_style": "long", "hair_colour": "white", "beard": "long_full", "ears": "upright_large"},
+  "wears": [["robe", "slate", "gold", "gold", "walnut"], ["shirt", "charcoal", "walnut"], ["trousers", "charcoal"],
+            ["boots", "walnut"], ["hat", "slate", "gold", "charcoal"]],
+  "weapon": ["staff", "walnut", "walnut", "gold"]}
+```
+
+| Field | What it says |
+| --- | --- |
+| `image` | The old picture, for an animation that the art does not have |
+| `figure` | The body of a player, which can sit |
+| `chosen` | What a player could [choose](#what-players-can-choose): the names of options in `choices.json`, each with the name of one of its values. A shape can also be `none`. What is not there is as for a player who has chosen nothing. Skin, hair style and its colour are always there. The body is not, because `figure` says it |
+| `wears` | The name of an item in `looks.json`, or a line as there: a role or piece, and then its colours. The first at a place shows |
+| `weapon`, `ranged` | What is in the hands, in the same way |
+
+- **Everybody wears what the plain clothes of the body have:** shirt, trousers and boots, and women gloves as
+  well. So nobody is ever without clothes, and no gap shows.
+- **One animation is one look.** Whoever should look different needs an animation of their own.
+- **Players never have these animations,** and an animation is only in one of the lists.
+- The check compares shapes with what the body has. Any colour in `choices.json` is allowed, also one that
+  the people is not offered.
+
+So far these are 37 thelra, 42 humans and 6 drow. The thelra, and the guards from `guard_2` to `guard_5`,
+have names that only the [converted world](WORLD_LOOKS.md#people-with-looks-of-their-own) has. All others go by the
+names that they have in Classic. A client shows them as soon as it reads the list, on Classic's servers as well.
+Whoever has such a name looks like that, as with the old pictures: on Classic's servers, thelra
+with `mage_old` or `woman_old` look like that human. On Classic's servers three people whom the new
+world makes teens still go by `female1` and `female3`, so there they look grown up, as they always have.
+
+The skins `drow_ash`, `drow_dusk` and `drow_night` are only for the drow of the world. No people is offered
+them. The drow have round ears until there are pictures of their own ones.
+
 ## Creatures
 
 `figures/creatures.json` says which creature is drawn as which figure, by the name of the animation
-that the server sends: 47 creatures and 28 figures so far. A creature that is not in it stays as it is.
+that the server sends: 70 creatures and 47 figures so far. A creature that is not in it stays as it is.
 The web client draws the rats, and the others only once it takes a release with them. The form is `schemas/figure-creatures-v1/creatures.schema.json`.
 
 ```json
@@ -323,7 +398,7 @@ The web client draws the rats, and the others only once it takes a release with 
 ## What players can choose
 
 `figures/choices.json` says which body, skin colour, hair colour and hair style a character can
-have, which streaks, tips and shadows in the hair, and which beard.
+have, which streaks, tips and shadows in the hair, and which beard, ears, horns and tail.
 [Decision 0011](https://github.com/atrinik/server/blob/main/decisions/0011-look-choices.md)
 of the server says why it is made this way. The server offers what the list says since version
 1.63.0. Its form is `schemas/look-choices-v1/choices.schema.json`.
@@ -335,7 +410,7 @@ nobody has chosen is missing, and then the look follows from gender and name as 
 | --- | --- |
 | `options` | What can be chosen: `number`, `name`, `kind`, and all `values`, also those that nobody is offered |
 | `values` | `number`, `name`, and what the kind needs |
-| `peoples` | `number`, `name`, and the `race` of the characters that belong to it |
+| `peoples` | `number`, `name`, and the `race` of the characters that belong to it. `description` is a short text about the people |
 | `bodies` of a people | For the values of the option `body` the folder with its `figure`, and its `own` shapes, which it has where nothing was chosen. One that is not drawn yet is missing |
 | `animations` of a people | The body that goes with an animation where none was chosen |
 | `offers` of a people | For each option the values that it can choose, in the order on the screen |
@@ -345,26 +420,66 @@ The kinds of options:
 | `kind` | What a value has | What the option has |
 | --- | --- | --- |
 | `body` | nothing more | `coloured_by`: the option with the colour of the body |
-| `colour` | `colour` | `free_colours`: whether any other colour can be taken as well. Only then it may have no values. It can have `follows`: see [below](#beards) |
-| `shape` | `shape`: the name of the piece in the figure files | `coloured_by`: the option with its colour. It can have `layers`: see [below](#streaks-tips-and-shadows) |
+| `colour` | `colour` | `free_colours`: whether any other colour can be taken as well. Only then it may have no values. It can have `follows` or `usual`: see [below](#where-nothing-is-chosen) |
+| `shape` | `shape`: the name of the piece in the figure files. It can have [`areas`](#more-than-one-colour) | `coloured_by`: the option with its colour. It can have `also_coloured_by` for [more areas](#more-than-one-colour), and `layers`: see [below](#streaks-tips-and-shadows) |
 
 More kinds may come. A reader skips an option of a kind that it does not know.
+
+The `description` of a people is for whoever makes a character. It is one paragraph of plain English, and a
+client shows it word for word. A people can be without one. The server does not send the descriptions:
+a client reads them in this file, by the number of the people. Classic keeps its own texts in
+`arch/server_settings`.
 
 - **0 is none, and chosen**: a bald head, a shaven face, or no streaks. It is no
   value of the list, but an offer can have it.
 - **A number belongs to its option.** 2 is `porcelain` as a skin and `black` as a hair colour. A
-  name is also there only once in its option, but `brown` and `honey` are skins and hair colours.
+  name is also there only once in its option, but `brown`, `honey` and
+  `violet` are skins and hair colours.
 - **The names are also for the screen**: `ice_blue` is "Ice blue".
 - **A hair style** replaces `hair` at the same place, and has one area, for the hair colour. The one
   for under a helmet has the name with `_low`: that is the `instead` of the style and no value.
   `hair_parted` is what the man has worn from the start, and `hair_shoulder` what the woman has,
   only that hers lies a little better over a cloak. A man or woman who has
   chosen nothing still wears `hair`, and a dwarf man `hair_parted`.
-- **Dwarves and thelra** have their numbers and are offered nothing until they have both bodies,
-  since the body itself is a choice.
+- **Dwarves** have their numbers and are offered nothing until they have both bodies, since the body
+  itself is a choice.
 - **The dwarf man is there but not shown.** Men and women of a people get their new look together,
   so its `animations` stay empty until both bodies are there. `dwarf_male` and `dwarf_female` keep
   their old pictures until then.
+- **The thelra** have everything that the others have, and more. They wear `hair_parted` or
+  `hair_shoulder` and `ears_upright_l` until they choose something else.
+  On Classic's servers, 22 thelra who live in the world have the animations `thelra_male` and `thelra_female`
+  as well, so they get the new bodies too, in plain clothes. In the converted world each has
+  [a look of their own](WORLD_LOOKS.md#people-with-looks-of-their-own).
+- **What only thelra get:** the skins from 11 to 18, `hair_mane`, horns and a tail.
+
+### More than one colour
+
+Two kinds of ears have an area for the skin and one for the fur, and the tail has one for itself and one for
+its tip. `coloured_by` names the option for the first area, and `also_coloured_by` those for the second, the
+third and so on:
+
+```json
+{"number": 10, "name": "ears", "kind": "shape", "coloured_by": 2, "also_coloured_by": [3], …}
+```
+
+- **A piece with fewer areas needs only the first ones.** Most ears have one, for the skin.
+- **`areas` on a value says how many it has,** but only where that is fewer than the option has colours. So ears
+  without fur have `"areas": 1`, and a client need not offer a colour for fur with them. It can read this
+  before it has loaded the [part](#parts) with the piece.
+- The renderer needs a colour for each area that the figure file has for a piece.
+- A client that does not know the field must not draw pieces with more than one area.
+
+### Where nothing is chosen
+
+| Field of a colour | What counts then |
+| --- | --- |
+| `follows` | The colour of the option it names: the beard and the tail follow the hair |
+| `usual` | This value of its own list: the tip of a tail is `white` (12), and horns are `bone` (1) |
+| neither | Skin and hair colour come from the name. Streaks, tips and shadows are not drawn |
+
+No colour has both. `usual` does not mean that something was chosen, so nothing is sent or saved. It is one of
+the offered values, so players can go back to it, and 0 is not offered there.
 
 ### Streaks, tips and shadows
 
@@ -386,7 +501,7 @@ which there are:
   it. They also say what shows under a hat: a layer without `instead` vanishes there.
 - **The hat covers five styles and their colours**: `hair_parted`, `hair_shaved`, `hair_coils`,
   `hair_rows` and `hair_mohawk`. Apart from a few pixels, mostly while somebody falls, nothing of
-  them can be seen. The other five show below the brim. So let players choose their hair without
+  them can be seen. The others show below the brim. So let players choose their hair without
   the hat.
 - **Take the colour as it is in the list.** The pictures of the shadows are darker by themselves.
 - **They belong to a style that was chosen.** `hair`, which a body has of its own, has none, and neither
@@ -413,14 +528,22 @@ which there are:
 
 - **The dwarf man's head has no ears.** They are pieces with a place of their own, so always draw
   some: those that were chosen, or else his own, `ears_round_l`. Nobody is offered 0 there.
-- **They have the colour of the skin.**
+- **They have the colour of the skin,** and `ears_upright_l` and `ears_upright_m` have fur in the colour of the hair.
 - **Under a hat** the renderer takes the stand-in with `_low`, and under every helmet they are gone.
-- Man and woman have theirs on the head, and nobody chooses them yet.
+- **The thelra have ears as pieces too,** and always need some: their own are `ears_upright_l`.
+- Man and woman have theirs on the head, and humans and half-elves cannot choose any yet.
+
+### Horns and tail
+
+- **Whoever has chosen none has none.** No body has them of its own, and 0 is offered for both.
+- **Horns** come through a hat and sit on the steel of helmets.
+- **Under a cloak** the renderer takes `tail_low`, which hangs close to the body.
 
 ### Numbers are for ever
 
 `figures/choices_kept.json` has every people, option and value that was once released: peoples
-with their race, options with their kind and what colours them or what they follow, layers as
+with their race, options with their kind, what colours them, what they follow and what is usual,
+colours of a second area and more as `option.area` with the option of their colour, layers as
 `option.colour` with their ending, and values as `option.value` with their shape. A number that is gone or means something else would change
 characters, so the check stops. After adding something, run
 
@@ -458,6 +581,11 @@ release uses another version of tar or gzip.
   half size. Where such a layer shows may differ, too
 - a figure file for sitting with other pieces than the one for standing, or that only some of
   the people have
+- a [smaller set](#smaller-sets) in which a piece, place or body is not as in the figure file for standing. It
+  may lack pieces, and not everybody needs one
+- a smaller set in which `wears` or `instead` names a piece that it lacks
+- a set with a bow of a child or teen, with other actions, without a bow, or in which the point `arrow` is not
+  there in exactly the first picture of `shoot`, from all sides
 - a part that has other pieces, places, `pixels`, `frame` or `feet` than its figure file says, a
   piece or a sheet that is in two files, or an `instead` or `like` that leads into another part
 - a file that no figure file names
@@ -483,6 +611,9 @@ A test keeps the man and the woman as they are.
 - a figure, body, hair or colour of `people.json` that is not there, or a body for another age
 - clothes in a colour that is close to a skin
 - a child or teen in `choices.json`
+- a name in `adults` that is not there, or a value, item, piece or number of colours that does not fit
+- hair, ears or a tail among the clothes, or an item that has no picture on a figure
+- an adult without a piece that the plain clothes of the body have, with more than 20 parts, or with another list that has them too
 - an animation that the art does not have, without an old `image`, or an `image` where it has one
 
 `python3 tools/validate_creatures.py --check` is part of it too. For the figures and the 3D models of
@@ -511,14 +642,19 @@ A test keeps the lists for the players as they are.
 - a number, name, race or shape that is there twice, or a value that does not fit its kind
 - a people that is offered something without having every body
 - a style that is offered although one of the bodies lacks its picture, the one for under a
-  helmet included, that names another one for it, or that has more than one colour area. A beard
+  helmet included, that names another one for it, or that has more areas than its option has colours. A beard
   needs none for under a helmet
 - shapes of one option that belong to different places
 - a colour that follows something else than a colour, or has other values than that,
   and streaks, tips or shadows that follow or are followed: there 0 is none
 - a piece for under a hat that only one of the bodies has
 - a colour that is offered although nothing shows it
-- a piece of its own under an option that it does not belong to, or with more than one colour area
+- `areas` that differs from a figure file, or is missing where a shape has fewer areas than its option has
+  colours, or is there where it has as many
+- a colour of a shape that has neither `follows` nor `usual`, unless it is the skin or the hair
+- a usual colour that is not in the list, not offered, or on an option that follows another one or
+  colours only layers
+- a piece of its own under an option that it does not belong to, or with more areas than that has colours
 - a body with pieces for ears that has none of its own, or no ears as an offer
 - a bald head that is offered without any hair style, or streaks, tips, shadows or a
   colour for the beard without none

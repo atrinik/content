@@ -42,15 +42,6 @@ no_pass 1
 draw_double 1
 name_pl stone walls
 end
-Object wall_pattern2_w.111
-name stone wall
-face wall_pattern2_w.111
-type 77
-layer 5
-no_pick 1
-no_pass 1
-name_pl stone walls
-end
 Object wall_pattern2_w.131
 name stone wall
 face wall_pattern2_w.131

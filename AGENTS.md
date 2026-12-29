@@ -82,8 +82,8 @@
   Characters hold its numbers, so never change or reuse one; `tools/validate_choices.py`
   checks it, and `--add` puts new numbers into `figures/choices_kept.json`.
   `figures/bodies.json` says how each body sits; `tools/validate_bodies.py` checks it.
-  `figures/people.json` says what each child and teen looks like; `tools/validate_people.py`
-  checks it. Players can never be one of them.
+  `figures/people.json` says what each child and teen looks like, and grown people of
+  the world in its list `adults`; `tools/validate_people.py` checks it. Players can never be one of them.
   `figures/creatures.json` says which creature is drawn as which figure, such as a rat, and
   `models3d/creatures.json` the same for 3D models; `tools/validate_creatures.py` checks both.
 - `materials/kinds.json` says for each old wall, rock and roof picture which shape and
@@ -101,7 +101,8 @@
   one is drawn (`docs/OBJECT_PICTURES.md`).
   `materials/items/` has the pictures of items that Classic does not have, and new icons for old
   items; `materials/item-kinds.json` says which old picture gets which
-  (`docs/ITEM_PICTURES.md`). `materials/water/` has the pictures of water (`docs/WATER_PICTURES.md`). Never put any of them into `arch/`.
+  (`docs/ITEM_PICTURES.md`). `materials/water/` has the pictures of water (`docs/WATER_PICTURES.md`),
+  `materials/lava/` and `materials/slabs/` those of lava and loose slabs (`docs/LAVA_AND_SLABS.md`). Never put any of them into `arch/`.
 - `models3d/` has 3D models of things and `models3d/models.tsv`, which says which pictures
   they stand for; `docs/MODELS.md` explains them. `tools/validate_models.py`, part of the
   aggregate validator, checks them. They come here finished: never edit the models or the
@@ -135,7 +136,9 @@
   Something new on a map around Brynknot that stands where plants for dyes lie fails the
   conversion: move the plant in `tools/world_conversion/newcomers.json` (`docs/WORLD_DYES.md`).
   The same goes for the places of teens, and for the names of people who became one, in
-  `tools/world_conversion/young.json` (`docs/WORLD_AGES.md`).
+  `tools/world_conversion/young.json` (`docs/WORLD_AGES.md`), and for those of thelra and
+  of guards with a name in `tools/world_conversion/faces.json`. A new name of a guard goes there too
+  (`docs/WORLD_LOOKS.md`).
   A new script needs an owner, and a changed script of a trigger the same change, in
   `tools/world_conversion/triggers.json` (`docs/WORLD_TRIGGERS.md`). A new region under the
   open sky, floor, clothing material, fire or lamp needs a line in

@@ -15,7 +15,18 @@
       {"number": 7, "name": "brown", "colour": "#8e5b3c"},
       {"number": 8, "name": "umber", "colour": "#76482f"},
       {"number": 9, "name": "dark", "colour": "#5f3b2a"},
-      {"number": 10, "name": "ebony", "colour": "#4a3029"}
+      {"number": 10, "name": "ebony", "colour": "#4a3029"},
+      {"number": 11, "name": "fawn", "colour": "#b08a63"},
+      {"number": 12, "name": "rust", "colour": "#a5583a"},
+      {"number": 13, "name": "ash", "colour": "#aeb0b0"},
+      {"number": 14, "name": "coal", "colour": "#4a4a54"},
+      {"number": 15, "name": "sage", "colour": "#87a06c"},
+      {"number": 16, "name": "slate", "colour": "#6b8299"},
+      {"number": 17, "name": "mist", "colour": "#a9c4d2"},
+      {"number": 18, "name": "violet", "colour": "#806a9c"},
+      {"number": 19, "name": "drow_ash", "colour": "#9a95ac"},
+      {"number": 20, "name": "drow_dusk", "colour": "#767089"},
+      {"number": 21, "name": "drow_night", "colour": "#575070"}
     ]},
     {"number": 3, "name": "hair_colour", "kind": "colour", "free_colours": false, "values": [
       {"number": 1, "name": "raven", "colour": "#1c1f2b"},
@@ -61,7 +72,8 @@
       {"number": 7, "name": "ponytail", "shape": "hair_ponytail"},
       {"number": 8, "name": "braid", "shape": "hair_braid"},
       {"number": 9, "name": "long", "shape": "hair_long"},
-      {"number": 10, "name": "mohawk", "shape": "hair_mohawk"}
+      {"number": 10, "name": "mohawk", "shape": "hair_mohawk"},
+      {"number": 11, "name": "mane", "shape": "hair_mane"}
     ]},
     {"number": 5, "name": "streaks", "kind": "colour", "free_colours": false, "values": [
       {"number": 1, "name": "raven", "colour": "#1c1f2b"},
@@ -192,15 +204,96 @@
       {"number": 27, "name": "deep_teal", "colour": "#2f6b68"},
       {"number": 28, "name": "moss", "colour": "#6f7a45"}
     ]},
-    {"number": 10, "name": "ears", "kind": "shape", "coloured_by": 2, "values": [
-      {"number": 1, "name": "round_medium", "shape": "ears_round_m"},
-      {"number": 2, "name": "round_large", "shape": "ears_round_l"},
-      {"number": 3, "name": "round_very_large", "shape": "ears_round_xl"},
-      {"number": 4, "name": "slightly_pointed_medium", "shape": "ears_leaf_m"}
+    {"number": 10, "name": "ears", "kind": "shape", "coloured_by": 2, "also_coloured_by": [3], "values": [
+      {"number": 1, "name": "round_medium", "shape": "ears_round_m", "areas": 1},
+      {"number": 2, "name": "round_large", "shape": "ears_round_l", "areas": 1},
+      {"number": 3, "name": "round_very_large", "shape": "ears_round_xl", "areas": 1},
+      {"number": 4, "name": "slightly_pointed_medium", "shape": "ears_leaf_m", "areas": 1},
+      {"number": 5, "name": "swept_very_large", "shape": "ears_swept_xl", "areas": 1},
+      {"number": 6, "name": "broad_large", "shape": "ears_broad_l", "areas": 1},
+      {"number": 7, "name": "upright_medium", "shape": "ears_upright_m"},
+      {"number": 8, "name": "upright_large", "shape": "ears_upright_l"}
+    ]},
+    {"number": 11, "name": "horns", "kind": "shape", "coloured_by": 12, "values": [
+      {"number": 1, "name": "small", "shape": "horn_small"},
+      {"number": 2, "name": "short", "shape": "horn_short"},
+      {"number": 3, "name": "swept", "shape": "horn_swept"},
+      {"number": 4, "name": "curled", "shape": "horn_curled"}
+    ]},
+    {"number": 12, "name": "horn_colour", "kind": "colour", "free_colours": false, "usual": 1, "values": [
+      {"number": 1, "name": "bone", "colour": "#c9b590"},
+      {"number": 2, "name": "dark", "colour": "#4a4038"},
+      {"number": 3, "name": "grey", "colour": "#8d8f92"},
+      {"number": 4, "name": "red", "colour": "#7c3a2c"}
+    ]},
+    {"number": 13, "name": "tail", "kind": "shape", "coloured_by": 14, "also_coloured_by": [15], "values": [
+      {"number": 1, "name": "long", "shape": "tail"}
+    ]},
+    {"number": 14, "name": "tail_colour", "kind": "colour", "free_colours": false, "follows": 3, "values": [
+      {"number": 1, "name": "raven", "colour": "#1c1f2b"},
+      {"number": 2, "name": "black", "colour": "#33302f"},
+      {"number": 3, "name": "dark_brown", "colour": "#4a3020"},
+      {"number": 4, "name": "brown", "colour": "#6b452e"},
+      {"number": 5, "name": "chestnut", "colour": "#8a4a2a"},
+      {"number": 6, "name": "auburn", "colour": "#7b2f21"},
+      {"number": 7, "name": "red", "colour": "#bc5527"},
+      {"number": 8, "name": "honey", "colour": "#a97b42"},
+      {"number": 9, "name": "blond", "colour": "#d9b368"},
+      {"number": 10, "name": "platinum", "colour": "#f0dfb4"},
+      {"number": 11, "name": "grey", "colour": "#a9a8a6"},
+      {"number": 12, "name": "white", "colour": "#e4e1da"},
+      {"number": 13, "name": "crimson", "colour": "#c4203a"},
+      {"number": 14, "name": "orange", "colour": "#ec7a22"},
+      {"number": 15, "name": "pink", "colour": "#ec7fb4"},
+      {"number": 16, "name": "violet", "colour": "#8a4cc8"},
+      {"number": 17, "name": "blue", "colour": "#3163d2"},
+      {"number": 18, "name": "ice_blue", "colour": "#9ed3ee"},
+      {"number": 19, "name": "teal", "colour": "#1fa79c"},
+      {"number": 20, "name": "green", "colour": "#4f9f3a"},
+      {"number": 21, "name": "burgundy", "colour": "#7a2740"},
+      {"number": 22, "name": "copper", "colour": "#c27a50"},
+      {"number": 23, "name": "dusty_rose", "colour": "#c48a98"},
+      {"number": 24, "name": "plum", "colour": "#6f4a80"},
+      {"number": 25, "name": "slate_blue", "colour": "#55698f"},
+      {"number": 26, "name": "ash_blue", "colour": "#9db2c0"},
+      {"number": 27, "name": "deep_teal", "colour": "#2f6b68"},
+      {"number": 28, "name": "moss", "colour": "#6f7a45"}
+    ]},
+    {"number": 15, "name": "tail_tip", "kind": "colour", "free_colours": false, "usual": 12, "values": [
+      {"number": 1, "name": "raven", "colour": "#1c1f2b"},
+      {"number": 2, "name": "black", "colour": "#33302f"},
+      {"number": 3, "name": "dark_brown", "colour": "#4a3020"},
+      {"number": 4, "name": "brown", "colour": "#6b452e"},
+      {"number": 5, "name": "chestnut", "colour": "#8a4a2a"},
+      {"number": 6, "name": "auburn", "colour": "#7b2f21"},
+      {"number": 7, "name": "red", "colour": "#bc5527"},
+      {"number": 8, "name": "honey", "colour": "#a97b42"},
+      {"number": 9, "name": "blond", "colour": "#d9b368"},
+      {"number": 10, "name": "platinum", "colour": "#f0dfb4"},
+      {"number": 11, "name": "grey", "colour": "#a9a8a6"},
+      {"number": 12, "name": "white", "colour": "#e4e1da"},
+      {"number": 13, "name": "crimson", "colour": "#c4203a"},
+      {"number": 14, "name": "orange", "colour": "#ec7a22"},
+      {"number": 15, "name": "pink", "colour": "#ec7fb4"},
+      {"number": 16, "name": "violet", "colour": "#8a4cc8"},
+      {"number": 17, "name": "blue", "colour": "#3163d2"},
+      {"number": 18, "name": "ice_blue", "colour": "#9ed3ee"},
+      {"number": 19, "name": "teal", "colour": "#1fa79c"},
+      {"number": 20, "name": "green", "colour": "#4f9f3a"},
+      {"number": 21, "name": "burgundy", "colour": "#7a2740"},
+      {"number": 22, "name": "copper", "colour": "#c27a50"},
+      {"number": 23, "name": "dusty_rose", "colour": "#c48a98"},
+      {"number": 24, "name": "plum", "colour": "#6f4a80"},
+      {"number": 25, "name": "slate_blue", "colour": "#55698f"},
+      {"number": 26, "name": "ash_blue", "colour": "#9db2c0"},
+      {"number": 27, "name": "deep_teal", "colour": "#2f6b68"},
+      {"number": 28, "name": "moss", "colour": "#6f7a45"}
     ]}
   ],
   "peoples": [
-    {"number": 1, "name": "human", "race": "human", "bodies": [
+    {"number": 1, "name": "human", "race": "human",
+     "description": "Humans live almost everywhere and can turn their hand to anything. Most learn a skill from their parents before they start an apprenticeship and learn a craft. No other race is so evenly gifted: humans have no weakness, and no path is closed to them.",
+     "bodies": [
       {"body": 1, "figure": "man", "own": [{"option": 4, "shape": "hair"}]},
       {"body": 2, "figure": "woman", "own": [{"option": 4, "shape": "hair"}]}
     ], "animations": [
@@ -217,7 +310,9 @@
       {"option": 8, "values": [1, 2, 3, 4, 5, 6, 7, 0]},
       {"option": 9, "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]}
     ]},
-    {"number": 2, "name": "half_elf", "race": "half-elf", "bodies": [
+    {"number": 2, "name": "half_elf", "race": "half-elf",
+     "description": "Half-elves are humans with elves among their grandparents or great-grandparents. Whoever has an elf as mother or father is counted among the elves. Half-elves look and live much like humans, but they are a little stronger and more nimble. Magic comes to them a little less easily.",
+     "bodies": [
       {"body": 1, "figure": "man", "own": [{"option": 4, "shape": "hair"}]},
       {"body": 2, "figure": "woman", "own": [{"option": 4, "shape": "hair"}]}
     ], "animations": [
@@ -234,11 +329,37 @@
       {"option": 8, "values": [1, 2, 3, 4, 5, 6, 7, 0]},
       {"option": 9, "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]}
     ]},
-    {"number": 3, "name": "dwarf", "race": "dwarf", "bodies": [
+    {"number": 3, "name": "dwarf", "race": "dwarf",
+     "description": "Dwarves are short, broad and hard to knock over. Some of them joined the humans in the fight against Zechna, and their skills proved very valuable. Many now live in human lands, but there are rumors of hidden dwarf cities deep below the ground. Ask a dwarf about them, and you won't hear much.",
+     "bodies": [
       {"body": 1, "figure": "dwarf_man", "own": [
         {"option": 4, "shape": "hair_parted"}, {"option": 8, "shape": "beard_long"}, {"option": 10, "shape": "ears_round_l"}
       ]}
     ], "animations": [], "offers": []},
-    {"number": 4, "name": "thelra", "race": "thelra", "bodies": [], "animations": [], "offers": []}
+    {"number": 4, "name": "thelra", "race": "thelra",
+     "description": "The Thelra are a tall, powerful and fierce race from the cold North. Most have large, upright ears covered in fur, which keep out the frost. Some also have horns, a tail, or skin in colours that no other race has. They decided to help fight alongside the chronomancers of Thraal in the war against Zechna. They excel as wizards, but can take on most other skills quite well.",
+     "bodies": [
+      {"body": 1, "figure": "thelra_man", "own": [{"option": 4, "shape": "hair_parted"}, {"option": 10, "shape": "ears_upright_l"}]},
+      {"body": 2, "figure": "thelra_woman", "own": [{"option": 4, "shape": "hair_shoulder"}, {"option": 10, "shape": "ears_upright_l"}]}
+    ], "animations": [
+      {"animation": "thelra_male", "body": 1},
+      {"animation": "thelra_female", "body": 2}
+    ], "offers": [
+      {"option": 1, "values": [1, 2]},
+      {"option": 2, "values": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]},
+      {"option": 3, "values": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]},
+      {"option": 4, "values": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0]},
+      {"option": 5, "values": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 0]},
+      {"option": 6, "values": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 0]},
+      {"option": 7, "values": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 0]},
+      {"option": 8, "values": [1, 2, 3, 4, 5, 6, 7, 0]},
+      {"option": 9, "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]},
+      {"option": 10, "values": [8, 7, 6, 5]},
+      {"option": 11, "values": [0, 1, 2, 3, 4]},
+      {"option": 12, "values": [1, 2, 3, 4]},
+      {"option": 13, "values": [0, 1]},
+      {"option": 14, "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]},
+      {"option": 15, "values": [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]}
+    ]}
   ]
 }

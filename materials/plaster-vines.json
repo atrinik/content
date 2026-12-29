@@ -1,0 +1,72 @@
+{
+  "name": "plaster-vines",
+  "kind": "wall",
+  "map_color": "#d4d6c1",
+  "repeat": {
+    "width": 384,
+    "height": 200
+  },
+  "margin": 0,
+  "bytes": 197966,
+  "files": {
+    "plaster-vines.png": {
+      "use": "color",
+      "scale": 1.0,
+      "width": 384,
+      "height": 200,
+      "bytes": 107655,
+      "sha256": "544ccdb03da1ac54fc732eb54b9db34c8c990cfe08bcb3d15ee78ec9246e9404"
+    },
+    "plaster-vines-relief.png": {
+      "use": "relief",
+      "scale": 1.0,
+      "width": 384,
+      "height": 200,
+      "bytes": 42686,
+      "sha256": "4444147c76e3b6bb233a7aa0c5f22d84b9e9065bb7888868e544e4d89d207722"
+    },
+    "plaster-vines-half.png": {
+      "use": "color",
+      "scale": 0.5,
+      "width": 192,
+      "height": 100,
+      "bytes": 31369,
+      "sha256": "571b568df30cf95a0b9b2487ab4f437897cb7f84175b80310283d2193d6801dc"
+    },
+    "plaster-vines-half-relief.png": {
+      "use": "relief",
+      "scale": 0.5,
+      "width": 192,
+      "height": 100,
+      "bytes": 16256,
+      "sha256": "3fa75329964b57124dd1990eabb805fd23b553720c526bebbc1826068ecef364"
+    }
+  },
+  "sources": {},
+  "measured": {
+    "relief": 0.05,
+    "brightness": 211.8,
+    "darkest": 0.589,
+    "lightest": 238.2,
+    "seam_side": 0.07,
+    "seam_top": 0.97,
+    "clear": false
+  },
+  "warnings": [],
+  "tools": {
+    "wall-paint": {
+      "version": "1",
+      "files": {
+        "wallnew.py": "56984a86ca53324157c55de805ebbb01314e5b176b71686636e024f105464eef",
+        "wallmat.py": "33fc54b5018824e9f149011e7d7048a3361f3543b512e08b45afa3c0e62957b7",
+        "pack.py": "e2fbc68ab8db5bb94f8ba3261cc2b802cbf44dc50acef4e051a8019f6794fe30"
+      }
+    },
+    "blender": {
+      "version": "5.2.6",
+      "build_hash": "7ff2de0bb2c1",
+      "archive_sha256": "cb46b4a3f2cb033e4a1813d024ca5b184bd8738194e5aca8e6d313cd8a4cde4e",
+      "used for": "its Python, numpy and OpenImageIO"
+    }
+  }
+}

@@ -5,6 +5,7 @@ import shutil
 import tempfile
 import unittest
 
+from tools.check_models import SOURCE, credit_row
 from tools.validate_models import FOLDER, check_files, check_names, check_values, read_table, validate
 from tools.world_conversion.source import Prototype
 
@@ -59,6 +60,21 @@ class ValidateModelsTest(unittest.TestCase):
             [message for message in self.messages() if wrong in message],
             [f"models/{name}.twmodel: {wrong}" for name in ("snowman", "snowman_giant")],
         )
+
+    def test_a_creature_made_from_a_person_names_what_is_ours(self):
+        end = "Universal Animation Library by Quaternius (CC0)"
+        people = f"Universal Base Characters and {end}, reshaped; "
+        for source, row in (
+            (people + "clothes own work", "The man, reshaped; clothes are ours"),
+            (people + "clothes and weapon own work", "The man, reshaped; clothes and weapon are ours"),
+            (f"own work; the bones and the movements idle, walk and fall after the {end}",
+             "Bones, idle, walk and fall; the rest is ours"),
+            ("own work", "-"),
+        ):
+            with self.subTest(source=source):
+                self.assertIn(f" | {row} | - |", credit_row("orc", SOURCE.fullmatch(source)))
+        for source in (people + "all own work", f"own work; after the {end}", f"own work; {end}", people[:-2]):
+            self.assertIsNone(SOURCE.fullmatch(source), source)
 
     def test_a_tool_that_stops_is_a_finding(self):
         (self.folder / "SHA256SUMS").write_text("Ann\n", encoding="utf-8")

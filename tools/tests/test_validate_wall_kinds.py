@@ -84,6 +84,10 @@ KEPT = {
     "au_tree1.101": ("tree-ball", "tree-ball-b", "tree-ball-2"),
     "au_tree2.101": ("tree-airy-big", "tree-airy-big-b", "tree-airy-big-2"),
     "au_tree3.101": ("autumn-fir-boughs", "autumn-fir-needles", "autumn-fir-dense"),
+    "border_top_e1.101": ("pool-rim-east-side", "pool-rim-east-side-b"),
+    "border_top_n1.101": ("pool-rim-north-side", "pool-rim-north-side-b"),
+    "border_top_s1.101": ("pool-rim-south-side", "pool-rim-south-side-b"),
+    "border_top_w1.101": ("pool-rim-west-side", "pool-rim-west-side-b"),
     "crystal_purple.101": ("crystals-purple", "crystals-purple-2"),
     "crystal_purple_s.101": ("crystals-small-purple", "crystals-small-purple-2"),
     "crystal_red.101": ("crystals-red", "crystals-red-2"),
@@ -185,6 +189,21 @@ KEPT = {
     "tree_burned4.101": ("burnt-tree-1", "burnt-tree-2", "burnt-tree-3"),
     "tree_huge.101": ("tree-huge", "tree-huge-2"),
     "tree_huge2.101": ("tree-huge-3", "tree-huge-4"),
+    "wall_black1_d1.111": ("broken-dark-1-111-1", "broken-dark-1-111-2"),
+    "wall_black1_d1.131": ("broken-dark-1-131-1", "broken-dark-1-131-2"),
+    "wall_black1_d2.111": ("broken-dark-2-111-1", "broken-dark-2-111-2"),
+    "wall_black1_d2.131": ("broken-dark-2-131-1", "broken-dark-2-131-2"),
+    "wall_ruin_c1.111": (
+        "broken-ruin-1-111-1", "broken-ruin-1-111-2", "broken-ruin-1-111-3", "broken-ruin-1-111-4", "broken-ruin-1-111-5",
+    ),
+    "wall_ruin_c1.131": (
+        "broken-ruin-1-131-1", "broken-ruin-1-131-2", "broken-ruin-1-131-3", "broken-ruin-1-131-4", "broken-ruin-1-131-5",
+    ),
+    "wall_ruin_c2.111": ("broken-ruin-2-111-1", "broken-ruin-2-111-2", "broken-ruin-2-111-3"),
+    "wall_ruin_c2.131": ("broken-ruin-2-131-1", "broken-ruin-2-131-2", "broken-ruin-2-131-3"),
+    "wall_ruin_c3.111": ("broken-ruin-3-111-1", "broken-ruin-3-111-2", "broken-ruin-3-111-3"),
+    "wall_ruin_c3.131": ("broken-ruin-3-131-1", "broken-ruin-3-131-2", "broken-ruin-3-131-3"),
+    "water_floor.101": ("puddle-1", "puddle-2", "puddle-3", "puddle-4", "puddle-5"),
 }
 
 
@@ -320,12 +339,14 @@ class ValidateWallKindsTest(unittest.TestCase):
         self.describe()
         self.assertEqual(self.codes(), [])
         self.table["materials"]["rock"]["planned"] = True
-        self.assertEqual(self.codes(), ["planned-material-with-files"])
-        del self.table["materials"]["rock"]["planned"]
+        self.assertEqual(self.codes(), [], "Its files may be there before a client draws them.")
         (folder / "rock.png").write_bytes(ROCK[:-1] + b"\x09")
         (folder / "old").mkdir()
         (folder / "old" / "other.webp").write_bytes(b"")
-        self.assertEqual(self.codes(), ["changed-file", "file-of-no-material", "record-of-another-file"])
+        damaged = ["changed-file", "file-of-no-material", "record-of-another-file"]
+        self.assertEqual(self.codes(), damaged)
+        del self.table["materials"]["rock"]["planned"]
+        self.assertEqual(self.codes(), damaged)
         (folder / "rock.png").unlink()
         self.assertEqual(self.codes(), ["file-of-no-material", "missing-file", "record-of-another-file"])
 
@@ -561,7 +582,9 @@ class ValidateWallKindsTest(unittest.TestCase):
         self.things(sheet={"sheets": {"full": size, "half": size}})
         self.assertEqual(self.codes(), ["size-of-picture"])
 
-    def objects(self, pictures=None, kinds=("bed", "tree", "bow", "fir"), nothing=None, place=None, mixes=None) -> None:
+    def objects(
+        self, pictures=None, kinds=("bed", "tree", "bow", "fir"), nothing=None, place=None, mixes=None, lying=(),
+    ) -> None:
         """Write a piece of furniture, a plant, their table and their record."""
 
         self.draw("indoors/bed.101")
@@ -576,7 +599,7 @@ class ValidateWallKindsTest(unittest.TestCase):
             whole = [1, 1, 4, 5, 2, 5]
             about = {
                 "format": 1, "detail": 2, "sheets": {"full": size, "half": size},
-                "kinds": {kind: {"lies": False, "variants": [{"full": place or whole, "half": whole}]}},
+                "kinds": {kind: {"lies": kind in lying, "variants": [{"full": place or whole, "half": whole}]}},
             }
             (folder / f"{name}.json").write_text(json.dumps(about), encoding="utf-8")
             (folder / f"{name}.png").write_bytes(RELIEF)
@@ -615,6 +638,10 @@ class ValidateWallKindsTest(unittest.TestCase):
         ):
             self.objects(mixes=mixes, nothing=["bow_end.101"])
             self.assertEqual(self.codes(), [code], mixes)
+        self.objects(lying=("fir",))
+        self.assertEqual(self.codes(), ["some-looks-lie"])
+        self.objects(lying=("fir", "bow"))
+        self.assertEqual(self.codes(), [])
 
     def test_trees_keep_their_looks(self):
         """A tree must never change, so neither may the seeds, the weights and the order of the looks."""
@@ -640,6 +667,7 @@ class ValidateWallKindsTest(unittest.TestCase):
         for picture, looks in KEPT.items():
             weights, picks = {
                 2: ((50, 50), "01010100"), 3: ((34, 33, 33), "11120200"), 4: ((25, 25, 25, 25), "12121310"),
+                5: ((20, 20, 20, 20, 20), "23131311"),
                 6: ((17, 17, 17, 17, 16, 16), "23241411"),
             }[len(looks)]
             self.assertEqual(
@@ -653,10 +681,16 @@ class ValidateWallKindsTest(unittest.TestCase):
         self.assertEqual(self.codes(), [])
         self.objects({"bed.101": {"kind": "bed", "raised": "tree", "lowers": 8}})
         self.assertEqual(self.codes(), [])
+        self.objects({"bed.101": {"kind": "bed", "doubled": "tree"}})
+        self.assertEqual(self.codes(), [])
+        self.objects({"bed.101": {"kind": "bed", "doubled": "bed"}, "tree.101": {"kind": "tree"}})
+        self.assertEqual(self.codes(), [])
         bed = {"bed.101": {"kind": "bed"}}
         for more, code in (
             ({"gone.101": {"kind": "tree"}}, "no-such-picture"),
             ({"tree.101": {"kind": "tree", "raised": "gone"}}, "unknown-object"),
+            ({"tree.101": {"kind": "tree", "doubled": "gone"}}, "unknown-object"),
+            ({"tree.101": {"kind": "tree", "raised": "tree", "doubled": "tree"}}, "raised-and-doubled"),
             ({}, "unused"),
             ({"tree.101": {"raised": "tree"}}, "object-schema"),
         ):
@@ -722,15 +756,8 @@ class ValidateWallKindsTest(unittest.TestCase):
     def water(self) -> dict:
         """Write water of one pixel for each side of a tile, and return its list."""
 
-        folder = self.root / "materials" / "water"
-        folder.mkdir(exist_ok=True)
-
-        def draw(file: str, width: int, height: int, colours: int) -> dict:
-            data = ROCK[:16] + width.to_bytes(4, "big") + height.to_bytes(4, "big") + bytes((8, colours)) + ROCK[26:]
-            (folder / file).write_bytes(data)
-            return {
-                "file": file, "size": [width, height], "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(),
-            }
+        def draw(file: str, *facts: int) -> dict:
+            return self.listed("water", file, *facts)
 
         about = {
             "version": 1,
@@ -747,10 +774,84 @@ class ValidateWallKindsTest(unittest.TestCase):
             "waves": {**draw("waves.png", 8, 8, 6), "moment": [4, 2], "columns": 2, "moments": 8},
             "rings": {**draw("rings.png", 2, 8, 6), "moment": [2, 1], "columns": 1, "moments": 8},
         }
+        self.write_list("water", about)
+        return about
+
+    def listed(self, place: str, file: str, width: int, height: int, colours: int) -> dict:
+        """Write a picture into a folder whose list has the hashes, and return what the list says of it."""
+
+        data = ROCK[:16] + width.to_bytes(4, "big") + height.to_bytes(4, "big") + bytes((8, colours)) + ROCK[26:]
+        (self.root / "materials" / place).mkdir(exist_ok=True)
+        (self.root / "materials" / place / file).write_bytes(data)
+        return {"file": file, "size": [width, height], "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+
+    def write_list(self, place: str, about: dict) -> None:
+        folder = self.root / "materials" / place
         for file in ("COPYING", "credits.md"):
             (folder / file).write_text("Free.", encoding="utf-8")
-        (folder / "water.json").write_text(json.dumps(about), encoding="utf-8")
-        return about
+        (folder / f"{place}.json").write_text(json.dumps(about), encoding="utf-8")
+
+    def test_the_pictures_of_lava_and_its_light_are_whole(self):
+        self.ground()
+        (self.root / "materials" / "rock.png").write_bytes(ROCK)
+        self.describe()
+
+        def codes(name="rock", place="ground", side=8, half=4, colours=6, **lights) -> list[str]:
+            """Write lava, and lights over the ground and the wall, which have 8 x 8 pixels."""
+
+            def draw(*facts) -> dict:
+                return self.listed("lava", *facts)
+
+            light = {"full": draw("light.png", side, side, colours), "half": draw("light-half.png", half, half, 6)}
+            other = {"full": draw("other.png", 8, 8, 6), "half": draw("other-half.png", 4, 4, 6)}
+            self.write_list("lava", {
+                "version": 1,
+                "kinds": {"lava": [
+                    {"map_color": "#863e1f", "full": draw(f"{n}.png", 4, 2, 2), "half": draw(f"{n}-half.png", 2, 1, 2)}
+                    for n in (1, 2, 3)
+                ]},
+                "waves": {**draw("waves.png", 8, 8, 6), "moment": [4, 2], "columns": 2, "moments": 8},
+                "light": {"ground": {"rock": other}, "walls": {"rock": other}, place: {name: light}, **lights},
+            })
+            return self.codes()
+
+        self.assertEqual(codes(), [])
+        self.assertEqual(codes(name="moss"), ["light-that-fits-no-picture"])
+        self.assertEqual(codes(place="walls"), [])
+        self.assertEqual(codes(place="walls", name="moss"), ["light-that-fits-no-picture"])
+        self.assertEqual(codes(name="../rock"), ["bad-name"])
+        self.assertEqual(codes(walls={}), ["empty-list", "file-of-no-material"])
+        self.assertEqual(codes(side=16, half=8), ["light-that-fits-no-picture"])
+        self.assertEqual(codes(half=8), ["half-of-another-size"])
+        self.assertEqual(codes(colours=2), ["picture-with-other-colours"])
+        self.assertEqual(codes(place="roofs"), ["lava-schema"])
+
+    def test_loose_slabs_fit_their_ground_and_name_old_pictures(self):
+        self.ground()
+
+        def codes(ground="rock", name="statue.101", side=8, colours=6, **fray) -> list[str]:
+            fray = {"of": "rock", **(fray or {"edges": ["north", "west"]})}
+            stones = {ground: self.listed("slabs", "stones.png", side, side, colours)}
+            self.write_list("slabs", {"version": 1, "stones": stones, "frays": {name: fray}})
+            return self.codes()
+
+        self.assertEqual(codes(), [])
+        self.assertEqual(codes(corner="back"), [])
+        self.assertEqual(codes(corner="top"), ["slabs-schema"])
+        self.assertEqual(codes(corner="back", edges=["north"]), ["slabs-schema"])
+        self.assertEqual(codes(edges=["north", "south"]), ["edges-that-do-not-meet"])
+        self.assertEqual(codes(edges=["north", "north"]), ["edges-that-do-not-meet"])
+        self.assertEqual(codes(name="statue.102"), ["no-such-picture"])
+        self.assertEqual(codes(of="moss", edges=["north"]), ["ground-without-stones", "unused-stones"])
+        self.assertEqual(codes(ground="moss", of="moss", edges=["north"]), ["stones-that-fit-no-ground"])
+        self.assertEqual(codes(side=16), ["stones-that-fit-no-ground"])
+        self.assertEqual(codes(ground="../rock", of="rock", edges=["north"]), ["bad-name", "ground-without-stones", "unused-stones"])
+        self.write_list("slabs", {"version": 1, "stones": {}, "frays": {}})
+        (self.root / "materials" / "slabs" / "stones.png").unlink()
+        self.assertEqual(self.codes(), ["empty-list"])
+        self.assertEqual(codes(colours=2), ["picture-with-other-colours"])
+        (self.root / "materials" / "slabs" / "stones.png").write_bytes(ROCK)
+        self.assertEqual(self.codes(), ["changed-file"])
 
     def test_the_pictures_of_water_are_whole(self):
         folder = self.root / "materials" / "water"

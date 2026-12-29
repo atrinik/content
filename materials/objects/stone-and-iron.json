@@ -1,0 +1,279 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [512, 548],
+   "color": "stone-and-iron.png",
+   "relief": "stone-and-iron-relief.png"
+  },
+  "half": {
+   "size": [269, 295],
+   "color": "stone-and-iron-half.png",
+   "relief": "stone-and-iron-half-relief.png"
+  }
+ },
+ "kinds": {
+  "chimney-dark": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 119, 144, 54, 116],
+     "half": [2, 2, 62, 74, 28, 59]
+    }
+   ]
+  },
+  "chimney-light": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [123, 2, 118, 136, 53, 108],
+     "half": [66, 2, 62, 70, 28, 55]
+    }
+   ]
+  },
+  "forge-cold-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [270, 148, 131, 110, 60, 79],
+     "half": [73, 78, 68, 57, 31, 40]
+    }
+   ]
+  },
+  "forge-cold-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [136, 148, 132, 110, 61, 79],
+     "half": [2, 78, 69, 57, 32, 40]
+    }
+   ]
+  },
+  "forge-lit-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 148, 132, 111, 60, 79],
+     "half": [2, 137, 68, 57, 31, 40]
+    }
+   ]
+  },
+  "forge-lit-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 261, 131, 110, 60, 79],
+     "half": [143, 78, 68, 57, 31, 40]
+    }
+   ]
+  },
+  "iron-stand-tall": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [243, 2, 64, 133, 33, 115],
+     "half": [130, 2, 35, 69, 18, 59]
+    }
+   ]
+  },
+  "lever-floor-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [341, 373, 80, 57, 38, 37],
+     "half": [187, 196, 42, 31, 20, 20]
+    }
+   ]
+  },
+  "lever-floor-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [423, 373, 78, 57, 38, 37],
+     "half": [2, 237, 41, 31, 20, 20]
+    }
+   ]
+  },
+  "lever-floor-other-way-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [377, 450, 77, 42, 38, 22],
+     "half": [2, 270, 41, 23, 20, 12]
+    }
+   ]
+  },
+  "lever-floor-other-way-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [295, 450, 80, 42, 38, 22],
+     "half": [201, 237, 43, 23, 20, 12]
+    }
+   ]
+  },
+  "lever-wall-down-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [72, 373, 32, 75, 32, 75],
+     "half": [42, 196, 17, 39, 17, 39]
+    }
+   ]
+  },
+  "lever-wall-down-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 373, 33, 75, 0, 75],
+     "half": [2, 196, 18, 39, 0, 39]
+    }
+   ]
+  },
+  "lever-wall-up-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [106, 373, 32, 75, 32, 75],
+     "half": [61, 196, 17, 39, 17, 39]
+    }
+   ]
+  },
+  "lever-wall-up-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [37, 373, 33, 75, 0, 75],
+     "half": [22, 196, 18, 39, 0, 39]
+    }
+   ]
+  },
+  "portcullis-2-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [135, 261, 56, 101, 6, 101],
+     "half": [104, 137, 30, 52, 4, 52]
+    }
+   ]
+  },
+  "portcullis-2-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [251, 261, 55, 101, 49, 101],
+     "half": [72, 137, 30, 52, 26, 52]
+    }
+   ]
+  },
+  "portcullis-3-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [365, 261, 56, 99, 6, 99],
+     "half": [232, 137, 30, 51, 4, 51]
+    }
+   ]
+  },
+  "portcullis-3-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [423, 261, 55, 99, 49, 99],
+     "half": [200, 137, 30, 51, 26, 51]
+    }
+   ]
+  },
+  "portcullis-4-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [193, 261, 56, 101, 6, 101],
+     "half": [168, 137, 30, 52, 4, 52]
+    }
+   ]
+  },
+  "portcullis-4-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [308, 261, 55, 101, 49, 101],
+     "half": [136, 137, 30, 52, 26, 52]
+    }
+   ]
+  },
+  "portcullis-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [392, 2, 81, 128, 12, 99],
+     "half": [213, 2, 43, 67, 7, 51]
+    }
+   ]
+  },
+  "portcullis-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [309, 2, 81, 128, 55, 99],
+     "half": [167, 2, 44, 67, 29, 51]
+    }
+   ]
+  },
+  "sewer-cover-square": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [222, 373, 117, 60, 58, 30],
+     "half": [124, 196, 61, 32, 30, 16]
+    }
+   ]
+  },
+  "sewer-hole-closed": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [2, 450, 104, 54, 51, 27],
+     "half": [45, 237, 54, 29, 26, 15]
+    }
+   ]
+  },
+  "sewer-lid-dark": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [207, 450, 86, 46, 48, 23],
+     "half": [154, 237, 45, 24, 25, 12]
+    }
+   ]
+  },
+  "sewer-lid-grey": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [108, 450, 97, 52, 48, 26],
+     "half": [101, 237, 51, 27, 25, 13]
+    }
+   ]
+  },
+  "stone-cylinder-lowered": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [2, 506, 77, 40, 38, 20],
+     "half": [45, 270, 41, 22, 20, 11]
+    }
+   ]
+  },
+  "stone-cylinder-raised": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [140, 373, 80, 67, 38, 46],
+     "half": [80, 196, 42, 35, 20, 24]
+    }
+   ]
+  }
+ }
+}

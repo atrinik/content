@@ -18,7 +18,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from tools.content_contracts.contracts import ContractError, load_json
-from tools.figure_files import folders_of_people, read_figure
+from tools.figure_files import BOW, SMALLER_SETS, folders_of_people, is_playable, read_figure
 
 
 FOLDER = Path("figures")
@@ -30,6 +30,7 @@ SHARED_FILES = (
 )
 # The figure files of each set of actions: the end of their name and their `pixels`.
 SIZES = ((".figure.json", 2), (".half.figure.json", 1))
+BOW_ACTIONS = {"idle", "walk", "draw", "shoot", "lower"}
 # Besides the pieces, these have to be the same in both.
 SAME = ("actions", "rest", "places")
 
@@ -153,12 +154,48 @@ def _check_points(figure: Mapping[str, Any]) -> Iterator[dict[str, Any]]:
                             yield {"code": "bad-point", "facing": facing, "entry": entry, **where}
 
 
+def _check_bow(figure: Mapping[str, Any]) -> Iterator[dict[str, Any]]:
+    """Check a set with a bow. Its arrow flies off in the first picture of `shoot`, and in no other."""
+
+    if not is_playable(figure):
+        yield {"code": "bow-of-the-young"}
+    if figure["actions"].keys() != BOW_ACTIONS:
+        yield {"code": "other-actions-than-with-a-bow", "actions": sorted(figure["actions"])}
+        return
+    builds = {body["build"] for body in figure["bodies"].values()}
+    if not builds <= figure["shapes"].get("bow", {"art": {}})["art"].keys():
+        yield {"code": "no-bow"}
+    away = [[True, *[False] * (len(figure["actions"]["shoot"]["millis"]) - 1)]] * FACINGS
+    for art, parts in _arts(figure):
+        arrow = parts.get("points", {}).get("arrow")
+        if arrow is None:
+            if art.startswith("bow of "):
+                yield {"code": "arrow-at-another-time", "art": art}
+            continue
+        shown = {
+            action: [[entry is not None for entry in frames or ()] for frames in facings]
+            for action, facings in arrow.items()
+        }
+        if shown != {"shoot": away}:
+            yield {"code": "arrow-at-another-time", "art": art}
+
+
+def _check_names(figure: Mapping[str, Any]) -> Iterator[dict[str, Any]]:
+    """Check that the pieces of a smaller set name no piece that it lacks."""
+
+    named = {(name, piece) for name, body in figure["bodies"].items() for piece in body.get("wears", ())}
+    named |= {(name, shape["instead"]) for name, shape in figure["shapes"].items() if "instead" in shape}
+    for name, piece in sorted(named):
+        if piece not in figure["shapes"]:
+            yield {"code": "names-a-missing-piece", "of": name, "piece": piece}
+
+
 def _shared(figure: Mapping[str, Any], soft: Collection[str]) -> dict[str, Any]:
-    """Return what a whole and a half figure file have to share."""
+    """Return what a whole and a half figure file have to share. Of `art`, that is who has some."""
 
     pieces = {
         kind: {
-            name: {key: value for key, value in item.items() if key != "art"}
+            name: {key: sorted(value) if key == "art" else value for key, value in item.items()}
             for name, item in figure[kind].items()
         }
         for kind in ("bodies", "shapes")
@@ -192,6 +229,29 @@ def _hold_still(whole: dict[str, Any], half: Mapping[str, Any]) -> None:
                 frames[name] = [facing and facing[:1] for facing in frames[name]]
 
 
+def _some_of(first: Mapping[str, Any], pieces: Mapping[str, Any]) -> dict[str, Any]:
+    """Return how the pieces of a smaller set have to be: as in the first set of the body.
+
+    Whoever wears something that a smaller set lacks is not drawn from it at all. But all places are
+    there, since `takes` and `hides` name them, and only the `plain` of one can be missing. A body
+    `wears` what the set has of the things that it wears in the first set, such as layers of skin.
+    """
+
+    shapes = {name: first["shapes"].get(name) for name in pieces["shapes"]}
+    places = [
+        {key: value for key, value in place.items() if key != "plain" or value in shapes}
+        for place in first["places"]
+    ]
+    bodies = {
+        name: {
+            key: [piece for piece in value if piece in shapes] if key == "wears" else value
+            for key, value in body.items()
+        }
+        for name, body in first["bodies"].items()
+    }
+    return {"places": places, "bodies": bodies, "shapes": shapes}
+
+
 def _sets(folder: Path) -> list[str]:
     """Return the sets of actions that a body has: "" is the first one, ".sit" that for sitting."""
 
@@ -211,7 +271,7 @@ def _one_size(folder: Path, name: str) -> bool:
 
 
 def _check_figure(
-    folder: Path, path: Path, pixels: int, endings: tuple[str, ...]
+    folder: Path, path: Path, pixels: int, endings: tuple[str, ...], actions: str = ""
 ) -> tuple[list[dict[str, Any]], set[str], Any]:
     """Check one figure file with its parts, as if it was whole.
 
@@ -240,6 +300,10 @@ def _check_figure(
         soft = _soft_arts(figure, endings)
         found.extend(_check_shown(figure, soft))
         found.extend(_check_points(figure))
+        if actions in SMALLER_SETS:
+            found.extend(_check_names(figure))
+        if actions == BOW:
+            found.extend(_check_bow(figure))
         return found, files, _shared(figure, soft)
     except (ContractError, KeyError, TypeError, ValueError, AttributeError, IndexError) as error:
         return [*found, {"code": "bad-figure-file", "message": f"{type(error).__name__}: {error}"}], files, None
@@ -257,7 +321,7 @@ def validate(root: Path) -> dict[str, Any]:
         diagnostics.append({"code": "no-figures"})
     sets = {body: _sets(folder / body) for body in bodies}
     people = {path.name: sets[path.name] for path in folders_of_people(folder)}
-    if len(set(map(tuple, people.values()))) > 1:
+    if len({tuple(name for name in names if name not in SMALLER_SETS) for names in people.values()}) > 1:
         diagnostics.append({"code": "bodies-with-other-sets-of-actions", "sets": people})
     endings = _soft_endings(folder)
     unread = set()
@@ -270,7 +334,9 @@ def validate(root: Path) -> dict[str, Any]:
                 pixels = 1 if one_size else pixels
                 file = f"{body}{actions}{end}"
                 expected.add(f"{body}/{file}")
-                found, files, shared = _check_figure(folder / body, folder / body / file, pixels, endings)
+                found, files, shared = _check_figure(
+                    folder / body, folder / body / file, pixels, endings, actions
+                )
                 diagnostics += [{"file": f"{body}/{file}", **finding} for finding in found]
                 expected |= {f"{body}/{name}" for name in files}
                 both.append(shared)
@@ -284,7 +350,8 @@ def validate(root: Path) -> dict[str, Any]:
                     {"code": "half-size-differs", "file": f"{body}/{body}{actions}.half.figure.json"}
                 )
             pieces = {key: whole[key] for key in ("places", "bodies", "shapes")}
-            if first not in (None, pieces):
+            expected_pieces = _some_of(first, pieces) if first and actions in SMALLER_SETS else first
+            if expected_pieces not in (None, pieces):
                 diagnostics.append({"code": "other-pieces", "file": f"{body}/{body}{actions}.figure.json"})
             first = first or pieces
     for path in sorted(folder.rglob("*")):

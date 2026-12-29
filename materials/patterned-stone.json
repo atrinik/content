@@ -1,0 +1,72 @@
+{
+  "name": "patterned-stone",
+  "kind": "wall",
+  "map_color": "#716f6b",
+  "repeat": {
+    "width": 384,
+    "height": 200
+  },
+  "margin": 0,
+  "bytes": 285252,
+  "files": {
+    "patterned-stone.png": {
+      "use": "color",
+      "scale": 1.0,
+      "width": 384,
+      "height": 200,
+      "bytes": 99996,
+      "sha256": "b5505ffc2b28d6fc8a98bbb6e7fba3dce081b0ff1b6be44fb4b07eb0c3357338"
+    },
+    "patterned-stone-relief.png": {
+      "use": "relief",
+      "scale": 1.0,
+      "width": 384,
+      "height": 200,
+      "bytes": 122031,
+      "sha256": "34599d12c504216f6d18cb7a6e77f87f7c9926c79bf3b31bf394e0b6e9744d49"
+    },
+    "patterned-stone-half.png": {
+      "use": "color",
+      "scale": 0.5,
+      "width": 192,
+      "height": 100,
+      "bytes": 27796,
+      "sha256": "fc81a0b6c0e8a6ecbac776a3dcc155f492360a212f8763f36c1bf25ce7cfccae"
+    },
+    "patterned-stone-half-relief.png": {
+      "use": "relief",
+      "scale": 0.5,
+      "width": 192,
+      "height": 100,
+      "bytes": 35429,
+      "sha256": "dbb26bbec3398b2e0c469ce1a22863f37868fa9b7e4578de3736f18089ab7b9b"
+    }
+  },
+  "sources": {},
+  "measured": {
+    "relief": 0.26,
+    "brightness": 111.4,
+    "darkest": 0.569,
+    "lightest": 135.1,
+    "seam_side": 0.9,
+    "seam_top": 1.34,
+    "clear": false
+  },
+  "warnings": [],
+  "tools": {
+    "wall-paint": {
+      "version": "1",
+      "files": {
+        "wallnew.py": "56984a86ca53324157c55de805ebbb01314e5b176b71686636e024f105464eef",
+        "wallmat.py": "33fc54b5018824e9f149011e7d7048a3361f3543b512e08b45afa3c0e62957b7",
+        "pack.py": "e2fbc68ab8db5bb94f8ba3261cc2b802cbf44dc50acef4e051a8019f6794fe30"
+      }
+    },
+    "blender": {
+      "version": "5.2.6",
+      "build_hash": "7ff2de0bb2c1",
+      "archive_sha256": "cb46b4a3f2cb033e4a1813d024ca5b184bd8738194e5aca8e6d313cd8a4cde4e",
+      "used for": "its Python, numpy and OpenImageIO"
+    }
+  }
+}

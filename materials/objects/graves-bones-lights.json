@@ -1,0 +1,216 @@
+{
+ "format": 1,
+ "detail": 2,
+ "sheets": {
+  "full": {
+   "size": [488, 453],
+   "color": "graves-bones-lights.png",
+   "relief": "graves-bones-lights-relief.png"
+  },
+  "half": {
+   "size": [259, 247],
+   "color": "graves-bones-lights-half.png",
+   "relief": "graves-bones-lights-half-relief.png"
+  }
+ },
+ "kinds": {
+  "bones-of-a-leg": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [2, 419, 89, 32, 43, 15],
+     "half": [51, 222, 47, 19, 23, 9]
+    }
+   ]
+  },
+  "bones-of-a-snake": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [301, 356, 89, 45, 42, 25],
+     "half": [196, 187, 47, 25, 22, 14]
+    }
+   ]
+  },
+  "bones-of-an-arm": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [289, 419, 89, 25, 49, 13],
+     "half": [205, 222, 47, 15, 26, 8]
+    }
+   ]
+  },
+  "bones-strewn": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [392, 356, 91, 40, 43, 21],
+     "half": [2, 222, 47, 23, 22, 12]
+    }
+   ]
+  },
+  "candle-small-violet-out": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [158, 419, 62, 31, 62, 0],
+     "half": [100, 222, 32, 18, 32, 1]
+    }
+   ]
+  },
+  "candle-small-yellow-out": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [93, 419, 63, 31, 63, 0],
+     "half": [171, 222, 32, 17, 32, 0]
+    }
+   ]
+  },
+  "coffin-wood-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 356, 102, 61, 48, 36],
+     "half": [2, 187, 53, 33, 25, 19]
+    }
+   ]
+  },
+  "fire-bowl-burnt-out": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [234, 270, 68, 69, 32, 52],
+     "half": [122, 142, 36, 37, 17, 27]
+    }
+   ]
+  },
+  "flower-red": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [399, 270, 63, 65, 21, 54],
+     "half": [57, 187, 34, 33, 12, 27]
+    }
+   ]
+  },
+  "grave-mound-with-cross": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [397, 144, 88, 105, 44, 78],
+     "half": [211, 76, 46, 55, 23, 40]
+    }
+   ]
+  },
+  "gravestone-in-grass": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [304, 270, 93, 65, 40, 46],
+     "half": [160, 142, 49, 34, 21, 24]
+    }
+   ]
+  },
+  "heap-of-skulls": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [216, 356, 83, 48, 38, 31],
+     "half": [151, 187, 43, 26, 20, 16]
+    }
+   ]
+  },
+  "lamp-post-red": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 2, 62, 140, 29, 124],
+     "half": [2, 2, 33, 72, 15, 63]
+    }
+   ]
+  },
+  "puddle-green": {
+   "lies": true,
+   "variants": [
+    {
+     "full": [222, 419, 65, 30, 31, 14],
+     "half": [134, 222, 35, 17, 17, 8]
+    }
+   ]
+  },
+  "ring-of-light-1": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 270, 114, 84, 57, 58],
+     "half": [2, 142, 58, 43, 29, 30]
+    }
+   ]
+  },
+  "ring-of-light-2": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [118, 270, 114, 84, 57, 58],
+     "half": [62, 142, 58, 43, 29, 30]
+    }
+   ]
+  },
+  "sarcophagus-jackal-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [2, 144, 160, 124, 53, 72],
+     "half": [87, 76, 83, 64, 28, 37]
+    }
+   ]
+  },
+  "sarcophagus-jackal-north": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [66, 2, 160, 138, 101, 86],
+     "half": [37, 2, 83, 71, 52, 44]
+    }
+   ]
+  },
+  "sarcophagus-jackal-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [164, 144, 160, 123, 101, 72],
+     "half": [2, 76, 83, 64, 52, 37]
+    }
+   ]
+  },
+  "sarcophagus-jackal-west": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [228, 2, 160, 138, 53, 86],
+     "half": [122, 2, 83, 71, 28, 44]
+    }
+   ]
+  },
+  "signs-that-point-the-way-east": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [326, 144, 69, 122, 37, 111],
+     "half": [172, 76, 37, 62, 20, 56]
+    }
+   ]
+  },
+  "signs-that-point-the-way-south": {
+   "lies": false,
+   "variants": [
+    {
+     "full": [390, 2, 75, 131, 33, 120],
+     "half": [207, 2, 40, 68, 18, 61]
+    }
+   ]
+  }
+ }
+}

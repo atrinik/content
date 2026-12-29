@@ -78,8 +78,8 @@ creatures and 64 models so far. Its form is `schemas/model-creatures-v1/creature
 | `dyes` | Red, green and blue for each dye area: for the rat fur and eyes. Empty: no dye, the model has its own colours |
 
 - **Movements:** `idle`, `walk`, `strike` for an attack, `hurt`, and `fall` for a death. The rat, the
-  skeletons, the wolf, the dog, the deer, the horse, the ghoul, the orcs and all large
-  creatures like them also have `run`.
+  skeletons, the wolf, the dog, the deer, the horse, the ghoul, all orcs, the
+  hobgoblin, the ogre, the ettin, the giants, the minotaur, the cyclops and the demon in armour also have `run`.
   How far a round of walking or running goes is in the model itself.
 - **Two points** of each creature move with it: `head`, and `hit`, where a hit shows.
 - [Figures](FIGURES.md#creatures) have a list of their own. Its colours differ on purpose, because the

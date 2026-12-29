@@ -388,8 +388,8 @@ The web client draws the rats, and the others only once it takes a release with 
 - **Points:** `head`, and `hit`, where a hit shows.
 - **The giant snowman has one set of pictures** for both sizes, because it is so large. Both files are the
   same, and `pixels` is 1 in both. So always take `pixels` from the file.
-- **Something held up can be higher than `head`:** an axe or a staff stands up to 14 pixels above it, so the name may lie across
-  its tip.
+- **A weapon can be higher than `head`:** with the large ones about 14 pixels standing, 28 walking and 39 striking. The name then
+  lies beside or across it.
 - **The edge of the slime is see-through,** so draw it with its alpha.
 - **Jellies of one colour have two numbers** that differ a little, for body and spots. With them both look the
   same, so do not make them equal.

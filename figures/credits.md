@@ -1,6 +1,6 @@
 # Figures
 
-A man, a woman, a dwarf man, a thelra man and woman, children, teens and 47 figures of creatures: 12726 pictures and 140 figure files.
+Men and women of the humans, dwarves and thelra, children, teens and 47 figures of creatures: 14814 pictures and 146 figure files.
 
 | Part | Source | Author | Licence | Address |
 | --- | --- | --- | --- | --- |
@@ -8,10 +8,10 @@ A man, a woman, a dwarf man, a thelra man and woman, children, teens and 47 figu
 | Movements of sitting down, resting and changing the pose. They start from standing still in the library below | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
 | Nine hair styles for each adult body: all but the short parted hair of the men, and the shoulder-long hair of the women | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
 | Shadows, streaks and tips in the hair | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
-| The dwarf man: the shape of his body and of the plain clothes on it, and four kinds of ears | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
+| The dwarf man and woman: the shape of their bodies and of the plain clothes on them, and four kinds of ears | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
 | The thelra man and woman: the shape of their bodies and of the plain clothes on them, four kinds of ears, horns, tail and mane | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
 | Seven beards for each adult body | Made for Atrinik | Seraphina Studios | CC BY 4.0 | |
-| Bodies, and the hair that each has worn from the start. The dwarf man and the thelra were made from them | Universal Base Characters, Standard | Quaternius | CC0 1.0 | https://quaternius.com/packs/universalbasecharacters.html |
+| Bodies, and the hair that each has worn from the start. The dwarves and the thelra were made from them | Universal Base Characters, Standard | Quaternius | CC0 1.0 | https://quaternius.com/packs/universalbasecharacters.html |
 | Plain clothes | Modular Character Outfits - Fantasy, Standard | Quaternius | CC0 1.0 | https://quaternius.com/packs/modularcharacteroutfitsfantasy.html |
 | All other movements of adults, changed for these figures | Universal Animation Library, Standard | Quaternius | CC0 1.0 | https://quaternius.com/packs/universalanimationlibrary.html |
 | Head of the pickaxe, made smaller | Fantasy Props MegaKit, Standard | Quaternius | CC0 1.0 | https://quaternius.com |

@@ -61,6 +61,7 @@
   },
   "bodies": {
     "dwarf_man": {"outfits": "man"},
+    "dwarf_woman": {"outfits": "woman"},
     "thelra_man": {"outfits": "man"},
     "thelra_woman": {"outfits": "woman"}
   }

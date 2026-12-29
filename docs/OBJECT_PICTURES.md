@@ -118,7 +118,7 @@ Values to test with, for seed 7 and the weights 34, 33, 33:
 | `boulders-and-crags` | Boulders, rocks, blue cave crags and rocks in snow |
 | `puddles` | Puddles that a map has laid down. They stay in dry weather. The ground shows through them |
 | `marks-and-eyes` | Arrows, wheels and a snowflake in the floor, stones that shoot, and eyes in the dark. On most maps the arrows and stones are hidden parts of traps, and hidden they stay. The old `.101` of these three have no direction; on purpose they show the picture of `.111` |
-| `traps` | A saw, a needle, a bear trap, falling rocks, and the sign of a flame on the floor, faint and burning. See [below](#traps-stay-hard-to-see) |
+| `traps` | A saw, a needle, a bear trap, falling rocks, the faint sign of a flame on the floor, and its flames. See [below](#traps-stay-hard-to-see) |
 | `broken-walls` | Broken walls between the whole walls of ruins. They stand, and a client draws them as pictures, as `materials/kinds.json` says |
 | `broken-dark-walls` | The same between the whole dark walls |
 | `palace-walls` | Walls, columns, corners, a low block and stained glass of the palace, in warm stone. They stand in the middle of their squares, not on the edges, so a client draws them as pictures too |
@@ -134,25 +134,25 @@ Values to test with, for seed 7 and the weights 34, 33, 33:
 More sheets will come, so read every list in the folder but `materials.provenance.json`. All have a relief and a half size. The lists have the same form as the one for [plants on the ground](GROUND_THINGS.md#the-pictures), `schemas/thing-kinds-v1/things.schema.json`,
 and all rules there hold here too, such as never to mirror a picture.
 
-### Traps stay hard to see
-
-**Before a trap goes off, nobody may see it more easily than with its old picture.** That holds for every later change too:
-another picture, relief, light, outline, glow, a mark under the mouse, or a name on the map. A client draws a trap
-only when the server sends it. It never shows what a map file says about a hidden one.
-
-- `rune_fire.101` is the faint sign, and `fire.101` the same sign after it has gone off. That one may be easy to see.
-- The effect `firebreath` also starts with `fire.101`. Draw it as an effect, or the burning sign shows there.
-
 - **The foot stands on the middle of the thing's square**, at the height of the ground plus the `z` of
   the thing. This also holds for what hangs on a wall or stands at the edge of its square: the picture
   has it in the right place already. An old picture ends 12 pixels below that middle.
 - **A kind with several `variants`**, the large rock, the climbers and the twigs on walls: choose by the
   place on the map, so that a square looks the same each time.
-- **`lies` is true for 421 kinds:** holes, shafts, stairs that go down, hull and deck of ships, carpets, stains, puddles, marks in the floor, rails,
+- **`lies` is true for 422 kinds:** holes, shafts, stairs that go down, hull and deck of ships, carpets, stains, puddles, marks in the floor, the sign of a trap, rails,
   the edges of pools, lava and the abyss, loose bones, fallen creatures, small ruins, and all planks of bridges, also those with a ladder, a rail or a post. People walk on them, so draw them right after the ground. Drawn
   as standing things, they would cut off the feet of somebody who comes in from the north or west.
 - **A soft shadow at the foot is part of the picture.** The long shadow of the sun, which the old trees
   have painted in, is not.
+
+## Traps stay hard to see
+
+**Before a trap goes off, nobody may see it more easily than with its old picture.** That holds for every later change too:
+another picture, relief, light, outline, glow, a mark under the mouse, or a name on the map. A client draws a trap
+only when the server sends it. It never shows what a map file says about a hidden one.
+
+- `rune_fire.101` is a faint sign, and `fire.101` the flames when it has gone off. Those may be easy to see.
+- The effect `firebreath` also starts with `fire.101`. Draw it as an effect, or these flames show there.
 
 ## What belongs together
 

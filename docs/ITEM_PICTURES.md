@@ -52,16 +52,17 @@ The new name is one in `pictures` of `items.json`. Its form is
   different. There they get the one of `materials/object-kinds.json`. 17 more are building materials on a grey tile, and
   two are the stone throne: on maps, these names are walls, floors and furniture. `broom.111` and `broom.171` lean on
   walls, to the left or right, and the icon lies slanted.
-- **`materials/object-kinds.json` goes first for what is on a map.** `barrel2.101`, `tree_branch1.101`,
-  `pillar_blue10.101` and the two brooms are in both: that table has the thing that is there, and this one the
-  icon for bags and lists.
+- **`materials/object-kinds.json` goes first for what is on a map.** Some names are in both tables,
+  such as `barrel2.101`, `tree_branch1.101`, the brooms and most building materials: that table has the thing that is there, and
+  this one the icon for bags and lists. Three building materials are elsewhere: `floor_wood3a.101` and
+  `floor_wood3b.101` in `materials/ground-kinds.json`, and the wall `wall_wood.d.181` in `materials/kinds.json`.
 - **Nothing moves or sparkles.** All eight pictures of the animation of `god_hammer` lead to the same icon,
   and so do those of the crystal ball, the wand, the lit torch and others. The light around a torch
   comes from the game.
 - **`kettle.101` is a teapot,** so its icon is `teapot`. The picture `kettle` is the one of a dyer.
 - **The pick axe and the mattock** are pickaxes here, and people hold one in the hand.
 
-What is not in the table has no new picture yet: spells that fly or burn in the world, items that show a thing of the world, such as a chest, and pictures that no item uses.
+What is not in the table has no new picture yet: spells that fly or burn in the world, a few items that show a thing of the world, and pictures that no item uses.
 
 ## Icons for spells, prayers, conditions and skills
 
@@ -119,7 +120,7 @@ new to make dyes from needs a picture too.
 ## Credit and release
 
 The pictures were drawn from models that are not in this repository. Some of these come from CC0 1.0
-packs; `materials/items/credits.md` names them. `materials/items/COPYING` says how to credit the pictures. They are part of
+packs, and two CC0 1.0 photographs give some of them wood or rock; `materials/items/credits.md` names all. `materials/items/COPYING` says how to credit the pictures. They are part of
 `atrinik-content-<version>-materials.tar.gz`.
 
 `python3 tools/validate_wall_kinds.py --check`, part of `tools/validate.py`, fails if a file is

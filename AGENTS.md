@@ -142,7 +142,9 @@
   A new script needs an owner, and a changed script of a trigger the same change, in
   `tools/world_conversion/triggers.json` (`docs/WORLD_TRIGGERS.md`). A new region under the
   open sky, floor, clothing material, fire or lamp needs a line in
-  `tools/world_conversion/weather.json` (`docs/WORLD_WEATHER.md`). Whoever is a child or a teen
+  `tools/world_conversion/weather.json` (`docs/WORLD_WEATHER.md`). New open water needs a
+  line in `tools/world_conversion/water.json`, and a river that ends in the sea its place there
+  (`docs/WORLD_WATER.md`). Whoever is a child or a teen
   needs a line in `tools/world_conversion/ages.json` and a look in `figures/people.json`
   (`docs/WORLD_AGES.md`). The
   authored files stay the source; do not commit converted output.

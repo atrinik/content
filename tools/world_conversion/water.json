@@ -1,0 +1,45 @@
+{
+ "why": "Classic has one water for everything. The owner wants different water in different parts of the world. Water without a kind is lively: the sea and its coast",
+ "kinds": {
+  "calm": "ponds, fountains, canals and rivers",
+  "dark": "caves, sewers, mines and other water under the ground, and a stream in a swamp"
+ },
+ "waters": [
+  "opaque_water_lt3", "opaque_water_lt4",
+  "water_dk", "water_dk2", "water_dk3", "water_dk4",
+  "water_lt", "water_lt2", "water_lt3", "water_lt4",
+  "water_md", "water_md2", "water_md3", "water_md4",
+  "water_still"
+ ],
+ "shores": [
+  "water_dk_m", "water_dk2_m",
+  "water_lt_m", "water_lt2_m", "water_lt3_m", "water_lt4_m", "water_lt5_m",
+  "water_md_m", "water_md2_m", "water_md3_m", "water_md4_m", "water_md5_m"
+ ],
+ "sea_has_at_least": 1000,
+ "below_ground": "dark",
+ "smaller": "calm",
+ "planes": {
+  "strakewood_island.rockforge.rockforge_a_0101": {"kind": "dark", "why": "Rockforge lies in a mountain, but not on a level below 0"},
+  "strakewood_island.underground_city": {"kind": "dark", "why": "Its highest level is under the ground as well"}
+ },
+ "maps": {
+  "shattered_islands/incuna/apartments/beach_nook": {"kind": "lively", "why": "The water in front of the apartment is the sea"},
+  "shattered_islands/world_3_51": {"kind": "dark", "why": "This stream runs through the great swamp of Strakewood Island"},
+  "shattered_islands/world_4_84_-2": {"kind": "calm", "why": "The well of Incuna has drinking water"}
+ },
+ "rivers": {
+  "why": "A river that ends in the sea is one water with it. In each of these places of the overworld, water that is narrow counts as the river, and small corners of the coast do not",
+  "kind": "calm",
+  "narrower_than": 11,
+  "at_least": 60,
+  "places": [
+   {"name": "Neurok Valley and Firos Woods", "from": [-189, 1201], "to": [-116, 1486]},
+   {"name": "Strakewood Island", "from": [11, 1459], "to": [174, 1486]},
+   {"name": "Burnt Forest", "from": [335, 1728], "to": [368, 1840]},
+   {"name": "Eld Woods Island", "from": [242, 1826], "to": [329, 1839]},
+   {"name": "Incuna", "from": [74, 1987], "to": [117, 1998]},
+   {"name": "Asteria", "from": [175, 1149], "to": [198, 1155]}
+  ]
+ }
+}
